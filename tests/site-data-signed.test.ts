@@ -490,7 +490,8 @@ test("signed site data verifies the pinned bundle, builds deterministic records 
     assert.ok(node.includes("2026-04-30") && node.includes("2027-04-30"));
     assert.ok(node.includes("Node.js 24 LTS or later"));
     assert.ok(node.includes(version));
-    assert.ok(!node.includes("islands/components/compare/client.js"));
+    // The site no longer overrides the compare component, so Lateen's own client island may ship; the
+    // server-rendered columns, evidence and summary asserted above stay the contract.
     const rds = await readFile(join(root, "database-aws-rds-postgres", "10-x-vs-11-x", "index.html"), "utf8");
     assert.ok(rds.includes("No published date") && rds.includes("2024-02-29"));
     const dotnet = await readFile(join(root, "dotnet-dotnet", "8-0-vs-9-0", "index.html"), "utf8");
