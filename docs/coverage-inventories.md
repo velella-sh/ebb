@@ -34,24 +34,24 @@ Provider transitions remain a separate batch. Check how a future standard-suppor
 
 ## OS distributions
 
-Use the established host identities and `semver` normalization in the existing `container` registry for the first batch. The registry already distinguishes host PURLs from image PURLs such as `pkg:docker/library/alpine`. Keeping new host rows next to those existing rules avoids a separate registry and a migration of stable IDs. Revisit the file decision if future OS coverage needs architecture, repository or subscription qualifiers the current host identities cannot express.
+The first OS batch uses existing host PURLs and `semver` normalization in the `container` registry. Host IDs and Docker image IDs have separate rules. The counts below are exact host PURL counts in the first-batch candidate and in the signed 2026.11.11 baseline, respectively. Vendor evidence was checked on **2026-12-02**.
 
-| Distribution and scope | Existing host identity | Rules | Verified evidence and remaining gaps |
+| Distribution and scope | Host identity | Candidate / signed | Coverage result and remaining policy gaps |
 | --- | --- | ---: | --- |
-| Alpine release branches | `pkg:generic/alpine` | 1 / 1 | The host rule covers 3.20 and older. The 3.21 branch's standard `main` support ended **2026-11-01**. Alpine documents a distinct, generally shorter `community` window and possible fixes on request. An existing Docker image row for 3.21 covers a separate identity. [Alpine release branches](https://alpinelinux.org/releases/) |
-| Debian 12 bookworm | `pkg:generic/debian` | 3 / 1 | Existing host entries concern Debian 11 and older. Debian records full support through **2026-07-11** and LTS through **2028-06-30**, with a smaller set of supported architectures during LTS. The first boundary is suitable for the host file. Architecture and package scope needs to be captured before generalizing the LTS endpoint. [Debian 12 release information](https://www.debian.org/releases/bookworm/) |
-| Amazon Linux 2023 | `pkg:generic/amzn` | 1 / 1 | The existing host row concerns Amazon Linux 2 and earlier. AWS lists **2027-06-30** as the end of AL2023 standard support and **2029-06-30** as the end of maintenance. Verify how AL2023's calendar-version strings map to the shared identity and VERS range before adding its two phases. [Amazon Linux 2023 release cadence](https://docs.aws.amazon.com/linux/al2023/ug/release-cadence.html) |
-| Ubuntu 22.04 LTS host | `pkg:generic/ubuntu` | 3 / 1 | Existing host data has older-line endpoints and newer checkout extended-support rows. Canonical lists standard security maintenance through **May 2027**, expanded security maintenance through **May 2032**, and the Legacy add-on through **May 2037**. These are month-level values under distinct tiers. Check entitlement and date encoding before proposing a standard host boundary. [Canonical release cycle](https://ubuntu.com/about/release-cycle) |
-| Red Hat Enterprise Linux | `pkg:generic/rhel` | 2 / 1 | Existing host rows cover RHEL 7 and earlier and a checkout 7.x extended-support record. The provider describes an Extended Life Cycle Program for the last minor releases starting with RHEL 8.10 on **2029-06-01**. Purchase, minor-release and maintenance scope must remain separate. [Red Hat lifecycle policy](https://access.redhat.com/support/policy/updates/errata) |
+| Alpine release branches | `pkg:generic/alpine` | 2 / 1 | The batch records the **2026-11-01** end of standard `main` support for 3.21, alongside the existing row for 3.20 and older. The separate `community` support window and fixes on request need repository-level scope. [Alpine release branches](https://alpinelinux.org/releases/) |
+| Debian 12 Bookworm | `pkg:generic/debian` | 5 / 1 | The batch records **2026-07-11** as the last day of full support. The existing Bookworm rule records the **2028-06-30** LTS cutoff for i386, amd64, armhf, arm64, and ppc64el. Architecture and package scope need to be modeled before broadening that cutoff. The commercial ELTS tier also has its own eligibility. [Debian Releases](https://www.debian.org/releases/), [Bookworm support handover](https://www.debian.org/News/2026/20260712), [Debian Extended LTS](https://wiki.debian.org/LTS/Extended) |
+| Amazon Linux 2023 | `pkg:generic/amzn` | 1 / 1 | The host rule covers Amazon Linux 2 and older. AL2023 standard support ends **2027-06-30** and maintenance ends **2029-06-30**. Verify that shipped calendar-version strings map to the host range before adding the two phases. [Amazon Linux 2023 release cadence](https://docs.aws.amazon.com/linux/al2023/ug/release-cadence.html) |
+| Ubuntu 22.04 LTS host | `pkg:generic/ubuntu` | 3 / 1 | The host registry records older standard endpoints and Ubuntu Pro Legacy endpoints for 20.04 and 22.04. Canonical lists 22.04 standard security maintenance through **May 2027**, expanded security maintenance through **May 2032**, and Legacy coverage through **May 2037**. The first two 22.04 phases need separate month-precision entries with the correct entitlement. [Ubuntu release cycle](https://ubuntu.com/about/release-cycle) |
+| Red Hat Enterprise Linux | `pkg:generic/rhel` | 2 / 1 | The host registry records RHEL 7 and earlier and a separate 7.x extended-support event. Red Hat's Extended Life Cycle Premium begins for RHEL 8.10 on **2029-06-01**. Its subscription and minor-release scope remain a gap. [Red Hat lifecycle policy](https://access.redhat.com/support/policy/updates/errata) |
 
 ### First OS batch
 
-The first two host rows for [the OS rule batch](https://github.com/velella-sh/ebb/issues/1035) can use day-precision sources and the current identifiers.
-
-| Proposed rule ID | Affected scope | Source boundary | Positive / negative case versions |
+| Rule ID | Affected scope | Source boundary | Matching / nonmatching case versions |
 | --- | --- | --- | --- |
-| `container.host-alpine.end-of-support-3.21` | `vers:semver/>=3.21.0\|<3.22.0` | Alpine 3.21 `main` branch support ended **2026-11-01**. [Alpine release branches](https://alpinelinux.org/releases/) | `3.21.10` / `3.22.0` |
-| `container.host-debian.end-of-active-support-12` | `vers:semver/>=12.0.0\|<13.0.0` | Full support ended **2026-07-11**. Keep the 2028 limited LTS boundary separate. [Debian 12 release information](https://www.debian.org/releases/bookworm/) | `12.15` / `13.0` |
+| `container.host-alpine.end-of-support-3.21` | `vers:semver/>=3.21.0\|<3.22.0` | Alpine 3.21 `main` support ended **2026-11-01**. [Alpine release branches](https://alpinelinux.org/releases/) | `3.21.10` / `3.22.0` |
+| `container.host-debian.end-of-active-support-12` | `vers:semver/>=12.0.0\|<13.0.0` | The last day of full support was **2026-07-11**. Limited LTS continues through **2028-06-30**. [Debian 12.15 announcement](https://www.debian.org/News/2026/2026071102), [release index](https://www.debian.org/releases/) | `12.15` / `13.0.0` |
+
+The candidate checks use the installed npm tarball and generated static API. The [release verification issue](https://github.com/velella-sh/ebb/issues/1023) tracks verification after publication.
 
 ## PyPI packages
 

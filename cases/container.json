@@ -18,7 +18,12 @@
     {
       "purl": "pkg:generic/debian",
       "version": "12.0.0",
-      "rules": ["container.host-debian.eol-12"]
+      "rules": ["container.host-debian.end-of-active-support-12", "container.host-debian.eol-12"]
+    },
+    {
+      "purl": "pkg:generic/debian",
+      "version": "12.15",
+      "rules": ["container.host-debian.end-of-active-support-12", "container.host-debian.eol-12"]
     },
     {
       "purl": "pkg:generic/debian",
@@ -79,6 +84,11 @@
       "purl": "pkg:generic/alpine",
       "version": "3.20.0",
       "rules": ["container.host-alpine.eol-3.20-and-older"]
+    },
+    {
+      "purl": "pkg:generic/alpine",
+      "version": "3.21.10",
+      "rules": ["container.host-alpine.end-of-support-3.21"]
     },
     {
       "purl": "pkg:generic/alpine",

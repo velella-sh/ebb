@@ -2234,6 +2234,35 @@
       }
     },
     {
+      "id": "container.host-debian.end-of-active-support-12",
+      "ecosystem": "container",
+      "purl": "pkg:generic/debian",
+      "vers": "vers:semver/>=12.0.0|<13.0.0",
+      "event": "end-of-active-support",
+      "title": "Debian 12 full support ended",
+      "summary": "The final day of full Bookworm support was 2026-07-11. The Debian LTS Team continues security support for a reduced set of architectures and packages through 2028-06-30.",
+      "severity": "medium",
+      "deadline": "2026-07-11",
+      "sources": [
+        {
+          "title": "Debian Releases",
+          "url": "https://www.debian.org/releases/",
+          "accessedAt": "2026-12-02"
+        },
+        {
+          "title": "Updated Debian 12: 12.15 released",
+          "url": "https://www.debian.org/News/2026/2026071102",
+          "accessedAt": "2026-12-02"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-02",
+        "reviewedAt": "2026-12-02",
+        "reviewer": "codex-agent",
+        "method": "manual"
+      }
+    },
+    {
       "id": "container.host-debian.eol-12",
       "ecosystem": "container",
       "purl": "pkg:generic/debian",
@@ -2556,6 +2585,30 @@
             "purpose": "Check that package updates resolve on the new host."
           }
         ]
+      }
+    },
+    {
+      "id": "container.host-alpine.end-of-support-3.21",
+      "ecosystem": "container",
+      "purl": "pkg:generic/alpine",
+      "vers": "vers:semver/>=3.21.0|<3.22.0",
+      "event": "end-of-support",
+      "title": "Alpine Linux 3.21 main repository support ended",
+      "summary": "The Alpine release schedule gives 2026-11-01 as the end of regular support for the main repository on the 3.21 branch. The community repository follows a separate support window.",
+      "severity": "high",
+      "deadline": "2026-11-01",
+      "sources": [
+        {
+          "title": "Alpine release branches",
+          "url": "https://alpinelinux.org/releases/",
+          "accessedAt": "2026-12-02"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-02",
+        "reviewedAt": "2026-12-02",
+        "reviewer": "codex-agent",
+        "method": "manual"
       }
     },
     {

@@ -8,6 +8,7 @@ import { Ajv2020 } from "ajv/dist/2020.js";
 
 import { fetchComponent, fetchMeta, fetchRule, fetchSingleRule, fetchUpcoming, purlToApiPath } from "../src/api.js";
 import { VERSION } from "../src/version.js";
+import { versContains } from "../src/vers.js";
 import { generateStaticApi } from "../tools/static-api/generate.js";
 import { runSmokeTest } from "../tools/static-api/smoke.js";
 
@@ -104,6 +105,36 @@ test("static API generation produces valid files matching JSON schema and size b
     assert.equal(requestDoc.replacements[0].kind, "alternative");
     assert.equal(requestDoc.calendar, undefined);
     await assert.rejects(readFile(join(tempDir, "calendar/npm/request.ics"), "utf8"));
+
+    for (const [name, id, affected, neighbor, phases] of [
+      [
+        "alpine",
+        "container.host-alpine.end-of-support-3.21",
+        "3.21.10",
+        "3.22.0",
+        {
+          "end-of-support": "2026-11-01",
+        },
+      ],
+      [
+        "debian",
+        "container.host-debian.end-of-active-support-12",
+        "12.15",
+        "13.0.0",
+        {
+          "end-of-active-support": "2026-07-11",
+          "scheduled-end-of-life": "2028-06-30",
+        },
+      ],
+    ] as const) {
+      const component = JSON.parse(await readFile(join(tempDir, `generic/${name}.json`), "utf8"));
+      assert.equal(validate(component), true, `${name} component schema`);
+      const rules = component.rules as Array<{ id: string; event: string; deadline: string; vers: string }>;
+      const matching = rules.filter((rule) => versContains(rule.vers, affected));
+      assert.ok(matching.some((rule) => rule.id === id));
+      assert.deepEqual(Object.fromEntries(matching.map((rule) => [rule.event, rule.deadline])), phases);
+      assert.ok(!rules.some((rule) => versContains(rule.vers, neighbor)));
+    }
 
     const nodeDoc = JSON.parse(await readFile(join(tempDir, "generic/nodejs.json"), "utf8"));
     assert.equal(nodeDoc.calendar, "https://velella.sh/ebb/api/v1/calendar/generic/nodejs.ics");

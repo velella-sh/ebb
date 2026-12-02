@@ -89,6 +89,10 @@ The [infrastructure API](https://velella.sh/ebb/api/v1/infrastructure.json) list
 
 The [coverage inventories](/coverage-inventories/#openssh-and-curl-upstream-support) have the full OpenSSH and curl source review. The runtime coverage checker also validates the reviewed Helm, Linux LTS, Linux CIP, and Odoo Enterprise release lines listed in the table above.
 
+## Linux distribution coverage
+
+The first host batch covers the end of Alpine 3.21 main repository support and Debian 12 full support. Debian 12's limited Long Term Support has its own 2028 cutoff. The [OS distribution inventory](/coverage-inventories/#os-distributions) lists checked boundaries, support tiers, and remaining gaps for Alpine, Debian, Amazon Linux, Ubuntu, and RHEL.
+
 ## Official Actions
 
 Ebb records which major versions of official GitHub Actions run on a Node.js runtime GitHub has removed from Actions runners.
