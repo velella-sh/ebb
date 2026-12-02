@@ -23,6 +23,6 @@ npx ebb conformance consumer --report ./results.json -- \
   node node_modules/@velella/ebb/conformance/adapters/ebb-js.mjs
 ```
 
-Replace `node` and its argument with your adapter command. Append any adapter options after `--`. Use `--schemes npm,maven` or `--profiles ebb.prediction.v1` before `--` to declare supported capabilities. An empty list skips vectors that require a capability in that dimension. The default runs every vector. The command prints a summary, writes a JSON report, and exits nonzero when a vector fails or the command cannot run.
+Replace `node` and its argument with your adapter command. Append any adapter options after `--`. Use `--schemes npm,maven` or `--profiles ebb.prediction.v1,historical-projection` before `--` to declare supported capabilities. An empty list skips vectors that require a capability in that dimension. The default runs every vector. The command prints a summary, writes a JSON report, and exits nonzero when a vector fails or the command cannot run.
 
 For offline integration outside npm, download the `ebb-conformance` archive from [GitHub Releases](https://github.com/velella-sh/ebb/releases). Its README explains how to pass the same messages to your adapter from any runner. The [adapter protocol](https://github.com/velella-sh/ebb/blob/main/conformance/adapters/README.md) is line-delimited JSON.
