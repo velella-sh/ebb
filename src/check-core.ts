@@ -9,7 +9,7 @@ import { productsFromRules, productVersionScopeCount, rankProductsForName } from
 import type { ProductRecord } from "./product-name.js";
 import { registeredRuleAlias } from "./purl-alias.js";
 import { normalizePurl, parsePurl, purlIdentity } from "./purl.js";
-import { lifecycleEventPrecedence } from "./registry.js";
+import { isComponentRule, lifecycleEventPrecedence } from "./registry.js";
 import type { LifecycleEvent, RegistryV2Rule } from "./registry.js";
 import { confidenceOf } from "./confidence.js";
 import {
@@ -55,10 +55,6 @@ export function normalizeVersionInput(version: string): string {
   return value;
 }
 
-/** A rule with only symbol matchers describes an API inside a product, not the package's own lifecycle. */
-const isVersionRule = (rule: RegistryV2Rule): boolean =>
-  rule.usage === undefined || rule.usage.some((matcher) => matcher.kind !== "symbol");
-
 let rulesByIdentity: Map<string, RegistryV2Rule[]> | undefined;
 let allRulesByIdentity: Map<string, RegistryV2Rule[]> | undefined;
 const loadedEcosystems = new Set<string>();
@@ -101,7 +97,7 @@ function ensureEcosystemsLoaded(ecosystems: Iterable<string>): void {
       allIndexedRules.push(rule);
       const identity = purlIdentity(rule.purl);
       pushRule(allRulesByIdentity, identity, rule);
-      if (isVersionRule(rule)) pushRule(rulesByIdentity, identity, rule);
+      if (isComponentRule(rule)) pushRule(rulesByIdentity, identity, rule);
     }
   }
   if (addedNew || productCatalog === undefined) {

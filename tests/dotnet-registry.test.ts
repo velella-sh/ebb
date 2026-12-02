@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { test } from "node:test";
 
-import { validateRegistryV2 } from "../src/registry.js";
+import { isSourceUsageRule, validateRegistryV2 } from "../src/registry.js";
 import { versContains } from "../src/vers/index.js";
 
 // Compiled to dist/tests/, two levels below the package root.
@@ -13,8 +13,8 @@ async function rules() {
   return validateRegistryV2(JSON.parse(await readFile(join(packageRoot, "registry/dotnet.json"), "utf8"))).rules;
 }
 
-test("the .NET registry has nineteen valid rules, each citing an authoritative source", async () => {
-  const all = await rules();
+test("the .NET registry has nineteen component rules, each citing an authoritative source", async () => {
+  const all = (await rules()).filter((rule) => !isSourceUsageRule(rule));
   assert.equal(all.length, 19);
   for (const rule of all) {
     assert.ok(
@@ -33,7 +33,7 @@ test("the .NET registry has nineteen valid rules, each citing an authoritative s
 });
 
 test("each runtime rule covers its own release line, runtimes and SDKs alike, and nothing else", async () => {
-  const runtime = (await rules()).filter((rule) => rule.purl === "pkg:generic/dotnet");
+  const runtime = (await rules()).filter((rule) => rule.purl === "pkg:generic/dotnet" && !isSourceUsageRule(rule));
   assert.deepEqual(runtime.map((rule) => [rule.id, rule.deadline, rule.event]).sort(), [
     ["dotnet.runtime.end-of-support-1.0", "2019-06-27", "end-of-support"],
     ["dotnet.runtime.end-of-support-1.1", "2019-06-27", "end-of-support"],

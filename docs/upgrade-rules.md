@@ -124,7 +124,29 @@ assert.equal(firstSupporting(gradle, java, "21").version, "8.5.0");
 
 | API or setting | Lifecycle change | Why it is covered |
 | --- | --- | --- |
-| JDK Nashorn scripting API | The bundled engine and `jdk.nashorn.api.scripting` are removed in JDK 15. [JEP 372](https://openjdk.org/jeps/372). | Applications embedding JavaScript can still import the bundled factory. |
+| JDK Nashorn scripting API | The bundled engine and `jdk.nashorn.api.scripting` are removed in JDK 15. [JEP 372](https://openjdk.org/jeps/372). | Applications embedding JavaScript can still import `NashornScriptEngineFactory` in Java or Kotlin. |
 | Go `io/ioutil` | Deprecated in Go 1.16. It remains available. [Go 1.16 release notes](https://go.dev/doc/go1.16#ioutil). | Existing code still imports the package. Go publishes an `io` or `os` replacement for each export. |
 | Go `GODEBUG=asynctimerchan` | Removed in Go 1.27. [Go 1.27 release notes](https://go.dev/doc/go1.27#runtime). | Projects can still carry this timer compatibility setting from a prior upgrade. |
 | .NET `BinaryFormatter.Serialize` and `Deserialize` | Marked obsolete (`SYSLIB0011`) in .NET 5. The built-in implementation throws on .NET 9 and later. [Obsoletion](https://learn.microsoft.com/en-us/dotnet/core/compatibility/core-libraries/5.0/binaryformatter-serialization-obsolete), [removal](https://learn.microsoft.com/en-us/dotnet/core/compatibility/serialization/9.0/binaryformatter-removal). | Applications reading or writing older serialized data can still contain these calls. |
+
+
+`rulesFor()` retrieves usage rules. Compare each rule's `vers` with the
+project's target runtime, then use its `usage` matchers to identify affected
+source. The [rule format](/rules/#source-scoped-rules) defines the matcher
+fields. `check()` returns the runtime's lifecycle verdict.
+
+```js
+import assert from "node:assert/strict";
+import { check, rulesFor } from "@velella/ebb";
+import { versContains } from "@velella/ebb/vers";
+
+for (const [purl, target, ruleId] of [
+  ["pkg:generic/java", "17.0.0", "java.api.nashorn.removed"],
+  ["pkg:generic/golang", "1.27.0", "go.godebug.asynctimerchan.removed"],
+  ["pkg:generic/dotnet", "10.0.0", "dotnet.api.binaryformatter.removed"],
+]) {
+  const rule = rulesFor(purl).find(({ id }) => id === ruleId);
+  assert.ok(rule && rule.usage.length && versContains(rule.vers, target));
+  assert.equal(check(purl, target).matches.some(({ ruleId: id }) => id === ruleId), false);
+}
+```

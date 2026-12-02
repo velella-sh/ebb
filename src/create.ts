@@ -17,7 +17,13 @@ import { loadEcosystemSync } from "./data/load.js";
 import { productsFromRules, rankProductsForName, type ProductRecord } from "./product-name.js";
 import { registeredRuleAlias } from "./purl-alias.js";
 import { normalizePurl, parsePurl, purlIdentity } from "./purl.js";
-import { lifecycleEventPrecedence, type LifecycleEvent, type RegistryV2, type RegistryV2Rule } from "./registry.js";
+import {
+  isComponentRule,
+  lifecycleEventPrecedence,
+  type LifecycleEvent,
+  type RegistryV2,
+  type RegistryV2Rule,
+} from "./registry.js";
 import { confidenceOf } from "./confidence.js";
 import type { Rule, RulesForOptions } from "./rules-for-core.js";
 import { compileRulesVers, getCompiledVers } from "./vers/compile.js";
@@ -55,9 +61,6 @@ export interface EbbInstance {
   /** Returns lifecycle rules that apply to a component. */
   rulesFor(purl: string, options?: RulesForOptions): Rule[];
 }
-
-const isVersionRule = (rule: RegistryV2Rule): boolean =>
-  rule.usage === undefined || rule.usage.some((matcher) => matcher.kind !== "symbol");
 
 const checkEventByLifecycle: Record<LifecycleEvent, CheckMatch["event"]> = {
   deprecated: "deprecated",
@@ -117,7 +120,7 @@ export function createEbb(options: CreateEbbOptions): EbbInstance {
       if (fullBucket) fullBucket.push(rule);
       else fullIndex.set(identity, [rule]);
 
-      if (isVersionRule(rule)) {
+      if (isComponentRule(rule)) {
         const verBucket = versionIndex.get(identity);
         if (verBucket) verBucket.push(rule);
         else versionIndex.set(identity, [rule]);

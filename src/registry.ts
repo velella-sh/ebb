@@ -105,6 +105,16 @@ export interface RegistryV2Rule {
   [extension: `x-${string}`]: Record<string, unknown>;
 }
 
+/** @internal True when a registry rule applies only to evidence of the represented use. */
+export function isSourceUsageRule(rule: RegistryV2Rule): boolean {
+  return rule["x-usage"]?.scope === "source";
+}
+
+/** @internal Whether this rule can contribute to a component's own lifecycle verdict. */
+export function isComponentRule(rule: RegistryV2Rule): boolean {
+  return !isSourceUsageRule(rule) && (rule.usage === undefined || rule.usage.some(({ kind }) => kind !== "symbol"));
+}
+
 export interface RegistryV2 {
   schemaVersion: typeof REGISTRY_V2_SCHEMA_VERSION;
   ecosystem: string;
@@ -444,6 +454,13 @@ function ruleIssues(rule: unknown, index: number, ecosystem: string | undefined)
   }
   if (rule.usage !== undefined && (!Array.isArray(rule.usage) || !rule.usage.every(isUsageMatcher))) {
     problem("usage must be a list of valid usage matchers");
+  }
+  if (
+    isRecord(rule["x-usage"]) &&
+    rule["x-usage"].scope === "source" &&
+    (!Array.isArray(rule.usage) || !rule.usage.length)
+  ) {
+    problem('x-usage.scope "source" requires a usage matcher');
   }
   return issues;
 }

@@ -89,6 +89,18 @@
       "purl": "pkg:maven/org.apache.logging.log4j/log4j-core",
       "version": "2.24.3",
       "rules": []
+    },
+    {
+      "purl": "pkg:generic/java",
+      "version": "14.0.2",
+      "rules": [],
+      "scope": "source"
+    },
+    {
+      "purl": "pkg:generic/java",
+      "version": "15.0.0",
+      "rules": ["java.api.nashorn.removed"],
+      "scope": "source"
     }
   ]
 }

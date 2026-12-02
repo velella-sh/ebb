@@ -205,7 +205,8 @@ func (c *Checker) addRegistry(registry *Registry) error {
 	for _, raw := range registry.Rules {
 		var record struct {
 			Rule
-			Usage []struct{ Kind string } `json:"usage"`
+			Usage      []struct{ Kind string } `json:"usage"`
+			UsageScope struct{ Scope string }  `json:"x-usage"`
 		}
 		if err := json.Unmarshal(raw, &record); err != nil {
 			return fmt.Errorf("decode Ebb rule: %w", err)
@@ -220,7 +221,7 @@ func (c *Checker) addRegistry(registry *Registry) error {
 				return fmt.Errorf("rule %q has unknown usage kind %q", record.ID, usage.Kind)
 			}
 		}
-		if !packageRule {
+		if !packageRule || record.UsageScope.Scope == "source" {
 			continue
 		}
 		identity, err := PURLIdentity(record.PURL)

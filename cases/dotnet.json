@@ -104,6 +104,30 @@
       "purl": "pkg:nuget/Microsoft.AspNet.Mvc",
       "version": "5.3.0",
       "rules": []
+    },
+    {
+      "purl": "pkg:generic/dotnet",
+      "version": "3.1.0",
+      "rules": [],
+      "scope": "source"
+    },
+    {
+      "purl": "pkg:generic/dotnet",
+      "version": "5.0.0",
+      "rules": ["dotnet.api.binaryformatter.deprecated"],
+      "scope": "source"
+    },
+    {
+      "purl": "pkg:generic/dotnet",
+      "version": "8.0.0",
+      "rules": ["dotnet.api.binaryformatter.deprecated"],
+      "scope": "source"
+    },
+    {
+      "purl": "pkg:generic/dotnet",
+      "version": "9.0.0",
+      "rules": ["dotnet.api.binaryformatter.removed"],
+      "scope": "source"
     }
   ]
 }

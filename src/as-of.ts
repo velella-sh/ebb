@@ -14,7 +14,7 @@ import {
 } from "./check-core.js";
 import { type CheckAllItem, type CheckAllResult, checkAllWith } from "./check-all-core.js";
 import { EbbError } from "./errors.js";
-import { isIsoDate, type LifecycleEvent, type RegistryV2Rule } from "./registry.js";
+import { isIsoDate, isSourceUsageRule, type LifecycleEvent, type RegistryV2Rule } from "./registry.js";
 import { daysLeft as daysUntil, RESULT_SCHEMA_VERSION } from "./result.js";
 import { type Rule, type RulesForOptions, rulesFor } from "./rules-for-core.js";
 import { type UpcomingOptions, type UpcomingResult, upcoming } from "./upcoming.js";
@@ -105,7 +105,10 @@ export function asOf(date: string, options?: AsOfOptions): AsOfClient {
   function evaluateCheck(purlOrName: string, version: string): CheckResult {
     const { rules: candidates, matchedVia } =
       customRules !== undefined
-        ? { rules: filterCandidatesFromRules(purlOrName, customRules), matchedVia: undefined }
+        ? {
+            rules: filterCandidatesFromRules(purlOrName, customRules).filter((rule) => !isSourceUsageRule(rule)),
+            matchedVia: undefined,
+          }
         : checkCandidates(purlOrName);
 
     const normalised = normalizeVersionInput(version);

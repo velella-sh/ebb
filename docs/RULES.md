@@ -235,6 +235,17 @@ Every rule carries maintainer review metadata in `provenance`:
 | `importer` | no | Name of the importer tool when `method: "imported"` (e.g. `nodejs-schedule`, `endoflife-date`). |
 | `importerVersion` | no | Version string of the importer tool that drafted the rule. |
 
+### Source-scoped rules
+
+Set `"x-usage": { "scope": "source" }` with at least one `usage` matcher
+when a rule describes an API or a configuration setting inside a runtime. Use
+`rulesFor()` to retrieve the rule and compare `vers` against the target runtime.
+The package-level `check()` verdict excludes these rules.
+
+In `cases/<ecosystem>.json`, add `"scope": "source"` to test the version
+boundaries of these rules. Ordinary cases still check the component's lifecycle.
+See the [build-tool guide](/upgrade-rules/) and its examples.
+
 ### Java and Kotlin calls
 
 For a Java or Kotlin `kind: "call"` matcher in `ebb.registry.v2`, set `module` to

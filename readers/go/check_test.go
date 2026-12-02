@@ -33,6 +33,7 @@ func TestCheckCoverageAndEvidence(t *testing.T) {
 	}{
 		{"pkg:generic/golang@1.25.4#src", "", "pkg:generic/golang", Affected},
 		{"pkg:generic/golang@1.25.4", "1.26.0", "pkg:generic/golang", NotAffected},
+		{"pkg:generic/golang", "1.27.0", "pkg:generic/golang", NotAffected},
 		{"pkg:npm/ebb-spec-unknown-example", "1.0.0", "pkg:npm/ebb-spec-unknown-example", Unknown},
 	} {
 		result, err := Check(tc.purl, tc.version, WithRegistry(registry))
