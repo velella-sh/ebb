@@ -53,6 +53,27 @@ The first OS batch uses existing host PURLs and `semver` normalization in the `c
 
 The candidate checks use the installed npm tarball and generated static API. The [release verification issue](https://github.com/velella-sh/ebb/issues/1023) tracks verification after publication.
 
+## Official base images
+
+Reviewed **2026-12-02 UTC** against the [pinned Docker Official Images library](https://github.com/docker-library/official-images/tree/c788a3606c4d0231711ae26d9e6de137e60d1002/library). The snapshot contains 870 verified tag and public OS release mappings across ten images. The table covers all 19 library entries tracked in that snapshot. Each image name below has the identity `pkg:docker/library/<name>`. Apply the distribution's lifecycle rules to the `pkg:generic/<distribution>` returned by `baseImageOf`, independently of the application's own support policy.
+
+| Official images | Recorded base releases | Lifecycle coverage and remaining gaps |
+| --- | --- | --- |
+| `alpine` (10 tags) | Alpine 3.21–3.24 | The host rule records the end of 3.21 main support. This batch adds the next main support cutoffs from the [Alpine release branches](https://alpinelinux.org/releases/). Alpine's community repository follows a separate support window. |
+| `debian` (11 tags) | Debian 12, 13, 14 | Bookworm has full support and LTS boundaries. Trixie has [announced full support and LTS boundaries](https://www.debian.org/releases/trixie/) with architecture scope to review. Forky appears in the lineage but the [Debian release index](https://www.debian.org/releases/) lists no release or support-end date. |
+| `drupal` (370), `golang` (42), `node` (142), `postgres` (66), `python` (114), `ruby` (99) | Alpine 3.23–3.24 and Debian 12–13 | These tags use the same release rules and gaps as `alpine` and `debian`. For example, `node:22-alpine3.23` resolves to Alpine 3.23 and `node:22` resolves to Debian 12. |
+| `mariadb` (2) | Ubuntu 24.04 | `10.11-noble` resolves to Ubuntu 24.04. Canonical describes standard and subscription maintenance separately and publishes standard dates by month on its [release cycle](https://ubuntu.com/about/release-cycle). There is no matching 24.04 host rule in this batch. |
+| `ubuntu` (14) | Ubuntu 22.04, 24.04, 26.04, 26.10 | The 22.04 host row covers a subscription tier. Standard coverage and the tiers of newer LTS lines remain gaps. Canonical's [26.04 notes](https://documentation.ubuntu.com/release-notes/26.04/) and [26.10 notes](https://documentation.ubuntu.com/release-notes/26.10/) give April 2031 and July 2027 at month precision. |
+| `caddy`, `traefik` | Unresolved | The pinned files name Alpine without its release line. Windows variants are outside the table's supported distributions. |
+| `clickhouse`, `couchbase`, `couchdb`, `mysql`, `zookeeper` | Unresolved | The pinned library paths give application releases without a reviewed base distribution release. |
+| `phpmyadmin`, `redis` | Unresolved | The pinned paths give build profiles or distribution names without a reviewed base release. |
+
+### First official base-image batch
+
+Use the [pinned Alpine manifest](https://github.com/docker-library/official-images/blob/c788a3606c4d0231711ae26d9e6de137e60d1002/library/alpine) to resolve `alpine:3.22` and `alpine:3.22.8` to `pkg:generic/alpine` 3.22. `node:22-alpine3.23` resolves to 3.23 and `node:22-alpine3.24` resolves to 3.24. The rules record the main repository deadlines of 2027-05-01, 2027-11-01, and 2028-06-01 respectively. `node:22` remains on Debian 12, and an unrecorded tag has no lineage result.
+
+The packed reader and static API use the same identities, versions and source dates. The [image variants API](https://velella.sh/ebb/api/v1/image-variants.json) supplies the lineage, and the [Alpine API](https://velella.sh/ebb/api/v1/generic/alpine.json) supplies the corresponding ranges. The public API reflects the rules after Pages deploys. The npm package picks them up in a subsequent package release.
+
 ## PyPI packages
 
 The [30-day download snapshot](https://raw.githubusercontent.com/hugovk/top-pypi-packages/29c0d4c38c28c0e6b99e73fa09cb91a2323ca51b/top-pypi-packages-30-days.min.json) was updated at **2026-11-01 06:41:05 UTC** and has SHA-256 `3e958a64ebe1de0b6a4ab4c6b465d481f350fd1dfa926c639add36eb34dabc1e`. Downloads are a prioritization signal. Lifecycle facts come from maintainers and PyPI. The candidate list samples high-download projects plus Django for an explicit, dated gap in a covered identity.

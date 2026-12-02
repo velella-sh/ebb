@@ -6,7 +6,7 @@ import { join } from "node:path";
 import test from "node:test";
 import { pathToFileURL } from "node:url";
 
-import { exploreLifecycle, type ExplorerData } from "../src/explorer.js";
+import { exploreLifecycle, type ExplorerData } from "../tools/site-data/explorer.js";
 import type { RegistryV2Rule } from "../src/registry.js";
 import { canonicalRuleUrl } from "../src/site-routes.js";
 import { upcoming } from "../src/upcoming.js";

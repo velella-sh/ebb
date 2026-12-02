@@ -111,11 +111,14 @@ test("static API generation produces valid files matching JSON schema and size b
         "alpine",
         "container.host-alpine.end-of-support-3.21",
         "3.21.10",
-        "3.22.0",
+        "3.25",
         {
           "end-of-support": "2026-11-01",
         },
       ],
+      ["alpine", "container.host-alpine.eol-3.22", "3.22", "3.25", { "scheduled-end-of-life": "2027-05-01" }],
+      ["alpine", "container.host-alpine.eol-3.23", "3.23", "3.25", { "scheduled-end-of-life": "2027-11-01" }],
+      ["alpine", "container.host-alpine.eol-3.24", "3.24", "3.25", { "scheduled-end-of-life": "2028-06-01" }],
       [
         "debian",
         "container.host-debian.end-of-active-support-12",

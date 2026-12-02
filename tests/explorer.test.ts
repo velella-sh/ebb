@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { exploreLifecycle, type ExplorerData } from "../src/explorer.js";
+import { exploreLifecycle, type ExplorerData } from "../tools/site-data/explorer.js";
 
 const data: ExplorerData = {
   dataVersion: "2026.11.11",

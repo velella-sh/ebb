@@ -1,6 +1,6 @@
-import { normalizeVersionInput } from "./check-core.js";
-import { normalizePurl, parsePurl, PurlError, purlIdentity } from "./purl.js";
-import { versContains, VersError } from "./vers.js";
+import { normalizeVersionInput } from "../../src/check-core.js";
+import { normalizePurl, parsePurl, PurlError, purlIdentity } from "../../src/purl.js";
+import { versContains, VersError } from "../../src/vers.js";
 
 export interface ExplorerData {
   dataVersion: string;

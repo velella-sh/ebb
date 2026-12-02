@@ -2588,6 +2588,78 @@
       }
     },
     {
+      "id": "container.host-alpine.eol-3.24",
+      "ecosystem": "container",
+      "purl": "pkg:generic/alpine",
+      "vers": "vers:semver/>=3.24.0|<3.25.0",
+      "event": "scheduled-end-of-life",
+      "title": "Alpine 3.24 main support ends",
+      "summary": "Alpine ends regular 3.24 main repository support on 2028-06-01.",
+      "severity": "low",
+      "deadline": "2028-06-01",
+      "sources": [
+        {
+          "title": "Alpine release branches",
+          "url": "https://alpinelinux.org/releases/",
+          "accessedAt": "2026-12-02"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-02",
+        "reviewedAt": "2026-12-02",
+        "reviewer": "codex-agent",
+        "method": "manual"
+      }
+    },
+    {
+      "id": "container.host-alpine.eol-3.23",
+      "ecosystem": "container",
+      "purl": "pkg:generic/alpine",
+      "vers": "vers:semver/>=3.23.0|<3.24.0",
+      "event": "scheduled-end-of-life",
+      "title": "Alpine 3.23 main support ends",
+      "summary": "Alpine ends regular 3.23 main repository support on 2027-11-01.",
+      "severity": "low",
+      "deadline": "2027-11-01",
+      "sources": [
+        {
+          "title": "Alpine release branches",
+          "url": "https://alpinelinux.org/releases/",
+          "accessedAt": "2026-12-02"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-02",
+        "reviewedAt": "2026-12-02",
+        "reviewer": "codex-agent",
+        "method": "manual"
+      }
+    },
+    {
+      "id": "container.host-alpine.eol-3.22",
+      "ecosystem": "container",
+      "purl": "pkg:generic/alpine",
+      "vers": "vers:semver/>=3.22.0|<3.23.0",
+      "event": "scheduled-end-of-life",
+      "title": "Alpine 3.22 main support ends",
+      "summary": "Alpine ends regular 3.22 main repository support on 2027-05-01.",
+      "severity": "low",
+      "deadline": "2027-05-01",
+      "sources": [
+        {
+          "title": "Alpine release branches",
+          "url": "https://alpinelinux.org/releases/",
+          "accessedAt": "2026-12-02"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-02",
+        "reviewedAt": "2026-12-02",
+        "reviewer": "codex-agent",
+        "method": "manual"
+      }
+    },
+    {
       "id": "container.host-alpine.end-of-support-3.21",
       "ecosystem": "container",
       "purl": "pkg:generic/alpine",
