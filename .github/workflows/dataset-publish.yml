@@ -1,0 +1,79 @@
+name: Mirror the signed lifecycle dataset
+
+# A release created with GITHUB_TOKEN does not start workflows on release events.
+# The data release workflow calls this after GitHub has accepted the signed assets.
+on:
+  workflow_call:
+    inputs:
+      version:
+        type: string
+        required: true
+      dataset:
+        type: string
+        required: true
+    secrets:
+      hf_token:
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    if: github.repository == 'velella-sh/ebb' && (github.ref_type == 'tag' || github.event_name == 'schedule')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+      - name: Verify the published release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          [[ "$VERSION" =~ ^[0-9]{4}\.[0-9]{2}\.[0-9]{2}(\.[1-9][0-9]*)?$ ]]
+          TAG="data-v$VERSION"
+          gh release view "$TAG" --json isDraft,isPrerelease --jq '.isDraft == false and .isPrerelease == false' | grep -Fx true
+          gh release download "$TAG" --dir "$RUNNER_TEMP/dataset" \
+            --pattern "ebb-data-$VERSION.json" --pattern "ebb-data-$VERSION.json.sigstore.json" \
+            --pattern 'rules.*' --pattern 'counts-by-*.csv' --pattern 'predictions.*' \
+            --pattern prediction-table.json --pattern dataset-manifest.json --pattern LICENSE-DATA \
+            --pattern 'DATASET-SHA256SUMS*'
+          cd "$RUNNER_TEMP/dataset"
+          cosign verify-blob \
+            --bundle DATASET-SHA256SUMS.sigstore.json \
+            --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+            --certificate-identity-regexp '^https://github\.com/velella-sh/ebb/\.github/workflows/data-release\.yml@refs/(tags/data-v[0-9]{4}\.[0-9]{2}\.[0-9]{2}(\.[0-9]+)?|heads/main)$' \
+            DATASET-SHA256SUMS
+          sha256sum --check --strict DATASET-SHA256SUMS
+          jq --arg version "$VERSION" -e '.dataVersion == $version' dataset-manifest.json
+      - name: Mirror a versioned snapshot and update the dataset card
+        env:
+          HF_DATASET: ${{ inputs.dataset }}
+          HF_TOKEN: ${{ secrets.hf_token }}
+          VERSION: ${{ inputs.version }}
+        run: bash tools/dataset-mirror.sh
+
+  failure:
+    needs: publish
+    if: always() && needs.publish.result == 'failure'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      VERSION: ${{ inputs.version }}
+    steps:
+      - name: Report the failed mirror
+        run: |
+          title="Lifecycle dataset mirror failed for ${VERSION}"
+          run="https://github.com/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          existing=$(gh issue list --state open --search "in:title \"$title\"" --json number,title --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body "Mirror failed again. Run: $run"
+          else
+            gh issue create --title "$title" --body "The signed GitHub release is available. The Hugging Face mirror failed. Run: $run"
+          fi
