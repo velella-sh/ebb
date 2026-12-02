@@ -9,7 +9,7 @@ import { productsFromRules, productVersionScopeCount, rankProductsForName } from
 import type { ProductRecord } from "./product-name.js";
 import { registeredRuleAlias } from "./purl-alias.js";
 import { normalizePurl, parsePurl, purlIdentity } from "./purl.js";
-import { lifecycleEventPrecedence } from "./registry.js";
+import { deadlineForVersion, lifecycleEventPrecedence } from "./registry.js";
 import type { LifecycleEvent, RegistryV2Rule } from "./registry.js";
 import { confidenceOf } from "./confidence.js";
 import {
@@ -214,8 +214,13 @@ function endOfLifeMonthFromRule(rule: RegistryV2Rule): string | undefined {
   return undefined;
 }
 
-function toCheckMatch(rule: RegistryV2Rule, asOf: string | undefined, matchedVia?: "alias"): CheckMatch {
-  const date = rule.deadline ?? null;
+function toCheckMatch(
+  rule: RegistryV2Rule,
+  version: string,
+  asOf: string | undefined,
+  matchedVia?: "alias",
+): CheckMatch {
+  const date = deadlineForVersion(rule, version) ?? null;
   const endOfLifeMonth = endOfLifeMonthFromRule(rule);
   const match: CheckMatch = {
     ruleId: rule.id,
@@ -287,7 +292,7 @@ export function check(purlOrName: string, version: string, asOf?: string): Check
   const matchingRules = candidates.filter((rule) => ruleMatchesVersion(rule, normalised));
   const extRule = matchingRules.find((rule) => rule.event === "end-of-extended-support");
   const extendedSupportUntil = extRule?.deadline;
-  const matches = orderMatches(matchingRules.map((rule) => toCheckMatch(rule, asOf, matchedVia)));
+  const matches = orderMatches(matchingRules.map((rule) => toCheckMatch(rule, normalised, asOf, matchedVia)));
   let status = statusFromMatches(matches);
   if (extendedSupportUntil) {
     if (asOf !== undefined) {

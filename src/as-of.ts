@@ -14,7 +14,7 @@ import {
 } from "./check-core.js";
 import { type CheckAllItem, type CheckAllResult, checkAllWith } from "./check-all-core.js";
 import { EbbError } from "./errors.js";
-import { isIsoDate, type LifecycleEvent, type RegistryV2Rule } from "./registry.js";
+import { deadlineForVersion, isIsoDate, type LifecycleEvent, type RegistryV2Rule } from "./registry.js";
 import { daysLeft as daysUntil, RESULT_SCHEMA_VERSION } from "./result.js";
 import { type Rule, type RulesForOptions, rulesFor } from "./rules-for-core.js";
 import { type UpcomingOptions, type UpcomingResult, upcoming } from "./upcoming.js";
@@ -119,11 +119,11 @@ export function asOf(date: string, options?: AsOfOptions): AsOfClient {
       if (!versContains(getCompiledVers(rule), normalised)) continue;
 
       const isScheduled = rule.event === "scheduled-end-of-life" || rule.event === "end-of-extended-support";
-      const deadlineReached = isScheduled && rule.deadline !== undefined && rule.deadline <= date;
+      const ruleDate = deadlineForVersion(rule, normalised) ?? null;
+      const deadlineReached = isScheduled && ruleDate !== null && ruleDate <= date;
 
       const event: CheckEvent = deadlineReached ? "end-of-life" : mapLifecycleToCheckEvent(rule.event);
 
-      const ruleDate = rule.deadline ?? null;
       const days = ruleDate === null ? null : daysUntil(ruleDate, date);
 
       const matchItem: CheckMatch = {

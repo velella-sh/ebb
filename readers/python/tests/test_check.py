@@ -27,6 +27,15 @@ class CheckTests(unittest.TestCase):
                 "1.26.0",
             )
 
+    def test_check_uses_matched_release_line_deadline(self):
+        registry = json.loads((VECTORS.parents[1] / "registry" / "container.json").read_text())
+        reader = Reader(registry["rules"])
+        for version, deadline in {"5.6.36": "2021-02-01", "8.0.44": "2026-04-21", "1.0.0": None}.items():
+            with self.subTest(version=version):
+                result = reader.check("pkg:docker/library/mysql", version)
+                self.assertEqual(result.status, "affected")
+                self.assertEqual(result.deadline, deadline)
+
     def test_prediction_includes_bounds_without_changing_coverage(self):
         vector = json.loads((VECTORS / "predictions.json").read_text())[-1]
         reader = Reader(vector["rules"], predictions=vector["predictions"])

@@ -184,11 +184,14 @@ A second, smaller example lives in [`examples/registry.v2.example.json`](https:/
 | `replacements` | no | Machine-readable replacement candidates (purl, version range, name, kind, note). See [Structured replacements](#structured-replacements). |
 | `requires` | no | The lowest runtime versions the replacement works on, such as `{ "node": "18.0.0" }`. Only `node` and `python` are known. A consumer can warn when a project pins an older runtime. |
 | `deadline` | no | The date from the source, as `YYYY-MM-DD`. Omit it when the source gives none. |
+| `x-release-line-deadlines` | no | Vendor dates keyed by major or major.minor line for a grouped rule. Version-specific results use the matched line's date and omit it when there is no evidence for that line. A rule-level `deadline` gives the date by which the whole group has reached the event. |
 | `sources` | yes | At least one authoritative source, each with a `title`, an `https` `url`, and the `accessedAt` day you read it (`YYYY-MM-DD`). The date travels with the rule to every consumer. |
 | `provenance` | yes | Review metadata and audit trail. See [Provenance](#provenance). |
 | `migration` | no | Constraints, ordered steps, and verification commands. Consumers use it to plan the change. Step `targets` are `declaration`, `usages`, or `all`; step ids are unique within the rule. |
 | `usage` | no | Imports, calls, configuration keys, and deprecated symbols that show where a repository depends on the component. See [Symbol-level usage](#symbol-level-usage). |
 | `x-<ecosystem>` | no | Matching hints that consumers read, such as `x-npm.package`, `x-nodejs.major`, `x-python.kind`, or `x-github-actions.supportedFromMajor`. See [Ecosystem hints](#ecosystem-hints). |
+
+A scanner can pass the version or release line it matched as `LifecycleFinding.version`. Forecast uses this field to attach the finding to the corresponding date for grouped rules. Leave it unset when a declaration covers multiple release lines with different dates.
 
 ### Structured replacements
 

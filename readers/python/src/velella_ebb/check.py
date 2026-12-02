@@ -1,5 +1,6 @@
 """Evaluate package lifecycle rules from caller-supplied evidence."""
 
+import re
 from collections import defaultdict
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
@@ -20,12 +21,30 @@ EVENTS = (
 )
 Rule = Mapping[str, Any]
 Status = Literal["affected", "no-match", "unknown", "invalid-version"]
+VERSION_LINE = re.compile(r"^v?(?:0+!)?([0-9]+)(?:\.([0-9]+))?", re.IGNORECASE)
 
 
 def calendar_day(value: str) -> date:
     result = date.fromisoformat(value)
     if result.isoformat() != value:
         raise ValueError(f"expected a UTC calendar day, got {value!r}")
+    return result
+
+
+def _with_release_line_deadline(rule: Rule, version: str) -> Rule:
+    deadlines = rule.get("x-release-line-deadlines")
+    if not isinstance(deadlines, Mapping):
+        return rule
+    result = dict(rule)
+    result.pop("deadline", None)
+    line = VERSION_LINE.match(version.strip())
+    if line:
+        major = line[1].lstrip("0") or "0"
+        minor = (line[2].lstrip("0") or "0") if line[2] is not None else None
+        deadline = deadlines.get(f"{major}.{minor}", deadlines.get(major))
+        if isinstance(deadline, str):
+            calendar_day(deadline)
+            result["deadline"] = deadline
     return result
 
 
@@ -98,7 +117,7 @@ class Reader:
 
         try:
             matched = [
-                rule
+                _with_release_line_deadline(rule, version)
                 for rule in candidates
                 if not rule.get("usage") and vers_contains(rule["vers"], version)
             ]

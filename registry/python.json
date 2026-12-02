@@ -13,28 +13,43 @@
       "severity": "high",
       "replacement": "A supported Python release",
       "deadline": "2025-10-31",
+      "x-release-line-deadlines": {
+        "2.6": "2013-10-29",
+        "2.7": "2020-01-01",
+        "3.0": "2009-06-27",
+        "3.1": "2012-04-09",
+        "3.2": "2016-02-20",
+        "3.3": "2017-09-29",
+        "3.4": "2019-03-18",
+        "3.5": "2020-09-30",
+        "3.6": "2021-12-23",
+        "3.7": "2023-06-27",
+        "3.8": "2024-10-07",
+        "3.9": "2025-10-31"
+      },
       "sources": [
         {
           "title": "Status of Python versions",
           "url": "https://devguide.python.org/versions/",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-03",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://devguide.python.org/versions/",
           "archivedAt": "2026-10-16"
         },
         {
           "title": "PEP 596 — Python 3.9 release schedule",
           "url": "https://peps.python.org/pep-0596/",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-03",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://peps.python.org/pep-0596/",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-14",
-        "reviewedAt": "2026-10-14",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-03",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual"
       },
@@ -2426,18 +2441,33 @@
       "severity": "high",
       "replacement": "A supported Python release",
       "deadline": "2026-10-01",
+      "x-release-line-deadlines": {
+        "2.6": "2013-10-29",
+        "2.7": "2020-01-01",
+        "3.0": "2009-06-27",
+        "3.1": "2012-04-09",
+        "3.2": "2016-02-20",
+        "3.3": "2017-09-29",
+        "3.4": "2019-03-18",
+        "3.5": "2020-09-30",
+        "3.6": "2021-12-23",
+        "3.7": "2023-06-27",
+        "3.8": "2024-10-07",
+        "3.9": "2025-10-31",
+        "3.10": "2026-10-01"
+      },
       "sources": [
         {
           "title": "Status of Python versions",
           "url": "https://devguide.python.org/versions/",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-03",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://devguide.python.org/versions/",
           "archivedAt": "2026-10-16"
         },
         {
           "title": "Python release cycle (machine-readable)",
           "url": "https://peps.python.org/api/release-cycle.json",
-          "accessedAt": "2026-10-17",
+          "accessedAt": "2026-12-03",
           "archiveUrl": "https://web.archive.org/web/20261017000000/https://peps.python.org/api/release-cycle.json",
           "archivedAt": "2026-10-17",
           "pointer": "/3.10/end_of_life"
@@ -2445,17 +2475,18 @@
         {
           "title": "PEP 619 — Python 3.10 release schedule",
           "url": "https://peps.python.org/pep-0619/",
-          "accessedAt": "2026-10-17",
+          "accessedAt": "2026-12-03",
           "archiveUrl": "https://web.archive.org/web/20261017000000/https://peps.python.org/pep-0619/",
           "archivedAt": "2026-10-17"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-17",
-        "reviewedAt": "2026-10-17",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-03",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "imported",
         "importer": "python-release-cycle"

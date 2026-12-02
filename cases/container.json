@@ -117,6 +117,11 @@
     },
     {
       "purl": "pkg:docker/library/node",
+      "version": "12.0.0",
+      "rules": ["container.node.eol-21-and-older"]
+    },
+    {
+      "purl": "pkg:docker/library/node",
       "version": "22.0.0",
       "rules": ["container.node.eol-22-and-older"]
     },
@@ -137,6 +142,11 @@
     },
     {
       "purl": "pkg:docker/library/mysql",
+      "version": "5.6.36",
+      "rules": ["container.mysql.eol-8.0-and-older"]
+    },
+    {
+      "purl": "pkg:docker/library/mysql",
       "version": "8.1.0",
       "rules": []
     },
@@ -153,6 +163,11 @@
     {
       "purl": "pkg:docker/library/golang",
       "version": "1.0.0",
+      "rules": ["container.golang.eol-1.25-and-older"]
+    },
+    {
+      "purl": "pkg:docker/library/golang",
+      "version": "1.21.6",
       "rules": ["container.golang.eol-1.25-and-older"]
     },
     {
@@ -199,6 +214,16 @@
       "purl": "pkg:docker/library/debian",
       "version": "13.0.0",
       "rules": []
+    },
+    {
+      "purl": "pkg:docker/library/alpine",
+      "version": "3.14.0",
+      "rules": ["container.alpine.eol-3.20-and-older"]
+    },
+    {
+      "purl": "pkg:docker/library/alpine",
+      "version": "3.19.0",
+      "rules": ["container.alpine.eol-3.20-and-older"]
     },
     {
       "purl": "pkg:docker/library/alpine",

@@ -182,6 +182,18 @@ export function isIsoDate(value: unknown): value is string {
   return Number.isFinite(day.getTime()) && day.toISOString().slice(0, 10) === value;
 }
 
+/** Deadline for a version already matched by this rule. Grouped rules leave unverified lines undated. */
+export function deadlineForVersion(rule: RegistryV2Rule, version: string): string | undefined {
+  const deadlines = rule["x-release-line-deadlines"];
+  if (!deadlines) return rule.deadline;
+  const line = /^v?(?:0+!)?(\d+)(?:\.(\d+))?/i.exec(version.trim());
+  if (!line) return undefined;
+  const major = String(Number(line[1]));
+  const minor = line[2] === undefined ? undefined : deadlines[`${major}.${Number(line[2])}`];
+  const date = minor ?? deadlines[major];
+  return isIsoDate(date) ? date : undefined;
+}
+
 function dayNumber(date: string): number {
   return Date.parse(`${date}T00:00:00Z`) / 86_400_000;
 }
@@ -243,6 +255,17 @@ function descriptionIssues(rule: UnknownRecord, problem: Problem): void {
 /** The deadline, and the announced date a scheduled end of life needs (decision 0010). */
 function deadlineIssues(rule: UnknownRecord, problem: Problem): void {
   if (rule.deadline !== undefined && !isIsoDate(rule.deadline)) problem("deadline must be a valid date (YYYY-MM-DD)");
+  const lines = rule["x-release-line-deadlines"];
+  if (isRecord(lines)) {
+    if (
+      Object.keys(lines).length === 0 ||
+      Object.entries(lines).some(
+        ([line, date]) => !/^(?:0|[1-9]\d*)(?:\.(?:0|[1-9]\d*))?$/.test(line) || !isIsoDate(date),
+      )
+    ) {
+      problem("x-release-line-deadlines must map major or major.minor release lines to calendar dates");
+    }
+  }
   if (rule.event === "end-of-active-support" && rule.deadline === undefined) {
     problem("an end-of-active-support rule needs the announced date as its deadline");
   }

@@ -7,6 +7,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/url"
+	"regexp"
 	"slices"
 	"strings"
 	"time"
@@ -47,6 +48,36 @@ type Rule struct {
 	Confidence     string     `json:"confidence,omitempty"`
 	ConfidenceNote string     `json:"confidenceNote,omitempty"`
 	Sources        []Evidence `json:"sources"`
+	lineDeadlines  map[string]string
+}
+
+var versionLine = regexp.MustCompile(`(?i)^v?(?:0+!)?([0-9]+)(?:\.([0-9]+))?`)
+
+func (r Rule) deadlineForVersion(version string) string {
+	if r.lineDeadlines == nil {
+		return r.Deadline
+	}
+	line := versionLine.FindStringSubmatch(version)
+	if line == nil {
+		return ""
+	}
+	major := strings.TrimLeft(line[1], "0")
+	if major == "" {
+		major = "0"
+	}
+	if line[2] != "" {
+		minor := strings.TrimLeft(line[2], "0")
+		if minor == "" {
+			minor = "0"
+		}
+		if date := r.lineDeadlines[major+"."+minor]; calendarDay(date) {
+			return date
+		}
+	}
+	if date := r.lineDeadlines[major]; calendarDay(date) {
+		return date
+	}
+	return ""
 }
 
 // Result preserves the matching events and separate optional planning estimates.
@@ -157,6 +188,7 @@ func (c *Checker) Check(purl, version string) (Result, error) {
 		}
 		if matched {
 			rule.Sources = slices.Clone(rule.Sources)
+			rule.Deadline = rule.deadlineForVersion(version)
 			out.Matches = append(out.Matches, rule)
 			datedEnd = datedEnd || (rule.Deadline != "" && (rule.Event == "end-of-life" || rule.Event == "scheduled-end-of-life"))
 		}
@@ -205,7 +237,8 @@ func (c *Checker) addRegistry(registry *Registry) error {
 	for _, raw := range registry.Rules {
 		var record struct {
 			Rule
-			Usage []struct{ Kind string } `json:"usage"`
+			LineDeadlines map[string]string       `json:"x-release-line-deadlines"`
+			Usage         []struct{ Kind string } `json:"usage"`
 		}
 		if err := json.Unmarshal(raw, &record); err != nil {
 			return fmt.Errorf("decode Ebb rule: %w", err)
@@ -230,6 +263,7 @@ func (c *Checker) addRegistry(registry *Registry) error {
 		if err := validateRule(record.Rule); err != nil {
 			return fmt.Errorf("rule %q: %w", record.ID, err)
 		}
+		record.Rule.lineDeadlines = record.LineDeadlines
 		c.rules[identity] = append(c.rules[identity], record.Rule)
 	}
 	return nil

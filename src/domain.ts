@@ -164,6 +164,8 @@ export interface LifecycleFinding {
   summary: string;
   severity: Severity;
   location: { path: string; line?: number };
+  /** Matched version or release line, when the scanner can identify it unambiguously. */
+  version?: string;
   deadline?: string;
   sources: EvidenceSource[];
 }

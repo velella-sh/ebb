@@ -25,6 +25,20 @@ func openRegistry(t *testing.T, path string) *Registry {
 	return registry
 }
 
+func TestCheckUsesMatchedReleaseLineDeadline(t *testing.T) {
+	registry := openRegistry(t, "../../registry/container.json")
+	checker, err := NewChecker(WithRegistry(registry))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for version, date := range map[string]string{"1.21.6": "2024-08-13", "1.25.0": "2026-08-19", "1.0.0": ""} {
+		result, err := checker.Check("pkg:docker/library/golang", version)
+		if err != nil || len(result.Matches) != 1 || result.Matches[0].Deadline != date {
+			t.Errorf("Check %s = %+v, %v; want a match with deadline %q", version, result, err, date)
+		}
+	}
+}
+
 func TestCheckCoverageAndEvidence(t *testing.T) {
 	registry := openRegistry(t, "../../registry/go.json")
 	for _, tc := range []struct {

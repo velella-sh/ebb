@@ -7,7 +7,7 @@ import { normalizeProductKey, productNameQuery, productsFromRules, rankProductsF
 import type { ProductRecord } from "./product-name.js";
 import { required } from "./required.js";
 import { validateRegistryV2 } from "./registry.js";
-import { lifecycleEventPrecedence } from "./registry.js";
+import { deadlineForVersion, lifecycleEventPrecedence } from "./registry.js";
 import type { LifecycleEvent, RegistryV2Rule } from "./registry.js";
 import { compileRulesVers, getCompiledVers } from "./vers/compile.js";
 import { versContains } from "./vers.js";
@@ -157,7 +157,8 @@ const deadlineOrder = (left: LookupFinding, right: LookupFinding): number =>
   (left.deadline ?? "").localeCompare(right.deadline ?? "") ||
   left.ruleId.localeCompare(right.ruleId);
 
-function toFinding(rule: RegistryV2Rule): LookupFinding {
+function toFinding(rule: RegistryV2Rule, version?: string): LookupFinding {
+  const deadline = version === undefined ? rule.deadline : deadlineForVersion(rule, version);
   return {
     ruleId: rule.id,
     ecosystem: rule.ecosystem,
@@ -165,7 +166,7 @@ function toFinding(rule: RegistryV2Rule): LookupFinding {
     severity: rule.severity,
     title: rule.title,
     summary: rule.summary,
-    ...(rule.deadline === undefined ? {} : { deadline: rule.deadline }),
+    ...(deadline === undefined ? {} : { deadline }),
     ...(rule.replacement === undefined ? {} : { replacement: rule.replacement }),
     affectedVersions: rule.vers,
     sources: rule.sources,
@@ -184,7 +185,7 @@ export async function lookupProduct(name: string, version?: string): Promise<Loo
   const findings = product.rules
     .filter(isProductRule)
     .filter((rule) => version === undefined || matchesVersion(rule, version))
-    .map(toFinding)
+    .map((rule) => toFinding(rule, version))
     .sort(deadlineOrder);
   const primary = lifecycleEventPrecedence
     .map((event) => findings.find((finding) => finding.event === event))
