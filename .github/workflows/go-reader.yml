@@ -1,0 +1,61 @@
+name: Go reader
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/go-reader.yml"
+      - "readers/go/**"
+      - "conformance/**"
+      - "src/**"
+      - "registry/**"
+      - "schemas/**"
+      - "examples/**"
+      - "tests/purl/fixtures/**"
+      - "tests/vers/fixtures/**"
+      - "docs/readers.md"
+      - "package*.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Go ${{ matrix.go }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        go: ["1.26.x", "1.27.x"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: ${{ matrix.go }}
+          check-latest: true
+          cache-dependency-path: readers/go/go.sum
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+      - name: Test, vet and scan the Go module
+        working-directory: readers/go
+        run: |
+          go test ./...
+          go vet ./...
+          GOBIN="$RUNNER_TEMP" go install golang.org/x/vuln/cmd/govulncheck@v1.10.0
+          "$RUNNER_TEMP/govulncheck" ./...
+          go build -o "$RUNNER_TEMP/ebb-go-conformance" ./cmd/ebb-conformance
+      - run: npm ci
+      - run: npm run build --silent
+      - name: Run shared consumer conformance vectors
+        run: |
+          adapter="$RUNNER_TEMP/ebb-go-conformance"
+          capabilities=$("$adapter" -capabilities)
+          schemes=$(jq -er '.schemes | join(",")' <<<"$capabilities")
+          profiles=$(jq -er '.profiles | join(",")' <<<"$capabilities")
+          node dist/src/bin.js conformance consumer \
+            --schemes "$schemes" --profiles "$profiles" \
+            --report "$RUNNER_TEMP/go-conformance.json" -- "$adapter"
