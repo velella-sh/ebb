@@ -842,6 +842,80 @@
           }
         ]
       }
+    },
+    {
+      "id": "go.api.io-ioutil.deprecated",
+      "ecosystem": "go",
+      "purl": "pkg:generic/golang",
+      "vers": "vers:golang/>=1.16.0",
+      "event": "deprecated",
+      "title": "The io/ioutil package is deprecated",
+      "summary": "Go 1.16 deprecated io/ioutil. The package remains available, and Go lists replacement exports in io and os.",
+      "severity": "medium",
+      "replacement": "Use the corresponding io or os function listed in the Go 1.16 release notes.",
+      "sources": [
+        {
+          "title": "Go 1.16 release notes: Deprecation of io/ioutil",
+          "url": "https://go.dev/doc/go1.16#ioutil",
+          "accessedAt": "2026-12-02"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-02",
+        "reviewedAt": "2026-12-02",
+        "reviewer": "codex-agent",
+        "method": "manual"
+      },
+      "usage": [
+        {
+          "kind": "import",
+          "language": "go",
+          "module": "io/ioutil"
+        }
+      ],
+      "x-usage": {
+        "scope": "source"
+      }
+    },
+    {
+      "id": "go.godebug.asynctimerchan.removed",
+      "ecosystem": "go",
+      "purl": "pkg:generic/golang",
+      "vers": "vers:golang/>=1.27.0",
+      "event": "removed",
+      "title": "The asynctimerchan GODEBUG setting is removed",
+      "summary": "Go 1.27 removed asynctimerchan. Timer channels created by package time now always use synchronous behavior.",
+      "severity": "high",
+      "replacement": "Remove the setting and verify timer code with synchronous timer channels.",
+      "sources": [
+        {
+          "title": "Go 1.27 release notes: Runtime",
+          "url": "https://go.dev/doc/go1.27#runtime",
+          "accessedAt": "2026-12-02"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-02",
+        "reviewedAt": "2026-12-02",
+        "reviewer": "codex-agent",
+        "method": "manual"
+      },
+      "usage": [
+        {
+          "kind": "config-key",
+          "language": "go",
+          "key": "asynctimerchan"
+        },
+        {
+          "kind": "config-key",
+          "language": "go",
+          "key": "GODEBUG",
+          "valueIncludes": "asynctimerchan="
+        }
+      ],
+      "x-usage": {
+        "scope": "source"
+      }
     }
   ]
 }

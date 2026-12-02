@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
 
 import type { ReleaseLogEntry } from "../../src/data-release-log.js";
-import type { RegistryV2Rule } from "../../src/registry.js";
+import { isComponentRule, type RegistryV2Rule } from "../../src/registry.js";
 import { comparisonPages, supportRules } from "./comparisons.js";
 import type { ComponentRecord } from "./components.js";
 import type { ExplorerData } from "./explorer.js";
@@ -262,16 +262,19 @@ export async function writeSitePages(options: {
   const releases = siteReleaseRecords(options.releaseLog ?? [], version, rules);
   const explorer: ExplorerData = {
     dataVersion: version,
-    rules: rulePages.map(({ id, slug, purl, vers, status, deadline, claims }) => ({
-      id,
-      slug,
-      purl,
-      vers,
-      event: status,
-      deadline,
-      source: claims.status[0]?.url ?? "",
-      versionRule: rulesById.get(id)?.usage?.some((matcher) => matcher.kind !== "symbol") ?? true,
-    })),
+    rules: rulePages.map(({ id, slug, purl, vers, status, deadline, claims }) => {
+      const rule = rulesById.get(id);
+      return {
+        id,
+        slug,
+        purl,
+        vers,
+        event: status,
+        deadline,
+        source: claims.status[0]?.url ?? "",
+        versionRule: rule === undefined || isComponentRule(rule),
+      };
+    }),
   };
 
   await mkdir(out, { recursive: true });

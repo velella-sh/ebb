@@ -19,6 +19,7 @@ import { registeredRuleAlias } from "./purl-alias.js";
 import { normalizePurl, parsePurl, purlIdentity } from "./purl.js";
 import {
   deadlineForVersion,
+  isComponentRule,
   lifecycleEventPrecedence,
   type LifecycleEvent,
   type RegistryV2,
@@ -61,9 +62,6 @@ export interface EbbInstance {
   /** Returns lifecycle rules that apply to a component. */
   rulesFor(purl: string, options?: RulesForOptions): Rule[];
 }
-
-const isVersionRule = (rule: RegistryV2Rule): boolean =>
-  rule.usage === undefined || rule.usage.some((matcher) => matcher.kind !== "symbol");
 
 const checkEventByLifecycle: Record<LifecycleEvent, CheckMatch["event"]> = {
   deprecated: "deprecated",
@@ -123,7 +121,7 @@ export function createEbb(options: CreateEbbOptions): EbbInstance {
       if (fullBucket) fullBucket.push(rule);
       else fullIndex.set(identity, [rule]);
 
-      if (isVersionRule(rule)) {
+      if (isComponentRule(rule)) {
         const verBucket = versionIndex.get(identity);
         if (verBucket) verBucket.push(rule);
         else versionIndex.set(identity, [rule]);

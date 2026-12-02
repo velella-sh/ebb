@@ -60,7 +60,19 @@ export interface ImportUsageMatcher {
 
 export interface CallUsageMatcher {
   kind: "call";
-  language: "javascript" | "typescript" | "python" | "go" | "rust" | "csharp" | "ruby" | "php" | "swift" | "dart";
+  language:
+    | "javascript"
+    | "typescript"
+    | "python"
+    | "go"
+    | "java"
+    | "kotlin"
+    | "rust"
+    | "csharp"
+    | "ruby"
+    | "php"
+    | "swift"
+    | "dart";
   module: string;
   targets: string[];
 }

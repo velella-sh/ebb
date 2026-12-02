@@ -62,6 +62,10 @@ type Wire = ${wireType};
 type Evidence = Wire["sources"][number];
 type Usage = NonNullable<Wire["usage"]>[number];
 type ConfigKey = Extract<Usage, { kind: "config-key" }>;
+type Call = Extract<Usage, { kind: "call" }>;
+type V2CallApiView = Omit<Call, "language"> & {
+  language: Call["language"] | "java" | "kotlin";
+};
 type ConfigKeyApiView = Omit<ConfigKey, "language"> & {
   language: ConfigKey["language"] | "rust" | "csharp" | "java" | "kotlin" | "ruby" | "php" | "swift" | "dart";
 };
@@ -71,7 +75,7 @@ type ConfigKeyApiView = Omit<ConfigKey, "language"> & {
 type WireApiView = Omit<Wire, "sources" | "sourceStatus" | "usage"> & {
   sources: (Omit<Evidence, "accessedAt"> & Partial<Pick<Evidence, "accessedAt">>)[];
   sourceStatus?: string;
-  usage?: (Exclude<Usage, ConfigKey> | ConfigKeyApiView)[];
+  usage?: (Exclude<Usage, ConfigKey | Call> | ConfigKeyApiView | V2CallApiView)[];
 };
 type LegacyRename = Pick<RegistryV2Rule, "renamedFrom">;
 type Public = Omit<RegistryV2Rule, keyof LegacyRename>;

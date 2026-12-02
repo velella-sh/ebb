@@ -1445,6 +1445,64 @@ export const rules: readonly RegistryV2Rule[] = [
     ],
     provenance: { observedAt: "2026-12-02", reviewedAt: "2026-12-02", reviewer: "codex-agent", method: "manual" },
   },
+  {
+    id: "dotnet.api.binaryformatter.deprecated",
+    ecosystem: "dotnet",
+    purl: "pkg:generic/dotnet",
+    vers: "vers:semver/>=5.0.0|<9.0.0",
+    event: "deprecated",
+    title: "BinaryFormatter serialization methods are obsolete",
+    summary:
+      ".NET 5 marked BinaryFormatter.Serialize and BinaryFormatter.Deserialize obsolete under SYSLIB0011. Later releases tightened enforcement before .NET 9 removed the implementation.",
+    severity: "medium",
+    replacement: "Migrate to an appropriate serializer, such as System.Text.Json.",
+    sources: [
+      {
+        title: "BinaryFormatter serialization methods are obsolete and prohibited in ASP.NET apps",
+        url: "https://learn.microsoft.com/en-us/dotnet/core/compatibility/core-libraries/5.0/binaryformatter-serialization-obsolete",
+        accessedAt: "2026-12-02",
+      },
+    ],
+    provenance: { observedAt: "2026-12-02", reviewedAt: "2026-12-02", reviewer: "codex-agent", method: "manual" },
+    usage: [
+      {
+        kind: "call",
+        language: "csharp",
+        module: "System.Runtime.Serialization.Formatters.Binary",
+        targets: ["BinaryFormatter.Serialize", "BinaryFormatter.Deserialize"],
+      },
+    ],
+    "x-usage": { scope: "source" },
+  },
+  {
+    id: "dotnet.api.binaryformatter.removed",
+    ecosystem: "dotnet",
+    purl: "pkg:generic/dotnet",
+    vers: "vers:semver/>=9.0.0",
+    event: "removed",
+    title: "The in-box BinaryFormatter implementation is removed",
+    summary:
+      "Starting in .NET 9, the in-box BinaryFormatter implementation always throws PlatformNotSupportedException on use. The API remains callable but the implementation was removed.",
+    severity: "high",
+    replacement: "Migrate to an appropriate serializer, such as System.Text.Json.",
+    sources: [
+      {
+        title: "In-box BinaryFormatter implementation removed and always throws",
+        url: "https://learn.microsoft.com/en-us/dotnet/core/compatibility/serialization/9.0/binaryformatter-removal",
+        accessedAt: "2026-12-02",
+      },
+    ],
+    provenance: { observedAt: "2026-12-02", reviewedAt: "2026-12-02", reviewer: "codex-agent", method: "manual" },
+    usage: [
+      {
+        kind: "call",
+        language: "csharp",
+        module: "System.Runtime.Serialization.Formatters.Binary",
+        targets: ["BinaryFormatter.Serialize", "BinaryFormatter.Deserialize"],
+      },
+    ],
+    "x-usage": { scope: "source" },
+  },
 ] as const;
 
 export const data: RegistryV2 = {

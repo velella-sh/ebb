@@ -69,8 +69,8 @@ export function isMigrationGuidance(value: unknown): value is MigrationGuidance 
 const SYMBOL_FIELDS = new Set(["kind", "language", "module", "symbol", "shape", "option", "argument", "replacement"]);
 const SYMBOL_PATH = /^[A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)*$/;
 
-/** Languages the source-usage scanner reads a plain import or require statement for. */
-const IMPORT_LANGUAGES = new Set([
+/** Languages accepted by import and call matchers. */
+const MODULE_LANGUAGES = new Set([
   "javascript",
   "typescript",
   "python",
@@ -85,30 +85,16 @@ const IMPORT_LANGUAGES = new Set([
   "dart",
 ]);
 
-/** Languages the source-usage scanner reads a call site for; Java and Kotlin bind only through imports. */
-const CALL_LANGUAGES = new Set([
-  "javascript",
-  "typescript",
-  "python",
-  "go",
-  "rust",
-  "csharp",
-  "ruby",
-  "php",
-  "swift",
-  "dart",
-]);
-
 /** Languages the symbol matcher, which reads one expression path, supports. */
 const SYMBOL_LANGUAGES = new Set(["javascript", "typescript", "python"]);
 
 function isImportMatcher(value: Record<string, unknown>): boolean {
-  return IMPORT_LANGUAGES.has(value.language as string) && isNonEmptyString(value.module);
+  return MODULE_LANGUAGES.has(value.language as string) && isNonEmptyString(value.module);
 }
 
 function isCallMatcher(value: Record<string, unknown>): boolean {
   return (
-    CALL_LANGUAGES.has(value.language as string) &&
+    MODULE_LANGUAGES.has(value.language as string) &&
     isNonEmptyString(value.module) &&
     Array.isArray(value.targets) &&
     value.targets.length > 0 &&

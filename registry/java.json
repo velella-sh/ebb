@@ -1328,6 +1328,45 @@
         "reviewer": "codex-agent",
         "method": "manual"
       }
+    },
+    {
+      "id": "java.api.nashorn.removed",
+      "ecosystem": "java",
+      "purl": "pkg:generic/java",
+      "vers": "vers:semver/>=15.0.0",
+      "event": "removed",
+      "title": "Bundled Nashorn scripting is removed",
+      "summary": "JDK 15 removed its bundled Nashorn JavaScript engine, including the jdk.nashorn.api.scripting package.",
+      "severity": "high",
+      "replacement": "Choose a maintained scripting engine and migrate calls to its API.",
+      "sources": [
+        {
+          "title": "JEP 372: Remove the Nashorn JavaScript Engine",
+          "url": "https://openjdk.org/jeps/372",
+          "accessedAt": "2026-12-02"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-02",
+        "reviewedAt": "2026-12-02",
+        "reviewer": "codex-agent",
+        "method": "manual"
+      },
+      "usage": [
+        {
+          "kind": "import",
+          "language": "java",
+          "module": "jdk.nashorn.api.scripting.NashornScriptEngineFactory"
+        },
+        {
+          "kind": "import",
+          "language": "kotlin",
+          "module": "jdk.nashorn.api.scripting.NashornScriptEngineFactory"
+        }
+      ],
+      "x-usage": {
+        "scope": "source"
+      }
     }
   ]
 }
