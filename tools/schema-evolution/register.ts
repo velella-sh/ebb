@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { Ajv2020 } from "ajv/dist/2020.js";
+import { Ajv2020, type ValidateFunction } from "ajv/dist/2020.js";
 import { compareStrictSemver } from "../../src/vers/semver.js";
 import { git } from "./baseline.js";
 
@@ -19,11 +19,12 @@ interface Register {
 }
 
 const registerPath = "schemas/deprecations.json";
-const validate = new Ajv2020({ allErrors: true }).compile<Register>(
-  JSON.parse(readFileSync(new URL("../../../schemas/deprecations.v1.schema.json", import.meta.url), "utf8")),
-);
+let validator: ValidateFunction<Register> | undefined;
 
 export function parseRegister(value: unknown): Register {
+  const validate = (validator ??= new Ajv2020({ allErrors: true }).compile<Register>(
+    JSON.parse(readFileSync(new URL("../../../schemas/deprecations.v1.schema.json", import.meta.url), "utf8")),
+  ));
   if (!validate(value)) throw new Error(`Invalid schema deprecation register: ${JSON.stringify(validate.errors)}`);
   const seen = new Set<string>();
   for (const entry of value.entries) {

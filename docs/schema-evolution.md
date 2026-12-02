@@ -59,3 +59,5 @@ The gate requires an exact file and JSON Pointer match, the same entry in the ea
 ## Freeze a published schema
 
 The register’s `frozen` list accepts individual file paths or complete directories under `schemas/lifecycle/`. Add `schemas/lifecycle/1.0/` when the specification reaches `1.0.0` final. Once it is frozen on the base branch, CI rejects changes to the directory’s schema bytes and filenames, and rejects removing the freeze from the register. A release tag with a frozen entry also protects that scope in the local check.
+
+GitHub can retain a passing check from an earlier base if the branch rules allow an out-of-date pull request to merge. When the final 1.0 freeze lands, update and recheck any open pull request that changes the frozen schemas before merging it.
