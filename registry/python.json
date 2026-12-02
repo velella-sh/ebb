@@ -5477,6 +5477,30 @@
       }
     },
     {
+      "id": "python.package.django.end-of-active-support-5.2",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/django",
+      "vers": "vers:pypi/>=5.2|<5.3.dev0",
+      "event": "end-of-active-support",
+      "title": "Django 5.2 LTS mainstream support ended",
+      "summary": "Mainstream support for Django 5.2 LTS ended on December 3, 2025. Extended support still covers security fixes and data-loss bugs through April 2028.",
+      "severity": "medium",
+      "deadline": "2025-12-03",
+      "sources": [
+        {
+          "title": "Django supported versions",
+          "url": "https://www.djangoproject.com/download/#supported-versions",
+          "accessedAt": "2026-12-02"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-02",
+        "reviewedAt": "2026-12-02",
+        "reviewer": "codex-agent",
+        "method": "manual"
+      }
+    },
+    {
       "id": "python.package.django.end-of-active-support-6.0",
       "ecosystem": "python",
       "purl": "pkg:pypi/django",
