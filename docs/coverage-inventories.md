@@ -53,6 +53,25 @@ The first OS batch uses existing host PURLs and `semver` normalization in the `c
 
 The candidate checks use the installed npm tarball and generated static API. The [release verification issue](https://github.com/velella-sh/ebb/issues/1023) tracks verification after publication.
 
+
+## Frameworks
+
+Reviewed **2026-12-02 UTC** against the [documented runtime support table](https://velella.sh/ebb/api/v1/compat/runtime-support.json) published for [#831](https://github.com/velella-sh/ebb/issues/831). The ranks prioritize exact, uncovered support boundaries for widely used frameworks already in that table. Compatibility rows record which runtime versions a framework release works with. Lifecycle rules record when the framework team ends a support phase.
+
+| Rank | Framework identity and runtime coverage | Lifecycle coverage and remaining gaps |
+| --- | --- | --- |
+| 1 | `pkg:composer/laravel/framework` · documented PHP requirements for 10–13 · [Packagist](https://packagist.org/packages/laravel/framework) | Laravel 10 and 11 already have end-of-support rules. This batch adds the day-precision 12 bug-fix and 12–13 security boundaries in the [Laravel support policy](https://laravel.com/docs/13.x/releases#support-policy). The 13 bug-fix endpoint is published only as Q3 2027. |
+| 2 | `pkg:npm/%40angular/core` · documented Node.js ranges for 15–22 | Rules cover 19 and earlier and carry scheduled dates for 20–22. The [Angular schedule](https://angular.dev/reference/releases#actively-supported-versions) publishes future 21 and 22 LTS dates by month. It lists a day for 20's LTS end while still displaying LTS status, so review the phase when the project updates the status. |
+| 3 | `pkg:pypi/django` · documented Python ranges for 4.2 and 5.0–6.1 | Rules cover ended releases through 5.1 and the 6.0 mainstream endpoint. The [Django schedule](https://www.djangoproject.com/download/#supported-versions) publishes the 5.2 mainstream endpoint and the extended 5.2 and 6.0 endpoints at month precision. [#1129](https://github.com/velella-sh/ebb/issues/1129) tracks the 5.2 mainstream rule. |
+| 4 | `pkg:gem/rails` · documented Ruby ranges for 7.0–8.1 | Rails 7.2 has an end-of-life rule, and 8.0 has a scheduled rule citing the [Rails support announcement](https://rubyonrails.org/2025/10/29/new-rails-releases-and-end-of-support-announcement). [#1137](https://github.com/velella-sh/ebb/issues/1137) tracks the 8.0 and 8.1 phase changes, including the 8.0 security cutoff reaffirmed in the [November 2026 release notice](https://rubyonrails.org/2026/11/4/Rails-8.0.5.2-and-8.1.4.1-have-been-released). |
+| 5 | `pkg:composer/symfony/symfony` · documented PHP requirements for 6.4 and 7.0–8.2 | No bundle-wide Symfony lifecycle rules. Symfony 7.3's [end of support](https://symfony.com/releases/7.3) and Symfony 7.4's [bug-fix and security cutoffs](https://symfony.com/releases/7.4) are published by month. |
+
+### First framework batch
+
+The lifecycle API matches the published `laravel/framework` 12.0.0 against the end of bug-fix support on 2026-08-13 and the announced end of security fixes on 2027-02-24. Version 13.0.0 falls outside 12.x and has its own security endpoint of 2028-03-17. Version 11.0.0 retains its original 2026-03-12 endpoint. The [compatibility table](https://velella.sh/ebb/api/v1/compat/runtime-support.json) independently describes PHP 8.2–8.5 for Laravel 12 and PHP 8.3–8.5 for 13.
+
+The [Laravel API document](https://velella.sh/ebb/api/v1/composer/laravel/framework.json) includes the reviewed ranges after Pages deploys. Installed package checks use a tarball from this checkout ahead of a public npm release.
+
 ## Official base images
 
 Reviewed **2026-12-02 UTC** against the [pinned Docker Official Images library](https://github.com/docker-library/official-images/tree/c788a3606c4d0231711ae26d9e6de137e60d1002/library). The snapshot contains 870 verified tag and public OS release mappings across ten images. The table covers all 19 library entries tracked in that snapshot. Each image name below has the identity `pkg:docker/library/<name>`. Apply the distribution's lifecycle rules to the `pkg:generic/<distribution>` returned by `baseImageOf`, independently of the application's own support policy.

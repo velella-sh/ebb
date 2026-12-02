@@ -101,6 +101,11 @@ The [official base-image inventory](/coverage-inventories/#official-base-images)
 
 The first PyPI batch covers the end of support for urllib3 1.26 and the end of mainstream support for Django 6.0. The [PyPI coverage inventory](/coverage-inventories/#pypi-packages) records the source evidence, tested versions, and remaining gaps.
 
+
+## Framework coverage
+
+The [framework inventory](/coverage-inventories/#frameworks) records runtime compatibility and framework support phases for five framework packages. The first batch adds Laravel 12's bug-fix cutoff and the scheduled security endpoints for Laravel 12 and 13.
+
 ## Official Actions
 
 Ebb records which major versions of official GitHub Actions run on a Node.js runtime GitHub has removed from Actions runners.
