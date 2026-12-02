@@ -2,9 +2,10 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { isDeepStrictEqual } from "node:util";
+import { compareStrictSemver, isValidStrictSemver } from "../../src/vers/semver.js";
 import { git, readCommittedSchemas, readReleaseBaseline, readWorkingSchemas } from "./baseline.js";
 import { type Catalog, type Change, compareCatalogs } from "./diff.js";
-import { compareVersions, readRegister } from "./register.js";
+import { readRegister } from "./register.js";
 
 function schemaLocation(change: Change) {
   return `${JSON.stringify(change.file)}#${change.pointer}`;
@@ -12,8 +13,8 @@ function schemaLocation(change: Change) {
 
 function readVersion(text: string): string {
   const { version } = JSON.parse(text) as { version?: unknown };
-  if (typeof version !== "string" || !/^(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)$/u.test(version)) {
-    throw new Error("Schema evolution needs a stable package version in package.json.");
+  if (typeof version !== "string" || !isValidStrictSemver(version)) {
+    throw new Error("Schema evolution needs a semantic package version in package.json.");
   }
   return version;
 }
@@ -35,7 +36,7 @@ function main() {
       return `Announce a deprecation for ${schemaLocation(change)} with its replacement and earliest removal version.`;
     }
     const tag = `v${entry.announcedIn}`;
-    if (!release.tags.includes(tag) || compareVersions(entry.announcedIn, version) >= 0) {
+    if (!release.tags.includes(tag) || compareStrictSemver(entry.announcedIn, version) >= 0) {
       return `The deprecation must be in an earlier stable release (${tag}).`;
     }
     const commit = git(workspace, "rev-parse", `${tag}^{commit}`).trim();
@@ -47,7 +48,7 @@ function main() {
     if (!published.entries.some((item) => isDeepStrictEqual(item, entry))) {
       return `The matching deprecation entry was not published unchanged in ${tag}.`;
     }
-    if (compareVersions(version, entry.removeIn) < 0) return `Earliest announced removal is ${entry.removeIn}.`;
+    if (compareStrictSemver(version, entry.removeIn) < 0) return `Earliest announced removal is ${entry.removeIn}.`;
   }
 
   let blocking = 0;

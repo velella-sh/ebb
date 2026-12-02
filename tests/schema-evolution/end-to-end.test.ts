@@ -61,7 +61,7 @@ test("permits an exact published deprecation only from its earliest removal vers
   repo.write(file, before);
   repo.tag("1.1.0");
   repo.write(file, after);
-  repo.write("package.json", { version: "1.10.0" });
+  repo.write("package.json", { version: "2.0.0-rc.1" });
   result = run(repo.path);
   assert.equal(result.status, 1);
   assert.match(result.stdout, /Earliest announced removal is 2.0.0/u);
