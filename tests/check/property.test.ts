@@ -4,7 +4,7 @@ import { check, orderMatches, resolveCandidateRules, type CheckResult } from "..
 import { BUNDLED_ECOSYSTEMS } from "../../src/data-bundle.js";
 import { getActiveDataSync } from "../../src/data-source.js";
 import { PurlError } from "../../src/purl.js";
-import { validateRegistryV2, type RegistryV2Rule } from "../../src/registry.js";
+import { isComponentRule, validateRegistryV2, type RegistryV2Rule } from "../../src/registry.js";
 import { parseVersLenient, VersError, versContains } from "../../src/vers.js";
 
 /** Fixed calendar day so daysLeft stays clock-free in tests. */
@@ -289,7 +289,7 @@ function activeVersionRules(): RegistryV2Rule[] {
   for (const ecosystem of BUNDLED_ECOSYSTEMS) {
     rules.push(...validateRegistryV2(data.readSync(`registry/${ecosystem}.json`)).rules);
   }
-  return rules.filter((rule) => rule.usage === undefined || rule.usage.some((matcher) => matcher.kind !== "symbol"));
+  return rules.filter(isComponentRule);
 }
 
 /** Nearby spellings of a constraint version so we can find both sides of a bounded range. */

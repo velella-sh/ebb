@@ -3,7 +3,9 @@ import { test } from "node:test";
 import { asOf } from "../../src/as-of.js";
 import { check, type CheckStatus } from "../../src/check.js";
 import { LookupError, lookupProduct } from "../../src/lookup.js";
-import { lifecycleEventPrecedence, type LifecycleEvent } from "../../src/registry.js";
+import { isSourceUsageRule, lifecycleEventPrecedence, type LifecycleEvent } from "../../src/registry.js";
+import { rulesFor } from "../../src/rules-for.js";
+import { versContains } from "../../src/vers.js";
 import { readCases, registryRules } from "../../tools/rule-cases.js";
 
 /** Fixed calendar day so daysLeft stays clock-free in tests. */
@@ -45,7 +47,7 @@ function expectedStatusFromCaseRules(
   return checkStatusFromLookup[primary];
 }
 
-test("every behaviour case in cases/ matches the check and lookupProduct contracts", async () => {
+test("behaviour cases match the component and source rule contracts", async () => {
   const files = await readCases(".");
   assert.ok(files.size > 0, "cases/ holds at least one file");
 
@@ -62,6 +64,18 @@ test("every behaviour case in cases/ matches the check and lookupProduct contrac
       const checked = check(item.purl, item.version, AS_OF);
       const checkIds = checked.matches.map((match) => match.ruleId);
       const expectedIds = item.rules;
+      if (item.scope === "source") {
+        const source = rulesFor(item.purl).filter(isSourceUsageRule);
+        const applicable = source.filter((rule) => versContains(rule.vers, item.version)).map(({ id }) => id);
+        const lookup = await lookupProduct(item.purl, item.version);
+        const verdictIds = [...checkIds, ...lookup.findings.map(({ ruleId }) => ruleId)];
+        assert.deepEqual(sortedIds(applicable), sortedIds(expectedIds), label);
+        assert.ok(
+          source.every(({ id }) => !verdictIds.includes(id)),
+          label,
+        );
+        continue;
+      }
       const expectedLookupStatus = expectedStatusFromCaseRules(expectedIds, eventById);
       const extendedSupportUntil = expectedIds
         .map((id) => extendedSupportById.get(id))
