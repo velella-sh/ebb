@@ -50,6 +50,12 @@ test("all authored vectors validate and cite every matching, event and predictio
 
 test("producer reports invalid documents, unique IDs, HTTPS, matching schemes, real dates and future-event constraints", async () => {
   assert.deepEqual(await checkProducer(registry, today), []);
+  const $schema = "https://velella.sh/ebb/schemas/lifecycle/1.0/document.schema.json";
+  assert.deepEqual(await checkProducer({ ...registry, $schema }, today), []);
+  assert.match(
+    (await checkProducer({ ...registry, $schema: "https://example.test/other" }, today)).join("\n"),
+    /ELF-DIST-01/,
+  );
   assert.match((await checkProducer(null, today)).join("\n"), /ELF-DIST-01/);
   const original = registry.rules[0]!;
   assert.match(
