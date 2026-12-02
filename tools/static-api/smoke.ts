@@ -7,6 +7,7 @@ import { pathToFileURL } from "node:url";
 import { Ajv2020 } from "ajv/dist/2020.js";
 import type { CardIndexEntry } from "./cards.js";
 import { eolDateBaseUrl } from "./eoldate.js";
+import { verifyPublishedLifecycleSchemas } from "./schemas.js";
 
 export interface SmokeTestOptions {
   baseUrl: string;
@@ -137,6 +138,7 @@ export async function main(argv: string[]): Promise<void> {
   try {
     const eolCompatSha256 = argv[1];
     await runSmokeTest({ baseUrl, ...(eolCompatSha256 === undefined ? {} : { eolCompatSha256 }) });
+    if (argv[2] === "--lifecycle-schemas") await verifyPublishedLifecycleSchemas(process.cwd());
     process.stderr.write("Smoke test passed: all requested endpoints validated.\n");
   } catch (err) {
     process.stderr.write(`${(err as Error).message}\n`);
