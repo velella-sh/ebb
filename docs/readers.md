@@ -20,3 +20,25 @@ go get github.com/velella-sh/ebb/readers/go@v0.1.0
 Import `github.com/velella-sh/ebb/readers/go` as `ebb`. Read a local registry with `ebb.LoadRegistry` and pass it to `ebb.NewChecker` using `ebb.WithRegistry`. Reuse the checker across components with `checker.Check(purl, version)`. The checker also accepts verified bundles and supports the SemVer, npm, Go and PEP 440 VERS schemes. [Go module documentation](https://github.com/velella-sh/ebb/tree/main/readers/go)
 
 The CycloneDX example reads an SBOM and reports affected components with their lifecycle events and evidence. [SBOM scanner example](https://github.com/velella-sh/ebb/tree/main/readers/go/examples/sbom)
+
+## Python
+
+Use a virtual environment and install the wheel from a source checkout.
+
+```sh
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install build
+python -m build readers/python
+python -m pip install readers/python/dist/*.whl
+```
+
+```python
+from velella_ebb import load
+
+reader = load("registry/npm.json")
+result = reader.check("pkg:npm/next", "12.3.4")
+print(result.status, result.event, result.deadline)
+```
+
+The Python reader passes 23 shared matching, event, prediction and alias vectors and 17 maintainer-declaration vectors. The suite skips the Maven version vector. Use SemVer, npm or PEP 440 ranges. The [Python reader README](https://github.com/velella-sh/ebb/tree/main/readers/python) shows the test commands and bundle verification.
