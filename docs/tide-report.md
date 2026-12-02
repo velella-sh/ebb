@@ -1,6 +1,6 @@
 ---
 title: Tide report
-description: A monthly preview of lifecycle deadlines and recent evidence from signed Ebb data.
+description: A monthly digest of lifecycle deadlines and recent evidence from signed Ebb data.
 layout: doc
 permalink: /tide-report/
 ---
@@ -43,7 +43,7 @@ The signed release log has no earlier baseline for November 2026. It describes t
 - Browse the [monthly deadlines](https://velella.sh/ebb/deadlines/) for the announced dates included in the site's signed snapshot.
 - Subscribe to the [Atom data-release feed](https://velella.sh/ebb/atom.xml) for signed data updates.
 - Open a completed [Tide preview run](https://github.com/velella-sh/ebb/actions/workflows/tide-report.yml) and download its month-named artifact for the Markdown and PNG. Scheduled previews run on the first Monday in UTC. The workflow also accepts a requested month when run manually.
-- [First public report approval](https://github.com/velella-sh/ebb/issues/909) is tracked by the maintainer.
+- Read the [December 2026 Tide report](https://github.com/velella-sh/ebb/discussions/1154), the first public report.
 
 ## Publish a reviewed report
 
