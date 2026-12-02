@@ -58,11 +58,17 @@ git -C "$repo" add -- "$snapshot" README.md
 if ! git -C "$repo" diff --cached --quiet; then
   git -C "$repo" -c user.name="Ebb data release" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
     commit -m "Mirror Ebb lifecycle dataset $VERSION"
+  # The repository namespace may be an organization. Git authenticates as the token owner.
+  HF_USERNAME="$(curl --fail --silent --show-error --header @- https://huggingface.co/api/whoami-v2 <<AUTH | jq -er '.name | select(type == "string" and length > 0)'
+Authorization: Bearer $HF_TOKEN
+AUTH
+)"
+  export HF_USERNAME
   umask 077
   cat > "$askpass" <<'ASKPASS'
 #!/bin/sh
 case "$1" in
-  Username*) printf '%s\n' "${HF_DATASET%%/*}" ;;
+  Username*) printf '%s\n' "$HF_USERNAME" ;;
   Password*) printf '%s\n' "$HF_TOKEN" ;;
   *) exit 1 ;;
 esac
@@ -76,7 +82,10 @@ fi
 public="$RUNNER_TEMP/hf-public"
 mkdir -p "$public"
 head="$(git -C "$repo" rev-parse HEAD)"
-url="$origin/resolve/$head/$snapshot"
+revision="$origin/resolve/$head"
+curl --fail --silent --show-error --location --retry 3 "$revision/README.md" --output "$public/README.md"
+cmp "$repo/README.md" "$public/README.md"
+url="$revision/$snapshot"
 for file in "$assets/"*; do
   name="${file##*/}"
   curl --fail --silent --show-error --location --retry 3 "$url/$name" --output "$public/$name"
