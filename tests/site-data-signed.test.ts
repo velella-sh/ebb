@@ -6,6 +6,7 @@ import { join } from "node:path";
 import test from "node:test";
 import { pathToFileURL } from "node:url";
 
+import { exploreLifecycle, type ExplorerData } from "../src/explorer.js";
 import type { RegistryV2Rule } from "../src/registry.js";
 import { canonicalRuleUrl } from "../src/site-routes.js";
 import { upcoming } from "../src/upcoming.js";
@@ -351,6 +352,7 @@ test("signed site data verifies the pinned bundle, builds deterministic records 
     "rules.json",
     "deadline-months.json",
     "comparisons.json",
+    "explorer.json",
   ]) {
     assert.deepEqual(await readFile(join(first, name)), await readFile(join(second, name)));
   }
@@ -385,6 +387,15 @@ test("signed site data verifies the pinned bundle, builds deterministic records 
   const match = check(line.purl, "20.11.0").matches.find(({ ruleId }: { ruleId: string }) => ruleId === line.ruleId);
   assert.equal(line.deadline, match.date);
   assert.equal(line.claims.deadline[0].url, match.sources[0].url);
+
+  const explorerData = JSON.parse(await readFile(join(first, "explorer.json"), "utf8")) as ExplorerData;
+  assert.equal(explorerData.dataVersion, version);
+  const explorer = exploreLifecycle(`${line.purl}@20.11.0`, explorerData);
+  assert.equal(explorer.status, "ok");
+  const explorerMatch = explorer.records.find((row) => row.Rule === line.ruleId);
+  assert.equal(explorerMatch?.["Lifecycle date"], match.date);
+  assert.equal(explorerMatch?.source, match.sources[0].url);
+  assert.equal(explorerMatch?.link, "/ebb/rules/nodejs-runtime-eol-20/");
 
   const rulePages = JSON.parse(await readFile(join(first, "rules.json"), "utf8")) as Array<{
     id: string;

@@ -1,7 +1,10 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { build } from "esbuild";
 
 import type { ReleaseLogEntry } from "../../src/data-release-log.js";
+import type { ExplorerData } from "../../src/explorer.js";
 import type { RegistryV2Rule } from "../../src/registry.js";
 import { comparisonPages, supportRules } from "./comparisons.js";
 import type { ComponentRecord } from "./components.js";
@@ -257,10 +260,34 @@ export async function writeSitePages(options: {
     ruleSlugs: new Map(rulePages.map(({ id, slug }) => [id, slug])),
   });
   const releases = siteReleaseRecords(options.releaseLog ?? [], version, rules);
+  const explorer: ExplorerData = {
+    dataVersion: version,
+    rules: rulePages.map(({ id, slug, purl, vers, status, deadline, claims }) => ({
+      id,
+      slug,
+      purl,
+      vers,
+      event: status,
+      deadline,
+      source: claims.status[0]?.url ?? "",
+      versionRule: rulesById.get(id)?.usage?.some((matcher) => matcher.kind !== "symbol") ?? true,
+    })),
+  };
+
   await mkdir(out, { recursive: true });
   await Promise.all([
     writeFile(join(out, "products.json"), `${JSON.stringify(uniqueLabels(products), null, 2)}\n`),
     writeFile(join(out, "release-lines.json"), `${JSON.stringify(uniqueLabels(releaseLines), null, 2)}\n`),
+    build({
+      entryPoints: [fileURLToPath(new URL("../../src/explorer.js", import.meta.url))],
+      outfile: join(out, "explorer.js"),
+      bundle: true,
+      format: "esm",
+      platform: "browser",
+      minify: true,
+      target: "es2022",
+    }),
+    writeFile(join(out, "explorer.json"), `${JSON.stringify(explorer)}\n`),
     writeFile(join(out, "rules.json"), `${JSON.stringify(uniqueLabels(rulePages), null, 2)}\n`),
     writeFile(join(out, "comparisons.json"), `${JSON.stringify(uniqueLabels(comparisons), null, 2)}\n`),
     writeFile(join(out, "data-releases.json"), `${JSON.stringify(releases, null, 2)}\n`),

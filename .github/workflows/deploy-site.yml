@@ -128,6 +128,20 @@ jobs:
           const server = await startServer(site, "/ebb");
           const browser = await launchChromium();
           try {
+            const explorer = await browser.newPage();
+            await explorer.goto(server.url + "/ebb/explorer/");
+            await explorer.locator("[data-tool-paste-input]").fill("pkg:npm/request@2.88.2");
+            await explorer.getByRole("button", { name: "Run", exact: true }).click();
+            const result = explorer.locator("[data-tool-result]");
+            await result.getByText("npm.package.request.deprecated", { exact: true }).waitFor();
+            await result.getByText(`1 matching rule in signed data ${process.env.SITE_DATA_VERSION}.`, { exact: true }).waitFor();
+            await result.locator('a[href="https://www.npmjs.com/package/request"]').waitFor();
+            const rulePath = "/ebb/rules/npm-package-request-deprecated/";
+            await result.locator(`a[href="${rulePath}"]`).click();
+            await explorer.waitForURL(server.url + rulePath);
+            await explorer.getByText("npm.package.request.deprecated", { exact: true }).first().waitFor();
+            await explorer.close();
+
             for (const [width, w] of Object.entries(widths)) {
               for (const theme of ["light", "dark"]) {
                 const context = await newVisualContext(browser, server.url, { width: w, height: 900 });
