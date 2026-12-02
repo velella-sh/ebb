@@ -153,7 +153,9 @@ The NuGet Gallery package pages supply the approximate total download counts sho
 
 The first batch adds one rule, `dotnet.package.microsoft-aspnet-mvc.end-of-support-4`, for `pkg:nuget/Microsoft.AspNet.Mvc` and `vers:nuget/>=4.0.0|<5.0.0-0`. Microsoft records end of support on **2019-07-01**. Gallery version [4.0.20710](https://www.nuget.org/packages/Microsoft.AspNet.Mvc/4.0.20710) matches. The upper bound excludes the published MVC 5 prerelease [5.0.0-beta1](https://www.nuget.org/packages/Microsoft.AspNet.Mvc/5.0.0-beta1) and the supported MVC 5 example [5.3.0](https://www.nuget.org/packages/Microsoft.AspNet.Mvc/5.3.0). [Microsoft ASP.NET support policy](https://dotnet.microsoft.com/en-us/platform/support/policy/aspnet) · [NuGet lifecycle batch](https://github.com/velella-sh/ebb/issues/1033)
 
-The listed EF Core cutoff is confirmed for `Microsoft.EntityFrameworkCore` 8.0 and 9.0. Json.NET still has no documented cutoff in the checked release history. EF6 requires separate undated rules, and the Service Bus row retains its existing deprecation coverage. [EF Core follow-up](https://github.com/velella-sh/ebb/issues/1131)
+The EF Core follow-up adds two rules for `pkg:nuget/Microsoft.EntityFrameworkCore` with **2026-11-10** as the last supported day. The published versions [8.0.23](https://www.nuget.org/packages/Microsoft.EntityFrameworkCore/8.0.23) and [9.0.12](https://www.nuget.org/packages/Microsoft.EntityFrameworkCore/9.0.12) each match their own release line. The adjacent 7.0 and 10.0 releases and the 9.0.0 and 10.0.0 previews return no match. [EF Core follow-up](https://github.com/velella-sh/ebb/issues/1131)
+
+Json.NET still has no documented cutoff in the checked release history. EF6 requires separate undated rules, and the Service Bus row retains its existing deprecation coverage.
 
 ## npm packages
 

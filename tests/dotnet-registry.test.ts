@@ -13,9 +13,9 @@ async function rules() {
   return validateRegistryV2(JSON.parse(await readFile(join(packageRoot, "registry/dotnet.json"), "utf8"))).rules;
 }
 
-test("the .NET registry has nineteen component rules, each citing an authoritative source", async () => {
+test("the .NET registry has twenty-one component rules, each citing an authoritative source", async () => {
   const all = (await rules()).filter((rule) => !isSourceUsageRule(rule));
-  assert.equal(all.length, 19);
+  assert.equal(all.length, 21);
   for (const rule of all) {
     assert.ok(
       rule.sources.every((source) => source.url.startsWith("https://")),
@@ -23,7 +23,7 @@ test("the .NET registry has nineteen component rules, each citing an authoritati
     );
     assert.ok(
       rule.sources.some((source) =>
-        /^https:\/\/(?:dotnet\.microsoft\.com\/platform\/support\/policy\/dotnet-core|dotnet\.microsoft\.com\/en-us\/platform\/support\/policy\/aspnet|dotnetcli\.blob\.core\.windows\.net\/dotnet\/release-metadata\/releases-index\.json|www\.nuget\.org\/packages\/(?:WindowsAzure\.Storage|Microsoft\.Azure\.(?:DocumentDB|ServiceBus|Storage\.Blob)))$/.test(
+        /^https:\/\/(?:dotnet\.microsoft\.com\/platform\/support\/policy\/dotnet-core|dotnet\.microsoft\.com\/en-us\/platform\/support\/policy\/aspnet|learn\.microsoft\.com\/en-us\/ef\/core\/what-is-new\/|dotnetcli\.blob\.core\.windows\.net\/dotnet\/release-metadata\/releases-index\.json|www\.nuget\.org\/packages\/(?:WindowsAzure\.Storage|Microsoft\.Azure\.(?:DocumentDB|ServiceBus|Storage\.Blob)))$/.test(
           source.url,
         ),
       ),
