@@ -49,9 +49,10 @@ The examples use the current repository's rules. Each cites the requirement it e
 
 | Behavior | Current implementation |
 | --- | --- |
+| Component identity | `check()` resolves a PURL through canonical normalization. The historical client's optional custom-rule array currently filters the supplied PURL text directly. |
 | Coverage result | The version-check result uses `ok` for both a known component with no matching rule and an unknown PURL. The candidate index distinguishes the two before comparing versions. |
 | Version parsing | The version checker trims whitespace and removes a leading `v` and build metadata before comparing. A bounded comparison propagates an invalid-version error. The current wildcard containment path matches without invoking a scheme comparator. |
-| Evaluation date | The version checker's optional `asOf` parameter is a countdown reference. The separate historical projection filters evidence by observation day and can present an effective event. Neither edits the stored rule. |
+| Evaluation date | The version checker's optional `asOf` parameter supplies the countdown reference. If extended support applies, it also adjusts the summary status relative to that deadline. The separate historical projection filters evidence by observation day and can present an effective event. Both preserve the stored rule. |
 | Display ordering | The wire-event precedence is described in the [event chapter](https://velella.sh/ebb/spec/1.0/events/#elf-event-03). The legacy result projects scheduled end of life, end of active support and end of extended support onto the same `scheduled` result value, so those results are ordered by deadline. |
 
-These differences remain open follow-up work in the [matching chapter issue](https://github.com/velella-sh/ebb/issues/896). The [prediction profile](https://github.com/velella-sh/ebb/issues/885) and [event conformance vectors](https://github.com/velella-sh/ebb/issues/912) are tracked independently.
+The [matching vectors](https://github.com/velella-sh/ebb/issues/911) and [event and date vectors](https://github.com/velella-sh/ebb/issues/912) track conformance coverage. Ebb's [result model](https://velella.sh/ebb/result-model/) documents the legacy wire shape and its status values.

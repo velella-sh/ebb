@@ -1,11 +1,11 @@
 ---
-title: Ebb Lifecycle Format 1.0 working draft
+title: Ebb Lifecycle Format 1.0.0-rc.1
 description: Scope, terminology and conformance for evidence-backed lifecycle data.
 layout: doc
 permalink: /spec/1.0/
 ---
 
-This working draft describes lifecycle events for software components. A rule joins a Package URL to a VERS range and states what happened, which evidence supports it, and when the evidence was observed and reviewed. The format leaves vulnerability identifiers, licence obligations, and identity relationships beyond the Package URL to their own specifications.
+This release candidate describes lifecycle events for software components. A rule joins a Package URL to a VERS range and states what happened, which evidence supports it, and when the evidence was observed and reviewed. The format leaves vulnerability identifiers, licence obligations, and identity relationships beyond the Package URL to their own specifications.
 
 ## Terms
 
@@ -15,14 +15,14 @@ This working draft describes lifecycle events for software components. A rule jo
 | Rule | A stable record of one lifecycle event for one component and one affected version range. |
 | Event | A change in lifecycle state or an announced boundary in the support timeline. |
 | Release line | A producer's named series of component releases. Its version range determines membership. |
-| Prediction | A planning estimate for an unannounced date. The optional prediction format is still under review. |
+| Prediction | A planning estimate for an unannounced date, recorded in an optional profile. |
 | Declaration | An input that asserts a dependency on a component, with a specific version or a version constraint. |
 | Producer | A party that creates or publishes records or distributions in the format. |
 | Consumer | A party that reads or reports on a record or distribution. |
 
 ## Conformance
 
-The uppercase requirement keywords in this draft have the meanings defined in [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119.html) and [RFC 8174](https://www.rfc-editor.org/rfc/rfc8174.html). Each requirement heading has a stable identifier of the form `ELF-<section>-<n>`. A vector cites the uppercase identifier and links to its lowercase fragment. Examples and implementation notes are informative unless a requirement explicitly refers to them.
+The uppercase requirement keywords have the meanings defined in [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119.html) and [RFC 8174](https://www.rfc-editor.org/rfc/rfc8174.html). Each requirement heading has a stable identifier of the form `ELF-<section>-<n>`. A vector cites the uppercase identifier and links to its lowercase fragment. Examples and implementation notes are informative unless a requirement explicitly refers to them.
 
 ### ELF-SCOPE-01
 
@@ -42,9 +42,9 @@ Producers and consumers MUST identify the Lifecycle Format version independently
 | [Matching](https://velella.sh/ebb/spec/1.0/matching/) | Current semantics and implementation comparisons |
 | [Evidence and provenance](https://velella.sh/ebb/spec/1.0/evidence/) | Current evidence fields |
 | [Distribution and signatures](https://velella.sh/ebb/spec/1.0/distribution/) | Current published formats |
-| [Versioning and extensions](https://velella.sh/ebb/spec/1.0/versioning/) | Draft compatibility policy |
-| [Predictions](https://velella.sh/ebb/spec/1.0/predictions/) | Draft optional profile |
-| Component data profiles | [Pending work](https://github.com/velella-sh/ebb/issues/886) |
-| Interchange mappings | [Pending work](https://github.com/velella-sh/ebb/issues/895) |
+| [Versioning and extensions](https://velella.sh/ebb/spec/1.0/versioning/) | Compatibility policy |
+| [Predictions](https://velella.sh/ebb/spec/1.0/predictions/) | Optional profile |
+| [Component data profiles](https://velella.sh/ebb/spec/1.0/component-data/) | Optional runtime support, upgrade evidence and image variant profiles |
+| [Interchange mappings](https://velella.sh/ebb/spec/1.0/mapping/) | Informative projections across four target formats |
 
-The [changelog](https://velella.sh/ebb/spec/changelog/) records the draft status. [Release candidate publication](https://github.com/velella-sh/ebb/issues/908) is tracked separately.
+See the [changelog](https://velella.sh/ebb/spec/changelog/) and [release candidate publication issue](https://github.com/velella-sh/ebb/issues/908).

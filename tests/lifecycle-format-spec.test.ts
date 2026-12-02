@@ -9,8 +9,10 @@ import { asOf, check } from "../src/index.js";
 import { lifecycleEventPrecedence, type RegistryV2Rule } from "../src/registry.js";
 
 const spec = "docs/spec/1.0";
-const [rule, events, evidence, matching, distribution] = await Promise.all(
-  ["rule", "events", "evidence", "matching", "distribution"].map((name) => readFile(join(spec, name + ".md"), "utf8")),
+const [rule, events, evidence, matching, distribution, mapping] = await Promise.all(
+  ["rule", "events", "evidence", "matching", "distribution", "mapping"].map((name) =>
+    readFile(join(spec, name + ".md"), "utf8"),
+  ),
 );
 const schema = JSON.parse(await readFile("schemas/rule.v2.schema.json", "utf8"));
 const validate = new Ajv2020({ allErrors: true }).compile<RegistryV2Rule>(schema);
@@ -25,7 +27,7 @@ function examples<T>(page: string): T[] {
   return [...page.matchAll(/\x60{3}json\r?\n([\s\S]*?)\r?\n\x60{3}/gu)].map((block) => JSON.parse(block[1]!) as T);
 }
 
-test("the draft names all rule v2 properties and documents a complete current registry record", () => {
+test("the specification names all rule v2 properties and documents a complete current registry record", () => {
   const declared = [...rule!.matchAll(/^\| `([a-zA-Z]+)`\s*\|/gmu)].map((entry) => entry[1]!);
   assert.deepEqual(declared.sort(), Object.keys(schema.properties).sort());
   const [completeRule, migration] = examples<unknown>(rule!);
@@ -47,6 +49,13 @@ test("the event chapter describes every event with a registry-backed date and cu
   const [sample] = examples<Array<{ id: string; event: string; deadline: string }>>(events!);
   assert.ok(sample);
   assert.deepEqual(sample.map(({ event }) => event).sort(), [...schema.properties.event.enum].sort());
+  const mapped = [...mapping!.matchAll(/^\| `([a-z-]+)` \| (.+) \|$/gmu)];
+  assert.deepEqual(mapped.map((row) => row[1]).sort(), [...schema.properties.event.enum].sort());
+  for (const [, event, projection] of mapped) {
+    const cells = projection!.split(" | ");
+    assert.equal(cells.length, 4, event);
+    for (const cell of cells) assert.match(cell, /^Loss(?:y|less)\b/u, event);
+  }
   for (const { id, event, deadline } of sample) {
     const source = stored.get(id);
     assert.equal(source?.event, event, id);
@@ -99,15 +108,20 @@ test("the signer in the standalone guide is the one enforced by the verifier", (
   assert.ok(distribution!.includes(`--certificate-identity-regexp '${DATA_SIGNER.identityPattern}'`));
 });
 
-test("draft conformance requirement identifiers are unique and have stable fragment targets", async () => {
+test("the specification index links every chapter and requirement fragments stay unique", async () => {
   const chapters = await Promise.all(
     (await readdir(spec))
       .filter((name) => name.endsWith(".md"))
       .map(async (name) => [name, await readFile(join(spec, name), "utf8")] as const),
   );
+  const index = await readFile(join(spec, "index.md"), "utf8");
   const ids = new Map<string, string>();
   for (const [filename, page] of chapters) {
-    assert.match(page, /^permalink: \/spec\/1\.0\//mu);
+    const permalink = page.match(/^permalink: (\/spec\/1\.0\/\S*)$/mu)?.[1];
+    assert.ok(permalink, `Missing specification permalink for ${filename}`);
+    if (filename !== "index.md") {
+      assert.ok(index.includes(`](https://velella.sh/ebb${permalink})`), `Missing index link for ${filename}`);
+    }
     for (const heading of page.matchAll(/^### (ELF-[A-Z]+-\d+)$/gmu)) {
       const id = heading[1]!;
       assert.ok(!ids.has(id), `Duplicate requirement ${id}`);
