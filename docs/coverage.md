@@ -93,6 +93,10 @@ The [coverage inventories](/coverage-inventories/#openssh-and-curl-upstream-supp
 
 The first host batch covers the end of Alpine 3.21 main repository support and Debian 12 full support. Debian 12's limited Long Term Support has its own 2028 cutoff. The [OS distribution inventory](/coverage-inventories/#os-distributions) lists checked boundaries, support tiers, and remaining gaps for Alpine, Debian, Amazon Linux, Ubuntu, and RHEL.
 
+## Official base-image coverage
+
+The [official base-image inventory](/coverage-inventories/#official-base-images) links the 19 tracked Docker library entries to their release-level lineage and support evidence. For an image with known lineage, pass the base distribution PURL and release returned by `baseImageOf` to `check`. Alpine 3.22–3.24 have scheduled end dates for regular main repository support.
+
 ## PyPI package coverage
 
 The first PyPI batch covers the end of support for urllib3 1.26 and the end of mainstream support for Django 6.0. The [PyPI coverage inventory](/coverage-inventories/#pypi-packages) records the source evidence, tested versions, and remaining gaps.

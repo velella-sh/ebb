@@ -93,6 +93,21 @@
     {
       "purl": "pkg:generic/alpine",
       "version": "3.22.0",
+      "rules": ["container.host-alpine.eol-3.22"]
+    },
+    {
+      "purl": "pkg:generic/alpine",
+      "version": "3.23",
+      "rules": ["container.host-alpine.eol-3.23"]
+    },
+    {
+      "purl": "pkg:generic/alpine",
+      "version": "3.24",
+      "rules": ["container.host-alpine.eol-3.24"]
+    },
+    {
+      "purl": "pkg:generic/alpine",
+      "version": "3.25",
       "rules": []
     },
     {

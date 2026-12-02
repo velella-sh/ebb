@@ -1420,6 +1420,31 @@ export const rules: readonly RegistryV2Rule[] = [
       },
     ],
   },
+  {
+    id: "dotnet.package.microsoft-aspnet-mvc.end-of-support-4",
+    ecosystem: "dotnet",
+    purl: "pkg:nuget/Microsoft.AspNet.Mvc",
+    vers: "vers:nuget/>=4.0.0|<5.0.0-0",
+    event: "end-of-support",
+    title: "Microsoft ASP.NET MVC 4 reached end of support",
+    summary:
+      "The official ASP.NET support policy lists 2019-07-01 as the end of support for ASP.NET MVC 4. The NuGet Gallery publishes the MVC 4 runtime assemblies under Microsoft.AspNet.Mvc.",
+    severity: "high",
+    deadline: "2019-07-01",
+    sources: [
+      {
+        title: "ASP.NET official support policy",
+        url: "https://dotnet.microsoft.com/en-us/platform/support/policy/aspnet",
+        accessedAt: "2026-12-02",
+      },
+      {
+        title: "Microsoft.AspNet.Mvc 4.0.20710 on the NuGet Gallery",
+        url: "https://www.nuget.org/packages/Microsoft.AspNet.Mvc/4.0.20710",
+        accessedAt: "2026-12-02",
+      },
+    ],
+    provenance: { observedAt: "2026-12-02", reviewedAt: "2026-12-02", reviewer: "codex-agent", method: "manual" },
+  },
 ] as const;
 
 export const data: RegistryV2 = {

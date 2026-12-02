@@ -74,6 +74,21 @@
       "purl": "pkg:generic/java",
       "version": "18.0.0",
       "rules": ["java.jdk.end-of-support-18-20"]
+    },
+    {
+      "purl": "pkg:maven/log4j/log4j",
+      "version": "1.2.17",
+      "rules": ["java.maven.log4j.end-of-life-1x"]
+    },
+    {
+      "purl": "pkg:maven/log4j/log4j",
+      "version": "2.0.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:maven/org.apache.logging.log4j/log4j-core",
+      "version": "2.24.3",
+      "rules": []
     }
   ]
 }

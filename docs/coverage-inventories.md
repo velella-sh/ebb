@@ -53,6 +53,27 @@ The first OS batch uses existing host PURLs and `semver` normalization in the `c
 
 The candidate checks use the installed npm tarball and generated static API. The [release verification issue](https://github.com/velella-sh/ebb/issues/1023) tracks verification after publication.
 
+## Official base images
+
+Reviewed **2026-12-02 UTC** against the [pinned Docker Official Images library](https://github.com/docker-library/official-images/tree/c788a3606c4d0231711ae26d9e6de137e60d1002/library). The snapshot contains 870 verified tag and public OS release mappings across ten images. The table covers all 19 library entries tracked in that snapshot. Each image name below has the identity `pkg:docker/library/<name>`. Apply the distribution's lifecycle rules to the `pkg:generic/<distribution>` returned by `baseImageOf`, independently of the application's own support policy.
+
+| Official images | Recorded base releases | Lifecycle coverage and remaining gaps |
+| --- | --- | --- |
+| `alpine` (10 tags) | Alpine 3.21–3.24 | The host rule records the end of 3.21 main support. This batch adds the next main support cutoffs from the [Alpine release branches](https://alpinelinux.org/releases/). Alpine's community repository follows a separate support window. |
+| `debian` (11 tags) | Debian 12, 13, 14 | Bookworm has full support and LTS boundaries. Trixie has [announced full support and LTS boundaries](https://www.debian.org/releases/trixie/) with architecture scope to review. Forky appears in the lineage but the [Debian release index](https://www.debian.org/releases/) lists no release or support-end date. |
+| `drupal` (370), `golang` (42), `node` (142), `postgres` (66), `python` (114), `ruby` (99) | Alpine 3.23–3.24 and Debian 12–13 | These tags use the same release rules and gaps as `alpine` and `debian`. For example, `node:22-alpine3.23` resolves to Alpine 3.23 and `node:22` resolves to Debian 12. |
+| `mariadb` (2) | Ubuntu 24.04 | `10.11-noble` resolves to Ubuntu 24.04. Canonical describes standard and subscription maintenance separately and publishes standard dates by month on its [release cycle](https://ubuntu.com/about/release-cycle). There is no matching 24.04 host rule in this batch. |
+| `ubuntu` (14) | Ubuntu 22.04, 24.04, 26.04, 26.10 | The 22.04 host row covers a subscription tier. Standard coverage and the tiers of newer LTS lines remain gaps. Canonical's [26.04 notes](https://documentation.ubuntu.com/release-notes/26.04/) and [26.10 notes](https://documentation.ubuntu.com/release-notes/26.10/) give April 2031 and July 2027 at month precision. |
+| `caddy`, `traefik` | Unresolved | The pinned files name Alpine without its release line. Windows variants are outside the table's supported distributions. |
+| `clickhouse`, `couchbase`, `couchdb`, `mysql`, `zookeeper` | Unresolved | The pinned library paths give application releases without a reviewed base distribution release. |
+| `phpmyadmin`, `redis` | Unresolved | The pinned paths give build profiles or distribution names without a reviewed base release. |
+
+### First official base-image batch
+
+Use the [pinned Alpine manifest](https://github.com/docker-library/official-images/blob/c788a3606c4d0231711ae26d9e6de137e60d1002/library/alpine) to resolve `alpine:3.22` and `alpine:3.22.8` to `pkg:generic/alpine` 3.22. `node:22-alpine3.23` resolves to 3.23 and `node:22-alpine3.24` resolves to 3.24. The rules record the main repository deadlines of 2027-05-01, 2027-11-01, and 2028-06-01 respectively. `node:22` remains on Debian 12, and an unrecorded tag has no lineage result.
+
+The packed reader and static API use the same identities, versions and source dates. The [image variants API](https://velella.sh/ebb/api/v1/image-variants.json) supplies the lineage, and the [Alpine API](https://velella.sh/ebb/api/v1/generic/alpine.json) supplies the corresponding ranges. The public API reflects the rules after Pages deploys. The npm package picks them up in a subsequent package release.
+
 ## PyPI packages
 
 The [30-day download snapshot](https://raw.githubusercontent.com/hugovk/top-pypi-packages/29c0d4c38c28c0e6b99e73fa09cb91a2323ca51b/top-pypi-packages-30-days.min.json) was updated at **2026-11-01 06:41:05 UTC** and has SHA-256 `3e958a64ebe1de0b6a4ab4c6b465d481f350fd1dfa926c639add36eb34dabc1e`. Downloads are a prioritization signal. Lifecycle facts come from maintainers and PyPI. The candidate list samples high-download projects plus Django for an explicit, dated gap in a covered identity.
@@ -93,7 +114,9 @@ Evidence and popularity checked on **2026-11-28 UTC**. The Maven and NuGet table
 
 ### First Maven batch
 
-In [#1032](https://github.com/velella-sh/ebb/issues/1032), review one proposed rule, `java.maven.log4j.end-of-life-1x`, for `pkg:maven/log4j/log4j` and `vers:maven/>=1.0.0|<2.0.0`. Its source gives day-precision end of life on **2015-08-05**. The Maven Central [1.2.17 release](https://repo.maven.apache.org/maven2/log4j/log4j/1.2.17/log4j-1.2.17.pom) is a matching example. The legacy coordinate has no published 2.x line. Use `2.0.0` as a synthetic comparator boundary and [Log4j Core 2.24.3](https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j-core/2.24.3/log4j-core-2.24.3.pom) as a separately published, nonmatching package. Keep the 2.x maintenance phases in a later review.
+The first batch adds one rule, `java.maven.log4j.end-of-life-1x`, for `pkg:maven/log4j/log4j` and `vers:maven/>=1.0.0|<2.0.0`. Apache records end of life on **2015-08-05**. The case for Maven Central [1.2.17](https://repo.maven.apache.org/maven2/log4j/log4j/1.2.17/log4j-1.2.17.pom) matches. `2.0.0` is a synthetic comparator boundary for the legacy coordinate. The published [Log4j Core 2.24.3](https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j-core/2.24.3/log4j-core-2.24.3.pom) uses a separate coordinate and returns no match. [Apache end-of-life notice](https://logging.apache.org/log4j/1.x/download.html) · [Maven lifecycle batch](https://github.com/velella-sh/ebb/issues/1032)
+
+Log4j Core 2.3.x and 2.12.x still need an event that represents the exceptional-fix maintenance phase recorded above. The other Maven candidates retain the coverage and evidence gaps in the table.
 
 ## NuGet packages
 
@@ -109,7 +132,9 @@ The NuGet Gallery package pages supply the approximate total download counts sho
 
 ### First NuGet batch
 
-In [#1033](https://github.com/velella-sh/ebb/issues/1033), review one proposed rule, `dotnet.package.microsoft-aspnet-mvc.end-of-support-4`, for `pkg:nuget/Microsoft.AspNet.Mvc` and `vers:nuget/>=4.0.0|<5.0.0`. The policy gives day-precision end of support on **2019-07-01**. Use Gallery versions [4.0.20710](https://www.nuget.org/packages/Microsoft.AspNet.Mvc/4.0.20710) and [5.3.0](https://www.nuget.org/packages/Microsoft.AspNet.Mvc/5.3.0) as the matching and nonmatching examples. EF Core's dated boundaries can follow after the affected EF Core package scope is verified.
+The first batch adds one rule, `dotnet.package.microsoft-aspnet-mvc.end-of-support-4`, for `pkg:nuget/Microsoft.AspNet.Mvc` and `vers:nuget/>=4.0.0|<5.0.0-0`. Microsoft records end of support on **2019-07-01**. Gallery version [4.0.20710](https://www.nuget.org/packages/Microsoft.AspNet.Mvc/4.0.20710) matches. The upper bound excludes the published MVC 5 prerelease [5.0.0-beta1](https://www.nuget.org/packages/Microsoft.AspNet.Mvc/5.0.0-beta1) and the supported MVC 5 example [5.3.0](https://www.nuget.org/packages/Microsoft.AspNet.Mvc/5.3.0). [Microsoft ASP.NET support policy](https://dotnet.microsoft.com/en-us/platform/support/policy/aspnet) · [NuGet lifecycle batch](https://github.com/velella-sh/ebb/issues/1033)
+
+The listed EF Core cutoff is confirmed for `Microsoft.EntityFrameworkCore` 8.0 and 9.0. Json.NET still has no documented cutoff in the checked release history. EF6 requires separate undated rules, and the Service Bus row retains its existing deprecation coverage. [EF Core follow-up](https://github.com/velella-sh/ebb/issues/1131)
 
 ## npm packages
 

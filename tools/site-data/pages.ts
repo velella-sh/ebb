@@ -4,10 +4,10 @@ import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
 
 import type { ReleaseLogEntry } from "../../src/data-release-log.js";
-import type { ExplorerData } from "../../src/explorer.js";
 import type { RegistryV2Rule } from "../../src/registry.js";
 import { comparisonPages, supportRules } from "./comparisons.js";
 import type { ComponentRecord } from "./components.js";
+import type { ExplorerData } from "./explorer.js";
 import type { ReleaseLineRecord } from "./lines.js";
 import { siteReleaseRecords } from "./releases.js";
 import { routeAliases } from "./routes.js";
@@ -279,7 +279,7 @@ export async function writeSitePages(options: {
     writeFile(join(out, "products.json"), `${JSON.stringify(uniqueLabels(products), null, 2)}\n`),
     writeFile(join(out, "release-lines.json"), `${JSON.stringify(uniqueLabels(releaseLines), null, 2)}\n`),
     build({
-      entryPoints: [fileURLToPath(new URL("../../src/explorer.js", import.meta.url))],
+      entryPoints: [fileURLToPath(new URL("./explorer.js", import.meta.url))],
       outfile: join(out, "explorer.js"),
       bundle: true,
       format: "esm",
