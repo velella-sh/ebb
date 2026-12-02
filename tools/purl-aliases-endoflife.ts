@@ -84,15 +84,17 @@ async function main() {
   else process.stdout.write(serialized);
   if (values["runtime-output"]) {
     const pairs = [...canonicalByPurl].map(
-      ([purl, { canonical }]) => `  [${JSON.stringify(canonical)}, ${JSON.stringify(purl)}],`,
+      ([purl, { canonical }]) => `    [${JSON.stringify(canonical)}, ${JSON.stringify(purl)}],`,
     );
     await writeFile(
       values["runtime-output"],
       [
         "// Runtime subset of registry/aliases.json. The alias conformance test checks both copies.",
-        "export const canonicalAliases: readonly (readonly [string, string])[] = [",
+        "export function createCanonicalAliases(): ReadonlyMap<string, string> {",
+        "  return new Map([",
         ...pairs,
-        "];",
+        "  ]);",
+        "}",
         "",
       ].join("\n"),
     );

@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { Ajv2020 } from "ajv/dist/2020.js";
 import { check, checkAll, createEbb, rulesFor } from "../../src/index.js";
 import { check as browserCheck } from "../../src/browser.js";
-import { canonicalAliases } from "../../src/purl-alias-data.js";
+import { createCanonicalAliases } from "../../src/purl-alias-data.js";
 import { isIsoDate } from "../../src/registry.js";
 import { purlIdentity } from "../../src/purl.js";
 import { collectAliasIdentifiers } from "../../tools/purl-aliases-endoflife.js";
@@ -26,7 +26,7 @@ test("published aliases match the current audit and compiled resolver", async ()
   );
   const mappings = document.aliases.flatMap(({ purl, canonical }) => (canonical ? [[canonical, purl]] : []));
   assert.deepEqual(mappings, audited);
-  assert.deepEqual(mappings, canonicalAliases);
+  assert.deepEqual(mappings, [...createCanonicalAliases()]);
   assert.equal(new Set(document.aliases.map(({ purl }) => purl)).size, document.aliases.length);
   assert.equal(new Set(mappings.map(([canonical]) => canonical)).size, mappings.length);
   const stored = new Set(rules.map(({ purl }) => purl));
