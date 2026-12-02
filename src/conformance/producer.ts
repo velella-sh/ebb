@@ -41,12 +41,8 @@ export async function checkProducer(document: unknown, asOf: string): Promise<st
       if (!URL.canParse(source.url))
         issues.push(`ELF-EVIDENCE-01 ${id}: sources[${index}].url must be a valid https URL`);
     }
-    if (
-      deadline &&
-      deadline > asOf &&
-      !["scheduled-end-of-life", "end-of-active-support", "end-of-extended-support"].includes(event)
-    ) {
-      issues.push(`ELF-EVENT-01 ${id}: future deadline requires a scheduled lifecycle boundary`);
+    if (deadline && deadline > asOf && ["end-of-life", "end-of-support", "removed"].includes(event)) {
+      issues.push(`ELF-EVENT-01 ${id}: future deadline cannot describe a completed ${event} event`);
     }
   }
   return issues;

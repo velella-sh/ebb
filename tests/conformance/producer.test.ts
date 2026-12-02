@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { Ajv2020 } from "ajv/dist/2020.js";
 import { checkProducer } from "../../src/conformance/producer.js";
 import type { RegistryV2 } from "../../src/registry.js";
-import { lifecycleValidators, readJson } from "../schemas/fixtures.js";
+import { lifecycleValidators, readJson, registryPaths } from "../schemas/fixtures.js";
 
 const vectorFiles = ["matching", "events", "predictions"];
 const fixtures = await Promise.all(
@@ -66,5 +66,16 @@ test("producer reports invalid documents, unique IDs, HTTPS, matching schemes, r
   ] as const) {
     const document = JSON.parse(JSON.stringify({ ...registry, rules: [{ ...original, ...overrides }] }));
     assert.match((await checkProducer(document, today)).join("\n"), reason);
+  }
+});
+
+test("the producer accepts every registry at its latest review day", async () => {
+  for (const path of await registryPaths()) {
+    const document = JSON.parse(await readFile(path, "utf8")) as RegistryV2;
+    const reviewedThrough = document.rules.reduce((day, rule) => {
+      const reviewed = rule.provenance.reviewedAt;
+      return reviewed > day ? reviewed : day;
+    }, "2000-01-01");
+    assert.deepEqual(await checkProducer(document, reviewedThrough), [], path);
   }
 });
