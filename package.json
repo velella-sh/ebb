@@ -133,6 +133,7 @@
     "server.json",
     "dist/src",
     "data",
+    "conformance",
     "registry",
     "schemas",
     "skills",
@@ -149,7 +150,7 @@
     "!schemas/lifecycle/"
   ],
   "scripts": {
-    "build": "tsc -b tsconfig.json && node dist/tools/annotate-jsr-types.js && node dist/tools/site-data/pack-routes.js",
+    "build": "tsc -b tsconfig.json && node dist/tools/annotate-jsr-types.js && node dist/tools/site-data/pack-routes.js && node tools/conformance-validator.mjs",
     "build:ecosystems": "node dist/tools/build-ecosystem-modules.js",
     "build:llms": "npm run build --silent && node dist/tools/build-llms.js",
     "build:static-api": "npm run build --silent && node dist/tools/static-api/index.js",

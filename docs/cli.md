@@ -55,6 +55,10 @@ $ ebb check pkg\:docker/library/node@22.0.0
 
 ## Commands
 
+### `ebb conformance <producer|consumer>`
+
+Validate a Lifecycle Format producer document or run an independent consumer adapter against conformance vectors. The [conformance guide](conformance.md) includes complete commands and the JSON protocol.
+
 ### `ebb check <purl> [version]`
 
 Evaluates a component against active lifecycle rules. The version can be embedded in the Package URL (e.g. `pkg:npm/request@2.88.2`) or passed as a separate positional argument.

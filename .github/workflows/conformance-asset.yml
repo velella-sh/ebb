@@ -1,0 +1,56 @@
+name: Lifecycle conformance asset
+
+on:
+  workflow_call:
+  pull_request:
+    paths:
+      - "conformance/**"
+      - "schemas/lifecycle/**"
+      - "tools/conformance-asset.py"
+      - ".github/workflows/conformance-asset.yml"
+      - ".github/workflows/release.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: |
+          python3 tools/conformance-asset.py "$RUNNER_TEMP/conformance"
+          cd "$RUNNER_TEMP/conformance"
+          sha256sum --check ./*.sha256
+          tar -xzf ./*.tar.gz
+          jq -e '.[0] | .id and .query and .rules' conformance/vectors/matching.json
+          test -f conformance/adapters/README.md
+          test -f schemas/lifecycle/1.0/document.schema.json
+  publish:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 tools/conformance-asset.py "$RUNNER_TEMP/conformance"
+      - name: Attest the archived suite
+        id: attest
+        uses: actions/attest-build-provenance@00014ed6ed5efc5b1ab7f7f34a39eb55d41aa4f8 # v3.1.0
+        with:
+          subject-path: ${{ runner.temp }}/conformance/*.tar.gz
+      - name: Attach the archive, checksum and attestation to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUNDLE: ${{ steps.attest.outputs.bundle-path }}
+        run: |
+          archive=("$RUNNER_TEMP"/conformance/*.tar.gz)
+          cp "$BUNDLE" "${archive[0]}.sigstore.json"
+          gh release upload "$GITHUB_REF_NAME" "${archive[0]}" "${archive[0]}.sha256" "${archive[0]}.sigstore.json" --clobber

@@ -1,0 +1,33 @@
+# Ebb Lifecycle Format conformance suite
+
+The vectors cover the core matching and event requirements and the optional prediction profile in the [Ebb Lifecycle Format](https://velella.sh/ebb/spec/1.0/). The archived schemas describe the producer's input. Vector expectations come from the cited normative requirements, using synthetic lifecycle evidence.
+
+## Read a vector
+
+Each vector names its normative requirements in `spec`, supplies inline `rules`, and sets a `query` with `purl`, `version` and a UTC `asOf` day. `historical: true` requests historical projection. `expected` specifies the coverage status, primary event and deadline, ordered rule IDs, and, for the optional prediction profile, a separate estimate or `null`.
+
+For example, `upper-bound-exclusive` asks about version `2.0.0` of a known package whose affected range ends immediately before `2.0.0`. Its expected status is `no-match`. `unknown` means there is no visible rule for that identity. Neither status claims that the package is supported. `schemes` and `profiles` declare capabilities a runner can use to skip vectors that its adapter cannot answer.
+
+The `matching.json`, `events.json` and `predictions.json` arrays use `vector.schema.json`. The older `compat.json`, `image-variants.json` and `predict.json` files use their original profile fixture formats.
+
+## Producers
+
+Validate documents against `schemas/lifecycle/1.0/document.schema.json` and resolve its references by `$id` using the schemas supplied in the archive. Also apply the semantic requirements in the specification. Ebb users can run `ebb conformance producer <file>` for both layers of checks.
+
+## Consumers
+
+Extract the release archive and read [the adapter protocol](adapters/README.md). A runner can use any language or standard-library JSON implementation. For a single vector, the commands below send the protocol request and print the expected answer separately. Replace `./your-adapter` with the adapter for your implementation.
+
+```sh
+jq -c '.[0] | del(.expected)' conformance/vectors/matching.json | ./your-adapter
+jq -c '.[0].expected' conformance/vectors/matching.json
+```
+
+Compare the JSON objects without regard to object-key order and preserve list order. The Ebb CLI automates these comparisons for the full suite and emits a report for CI.
+
+Verify the downloaded release asset before extraction:
+
+```sh
+sha256sum --check ebb-conformance-1.0.0-rc.1.tar.gz.sha256
+gh attestation verify ebb-conformance-1.0.0-rc.1.tar.gz --repo velella-sh/ebb
+```

@@ -1,0 +1,32 @@
+import { readFile, writeFile } from "node:fs/promises";
+import Ajv2020 from "ajv/dist/2020.js";
+import standaloneCode from "ajv/dist/standalone/index.js";
+import { build } from "esbuild";
+
+const ajv = new Ajv2020({
+  allErrors: true,
+  inlineRefs: false,
+  loopRequired: 3,
+  loopEnum: 3,
+  code: { source: true, esm: true, optimize: 2 },
+});
+for (const name of ["rule", "document"]) {
+  ajv.addSchema(JSON.parse(await readFile(`schemas/lifecycle/1.0/${name}.schema.json`, "utf8")));
+}
+const contents = standaloneCode(ajv, {
+  validate: "https://velella.sh/ebb/schemas/lifecycle/1.0/document.schema.json",
+});
+const result = await build({
+  stdin: { contents, resolveDir: process.cwd() },
+  outfile: "dist/src/conformance/validator.generated.mjs",
+  bundle: true,
+  minify: true,
+  platform: "neutral",
+  format: "esm",
+  metafile: true,
+  write: false,
+});
+if (Object.values(result.metafile.outputs).some(({ imports }) => imports.length !== 0)) {
+  throw new Error("The standalone lifecycle validator must have no runtime imports.");
+}
+await writeFile(result.outputFiles[0].path, result.outputFiles[0].contents);
