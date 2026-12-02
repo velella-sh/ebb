@@ -60,18 +60,18 @@ The [30-day download snapshot](https://raw.githubusercontent.com/hugovk/top-pypi
 | Download rank | Package identity | Rules | Primary evidence and review gap |
 | ---: | --- | ---: | --- |
 | 1 | `pkg:pypi/boto3` | 0 / 0 | AWS lists Boto3 1.x as generally available. Python runtime compatibility and SDK lifecycle are separate. A retirement boundary for the Boto3 line was not identified in the matrix. [AWS SDK lifecycle matrix](https://docs.aws.amazon.com/sdkref/latest/guide/version-support-matrix.html) |
-| 6 | `pkg:pypi/urllib3` | 0 / 0 | Maintainers say the 1.26.x stream is no longer maintained and give no cutoff day. This supports an undated support-end row with a range specific to that stream. [urllib3 migration guide](https://urllib3.readthedocs.io/en/stable/v2-migration-guide.html#sunsetting-urllib3-1-26-x) |
+| 6 | `pkg:pypi/urllib3` | 1 / 1 | The first batch records the undated end of support for 1.26.x. The maintainers' notice covers that series. [urllib3 migration guide](https://urllib3.readthedocs.io/en/stable/v2-migration-guide.html#sunsetting-urllib3-1-26-x) |
 | 8 | `pkg:pypi/requests` | 0 / 0 | The project's policy describes major, minor and hotfix releases. A version-line retirement cutoff requires additional evidence. [Requests release process](https://requests.readthedocs.io/en/latest/community/release-process/) |
-| 18 | `pkg:pypi/pydantic` | 0 / 0 | V1 active development has ended. Critical and security fixes continue until V3 under the maintainer policy. The remaining phase has a release trigger and no calendar day in the checked policy. [Pydantic version policy](https://pydantic.dev/docs/validation/latest/get-started/version-policy/#pydantic-v1) |
+| 18 | `pkg:pypi/pydantic` | 0 / 0 | V1 active development has ended, with no transition day published for an end-of-active-support rule. Critical and security fixes continue until V3 under the maintainer policy. This is a release trigger without a dated end of support. [Pydantic version policy](https://pydantic.dev/docs/validation/latest/get-started/version-policy/#pydantic-v1) |
 | 21 | `pkg:pypi/numpy` | 0 / 0 | NEP 29 documents downstream Python and NumPy compatibility and points to SPEC 0. A maintainer retirement boundary for a particular NumPy distribution line needs separate evidence. [NumPy NEP 29](https://numpy.org/neps/nep-0029-deprecation_policy.html) |
 | 22 | `pkg:pypi/botocore` | 0 / 0 | AWS lists Botocore 1.x as generally available separately from Boto3. A Python-version compatibility cutoff is a different event. [AWS SDK lifecycle matrix](https://docs.aws.amazon.com/sdkref/latest/guide/version-support-matrix.html) |
-| 466 | `pkg:pypi/django` | 20 / 20 | Existing rows record end of life for series through 5.1. The project records the mainstream support end for 6.0 on **2026-08-04** and its extended end at month precision, **April 2027**. Only the exact mainstream date enters the first batch. [Django support schedule](https://www.djangoproject.com/download/#supported-versions) |
+| 466 | `pkg:pypi/django` | 21 / 21 | The registry covers end of life through 5.1 and the end of 6.0 mainstream support on **2026-08-04**. The project gives its 6.0 extended end at month precision, **April 2027**. The mainstream transition for 5.2 LTS is tracked separately in [#1129](https://github.com/velella-sh/ebb/issues/1129). [Django support schedule](https://www.djangoproject.com/download/#supported-versions) |
 
 ### First PyPI batch
 
-Two independent rows fit [the first PyPI rule batch](https://github.com/velella-sh/ebb/issues/1037). Use an absent deadline for the undated event.
+The [first PyPI rule batch](https://github.com/velella-sh/ebb/issues/1037) covers one undated support end and one dated transition to extended support. The packed Node and browser entry points and the generated static API were checked with the versions below.
 
-| Proposed rule ID | Affected scope | Source boundary | Published positive / negative examples |
+| Rule ID | Affected scope | Source boundary | Published matching / nonmatching examples |
 | --- | --- | --- | --- |
 | `python.package.urllib3.end-of-support-1.26` | `vers:pypi/>=1.26\|<1.27.dev0` | End of support for 1.26.x, **day unspecified**. [Maintainer notice](https://urllib3.readthedocs.io/en/stable/v2-migration-guide.html#sunsetting-urllib3-1-26-x) | [1.26.20](https://pypi.org/project/urllib3/1.26.20/) / [2.0.7](https://pypi.org/project/urllib3/2.0.7/) |
 | `python.package.django.end-of-active-support-6.0` | `vers:pypi/>=6.0\|<6.1.dev0` | End of mainstream support on **2026-08-04**. [Django support schedule](https://www.djangoproject.com/download/#supported-versions) | [6.0.10](https://pypi.org/project/Django/6.0.10/) / [6.1.3](https://pypi.org/project/Django/6.1.3/) |

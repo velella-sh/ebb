@@ -5477,6 +5477,53 @@
       }
     },
     {
+      "id": "python.package.django.end-of-active-support-6.0",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/django",
+      "vers": "vers:pypi/>=6.0|<6.1.dev0",
+      "event": "end-of-active-support",
+      "title": "Django 6.0 mainstream support ended",
+      "summary": "Mainstream support for Django 6.0 ended on August 4, 2026. Extended support still covers security fixes and data-loss bugs through April 2027.",
+      "severity": "medium",
+      "deadline": "2026-08-04",
+      "sources": [
+        {
+          "title": "Django supported versions",
+          "url": "https://www.djangoproject.com/download/#supported-versions",
+          "accessedAt": "2026-12-02"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-02",
+        "reviewedAt": "2026-12-02",
+        "reviewer": "codex-agent",
+        "method": "manual"
+      }
+    },
+    {
+      "id": "python.package.urllib3.end-of-support-1.26",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/urllib3",
+      "vers": "vers:pypi/>=1.26|<1.27.dev0",
+      "event": "end-of-support",
+      "title": "urllib3 1.26 is no longer maintained",
+      "summary": "The maintainers state that the urllib3 1.26.x release series is no longer maintained and will receive no new features or fixes.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "urllib3 v2 Migration Guide: Sunsetting urllib3 1.26.x",
+          "url": "https://urllib3.readthedocs.io/en/stable/v2-migration-guide.html#sunsetting-urllib3-1-26-x",
+          "accessedAt": "2026-12-02"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-02",
+        "reviewedAt": "2026-12-02",
+        "reviewer": "codex-agent",
+        "method": "manual"
+      }
+    },
+    {
       "id": "python.symbol.datetime.utcnow",
       "ecosystem": "python",
       "purl": "pkg:generic/python",
