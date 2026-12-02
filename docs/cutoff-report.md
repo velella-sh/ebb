@@ -29,3 +29,11 @@ npm run build
 node dist/evals/cutoff/run.js
 node dist/evals/cutoff/run.js --prompts
 ```
+
+To preview the comparison layout with the same labelled fixture, run the offline report generator. It writes the preview, card and audit sample to the chosen local directory.
+
+```bash
+node dist/tools/cutoff-report.js --preview --out cutoff-preview
+```
+
+The [recorded-run instructions](https://github.com/velella-sh/ebb/blob/main/evals/cutoff/README.md#build-the-comparison-offline) explain the required inputs, per-arm sample sizes, reported intervals and reproducible manual audit.

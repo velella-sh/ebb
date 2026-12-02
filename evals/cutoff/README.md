@@ -57,3 +57,34 @@ node dist/evals/cutoff/run.js \
 ```
 
 A comparison of measured model answers requires recorded raw outputs from matched model runs. The scorer audit against those outputs is tracked separately. See [#698](https://github.com/velella-sh/ebb/issues/698) and [#743](https://github.com/velella-sh/ebb/issues/743).
+
+## Build the comparison offline
+
+```bash
+node dist/tools/cutoff-report.js --preview --out cutoff-preview
+```
+
+This produces a clearly labelled synthetic Markdown preview, a 1200×630 SVG and an audit sample. The manually dispatched **Cutoff report preview** workflow runs the same command and uploads its files as a GitHub Actions artifact.
+
+For a measured run, provide one JSON file per pinned model. The JSON uses `schemaVersion: "ebb.cutoff.recorded.v1"` and `origin: "provider-api"`. Each file contains `provider`, `model`, `date` (UTC day), `cutoff` (provider-stated training or knowledge cutoff, `YYYY-MM` or `YYYY-MM-DD`), `cutoffSource` (the provider documentation URL), `settings` (`temperature` and `maxOutputTokens`), `questionSetSha256`, and an `answers` array. The digest is SHA-256 of `JSON.stringify()` applied to the parsed question set. Each answer has `questionId`, `arm` (`baseline` or `with-ebb`), `prompt` (the full text from `run.js --prompts`) and `raw` (the unchanged reply text). Transport or quota errors must be resolved separately, since the renderer requires one response per question and arm. Preserve refusals and unusual replies for scoring. Never repeat a request based on the content of its response.
+
+```bash
+node dist/tools/cutoff-report.js --recorded recordings/cutoff-raw-*.json \
+  --raw-url https://github.com/velella-sh/ebb/releases/tag/cutoff-YYYY-MM-DD \
+  --out cutoff-output
+```
+
+The report lists each outcome's count and Wilson interval for overall and per-ecosystem paired-arm rates. Its headline and SVG show the first model in model-ID order. For the manual audit, `cutoff-audit.json` selects up to 20 replies without replacement by sorting the SHA-256 digest of `ebb-cutoff-audit-v1`, a NUL separator and the provider/model/question/arm ID. Compare each raw reply independently with the question and its signed answer key. Report the disagreement count over audited replies in [#743](https://github.com/velella-sh/ebb/issues/743), along with the seed and row IDs so the sample can be reproduced.
+
+## Plan for collecting and publishing real replies
+
+The proposed first run uses two pinned model snapshots, 150 questions and two arms, for 300 calls per model and 600 total. Use one independent user message per call, temperature 0, an output limit of 32 tokens, and omit tools and additional system instructions. Select model access and authorize the spend before running. Provide credentials through the trusted runner's environment (`OPENAI_API_KEY` and `ANTHROPIC_API_KEY`).
+
+| Provider | API and snapshot | Cutoff label | Text rates per million tokens |
+| --- | --- | --- | --- |
+| OpenAI | Chat Completions, `gpt-4.1-mini-2025-04-14`, `max_completion_tokens: 32` | 2024-06-01 knowledge cutoff | $0.40 input, $1.60 output. [OpenAI model documentation](https://developers.openai.com/api/docs/models/gpt-4.1-mini) |
+| Anthropic | Messages API `2023-06-01`, `claude-haiku-4-5-20251001`, `max_tokens: 32` | 2025-07 training data cutoff | $1 input, $5 output. [Anthropic model documentation](https://platform.claude.com/docs/en/models/haiku-4-5/overview) |
+
+At a planning allowance of 2,000 input tokens and 32 output tokens per call, the total is about $0.90 before taxes. This is a token-based estimate. Confirm snapshot availability and pricing before dispatch. OpenAI lists the proposed snapshot for shutdown on 14 January 2027. [OpenAI deprecation schedule](https://developers.openai.com/api/docs/deprecations)
+
+After an authorized run, verify the question set and both arms and complete the manual scorer audit. A maintainer can then attach the checked `cutoff-raw-*.json` files and `cutoff-questions.json` (a copy of the exact source question set) to the approved release and publish the generated Markdown and SVG to `docs/cutoff-report.md` and `docs/assets/cutoff-card.svg`. Check the deployed page and card, including a real link preview, before closing [#822](https://github.com/velella-sh/ebb/issues/822). Live recording and release publication are tracked in [#698](https://github.com/velella-sh/ebb/issues/698) and [#807](https://github.com/velella-sh/ebb/issues/807).
