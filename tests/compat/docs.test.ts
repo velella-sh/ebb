@@ -4,15 +4,17 @@ import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 import { Ajv2020 } from "ajv/dist/2020.js";
 
-test("the compatibility guide JavaScript examples run as shown", async () => {
-  const markdown = await readFile("docs/runtime-support.md", "utf8");
-  const examples = [...markdown.matchAll(/```js\n([\s\S]*?)\n```/g)];
-  assert.ok(examples.length > 0);
-  for (const [, example] of examples) {
-    assert.ok(example);
-    execFileSync(process.execPath, ["--input-type=module", "--eval", example]);
-  }
-});
+for (const path of ["docs/runtime-support.md", "docs/upgrade-rules.md"]) {
+  test(`${path} JavaScript examples run as shown`, async () => {
+    const markdown = await readFile(path, "utf8");
+    const examples = [...markdown.matchAll(/```js\n([\s\S]*?)\n```/g)];
+    assert.ok(examples.length > 0);
+    for (const [, example] of examples) {
+      assert.ok(example);
+      execFileSync(process.execPath, ["--input-type=module", "--eval", example]);
+    }
+  });
+}
 
 test("format examples validate against the compatibility schema", async () => {
   const [markdown, schema] = await Promise.all([

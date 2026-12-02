@@ -1,0 +1,178 @@
+{
+  "format": "https://velella.sh/ebb/formats/compat.v1/",
+  "supports": [
+    {
+      "id": "agp-8-gradle-minimum",
+      "section": "#query-results",
+      "subject": "pkg:generic/android/agp",
+      "version": "8.0.0",
+      "runtime": "pkg:generic/gradle",
+      "runtimeVersion": "8.0",
+      "status": "supported"
+    },
+    {
+      "id": "agp-8-gradle-below-minimum",
+      "section": "#query-results",
+      "subject": "pkg:generic/android/agp",
+      "version": "8.0.2",
+      "runtime": "pkg:generic/gradle",
+      "runtimeVersion": "7.6.4",
+      "status": "not-supported"
+    },
+    {
+      "id": "agp-8-jdk-minimum",
+      "section": "#query-results",
+      "subject": "pkg:generic/android/agp",
+      "version": "8.0.0",
+      "runtime": "pkg:generic/java",
+      "runtimeVersion": "17",
+      "status": "supported"
+    },
+    {
+      "id": "agp-8-jdk-below-minimum",
+      "section": "#query-results",
+      "subject": "pkg:generic/android/agp",
+      "version": "8.0.2",
+      "runtime": "pkg:generic/java",
+      "runtimeVersion": "11",
+      "status": "not-supported"
+    },
+    {
+      "id": "agp-7-release-notes-gradle-floor",
+      "section": "#query-results",
+      "subject": "pkg:generic/android/agp",
+      "version": "7.0.0",
+      "runtime": "pkg:generic/gradle",
+      "runtimeVersion": "7.0.2",
+      "status": "supported"
+    },
+    {
+      "id": "agp-unlisted-version",
+      "section": "#query-results",
+      "subject": "pkg:generic/android/agp",
+      "version": "99.0.0",
+      "runtime": "pkg:generic/java",
+      "runtimeVersion": "17",
+      "status": "unknown"
+    },
+    {
+      "id": "agp-preview",
+      "section": "#query-results",
+      "subject": "pkg:generic/android/agp",
+      "version": "9.6.0-alpha07",
+      "runtime": "pkg:generic/gradle",
+      "runtimeVersion": "9.8.2",
+      "status": "unknown"
+    },
+    {
+      "id": "gradle-8.5-runs-on-jdk-21",
+      "section": "#query-results",
+      "subject": "pkg:generic/gradle",
+      "version": "8.5",
+      "runtime": "pkg:generic/java",
+      "runtimeVersion": "21.0.5",
+      "status": "supported"
+    },
+    {
+      "id": "gradle-8.4-toolchain-only-for-jdk-21",
+      "section": "#query-results",
+      "subject": "pkg:generic/gradle",
+      "version": "8.4",
+      "runtime": "pkg:generic/java",
+      "runtimeVersion": "21",
+      "status": "not-supported"
+    },
+    {
+      "id": "gradle-8.14-can-run-on-jdk-8",
+      "section": "#query-results",
+      "subject": "pkg:generic/gradle",
+      "version": "8.14.4",
+      "runtime": "pkg:generic/java",
+      "runtimeVersion": "8",
+      "status": "supported"
+    },
+    {
+      "id": "gradle-9-drops-jdk-8",
+      "section": "#query-results",
+      "subject": "pkg:generic/gradle",
+      "version": "9.0.0",
+      "runtime": "pkg:generic/java",
+      "runtimeVersion": "8",
+      "status": "not-supported"
+    },
+    {
+      "id": "kgp-gradle-upper-bound",
+      "section": "#query-results",
+      "subject": "pkg:maven/org.jetbrains.kotlin/kotlin-gradle-plugin",
+      "version": "2.5.0",
+      "runtime": "pkg:generic/gradle",
+      "runtimeVersion": "9.8.1",
+      "status": "supported"
+    },
+    {
+      "id": "kgp-beyond-gradle-support-window",
+      "section": "#query-results",
+      "subject": "pkg:maven/org.jetbrains.kotlin/kotlin-gradle-plugin",
+      "version": "2.5.0",
+      "runtime": "pkg:generic/gradle",
+      "runtimeVersion": "9.8.2",
+      "status": "not-supported"
+    },
+    {
+      "id": "kgp-agp-lower-bound",
+      "section": "#query-results",
+      "subject": "pkg:maven/org.jetbrains.kotlin/kotlin-gradle-plugin",
+      "version": "2.5.0",
+      "runtime": "pkg:generic/android/agp",
+      "runtimeVersion": "8.8.2",
+      "status": "supported"
+    },
+    {
+      "id": "kgp-below-agp-support-window",
+      "section": "#query-results",
+      "subject": "pkg:maven/org.jetbrains.kotlin/kotlin-gradle-plugin",
+      "version": "2.5.0",
+      "runtime": "pkg:generic/android/agp",
+      "runtimeVersion": "8.8.1",
+      "status": "not-supported"
+    }
+  ],
+  "firstSupporting": [
+    {
+      "id": "first-gradle-on-jdk-8",
+      "section": "#query-results",
+      "subject": "pkg:generic/gradle",
+      "runtime": "pkg:generic/java",
+      "runtimeVersion": "8",
+      "status": "supported",
+      "version": "2.0.0"
+    },
+    {
+      "id": "first-gradle-on-jdk-17",
+      "section": "#query-results",
+      "subject": "pkg:generic/gradle",
+      "runtime": "pkg:generic/java",
+      "runtimeVersion": "17",
+      "status": "supported",
+      "version": "7.3.0"
+    },
+    {
+      "id": "first-gradle-on-jdk-21",
+      "section": "#query-results",
+      "subject": "pkg:generic/gradle",
+      "runtime": "pkg:generic/java",
+      "runtimeVersion": "21",
+      "status": "supported",
+      "version": "8.5.0"
+    },
+    {
+      "id": "first-gradle-on-jdk-27",
+      "section": "#query-results",
+      "subject": "pkg:generic/gradle",
+      "runtime": "pkg:generic/java",
+      "runtimeVersion": "27",
+      "status": "supported",
+      "version": "9.8.0"
+    }
+  ]
+}

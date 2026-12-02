@@ -235,6 +235,13 @@ Every rule carries maintainer review metadata in `provenance`:
 | `importer` | no | Name of the importer tool when `method: "imported"` (e.g. `nodejs-schedule`, `endoflife-date`). |
 | `importerVersion` | no | Version string of the importer tool that drafted the rule. |
 
+### Java and Kotlin calls
+
+For a Java or Kotlin `kind: "call"` matcher in `ebb.registry.v2`, set `module` to
+the fully qualified class name (package and class) and list the method names in
+`targets`. For example, `module: "com.example.BuildTool"` and
+`targets: ["configure"]` identify a call to `BuildTool.configure()`.
+
 ### Symbol-level usage
 
 A `usage` entry of kind `symbol` marks one deprecated function, method, class, or option inside a module, so a rule can say `ReactDOM.render` is deprecated without flagging all of `react-dom`. `purl` and `vers` still say which package versions are affected; the entry says which symbol.
