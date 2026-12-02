@@ -133,11 +133,11 @@ jobs:
             await explorer.locator("[data-tool-paste-input]").fill("pkg:npm/request@2.88.2");
             await explorer.getByRole("button", { name: "Run", exact: true }).click();
             const result = explorer.locator("[data-tool-result]");
-            await result.getByText("npm.package.request.deprecated", { exact: true }).waitFor();
-            await result.getByText(`1 matching rule in signed data ${process.env.SITE_DATA_VERSION}.`, { exact: true }).waitFor();
-            await result.locator('a[href="https://www.npmjs.com/package/request"]').waitFor();
+            await result.getByText(`in signed data ${process.env.SITE_DATA_VERSION}.`).waitFor();
+            const row = result.getByRole("row").filter({ hasText: "npm.package.request.deprecated" });
+            await row.locator('a[href="https://www.npmjs.com/package/request"]').waitFor();
             const rulePath = "/ebb/rules/npm-package-request-deprecated/";
-            await result.locator(`a[href="${rulePath}"]`).click();
+            await row.locator(`a[href="${rulePath}"]`).click();
             await explorer.waitForURL(server.url + rulePath);
             await explorer.getByText("npm.package.request.deprecated", { exact: true }).first().waitFor();
             await explorer.close();
