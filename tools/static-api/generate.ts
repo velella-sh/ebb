@@ -158,7 +158,13 @@ export async function generateStaticApi(options: GenerateStaticApiOptions): Prom
   const registryDir = join(root, "registry");
   const registryEntries = await readdir(registryDir);
   const registryFiles = registryEntries
-    .filter((f) => f.endsWith(".json") && !f.includes("sources.lock") && !f.includes("github-actions-shas"))
+    .filter(
+      (f) =>
+        f.endsWith(".json") &&
+        !f.includes("sources.lock") &&
+        !f.includes("github-actions-shas") &&
+        f !== "aliases.json",
+    )
     .sort();
 
   const allRules: RegistryV2Rule[] = [];
@@ -218,6 +224,9 @@ export async function generateStaticApi(options: GenerateStaticApiOptions): Prom
   // Ensure output directory exists
   await mkdir(outDir, { recursive: true });
 
+  const aliasesPath = join(registryDir, "aliases.json");
+  if (existsSync(aliasesPath)) await copyFile(aliasesPath, join(outDir, "aliases.json"));
+
   // Copy published JSON Schemas to /schemas/
   const schemasDir = join(outDir, "schemas");
   await mkdir(schemasDir, { recursive: true });
@@ -226,6 +235,7 @@ export async function generateStaticApi(options: GenerateStaticApiOptions): Prom
     "rule.v2.schema.json",
     "registry.v2.schema.json",
     "result.v1.schema.json",
+    "aliases.v1.schema.json",
     "prediction.v1.schema.json",
     "compat.v1.schema.json",
     "image-variants.v1.schema.json",

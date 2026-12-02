@@ -9,7 +9,7 @@ import {
   type CheckResult,
   normalizeVersionInput,
   orderMatches,
-  resolveCandidateRules,
+  checkCandidates,
   statusFromMatches,
 } from "./check-core.js";
 import { type CheckAllItem, type CheckAllResult, checkAllWith } from "./check-all-core.js";
@@ -103,10 +103,10 @@ export function asOf(date: string, options?: AsOfOptions): AsOfClient {
   const customRules = options?.rules;
 
   function evaluateCheck(purlOrName: string, version: string): CheckResult {
-    const candidates =
+    const { rules: candidates, matchedVia } =
       customRules !== undefined
-        ? filterCandidatesFromRules(purlOrName, customRules)
-        : resolveCandidateRules(purlOrName);
+        ? { rules: filterCandidatesFromRules(purlOrName, customRules), matchedVia: undefined }
+        : checkCandidates(purlOrName);
 
     const normalised = normalizeVersionInput(version);
     if (!normalised) throw new VersError(`Invalid version "${version}".`);
@@ -128,6 +128,7 @@ export function asOf(date: string, options?: AsOfOptions): AsOfClient {
 
       const matchItem: CheckMatch = {
         ruleId: rule.id,
+        ...(matchedVia ? { matchedVia } : {}),
         event,
         date: ruleDate,
         daysLeft: days,

@@ -15,6 +15,7 @@ import { formatReplacement } from "./replacement-core.js";
 import { daysLeft as daysUntil, RESULT_SCHEMA_VERSION } from "./result.js";
 import { loadEcosystemSync } from "./data/load.js";
 import { productsFromRules, rankProductsForName, type ProductRecord } from "./product-name.js";
+import { registeredRuleAlias } from "./purl-alias.js";
 import { normalizePurl, parsePurl, purlIdentity } from "./purl.js";
 import { lifecycleEventPrecedence, type LifecycleEvent, type RegistryV2, type RegistryV2Rule } from "./registry.js";
 import { confidenceOf } from "./confidence.js";
@@ -142,31 +143,37 @@ export function createEbb(options: CreateEbbOptions): EbbInstance {
 
   const productCatalog: ProductRecord[] = productsFromRules(allRules);
 
-  function resolveCandidateRules(purlOrName: string): readonly RegistryV2Rule[] {
+  function candidatesFor(purlOrName: string): { rules: readonly RegistryV2Rule[]; matchedVia?: "alias" } {
     if (purlOrName.toLowerCase().startsWith("pkg:")) {
       const identity = purlIdentity(parsePurl(normalizePurl(purlOrName)));
-      return versionIndex.get(identity) ?? [];
+      if (fullIndex.has(identity)) return { rules: versionIndex.get(identity) ?? [] };
+      const alias = registeredRuleAlias(identity);
+      return alias ? { rules: versionIndex.get(alias) ?? [], matchedVia: "alias" } : { rules: [] };
     }
     const ranked = rankProductsForName(purlOrName, productCatalog);
-    if (ranked.length === 0) return [];
+    if (ranked.length === 0) return { rules: [] };
     const widest = ranked[0] as ProductRecord;
     if (ranked.length === 1 || widest.rules.length > (ranked[1] as ProductRecord).rules.length) {
-      return versionIndex.get(purlIdentity(widest.purl)) ?? [];
+      return { rules: versionIndex.get(purlIdentity(widest.purl)) ?? [] };
     }
-    return [];
+    return { rules: [] };
   }
 
   function instanceCheck(purlOrName: string, version: string, asOf?: string): CheckResult {
     const effectiveAsOf = asOf ?? options.asOf;
     if (effectiveAsOf !== undefined) daysUntil(null, effectiveAsOf);
-    const candidates = resolveCandidateRules(purlOrName);
+    const { rules: candidates, matchedVia } = candidatesFor(purlOrName);
     const normalised = normalizeVersionInput(version);
     if (!normalised) throw new VersError(`Invalid version "${version}".`);
 
     const matches = orderMatches(
       candidates
         .filter((rule) => versContains(getCompiledVers(rule), normalised))
-        .map((rule) => toCheckMatch(rule, effectiveAsOf)),
+        .map((rule) => {
+          const match = toCheckMatch(rule, effectiveAsOf);
+          if (matchedVia) match.matchedVia = matchedVia;
+          return match;
+        }),
     );
 
     return effectiveAsOf === undefined
@@ -182,7 +189,7 @@ export function createEbb(options: CreateEbbOptions): EbbInstance {
 
   function instanceRulesFor(purl: string, rulesOptions?: RulesForOptions): Rule[] {
     const identity = purlIdentity(parsePurl(normalizePurl(purl)));
-    const rules = fullIndex.get(identity) ?? [];
+    const rules = fullIndex.get(identity) ?? fullIndex.get(registeredRuleAlias(identity) ?? identity) ?? [];
     if (!rulesOptions?.event) return [...rules];
     return rules.filter((rule) => rule.event === rulesOptions.event);
   }
