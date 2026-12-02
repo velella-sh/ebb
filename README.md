@@ -17,6 +17,7 @@
   <a href="https://github.com/velella-sh/ebb/actions/workflows/ci.yml"><img alt="Coverage" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fvelella-sh%2Febb%2Fbadges%2Fcoverage.json&labelColor=1F1F28&style=flat"></a>
   <a href="https://www.npmjs.com/package/@velella/ebb"><img alt="npm" src="https://img.shields.io/npm/v/@velella/ebb?label=npm&logo=npm&logoColor=white&labelColor=1F1F28&color=3F6E66&style=flat"></a>
   <a href="https://jsr.io/@velella/ebb"><img alt="JSR" src="https://img.shields.io/badge/JSR-@velella%2Febb-3F6E66?logo=jsr&logoColor=white&labelColor=1F1F28&style=flat"></a>
+  <a href="https://scorecard.dev/viewer/?uri=github.com/velella-sh/ebb"><img alt="OpenSSF Scorecard" src="https://api.scorecard.dev/projects/github.com/velella-sh/ebb/badge"></a>
 </p>
 
 ```bash
@@ -96,7 +97,7 @@ npx @velella/ebb as-of 2027-05-01 node 22.11.0
 - **Broad dataset:** 830 reviewed rules across 26 registry files. See [Writing a Rule](docs/RULES.md) and [Data Freshness](docs/freshness.md).
 - **Zero runtime dependencies:** Pure ESM with a 674,000-byte packed size cap. See [package size](docs/SIZE.md) and [benchmark measurements](docs/benchmarks.md).
 - **Offline by default:** Complete rules ship in the package; queries run without network round-trips. See [Offline Guide](docs/offline.md).
-- **Cryptographic signing:** Updated data bundles are signed with Sigstore Cosign and verified offline. See [Data Bundles](docs/DATA.md) and [verify a published snapshot](docs/verify.md).
+- **Cryptographic signing:** Updated data bundles are signed with Sigstore Cosign and verified offline. See [Data Bundles](docs/DATA.md) and [verify an Ebb release](docs/verify.md).
 
 ## Documentation
 
