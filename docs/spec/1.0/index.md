@@ -48,6 +48,6 @@ Producers and consumers MUST identify the Lifecycle Format version independently
 | [Maintainer declarations](https://velella.sh/ebb/spec/1.0/declaration/) | Optional profile for JSON, npm and Python declarations |
 | [Interchange mappings](https://velella.sh/ebb/spec/1.0/mapping/) | Informative projections across four target formats |
 
-See the [changelog](https://velella.sh/ebb/spec/changelog/) and [declaration publication issue](https://github.com/velella-sh/ebb/issues/959).
+See the [specification version index](https://velella.sh/ebb/spec/), [changelog](https://velella.sh/ebb/spec/changelog/) and [declaration publication issue](https://github.com/velella-sh/ebb/issues/959).
 
 The [1.0 JSON Schema catalog](https://velella.sh/ebb/schemas/lifecycle/1.0/) links to the stable rule, document, bundle and profile validators.
