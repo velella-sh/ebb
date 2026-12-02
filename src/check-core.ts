@@ -5,7 +5,7 @@
 
 import { BUNDLED_ECOSYSTEMS } from "./data/ecosystems.js";
 import { getDataLoaderVersion, loadEcosystemSync, purlToEcosystems } from "./data/load.js";
-import { productsFromRules, rankProductsForName } from "./product-name.js";
+import { productsFromRules, productVersionScopeCount, rankProductsForName } from "./product-name.js";
 import type { ProductRecord } from "./product-name.js";
 import { normalizePurl, parsePurl, purlIdentity } from "./purl.js";
 import { lifecycleEventPrecedence } from "./registry.js";
@@ -132,14 +132,14 @@ export function resolveAllRulesForIdentity(identity: string): readonly RegistryV
 
 /**
  * Map a bare product name to its purl with lookup's alias table and ranking. A clear widest
- * match wins; a tie on rule count stays ambiguous and throws.
+ * match wins; a tie on version scope count stays ambiguous and throws.
  */
 function resolveProductName(name: string): string {
   ensureEcosystemsLoaded(BUNDLED_ECOSYSTEMS);
   const ranked = rankProductsForName(name, productCatalog as ProductRecord[]);
   if (ranked.length === 0) throw new CheckError(`Unknown product "${name}".`);
   const widest = ranked[0] as ProductRecord;
-  if (ranked.length === 1 || widest.rules.length > (ranked[1] as ProductRecord).rules.length) {
+  if (ranked.length === 1 || productVersionScopeCount(widest) > productVersionScopeCount(ranked[1] as ProductRecord)) {
     return widest.purl;
   }
   throw new CheckError(
