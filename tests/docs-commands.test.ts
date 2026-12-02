@@ -112,6 +112,9 @@ describe("Documentation Commands Suite (Issue #574)", () => {
       copyFileSync(sampleBom, join(tempCwd, "bom.json"));
     }
 
+    copyFileSync(resolve(repoRoot, "examples/declaration/standalone/lifecycle.json"), join(tempCwd, "lifecycle.json"));
+    copyFileSync(resolve(repoRoot, "registry/npm.json"), join(tempCwd, "registry.json"));
+
     // Provide dummy bundle files in temp cwd so file checks don't fail unexpectedly
     const sampleBundle = resolve(repoRoot, "dist/data/bundle.json");
     if (existsSync(sampleBundle)) {
@@ -147,6 +150,8 @@ describe("Documentation Commands Suite (Issue #574)", () => {
 
       const stderr = result.stderr ?? "";
       const stdout = result.stdout ?? "";
+
+      if (args[0] === "validate") assert.equal(result.status, 0, stderr);
 
       // Check for CLI usage syntax errors (unknown option, unsupported agent, invalid flag)
       const isUsageError =

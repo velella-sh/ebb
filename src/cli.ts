@@ -90,6 +90,8 @@ Usage:
   ebb release-log [options]                  List signed data releases known to the local log
   ebb bridge <trivy|grype> <report|-> [options] Pair scanner report with lifecycle findings
   ebb conformance <producer|consumer>        Run Lifecycle Format conformance checks
+  ebb validate [path] [--kind declaration|document] [--format text|json|github]
+                                            Validate a lifecycle declaration or registry
   ebb mcp                                    Start the Model Context Protocol stdio server
   ebb mcp --print-config <agent>             Print MCP config snippet for an agent
   ebb mcp --self-test                        Verify MCP data load with one known check
@@ -488,6 +490,10 @@ export async function runCli(
   args: string[],
   io: CliIo = { stdout: process.stdout, stderr: process.stderr, stdin: process.stdin },
 ): Promise<number> {
+  if (args[0] === "validate") {
+    const { runValidate } = await import("./validate/cli.js");
+    return runValidate(args.slice(1), io);
+  }
   if (args[0] === "conformance") {
     const { runConformance } = await import("./conformance/cli.js");
     return runConformance(args.slice(1), io);
