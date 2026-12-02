@@ -19,19 +19,28 @@ class LoadTests(unittest.TestCase):
 
     def test_bundle_v1_and_v2(self):
         registry = json.loads((ROOT / "registry" / "npm.json").read_text())
-        content = json.dumps(
-            registry, ensure_ascii=False, sort_keys=True, separators=(",", ":")
-        ).encode()
-        digest = hashlib.sha256(content).hexdigest()
         filename = "registry/npm.json"
-        line = f"{filename} {digest}"
+
+        def file_integrity():
+            content = json.dumps(
+                registry, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+            ).encode()
+            digest = hashlib.sha256(content).hexdigest()
+            line = f"{filename} {digest}"
+            content_digest = (
+                "sha256:" + hashlib.sha256((line + "\n").encode()).hexdigest()
+            )
+            return len(content), digest, line, content_digest
+
+        provenance = registry["rules"][0]["provenance"]
+        method = provenance.pop("method")
+        size, digest, line, content_digest = file_integrity()
         manifest = {
             "schemaVersion": "ebb.data-bundle.v1",
             "version": "2026.01.01",
             "createdAt": "2026-01-01T00:00:00Z",
             "minimumEbbVersion": "0.2.0",
-            "contentDigest": "sha256:"
-            + hashlib.sha256((line + "\n").encode()).hexdigest(),
+            "contentDigest": content_digest,
             "files": [
                 {
                     "path": filename,
@@ -43,7 +52,7 @@ class LoadTests(unittest.TestCase):
                         "maxReviewAgeDays", 180
                     ),
                     "sha256": digest,
-                    "bytes": len(content),
+                    "bytes": size,
                 }
             ],
         }
@@ -60,6 +69,17 @@ class LoadTests(unittest.TestCase):
                 digestList=[line],
                 digests={filename: digest},
             )
+            path.write_text(json.dumps(bundle))
+            with self.assertRaisesRegex(ValueError, "rule provenance"):
+                load(path)
+            provenance["method"] = method
+            size, digest, line, content_digest = file_integrity()
+            manifest.update(
+                contentDigest=content_digest,
+                digestList=[line],
+                digests={filename: digest},
+            )
+            manifest["files"][0].update(sha256=digest, bytes=size)
             path.write_text(json.dumps(bundle))
             transport = hashlib.sha256(path.read_bytes()).hexdigest()
             self.assertEqual(

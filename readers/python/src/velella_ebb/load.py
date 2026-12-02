@@ -60,7 +60,7 @@ def _sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-def _registry(document: Any) -> list:
+def _registry(document: Any, *, legacy_provenance: bool = False) -> list:
     _require(
         isinstance(document, dict) and document.get("schemaVersion") == _REGISTRY,
         "expected a v2 registry",
@@ -132,7 +132,10 @@ def _registry(document: Any) -> list:
         provenance = rule.get("provenance")
         _require(
             isinstance(provenance, dict)
-            and provenance.get("method") in ("manual", "upstream", "imported")
+            and (
+                provenance.get("method") in ("manual", "upstream", "imported")
+                or (legacy_provenance and "method" not in provenance)
+            )
             and all(
                 isinstance(provenance.get(key), str) and provenance[key]
                 for key in ("observedAt", "reviewedAt", "reviewer")
@@ -234,7 +237,10 @@ def _bundle(document: dict) -> list:
         hashes[path] = digest
         if entry.get("kind") == "registry":
             registry = files[path]
-            registry_rules = _registry(registry)
+            # Previously published v1 bundles predate the required method field.
+            registry_rules = _registry(
+                registry, legacy_provenance=format_ == _FORMAT_V1
+            )
             ecosystem = registry["ecosystem"]
             _require(
                 entry.get("ecosystem") == ecosystem
