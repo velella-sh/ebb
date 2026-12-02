@@ -1,4 +1,4 @@
-import { canonicalAliases } from "./data/purl-aliases.js";
+import { canonicalAliases } from "./purl-alias-data.js";
 
 let aliases: ReadonlyMap<string, string> | undefined;
 

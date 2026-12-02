@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { Ajv2020 } from "ajv/dist/2020.js";
 import { check, checkAll, createEbb, rulesFor } from "../../src/index.js";
 import { check as browserCheck } from "../../src/browser.js";
-import { canonicalAliases } from "../../src/data/purl-aliases.js";
+import { canonicalAliases } from "../../src/purl-alias-data.js";
 import { isIsoDate } from "../../src/registry.js";
 import { purlIdentity } from "../../src/purl.js";
 import { collectAliasIdentifiers } from "../../tools/purl-aliases-endoflife.js";

@@ -60,7 +60,12 @@ async function main() {
   );
   const aliases = [...keys].sort().flatMap((purl) => {
     const canonical = canonicalByPurl.get(purl);
-    const entry = identifiers.get(purl) ?? (canonical && identifiers.get(canonical.canonical));
+    const legacyEntry = identifiers.get(purl);
+    const canonicalEntry = canonical && identifiers.get(canonical.canonical);
+    const entry =
+      legacyEntry && canonicalEntry && legacyEntry.endoflife !== canonicalEntry.endoflife
+        ? undefined
+        : (legacyEntry ?? canonicalEntry);
     if (!canonical && !entry) return [];
     return [
       {
@@ -78,7 +83,9 @@ async function main() {
   if (values.output) await writeFile(values.output, serialized);
   else process.stdout.write(serialized);
   if (values["runtime-output"]) {
-    const pairs = [...canonicalByPurl].map(([purl, { canonical }]) => `  ${JSON.stringify([canonical, purl])},`);
+    const pairs = [...canonicalByPurl].map(
+      ([purl, { canonical }]) => `  [${JSON.stringify(canonical)}, ${JSON.stringify(purl)}],`,
+    );
     await writeFile(
       values["runtime-output"],
       [

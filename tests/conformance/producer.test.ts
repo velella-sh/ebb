@@ -6,7 +6,7 @@ import { checkProducer } from "../../src/conformance/producer.js";
 import type { RegistryV2 } from "../../src/registry.js";
 import { lifecycleValidators, readJson, registryPaths } from "../schemas/fixtures.js";
 
-const vectorFiles = ["matching", "events", "predictions"];
+const vectorFiles = ["matching", "events", "predictions", "aliases"];
 const fixtures = await Promise.all(
   vectorFiles.map(
     async (name) =>
@@ -27,15 +27,18 @@ test("all authored vectors validate and cite every matching, event and predictio
   const { get } = await lifecycleValidators();
   const validateDocument = get("document");
   const ids = new Set<string>();
-  for (const [index, records] of fixtures.entries()) {
-    assert.ok(validate(records), JSON.stringify(validate.errors));
-    const spec = await readFile(`docs/spec/1.0/${vectorFiles[index]}.md`, "utf8");
+  for (const name of ["matching", "events", "predictions"]) {
+    const records = fixtures.flat();
+    const spec = await readFile(`docs/spec/1.0/${name}.md`, "utf8");
     const headings = [...spec.matchAll(/^### (ELF-[A-Z]+-\d+)$/gm)].map(([, id]) => id);
     for (const id of headings)
       assert.ok(
         records.some((record) => record.spec.includes(id!)),
         id,
       );
+  }
+  for (const records of fixtures) {
+    assert.ok(validate(records), JSON.stringify(validate.errors));
     for (const { id, rules } of records) {
       assert.ok(!ids.has(id), id);
       ids.add(id);

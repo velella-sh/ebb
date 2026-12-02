@@ -12,6 +12,20 @@
       "spec": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "pattern": "^ELF-[A-Z]+-[0-9]{2}$" } },
       "rules": { "type": "array", "items": { "$ref": "https://velella.sh/ebb/schemas/lifecycle/1.0/rule.schema.json" } },
       "predictions": { "type": "array", "items": { "$ref": "https://velella.sh/ebb/schemas/lifecycle/1.0/prediction.schema.json#/$defs/prediction" } },
+      "aliases": {
+        "type": "array",
+        "minItems": 1,
+        "uniqueItems": true,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["purl", "canonical"],
+          "properties": {
+            "purl": { "type": "string", "pattern": "^pkg:" },
+            "canonical": { "type": "string", "pattern": "^pkg:" }
+          }
+        }
+      },
       "schemes": { "$ref": "#/$defs/tags" },
       "profiles": { "$ref": "#/$defs/tags" },
       "query": {
@@ -33,6 +47,7 @@
           "status": { "enum": ["affected", "no-match", "unknown", "invalid-version"] },
           "event": { "enum": [null, "deprecated", "end-of-support", "end-of-life", "removed", "scheduled-end-of-life", "end-of-active-support", "end-of-extended-support"] },
           "deadline": { "anyOf": [{ "type": "null" }, { "$ref": "#/$defs/date" }] },
+          "matchedVia": { "const": "alias" },
           "matchedRuleIds": { "$ref": "#/$defs/tags" },
           "prediction": {
             "anyOf": [

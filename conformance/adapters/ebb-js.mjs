@@ -6,10 +6,12 @@ import { predictionForVersion } from "@velella/ebb/predict";
 import { lifecycleEventPrecedence, REGISTRY_V2_SCHEMA_VERSION } from "@velella/ebb/registry";
 import { VersError } from "@velella/ebb/vers";
 
-function answer({ rules, query, predictions }) {
+function answer({ rules, query, predictions, aliases }) {
   const identity = purlIdentity(normalizePurl(query.purl));
+  const legacy = aliases?.find(({ canonical }) => canonical === identity)?.purl;
+  const storedIdentity = rules.some(({ purl }) => purl === identity) ? identity : (legacy ?? identity);
   const visible = rules.filter(
-    (rule) => rule.purl === identity && (!query.historical || rule.provenance.observedAt <= query.asOf),
+    (rule) => rule.purl === storedIdentity && (!query.historical || rule.provenance.observedAt <= query.asOf),
   );
   const readSync = (path) => {
     const ecosystem = path.replace(/^registry\//u, "").replace(/\.json$/u, "");
@@ -40,6 +42,7 @@ function answer({ rules, query, predictions }) {
       deadline: first?.deadline ?? null,
       matchedRuleIds: matched.map(({ id }) => id),
     };
+    if (first && matchesById.get(first.id)?.matchedVia === "alias") response.matchedVia = "alias";
     if (predictions !== undefined) {
       const prediction = predictionForVersion(predictions.filter((record) => record.purl === identity), visible, query.version);
       response.prediction = prediction ? { kind: "predicted", ...prediction.predictedEnd, confidence: prediction.confidence } : null;

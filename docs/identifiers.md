@@ -29,7 +29,7 @@ The 26 November 2026 audit snapshot has 229 generic identifiers and 575 rule row
 npm run build
 node dist/tools/purl-audit.js
 node dist/tools/purl-audit.js --ref 862a418 --json
-node dist/tools/purl-aliases-endoflife.js --checked-at 2026-12-02 --output registry/aliases.json --runtime-output src/data/purl-aliases.ts
+node dist/tools/purl-aliases-endoflife.js --checked-at 2026-12-02 --output registry/aliases.json --runtime-output src/purl-alias-data.ts
 ```
 
 Pass `--input <file>` to reproduce the alias table using a saved response from the upstream `/api/v1/products/full` endpoint. See the [migration note](https://velella.sh/ebb/migration-canonical-purls/) for affected rule IDs and release policy.

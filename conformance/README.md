@@ -8,7 +8,7 @@ Each vector names its normative requirements in `spec`, supplies inline `rules`,
 
 For example, `upper-bound-exclusive` asks about version `2.0.0` of a known package whose affected range ends immediately before `2.0.0`. Its expected status is `no-match`. `unknown` means there is no visible rule for that identity. Neither status claims that the package is supported. `schemes` and `profiles` declare capabilities a runner can use to skip vectors that its adapter cannot answer.
 
-The `matching.json`, `events.json` and `predictions.json` arrays use `vector.schema.json`. Historical vectors require `historical-projection`, the optional mode that derives an effective event for a selected day. Prediction vectors require `ebb.prediction.v1`. The older `compat.json`, `image-variants.json` and `predict.json` files use their original profile fixture formats.
+The `matching.json`, `events.json`, `predictions.json` and `aliases.json` arrays use `vector.schema.json`. Historical vectors require `historical-projection`, the optional mode that derives an effective event for a selected day. Prediction vectors require `ebb.prediction.v1`. Alias vectors require `purl-aliases` and supply the reviewed canonical and stored PURL pairs. An affected match reached through an alias includes `matchedVia: "alias"`. The older `compat.json`, `image-variants.json` and `predict.json` files use their original profile fixture formats.
 
 ## Producers
 

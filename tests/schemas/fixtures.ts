@@ -29,8 +29,7 @@ export async function lifecycleValidators() {
 }
 
 export async function registryPaths(): Promise<string[]> {
-  // These two JSON files are the source cache and action SHAs, not rule registries.
-  const auxiliary = new Set(["github-actions-shas.json", "sources.lock.json"]);
+  const auxiliary = new Set(["aliases.json", "github-actions-shas.json", "sources.lock.json"]);
   return (await readdir("registry"))
     .filter((name) => name.endsWith(".json") && !auxiliary.has(name))
     .sort()
