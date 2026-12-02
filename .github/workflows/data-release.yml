@@ -279,8 +279,8 @@ jobs:
             rules.csv rules.jsonl counts-by-*.csv predictions.csv predictions.jsonl \
             prediction-table.json dataset-manifest.json LICENSE-DATA) > out/DATASET-SHA256SUMS
           (cd out && sha256sum --check --strict DATASET-SHA256SUMS)
-          (cd out && sha256sum -- *) > release-checksums.txt
-          mv release-checksums.txt out/SHA256SUMS
+          # Preserve the bundle/log checksum contract for readers that download only those assets.
+          (cd out && sha256sum ebb-data-*.json release-log.jsonl release-log.jsonl.sigstore.json > SHA256SUMS)
           (cd out && sha256sum --check --strict SHA256SUMS)
 
       - name: Sign dataset checksums

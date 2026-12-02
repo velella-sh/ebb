@@ -156,7 +156,10 @@ test("the release log is extended from the previous release, checked, signed, an
     commands,
     /cosign sign-blob --yes --bundle out\/release-log\.jsonl\.sigstore\.json out\/release-log\.jsonl/,
   );
-  assert.match(commands, /\(cd out && sha256sum -- \*\) > release-checksums\.txt/);
+  assert.match(
+    commands,
+    /sha256sum ebb-data-\*\.json release-log\.jsonl release-log\.jsonl\.sigstore\.json > SHA256SUMS/,
+  );
 });
 
 test("release-log-4: release workflow generates release notes and uses them as release body", () => {
