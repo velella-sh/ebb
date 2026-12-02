@@ -10,11 +10,12 @@ const ajv = new Ajv2020({
   loopEnum: 3,
   code: { source: true, esm: true, optimize: 2 },
 });
-for (const name of ["rule", "document"]) {
+for (const name of ["rule", "document", "declaration"]) {
   ajv.addSchema(JSON.parse(await readFile(`schemas/lifecycle/1.0/${name}.schema.json`, "utf8")));
 }
 const contents = standaloneCode(ajv, {
   validate: "https://velella.sh/ebb/schemas/lifecycle/1.0/document.schema.json",
+  validateDeclaration: "https://velella.sh/ebb/schemas/lifecycle/1.0/declaration.schema.json",
 });
 const result = await build({
   stdin: { contents, resolveDir: process.cwd() },

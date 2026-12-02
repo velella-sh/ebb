@@ -29,6 +29,8 @@ interface Workflow {
     string,
     {
       "runs-on"?: string;
+      if?: string;
+      uses?: string;
       permissions?: Record<string, string>;
       env?: Record<string, string>;
       steps: Step[];
@@ -38,6 +40,7 @@ interface Workflow {
 
 const path = ".github/workflows/data-release.yml";
 const workflow = parse(await readFile(resolve(path), "utf8")) as Workflow;
+const mirrorWorkflow = parse(await readFile(".github/workflows/dataset-publish.yml", "utf8")) as Workflow;
 const job = workflow.jobs.release!;
 const commands = job.steps.map((step) => step.run ?? "").join("\n");
 
@@ -65,8 +68,8 @@ test("the release job can read source artifacts and has the existing publishing 
 });
 
 test("third-party actions are pinned to exact versions", () => {
-  for (const item of Object.values(workflow.jobs)) {
-    for (const step of item.steps.filter((s) => s.uses)) {
+  for (const item of [...Object.values(workflow.jobs), ...Object.values(mirrorWorkflow.jobs)]) {
+    for (const step of (item.steps ?? []).filter((s) => s.uses)) {
       // `./` and `$/` resolve inside this repository, so neither carries a pinned ref.
       if (step.uses!.startsWith("$/") || step.uses!.startsWith("./")) continue;
       assert.match(step.uses!, /^[\w./-]+@[0-9a-f]{40}$/, step.uses);
@@ -122,13 +125,27 @@ test("the workflow and the verifier agree on who may sign", () => {
 });
 
 test("it publishes the bundle, its signature, and checksums", () => {
+  assert.match(commands, /sha256sum -- .*rules\.csv rules\.jsonl counts-by-\*\.csv/s);
+  assert.match(commands, /sha256sum --check --strict SHA256SUMS/);
   assert.match(
     commands,
-    /sha256sum ebb-data-\*\.json ebb-data-\*\.sigstore\.json release-log\.jsonl release-log\.jsonl\.sigstore\.json > SHA256SUMS/,
+    /cosign sign-blob --yes --bundle out\/DATASET-SHA256SUMS\.sigstore\.json out\/DATASET-SHA256SUMS/,
   );
   assert.match(commands, /gh release create .* out\/\*/s);
   assert.match(commands, /--latest=false/, "a data bundle must never become the repository's Latest release");
   assert.match(commands, /--verify-tag/);
+});
+
+test("data release builds and checks the snapshot before publication and calls the mirror only after publication", () => {
+  const snapshot = job.steps.findIndex((step) => step.name === "Build and replay the research snapshot");
+  const sign = job.steps.findIndex((step) => step.name === "Sign dataset checksums");
+  const publish = job.steps.findIndex((step) => step.name === "Publish the release");
+  assert.ok(snapshot >= 0 && snapshot < sign && sign < publish);
+  assert.match(job.steps[snapshot]!.run!, /rebuild --rules out\/rules\.jsonl/);
+  assert.match(job.steps[snapshot]!.run!, /cmp "\$table"/);
+  assert.match(job.steps[sign]!.if!, /github\.ref_type == 'tag'/);
+  assert.match(workflow.jobs.dataset?.if ?? "", /published == 'true' && vars\.EBB_HF_DATASET != ''/);
+  assert.equal(workflow.jobs.dataset?.uses, "./.github/workflows/dataset-publish.yml");
 });
 
 test("the release log is extended from the previous release, checked, signed, and published with the bundle", () => {
@@ -139,7 +156,10 @@ test("the release log is extended from the previous release, checked, signed, an
     commands,
     /cosign sign-blob --yes --bundle out\/release-log\.jsonl\.sigstore\.json out\/release-log\.jsonl/,
   );
-  assert.match(commands, /sha256sum .*release-log\.jsonl/);
+  assert.match(
+    commands,
+    /sha256sum ebb-data-\*\.json release-log\.jsonl release-log\.jsonl\.sigstore\.json > SHA256SUMS/,
+  );
 });
 
 test("release-log-4: release workflow generates release notes and uses them as release body", () => {

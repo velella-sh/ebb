@@ -258,9 +258,40 @@ jobs:
             --out-md DATA-CHANGELOG.md \
             --out-feed out/data-changelog.atom
 
+      - name: Build and replay the research snapshot
+        if: steps.check_needed.outputs.needed == 'changed' || github.event_name != 'schedule'
+        run: |
+          node dist/tools/dataset-export.js snapshot \
+            --bundle "${BUNDLE}" --predictions registry/tables/predictions.json --out out
+          node dist/tools/dataset-export.js rebuild --rules out/rules.jsonl --out "${RUNNER_TEMP}/dataset-replay"
+          for table in out/counts-by-*.csv; do
+            cmp "$table" "${RUNNER_TEMP}/dataset-replay/${table##*/}"
+          done
+          cp registry/tables/predictions.json out/prediction-table.json
+          cp LICENSE-DATA out/LICENSE-DATA
+
       - name: Checksums
         if: steps.check_needed.outputs.needed == 'changed' || github.event_name != 'schedule'
-        run: (cd out && sha256sum ebb-data-*.json ebb-data-*.sigstore.json release-log.jsonl release-log.jsonl.sigstore.json > SHA256SUMS)
+        run: |
+          export LC_ALL=C
+          (cd out && sha256sum -- \
+            "ebb-data-${VERSION}.json" "ebb-data-${VERSION}.json.sigstore.json" \
+            rules.csv rules.jsonl counts-by-*.csv predictions.csv predictions.jsonl \
+            prediction-table.json dataset-manifest.json LICENSE-DATA) > out/DATASET-SHA256SUMS
+          (cd out && sha256sum --check --strict DATASET-SHA256SUMS)
+          # Preserve the bundle/log checksum contract for readers that download only those assets.
+          (cd out && sha256sum ebb-data-*.json release-log.jsonl release-log.jsonl.sigstore.json > SHA256SUMS)
+          (cd out && sha256sum --check --strict SHA256SUMS)
+
+      - name: Sign dataset checksums
+        if: github.ref_type == 'tag' || (github.event_name == 'schedule' && steps.check_needed.outputs.needed == 'changed')
+        run: |
+          cosign sign-blob --yes --bundle out/DATASET-SHA256SUMS.sigstore.json out/DATASET-SHA256SUMS
+          cosign verify-blob \
+            --bundle out/DATASET-SHA256SUMS.sigstore.json \
+            --certificate-oidc-issuer "${OIDC_ISSUER}" \
+            --certificate-identity-regexp "${IDENTITY_PATTERN}" \
+            out/DATASET-SHA256SUMS
 
       - name: Keep the files as an artifact
         if: steps.check_needed.outputs.needed == 'changed' || github.event_name != 'schedule'
@@ -274,6 +305,7 @@ jobs:
         if: github.event_name == 'schedule' && steps.check_needed.outputs.needed == 'changed'
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.version.outputs.tag }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -286,6 +318,7 @@ jobs:
         if: github.ref_type == 'tag' || (github.event_name == 'schedule' && steps.check_needed.outputs.needed == 'changed')
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.version.outputs.tag }}
         run: |
           RELEASE_TAG="${GITHUB_REF_NAME}"
           if [ "${GITHUB_REF_TYPE}" != "tag" ]; then
@@ -359,3 +392,16 @@ jobs:
           npm install -g @velella/ebb
           ebb update
           ebb verify
+
+  dataset:
+    needs: release
+    if: always() && needs.release.outputs.published == 'true' && vars.EBB_HF_DATASET != ''
+    uses: ./.github/workflows/dataset-publish.yml
+    permissions:
+      contents: read
+      issues: write
+    with:
+      version: ${{ needs.release.outputs.version }}
+      dataset: ${{ vars.EBB_HF_DATASET }}
+    secrets:
+      hf_token: ${{ secrets.EBB_HF_TOKEN }}
