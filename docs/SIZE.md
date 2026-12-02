@@ -7,7 +7,7 @@ permalink: /size/
 
 # Package Size and Budget
 
-The npm package has no runtime dependencies. CI caps the packed tarball at **650,000 bytes**. See [dated performance measurements](/benchmarks/) for the test environment and commands. [Infrastructure size decision](/decisions/infrastructure-size-budget/) · [Compatibility size decision](/decisions/compatibility-size-budget/)
+The npm package has no runtime dependencies. CI caps the packed tarball at **670,000 bytes**. See [dated performance measurements](/benchmarks/) for the test environment and commands. [Infrastructure size decision](/decisions/infrastructure-size-budget/) · [Compatibility size decision](/decisions/compatibility-size-budget/)
 
 Consumers can import `@velella/ebb/data/<ecosystem>` to use a single ecosystem. Package tarball size and a downstream application’s bundle size are measured separately.
 
@@ -27,7 +27,7 @@ The tool calculates:
 
 In CI, every pull request runs this check (`.github/workflows/size.yml`) and fails if the packed size exceeds the defined budget in `package.json`.
 
-The [successor data budget decision](/decisions/successor-data-budget/) records the measured increase.
+The [successor data budget decision](/decisions/successor-data-budget/) and [conformance budget decision](/decisions/conformance-size-budget/) record the measured increases.
 
 ## Raising the Budget
 
