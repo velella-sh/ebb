@@ -54,7 +54,7 @@ jobs:
             exit 1
           fi
 
-      - uses: $/.github/actions/setup
+      - uses: ./.github/actions/setup
         with:
           package-manager-cache: false
 
@@ -92,9 +92,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          PREVIOUS_TAG=$(gh release list --limit 200 --json tagName --jq '
-            [.[].tagName | select(test("^data-v[0-9]{4}\\.[0-9]{2}\\.[0-9]{2}(\\.[1-9][0-9]*)?$"))]
+          PREVIOUS_TAG=$(gh release list --limit 200 --json tagName | jq -r --arg current "$GITHUB_REF_NAME" '
+            [.[].tagName | select(. != $current and test("^data-v[0-9]{4}\\.[0-9]{2}\\.[0-9]{2}(\\.[1-9][0-9]*)?$"))]
             | max_by(ltrimstr("data-v") | split(".") | map(tonumber)) // empty')
+          echo "previous_tag=${PREVIOUS_TAG}" >> "$GITHUB_OUTPUT"
           : > previous-log.jsonl
           if [ -n "${PREVIOUS_TAG}" ]; then
             gh release download "${PREVIOUS_TAG}" --pattern release-log.jsonl --dir previous-release 2>/dev/null \
@@ -222,14 +223,19 @@ jobs:
             out/release-log.jsonl
 
       - name: Generate release notes and diff asset
+        id: notes
         if: steps.check_needed.outputs.needed == 'changed' || github.event_name != 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREVIOUS_TAG: ${{ steps.check_needed.outputs.previous_tag }}
         run: |
           PREVIOUS_BUNDLE=""
-          PREVIOUS_TAG=$(gh release list --limit 200 --json tagName --jq '[.[].tagName | select(startswith("data-v"))] | map(select(. != "'"${GITHUB_REF_NAME}"'")) | sort | last // empty')
           if [ -n "${PREVIOUS_TAG}" ]; then
-            gh release download "${PREVIOUS_TAG}" --pattern "ebb-data-*.json" --dir previous-data 2>/dev/null \
-              && PREVIOUS_BUNDLE=$(find previous-data -name "ebb-data-*.json" | grep -v "sigstore" | head -n 1) || true
+            previous_filename="ebb-data-${PREVIOUS_TAG#data-v}.json"
+            gh release download "${PREVIOUS_TAG}" --pattern "$previous_filename" --dir previous-data
+            PREVIOUS_BUNDLE="previous-data/${previous_filename}"
           fi
+          echo "previous_bundle=${PREVIOUS_BUNDLE}" >> "$GITHUB_OUTPUT"
           node dist/tools/data-release-notes.js \
             ${PREVIOUS_BUNDLE:+--from "$PREVIOUS_BUNDLE"} \
             --to "${BUNDLE}" \
@@ -240,13 +246,10 @@ jobs:
 
       - name: Generate data changelog and Atom feed
         if: steps.check_needed.outputs.needed == 'changed' || github.event_name != 'schedule'
+        env:
+          CREATED_AT: ${{ steps.version.outputs.created_at }}
+          PREVIOUS_BUNDLE: ${{ steps.notes.outputs.previous_bundle }}
         run: |
-          PREVIOUS_BUNDLE=""
-          PREVIOUS_TAG=$(gh release list --limit 200 --json tagName --jq '[.[].tagName | select(startswith("data-v"))] | map(select(. != "'"${GITHUB_REF_NAME}"'")) | sort | last // empty')
-          if [ -n "${PREVIOUS_TAG}" ]; then
-            gh release download "${PREVIOUS_TAG}" --pattern "ebb-data-*.json" --dir previous-data 2>/dev/null \
-              && PREVIOUS_BUNDLE=$(find previous-data -name "ebb-data-*.json" | grep -v "sigstore" | head -n 1) || true
-          fi
           node dist/tools/data-changelog.js \
             ${PREVIOUS_BUNDLE:+--from "$PREVIOUS_BUNDLE"} \
             --to "${BUNDLE}" \
@@ -269,10 +272,13 @@ jobs:
 
       - name: Create tag if scheduled
         if: github.event_name == 'schedule' && steps.check_needed.outputs.needed == 'changed'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git tag "${TAG}"
+          gh auth setup-git
           git push origin "${TAG}"
 
       - name: Publish the release
@@ -306,6 +312,7 @@ jobs:
           npm version patch --no-git-tag-version
           git add package.json package-lock.json
           git commit -m "chore(release): bump package version for data release ${VERSION}"
+          gh auth setup-git
           git push --force origin "$branch"
           title="chore: patch release with data ${VERSION}"
           if gh pr view "$branch" --json number >/dev/null 2>&1; then
