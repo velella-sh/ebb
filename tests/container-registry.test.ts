@@ -13,14 +13,14 @@ async function rules() {
   return validateRegistryV2(JSON.parse(await readFile(join(packageRoot, "registry/container.json"), "utf8"))).rules;
 }
 
-test("container registry has thirty-five image rules, two Dockerfile rules, and eighteen host OS rules with vendor sources", async () => {
+test("container registry has thirty-five image rules, two Dockerfile rules, and twenty host OS rules with vendor sources", async () => {
   const all = await rules();
   const images = all.filter((rule) => rule.purl.startsWith("pkg:docker/library/"));
   const dockerfile = all.filter((rule) => rule.purl === "pkg:generic/dockerfile");
   const hosts = all.filter((rule) => rule.purl.startsWith("pkg:generic/") && rule.purl !== "pkg:generic/dockerfile");
   assert.equal(images.length, 35);
   assert.equal(dockerfile.length, 2);
-  assert.equal(hosts.length, 18);
+  assert.equal(hosts.length, 20);
   assert.equal(all.length, images.length + dockerfile.length + hosts.length);
   for (const rule of all) {
     assert.ok(rule.sources.every((source) => source.url.startsWith("https://")));
@@ -84,6 +84,7 @@ test("scheduled image and host lines have low-severity rules for exactly the sou
       ["container.ubuntu.eol-22.04", "vers:semver/>=22.0.0|<22.10.0", "low", "2027-06-01"],
       ["container.debian.eol-12", "vers:semver/>=12.0.0|<13.0.0", "low", "2028-06-30"],
       ["container.host-debian.eol-12", "vers:semver/>=12.0.0|<13.0.0", "low", "2028-06-30"],
+      ["container.host-amazon-linux.eol-2023", "vers:semver/>=2023.0.0|<2024.0.0", "low", "2029-06-30"],
       ["container.host-alpine.eol-3.24", "vers:semver/>=3.24.0|<3.25.0", "low", "2028-06-01"],
       ["container.host-alpine.eol-3.23", "vers:semver/>=3.23.0|<3.24.0", "low", "2027-11-01"],
       ["container.host-alpine.eol-3.22", "vers:semver/>=3.22.0|<3.23.0", "low", "2027-05-01"],
