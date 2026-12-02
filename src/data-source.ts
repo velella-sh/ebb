@@ -24,6 +24,11 @@ setNodeLoaderProvider(getActiveDataSync);
 
 const infrastructureRegistryPath = "registry/infrastructure.json";
 
+// Deno loads JSR modules over HTTPS. Their packaged registries are importable modules, not local files.
+const bundledRegistries = import.meta.url.startsWith("file:")
+  ? undefined
+  : (await import("./data/bundled-data.js")).BUNDLED_DATA;
+
 export type DataSourceKind = "bundled" | "cache" | "pinned";
 
 export interface DataSourceInfo {
@@ -178,6 +183,10 @@ export function verifyDataBundle(
 }
 
 function readBundledSync(path: string): unknown {
+  if (bundledRegistries) {
+    const ecosystem = /^registry\/([^/]+)\.json$/.exec(path)?.[1];
+    if (ecosystem && Object.hasOwn(bundledRegistries, ecosystem)) return bundledRegistries[ecosystem];
+  }
   return JSON.parse(readFileSync(findPackageFileSync(path, import.meta.url), "utf8")) as unknown;
 }
 

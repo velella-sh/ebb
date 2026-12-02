@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
-import { execFileSync, spawnSync } from "node:child_process";
+import { execFile, execFileSync, spawnSync } from "node:child_process";
+import { once } from "node:events";
+import { readFile } from "node:fs";
+import { createServer } from "node:http";
 import { test } from "node:test";
+import { promisify } from "node:util";
 
 function isDenoAvailable(): boolean {
   try {
@@ -73,6 +77,40 @@ test("deno: executes standard root entry with file permissions", { skip: !isDeno
     encoding: "utf8",
   });
   assert.equal(output.trim(), "");
+});
+
+test("deno: checks the packaged root from an HTTP module URL, as on JSR", { skip: !isDenoAvailable() }, async (t) => {
+  const server = createServer((request, response) => {
+    const { pathname } = new URL(request.url ?? "/", "http://localhost");
+    const file = /^\/(dist\/src\/[\w./-]+\.js)$/.exec(pathname)?.[1];
+    if (!file) {
+      response.writeHead(404).end();
+      return;
+    }
+
+    readFile(file, (error, source) => {
+      if (error) response.writeHead(404).end();
+      else response.writeHead(200, { "Content-Type": "application/javascript" }).end(source);
+    });
+  });
+  server.listen(0, "127.0.0.1");
+  await once(server, "listening");
+  t.after(() => server.close());
+  const address = server.address();
+  assert(address && typeof address !== "string");
+
+  const { stdout } = await promisify(execFile)(
+    "deno",
+    [
+      "eval",
+      "--no-lock",
+      `import { check } from "http://127.0.0.1:${address.port}/dist/src/index.js";
+       console.log(JSON.stringify(check("pkg:npm/request", "2.88.2", "2026-12-03")));`,
+    ],
+    { timeout: 20_000 },
+  );
+  const { check } = await import("../../src/index.js");
+  assert.deepEqual(JSON.parse(stdout), check("pkg:npm/request", "2.88.2", "2026-12-03"));
 });
 
 test("deno: executes CLI binary under Deno runtime", { skip: !isDenoAvailable() }, () => {

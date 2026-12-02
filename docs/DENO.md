@@ -16,6 +16,9 @@ It has **zero runtime dependencies** and works with Deno's native TypeScript sup
 > [!TIP]
 > Ebb is published to both npm and JSR (`@velella/ebb`) with first-class TypeScript types and zero runtime dependencies.
 
+> [!NOTE]
+> In JSR version 0.2.0, lifecycle checks through the root import fail because the bundled data loader expects files on disk. Use `jsr:@velella/ebb@0.2.0/browser` for offline checks or `npm:@velella/ebb@0.2.0` for the root API.
+
 ---
 
 ## Quick Start
@@ -62,7 +65,7 @@ console.log(batch.summary);
 Run with standard Deno permissions:
 
 :::terminal
-$ deno run --allow-read main.ts
+$ deno run --allow-read --allow-env --allow-sys main.ts
 :::
 
 ---
