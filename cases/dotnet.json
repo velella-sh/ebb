@@ -89,6 +89,21 @@
       "purl": "pkg:generic/dotnet",
       "version": "1.0.0",
       "rules": ["dotnet.runtime.end-of-support-1.0"]
+    },
+    {
+      "purl": "pkg:nuget/Microsoft.AspNet.Mvc",
+      "version": "4.0.20710",
+      "rules": ["dotnet.package.microsoft-aspnet-mvc.end-of-support-4"]
+    },
+    {
+      "purl": "pkg:nuget/Microsoft.AspNet.Mvc",
+      "version": "5.0.0-beta1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:nuget/Microsoft.AspNet.Mvc",
+      "version": "5.3.0",
+      "rules": []
     }
   ]
 }

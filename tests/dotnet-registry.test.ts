@@ -13,9 +13,9 @@ async function rules() {
   return validateRegistryV2(JSON.parse(await readFile(join(packageRoot, "registry/dotnet.json"), "utf8"))).rules;
 }
 
-test("the .NET registry has eighteen valid rules, each citing an authoritative source", async () => {
+test("the .NET registry has nineteen valid rules, each citing an authoritative source", async () => {
   const all = await rules();
-  assert.equal(all.length, 18);
+  assert.equal(all.length, 19);
   for (const rule of all) {
     assert.ok(
       rule.sources.every((source) => source.url.startsWith("https://")),
@@ -23,11 +23,11 @@ test("the .NET registry has eighteen valid rules, each citing an authoritative s
     );
     assert.ok(
       rule.sources.some((source) =>
-        /^https:\/\/(?:dotnet\.microsoft\.com\/platform\/support\/policy\/dotnet-core|dotnetcli\.blob\.core\.windows\.net\/dotnet\/release-metadata\/releases-index\.json|www\.nuget\.org\/packages\/(?:WindowsAzure\.Storage|Microsoft\.Azure\.(?:DocumentDB|ServiceBus|Storage\.Blob)))$/.test(
+        /^https:\/\/(?:dotnet\.microsoft\.com\/platform\/support\/policy\/dotnet-core|dotnet\.microsoft\.com\/en-us\/platform\/support\/policy\/aspnet|dotnetcli\.blob\.core\.windows\.net\/dotnet\/release-metadata\/releases-index\.json|www\.nuget\.org\/packages\/(?:WindowsAzure\.Storage|Microsoft\.Azure\.(?:DocumentDB|ServiceBus|Storage\.Blob)))$/.test(
           source.url,
         ),
       ),
-      `${rule.id} cites the .NET policy, the releases index, or the package's NuGet page`,
+      `${rule.id} cites a Microsoft support policy, the releases index, or the package's NuGet page`,
     );
   }
 });
@@ -94,7 +94,7 @@ test("the package rule matches every version of WindowsAzure.Storage, including 
 });
 
 test("each deprecated NuGet package rule matches every version and names its replacement", async () => {
-  const packages = (await rules()).filter((rule) => rule.purl.startsWith("pkg:nuget/"));
+  const packages = (await rules()).filter((rule) => rule.purl.startsWith("pkg:nuget/") && rule.event === "deprecated");
   assert.deepEqual(packages.map((rule) => [rule.purl, rule.deadline, rule.replacement]).sort(), [
     ["pkg:nuget/Microsoft.Azure.DocumentDB", "2023-03-31", "Microsoft.Azure.Cosmos"],
     ["pkg:nuget/Microsoft.Azure.ServiceBus", "2026-09-30", "Azure.Messaging.ServiceBus"],

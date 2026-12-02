@@ -93,7 +93,9 @@ Evidence and popularity checked on **2026-11-28 UTC**. The Maven and NuGet table
 
 ### First Maven batch
 
-In [#1032](https://github.com/velella-sh/ebb/issues/1032), review one proposed rule, `java.maven.log4j.end-of-life-1x`, for `pkg:maven/log4j/log4j` and `vers:maven/>=1.0.0|<2.0.0`. Its source gives day-precision end of life on **2015-08-05**. The Maven Central [1.2.17 release](https://repo.maven.apache.org/maven2/log4j/log4j/1.2.17/log4j-1.2.17.pom) is a matching example. The legacy coordinate has no published 2.x line. Use `2.0.0` as a synthetic comparator boundary and [Log4j Core 2.24.3](https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j-core/2.24.3/log4j-core-2.24.3.pom) as a separately published, nonmatching package. Keep the 2.x maintenance phases in a later review.
+The first batch adds one rule, `java.maven.log4j.end-of-life-1x`, for `pkg:maven/log4j/log4j` and `vers:maven/>=1.0.0|<2.0.0`. Apache records end of life on **2015-08-05**. The case for Maven Central [1.2.17](https://repo.maven.apache.org/maven2/log4j/log4j/1.2.17/log4j-1.2.17.pom) matches. `2.0.0` is a synthetic comparator boundary for the legacy coordinate. The published [Log4j Core 2.24.3](https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j-core/2.24.3/log4j-core-2.24.3.pom) uses a separate coordinate and returns no match. [Apache end-of-life notice](https://logging.apache.org/log4j/1.x/download.html) · [Maven lifecycle batch](https://github.com/velella-sh/ebb/issues/1032)
+
+Log4j Core 2.3.x and 2.12.x still need an event that represents the exceptional-fix maintenance phase recorded above. The other Maven candidates retain the coverage and evidence gaps in the table.
 
 ## NuGet packages
 
@@ -109,7 +111,9 @@ The NuGet Gallery package pages supply the approximate total download counts sho
 
 ### First NuGet batch
 
-In [#1033](https://github.com/velella-sh/ebb/issues/1033), review one proposed rule, `dotnet.package.microsoft-aspnet-mvc.end-of-support-4`, for `pkg:nuget/Microsoft.AspNet.Mvc` and `vers:nuget/>=4.0.0|<5.0.0`. The policy gives day-precision end of support on **2019-07-01**. Use Gallery versions [4.0.20710](https://www.nuget.org/packages/Microsoft.AspNet.Mvc/4.0.20710) and [5.3.0](https://www.nuget.org/packages/Microsoft.AspNet.Mvc/5.3.0) as the matching and nonmatching examples. EF Core's dated boundaries can follow after the affected EF Core package scope is verified.
+The first batch adds one rule, `dotnet.package.microsoft-aspnet-mvc.end-of-support-4`, for `pkg:nuget/Microsoft.AspNet.Mvc` and `vers:nuget/>=4.0.0|<5.0.0-0`. Microsoft records end of support on **2019-07-01**. Gallery version [4.0.20710](https://www.nuget.org/packages/Microsoft.AspNet.Mvc/4.0.20710) matches. The upper bound excludes the published MVC 5 prerelease [5.0.0-beta1](https://www.nuget.org/packages/Microsoft.AspNet.Mvc/5.0.0-beta1) and the supported MVC 5 example [5.3.0](https://www.nuget.org/packages/Microsoft.AspNet.Mvc/5.3.0). [Microsoft ASP.NET support policy](https://dotnet.microsoft.com/en-us/platform/support/policy/aspnet) · [NuGet lifecycle batch](https://github.com/velella-sh/ebb/issues/1033)
+
+The listed EF Core cutoff is confirmed for `Microsoft.EntityFrameworkCore` 8.0 and 9.0. Json.NET still has no documented cutoff in the checked release history. EF6 requires separate undated rules, and the Service Bus row retains its existing deprecation coverage. [EF Core follow-up](https://github.com/velella-sh/ebb/issues/1131)
 
 ## npm packages
 
