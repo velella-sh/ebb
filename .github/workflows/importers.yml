@@ -37,6 +37,7 @@ jobs:
       matrix:
         include:
           - { importer: ci-images-1, ecosystem: ci-images }
+          - { importer: cle, ecosystem: java }
           - { importer: container-official-images, ecosystem: container }
           - { importer: cpp-1, ecosystem: cpp }
           - { importer: dart-1, ecosystem: dart }
@@ -127,6 +128,7 @@ jobs:
       matrix:
         importer:
           - ci-images-1
+          - cle
           - container-official-images
           - cpp-1
           - dart-1
@@ -205,6 +207,7 @@ jobs:
       matrix:
         importer:
           - ci-images-1
+          - cle
           - container-official-images
           - cpp-1
           - dart-1

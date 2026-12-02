@@ -16,6 +16,8 @@ import type { RegistryV2, RegistryV2Rule, ReplacementItem } from "../../src/regi
 import { sourcesOf } from "../../src/sources-of.js";
 import { writeCalendars } from "./calendar.js";
 import { type CardIndexEntry, checkTotalCardSize, loadCardEvidence, writeTimelineCard } from "./cards.js";
+import { projectCle } from "./cle.js";
+import { exportOpenEoX } from "./openeox.js";
 import { readEolDateIds, writeEolDateApi } from "./eoldate.js";
 import { generateOpenApi } from "./openapi.js";
 import { writeRenovateFeeds } from "./renovate.js";
@@ -76,6 +78,19 @@ export function sortKeys<T>(value: T): T {
     return sorted as T;
   }
   return value;
+}
+
+interface InterchangeIndexEntry {
+  path: string;
+  sha256: string;
+}
+
+async function writeInterchange(outDir: string, path: string, document: unknown): Promise<InterchangeIndexEntry> {
+  const file = join(outDir, path);
+  const json = JSON.stringify(sortKeys(document), null, 2);
+  await mkdir(dirname(file), { recursive: true });
+  await writeFile(file, json, "utf8");
+  return { path, sha256: sha256Hex(json) };
 }
 
 export async function generateStaticApi(options: GenerateStaticApiOptions): Promise<GenerateStaticApiResult> {
@@ -344,6 +359,8 @@ export async function generateStaticApi(options: GenerateStaticApiOptions): Prom
       latestReview?: string | undefined;
       renovate?: string | undefined;
       card?: CardIndexEntry | undefined;
+      cle?: InterchangeIndexEntry | undefined;
+      openeox?: InterchangeIndexEntry | undefined;
       sha256: string;
       etag: string;
       bytes: number;
@@ -447,6 +464,10 @@ export async function generateStaticApi(options: GenerateStaticApiOptions): Prom
       await writeFile(encodedFilePath, compJson, "utf8");
     }
 
+    const cleDocument = projectCle(purl, comp.rules);
+    const openeoxDocument = exportOpenEoX(purl, comp.rules);
+    const cle = cleDocument ? await writeInterchange(outDir, `cle/${relPath}`, cleDocument) : undefined;
+    const openeox = openeoxDocument ? await writeInterchange(outDir, `openeox/${relPath}`, openeoxDocument) : undefined;
     indexComponents[purl] = {
       purl,
       type,
@@ -461,6 +482,8 @@ export async function generateStaticApi(options: GenerateStaticApiOptions): Prom
       ...(latestReview ? { latestReview } : {}),
       ...(renovateFeed ? { renovate: renovateFeed.path } : {}),
       ...(card ? { card } : {}),
+      ...(cle ? { cle } : {}),
+      ...(openeox ? { openeox } : {}),
       sha256: compHash,
       etag: `"${compHash.slice(0, 16)}"`,
       bytes: compBytes,
