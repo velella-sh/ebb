@@ -7,7 +7,7 @@ permalink: /size/
 
 # Package Size and Budget
 
-The npm package has no runtime dependencies. CI caps the packed tarball at **674,000 bytes**. See [dated performance measurements](/benchmarks/) for the test environment and commands. [Infrastructure size decision](/decisions/infrastructure-size-budget/) · [Compatibility size decision](/decisions/compatibility-size-budget/) · [Conformance size decision](/decisions/conformance-size-budget/) · [PURL alias size decision](/decisions/purl-alias-size-budget/)
+The npm package has no runtime dependencies. CI caps the packed tarball using `ebb.sizeBudget` in [`package.json`](https://github.com/velella-sh/ebb/blob/main/package.json). `npm run size` prints the cap and the measured size. See [dated performance measurements](/benchmarks/) for the test environment and commands. [Infrastructure size decision](/decisions/infrastructure-size-budget/) · [Compatibility size decision](/decisions/compatibility-size-budget/) · [Conformance size decision](/decisions/conformance-size-budget/) · [PURL alias size decision](/decisions/purl-alias-size-budget/)
 
 Consumers can import `@velella/ebb/data/<ecosystem>` to use a single ecosystem. Package tarball size and a downstream application’s bundle size are measured separately.
 
@@ -36,4 +36,4 @@ The budget exists to prevent accidental packaging bloat (e.g. shipping build art
 To raise the budget:
 1. Open a discussion or decision record explaining why the size increase is necessary (e.g. addition of new ecosystem data rules).
 2. Update `"sizeBudget"` in `package.json` under the `"ebb"` key.
-3. Update this document and the size line in `README.md`.
+3. Run `npm run size` to verify the new cap against the packed tarball.
