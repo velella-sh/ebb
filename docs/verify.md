@@ -33,7 +33,7 @@ After verifying both signatures, compare the bundle's SHA-256 to the signed log'
 
 ## Verify an npm and GitHub package release
 
-Use the version from a [GitHub release](https://github.com/velella-sh/ebb/releases) that includes the npm tarball, its checksum and its `sigstore.json` attestation. Releases before the build attestation workflow was added do not include those assets. In an empty directory containing no other packages, replace `PACKAGE_VERSION` with that release's version.
+Use the version from a [GitHub release](https://github.com/velella-sh/ebb/releases) that includes the npm tarball, its checksum and its `sigstore.json` attestation. In an empty directory containing no other packages, replace `PACKAGE_VERSION` with that release's version.
 
 ```bash
 version=PACKAGE_VERSION

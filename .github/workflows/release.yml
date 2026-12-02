@@ -79,22 +79,25 @@ jobs:
           name: npm-release
           path: npm-release
 
+      - name: Check the prepared tarball before attesting
+        working-directory: npm-release
+        run: sha256sum --check ./*.sha256
+
       - name: Attest the packed tarball
         id: provenance
         uses: actions/attest-build-provenance@00014ed6ed5efc5b1ab7f7f34a39eb55d41aa4f8 # v3.1.0
         with:
           subject-path: npm-release/velella-ebb-${{ needs.prepare.outputs.version }}.tgz
 
-      - name: Verify the checksum and originating workflow
+      - name: Verify the originating workflow
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ needs.prepare.outputs.version }}
           BUNDLE: ${{ steps.provenance.outputs.bundle-path }}
         run: |
-          cd npm-release
           tarball="velella-ebb-$VERSION.tgz"
-          sha256sum --check "$tarball.sha256"
-          cp "$BUNDLE" "$tarball.sigstore.json"
+          cp "$BUNDLE" "npm-release/$tarball.sigstore.json"
+          cd npm-release
           gh attestation verify "$tarball" --bundle "$tarball.sigstore.json" \
             --repo "$GITHUB_REPOSITORY" --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/release.yml" \
             --source-ref "$GITHUB_REF" --source-digest "$GITHUB_SHA"
