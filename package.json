@@ -145,6 +145,8 @@
     "!**/*.map",
     "!dist/*.txt",
     "!registry/github-actions-shas.json",
+    "!schemas/deprecations.json",
+    "!schemas/deprecations.v1.schema.json",
     "!schemas/vendor/cyclonedx-*"
   ],
   "scripts": {
