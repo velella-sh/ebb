@@ -4,7 +4,7 @@ import { DECLARED_CANDIDATES } from "./declared-candidates.js";
 import type { DeclaredCandidate } from "./declared-candidates.js";
 import { NPM_NAME, registryUrl } from "./npm.js";
 import { normalizeProject, PYPI_NAME } from "./pypi.js";
-import { ImporterError, fetchJson } from "./types.js";
+import { fetchJson, ImporterError } from "./types.js";
 import type { ImporterContext } from "./types.js";
 
 type JsonObject = Record<string, unknown>;
@@ -42,7 +42,7 @@ function pinnedSource(repository: string, commit: string, path: string[]) {
   return `https://raw.githubusercontent.com/${repository}/${commit.toLowerCase()}/${path.map(encodeURIComponent).join("/")}`;
 }
 
-function pinnedFile(manifest: JsonObject, path: string) {
+function npmLocation(manifest: JsonObject) {
   const commit = manifest.gitHead;
   if (!fullCommit(commit)) return undefined;
 
@@ -57,10 +57,15 @@ function pinnedFile(manifest: JsonObject, path: string) {
       : typeof directory === "string"
         ? segments(directory.replace(/\/$/u, ""))
         : undefined;
-  const file = path.endsWith(".json") ? segments(path) : undefined;
-  if (!prefix || !file) return undefined;
+  return prefix ? { repository: slug, commit: commit.toLowerCase(), prefix } : undefined;
+}
 
-  return { commit: commit.toLowerCase(), source: pinnedSource(slug, commit, [...prefix, ...file]) };
+function pinnedFile(manifest: JsonObject, path: string) {
+  const location = npmLocation(manifest);
+  const file = path.endsWith(".json") ? segments(path) : undefined;
+  if (!location || !file?.length) return undefined;
+  const { repository, commit, prefix } = location;
+  return { commit, source: pinnedSource(repository, commit, [...prefix, ...file]) };
 }
 
 const notFound = (error: unknown) => error instanceof ImporterError && /HTTP 404\b/u.test(error.message);
@@ -74,6 +79,31 @@ async function optionalText(context: ImporterContext, source: string) {
   }
 }
 
+async function npmManifest(context: ImporterContext, name: string, notes: string[]) {
+  if (!NPM_NAME.test(name)) {
+    notes.push(`Skipped ${name}: invalid npm package name.`);
+    return undefined;
+  }
+  const metadata = registryUrl(name);
+  let latest: unknown;
+  try {
+    latest = await fetchJson<unknown>(context, metadata, { redirect: "error" });
+  } catch (error) {
+    if (!notFound(error)) throw error;
+    notes.push(`Skipped ${name}: not found in the npm registry.`);
+    return undefined;
+  }
+  if (
+    !isObject(latest) ||
+    latest.name !== name ||
+    typeof latest.version !== "string" ||
+    !isValidStrictSemver(latest.version)
+  ) {
+    throw new ImporterError(`Invalid latest npm manifest for ${name}.`);
+  }
+  return { latest, metadata, version: latest.version };
+}
+
 /** Read the latest npm package metadata, and retrieve relative files only at the published commit. */
 export async function readNpmDeclarations(
   context: ImporterContext,
@@ -84,29 +114,10 @@ export async function readNpmDeclarations(
 
   for (const { ecosystem, name } of candidates) {
     if (ecosystem !== "npm") continue;
-    if (!NPM_NAME.test(name)) {
-      notes.push(`Skipped ${name}: invalid npm package name.`);
-      continue;
-    }
-    const metadata = registryUrl(name);
-    let latest: unknown;
-    try {
-      latest = await fetchJson<unknown>(context, metadata);
-    } catch (error) {
-      if (!notFound(error)) throw error;
-      notes.push(`Skipped ${name}: not found in the npm registry.`);
-      continue;
-    }
-    if (
-      !isObject(latest) ||
-      latest.name !== name ||
-      typeof latest.version !== "string" ||
-      !isValidStrictSemver(latest.version)
-    ) {
-      throw new ImporterError(`Invalid latest npm manifest for ${name}.`);
-    }
-
-    const { version, lifecycle } = latest;
+    const manifest = await npmManifest(context, name, notes);
+    if (!manifest) continue;
+    const { latest, metadata, version } = manifest;
+    const { lifecycle } = latest;
     if (lifecycle === undefined) continue;
     if (isObject(lifecycle)) {
       declarations.push({ package: name, version, source: metadata, declaration: lifecycle });
@@ -129,13 +140,8 @@ export async function readNpmDeclarations(
       notes.push(`Skipped ${name}@${version}: declaration unavailable at published commit ${pinned.commit}.`);
       continue;
     }
-    let declaration: unknown;
-    try {
-      declaration = JSON.parse(body) as unknown;
-    } catch {
-      // Invalid declaration data is a note. Connection and service failures still fail the run.
-    }
-    if (!isObject(declaration)) {
+    const declaration = parsedObject(body);
+    if (!declaration) {
       notes.push(`Skipped ${name}@${version}: the pinned file must contain a JSON object.`);
       continue;
     }
@@ -196,24 +202,88 @@ async function resolveTag(context: ImporterContext, repository: string, tag: str
 }
 
 export interface PinnedDeclarationSource {
+  readonly form: "lifecycle.json" | "package.json" | "pyproject.toml";
   readonly path: string;
   readonly url: string;
   readonly text: string;
 }
 
-export interface PyPiDeclarationRelease {
+export interface PinnedDeclarationRelease {
+  readonly ecosystem: DeclaredCandidate["ecosystem"];
   readonly name: string;
   readonly version: string;
   readonly commit: string;
   readonly sources: PinnedDeclarationSource[];
 }
 
+function parsedObject(text: string | undefined) {
+  if (text === undefined) return undefined;
+  try {
+    const value: unknown = JSON.parse(text);
+    return isObject(value) ? value : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+/** Re-read both npm declaration forms at gitHead before using them as source evidence. */
+export async function readNpmDeclarationSources(
+  context: ImporterContext,
+  candidates: readonly Pick<DeclaredCandidate, "ecosystem" | "name" | "declarationPath">[] = DECLARED_CANDIDATES,
+): Promise<{ releases: PinnedDeclarationRelease[]; notes: string[] }> {
+  const releases: PinnedDeclarationRelease[] = [];
+  const notes: string[] = [];
+  for (const { ecosystem, name, declarationPath } of candidates) {
+    if (ecosystem !== "npm") continue;
+    const manifest = await npmManifest(context, name, notes);
+    if (!manifest) continue;
+    const { latest, version } = manifest;
+    const location = npmLocation(latest);
+    if (!location) {
+      if (latest.lifecycle !== undefined || declarationPath !== undefined) {
+        notes.push(`Skipped ${name}@${version}: declaration has no pinned GitHub source commit.`);
+      }
+      continue;
+    }
+
+    const { repository, commit, prefix } = location;
+    const sources: PinnedDeclarationSource[] = [];
+    const collect = async (path: string, form: PinnedDeclarationSource["form"] = "lifecycle.json") => {
+      const existing = sources.find((source) => source.path === path);
+      if (existing) return existing.text;
+      const url = pinnedSource(repository, commit, path.split("/"));
+      const body = await optionalText(context, url);
+      if (body !== undefined) sources.push({ form, path, url, text: body });
+      return body;
+    };
+    await collect("lifecycle.json");
+    const packagePath = [...prefix, "package.json"].join("/");
+    const packageText = await collect(packagePath, "package.json");
+    if (packageText === undefined && latest.lifecycle !== undefined) {
+      notes.push(`Skipped ${name}@${version}: package.json could not be pinned at ${commit}.`);
+      continue;
+    }
+    const lifecycle = parsedObject(packageText)?.lifecycle;
+    const reference = typeof lifecycle === "string" && lifecycle.endsWith(".json") ? segments(lifecycle) : undefined;
+    if (reference) await collect([...prefix, ...reference].join("/"));
+    if (declarationPath !== undefined) {
+      const reviewed = declarationPath.endsWith(".json") ? segments(declarationPath)?.join("/") : undefined;
+      if (!reviewed || (await collect(reviewed)) === undefined) {
+        notes.push(`Skipped ${name}@${version}: reviewed JSON declaration path is invalid or missing at ${commit}.`);
+        continue;
+      }
+    }
+    if (sources.length) releases.push({ ecosystem, name, version, commit, sources });
+  }
+  return { releases, notes };
+}
+
 /** Retrieve declaration inputs at a PyPI release tag. The validator reads the contents separately. */
 export async function readPyPiDeclarationSources(
   context: ImporterContext,
   candidates: readonly Pick<DeclaredCandidate, "ecosystem" | "name" | "declarationPath">[] = DECLARED_CANDIDATES,
-): Promise<{ releases: PyPiDeclarationRelease[]; notes: string[] }> {
-  const releases: PyPiDeclarationRelease[] = [];
+): Promise<{ releases: PinnedDeclarationRelease[]; notes: string[] }> {
+  const releases: PinnedDeclarationRelease[] = [];
   const notes: string[] = [];
   for (const { ecosystem, name, declarationPath } of candidates) {
     if (ecosystem !== "pypi") continue;
@@ -267,12 +337,14 @@ export async function readPyPiDeclarationSources(
     for (const path of paths) {
       const url = pinnedSource(repository, commit, path.split("/"));
       const body = await optionalText(context, url);
-      if (body !== undefined) sources.push({ path, url, text: body });
+      if (body !== undefined) {
+        sources.push({ form: path.endsWith(".json") ? "lifecycle.json" : "pyproject.toml", path, url, text: body });
+      }
     }
     if (reviewedPath && !sources.some(({ path }) => path === reviewedPath)) {
       notes.push(`Skipped ${name}@${version}: reviewed declaration path is missing at ${commit}.`);
     } else if (sources.length) {
-      releases.push({ name: project, version, commit, sources });
+      releases.push({ ecosystem, name: project, version, commit, sources });
     }
   }
   return { releases, notes };
