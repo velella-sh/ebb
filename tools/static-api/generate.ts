@@ -19,6 +19,7 @@ import { type CardIndexEntry, checkTotalCardSize, loadCardEvidence, writeTimelin
 import { readEolDateIds, writeEolDateApi } from "./eoldate.js";
 import { generateOpenApi } from "./openapi.js";
 import { writeRenovateFeeds } from "./renovate.js";
+import { publishLifecycleSchemas } from "./schemas.js";
 
 export const API_SCHEMA_VERSION = "ebb.api.v1" as const;
 
@@ -29,6 +30,8 @@ export interface GenerateStaticApiOptions {
   outDir: string;
   /** Output for the separate endoflife.date compatibility API. */
   eolCompatOutDir?: string | undefined;
+  /** Separate site directory for the canonical Lifecycle Format schema URLs. */
+  lifecycleSchemasOutDir?: string | undefined;
   /** Public base URL for the API. Defaults to "https://velella.sh/ebb/api/v1". */
   baseUrl?: string | undefined;
   /** Deterministic creation timestamp. Defaults to latest date from the data. */
@@ -235,6 +238,10 @@ export async function generateStaticApi(options: GenerateStaticApiOptions): Prom
     } catch {
       // Ignore if missing in tests
     }
+  }
+
+  if (options.lifecycleSchemasOutDir !== undefined) {
+    await publishLifecycleSchemas(root, resolve(options.lifecycleSchemasOutDir));
   }
 
   const tablesDir = join(root, "registry", "tables");

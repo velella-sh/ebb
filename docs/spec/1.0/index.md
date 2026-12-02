@@ -48,3 +48,5 @@ Producers and consumers MUST identify the Lifecycle Format version independently
 | [Interchange mappings](https://velella.sh/ebb/spec/1.0/mapping/) | Informative projections across four target formats |
 
 See the [changelog](https://velella.sh/ebb/spec/changelog/) and [release candidate publication issue](https://github.com/velella-sh/ebb/issues/908).
+
+The [1.0 JSON Schema catalog](https://velella.sh/ebb/schemas/lifecycle/1.0/) links to the stable rule, document, bundle and profile validators.
