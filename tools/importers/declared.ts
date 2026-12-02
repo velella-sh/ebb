@@ -35,7 +35,7 @@ function githubRepository(url: unknown) {
     /^(?:github:|(?:git\+)?https:\/\/github\.com\/|(?:git\+)?ssh:\/\/git@github\.com\/|git@github\.com:)([a-z\d](?:[a-z\d-]*[a-z\d])?\/[a-z\d_.-]+?)(?:\.git)?\/?$/iu.exec(
       url,
     )?.[1];
-  return slug && !slug.endsWith("/.") && !slug.endsWith("/..") ? slug.toLowerCase() : undefined;
+  return slug && !slug.endsWith("/.") && !slug.endsWith("/..") ? slug : undefined;
 }
 
 function pinnedSource(repository: string, commit: string, path: string[]) {
@@ -150,7 +150,7 @@ export async function readNpmDeclarations(
   return { declarations, notes };
 }
 
-const sourceLabels = new Set(["source", "source code", "source repository", "code", "repository", "github"]);
+const sourceLabels = new Set(["source", "source code", "source repository", "code", "repo", "repository", "github"]);
 
 function validPyPiVersion(value: unknown): value is string {
   if (typeof value !== "string" || value.trim() !== value) return false;
@@ -169,9 +169,11 @@ function sourceRepositories(value: unknown): string[] {
       Object.entries(value)
         .filter(
           ([label, url]) =>
-            sourceLabels.has(label.trim().toLowerCase()) && typeof url === "string" && url.startsWith("https://"),
+            sourceLabels.has(label.trim().toLowerCase().replace(/[-_]+/gu, " ")) &&
+            typeof url === "string" &&
+            url.startsWith("https://"),
         )
-        .map(([, url]) => githubRepository(url))
+        .map(([, url]) => githubRepository(url)?.toLowerCase())
         .filter((repository) => repository !== undefined),
     ),
   ];
