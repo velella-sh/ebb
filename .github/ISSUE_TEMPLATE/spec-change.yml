@@ -1,0 +1,44 @@
+name: Specification change
+description: Propose a change to the Ebb Lifecycle Format
+title: "spec: "
+labels: [spec]
+body:
+  - type: input
+    id: spec_id
+    attributes:
+      label: Affected specification requirement
+      description: Enter the requirement ID, such as ELF-MATCH-01, or the section where a new requirement belongs.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+    validations:
+      required: true
+  - type: textarea
+    id: proposed_text
+    attributes:
+      label: Proposed specification text
+    validations:
+      required: true
+  - type: dropdown
+    id: change_class
+    attributes:
+      label: Change class
+      options:
+        - Editorial
+        - Additive
+        - Breaking
+    validations:
+      required: true
+  - type: dropdown
+    id: reader_compatibility
+    attributes:
+      label: Does this break existing conforming readers?
+      options:
+        - "Yes"
+        - "No"
+        - Unsure
+    validations:
+      required: true
