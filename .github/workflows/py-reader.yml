@@ -138,8 +138,9 @@ jobs:
           python -m pip download --no-deps --only-binary=:all: --dest "$RUNNER_TEMP/pypi-wheel" "velella-ebb==$version"
           cmp "$RUNNER_TEMP/python-dist/velella_ebb-${version}-py3-none-any.whl" \
             "$RUNNER_TEMP/pypi-wheel/velella_ebb-${version}-py3-none-any.whl"
-          python -m pypi_attestations verify pypi --repository https://github.com/velella-sh/ebb \
-            "$RUNNER_TEMP"/python-dist/*
+          for file in "$RUNNER_TEMP"/python-dist/*; do
+            python -m pypi_attestations verify pypi --repository https://github.com/velella-sh/ebb "$file"
+          done
       - name: Run conformance from the published wheel
         run: |
           npm run build
