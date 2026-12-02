@@ -50,7 +50,7 @@ export function declarationSemantics(doc: Declaration): Issue[] {
     try {
       const parsed = parseVers(line.versions);
       validateVersVersions(parsed);
-      const allowed = type ? SCHEMES_BY_PURL_TYPE[type] : undefined;
+      const allowed = type && Object.hasOwn(SCHEMES_BY_PURL_TYPE, type) ? SCHEMES_BY_PURL_TYPE[type] : undefined;
       if (allowed && !allowed.includes(parsed.scheme)) throw new Error(`use ${allowed.join(" or ")} for pkg:${type}`);
       range = parsed;
     } catch (error) {

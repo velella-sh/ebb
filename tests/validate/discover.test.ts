@@ -68,3 +68,24 @@ test("discovery prefers the root, checks conflicts, and validates local manifest
   assert.equal(errors[0]?.pointer, "/lifecycle/lines/0/endOfSupport");
   assert.equal(errors[0]?.line, 7);
 });
+
+test("a Python project name normalizes separator runs before comparison with the root", async (t) => {
+  const directory = await mkdtemp(join(tmpdir(), "ebb-discover-pypi-"));
+  t.after(() => rm(directory, { recursive: true, force: true }));
+  await writeFile(
+    join(directory, "lifecycle.json"),
+    JSON.stringify({
+      $schema: declarationSchemaId,
+      component: "pkg:pypi/example-tool",
+      cle: "https://example.test/cle",
+    }),
+  );
+  await writeFile(
+    join(directory, "pyproject.toml"),
+    '[project]\nname = "Example_.-Tool"\n[tool.lifecycle]\ncle = "https://example.test/cle"\n',
+  );
+  assert.deepEqual(await discover(directory, true, directory, validateDeclaration), {
+    file: "lifecycle.json",
+    diagnostics: [],
+  });
+});

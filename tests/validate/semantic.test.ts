@@ -12,6 +12,7 @@ const second = { versions: "vers:semver/>=2.0.0|<3.0.0", endOfLife: "2026-06-30"
 
 test("declarations report semantic problems on the specific field", () => {
   assert.deepEqual(declarationSemantics({ ...doc, lines: [first, second] }), []);
+  assert.deepEqual(declarationSemantics({ ...doc, component: "pkg:constructor/sample" }), []);
   const cases: [Declaration, string, string, RegExp][] = [
     [{ ...doc, component: "pkg:npm/sample?arch=x" }, "/component", "01", /unversioned/u],
     [{ ...doc, policy: "http://example.org" }, "/policy", "01", /HTTPS/u],

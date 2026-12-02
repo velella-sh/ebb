@@ -56,7 +56,8 @@ export function manifestComponent(format: "npm" | "pypi", name: unknown): string
   ) {
     throw new DeclarationError(declarationIssue("04", npm ? "/name" : "/project/name", "provide a valid package name"));
   }
-  return normalizePurl(`pkg:${format}/${npm ? name.replace(/^@/u, "%40") : name}`);
+  const normalized = npm ? name.replace(/^@/u, "%40") : name.replace(/[-_.]+/gu, "-");
+  return normalizePurl(`pkg:${format}/${normalized}`);
 }
 
 export function declarationReference(value: string): string {
