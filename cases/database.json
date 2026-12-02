@@ -156,6 +156,19 @@
       "rules": ["database.aws-rds-postgres.scheduled-end-of-support-14"]
     },
     {
+      "purl": "pkg:generic/aws-rds/postgres",
+      "version": "15.20",
+      "rules": [
+        "database.aws-rds-postgres.scheduled-end-of-support-15",
+        "database.aws-rds-postgres.end-of-extended-support-15"
+      ]
+    },
+    {
+      "purl": "pkg:generic/aws-rds/postgres",
+      "version": "16.16",
+      "rules": []
+    },
+    {
       "purl": "pkg:generic/aws-aurora/postgresql",
       "version": "11",
       "rules": ["database.aws-aurora-postgresql.end-of-support-11"]
