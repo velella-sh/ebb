@@ -13,6 +13,7 @@ The draft 2020-12 schema files below describe the instances in the [Ebb Lifecycl
 - [Runtime and build-tool compatibility](https://velella.sh/ebb/schemas/lifecycle/1.0/runtime-support.schema.json)
 - [Image variants](https://velella.sh/ebb/schemas/lifecycle/1.0/image-variants.schema.json)
 - [Release codenames](https://velella.sh/ebb/schemas/lifecycle/1.0/codenames.schema.json)
+- [Maintainer declaration](https://velella.sh/ebb/schemas/lifecycle/1.0/declaration.schema.json)
 - [Predictions](https://velella.sh/ebb/schemas/lifecycle/1.0/prediction.schema.json)
 
 For an extracted manifest, use the bundle schema's `#/$defs/manifest` fragment. The [compatibility notes](https://github.com/velella-sh/ebb/blob/main/schemas/lifecycle/README.md) describe differences from the existing v2 schemas.

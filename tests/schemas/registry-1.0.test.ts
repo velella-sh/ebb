@@ -57,6 +57,7 @@ test("all stable schema references compile and both shipped bundle formats valid
   assert.deepEqual(schemas.files, [
     "bundle-manifest.schema.json",
     "codenames.schema.json",
+    "declaration.schema.json",
     "document.schema.json",
     "image-variants.schema.json",
     "prediction.schema.json",

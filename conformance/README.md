@@ -10,6 +10,8 @@ For example, `upper-bound-exclusive` asks about version `2.0.0` of a known packa
 
 The `matching.json`, `events.json`, `predictions.json` and `aliases.json` arrays use `vector.schema.json`. Historical vectors require `historical-projection`, the optional mode that derives an effective event for a selected day. Prediction vectors require `ebb.prediction.v1`. Alias vectors require `purl-aliases` and supply the reviewed canonical and stored PURL pairs. An affected match reached through an alias includes `matchedVia: "alias"`. The older `compat.json`, `image-variants.json` and `predict.json` files use their original profile fixture formats.
 
+The source checkout and release archive carry the optional maintainer-declaration profile in `declaration.json` and use the same vector schema. A request carries a `declaration` object with the input form, parsed document and optional repository-root declaration or relative file map. Conversion vectors also supply observation, review and publication evidence. The expected response is absent, invalid with a specification requirement ID, or valid with the rule and CLE projections when requested. Use a declaration-capable adapter with `--vectors conformance/vectors/declaration.json` from the extracted archive.
+
 ## Producers
 
 Validate documents against `schemas/lifecycle/1.0/document.schema.json` and resolve its references by `$id` using the schemas supplied in the archive. Also apply the semantic requirements in the specification. Ebb users can run `ebb conformance producer <file>` for both layers of checks.
@@ -28,6 +30,6 @@ Compare the JSON objects without regard to object-key order and preserve list or
 Verify the downloaded release asset before extraction:
 
 ```sh
-sha256sum --check ebb-conformance-1.0.0-rc.1.tar.gz.sha256
-gh attestation verify ebb-conformance-1.0.0-rc.1.tar.gz --repo velella-sh/ebb
+sha256sum --check ebb-conformance-1.0.0-rc.2.tar.gz.sha256
+gh attestation verify ebb-conformance-1.0.0-rc.2.tar.gz --repo velella-sh/ebb
 ```

@@ -1,0 +1,10 @@
+[project]
+name = "Example_Tool"
+version = "2.0.0"
+
+[tool.lifecycle]
+policy = "https://example.org/support"
+
+[[tool.lifecycle.lines]]
+versions = "vers:pypi/>=2.0|<3.0"
+endOfLife = { date = "2027-06-01", planned = true }

@@ -1,0 +1,57 @@
+{
+  "evidence": {
+    "url": "https://example.org/pypi/0123456789abcdef0123456789abcdef01234567/pyproject.toml",
+    "ecosystem": "python",
+    "observedAt": "2026-03-01",
+    "reviewedAt": "2026-03-02",
+    "reviewer": "example-reviewer",
+    "published": "2026-02-28T15:00:00Z"
+  },
+  "status": "valid",
+  "rules": [
+    {
+      "id": "declaration.b882c5a693cf04052df0",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/example-tool",
+      "vers": "vers:pypi/>=2.0|<3.0",
+      "event": "scheduled-end-of-life",
+      "deadline": "2027-06-01",
+      "title": "pkg:pypi/example-tool scheduled-end-of-life",
+      "summary": "Maintainer declaration gives 2027-06-01 as scheduled-end-of-life for vers:pypi/>=2.0|<3.0.",
+      "severity": "low",
+      "confidence": "likely",
+      "confidenceNote": "The maintainer marked this date as planned.",
+      "sources": [
+        {
+          "title": "Maintainer lifecycle declaration",
+          "url": "https://example.org/pypi/0123456789abcdef0123456789abcdef01234567/pyproject.toml",
+          "accessedAt": "2026-03-01"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-03-01",
+        "reviewedAt": "2026-03-02",
+        "reviewer": "example-reviewer",
+        "method": "upstream"
+      }
+    }
+  ],
+  "cle": {
+    "$schema": "https://tc54.org/schemas/cle/cle-1.0.0.schema.json",
+    "identifier": "pkg:pypi/example-tool",
+    "updatedAt": "2026-02-28T15:00:00Z",
+    "events": [
+      {
+        "id": 1,
+        "type": "endOfLife",
+        "effective": "2027-06-01T00:00:00Z",
+        "published": "2026-02-28T15:00:00Z",
+        "versions": [
+          {
+            "range": "vers:pypi/>=2.0|<3.0"
+          }
+        ]
+      }
+    ]
+  }
+}

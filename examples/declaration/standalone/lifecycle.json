@@ -1,0 +1,25 @@
+{
+  "$schema": "https://velella.sh/ebb/schemas/lifecycle/1.0/declaration.schema.json",
+  "component": "pkg:generic/example-tool",
+  "policy": "https://example.org/support",
+  "contact": "support@example.org",
+  "lines": [
+    {
+      "versions": "vers:semver/>=2.0.0|<3.0.0",
+      "released": {
+        "version": "2.0.0",
+        "date": "2025-01-15"
+      },
+      "endOfActiveSupport": "2026-01-15",
+      "endOfSupport": {
+        "date": "2026-12-01",
+        "planned": true
+      },
+      "endOfExtendedSupport": "2027-06-01",
+      "endOfLife": {
+        "date": "2027-06-01",
+        "planned": true
+      }
+    }
+  ]
+}

@@ -14,9 +14,10 @@ retain the old files and IDs. [Specification](https://velella.sh/ebb/spec/1.0/)
 | `runtime-support.schema.json` | A documented or declared `ebb.compat.v1` table. Build-tool compatibility reuses this schema. |
 | `image-variants.schema.json` | An `ebb.image-variants.v1` table. |
 | `codenames.schema.json` | An `ebb.codenames.v1` release-codename table. |
+| `declaration.schema.json` | A maintainer timetable or CLE pointer. Use `#/$defs/embedded` for a manifest object. |
 | `prediction.schema.json` | A separate prediction or an `ebb.prediction.v1` table. |
 
-Removed APIs and version upgrade guidance use rule objects with usage, replacement or runtime requirement fields. The build-tool evidence described by ELF-COMPONENT-03 uses the existing compatibility row shape. There is no separate upgrade rules file. Maintainer declarations have their own format work. [Declaration tracking](https://github.com/velella-sh/ebb/issues/939)
+Removed APIs and version upgrade guidance use rule objects with usage, replacement or runtime requirement fields. The build-tool evidence described by ELF-COMPONENT-03 uses the existing compatibility row shape. There is no separate upgrade rules file. [Maintainer declaration format](https://velella.sh/ebb/spec/1.0/declaration/)
 
 ## Compatibility with v2
 

@@ -1,5 +1,5 @@
 ---
-title: Ebb Lifecycle Format 1.0.0-rc.1
+title: Ebb Lifecycle Format 1.0.0-rc.2
 description: Scope, terminology and conformance for evidence-backed lifecycle data.
 layout: doc
 permalink: /spec/1.0/
@@ -16,7 +16,7 @@ This release candidate describes lifecycle events for software components. A rul
 | Event | A change in lifecycle state or an announced boundary in the support timeline. |
 | Release line | A producer's named series of component releases. Its version range determines membership. |
 | Prediction | A planning estimate for an unannounced date, recorded in an optional profile. |
-| Declaration | An input that asserts a dependency on a component, with a specific version or a version constraint. |
+| Maintainer declaration | A component maintainer’s machine-readable timetable or link to a CLE feed. |
 | Producer | A party that creates or publishes records or distributions in the format. |
 | Consumer | A party that reads or reports on a record or distribution. |
 
@@ -45,8 +45,9 @@ Producers and consumers MUST identify the Lifecycle Format version independently
 | [Versioning and extensions](https://velella.sh/ebb/spec/1.0/versioning/) | Compatibility policy |
 | [Predictions](https://velella.sh/ebb/spec/1.0/predictions/) | Optional profile |
 | [Component data profiles](https://velella.sh/ebb/spec/1.0/component-data/) | Optional runtime support, upgrade evidence and image variant profiles |
+| [Maintainer declarations](https://velella.sh/ebb/spec/1.0/declaration/) | Optional profile for JSON, npm and Python declarations |
 | [Interchange mappings](https://velella.sh/ebb/spec/1.0/mapping/) | Informative projections across four target formats |
 
-See the [changelog](https://velella.sh/ebb/spec/changelog/) and [release candidate publication issue](https://github.com/velella-sh/ebb/issues/908).
+See the [changelog](https://velella.sh/ebb/spec/changelog/) and [declaration publication issue](https://github.com/velella-sh/ebb/issues/959).
 
 The [1.0 JSON Schema catalog](https://velella.sh/ebb/schemas/lifecycle/1.0/) links to the stable rule, document, bundle and profile validators.
