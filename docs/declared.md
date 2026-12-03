@@ -1,0 +1,25 @@
+---
+title: Projects with lifecycle declarations
+description: Submit a maintainer declaration and learn how Ebb reviews its lifecycle dates.
+layout: doc
+permalink: /declared/
+---
+
+Ebb can review lifecycle declarations for npm and PyPI packages. The project maintainer owns the policy and dates. Ebb checks the declaration against the published package and reviews the evidence before it becomes part of the dataset.
+
+## Submit a package
+
+Use the [maintainer declaration guide](/lifecycle-file/) to write and validate the declaration. Commit it with the release it describes, then use the [Declared lifecycle issue form](https://github.com/velella-sh/ebb/issues/new?template=declared-lifecycle.yml) to provide the registry, package name, public GitHub repository, and repository-relative declaration path. Common paths are `lifecycle.json`, `package.json`, and `pyproject.toml`.
+
+For npm, the published package metadata must identify the GitHub repository and the full release commit. For PyPI, the project metadata must identify the source repository and the release tag must resolve to a commit. Maintainers review submissions before adding packages to the [candidate list](https://github.com/velella-sh/ebb/blob/main/tools/importers/declared-candidates.ts).
+
+## From declaration to dataset
+
+1. **Discovery.** The importer reads the declaration at the commit for the latest published package release. It checks the standalone file and the applicable manifest when both exist.
+2. **Validation.** Ebb checks the component identity, dates, and version ranges. Conflicting forms or invalid declarations do not produce new rules. A declaration with only a CLE link is recorded in the draft notes.
+3. **Review.** Dated milestones can produce draft rules with the declaration file as evidence. If a candidate rule overlaps reviewed vendor evidence, the importer holds it for a maintainer to review. A maintainer decides which changes to merge.
+4. **Release.** Approved rules become available in a later [signed data release](/data/). A submission alone does not set a publication date. The declaration importer currently runs on demand.
+
+## Reviewed projects
+
+The reviewed declaration index has yet to be published. Once an entry is merged, the directory can link to the exact declaration commit, the project's badge, and the relevant data version.
