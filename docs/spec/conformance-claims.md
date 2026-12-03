@@ -5,7 +5,7 @@ layout: doc
 permalink: /spec/conformance-claims/
 ---
 
-This proposed policy is pending approval with the specification governance.
+This policy follows the [Ebb Lifecycle Format governance](../../GOVERNANCE.md). The reader results below apply to `1.0.0-rc.2`.
 
 An implementation may claim “conforms to Ebb Lifecycle Format 1.0” as a consumer or producer once it passes the applicable [conformance suite](https://velella.sh/ebb/conformance/) for every scheme and profile the claim declares. A producer checks the documents it emits against the schema and the specification's semantic requirements. A consumer runs the vectors for its declared schemes and profiles. An applicable skipped vector does not count as a pass.
 

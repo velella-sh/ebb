@@ -1,6 +1,6 @@
 # Ebb Lifecycle Format governance
 
-This is proposed governance for the [Ebb Lifecycle Format](docs/spec/README.md), pending approval by the repository owner.
+The repository owner approved this governance for the [Ebb Lifecycle Format](docs/spec/README.md) on 3 December 2026. [Approval record](https://github.com/velella-sh/ebb/issues/856)
 
 The specification maintainer is the single decision-making role. The maintainer classifies proposed changes, reviews public feedback, and records the outcome and reason.
 
