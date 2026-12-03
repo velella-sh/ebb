@@ -258,8 +258,6 @@ jobs:
             --to "${BUNDLE}" \
             --out out/release-notes.md \
             --json-diff out/data-diff.json
-          echo "=== Generated Release Notes ==="
-          cat out/release-notes.md
 
       - name: Generate data changelog and Atom feed
         if: steps.check_needed.outputs.needed == 'changed' || github.event_name != 'schedule'
@@ -318,6 +316,22 @@ jobs:
           path: out/
           retention-days: 30
 
+      - name: Prepare the GitHub release and pull request notes
+        if: steps.version.outputs.publish == 'true'
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          # Both GitHub descriptions use the same body. The full notes are also a release asset.
+          if [ "$(wc -c <out/release-notes.md)" -le 60000 ]; then
+            cp out/release-notes.md github-release-notes.md
+          else
+            {
+              head -n 1 out/release-notes.md
+              printf '\n[Full release notes](%s/%s/releases/download/%s/release-notes.md).\n' \
+                "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$TAG"
+            } > github-release-notes.md
+          fi
+
       - name: Create the tag for a branch release
         if: steps.version.outputs.publish == 'true' && github.ref_type == 'branch'
         env:
@@ -341,7 +355,7 @@ jobs:
           # release: that label is what the GitHub Marketplace listing and visitors read as the Action's version.
           gh release create "$TAG" out/* \
             --title "Lifecycle data ${VERSION}" \
-            --notes-file out/release-notes.md \
+            --notes-file github-release-notes.md \
             --verify-tag \
             --latest=false
           echo "published=true" >> "$GITHUB_OUTPUT"
@@ -362,9 +376,9 @@ jobs:
           git push --force origin "$branch"
           title="chore: patch release with data ${VERSION}"
           if gh pr view "$branch" --json number >/dev/null 2>&1; then
-            gh pr edit "$branch" --title "$title" --body-file out/release-notes.md
+            gh pr edit "$branch" --title "$title" --body-file github-release-notes.md
           else
-            gh pr create --head "$branch" --base main --title "$title" --body-file out/release-notes.md
+            gh pr create --head "$branch" --base main --title "$title" --body-file github-release-notes.md
           fi
 
       - name: Manage failure issue on scheduled runs

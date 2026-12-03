@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { delimiter, dirname, join, resolve } from "node:path";
 import { test, type TestContext } from "node:test";
@@ -172,12 +172,40 @@ test("the release log is extended from the previous release, checked, signed, an
   );
 });
 
-test("release-log-4: release workflow generates release notes and uses them as release body", () => {
+test("release-log-4: the workflow publishes full release notes as an asset and uses a bounded body", () => {
   assert.match(commands, /data-release-notes\.js/);
   assert.match(commands, /--out out\/release-notes\.md/);
   assert.match(commands, /--json-diff out\/data-diff\.json/);
-  assert.match(commands, /cat out\/release-notes\.md/);
-  assert.match(commands, /--notes-file out\/release-notes\.md/);
+  assert.match(commands, /gh release create .* out\/\*/s);
+  assert.match(commands, /--notes-file github-release-notes\.md/);
+});
+
+test("oversized GitHub notes link to the original asset and small notes remain complete", {
+  skip: process.platform === "win32",
+}, async (t) => {
+  const cwd = await stepDirectory(t);
+  await mkdir(join(cwd, "out"));
+  const asset = join(cwd, "out", "release-notes.md");
+  const body = join(cwd, "github-release-notes.md");
+  const step = job.steps.find(({ name }) => name === "Prepare the GitHub release and pull request notes")!;
+  const summary = "921 added, 1 changed, 0 removed.\n";
+  const small = `${summary}\n- **Added** rule.\n`;
+  const large = summary + "A long rule description.\n".repeat(6000);
+  const fallback = `${summary}\n[Full release notes](https://github.com/velella-sh/ebb/releases/download/data-v2026.12.03/release-notes.md).\n`;
+  for (const [notes, expected] of [
+    [small, small],
+    [large, fallback],
+  ] as const) {
+    await writeFile(asset, notes);
+    const result = runStep(cwd, step.run!, {
+      TAG: "data-v2026.12.03",
+      GITHUB_REPOSITORY: "velella-sh/ebb",
+      GITHUB_SERVER_URL: "https://github.com",
+    });
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(await readFile(body, "utf8"), expected);
+    assert.equal(await readFile(asset, "utf8"), notes);
+  }
 });
 
 test("data-release-4 & 2: detects whether data changed and stops early when unchanged", () => {
@@ -243,7 +271,7 @@ test("data-release-7: manages failure issue on scheduled runs and reuses existin
 test("data-release-8: prepares a patch pull request with fresh data after release", () => {
   assert.match(commands, /npm version patch --no-git-tag-version/);
   assert.match(commands, /gh pr create/);
-  assert.match(commands, /--body-file out\/release-notes\.md/);
+  assert.match(commands, /--body-file github-release-notes\.md/);
 });
 
 async function stepDirectory(t: TestContext): Promise<string> {
