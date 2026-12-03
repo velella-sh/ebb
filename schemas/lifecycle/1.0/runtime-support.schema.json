@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://velella.sh/ebb/schemas/lifecycle/1.0/runtime-support.schema.json",
+  "title": "Ebb Lifecycle Format 1.0 runtime support and build-tool compatibility",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "rows"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "ELF-COMPONENT-02. Optional URI of the instance schema."
+    },
+    "schemaVersion": {
+      "const": "ebb.compat.v1",
+      "description": "ELF-COMPONENT-02. Identifier of the wire format."
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/row"
+      },
+      "uniqueItems": true,
+      "description": "ELF-COMPONENT-02. Records that make up this table."
+    }
+  },
+  "$defs": {
+    "purl": {
+      "type": "string",
+      "pattern": "^pkg:[a-z][a-z0-9.+-]*/[^@#\\s]+$"
+    },
+    "vers": {
+      "type": "string",
+      "pattern": "^vers:[a-z][a-z0-9.+-]*/[^\\s]+$"
+    },
+    "requirement": {
+      "type": "object",
+      "required": [
+        "purl",
+        "vers"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "purl": {
+          "$ref": "#/$defs/purl",
+          "description": "ELF-COMPONENT-02. Versionless package URL."
+        },
+        "vers": {
+          "$ref": "#/$defs/vers",
+          "description": "ELF-COMPONENT-02. Affected VERS range."
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "url",
+        "title",
+        "accessedAt"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "url": {
+          "type": "string",
+          "pattern": "^https://[^\\s]+$",
+          "description": "ELF-COMPONENT-02. HTTPS address of the source evidence."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "description": "ELF-COMPONENT-02. Short name of the source."
+        },
+        "accessedAt": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "ELF-COMPONENT-02. UTC calendar day the source was read."
+        }
+      }
+    },
+    "row": {
+      "type": "object",
+      "required": [
+        "subject",
+        "subjectVers",
+        "requires",
+        "kind",
+        "source"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "subject": {
+          "$ref": "#/$defs/purl",
+          "description": "ELF-COMPONENT-02. Versionless PURL of the framework or tool."
+        },
+        "subjectVers": {
+          "$ref": "#/$defs/vers",
+          "description": "ELF-COMPONENT-02. Affected VERS range of the subject."
+        },
+        "requires": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/requirement"
+          },
+          "minItems": 1,
+          "uniqueItems": true,
+          "description": "ELF-COMPONENT-02. Runtime or tool requirements for the subject."
+        },
+        "kind": {
+          "enum": [
+            "documented",
+            "declared"
+          ],
+          "description": "ELF-COMPONENT-02. Type of the recorded evidence."
+        },
+        "source": {
+          "$ref": "#/$defs/source",
+          "description": "ELF-COMPONENT-02. Source evidence for the record."
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1,
+          "description": "ELF-COMPONENT-02. Qualification on the scope of the record."
+        }
+      }
+    }
+  },
+  "description": "ELF-COMPONENT-02 and ELF-COMPONENT-03. Documented and declared compatibility for runtimes and build tools."
+}

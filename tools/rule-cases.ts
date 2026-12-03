@@ -10,7 +10,7 @@ import { readFile, readdir } from "node:fs/promises";
 import { join } from "node:path";
 
 import { purlIdentity } from "../src/purl.js";
-import { registryV2Issues, validateRegistryV2 } from "../src/registry.js";
+import { isSourceUsageRule, registryV2Issues, validateRegistryV2 } from "../src/registry.js";
 import type { RegistryV2Rule } from "../src/registry.js";
 import { versContains } from "../src/vers/index.js";
 
@@ -19,6 +19,7 @@ export interface RuleCase {
   version: string;
   /** Every rule id that must match, sorted; no other rule may match. */
   rules: string[];
+  scope?: "source";
 }
 
 export interface RuleCaseFailure {
@@ -49,11 +50,20 @@ function isSymbolRule(rule: RegistryV2Rule): boolean {
   return rule.usage?.some((matcher) => matcher.kind === "symbol") ?? false;
 }
 
-/** The ids of the version rules (not symbol rules) that judge `purl` at `version`, sorted. */
-export function matchingRules(rules: readonly RegistryV2Rule[], purl: string, version: string): string[] {
+/** The sorted rule IDs that apply to a component or to its source at the target version. */
+export function matchingRules(
+  rules: readonly RegistryV2Rule[],
+  purl: string,
+  version: string,
+  scope?: "source",
+): string[] {
   const identity = purlIdentity(purl);
   return rules
-    .filter((rule) => !isSymbolRule(rule) && purlIdentity(rule.purl) === identity && versContains(rule.vers, version))
+    .filter((rule) => {
+      const sourceRule = isSourceUsageRule(rule);
+      const applies = scope === "source" ? sourceRule : !sourceRule && !isSymbolRule(rule);
+      return applies && purlIdentity(rule.purl) === identity && versContains(rule.vers, version);
+    })
     .map((rule) => rule.id)
     .sort((left, right) => left.localeCompare(right));
 }
@@ -64,6 +74,7 @@ function isRuleCase(value: unknown): value is RuleCase {
   return (
     typeof item.purl === "string" &&
     typeof item.version === "string" &&
+    (item.scope === undefined || item.scope === "source") &&
     Array.isArray(item.rules) &&
     item.rules.every((id) => typeof id === "string")
   );
@@ -111,7 +122,7 @@ export async function checkCases(root: string, ruleIds?: ReadonlySet<string>): P
       )
         continue;
       checked += 1;
-      const actual = matchingRules(rules, item.purl, item.version);
+      const actual = matchingRules(rules, item.purl, item.version, item.scope);
       const expected = [...item.rules].sort((left, right) => left.localeCompare(right));
       if (actual.join("\n") !== expected.join("\n")) failures.push({ file, case: item, actual });
     }

@@ -17,9 +17,10 @@ pkg:npm/left-pad@1.3.0 deprecated
 pkg:npm/request@2.88.2 deprecated 2020-02-11
   https://www.npmjs.com/package/request (accessed 2026-10-13)
 pkg:pypi/django@2.2.0 end-of-life 2022-04-11
-  https://www.djangoproject.com/download/#supported-versions (accessed 2026-10-21)
-  https://docs.djangoproject.com/en/2.2/releases/2.2.28/ (accessed 2026-10-21)
-  https://docs.djangoproject.com/en/5.2/howto/upgrade-version/ (accessed 2026-10-21)
+  https://www.djangoproject.com/download/#supported-versions (accessed 2026-11-28)
+  https://docs.djangoproject.com/en/2.2/releases/2.2.28/ (accessed 2026-11-28)
+  https://docs.djangoproject.com/en/5.2/howto/upgrade-version/ (accessed 2026-11-28)
+  https://docs.djangoproject.com/en/5.2/releases/5.2/ (accessed 2026-11-28)
 ```
 
 Using the same registry inputs, `../../examples/pre-commit/sbom-pass.json` produces no findings. `../../examples/pre-commit/sbom-fail.json` produces the following.

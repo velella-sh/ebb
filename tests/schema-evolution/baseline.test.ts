@@ -16,7 +16,6 @@ test("chooses the latest stable reachable tag and reads its committed schemas", 
   repo.write(schema, { type: "object" });
   repo.tag("1.0.0");
   repo.write("schemas/vendor/vendored.schema.json", false);
-  repo.write("schemas/deprecations.json", { entries: [] });
   repo.write("schemas/lifecycle/1.0/example.schema.json", { type: "string" });
   const commit = repo.tag("1.1.0");
   repo.tag("1.2.0-rc.1");
@@ -67,7 +66,7 @@ test("CLI reports strict exit status against a tagged temporary repository", (t)
   const unknown = run();
   assert.equal(unknown.status, 1);
   assert.match(unknown.stdout, /\[unknown\].*#\/allOf/u);
-  rmSync(join(repo.path, "schemas"), { recursive: true });
+  rmSync(join(repo.path, schema));
   const removed = run();
   assert.equal(removed.status, 1);
   assert.match(removed.stdout, /Released schema file removed/u);

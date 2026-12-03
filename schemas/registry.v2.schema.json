@@ -225,7 +225,7 @@
           "additionalProperties": false,
           "properties": {
             "kind": { "const": "call" },
-            "language": { "enum": ["javascript", "typescript", "python", "go", "rust", "csharp", "ruby", "php", "swift", "dart"] },
+            "language": { "enum": ["javascript", "typescript", "python", "go", "java", "kotlin", "rust", "csharp", "ruby", "php", "swift", "dart"] },
             "module": { "$ref": "#/$defs/nonEmpty" },
             "targets": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/nonEmpty" } }
           }

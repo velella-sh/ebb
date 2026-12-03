@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Retrieve optional GitHub inputs. The generator only reads the resulting local files.
+# Retrieve GitHub inputs. The generator only reads the resulting local files.
 set -euo pipefail
 
 inputs=$1
@@ -21,9 +21,20 @@ fi
 if latest=$(gh api --paginate --slurp \
   "repos/$GITHUB_REPOSITORY/actions/artifacts?name=ebb-coverage-history&per_page=100" \
   | jq -r '[.[] | .artifacts[] | select(.expired == false and .workflow_run.head_branch == "main")] | max_by(.id) | .workflow_run.id // empty'); then
-  if [ -n "$latest" ]; then
-    gh run download "$latest" --repo "$GITHUB_REPOSITORY" --name ebb-coverage-history --dir "$inputs/prior"
+  if [ -z "$latest" ]; then
+    exit 0
   fi
-else
-  echo "Coverage archives could not be read. Use the checked-in history."
+  prior=$(mktemp -d "$inputs/prior.XXXXXXXX")
+  trap 'rm -rf -- "$prior"' EXIT
+  if gh run download "$latest" --repo "$GITHUB_REPOSITORY" --name ebb-coverage-history --dir "$prior"; then
+    mv "$prior" "$inputs/prior"
+    exit 0
+  fi
 fi
+
+if [ "${2:-}" = --require-history ]; then
+  echo "Coverage archives could not be read. Retry before publishing weekly history." >&2
+  exit 1
+fi
+
+echo "Coverage archives could not be read. Use the checked-in history."

@@ -360,6 +360,7 @@ export interface ResultMatch {
     datePrecision?: "day" | "month";
     daysLeft: number | null;
     event: ResultEvent;
+    matchedVia?: "alias";
     replacement: string | null;
     replacements?: ReplacementItem[];
     reviewedAt: string;

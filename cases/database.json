@@ -16,6 +16,21 @@
       "rules": ["database.postgresql.end-of-life-14"]
     },
     {
+      "purl": "pkg:generic/postgresql",
+      "version": "14.25",
+      "rules": ["database.postgresql.end-of-life-14"]
+    },
+    {
+      "purl": "pkg:generic/postgresql",
+      "version": "15.20",
+      "rules": ["database.postgresql.end-of-life-15"]
+    },
+    {
+      "purl": "pkg:generic/postgresql",
+      "version": "16.16",
+      "rules": []
+    },
+    {
       "purl": "pkg:generic/aws-rds/mysql",
       "version": "5.7",
       "rules": ["database.aws-rds-mysql.end-of-support-5.7"]
@@ -139,6 +154,19 @@
       "purl": "pkg:generic/aws-rds/postgres",
       "version": "14",
       "rules": ["database.aws-rds-postgres.scheduled-end-of-support-14"]
+    },
+    {
+      "purl": "pkg:generic/aws-rds/postgres",
+      "version": "15.20",
+      "rules": [
+        "database.aws-rds-postgres.scheduled-end-of-support-15",
+        "database.aws-rds-postgres.end-of-extended-support-15"
+      ]
+    },
+    {
+      "purl": "pkg:generic/aws-rds/postgres",
+      "version": "16.16",
+      "rules": []
     },
     {
       "purl": "pkg:generic/aws-aurora/postgresql",

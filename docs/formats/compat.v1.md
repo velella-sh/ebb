@@ -74,8 +74,8 @@ Build tools can reuse the format. For example, the Android Gradle Plugin compati
 
 ```json
 {
-  "subject": "pkg:maven/com.android.tools.build/gradle",
-  "subjectVers": "vers:maven/>=8.5.0|<8.6.0",
+  "subject": "pkg:generic/android/agp",
+  "subjectVers": "vers:semver/>=8.5.0|<8.6.0-0",
   "requires": [
     { "purl": "pkg:generic/gradle", "vers": "vers:semver/>=8.7.0" }
   ],

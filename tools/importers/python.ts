@@ -171,6 +171,12 @@ export const pythonReleaseCycleImporter: Importer = {
       notes.push(`Python ${newest.name} has no exact end date yet; the deadline is the last day of its end month.`);
 
     const version = newest.name;
+    const deadlines = Object.fromEntries(
+      endedLines.flatMap(({ name, line }) => {
+        const date = line?.end_of_life;
+        return isIsoDate(date) && date <= today ? [[name, date]] : [];
+      }),
+    );
     return {
       rules: [
         {
@@ -184,6 +190,7 @@ export const pythonReleaseCycleImporter: Importer = {
           severity: "high",
           replacement: "A supported Python release",
           deadline: end.date,
+          ...(Object.keys(deadlines).length > 0 ? { "x-release-line-deadlines": deadlines } : {}),
           sources: SOURCES(newest.line?.pep, version),
           migration: MIGRATION,
           "x-python": { kind: "runtime", maximumVersion: version },

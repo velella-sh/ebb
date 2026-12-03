@@ -5,10 +5,11 @@
 
 import { BUNDLED_ECOSYSTEMS } from "./data/ecosystems.js";
 import { getDataLoaderVersion, loadEcosystemSync, purlToEcosystems } from "./data/load.js";
-import { productsFromRules, rankProductsForName } from "./product-name.js";
+import { productsFromRules, productVersionScopeCount, rankProductsForName } from "./product-name.js";
 import type { ProductRecord } from "./product-name.js";
+import { registeredRuleAlias } from "./purl-alias.js";
 import { normalizePurl, parsePurl, purlIdentity } from "./purl.js";
-import { lifecycleEventPrecedence } from "./registry.js";
+import { deadlineForVersion, isComponentRule, lifecycleEventPrecedence } from "./registry.js";
 import type { LifecycleEvent, RegistryV2Rule } from "./registry.js";
 import { confidenceOf } from "./confidence.js";
 import {
@@ -54,10 +55,6 @@ export function normalizeVersionInput(version: string): string {
   return value;
 }
 
-/** A rule with only symbol matchers describes an API inside a product, not the package's own lifecycle. */
-const isVersionRule = (rule: RegistryV2Rule): boolean =>
-  rule.usage === undefined || rule.usage.some((matcher) => matcher.kind !== "symbol");
-
 let rulesByIdentity: Map<string, RegistryV2Rule[]> | undefined;
 let allRulesByIdentity: Map<string, RegistryV2Rule[]> | undefined;
 const loadedEcosystems = new Set<string>();
@@ -100,7 +97,7 @@ function ensureEcosystemsLoaded(ecosystems: Iterable<string>): void {
       allIndexedRules.push(rule);
       const identity = purlIdentity(rule.purl);
       pushRule(allRulesByIdentity, identity, rule);
-      if (isVersionRule(rule)) pushRule(rulesByIdentity, identity, rule);
+      if (isComponentRule(rule)) pushRule(rulesByIdentity, identity, rule);
     }
   }
   if (addedNew || productCatalog === undefined) {
@@ -127,19 +124,19 @@ export function rulesIndex(): Map<string, RegistryV2Rule[]> {
  */
 export function resolveAllRulesForIdentity(identity: string): readonly RegistryV2Rule[] {
   ensureEcosystemsLoaded(purlToEcosystems(identity));
-  return allRulesByIdentity?.get(identity) ?? [];
+  return allRulesByIdentity?.get(identity) ?? allRulesByIdentity?.get(registeredRuleAlias(identity) ?? identity) ?? [];
 }
 
 /**
  * Map a bare product name to its purl with lookup's alias table and ranking. A clear widest
- * match wins; a tie on rule count stays ambiguous and throws.
+ * match wins; a tie on version scope count stays ambiguous and throws.
  */
 function resolveProductName(name: string): string {
   ensureEcosystemsLoaded(BUNDLED_ECOSYSTEMS);
   const ranked = rankProductsForName(name, productCatalog as ProductRecord[]);
   if (ranked.length === 0) throw new CheckError(`Unknown product "${name}".`);
   const widest = ranked[0] as ProductRecord;
-  if (ranked.length === 1 || widest.rules.length > (ranked[1] as ProductRecord).rules.length) {
+  if (ranked.length === 1 || productVersionScopeCount(widest) > productVersionScopeCount(ranked[1] as ProductRecord)) {
     return widest.purl;
   }
   throw new CheckError(
@@ -154,14 +151,24 @@ function resolveProductName(name: string): string {
  * invalid purls throw.
  */
 export function resolveCandidateRules(purlOrName: string): readonly RegistryV2Rule[] {
+  return checkCandidates(purlOrName).rules;
+}
+
+/** Common lookup for direct and aliased results. @internal */
+export function checkCandidates(purlOrName: string): { rules: readonly RegistryV2Rule[]; matchedVia?: "alias" } {
   if (purlOrName.toLowerCase().startsWith("pkg:")) {
     // User-typed PURLs may need recommended remediation (e.g. mixed-case qualifier keys).
     const identity = purlIdentity(parsePurl(normalizePurl(purlOrName)));
     ensureEcosystemsLoaded(purlToEcosystems(purlOrName));
-    return rulesByIdentity?.get(identity) ?? [];
+    const direct = rulesByIdentity?.get(identity);
+    if (direct) return { rules: direct };
+    const alias = registeredRuleAlias(identity);
+    return alias && !allRulesByIdentity?.has(identity)
+      ? { rules: rulesByIdentity?.get(alias) ?? [], matchedVia: "alias" }
+      : { rules: [] };
   }
   const identity = purlIdentity(resolveProductName(purlOrName));
-  return rulesByIdentity?.get(identity) ?? [];
+  return { rules: rulesByIdentity?.get(identity) ?? [] };
 }
 
 /** Registry events use longer names; the check result keeps the short forms from the signature. */
@@ -203,11 +210,17 @@ function endOfLifeMonthFromRule(rule: RegistryV2Rule): string | undefined {
   return undefined;
 }
 
-function toCheckMatch(rule: RegistryV2Rule, asOf: string | undefined): CheckMatch {
-  const date = rule.deadline ?? null;
+function toCheckMatch(
+  rule: RegistryV2Rule,
+  version: string,
+  asOf: string | undefined,
+  matchedVia?: "alias",
+): CheckMatch {
+  const date = deadlineForVersion(rule, version) ?? null;
   const endOfLifeMonth = endOfLifeMonthFromRule(rule);
   const match: CheckMatch = {
     ruleId: rule.id,
+    ...(matchedVia ? { matchedVia } : {}),
     event: checkEventByLifecycle[rule.event],
     date,
     // Without an explicit asOf there is no clock-free countdown; leave daysLeft null.
@@ -270,12 +283,12 @@ export function orderMatches(matches: readonly CheckMatch[]): CheckMatch[] {
 export function check(purlOrName: string, version: string, asOf?: string): CheckResult {
   // Validate asOf even when no rule matches, so callers never see an unchecked day.
   if (asOf !== undefined) daysUntil(null, asOf);
-  const candidates = resolveCandidateRules(purlOrName);
+  const { rules: candidates, matchedVia } = checkCandidates(purlOrName);
   const normalised = requireVersionInput(version);
   const matchingRules = candidates.filter((rule) => ruleMatchesVersion(rule, normalised));
   const extRule = matchingRules.find((rule) => rule.event === "end-of-extended-support");
   const extendedSupportUntil = extRule?.deadline;
-  const matches = orderMatches(matchingRules.map((rule) => toCheckMatch(rule, asOf)));
+  const matches = orderMatches(matchingRules.map((rule) => toCheckMatch(rule, normalised, asOf, matchedVia)));
   let status = statusFromMatches(matches);
   if (extendedSupportUntil) {
     if (asOf !== undefined) {

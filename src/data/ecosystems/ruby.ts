@@ -945,11 +945,11 @@ export const rules: readonly RegistryV2Rule[] = [
     ecosystem: "ruby",
     purl: "pkg:gem/rails",
     vers: "vers:gem/>=8.0.0|<8.1.0",
-    event: "scheduled-end-of-life",
-    title: "Rails 8.0 security support is scheduled to end",
+    event: "end-of-life",
+    title: "Rails 8.0 security support ended",
     summary:
-      "The Rails maintenance policy says Rails 8.0.x receives security fixes until 2026-11-07. Rails 8.1.x is the newer supported release series.",
-    severity: "low",
+      "Rails 8.0 security support ended on 2026-11-07. The Rails 8.0.5.2 security release reaffirmed this cutoff.",
+    severity: "high",
     replacement: "Rails 8.1.x",
     replacements: [
       {
@@ -965,14 +965,19 @@ export const rules: readonly RegistryV2Rule[] = [
       {
         title: "Ruby on Rails maintenance policy",
         url: "https://rubyonrails.org/maintenance",
-        accessedAt: "2026-11-28",
+        accessedAt: "2026-12-03",
         archiveUrl: "https://web.archive.org/web/20261023000000/https://rubyonrails.org/maintenance",
         archivedAt: "2026-10-23",
       },
       {
+        title: "Rails Versions 8.0.5.2 and 8.1.4.1 have been released!",
+        url: "https://rubyonrails.org/2026/11/4/Rails-8.0.5.2-and-8.1.4.1-have-been-released",
+        accessedAt: "2026-12-03",
+      },
+      {
         title: "Upgrading Ruby on Rails",
         url: "https://guides.rubyonrails.org/upgrading_ruby_on_rails.html",
-        accessedAt: "2026-11-28",
+        accessedAt: "2026-12-03",
         archiveUrl:
           "https://web.archive.org/web/20261023000000/https://guides.rubyonrails.org/upgrading_ruby_on_rails.html",
         archivedAt: "2026-10-23",
@@ -980,7 +985,7 @@ export const rules: readonly RegistryV2Rule[] = [
     ],
     provenance: {
       observedAt: "2026-10-23",
-      reviewedAt: "2026-11-28",
+      reviewedAt: "2026-12-03",
       reviewer: "codex-agent",
       reviewers: ["arminazimi", "codex-agent"],
       method: "manual",
@@ -1019,6 +1024,63 @@ export const rules: readonly RegistryV2Rule[] = [
         { command: "bin/rails runner 'puts Rails.version'", purpose: "Confirm the application boots on Rails 8.1." },
       ],
     },
+  },
+  {
+    id: "ruby.gem.rails-8.0.end-of-active-support",
+    ecosystem: "ruby",
+    purl: "pkg:gem/rails",
+    vers: "vers:gem/>=8.0.0|<8.1.0",
+    event: "end-of-active-support",
+    title: "Rails 8.0 bug-fix support ended",
+    summary: "Rails 8.0 bug-fix support ended on 2026-05-07 after a six-month extension.",
+    severity: "medium",
+    deadline: "2026-05-07",
+    sources: [
+      {
+        title: "New Rails Releases and End of Support Announcement",
+        url: "https://rubyonrails.org/2025/10/29/new-rails-releases-and-end-of-support-announcement",
+        accessedAt: "2026-12-03",
+      },
+    ],
+    provenance: { observedAt: "2026-12-03", reviewedAt: "2026-12-03", reviewer: "codex-agent", method: "manual" },
+  },
+  {
+    id: "ruby.gem.rails-8.1.end-of-active-support",
+    ecosystem: "ruby",
+    purl: "pkg:gem/rails",
+    vers: "vers:gem/>=8.1.0|<8.2.0",
+    event: "end-of-active-support",
+    title: "Rails 8.1 bug-fix support ended",
+    summary: "Rails 8.1 bug-fix support ended on 2026-10-10.",
+    severity: "medium",
+    deadline: "2026-10-10",
+    sources: [
+      {
+        title: "New Rails Releases and End of Support Announcement",
+        url: "https://rubyonrails.org/2025/10/29/new-rails-releases-and-end-of-support-announcement",
+        accessedAt: "2026-12-03",
+      },
+    ],
+    provenance: { observedAt: "2026-12-03", reviewedAt: "2026-12-03", reviewer: "codex-agent", method: "manual" },
+  },
+  {
+    id: "ruby.gem.rails-8.1.scheduled-end-of-life",
+    ecosystem: "ruby",
+    purl: "pkg:gem/rails",
+    vers: "vers:gem/>=8.1.0|<8.2.0",
+    event: "scheduled-end-of-life",
+    title: "Rails 8.1 security support ends",
+    summary: "Rails 8.1 security support ends on 2027-10-10.",
+    severity: "low",
+    deadline: "2027-10-10",
+    sources: [
+      {
+        title: "New Rails Releases and End of Support Announcement",
+        url: "https://rubyonrails.org/2025/10/29/new-rails-releases-and-end-of-support-announcement",
+        accessedAt: "2026-12-03",
+      },
+    ],
+    provenance: { observedAt: "2026-12-03", reviewedAt: "2026-12-03", reviewer: "codex-agent", method: "manual" },
   },
   {
     id: "ruby.gem.json.yanked-2.17.1.1",

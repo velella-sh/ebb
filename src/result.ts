@@ -26,6 +26,10 @@ export interface ResultMatch {
    * @stable
    */
   ruleId: string;
+  /** Present when the input resolved through a published PURL alias.
+   * @stable
+   */
+  matchedVia?: "alias";
   /**
    * Lifecycle event on that rule, in `check`'s short form.
    * @stable

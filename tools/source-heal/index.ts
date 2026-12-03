@@ -130,7 +130,7 @@ export async function applyHealToRegistry(
   const modifiedFiles: string[] = [];
   const entries = await readdir(registryDir);
   for (const entry of entries) {
-    if (!entry.endsWith(".json") || entry === "sources.lock.json") continue;
+    if (!entry.endsWith(".json") || entry === "sources.lock.json" || entry === "aliases.json") continue;
     const filePath = join(registryDir, entry);
     const content = await readFile(filePath, "utf8");
     const reg = JSON.parse(content) as RegistryV2;

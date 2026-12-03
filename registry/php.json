@@ -1358,6 +1358,78 @@
       }
     },
     {
+      "id": "php.package.laravel.framework-12.end-of-active-support",
+      "ecosystem": "php",
+      "purl": "pkg:composer/laravel/framework",
+      "vers": "vers:composer/>=12.0.0|<13.0.0-0",
+      "event": "end-of-active-support",
+      "title": "Laravel 12 bug-fix support ended",
+      "summary": "Laravel 12 bug fixes ended on 2026-08-13. Security fixes continue through 2027-02-24.",
+      "severity": "medium",
+      "deadline": "2026-08-13",
+      "sources": [
+        {
+          "title": "Laravel support policy",
+          "url": "https://laravel.com/docs/13.x/releases#support-policy",
+          "accessedAt": "2026-12-02"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-02",
+        "reviewedAt": "2026-12-02",
+        "reviewer": "codex-agent",
+        "method": "manual"
+      }
+    },
+    {
+      "id": "php.package.laravel.framework-12.end-of-support",
+      "ecosystem": "php",
+      "purl": "pkg:composer/laravel/framework",
+      "vers": "vers:composer/>=12.0.0|<13.0.0-0",
+      "event": "scheduled-end-of-life",
+      "title": "Laravel 12 security support ends",
+      "summary": "Laravel lists 2027-02-24 as the end of security fixes for Laravel 12.",
+      "severity": "low",
+      "deadline": "2027-02-24",
+      "sources": [
+        {
+          "title": "Laravel support policy",
+          "url": "https://laravel.com/docs/13.x/releases#support-policy",
+          "accessedAt": "2026-12-02"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-02",
+        "reviewedAt": "2026-12-02",
+        "reviewer": "codex-agent",
+        "method": "manual"
+      }
+    },
+    {
+      "id": "php.package.laravel.framework-13.end-of-support",
+      "ecosystem": "php",
+      "purl": "pkg:composer/laravel/framework",
+      "vers": "vers:composer/>=13.0.0|<14.0.0-0",
+      "event": "scheduled-end-of-life",
+      "title": "Laravel 13 security support ends",
+      "summary": "Laravel lists 2028-03-17 as the end of security fixes for Laravel 13.",
+      "severity": "low",
+      "deadline": "2028-03-17",
+      "sources": [
+        {
+          "title": "Laravel support policy",
+          "url": "https://laravel.com/docs/13.x/releases#support-policy",
+          "accessedAt": "2026-12-02"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-02",
+        "reviewedAt": "2026-12-02",
+        "reviewer": "codex-agent",
+        "method": "manual"
+      }
+    },
+    {
       "id": "php.package.swiftmailer.swiftmailer.abandoned",
       "ecosystem": "php",
       "purl": "pkg:composer/swiftmailer/swiftmailer",

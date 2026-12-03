@@ -61,7 +61,7 @@ export async function runImporter(importer: Importer, context: ImporterContext):
         reviewedAt: observedAt,
         reviewer: PENDING_REVIEWER,
         reviewers: [PENDING_REVIEWER],
-        method: "imported",
+        method: importer.provenanceMethod ?? "imported",
         importer: importer.id,
       },
     }) as unknown as RegistryV2Rule;
@@ -91,7 +91,7 @@ export function liveContext(now: Date = new Date(), timeoutMs = 30_000): Importe
         try {
           const response = await fetch(url, {
             method,
-            redirect: "follow",
+            redirect: options?.redirect ?? "follow",
             headers: {
               "user-agent": "ebb-importer (+https://github.com/velella-sh/ebb)",
               accept: options?.accept ?? "application/json,text/plain,text/html;q=0.8,*/*;q=0.5",

@@ -10,6 +10,8 @@ export const PENDING_REVIEWER = "pending-review";
  * tests replay recordings and no importer needs its own network code.
  */
 export interface FetchOptions {
+  /** Keep a page of a verified upstream feed on its origin. */
+  redirect?: "error";
   /** Value for the `Accept` header, for sources that serve several formats from one URL. */
   accept?: string;
   /**
@@ -48,6 +50,8 @@ export interface Importer {
   readonly id: string;
   /** The registry the drafts belong to, for example `nodejs`. */
   readonly ecosystem: string;
+  /** Upstream documents that directly publish the lifecycle facts being drafted. */
+  readonly provenanceMethod?: "upstream";
   readonly description: string;
   /** The authoritative sources this importer reads. */
   readonly sources: readonly { title: string; url: string }[];

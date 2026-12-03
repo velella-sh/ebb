@@ -1,0 +1,65 @@
+{
+  "evidence": {
+    "url": "https://example.org/npm/0123456789abcdef0123456789abcdef01234567/package.json",
+    "ecosystem": "npm",
+    "observedAt": "2026-03-01",
+    "reviewedAt": "2026-03-02",
+    "reviewer": "example-reviewer",
+    "published": "2026-02-28T15:00:00Z"
+  },
+  "status": "valid",
+  "rules": [
+    {
+      "id": "declaration.010e3704454534b5adee",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/%40example/tool",
+      "vers": "vers:npm/>=2.0.0|<3.0.0",
+      "event": "end-of-support",
+      "deadline": "2026-01-15",
+      "title": "pkg:npm/%40example/tool end-of-support",
+      "summary": "Maintainer declaration gives 2026-01-15 as end-of-support for vers:npm/>=2.0.0|<3.0.0.",
+      "severity": "low",
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "title": "Maintainer lifecycle declaration",
+          "url": "https://example.org/npm/0123456789abcdef0123456789abcdef01234567/package.json",
+          "accessedAt": "2026-03-01"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-03-01",
+        "reviewedAt": "2026-03-02",
+        "reviewer": "example-reviewer",
+        "method": "upstream"
+      }
+    }
+  ],
+  "cle": {
+    "$schema": "https://tc54.org/schemas/cle/cle-1.0.0.schema.json",
+    "identifier": "pkg:npm/%40example/tool",
+    "updatedAt": "2026-02-28T15:00:00Z",
+    "events": [
+      {
+        "id": 1,
+        "type": "endOfSupport",
+        "effective": "2026-01-15T00:00:00Z",
+        "published": "2026-02-28T15:00:00Z",
+        "versions": [
+          {
+            "range": "vers:npm/>=2.0.0|<3.0.0"
+          }
+        ],
+        "supportId": "standard"
+      }
+    ],
+    "definitions": {
+      "support": [
+        {
+          "id": "standard",
+          "description": "standard support"
+        }
+      ]
+    }
+  }
+}

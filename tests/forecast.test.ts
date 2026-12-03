@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { check } from "../src/check.js";
+import { loadEcosystemSync } from "../src/data/load.js";
 import type { LifecycleScan } from "../src/domain.js";
 import { addDays, addMonths, buildForecast, renderForecastText } from "../src/forecast.js";
 import type { RegistryV2Rule } from "../src/registry.js";
@@ -95,6 +97,58 @@ test("renderForecastText handles empty affecting events and singular months/othe
   assert.match(text, /\(1 month\)/);
   assert.match(text, /Nothing in this repository reaches a dated end of life in this window\./);
   assert.match(text, /0 other dated events/);
+});
+
+test("vendor dates follow the matched release line without changing the grouped finding", () => {
+  const examples = [
+    ["pkg:generic/python", "3.8.7", "python.runtime.eol-3.9-and-older", "2024-10-07"],
+    ["pkg:generic/python", "3.8.7", "python.runtime.eol-3.10-and-older", "2024-10-07"],
+    ["pkg:docker/library/node", "12.0.0", "container.node.eol-21-and-older", "2022-04-30"],
+    ["pkg:docker/library/mysql", "5.6.36", "container.mysql.eol-8.0-and-older", "2021-02-01"],
+    ["pkg:docker/library/golang", "1.21.6", "container.golang.eol-1.25-and-older", "2024-08-13"],
+    ["pkg:docker/library/alpine", "3.14.0", "container.alpine.eol-3.20-and-older", "2023-05-01"],
+    ["pkg:docker/library/alpine", "3.19.0", "container.alpine.eol-3.20-and-older", "2025-11-01"],
+    ["pkg:docker/library/mysql", "1.0.0", "container.mysql.eol-8.0-and-older", null],
+  ] as const;
+  for (const [purl, version, id, date] of examples) {
+    const result = check(purl, version);
+    assert.equal(result.status, "end-of-life", `${purl}@${version}`);
+    assert.equal(result.matches.find((match) => match.ruleId === id)?.date, date, `${id}@${version}`);
+  }
+});
+
+test("forecast replay attaches grouped pins only to their own in-window dates", () => {
+  const rule = loadEcosystemSync("container").find(({ id }) => id === "container.alpine.eol-3.20-and-older")!;
+  const finding = {
+    id: "old-alpine",
+    ruleId: rule.id,
+    detector: "container",
+    title: rule.title,
+    summary: rule.summary,
+    severity: rule.severity,
+    location: { path: "Containerfile", line: 1 },
+    deadline: "2026-04-01",
+    sources: rule.sources,
+  };
+  const scan = {
+    root: ".",
+    findings: [
+      { ...finding, version: "3.14" },
+      { ...finding, id: "alpine-3.18", version: "3.18.6" },
+      { ...finding, id: "alpine-3.19", version: "3.19.0" },
+      { ...finding, id: "unknown-version" },
+    ],
+  };
+  const forecast = buildForecast(scan, [rule], "2025-03-01", 36);
+  assert.deepEqual(
+    forecast.groups.flatMap(({ events }) => events.map(({ date, findings }) => [date, findings.map(({ id }) => id)])),
+    [
+      ["2025-05-09", ["alpine-3.18"]],
+      ["2025-11-01", ["alpine-3.19"]],
+      ["2026-04-01", []],
+    ],
+  );
+  assert.equal(forecast.affecting, 2);
 });
 
 test("CLI forecast command supports text and JSON output with a fixed date", async () => {

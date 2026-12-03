@@ -1,0 +1,400 @@
+{
+  "schemaVersion": "ebb.aliases.v1",
+  "aliases": [
+    {
+      "purl": "pkg:composer/laravel/framework",
+      "cpe": [
+        "cpe:2.3:a:laravel:laravel"
+      ],
+      "endoflife": "laravel",
+      "source": "https://endoflife.date/api/v1/products/laravel/",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "purl": "pkg:docker/library/caddy",
+      "cpe": [
+        "cpe:/a:caddyserver:caddy",
+        "cpe:2.3:a:caddyserver:caddy"
+      ],
+      "endoflife": "caddy",
+      "source": "https://endoflife.date/api/v1/products/caddy/",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "purl": "pkg:docker/library/clickhouse",
+      "cpe": [],
+      "endoflife": "clickhouse",
+      "source": "https://endoflife.date/api/v1/products/clickhouse/",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "purl": "pkg:docker/library/couchbase",
+      "cpe": [
+        "cpe:/a:couchbase:couchbase_server",
+        "cpe:2.3:a:couchbase:couchbase_server"
+      ],
+      "endoflife": "couchbase-server",
+      "source": "https://endoflife.date/api/v1/products/couchbase-server/",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "purl": "pkg:docker/library/couchdb",
+      "cpe": [
+        "cpe:2.3:a:apache:couchdb"
+      ],
+      "endoflife": "apache-couchdb",
+      "source": "https://endoflife.date/api/v1/products/apache-couchdb/",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "purl": "pkg:docker/library/drupal",
+      "cpe": [
+        "cpe:/a:drupal:drupal",
+        "cpe:2.3:a:drupal:drupal"
+      ],
+      "endoflife": "drupal",
+      "source": "https://endoflife.date/api/v1/products/drupal/",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "purl": "pkg:docker/library/golang",
+      "cpe": [
+        "cpe:2.3:a:golang:go"
+      ],
+      "endoflife": "go",
+      "source": "https://endoflife.date/api/v1/products/go/",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "purl": "pkg:docker/library/mariadb",
+      "cpe": [
+        "cpe:2.3:a:mariadb:mariadb"
+      ],
+      "endoflife": "mariadb",
+      "source": "https://endoflife.date/api/v1/products/mariadb/",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "purl": "pkg:docker/library/mysql",
+      "cpe": [
+        "cpe:2.3:a:oracle:mysql"
+      ],
+      "endoflife": "mysql",
+      "source": "https://endoflife.date/api/v1/products/mysql/",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "purl": "pkg:docker/library/node",
+      "cpe": [
+        "cpe:2.3:a:nodejs:node.js"
+      ],
+      "endoflife": "nodejs",
+      "source": "https://endoflife.date/api/v1/products/nodejs/",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "purl": "pkg:docker/library/phpmyadmin",
+      "cpe": [
+        "cpe:2.3:a:phpmyadmin:phpmyadmin"
+      ],
+      "endoflife": "phpmyadmin",
+      "source": "https://endoflife.date/api/v1/products/phpmyadmin/",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "purl": "pkg:docker/library/postgres",
+      "cpe": [
+        "cpe:/a:postgresql:postgresql",
+        "cpe:2.3:a:postgresql:postgresql"
+      ],
+      "endoflife": "postgresql",
+      "source": "https://endoflife.date/api/v1/products/postgresql/",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "purl": "pkg:docker/library/python",
+      "cpe": [
+        "cpe:/a:python:python",
+        "cpe:2.3:a:python:python"
+      ],
+      "endoflife": "python",
+      "source": "https://endoflife.date/api/v1/products/python/",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "purl": "pkg:docker/library/redis",
+      "cpe": [
+        "cpe:2.3:a:redis:redis"
+      ],
+      "endoflife": "redis",
+      "source": "https://endoflife.date/api/v1/products/redis/",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "purl": "pkg:docker/library/ruby",
+      "cpe": [
+        "cpe:/a:ruby-lang:ruby",
+        "cpe:2.3:a:ruby-lang:ruby"
+      ],
+      "endoflife": "ruby",
+      "source": "https://endoflife.date/api/v1/products/ruby/",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "purl": "pkg:docker/library/traefik",
+      "cpe": [
+        "cpe:2.3:a:traefik:traefik"
+      ],
+      "endoflife": "traefik",
+      "source": "https://endoflife.date/api/v1/products/traefik/",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "purl": "pkg:docker/library/zookeeper",
+      "cpe": [
+        "cpe:/a:apache:zookeeper",
+        "cpe:2.3:a:apache:zookeeper"
+      ],
+      "endoflife": "zookeeper",
+      "source": "https://endoflife.date/api/v1/products/zookeeper/",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "purl": "pkg:gem/rails",
+      "cpe": [
+        "cpe:2.3:a:rubyonrails:rails"
+      ],
+      "endoflife": "rails",
+      "source": "https://endoflife.date/api/v1/products/rails/",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "purl": "pkg:generic/bun",
+      "canonical": "pkg:github/oven-sh/bun",
+      "source": "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/types/github-definition.json",
+      "cpe": [],
+      "endoflife": "bun",
+      "endoflifeSource": "https://endoflife.date/api/v1/products/bun/",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "purl": "pkg:generic/deno",
+      "canonical": "pkg:github/denoland/deno",
+      "source": "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/types/github-definition.json",
+      "cpe": [
+        "cpe:/a:deno:deno",
+        "cpe:2.3:a:deno:deno"
+      ],
+      "endoflife": "deno",
+      "endoflifeSource": "https://endoflife.date/api/v1/products/deno/",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "purl": "pkg:generic/elixir",
+      "canonical": "pkg:github/elixir-lang/elixir",
+      "source": "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/types/github-definition.json",
+      "cpe": [],
+      "endoflife": "elixir",
+      "endoflifeSource": "https://endoflife.date/api/v1/products/elixir/",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "purl": "pkg:generic/erlang",
+      "canonical": "pkg:github/erlang/otp",
+      "source": "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/types/github-definition.json",
+      "cpe": [],
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "purl": "pkg:generic/kubernetes",
+      "canonical": "pkg:github/kubernetes/kubernetes",
+      "source": "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/types/github-definition.json",
+      "cpe": [
+        "cpe:2.3:a:kubernetes:kubernetes"
+      ],
+      "endoflife": "kubernetes",
+      "endoflifeSource": "https://endoflife.date/api/v1/products/kubernetes/",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "purl": "pkg:generic/mysql",
+      "cpe": [
+        "cpe:2.3:a:oracle:mysql"
+      ],
+      "endoflife": "mysql",
+      "source": "https://endoflife.date/api/v1/products/mysql/",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "purl": "pkg:generic/nodejs",
+      "canonical": "pkg:github/nodejs/node",
+      "source": "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/types/github-definition.json",
+      "cpe": [],
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "purl": "pkg:generic/php",
+      "cpe": [
+        "cpe:/a:php:php",
+        "cpe:2.3:a:php:php"
+      ],
+      "endoflife": "php",
+      "source": "https://endoflife.date/api/v1/products/php/",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "purl": "pkg:generic/postgresql",
+      "cpe": [
+        "cpe:/a:postgresql:postgresql",
+        "cpe:2.3:a:postgresql:postgresql"
+      ],
+      "endoflife": "postgresql",
+      "source": "https://endoflife.date/api/v1/products/postgresql/",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "purl": "pkg:generic/powershell",
+      "canonical": "pkg:github/powershell/powershell",
+      "source": "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/types/github-definition.json",
+      "cpe": [
+        "cpe:2.3:a:microsoft:powershell"
+      ],
+      "endoflife": "powershell",
+      "endoflifeSource": "https://endoflife.date/api/v1/products/powershell/",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "purl": "pkg:generic/python",
+      "cpe": [
+        "cpe:/a:python:python",
+        "cpe:2.3:a:python:python"
+      ],
+      "endoflife": "python",
+      "source": "https://endoflife.date/api/v1/products/python/",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "purl": "pkg:generic/redis",
+      "cpe": [
+        "cpe:2.3:a:redis:redis"
+      ],
+      "endoflife": "redis",
+      "source": "https://endoflife.date/api/v1/products/redis/",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "purl": "pkg:generic/ruby",
+      "canonical": "pkg:github/ruby/ruby",
+      "source": "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/types/github-definition.json",
+      "cpe": [
+        "cpe:/a:ruby-lang:ruby",
+        "cpe:2.3:a:ruby-lang:ruby"
+      ],
+      "endoflife": "ruby",
+      "endoflifeSource": "https://endoflife.date/api/v1/products/ruby/",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "purl": "pkg:generic/rust",
+      "canonical": "pkg:github/rust-lang/rust",
+      "source": "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/types/github-definition.json",
+      "cpe": [],
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "purl": "pkg:generic/sbt",
+      "canonical": "pkg:github/sbt/sbt",
+      "source": "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/types/github-definition.json",
+      "cpe": [],
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "purl": "pkg:generic/terraform",
+      "canonical": "pkg:github/hashicorp/terraform",
+      "source": "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/types/github-definition.json",
+      "cpe": [
+        "cpe:2.3:a:hashicorp:terraform"
+      ],
+      "endoflife": "terraform",
+      "endoflifeSource": "https://endoflife.date/api/v1/products/terraform/",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "purl": "pkg:maven/log4j/log4j",
+      "cpe": [
+        "cpe:/a:apache:log4j",
+        "cpe:2.3:a:apache:log4j"
+      ],
+      "endoflife": "log4j",
+      "source": "https://endoflife.date/api/v1/products/log4j/",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "purl": "pkg:maven/org.springframework.boot/spring-boot",
+      "cpe": [],
+      "endoflife": "spring-boot",
+      "source": "https://endoflife.date/api/v1/products/spring-boot/",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "purl": "pkg:npm/%40angular/core",
+      "cpe": [
+        "cpe:/a:angular:angular",
+        "cpe:2.3:a:angular:angular"
+      ],
+      "endoflife": "angular",
+      "source": "https://endoflife.date/api/v1/products/angular/",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "purl": "pkg:npm/eslint",
+      "cpe": [
+        "cpe:/a:openjsf:eslint",
+        "cpe:2.3:a:openjsf:eslint"
+      ],
+      "endoflife": "eslint",
+      "source": "https://endoflife.date/api/v1/products/eslint/",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "purl": "pkg:npm/next",
+      "cpe": [],
+      "endoflife": "nextjs",
+      "source": "https://endoflife.date/api/v1/products/nextjs/",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "purl": "pkg:npm/protractor",
+      "cpe": [],
+      "endoflife": "protractor",
+      "source": "https://endoflife.date/api/v1/products/protractor/",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "purl": "pkg:npm/react-native",
+      "cpe": [
+        "cpe:2.3:a:facebook:react-native"
+      ],
+      "endoflife": "react-native",
+      "source": "https://endoflife.date/api/v1/products/react-native/",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "purl": "pkg:npm/vue",
+      "cpe": [],
+      "endoflife": "vue",
+      "source": "https://endoflife.date/api/v1/products/vue/",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "purl": "pkg:pypi/django",
+      "cpe": [
+        "cpe:/a:djangoproject:django",
+        "cpe:2.3:a:djangoproject:django"
+      ],
+      "endoflife": "django",
+      "source": "https://endoflife.date/api/v1/products/django/",
+      "checkedAt": "2026-12-02"
+    }
+  ]
+}

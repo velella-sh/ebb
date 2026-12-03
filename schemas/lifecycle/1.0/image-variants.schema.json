@@ -1,0 +1,265 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://velella.sh/ebb/schemas/lifecycle/1.0/image-variants.schema.json",
+  "title": "Ebb Lifecycle Format 1.0 image variants",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "rows"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "ebb.image-variants.v1",
+      "description": "ELF-COMPONENT-04. Identifier of the wire format."
+    },
+    "snapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "commit",
+        "accessedAt",
+        "files"
+      ],
+      "properties": {
+        "commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$",
+          "description": "ELF-COMPONENT-04. Identifier of the pinned upstream commit."
+        },
+        "accessedAt": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "ELF-COMPONENT-04. UTC calendar day the source was read."
+        },
+        "files": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "pattern": "^library/[a-z0-9]+([._-][a-z0-9]+)*$"
+          },
+          "additionalProperties": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "description": "ELF-COMPONENT-04. Files recorded in the document."
+        }
+      },
+      "description": "ELF-COMPONENT-04. Pinned inventory of the upstream library files."
+    },
+    "rows": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "imagePurl",
+          "tag",
+          "sharedTags",
+          "architectures",
+          "baseOs",
+          "source"
+        ],
+        "properties": {
+          "imagePurl": {
+            "type": "string",
+            "pattern": "^pkg:docker/library/[a-z0-9]+([._-][a-z0-9]+)*$",
+            "description": "ELF-COMPONENT-04. Versionless PURL of the official image."
+          },
+          "tag": {
+            "$ref": "#/$defs/tag",
+            "description": "ELF-COMPONENT-04. Exact official image tag."
+          },
+          "sharedTags": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "$ref": "#/$defs/tag"
+            },
+            "description": "ELF-COMPONENT-04. Tags that identify the same image variant."
+          },
+          "architectures": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+            },
+            "description": "ELF-COMPONENT-04. Architecture names published for the variant."
+          },
+          "baseOs": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "family",
+              "version",
+              "codename",
+              "purl"
+            ],
+            "properties": {
+              "family": {
+                "enum": [
+                  "debian",
+                  "ubuntu",
+                  "alpine"
+                ],
+                "description": "ELF-COMPONENT-04. Operating system or release family."
+              },
+              "version": {
+                "type": "string",
+                "pattern": "^[1-9][0-9]*(\\.[0-9]+)?$",
+                "description": "ELF-COMPONENT-04. Version of the subject recorded by this field."
+              },
+              "codename": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^[a-z][a-z0-9-]*$",
+                "description": "ELF-COMPONENT-04. Codename published for the specified release."
+              },
+              "purl": {
+                "enum": [
+                  "pkg:generic/debian",
+                  "pkg:generic/ubuntu",
+                  "pkg:generic/alpine"
+                ],
+                "description": "ELF-COMPONENT-04. Versionless package URL."
+              }
+            },
+            "oneOf": [
+              {
+                "properties": {
+                  "family": {
+                    "const": "debian",
+                    "description": "ELF-COMPONENT-04. Operating system or release family."
+                  },
+                  "version": {
+                    "type": "string",
+                    "pattern": "^[1-9][0-9]*$",
+                    "description": "ELF-COMPONENT-04. Version of the subject recorded by this field."
+                  },
+                  "codename": {
+                    "type": "string",
+                    "description": "ELF-COMPONENT-04. Codename published for the specified release."
+                  },
+                  "purl": {
+                    "const": "pkg:generic/debian",
+                    "description": "ELF-COMPONENT-04. Versionless package URL."
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "family": {
+                    "const": "ubuntu",
+                    "description": "ELF-COMPONENT-04. Operating system or release family."
+                  },
+                  "version": {
+                    "type": "string",
+                    "pattern": "^[1-9][0-9]*\\.[0-9]{2}$",
+                    "description": "ELF-COMPONENT-04. Version of the subject recorded by this field."
+                  },
+                  "codename": {
+                    "type": "string",
+                    "description": "ELF-COMPONENT-04. Codename published for the specified release."
+                  },
+                  "purl": {
+                    "const": "pkg:generic/ubuntu",
+                    "description": "ELF-COMPONENT-04. Versionless package URL."
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "family": {
+                    "const": "alpine",
+                    "description": "ELF-COMPONENT-04. Operating system or release family."
+                  },
+                  "version": {
+                    "type": "string",
+                    "pattern": "^[1-9][0-9]*\\.[0-9]+$",
+                    "description": "ELF-COMPONENT-04. Version of the subject recorded by this field."
+                  },
+                  "codename": {
+                    "type": "null",
+                    "description": "ELF-COMPONENT-04. Codename published for the specified release."
+                  },
+                  "purl": {
+                    "const": "pkg:generic/alpine",
+                    "description": "ELF-COMPONENT-04. Versionless package URL."
+                  }
+                }
+              }
+            ],
+            "description": "ELF-COMPONENT-04. Operating system and release used by the image."
+          },
+          "digests": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "digest",
+                "url"
+              ],
+              "properties": {
+                "digest": {
+                  "type": "string",
+                  "pattern": "^sha256:[0-9a-f]{64}$",
+                  "description": "ELF-COMPONENT-04. Image manifest SHA-256."
+                },
+                "url": {
+                  "type": "string",
+                  "pattern": "^https://github\\.com/docker-library/repo-info/blob/[0-9a-f]{40}/repos/[a-z0-9._-]+/remote/[^/\\s]+\\.md$",
+                  "description": "ELF-COMPONENT-04. HTTPS address of the source evidence."
+                }
+              }
+            },
+            "description": "ELF-COMPONENT-04. Exact image digests with upstream evidence."
+          },
+          "source": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "repository",
+              "commit",
+              "path"
+            ],
+            "properties": {
+              "repository": {
+                "const": "https://github.com/docker-library/official-images",
+                "description": "ELF-COMPONENT-04. Upstream repository for the image declaration."
+              },
+              "commit": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$",
+                "description": "ELF-COMPONENT-04. Identifier of the pinned upstream commit."
+              },
+              "path": {
+                "type": "string",
+                "pattern": "^library/[a-z0-9]+([._-][a-z0-9]+)*$",
+                "description": "ELF-COMPONENT-04. Location of the file within the recorded repository."
+              }
+            },
+            "description": "ELF-COMPONENT-04. Source evidence for the record."
+          }
+        }
+      },
+      "description": "ELF-COMPONENT-04. Records that make up this table."
+    }
+  },
+  "$defs": {
+    "tag": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}$"
+    }
+  }
+}

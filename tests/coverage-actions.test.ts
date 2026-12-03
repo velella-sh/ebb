@@ -293,6 +293,11 @@ test("artifact v1/v2 and v3 keep separate removal deadlines", () => {
     date: "2025-01-30",
     status: "removed",
   });
+  assert.deepEqual(hit("pkg:github/actions/upload-artifact", "5.0.0"), {
+    rule: "github-actions.upload-artifact.node20",
+    date: "2026-09-23",
+    status: "unsupported",
+  });
   assert.equal(check("pkg:github/actions/upload-artifact", "6.0.0").status, "ok");
   assert.deepEqual(hit("pkg:github/actions/download-artifact", "2.0.0"), {
     rule: "github-actions.download-artifact.v1-v2",

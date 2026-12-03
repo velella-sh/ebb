@@ -5,6 +5,8 @@ main:
         url: /
       - title: Quickstart
         url: /quickstart/
+      - title: Ebb readers
+        url: /readers/
       - title: Migrating to 0.2.0
         url: /migration-0.2/
   - title: Guides
@@ -15,6 +17,8 @@ main:
         url: /rules/
       - title: Command line (CLI)
         url: /cli/
+      - title: Lifecycle Format conformance
+        url: /conformance/
       - title: Which version to install
         url: /pick-version/
       - title: End-of-life predictions
@@ -31,16 +35,22 @@ main:
         url: /compare/
       - title: Data bundles and trust
         url: /data/
+      - title: Lifecycle dataset
+        url: /dataset/
       - title: Data freshness
         url: /freshness/
       - title: Data changelog
         url: /data-changelog/
       - title: Tide report
         url: /tide-report/
+      - title: Lifecycle Explorer
+        url: /explorer/
       - title: Products and release lines
         url: /products/
       - title: Framework runtime compatibility
         url: /runtime-support/
+      - title: Build tool compatibility and removed APIs
+        url: /upgrade-rules/
       - title: Runtime coverage
         url: /coverage/
       - title: Data coverage report
@@ -51,6 +61,10 @@ main:
         url: /image-variants/
       - title: Static JSON API
         url: /static-api/
+      - title: Common Lifecycle Enumeration
+        url: /cle/
+      - title: Experimental OpenEoX
+        url: /openeox/
       - title: endoflife.date compatibility
         url: /endoflife-compat/
       - title: Calendar
@@ -97,8 +111,12 @@ main:
         url: /result-model/
       - title: Prediction format
         url: /formats/prediction.v1/
-      - title: Lifecycle Format working draft
+      - title: Lifecycle Format specification
         url: /spec/1.0/
+      - title: Declare project lifecycle
+        url: /lifecycle-file/
+      - title: Validate lifecycle files
+        url: /validate/
       - title: Compatibility table format
         url: /formats/compat.v1/
       - title: Image variant and codename formats
