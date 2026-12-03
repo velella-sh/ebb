@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
+import { parse } from "yaml";
 import { readTrivyReport } from "../../src/bridge/trivy.js";
 
 const FIXTURES_DIR = join(process.cwd(), "tests", "fixtures", "trivy");
@@ -62,4 +63,22 @@ test("readTrivyReport warns clearly when report is generated without --list-all-
   const osItem = parsed.items.find((item) => item.id === "os:alpine");
   assert.ok(osItem);
   assert.equal(parsed.items.length, 1);
+});
+
+
+test("plugin workflow builds for software releases and manual smoke tests but only uploads for software releases", () => {
+  const workflow = parse(readFileSync(".github/workflows/trivy-plugin.yml", "utf8")) as {
+    on: Record<string, unknown>;
+    jobs: Record<string, { if: string; steps: { name: string; if?: string }[] }>;
+  };
+  assert.deepEqual(workflow.on, { release: { types: ["published"] }, workflow_dispatch: null });
+
+  const job = workflow.jobs["build-and-verify-plugin"]!;
+  assert.equal(
+    job.if,
+    "github.event_name == 'workflow_dispatch' || (github.event_name == 'release' && startsWith(github.ref, 'refs/tags/v'))",
+    "the job uses the software tag prefix refs/tags/v and excludes refs/tags/data-v",
+  );
+  const upload = job.steps.find((step) => step.name === "Upload plugin assets to release");
+  assert.equal(upload?.if, "github.event_name == 'release'");
 });
