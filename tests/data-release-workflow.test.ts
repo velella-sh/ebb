@@ -91,7 +91,7 @@ test("the bundle is built twice, compared, and dated by the commit, not the cloc
 
 test("the bundle is signed keylessly and verified against the signer identity before anything is published", () => {
   const signIndex = job.steps.findIndex((step) => step.run?.includes("cosign sign-blob"));
-  const verifyIndex = job.steps.findIndex((step) => step.run?.includes("cosign verify-blob"));
+  const verifyIndex = job.steps.findIndex((step) => step.name === "Verify what was just signed");
   const publishIndex = job.steps.findIndex((step) => step.run?.includes("gh release create"));
   assert.ok(signIndex >= 0 && verifyIndex > signIndex && publishIndex > verifyIndex, "sign, then verify, then publish");
   assert.match(job.steps[signIndex]!.run!, /--yes --bundle "\$\{BUNDLE\}\.sigstore\.json"/);
@@ -263,6 +263,72 @@ function logEntry(version: string): Parameters<typeof appendReleaseLog>[1] {
     createdAt: version.split(".").slice(0, 3).join("-") + "T07:00:00Z",
   };
 }
+
+test("the release needs the signed log of the latest stable data release", {
+  skip: process.platform === "win32",
+}, async (t) => {
+  const cwd = await stepDirectory(t);
+  const step = job.steps.find(({ id }) => id === "check_needed")!;
+  const cosign = job.steps.findIndex(({ uses }) => uses?.startsWith("sigstore/cosign-installer@"));
+  assert.ok(cosign >= 0 && cosign < job.steps.indexOf(step));
+  const script = `gh() {
+    case "$1 $2" in
+      'release list')
+        [ "$3 $4" = '--exclude-drafts --exclude-pre-releases' ] || return 1
+        case "$SCENARIO" in
+          lookup-failure) return 1 ;;
+          bootstrap) echo '[]' ;;
+          *) echo '[{"tagName":"data-v2026.11.11"},{"tagName":"v0.2.0"},{"tagName":"data-v2026.11.12"}]' ;;
+        esac ;;
+      'release download')
+        [ "$3" = 'data-v2026.11.11' ] || return 1
+        [ "$SCENARIO" != 'download-failure' ] || return 1
+        [ "$*" = 'release download data-v2026.11.11 --dir previous-release --pattern release-log.jsonl --pattern release-log.jsonl.sigstore.json' ] || return 1
+        mkdir -p previous-release
+        cp fixture-log.jsonl previous-release/release-log.jsonl
+        touch previous-release/release-log.jsonl.sigstore.json ;;
+      *) return 1 ;;
+    esac
+  }
+  cosign() {
+    [ "$*" = 'verify-blob --bundle previous-release/release-log.jsonl.sigstore.json --certificate-oidc-issuer issuer --certificate-identity-regexp expected-signer previous-release/release-log.jsonl' ] || return 1
+    [ "$SCENARIO" != 'invalid-signature' ] || return 1
+    touch log-verified
+  }
+  node() {
+    [ "$*" = 'dist/tools/data-release-needed.js previous-log.jsonl' ] || return 1
+    if [ "$SCENARIO" = 'bootstrap' ]; then
+      [ -f previous-log.jsonl ] && [ ! -s previous-log.jsonl ] || return 1
+    else
+      [ -f log-verified ] && cmp fixture-log.jsonl previous-log.jsonl || return 1
+    fi
+    echo changed
+  }
+  ${step.run}`;
+  for (const [scenario, eligible, version] of [
+    ["bootstrap", true, "2026.11.11"],
+    ["valid", true, "2026.11.11"],
+    ["lookup-failure", false, "2026.11.11"],
+    ["download-failure", false, "2026.11.11"],
+    ["invalid-signature", false, "2026.11.11"],
+    ["wrong-version", false, "2026.11.10"],
+  ] as const) {
+    await rm(join(cwd, "log-verified"), { force: true });
+    await rm(join(cwd, "previous-log.jsonl"), { force: true });
+    await writeFile(join(cwd, "fixture-log.jsonl"), appendReleaseLog("", logEntry(version)));
+    await writeFile(join(cwd, "output.txt"), "");
+    const result = runStep(cwd, script, {
+      GITHUB_REF_NAME: "data-v2026.11.12",
+      OIDC_ISSUER: "issuer",
+      IDENTITY_PATTERN: "expected-signer",
+      SCENARIO: scenario,
+    });
+    const output = await readFile(join(cwd, "output.txt"), "utf8");
+    assert.equal(result.status, eligible ? 0 : 1, `${scenario}: ${result.stderr}`);
+    assert.equal(output.includes("needed=changed"), eligible, scenario);
+    if (!eligible) await assert.rejects(readFile(join(cwd, "previous-log.jsonl"), "utf8"), { code: "ENOENT" });
+  }
+});
 
 test("run 45668959310's first release that day produces valid GitHub outputs", {
   skip: process.platform === "win32",

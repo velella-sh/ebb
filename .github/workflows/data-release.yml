@@ -86,19 +86,35 @@ jobs:
           fi
           printf 'Source freshness run %s reported no date-changed findings.\n' "$SOURCE_RUN"
 
-      - name: Fetch previous release log and check if data changed
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+
+      - name: Verify the previous release log and check if data changed
         id: check_needed
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          PREVIOUS_TAG=$(gh release list --limit 200 --json tagName | jq -r --arg current "$GITHUB_REF_NAME" '
+          set -euo pipefail
+          PREVIOUS_TAG=$(gh release list --exclude-drafts --exclude-pre-releases --limit 200 --json tagName |
+            jq -r --arg current "$GITHUB_REF_NAME" '
             [.[].tagName | select(. != $current and test("^data-v[0-9]{4}\\.[0-9]{2}\\.[0-9]{2}(\\.[1-9][0-9]*)?$"))]
             | max_by(ltrimstr("data-v") | split(".") | map(tonumber)) // empty')
           echo "previous_tag=${PREVIOUS_TAG}" >> "$GITHUB_OUTPUT"
-          : > previous-log.jsonl
-          if [ -n "${PREVIOUS_TAG}" ]; then
-            gh release download "${PREVIOUS_TAG}" --pattern release-log.jsonl --dir previous-release 2>/dev/null \
-              && mv previous-release/release-log.jsonl previous-log.jsonl || echo "${PREVIOUS_TAG} has no release log; starting one."
+          if [ -n "$PREVIOUS_TAG" ]; then
+            gh release download "$PREVIOUS_TAG" --dir previous-release \
+              --pattern release-log.jsonl --pattern release-log.jsonl.sigstore.json
+            cosign verify-blob \
+              --bundle previous-release/release-log.jsonl.sigstore.json \
+              --certificate-oidc-issuer "$OIDC_ISSUER" \
+              --certificate-identity-regexp "$IDENTITY_PATTERN" \
+              previous-release/release-log.jsonl
+            if ! tail -n 1 previous-release/release-log.jsonl |
+              jq -e --arg version "${PREVIOUS_TAG#data-v}" '.version == $version' >/dev/null; then
+              echo "The signed release log must end with $PREVIOUS_TAG." >&2
+              exit 1
+            fi
+            mv previous-release/release-log.jsonl previous-log.jsonl
+          else
+            : > previous-log.jsonl
           fi
           STATUS=$(node dist/tools/data-release-needed.js previous-log.jsonl)
           echo "needed=${STATUS}" >> "$GITHUB_OUTPUT"
@@ -188,9 +204,6 @@ jobs:
               --out "out/ebb-data-${VERSION}-${eco}.json"
           done
 
-      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
-        if: steps.check_needed.outputs.needed == 'changed' || github.event_name != 'schedule'
-
       - name: Sign the bundle (keyless)
         if: steps.check_needed.outputs.needed == 'changed' || github.event_name != 'schedule'
         run: cosign sign-blob --yes --bundle "${BUNDLE}.sigstore.json" "${BUNDLE}"
@@ -210,7 +223,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           # The log is hash-chained: each entry holds the hash of the one before it. Start from the newest earlier
-          # data release's log (if it has one), refuse a log that does not verify, add this bundle, and require the
+          # data release's signed log, add this bundle, and require the
           # result to extend what was published before. Docs: docs/DATA.md, "Release log".
           node dist/tools/data-release-log.js check previous-log.jsonl
           node dist/tools/data-release-log.js append previous-log.jsonl --bundle "${BUNDLE}" --out out/release-log.jsonl
