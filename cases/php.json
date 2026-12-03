@@ -84,6 +84,24 @@
       "purl": "pkg:generic/php",
       "version": "7.0.0",
       "rules": ["php.runtime.eol-7.0"]
+    },
+    {
+      "purl": "pkg:composer/laravel/framework",
+      "version": "11.0.0",
+      "rules": ["php.package.laravel.framework-11.end-of-support"]
+    },
+    {
+      "purl": "pkg:composer/laravel/framework",
+      "version": "12.0.0",
+      "rules": [
+        "php.package.laravel.framework-12.end-of-active-support",
+        "php.package.laravel.framework-12.end-of-support"
+      ]
+    },
+    {
+      "purl": "pkg:composer/laravel/framework",
+      "version": "13.0.0",
+      "rules": ["php.package.laravel.framework-13.end-of-support"]
     }
   ]
 }

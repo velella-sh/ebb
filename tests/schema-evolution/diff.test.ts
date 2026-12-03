@@ -97,3 +97,38 @@ test("a new file cannot silently reuse a published canonical schema ID", () => {
   const changes = compareCatalogs(old, after);
   assert.ok(changes.some(({ class: kind, pointer }) => kind === "unknown" && pointer === "/$id"));
 });
+
+test("classifies changes inside oneOf branches with stable, disjoint kinds", () => {
+  const branch = (kind: string, language: string[]) => ({
+    type: "object",
+    required: ["kind", "language"],
+    properties: { kind: { const: kind }, language: { enum: language } },
+  });
+  const imports = branch("import", ["java", "kotlin"]);
+  const initial = { oneOf: [imports, branch("call", ["javascript"])] };
+  const widened = { oneOf: [imports, branch("call", ["javascript", "java", "kotlin"])] };
+  const ajv = new Ajv2020();
+  const existing = ajv.compile(initial);
+  const updated = ajv.compile(widened);
+  for (const instance of [
+    { kind: "call", language: "javascript" },
+    { kind: "import", language: "java" },
+  ]) {
+    assert.ok(existing(instance));
+    assert.ok(updated(instance));
+  }
+  assert.ok(!existing({ kind: "call", language: "java" }));
+  assert.ok(updated({ kind: "call", language: "java" }));
+  assert.deepEqual(
+    compareCatalogs(catalog(initial), catalog(widened)).map(({ class: kind, pointer }) => [kind, pointer]),
+    [["additive", "/oneOf/1/properties/language/enum"]],
+  );
+  assert.deepEqual(
+    compareCatalogs(catalog(widened), catalog(initial)).map(({ class: kind, pointer }) => [kind, pointer]),
+    [["breaking", "/oneOf/1/properties/language/enum"]],
+  );
+
+  const overlap = { oneOf: [imports, branch("import", ["javascript", "java"])] };
+  assert.ok(!ajv.compile(overlap)({ kind: "import", language: "java" }));
+  assert.equal(compareCatalogs(catalog(initial), catalog(overlap))[0]?.class, "unknown");
+});

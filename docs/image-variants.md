@@ -10,7 +10,11 @@ For `FROM node:22`, the bundled snapshot maps the tag to Debian 12 (Bookworm). T
 ```js
 import { check } from "@velella/ebb";
 import { baseImageOf } from "@velella/ebb/image-variants";
-const base = baseImageOf("pkg:docker/library/node", "22"); if (base.status === "known") console.log(check(base.purl, base.version).matches[0]?.date);
+const base = baseImageOf("pkg:docker/library/node", "22");
+if (base.status === "known") {
+  const { matches } = check(base.purl, base.version);
+  console.log(matches.find((match) => match.ruleId === "container.host-debian.eol-12")?.date);
+}
 ```
 
 The Node.js package reads the tables offline, on first use. Pass an unqualified `pkg:docker/library/<name>` and the literal tag, such as `22-bookworm` or `3.12-slim-bookworm`. For a verified manifest use its full tag and digest, such as `22@sha256:7c400d78797d8cbe3f6bb21d2227b86af4cd24b0014cc9f62ff989cc16de988e`. Unresolved tags and digests return `{ status: "unknown" }`. A tag whose architectures or shared definitions point to different OS releases also returns `unknown`.

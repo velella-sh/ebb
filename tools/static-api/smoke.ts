@@ -6,7 +6,9 @@ import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { Ajv2020 } from "ajv/dist/2020.js";
 import type { CardIndexEntry } from "./cards.js";
+import { cleValidator } from "./cle.js";
 import { eolDateBaseUrl } from "./eoldate.js";
+import { verifyPublishedLifecycleSchemas } from "./schemas.js";
 
 export interface SmokeTestOptions {
   baseUrl: string;
@@ -65,7 +67,16 @@ export async function runSmokeTest(options: SmokeTestOptions): Promise<void> {
       throw new Error(`Smoke test failed: schema validation failed for ${url}:\n${errorDetails}`);
     }
     if (url === `${cleanBase}/index.json`) {
-      const { components } = body as { components?: Record<string, { card?: CardIndexEntry }> };
+      const { components } = body as {
+        components?: Record<
+          string,
+          {
+            card?: CardIndexEntry;
+            cle?: { path: string; sha256: string };
+            openeox?: { path: string; sha256: string };
+          }
+        >;
+      };
       for (const purl of ["pkg:generic/nodejs", "pkg:generic/ubuntu"]) {
         const card = components?.[purl]?.card;
         if (!card) throw new Error(`Smoke test failed: missing card for ${purl} in ${url}`);
@@ -78,6 +89,28 @@ export async function runSmokeTest(options: SmokeTestOptions): Promise<void> {
         const bytes = Buffer.from(await response.arrayBuffer());
         if (bytes.length !== card.bytes || createHash("sha256").update(bytes).digest("hex") !== card.sha256) {
           throw new Error(`Smoke test failed: ${cardUrl} does not match the indexed card`);
+        }
+      }
+      const validateCle = await cleValidator(root);
+      for (const [type, purl] of [
+        ["cle", "pkg:generic/php"],
+        ["openeox", "pkg:generic/nodejs"],
+      ] as const) {
+        const artifact = components?.[purl]?.[type];
+        if (!artifact) throw new Error(`Smoke test failed: missing ${type} for ${purl} in ${url}`);
+        const artifactUrl = `${cleanBase}/${artifact.path}`;
+        const response = await fetchFn(artifactUrl, { cache: "no-store" });
+        if (!response.ok) throw new Error(`Smoke test failed: ${artifactUrl} returned HTTP ${response.status}`);
+        const bytes = Buffer.from(await response.arrayBuffer());
+        if (createHash("sha256").update(bytes).digest("hex") !== artifact.sha256) {
+          throw new Error(`Smoke test failed: ${artifactUrl} does not match the indexed hash`);
+        }
+        const document = JSON.parse(bytes.toString("utf8"));
+        if (
+          document.identifier !== purl ||
+          (type === "cle" ? !validateCle(document) : document.experimental !== true)
+        ) {
+          throw new Error(`Smoke test failed: ${artifactUrl} does not contain expected ${type} data for ${purl}`);
         }
       }
     }
@@ -137,6 +170,7 @@ export async function main(argv: string[]): Promise<void> {
   try {
     const eolCompatSha256 = argv[1];
     await runSmokeTest({ baseUrl, ...(eolCompatSha256 === undefined ? {} : { eolCompatSha256 }) });
+    if (argv[2] === "--lifecycle-schemas") await verifyPublishedLifecycleSchemas(process.cwd());
     process.stderr.write("Smoke test passed: all requested endpoints validated.\n");
   } catch (err) {
     process.stderr.write(`${(err as Error).message}\n`);

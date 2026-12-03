@@ -1,0 +1,169 @@
+{
+  "evidence": {
+    "url": "https://example.org/standalone/0123456789abcdef0123456789abcdef01234567/lifecycle.json",
+    "ecosystem": "cli",
+    "observedAt": "2026-03-01",
+    "reviewedAt": "2026-03-02",
+    "reviewer": "example-reviewer",
+    "published": "2026-02-28T15:00:00Z"
+  },
+  "status": "valid",
+  "rules": [
+    {
+      "id": "declaration.04363e185ae00f0c9eae",
+      "ecosystem": "cli",
+      "purl": "pkg:generic/example-tool",
+      "vers": "vers:semver/>=2.0.0|<3.0.0",
+      "event": "end-of-active-support",
+      "deadline": "2026-01-15",
+      "title": "pkg:generic/example-tool end-of-active-support",
+      "summary": "Maintainer declaration gives 2026-01-15 as end-of-active-support for vers:semver/>=2.0.0|<3.0.0.",
+      "severity": "low",
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "title": "Maintainer lifecycle declaration",
+          "url": "https://example.org/standalone/0123456789abcdef0123456789abcdef01234567/lifecycle.json",
+          "accessedAt": "2026-03-01"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-03-01",
+        "reviewedAt": "2026-03-02",
+        "reviewer": "example-reviewer",
+        "method": "upstream"
+      }
+    },
+    {
+      "id": "declaration.6bbeda4f65ee0546fa9d",
+      "ecosystem": "cli",
+      "purl": "pkg:generic/example-tool",
+      "vers": "vers:semver/>=2.0.0|<3.0.0",
+      "event": "end-of-extended-support",
+      "deadline": "2027-06-01",
+      "title": "pkg:generic/example-tool end-of-extended-support",
+      "summary": "Maintainer declaration gives 2027-06-01 as end-of-extended-support for vers:semver/>=2.0.0|<3.0.0.",
+      "severity": "low",
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "title": "Maintainer lifecycle declaration",
+          "url": "https://example.org/standalone/0123456789abcdef0123456789abcdef01234567/lifecycle.json",
+          "accessedAt": "2026-03-01"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-03-01",
+        "reviewedAt": "2026-03-02",
+        "reviewer": "example-reviewer",
+        "method": "upstream"
+      }
+    },
+    {
+      "id": "declaration.521786fd7dfcb7abb20a",
+      "ecosystem": "cli",
+      "purl": "pkg:generic/example-tool",
+      "vers": "vers:semver/>=2.0.0|<3.0.0",
+      "event": "scheduled-end-of-life",
+      "deadline": "2027-06-01",
+      "title": "pkg:generic/example-tool scheduled-end-of-life",
+      "summary": "Maintainer declaration gives 2027-06-01 as scheduled-end-of-life for vers:semver/>=2.0.0|<3.0.0.",
+      "severity": "low",
+      "confidence": "likely",
+      "confidenceNote": "The maintainer marked this date as planned.",
+      "sources": [
+        {
+          "title": "Maintainer lifecycle declaration",
+          "url": "https://example.org/standalone/0123456789abcdef0123456789abcdef01234567/lifecycle.json",
+          "accessedAt": "2026-03-01"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-03-01",
+        "reviewedAt": "2026-03-02",
+        "reviewer": "example-reviewer",
+        "method": "upstream"
+      }
+    }
+  ],
+  "cle": {
+    "$schema": "https://tc54.org/schemas/cle/cle-1.0.0.schema.json",
+    "identifier": "pkg:generic/example-tool",
+    "updatedAt": "2026-02-28T15:00:00Z",
+    "events": [
+      {
+        "id": 5,
+        "type": "endOfLife",
+        "effective": "2027-06-01T00:00:00Z",
+        "published": "2026-02-28T15:00:00Z",
+        "versions": [
+          {
+            "range": "vers:semver/>=2.0.0|<3.0.0"
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "type": "endOfSupport",
+        "effective": "2027-06-01T00:00:00Z",
+        "published": "2026-02-28T15:00:00Z",
+        "versions": [
+          {
+            "range": "vers:semver/>=2.0.0|<3.0.0"
+          }
+        ],
+        "supportId": "extended"
+      },
+      {
+        "id": 3,
+        "type": "endOfSupport",
+        "effective": "2026-12-01T00:00:00Z",
+        "published": "2026-02-28T15:00:00Z",
+        "versions": [
+          {
+            "range": "vers:semver/>=2.0.0|<3.0.0"
+          }
+        ],
+        "supportId": "standard"
+      },
+      {
+        "id": 2,
+        "type": "endOfSupport",
+        "effective": "2026-01-15T00:00:00Z",
+        "published": "2026-02-28T15:00:00Z",
+        "versions": [
+          {
+            "range": "vers:semver/>=2.0.0|<3.0.0"
+          }
+        ],
+        "supportId": "active"
+      },
+      {
+        "id": 1,
+        "type": "released",
+        "effective": "2025-01-15T00:00:00Z",
+        "published": "2026-02-28T15:00:00Z",
+        "version": "2.0.0"
+      }
+    ],
+    "definitions": {
+      "support": [
+        {
+          "id": "active",
+          "description": "active support",
+          "url": "https://example.org/support"
+        },
+        {
+          "id": "standard",
+          "description": "standard support",
+          "url": "https://example.org/support"
+        },
+        {
+          "id": "extended",
+          "description": "extended support",
+          "url": "https://example.org/support"
+        }
+      ]
+    }
+  }
+}

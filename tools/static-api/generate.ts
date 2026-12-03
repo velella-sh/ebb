@@ -16,9 +16,12 @@ import type { RegistryV2, RegistryV2Rule, ReplacementItem } from "../../src/regi
 import { sourcesOf } from "../../src/sources-of.js";
 import { writeCalendars } from "./calendar.js";
 import { type CardIndexEntry, checkTotalCardSize, loadCardEvidence, writeTimelineCard } from "./cards.js";
+import { projectCle } from "./cle.js";
+import { exportOpenEoX } from "./openeox.js";
 import { readEolDateIds, writeEolDateApi } from "./eoldate.js";
 import { generateOpenApi } from "./openapi.js";
 import { writeRenovateFeeds } from "./renovate.js";
+import { publishLifecycleSchemas } from "./schemas.js";
 
 export const API_SCHEMA_VERSION = "ebb.api.v1" as const;
 
@@ -29,6 +32,8 @@ export interface GenerateStaticApiOptions {
   outDir: string;
   /** Output for the separate endoflife.date compatibility API. */
   eolCompatOutDir?: string | undefined;
+  /** Separate site directory for the canonical Lifecycle Format schema URLs. */
+  lifecycleSchemasOutDir?: string | undefined;
   /** Public base URL for the API. Defaults to "https://velella.sh/ebb/api/v1". */
   baseUrl?: string | undefined;
   /** Deterministic creation timestamp. Defaults to latest date from the data. */
@@ -73,6 +78,19 @@ export function sortKeys<T>(value: T): T {
     return sorted as T;
   }
   return value;
+}
+
+interface InterchangeIndexEntry {
+  path: string;
+  sha256: string;
+}
+
+async function writeInterchange(outDir: string, path: string, document: unknown): Promise<InterchangeIndexEntry> {
+  const file = join(outDir, path);
+  const json = JSON.stringify(sortKeys(document), null, 2);
+  await mkdir(dirname(file), { recursive: true });
+  await writeFile(file, json, "utf8");
+  return { path, sha256: sha256Hex(json) };
 }
 
 export async function generateStaticApi(options: GenerateStaticApiOptions): Promise<GenerateStaticApiResult> {
@@ -155,7 +173,13 @@ export async function generateStaticApi(options: GenerateStaticApiOptions): Prom
   const registryDir = join(root, "registry");
   const registryEntries = await readdir(registryDir);
   const registryFiles = registryEntries
-    .filter((f) => f.endsWith(".json") && !f.includes("sources.lock") && !f.includes("github-actions-shas"))
+    .filter(
+      (f) =>
+        f.endsWith(".json") &&
+        !f.includes("sources.lock") &&
+        !f.includes("github-actions-shas") &&
+        f !== "aliases.json",
+    )
     .sort();
 
   const allRules: RegistryV2Rule[] = [];
@@ -215,6 +239,9 @@ export async function generateStaticApi(options: GenerateStaticApiOptions): Prom
   // Ensure output directory exists
   await mkdir(outDir, { recursive: true });
 
+  const aliasesPath = join(registryDir, "aliases.json");
+  if (existsSync(aliasesPath)) await copyFile(aliasesPath, join(outDir, "aliases.json"));
+
   // Copy published JSON Schemas to /schemas/
   const schemasDir = join(outDir, "schemas");
   await mkdir(schemasDir, { recursive: true });
@@ -223,6 +250,7 @@ export async function generateStaticApi(options: GenerateStaticApiOptions): Prom
     "rule.v2.schema.json",
     "registry.v2.schema.json",
     "result.v1.schema.json",
+    "aliases.v1.schema.json",
     "prediction.v1.schema.json",
     "compat.v1.schema.json",
     "image-variants.v1.schema.json",
@@ -235,6 +263,10 @@ export async function generateStaticApi(options: GenerateStaticApiOptions): Prom
     } catch {
       // Ignore if missing in tests
     }
+  }
+
+  if (options.lifecycleSchemasOutDir !== undefined) {
+    await publishLifecycleSchemas(root, resolve(options.lifecycleSchemasOutDir));
   }
 
   const tablesDir = join(root, "registry", "tables");
@@ -327,6 +359,8 @@ export async function generateStaticApi(options: GenerateStaticApiOptions): Prom
       latestReview?: string | undefined;
       renovate?: string | undefined;
       card?: CardIndexEntry | undefined;
+      cle?: InterchangeIndexEntry | undefined;
+      openeox?: InterchangeIndexEntry | undefined;
       sha256: string;
       etag: string;
       bytes: number;
@@ -430,6 +464,10 @@ export async function generateStaticApi(options: GenerateStaticApiOptions): Prom
       await writeFile(encodedFilePath, compJson, "utf8");
     }
 
+    const cleDocument = projectCle(purl, comp.rules);
+    const openeoxDocument = exportOpenEoX(purl, comp.rules);
+    const cle = cleDocument ? await writeInterchange(outDir, `cle/${relPath}`, cleDocument) : undefined;
+    const openeox = openeoxDocument ? await writeInterchange(outDir, `openeox/${relPath}`, openeoxDocument) : undefined;
     indexComponents[purl] = {
       purl,
       type,
@@ -444,6 +482,8 @@ export async function generateStaticApi(options: GenerateStaticApiOptions): Prom
       ...(latestReview ? { latestReview } : {}),
       ...(renovateFeed ? { renovate: renovateFeed.path } : {}),
       ...(card ? { card } : {}),
+      ...(cle ? { cle } : {}),
+      ...(openeox ? { openeox } : {}),
       sha256: compHash,
       etag: `"${compHash.slice(0, 16)}"`,
       bytes: compBytes,

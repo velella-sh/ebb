@@ -167,6 +167,15 @@
         }
       }
     },
+    "interchangeIndexEntry": {
+      "type": "object",
+      "required": ["path", "sha256"],
+      "additionalProperties": false,
+      "properties": {
+        "path": { "type": "string", "pattern": "^(cle|openeox)/.+\\.json$" },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    },
     "indexComponent": {
       "type": "object",
       "required": ["purl", "type", "name", "path", "url", "ecosystems", "events", "rules", "sha256", "etag", "bytes"],
@@ -190,6 +199,8 @@
         "earliestDeadline": { "type": "string" },
         "latestReview": { "type": "string" },
         "renovate": { "type": "string" },
+        "cle": { "$ref": "#/$defs/interchangeIndexEntry" },
+        "openeox": { "$ref": "#/$defs/interchangeIndexEntry" },
         "card": {
           "type": "object",
           "required": ["path", "sha256", "bytes"],

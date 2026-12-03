@@ -158,6 +158,17 @@ export const containerOfficialImagesImporter: Importer = {
         severity: "high",
         replacement: `A node image on a supported release line, such as node:${supportedLts?.major ?? firstSupported.major}`,
         deadline,
+        "x-release-line-deadlines": Object.fromEntries(
+          Object.entries(schedule).flatMap(([name, entry]) => {
+            const line = /^v(\d+|0\.\d+)$/.exec(name)?.[1];
+            return line &&
+              Number(line.split(".")[0]) < firstSupported.major &&
+              isIsoDate(entry?.end) &&
+              entry.end <= today
+              ? [[line, entry.end]]
+              : [];
+          }),
+        ),
         sources: NODE_SOURCES,
         migration: {
           constraints: [

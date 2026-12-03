@@ -6,8 +6,7 @@ import { normalizePurl, parsePurl, purlIdentity } from "./purl.js";
 import { normalizeProductKey, productNameQuery, productsFromRules, rankProductsForName } from "./product-name.js";
 import type { ProductRecord } from "./product-name.js";
 import { required } from "./required.js";
-import { validateRegistryV2 } from "./registry.js";
-import { lifecycleEventPrecedence } from "./registry.js";
+import { deadlineForVersion, isComponentRule, lifecycleEventPrecedence, validateRegistryV2 } from "./registry.js";
 import type { LifecycleEvent, RegistryV2Rule } from "./registry.js";
 import { compileRulesVers, getCompiledVers } from "./vers/compile.js";
 import { versContains } from "./vers.js";
@@ -72,10 +71,6 @@ function loadLookupData(): Promise<LookupData> {
   })();
   return loadedLookupData;
 }
-
-/** A rule with only symbol matchers describes an API inside a product, not the product's own lifecycle. */
-const isProductRule = (rule: RegistryV2Rule): boolean =>
-  rule.usage === undefined || rule.usage.some((matcher) => matcher.kind !== "symbol");
 
 function editDistance(left: string, right: string): number {
   let previous = Array.from({ length: right.length + 1 }, (_, index) => index);
@@ -157,7 +152,8 @@ const deadlineOrder = (left: LookupFinding, right: LookupFinding): number =>
   (left.deadline ?? "").localeCompare(right.deadline ?? "") ||
   left.ruleId.localeCompare(right.ruleId);
 
-function toFinding(rule: RegistryV2Rule): LookupFinding {
+function toFinding(rule: RegistryV2Rule, version?: string): LookupFinding {
+  const deadline = version === undefined ? rule.deadline : deadlineForVersion(rule, version);
   return {
     ruleId: rule.id,
     ecosystem: rule.ecosystem,
@@ -165,7 +161,7 @@ function toFinding(rule: RegistryV2Rule): LookupFinding {
     severity: rule.severity,
     title: rule.title,
     summary: rule.summary,
-    ...(rule.deadline === undefined ? {} : { deadline: rule.deadline }),
+    ...(deadline === undefined ? {} : { deadline }),
     ...(rule.replacement === undefined ? {} : { replacement: rule.replacement }),
     affectedVersions: rule.vers,
     sources: rule.sources,
@@ -182,9 +178,9 @@ export async function lookupProduct(name: string, version?: string): Promise<Loo
   const data = await loadLookupData();
   const product = resolveProduct(name, data);
   const findings = product.rules
-    .filter(isProductRule)
+    .filter(isComponentRule)
     .filter((rule) => version === undefined || matchesVersion(rule, version))
-    .map(toFinding)
+    .map((rule) => toFinding(rule, version))
     .sort(deadlineOrder);
   const primary = lifecycleEventPrecedence
     .map((event) => findings.find((finding) => finding.event === event))

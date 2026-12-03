@@ -5,18 +5,18 @@ layout: doc
 permalink: /schema-evolution/
 ---
 
-The schema evolution report compares the working tree with the newest reachable stable package tag. It applies the [draft Lifecycle Format versioning policy](https://velella.sh/ebb/spec/1.0/versioning/) to Ebb's current published package schemas. The formal freeze and deprecation gate depend on a published specification version and the approved deprecation register.
+The schema evolution report compares the working tree with the newest reachable stable package tag. It applies the [Lifecycle Format versioning policy](https://velella.sh/ebb/spec/1.0/versioning/) to Ebb’s first-party schemas. The current [deprecation register](https://github.com/velella-sh/ebb/blob/main/schemas/deprecations.json) records published exceptions and frozen paths.
 
 ## Run the comparison
 
-Run both commands from a full checkout with the release tags.
+Run these commands from a full checkout with the release tags.
 
 ```bash
 npm ci
 npm run schema:evolution
 ```
 
-The command prints the selected tag, its commit hash, and each changed file and JSON pointer. Exit status `0` means no breaking or unknown findings, `1` means at least one finding needs review, and `2` means the comparison could not run. For a shallow clone, fetch full history and the release tags with `git fetch --unshallow --tags`.
+The command prints the selected tag, its commit hash, and each changed file and JSON pointer. Exit status `0` means no breaking or unknown findings, `1` means at least one finding blocks compatibility, and `2` means the comparison could not run. For a shallow clone, fetch full history and the release tags with `git fetch --unshallow --tags`.
 
 The baseline is read from immutable Git objects at the resolved commit. The command includes JSON schemas directly under `schemas/` and under `schemas/lifecycle/`, and skips `schemas/vendor/` and the deprecation register data file. A newly added schema file is additive. A removed release file or a changed canonical `$id` breaks its published address. The command works offline and is a development tool in the checkout.
 
@@ -37,8 +37,27 @@ The published [npm tarball](https://registry.npmjs.org/@velella/ebb/-/ebb-0.2.0.
 
 Ajv 2020-12 accepted that untouched registry file against the published `registry.v2` schema. The current schema rejects its missing `provenance.method` under the same canonical URI. Adding an object-valued `x-ical: {}` to the published fixture was also accepted by the old extension rule and rejected by the current `x-ical.sequence` schema. These changes predate the advisory workflow.
 
-The [read-only PR workflow](https://github.com/velella-sh/ebb/actions/workflows/schema-evolution.yml) records all findings in its job summary while this historical drift is reviewed. It fails when the baseline or comparison cannot run. Required enforcement and the remediation plan remain tracked in [#841](https://github.com/velella-sh/ebb/issues/841) and [#936](https://github.com/velella-sh/ebb/issues/936).
+The [read-only PR workflow](https://github.com/velella-sh/ebb/actions/workflows/schema-evolution.yml) records the release comparison in its job summary and also compares against the exact PR base commit. Existing release drift is visible in the report. CI fails if a PR introduces a breaking or unknown change, including a further restriction at an already affected pointer. The local command checks the full release comparison, so it continues to flag unresolved release drift.
 
 ## Propose a deprecation
 
-For example, a proposal for a hypothetical `schemas/example.schema.json#/properties/hint` could name `message` as its replacement, announce the deprecation in package `0.3.0`, and continue accepting `hint` throughout the compatible line. It could propose `1.0.0` as the earliest removal, subject to [ELF-VERSION-03](https://velella.sh/ebb/spec/1.0/versioning/#elf-version-03). These details will be recorded in the approved register tracked in [#893](https://github.com/velella-sh/ebb/issues/893). This example does not announce an actual removal.
+Add an entry to `schemas/deprecations.json` while the deprecated field still works. For example, a hypothetical `hint` field replaced by `message` could announce this entry in package version `0.3.0`:
+
+```json
+{
+  "schema": "schemas/example.schema.json",
+  "pointer": "/properties/hint",
+  "description": "The hint field is deprecated.",
+  "replacement": "Use message.",
+  "announcedIn": "0.3.0",
+  "removeIn": "1.0.0"
+}
+```
+
+The gate requires an exact file and JSON Pointer match, the same entry in the earlier reachable package release tag, and a current package version at or after `removeIn`. The example above is hypothetical. The valid removal window follows [ELF-VERSION-03](https://velella.sh/ebb/spec/1.0/versioning/#elf-version-03). Unknown findings require classification with a compatibility test.
+
+## Freeze a published schema
+
+The register’s `frozen` list accepts individual file paths or complete directories under `schemas/lifecycle/`. Add `schemas/lifecycle/1.0/` when the specification reaches `1.0.0` final. Once it is frozen on the base branch, CI rejects changes to the directory’s schema bytes and filenames, and rejects removing the freeze from the register. A release tag with a frozen entry also protects that scope in the local check.
+
+GitHub can retain a passing check from an earlier base if the branch rules allow an out-of-date pull request to merge. When the final 1.0 freeze lands, update and recheck any open pull request that changes the frozen schemas before merging it.

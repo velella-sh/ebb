@@ -30,6 +30,13 @@ The published [OpenSSF API response](https://api.securityscorecards.dev/projects
 | Token-Permissions | — | The candidate scores 10 after restoring YAML parsing and moving writes to jobs that publish artifacts or update repository state ([#720](https://github.com/velella-sh/ebb/issues/720)). |
 | Vulnerabilities | 0 | The baseline lists 46 OSV entries across the repository scan. The separate npm tree and proposed maintenance are detailed below ([#721](https://github.com/velella-sh/ebb/issues/721), [#796](https://github.com/velella-sh/ebb/issues/796)). |
 
+
+## Published score and maintainer decisions
+
+OpenSSF published a score of **6** for `dadd37d` on 2 December 2026. Branch-Protection and Code-Review both scored 0 in that result. The subsequent [main ruleset](https://github.com/velella-sh/ebb/rules/28593791) requires the Schema compatibility check. Requiring a pull request and independent approval, and choosing a separate PR-author identity, are still tracked in [#722](https://github.com/velella-sh/ebb/issues/722). The [public Scorecard](https://scorecard.dev/viewer/?uri=github.com/velella-sh/ebb) reports the score for each published result.
+
+Ebb has no OpenSSF Best Practices badge. The questionnaire remains unsubmitted while the maintainer decides whether to apply and reviews the evidence required for the passing level. [#724](https://github.com/velella-sh/ebb/issues/724) tracks that decision.
+
 ## Verify the candidate's file-based checks
 
 From a checkout of this change, run OpenSSF [Scorecard v5.7.0](https://github.com/ossf/scorecard/releases/tag/v5.7.0):

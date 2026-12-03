@@ -1,0 +1,1270 @@
+{
+  "$schema": "../../schemas/compat.v1.schema.json",
+  "schemaVersion": "ebb.compat.v1",
+  "rows": [
+    {
+      "subject": "pkg:generic/android/agp",
+      "subjectVers": "vers:semver/>=7.0.0|<7.1.0-0",
+      "requires": [
+        {
+          "purl": "pkg:generic/gradle",
+          "vers": "vers:semver/>=7.0.2"
+        },
+        {
+          "purl": "pkg:generic/java",
+          "vers": "vers:intdot/>=11"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://developer.android.com/build/releases/agp-7-0-0-release-notes#compatibility",
+        "title": "Android Gradle Plugin 7.0 compatibility",
+        "accessedAt": "2026-12-02"
+      },
+      "note": "Minimum Gradle and JDK versions for this AGP release line. The release notes list Gradle 7.0.2, while the general AGP matrix lists 7.0."
+    },
+    {
+      "subject": "pkg:generic/android/agp",
+      "subjectVers": "vers:semver/>=7.1.0|<7.2.0-0",
+      "requires": [
+        {
+          "purl": "pkg:generic/gradle",
+          "vers": "vers:semver/>=7.2.0"
+        },
+        {
+          "purl": "pkg:generic/java",
+          "vers": "vers:intdot/>=11"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://developer.android.com/build/releases/agp-7-1-0-release-notes#compatibility",
+        "title": "Android Gradle Plugin 7.1 compatibility",
+        "accessedAt": "2026-12-02"
+      },
+      "note": "Minimum Gradle and JDK versions for this AGP release line."
+    },
+    {
+      "subject": "pkg:generic/android/agp",
+      "subjectVers": "vers:semver/>=7.2.0|<7.3.0-0",
+      "requires": [
+        {
+          "purl": "pkg:generic/gradle",
+          "vers": "vers:semver/>=7.3.3"
+        },
+        {
+          "purl": "pkg:generic/java",
+          "vers": "vers:intdot/>=11"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://developer.android.com/build/releases/agp-7-2-0-release-notes#compatibility",
+        "title": "Android Gradle Plugin 7.2 compatibility",
+        "accessedAt": "2026-12-02"
+      },
+      "note": "Minimum Gradle and JDK versions for this AGP release line."
+    },
+    {
+      "subject": "pkg:generic/android/agp",
+      "subjectVers": "vers:semver/>=7.3.0|<7.4.0-0",
+      "requires": [
+        {
+          "purl": "pkg:generic/gradle",
+          "vers": "vers:semver/>=7.4.0"
+        },
+        {
+          "purl": "pkg:generic/java",
+          "vers": "vers:intdot/>=11"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://developer.android.com/build/releases/agp-7-3-0-release-notes#compatibility",
+        "title": "Android Gradle Plugin 7.3 compatibility",
+        "accessedAt": "2026-12-02"
+      },
+      "note": "Minimum Gradle and JDK versions for this AGP release line."
+    },
+    {
+      "subject": "pkg:generic/android/agp",
+      "subjectVers": "vers:semver/>=7.4.0|<7.5.0-0",
+      "requires": [
+        {
+          "purl": "pkg:generic/gradle",
+          "vers": "vers:semver/>=7.5.0"
+        },
+        {
+          "purl": "pkg:generic/java",
+          "vers": "vers:intdot/>=11"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://developer.android.com/build/releases/agp-7-4-0-release-notes#compatibility",
+        "title": "Android Gradle Plugin 7.4 compatibility",
+        "accessedAt": "2026-12-02"
+      },
+      "note": "Minimum Gradle and JDK versions for this AGP release line."
+    },
+    {
+      "subject": "pkg:generic/android/agp",
+      "subjectVers": "vers:semver/>=8.0.0|<8.1.0-0",
+      "requires": [
+        {
+          "purl": "pkg:generic/gradle",
+          "vers": "vers:semver/>=8.0.0"
+        },
+        {
+          "purl": "pkg:generic/java",
+          "vers": "vers:intdot/>=17"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://developer.android.com/build/releases/agp-8-0-0-release-notes#compatibility",
+        "title": "Android Gradle Plugin 8.0 compatibility",
+        "accessedAt": "2026-12-02"
+      },
+      "note": "Minimum Gradle and JDK versions for this AGP release line."
+    },
+    {
+      "subject": "pkg:generic/android/agp",
+      "subjectVers": "vers:semver/>=8.1.0|<8.2.0-0",
+      "requires": [
+        {
+          "purl": "pkg:generic/gradle",
+          "vers": "vers:semver/>=8.0.0"
+        },
+        {
+          "purl": "pkg:generic/java",
+          "vers": "vers:intdot/>=17"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://developer.android.com/build/releases/agp-8-1-0-release-notes#compatibility",
+        "title": "Android Gradle Plugin 8.1 compatibility",
+        "accessedAt": "2026-12-02"
+      },
+      "note": "Minimum Gradle and JDK versions for this AGP release line."
+    },
+    {
+      "subject": "pkg:generic/android/agp",
+      "subjectVers": "vers:semver/>=8.2.0|<8.3.0-0",
+      "requires": [
+        {
+          "purl": "pkg:generic/gradle",
+          "vers": "vers:semver/>=8.2.0"
+        },
+        {
+          "purl": "pkg:generic/java",
+          "vers": "vers:intdot/>=17"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://developer.android.com/build/releases/agp-8-2-0-release-notes#compatibility",
+        "title": "Android Gradle Plugin 8.2 compatibility",
+        "accessedAt": "2026-12-02"
+      },
+      "note": "Minimum Gradle and JDK versions for this AGP release line."
+    },
+    {
+      "subject": "pkg:generic/android/agp",
+      "subjectVers": "vers:semver/>=8.3.0|<8.4.0-0",
+      "requires": [
+        {
+          "purl": "pkg:generic/gradle",
+          "vers": "vers:semver/>=8.4.0"
+        },
+        {
+          "purl": "pkg:generic/java",
+          "vers": "vers:intdot/>=17"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://developer.android.com/build/releases/agp-8-3-0-release-notes#compatibility",
+        "title": "Android Gradle Plugin 8.3 compatibility",
+        "accessedAt": "2026-12-02"
+      },
+      "note": "Minimum Gradle and JDK versions for this AGP release line."
+    },
+    {
+      "subject": "pkg:generic/android/agp",
+      "subjectVers": "vers:semver/>=8.4.0|<8.5.0-0",
+      "requires": [
+        {
+          "purl": "pkg:generic/gradle",
+          "vers": "vers:semver/>=8.6.0"
+        },
+        {
+          "purl": "pkg:generic/java",
+          "vers": "vers:intdot/>=17"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://developer.android.com/build/releases/agp-8-4-0-release-notes#compatibility",
+        "title": "Android Gradle Plugin 8.4 compatibility",
+        "accessedAt": "2026-12-02"
+      },
+      "note": "Minimum Gradle and JDK versions for this AGP release line."
+    },
+    {
+      "subject": "pkg:generic/android/agp",
+      "subjectVers": "vers:semver/>=8.5.0|<8.6.0-0",
+      "requires": [
+        {
+          "purl": "pkg:generic/gradle",
+          "vers": "vers:semver/>=8.7.0"
+        },
+        {
+          "purl": "pkg:generic/java",
+          "vers": "vers:intdot/>=17"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://developer.android.com/build/releases/agp-8-5-0-release-notes#compatibility",
+        "title": "Android Gradle Plugin 8.5 compatibility",
+        "accessedAt": "2026-12-02"
+      },
+      "note": "Minimum Gradle and JDK versions for this AGP release line."
+    },
+    {
+      "subject": "pkg:generic/android/agp",
+      "subjectVers": "vers:semver/>=8.6.0|<8.7.0-0",
+      "requires": [
+        {
+          "purl": "pkg:generic/gradle",
+          "vers": "vers:semver/>=8.7.0"
+        },
+        {
+          "purl": "pkg:generic/java",
+          "vers": "vers:intdot/>=17"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://developer.android.com/build/releases/agp-8-6-0-release-notes#compatibility",
+        "title": "Android Gradle Plugin 8.6 compatibility",
+        "accessedAt": "2026-12-02"
+      },
+      "note": "Minimum Gradle and JDK versions for this AGP release line."
+    },
+    {
+      "subject": "pkg:generic/android/agp",
+      "subjectVers": "vers:semver/>=8.7.0|<8.8.0-0",
+      "requires": [
+        {
+          "purl": "pkg:generic/gradle",
+          "vers": "vers:semver/>=8.9.0"
+        },
+        {
+          "purl": "pkg:generic/java",
+          "vers": "vers:intdot/>=17"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://developer.android.com/build/releases/agp-8-7-0-release-notes#compatibility",
+        "title": "Android Gradle Plugin 8.7 compatibility",
+        "accessedAt": "2026-12-02"
+      },
+      "note": "Minimum Gradle and JDK versions for this AGP release line."
+    },
+    {
+      "subject": "pkg:generic/android/agp",
+      "subjectVers": "vers:semver/>=8.8.0|<8.9.0-0",
+      "requires": [
+        {
+          "purl": "pkg:generic/gradle",
+          "vers": "vers:semver/>=8.10.2"
+        },
+        {
+          "purl": "pkg:generic/java",
+          "vers": "vers:intdot/>=17"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://developer.android.com/build/releases/agp-8-8-0-release-notes#compatibility",
+        "title": "Android Gradle Plugin 8.8 compatibility",
+        "accessedAt": "2026-12-02"
+      },
+      "note": "Minimum Gradle and JDK versions for this AGP release line."
+    },
+    {
+      "subject": "pkg:generic/android/agp",
+      "subjectVers": "vers:semver/>=8.9.0|<8.10.0-0",
+      "requires": [
+        {
+          "purl": "pkg:generic/gradle",
+          "vers": "vers:semver/>=8.11.1"
+        },
+        {
+          "purl": "pkg:generic/java",
+          "vers": "vers:intdot/>=17"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://developer.android.com/build/releases/agp-8-9-0-release-notes#compatibility",
+        "title": "Android Gradle Plugin 8.9 compatibility",
+        "accessedAt": "2026-12-02"
+      },
+      "note": "Minimum Gradle and JDK versions for this AGP release line."
+    },
+    {
+      "subject": "pkg:generic/android/agp",
+      "subjectVers": "vers:semver/>=8.10.0|<8.11.0-0",
+      "requires": [
+        {
+          "purl": "pkg:generic/gradle",
+          "vers": "vers:semver/>=8.11.1"
+        },
+        {
+          "purl": "pkg:generic/java",
+          "vers": "vers:intdot/>=17"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://developer.android.com/build/releases/agp-8-10-0-release-notes#compatibility",
+        "title": "Android Gradle Plugin 8.10 compatibility",
+        "accessedAt": "2026-12-02"
+      },
+      "note": "Minimum Gradle and JDK versions for this AGP release line."
+    },
+    {
+      "subject": "pkg:generic/android/agp",
+      "subjectVers": "vers:semver/>=8.11.0|<8.12.0-0",
+      "requires": [
+        {
+          "purl": "pkg:generic/gradle",
+          "vers": "vers:semver/>=8.13.0"
+        },
+        {
+          "purl": "pkg:generic/java",
+          "vers": "vers:intdot/>=17"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://developer.android.com/build/releases/agp-8-11-0-release-notes#compatibility",
+        "title": "Android Gradle Plugin 8.11 compatibility",
+        "accessedAt": "2026-12-02"
+      },
+      "note": "Minimum Gradle and JDK versions for this AGP release line."
+    },
+    {
+      "subject": "pkg:generic/android/agp",
+      "subjectVers": "vers:semver/>=8.12.0|<8.13.0-0",
+      "requires": [
+        {
+          "purl": "pkg:generic/gradle",
+          "vers": "vers:semver/>=8.13.0"
+        },
+        {
+          "purl": "pkg:generic/java",
+          "vers": "vers:intdot/>=17"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://developer.android.com/build/releases/agp-8-12-0-release-notes#compatibility",
+        "title": "Android Gradle Plugin 8.12 compatibility",
+        "accessedAt": "2026-12-02"
+      },
+      "note": "Minimum Gradle and JDK versions for this AGP release line."
+    },
+    {
+      "subject": "pkg:generic/android/agp",
+      "subjectVers": "vers:semver/>=8.13.0|<8.14.0-0",
+      "requires": [
+        {
+          "purl": "pkg:generic/gradle",
+          "vers": "vers:semver/>=8.13.0"
+        },
+        {
+          "purl": "pkg:generic/java",
+          "vers": "vers:intdot/>=17"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://developer.android.com/build/releases/agp-8-13-0-release-notes#compatibility",
+        "title": "Android Gradle Plugin 8.13 compatibility",
+        "accessedAt": "2026-12-02"
+      },
+      "note": "Minimum Gradle and JDK versions for this AGP release line."
+    },
+    {
+      "subject": "pkg:generic/android/agp",
+      "subjectVers": "vers:semver/>=9.0.0|<9.1.0-0",
+      "requires": [
+        {
+          "purl": "pkg:generic/gradle",
+          "vers": "vers:semver/>=9.1.0"
+        },
+        {
+          "purl": "pkg:generic/java",
+          "vers": "vers:intdot/>=17"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://developer.android.com/build/releases/agp-9-0-0-release-notes#compatibility",
+        "title": "Android Gradle Plugin 9.0 compatibility",
+        "accessedAt": "2026-12-02"
+      },
+      "note": "Minimum Gradle and JDK versions for this AGP release line."
+    },
+    {
+      "subject": "pkg:generic/android/agp",
+      "subjectVers": "vers:semver/>=9.1.0|<9.2.0-0",
+      "requires": [
+        {
+          "purl": "pkg:generic/gradle",
+          "vers": "vers:semver/>=9.3.1"
+        },
+        {
+          "purl": "pkg:generic/java",
+          "vers": "vers:intdot/>=17"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://developer.android.com/build/releases/agp-9-1-0-release-notes#compatibility",
+        "title": "Android Gradle Plugin 9.1 compatibility",
+        "accessedAt": "2026-12-02"
+      },
+      "note": "Minimum Gradle and JDK versions for this AGP release line."
+    },
+    {
+      "subject": "pkg:generic/android/agp",
+      "subjectVers": "vers:semver/>=9.2.0|<9.3.0-0",
+      "requires": [
+        {
+          "purl": "pkg:generic/gradle",
+          "vers": "vers:semver/>=9.4.1"
+        },
+        {
+          "purl": "pkg:generic/java",
+          "vers": "vers:intdot/>=17"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://developer.android.com/build/releases/agp-9-2-0-release-notes#compatibility",
+        "title": "Android Gradle Plugin 9.2 compatibility",
+        "accessedAt": "2026-12-02"
+      },
+      "note": "Minimum Gradle and JDK versions for this AGP release line."
+    },
+    {
+      "subject": "pkg:generic/android/agp",
+      "subjectVers": "vers:semver/>=9.3.0|<9.4.0-0",
+      "requires": [
+        {
+          "purl": "pkg:generic/gradle",
+          "vers": "vers:semver/>=9.5.0"
+        },
+        {
+          "purl": "pkg:generic/java",
+          "vers": "vers:intdot/>=17"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://developer.android.com/build/releases/agp-9-3-0-release-notes#compatibility",
+        "title": "Android Gradle Plugin 9.3 compatibility",
+        "accessedAt": "2026-12-02"
+      },
+      "note": "Minimum Gradle and JDK versions for this AGP release line."
+    },
+    {
+      "subject": "pkg:generic/android/agp",
+      "subjectVers": "vers:semver/>=9.4.0|<9.5.0-0",
+      "requires": [
+        {
+          "purl": "pkg:generic/gradle",
+          "vers": "vers:semver/>=9.6.0"
+        },
+        {
+          "purl": "pkg:generic/java",
+          "vers": "vers:intdot/>=17"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://developer.android.com/build/releases/agp-9-4-0-release-notes#compatibility",
+        "title": "Android Gradle Plugin 9.4 compatibility",
+        "accessedAt": "2026-12-02"
+      },
+      "note": "Minimum Gradle and JDK versions for this AGP release line."
+    },
+    {
+      "subject": "pkg:generic/android/agp",
+      "subjectVers": "vers:semver/>=9.5.0|<9.6.0-0",
+      "requires": [
+        {
+          "purl": "pkg:generic/gradle",
+          "vers": "vers:semver/>=9.6.0"
+        },
+        {
+          "purl": "pkg:generic/java",
+          "vers": "vers:intdot/>=17"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://developer.android.com/build/releases/agp-9-5-0-release-notes#compatibility",
+        "title": "Android Gradle Plugin 9.5 compatibility",
+        "accessedAt": "2026-12-02"
+      },
+      "note": "Minimum Gradle and JDK versions for this AGP release line."
+    },
+    {
+      "subject": "pkg:generic/gradle",
+      "subjectVers": "vers:semver/>=2.0.0|<8.15.0-0",
+      "requires": [
+        {
+          "purl": "pkg:generic/java",
+          "vers": "vers:intdot/>=8|<9"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://docs.gradle.org/current/userguide/compatibility.html#java_runtime",
+        "title": "Gradle Compatibility Matrix: Java Runtime",
+        "accessedAt": "2026-12-02"
+      },
+      "note": "JDK version that can run Gradle itself."
+    },
+    {
+      "subject": "pkg:generic/gradle",
+      "subjectVers": "vers:semver/>=4.3.0|<8.15.0-0",
+      "requires": [
+        {
+          "purl": "pkg:generic/java",
+          "vers": "vers:intdot/>=9|<10"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://docs.gradle.org/current/userguide/compatibility.html#java_runtime",
+        "title": "Gradle Compatibility Matrix: Java Runtime",
+        "accessedAt": "2026-12-02"
+      },
+      "note": "JDK version that can run Gradle itself."
+    },
+    {
+      "subject": "pkg:generic/gradle",
+      "subjectVers": "vers:semver/>=4.7.0|<8.15.0-0",
+      "requires": [
+        {
+          "purl": "pkg:generic/java",
+          "vers": "vers:intdot/>=10|<11"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://docs.gradle.org/current/userguide/compatibility.html#java_runtime",
+        "title": "Gradle Compatibility Matrix: Java Runtime",
+        "accessedAt": "2026-12-02"
+      },
+      "note": "JDK version that can run Gradle itself."
+    },
+    {
+      "subject": "pkg:generic/gradle",
+      "subjectVers": "vers:semver/>=5.0.0|<8.15.0-0",
+      "requires": [
+        {
+          "purl": "pkg:generic/java",
+          "vers": "vers:intdot/>=11|<12"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://docs.gradle.org/current/userguide/compatibility.html#java_runtime",
+        "title": "Gradle Compatibility Matrix: Java Runtime",
+        "accessedAt": "2026-12-02"
+      },
+      "note": "JDK version that can run Gradle itself."
+    },
+    {
+      "subject": "pkg:generic/gradle",
+      "subjectVers": "vers:semver/>=5.4.0|<8.15.0-0",
+      "requires": [
+        {
+          "purl": "pkg:generic/java",
+          "vers": "vers:intdot/>=12|<13"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://docs.gradle.org/current/userguide/compatibility.html#java_runtime",
+        "title": "Gradle Compatibility Matrix: Java Runtime",
+        "accessedAt": "2026-12-02"
+      },
+      "note": "JDK version that can run Gradle itself."
+    },
+    {
+      "subject": "pkg:generic/gradle",
+      "subjectVers": "vers:semver/>=6.0.0|<8.15.0-0",
+      "requires": [
+        {
+          "purl": "pkg:generic/java",
+          "vers": "vers:intdot/>=13|<14"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://docs.gradle.org/current/userguide/compatibility.html#java_runtime",
+        "title": "Gradle Compatibility Matrix: Java Runtime",
+        "accessedAt": "2026-12-02"
+      },
+      "note": "JDK version that can run Gradle itself."
+    },
+    {
+      "subject": "pkg:generic/gradle",
+      "subjectVers": "vers:semver/>=6.3.0|<8.15.0-0",
+      "requires": [
+        {
+          "purl": "pkg:generic/java",
+          "vers": "vers:intdot/>=14|<15"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://docs.gradle.org/current/userguide/compatibility.html#java_runtime",
+        "title": "Gradle Compatibility Matrix: Java Runtime",
+        "accessedAt": "2026-12-02"
+      },
+      "note": "JDK version that can run Gradle itself."
+    },
+    {
+      "subject": "pkg:generic/gradle",
+      "subjectVers": "vers:semver/>=6.7.0|<8.15.0-0",
+      "requires": [
+        {
+          "purl": "pkg:generic/java",
+          "vers": "vers:intdot/>=15|<16"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://docs.gradle.org/current/userguide/compatibility.html#java_runtime",
+        "title": "Gradle Compatibility Matrix: Java Runtime",
+        "accessedAt": "2026-12-02"
+      },
+      "note": "JDK version that can run Gradle itself."
+    },
+    {
+      "subject": "pkg:generic/gradle",
+      "subjectVers": "vers:semver/>=7.0.0|<8.15.0-0",
+      "requires": [
+        {
+          "purl": "pkg:generic/java",
+          "vers": "vers:intdot/>=16|<17"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://docs.gradle.org/current/userguide/compatibility.html#java_runtime",
+        "title": "Gradle Compatibility Matrix: Java Runtime",
+        "accessedAt": "2026-12-02"
+      },
+      "note": "JDK version that can run Gradle itself."
+    },
+    {
+      "subject": "pkg:generic/gradle",
+      "subjectVers": "vers:semver/>=7.3.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/java",
+          "vers": "vers:intdot/>=17|<18"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://docs.gradle.org/current/userguide/compatibility.html#java_runtime",
+        "title": "Gradle Compatibility Matrix: Java Runtime",
+        "accessedAt": "2026-12-02"
+      },
+      "note": "JDK version that can run Gradle itself."
+    },
+    {
+      "subject": "pkg:generic/gradle",
+      "subjectVers": "vers:semver/>=7.5.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/java",
+          "vers": "vers:intdot/>=18|<19"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://docs.gradle.org/current/userguide/compatibility.html#java_runtime",
+        "title": "Gradle Compatibility Matrix: Java Runtime",
+        "accessedAt": "2026-12-02"
+      },
+      "note": "JDK version that can run Gradle itself."
+    },
+    {
+      "subject": "pkg:generic/gradle",
+      "subjectVers": "vers:semver/>=7.6.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/java",
+          "vers": "vers:intdot/>=19|<20"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://docs.gradle.org/current/userguide/compatibility.html#java_runtime",
+        "title": "Gradle Compatibility Matrix: Java Runtime",
+        "accessedAt": "2026-12-02"
+      },
+      "note": "JDK version that can run Gradle itself."
+    },
+    {
+      "subject": "pkg:generic/gradle",
+      "subjectVers": "vers:semver/>=8.3.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/java",
+          "vers": "vers:intdot/>=20|<21"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://docs.gradle.org/current/userguide/compatibility.html#java_runtime",
+        "title": "Gradle Compatibility Matrix: Java Runtime",
+        "accessedAt": "2026-12-02"
+      },
+      "note": "JDK version that can run Gradle itself."
+    },
+    {
+      "subject": "pkg:generic/gradle",
+      "subjectVers": "vers:semver/>=8.5.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/java",
+          "vers": "vers:intdot/>=21|<22"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://docs.gradle.org/current/userguide/compatibility.html#java_runtime",
+        "title": "Gradle Compatibility Matrix: Java Runtime",
+        "accessedAt": "2026-12-02"
+      },
+      "note": "JDK version that can run Gradle itself."
+    },
+    {
+      "subject": "pkg:generic/gradle",
+      "subjectVers": "vers:semver/>=8.8.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/java",
+          "vers": "vers:intdot/>=22|<23"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://docs.gradle.org/current/userguide/compatibility.html#java_runtime",
+        "title": "Gradle Compatibility Matrix: Java Runtime",
+        "accessedAt": "2026-12-02"
+      },
+      "note": "JDK version that can run Gradle itself."
+    },
+    {
+      "subject": "pkg:generic/gradle",
+      "subjectVers": "vers:semver/>=8.10.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/java",
+          "vers": "vers:intdot/>=23|<24"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://docs.gradle.org/current/userguide/compatibility.html#java_runtime",
+        "title": "Gradle Compatibility Matrix: Java Runtime",
+        "accessedAt": "2026-12-02"
+      },
+      "note": "JDK version that can run Gradle itself."
+    },
+    {
+      "subject": "pkg:generic/gradle",
+      "subjectVers": "vers:semver/>=8.14.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/java",
+          "vers": "vers:intdot/>=24|<25"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://docs.gradle.org/current/userguide/compatibility.html#java_runtime",
+        "title": "Gradle Compatibility Matrix: Java Runtime",
+        "accessedAt": "2026-12-02"
+      },
+      "note": "JDK version that can run Gradle itself."
+    },
+    {
+      "subject": "pkg:generic/gradle",
+      "subjectVers": "vers:semver/>=9.1.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/java",
+          "vers": "vers:intdot/>=25|<26"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://docs.gradle.org/current/userguide/compatibility.html#java_runtime",
+        "title": "Gradle Compatibility Matrix: Java Runtime",
+        "accessedAt": "2026-12-02"
+      },
+      "note": "JDK version that can run Gradle itself."
+    },
+    {
+      "subject": "pkg:generic/gradle",
+      "subjectVers": "vers:semver/>=9.4.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/java",
+          "vers": "vers:intdot/>=26|<27"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://docs.gradle.org/current/userguide/compatibility.html#java_runtime",
+        "title": "Gradle Compatibility Matrix: Java Runtime",
+        "accessedAt": "2026-12-02"
+      },
+      "note": "JDK version that can run Gradle itself."
+    },
+    {
+      "subject": "pkg:generic/gradle",
+      "subjectVers": "vers:semver/>=9.8.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/java",
+          "vers": "vers:intdot/>=27|<28"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://docs.gradle.org/current/userguide/compatibility.html#java_runtime",
+        "title": "Gradle Compatibility Matrix: Java Runtime",
+        "accessedAt": "2026-12-02"
+      },
+      "note": "JDK version that can run Gradle itself."
+    },
+    {
+      "subject": "pkg:maven/org.jetbrains.kotlin/kotlin-gradle-plugin",
+      "subjectVers": "vers:maven/2.5.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/gradle",
+          "vers": "vers:semver/>=8.14.0|<=9.8.1"
+        },
+        {
+          "purl": "pkg:generic/android/agp",
+          "vers": "vers:semver/>=8.8.2|<=9.4.1"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://kotlinlang.org/docs/gradle-configure-project.html#apply-the-plugin",
+        "title": "Kotlin Gradle plugin compatibility",
+        "accessedAt": "2026-12-02"
+      },
+      "note": "Kotlin documents this support window for the plugin. Releases outside it may work with warnings or feature limitations."
+    },
+    {
+      "subject": "pkg:maven/org.jetbrains.kotlin/kotlin-gradle-plugin",
+      "subjectVers": "vers:maven/>=2.4.20|<=2.4.21",
+      "requires": [
+        {
+          "purl": "pkg:generic/gradle",
+          "vers": "vers:semver/>=7.6.3|<=9.7.0"
+        },
+        {
+          "purl": "pkg:generic/android/agp",
+          "vers": "vers:semver/>=8.5.2|<=9.3.1"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://kotlinlang.org/docs/gradle-configure-project.html#apply-the-plugin",
+        "title": "Kotlin Gradle plugin compatibility",
+        "accessedAt": "2026-12-02"
+      },
+      "note": "Kotlin documents this support window for the plugin. Releases outside it may work with warnings or feature limitations."
+    },
+    {
+      "subject": "pkg:maven/org.jetbrains.kotlin/kotlin-gradle-plugin",
+      "subjectVers": "vers:maven/>=2.4.0|<=2.4.10",
+      "requires": [
+        {
+          "purl": "pkg:generic/gradle",
+          "vers": "vers:semver/>=7.6.3|<=9.5.0"
+        },
+        {
+          "purl": "pkg:generic/android/agp",
+          "vers": "vers:semver/>=8.5.2|<=9.1.0"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://kotlinlang.org/docs/gradle-configure-project.html#apply-the-plugin",
+        "title": "Kotlin Gradle plugin compatibility",
+        "accessedAt": "2026-12-02"
+      },
+      "note": "Kotlin documents this support window for the plugin. Releases outside it may work with warnings or feature limitations."
+    },
+    {
+      "subject": "pkg:maven/org.jetbrains.kotlin/kotlin-gradle-plugin",
+      "subjectVers": "vers:maven/>=2.3.20|<=2.3.21",
+      "requires": [
+        {
+          "purl": "pkg:generic/gradle",
+          "vers": "vers:semver/>=7.6.3|<=9.3.0"
+        },
+        {
+          "purl": "pkg:generic/android/agp",
+          "vers": "vers:semver/>=8.2.2|<=9.0.0"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://kotlinlang.org/docs/gradle-configure-project.html#apply-the-plugin",
+        "title": "Kotlin Gradle plugin compatibility",
+        "accessedAt": "2026-12-02"
+      },
+      "note": "Kotlin documents this support window for the plugin. Releases outside it may work with warnings or feature limitations."
+    },
+    {
+      "subject": "pkg:maven/org.jetbrains.kotlin/kotlin-gradle-plugin",
+      "subjectVers": "vers:maven/2.3.10",
+      "requires": [
+        {
+          "purl": "pkg:generic/gradle",
+          "vers": "vers:semver/>=7.6.3|<=9.0.0"
+        },
+        {
+          "purl": "pkg:generic/android/agp",
+          "vers": "vers:semver/>=8.2.2|<=9.0.0"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://kotlinlang.org/docs/gradle-configure-project.html#apply-the-plugin",
+        "title": "Kotlin Gradle plugin compatibility",
+        "accessedAt": "2026-12-02"
+      },
+      "note": "Kotlin documents this support window for the plugin. Releases outside it may work with warnings or feature limitations."
+    },
+    {
+      "subject": "pkg:maven/org.jetbrains.kotlin/kotlin-gradle-plugin",
+      "subjectVers": "vers:maven/2.3.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/gradle",
+          "vers": "vers:semver/>=7.6.3|<=9.0.0"
+        },
+        {
+          "purl": "pkg:generic/android/agp",
+          "vers": "vers:semver/>=8.2.2|<=8.13.0"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://kotlinlang.org/docs/gradle-configure-project.html#apply-the-plugin",
+        "title": "Kotlin Gradle plugin compatibility",
+        "accessedAt": "2026-12-02"
+      },
+      "note": "Kotlin documents this support window for the plugin. Releases outside it may work with warnings or feature limitations."
+    },
+    {
+      "subject": "pkg:maven/org.jetbrains.kotlin/kotlin-gradle-plugin",
+      "subjectVers": "vers:maven/>=2.2.20|<=2.2.21",
+      "requires": [
+        {
+          "purl": "pkg:generic/gradle",
+          "vers": "vers:semver/>=7.6.3|<=8.14.0"
+        },
+        {
+          "purl": "pkg:generic/android/agp",
+          "vers": "vers:semver/>=7.3.1|<=8.11.1"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://kotlinlang.org/docs/gradle-configure-project.html#apply-the-plugin",
+        "title": "Kotlin Gradle plugin compatibility",
+        "accessedAt": "2026-12-02"
+      },
+      "note": "Kotlin documents this support window for the plugin. Releases outside it may work with warnings or feature limitations."
+    },
+    {
+      "subject": "pkg:maven/org.jetbrains.kotlin/kotlin-gradle-plugin",
+      "subjectVers": "vers:maven/>=2.2.0|<=2.2.10",
+      "requires": [
+        {
+          "purl": "pkg:generic/gradle",
+          "vers": "vers:semver/>=7.6.3|<=8.14.0"
+        },
+        {
+          "purl": "pkg:generic/android/agp",
+          "vers": "vers:semver/>=7.3.1|<=8.10.0"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://kotlinlang.org/docs/gradle-configure-project.html#apply-the-plugin",
+        "title": "Kotlin Gradle plugin compatibility",
+        "accessedAt": "2026-12-02"
+      },
+      "note": "Kotlin documents this support window for the plugin. Releases outside it may work with warnings or feature limitations."
+    },
+    {
+      "subject": "pkg:maven/org.jetbrains.kotlin/kotlin-gradle-plugin",
+      "subjectVers": "vers:maven/>=2.1.20|<=2.1.21",
+      "requires": [
+        {
+          "purl": "pkg:generic/gradle",
+          "vers": "vers:semver/>=7.6.3|<=8.12.1"
+        },
+        {
+          "purl": "pkg:generic/android/agp",
+          "vers": "vers:semver/>=7.3.1|<=8.7.2"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://kotlinlang.org/docs/gradle-configure-project.html#apply-the-plugin",
+        "title": "Kotlin Gradle plugin compatibility",
+        "accessedAt": "2026-12-02"
+      },
+      "note": "Kotlin documents this support window for the plugin. Releases outside it may work with warnings or feature limitations."
+    },
+    {
+      "subject": "pkg:maven/org.jetbrains.kotlin/kotlin-gradle-plugin",
+      "subjectVers": "vers:maven/>=2.1.0|<=2.1.10",
+      "requires": [
+        {
+          "purl": "pkg:generic/gradle",
+          "vers": "vers:semver/>=7.6.3|<=8.10.0"
+        },
+        {
+          "purl": "pkg:generic/android/agp",
+          "vers": "vers:semver/>=7.3.1|<=8.7.2"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://kotlinlang.org/docs/gradle-configure-project.html#apply-the-plugin",
+        "title": "Kotlin Gradle plugin compatibility",
+        "accessedAt": "2026-12-02"
+      },
+      "note": "Kotlin documents this support window for the plugin. Releases outside it may work with warnings or feature limitations. On Gradle 8.7 and later, Kotlin Multiplatform can warn about withJava() in its JVM target."
+    },
+    {
+      "subject": "pkg:maven/org.jetbrains.kotlin/kotlin-gradle-plugin",
+      "subjectVers": "vers:maven/>=2.0.20|<=2.0.21",
+      "requires": [
+        {
+          "purl": "pkg:generic/gradle",
+          "vers": "vers:semver/>=6.8.3|<=8.8.0"
+        },
+        {
+          "purl": "pkg:generic/android/agp",
+          "vers": "vers:semver/>=7.1.3|<=8.5.0"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://kotlinlang.org/docs/gradle-configure-project.html#apply-the-plugin",
+        "title": "Kotlin Gradle plugin compatibility",
+        "accessedAt": "2026-12-02"
+      },
+      "note": "Kotlin documents this support window for the plugin. Releases outside it may work with warnings or feature limitations. On Gradle 8.7 and later, Kotlin Multiplatform can warn about withJava() in its JVM target."
+    },
+    {
+      "subject": "pkg:maven/org.jetbrains.kotlin/kotlin-gradle-plugin",
+      "subjectVers": "vers:maven/2.0.0",
+      "requires": [
+        {
+          "purl": "pkg:generic/gradle",
+          "vers": "vers:semver/>=6.8.3|<=8.5.0"
+        },
+        {
+          "purl": "pkg:generic/android/agp",
+          "vers": "vers:semver/>=7.1.3|<=8.3.1"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://kotlinlang.org/docs/gradle-configure-project.html#apply-the-plugin",
+        "title": "Kotlin Gradle plugin compatibility",
+        "accessedAt": "2026-12-02"
+      },
+      "note": "Kotlin documents this support window for the plugin. Releases outside it may work with warnings or feature limitations."
+    },
+    {
+      "subject": "pkg:maven/org.jetbrains.kotlin/kotlin-gradle-plugin",
+      "subjectVers": "vers:maven/>=1.9.20|<=1.9.25",
+      "requires": [
+        {
+          "purl": "pkg:generic/gradle",
+          "vers": "vers:semver/>=6.8.3|<=8.1.1"
+        },
+        {
+          "purl": "pkg:generic/android/agp",
+          "vers": "vers:semver/>=4.2.2|<=8.1.0"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://kotlinlang.org/docs/gradle-configure-project.html#apply-the-plugin",
+        "title": "Kotlin Gradle plugin compatibility",
+        "accessedAt": "2026-12-02"
+      },
+      "note": "Kotlin documents this support window for the plugin. Releases outside it may work with warnings or feature limitations."
+    },
+    {
+      "subject": "pkg:maven/org.jetbrains.kotlin/kotlin-gradle-plugin",
+      "subjectVers": "vers:maven/>=1.9.0|<=1.9.10",
+      "requires": [
+        {
+          "purl": "pkg:generic/gradle",
+          "vers": "vers:semver/>=6.8.3|<=7.6.0"
+        },
+        {
+          "purl": "pkg:generic/android/agp",
+          "vers": "vers:semver/>=4.2.2|<=7.4.0"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://kotlinlang.org/docs/gradle-configure-project.html#earlier-kgp-versions",
+        "title": "Kotlin Gradle plugin compatibility",
+        "accessedAt": "2026-12-02"
+      },
+      "note": "Kotlin documents this support window for the plugin. Releases outside it may work with warnings or feature limitations."
+    },
+    {
+      "subject": "pkg:maven/org.jetbrains.kotlin/kotlin-gradle-plugin",
+      "subjectVers": "vers:maven/>=1.8.20|<=1.8.22",
+      "requires": [
+        {
+          "purl": "pkg:generic/gradle",
+          "vers": "vers:semver/>=6.8.3|<=7.6.0"
+        },
+        {
+          "purl": "pkg:generic/android/agp",
+          "vers": "vers:semver/>=4.1.3|<=7.4.0"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://kotlinlang.org/docs/gradle-configure-project.html#earlier-kgp-versions",
+        "title": "Kotlin Gradle plugin compatibility",
+        "accessedAt": "2026-12-02"
+      },
+      "note": "Kotlin documents this support window for the plugin. Releases outside it may work with warnings or feature limitations."
+    },
+    {
+      "subject": "pkg:maven/org.jetbrains.kotlin/kotlin-gradle-plugin",
+      "subjectVers": "vers:maven/>=1.8.0|<=1.8.11",
+      "requires": [
+        {
+          "purl": "pkg:generic/gradle",
+          "vers": "vers:semver/>=6.8.3|<=7.3.3"
+        },
+        {
+          "purl": "pkg:generic/android/agp",
+          "vers": "vers:semver/>=4.1.3|<=7.2.1"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://kotlinlang.org/docs/gradle-configure-project.html#earlier-kgp-versions",
+        "title": "Kotlin Gradle plugin compatibility",
+        "accessedAt": "2026-12-02"
+      },
+      "note": "Kotlin documents this support window for the plugin. Releases outside it may work with warnings or feature limitations."
+    },
+    {
+      "subject": "pkg:maven/org.jetbrains.kotlin/kotlin-gradle-plugin",
+      "subjectVers": "vers:maven/>=1.7.20|<=1.7.22",
+      "requires": [
+        {
+          "purl": "pkg:generic/gradle",
+          "vers": "vers:semver/>=6.7.1|<=7.1.1"
+        },
+        {
+          "purl": "pkg:generic/android/agp",
+          "vers": "vers:semver/>=3.6.4|<=7.0.4"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://kotlinlang.org/docs/gradle-configure-project.html#earlier-kgp-versions",
+        "title": "Kotlin Gradle plugin compatibility",
+        "accessedAt": "2026-12-02"
+      },
+      "note": "Kotlin documents this support window for the plugin. Releases outside it may work with warnings or feature limitations."
+    },
+    {
+      "subject": "pkg:maven/org.jetbrains.kotlin/kotlin-gradle-plugin",
+      "subjectVers": "vers:maven/>=1.7.0|<=1.7.10",
+      "requires": [
+        {
+          "purl": "pkg:generic/gradle",
+          "vers": "vers:semver/>=6.7.1|<=7.0.2"
+        },
+        {
+          "purl": "pkg:generic/android/agp",
+          "vers": "vers:semver/>=3.4.3|<=7.0.2"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://kotlinlang.org/docs/gradle-configure-project.html#earlier-kgp-versions",
+        "title": "Kotlin Gradle plugin compatibility",
+        "accessedAt": "2026-12-02"
+      },
+      "note": "Kotlin documents this support window for the plugin. Releases outside it may work with warnings or feature limitations."
+    },
+    {
+      "subject": "pkg:maven/org.jetbrains.kotlin/kotlin-gradle-plugin",
+      "subjectVers": "vers:maven/>=1.6.20|<=1.6.21",
+      "requires": [
+        {
+          "purl": "pkg:generic/gradle",
+          "vers": "vers:semver/>=6.1.1|<=7.0.2"
+        },
+        {
+          "purl": "pkg:generic/android/agp",
+          "vers": "vers:semver/>=3.4.3|<=7.0.2"
+        }
+      ],
+      "kind": "documented",
+      "source": {
+        "url": "https://kotlinlang.org/docs/gradle-configure-project.html#earlier-kgp-versions",
+        "title": "Kotlin Gradle plugin compatibility",
+        "accessedAt": "2026-12-02"
+      },
+      "note": "Kotlin documents this support window for the plugin. Releases outside it may work with warnings or feature limitations."
+    }
+  ]
+}

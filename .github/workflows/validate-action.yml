@@ -1,0 +1,69 @@
+name: Validate action
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/validate-action.yml"
+      - "validate/**"
+      - "src/validate/**"
+      - "src/cli.ts"
+      - "examples/declaration/standalone/lifecycle.json"
+      - "src/conformance/producer.ts"
+      - "schemas/lifecycle/**"
+      - "tools/conformance-validator.mjs"
+      - "package.json"
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Packed CLI and Validate Action
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: action-source
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+      - name: Build an exact-version tarball and install it in a clean project
+        working-directory: action-source
+        run: |
+          npm ci
+          npm run build --silent
+          archive=$(npm pack --pack-destination "$RUNNER_TEMP" --silent)
+          cp examples/declaration/standalone/lifecycle.json ../valid.json
+          sed 's/2026-01-15/2026-02-29/' ../valid.json > '../invalid fixture.json'
+          cd ..
+          npm init -y >/dev/null
+          npm install "$RUNNER_TEMP/$archive" --ignore-scripts --no-audit --no-fund
+      - name: Verify the packed command and its exit codes
+        run: |
+          npm exec --offline -- ebb validate valid.json --format json > valid-report.json
+          jq -e '.valid and (.diagnostics | length == 0)' valid-report.json
+          status=0
+          npm exec --offline -- ebb validate 'invalid fixture.json' --format json > invalid-report.json || status=$?
+          test "$status" -eq 1
+          jq -e '.valid == false and (.diagnostics[0] | .file == "invalid fixture.json" and .line == 13 and .id == "ELF-DECLARATION-02")' invalid-report.json
+          status=0
+          npm exec --offline -- ebb validate --format invalid || status=$?
+          test "$status" -eq 2
+      - name: Accept the valid declaration with the Action
+        uses: ./action-source/validate
+        with:
+          path: valid.json
+      - name: Annotate the invalid declaration and fail the Action
+        id: invalid
+        continue-on-error: true
+        uses: ./action-source/validate
+        with:
+          path: invalid fixture.json
+      - name: Verify that the invalid Action invocation failed
+        env:
+          OUTCOME: ${{ steps.invalid.outcome }}
+        run: test "$OUTCOME" = failure

@@ -57,6 +57,7 @@ interface ReportOptions {
   ruleSlugs: ReadonlyMap<string, string>;
   releaseLog: readonly ReleaseLogEntry[];
   baselineRules?: readonly RegistryV2Rule[] | undefined;
+  previousMonthRules?: readonly RegistryV2Rule[] | undefined;
 }
 
 interface TideReport {
@@ -77,10 +78,17 @@ const byDateAndId = (left: Deadline, right: Deadline) =>
       : 1;
 const dateLabel = (item: Deadline) => (item.datePrecision === "month" ? item.deadline.slice(0, 7) : item.deadline);
 
-export function renderTideReport({ month, rules, ruleSlugs, releaseLog, baselineRules }: ReportOptions): TideReport {
+export function renderTideReport({
+  month,
+  rules,
+  ruleSlugs,
+  releaseLog,
+  baselineRules,
+  previousMonthRules,
+}: ReportOptions): TideReport {
   const asOf = asOfMonth(month);
-  const release = releaseLog.at(-1);
-  if (!release || release.createdAt.slice(0, 10) > asOf) {
+  const release = releaseLog.filter(({ createdAt }) => createdAt.slice(0, 10) <= asOf).at(-1);
+  if (!release) {
     throw new Error(`A signed data snapshot dated on or before ${asOf} UTC is required.`);
   }
   const nextMonth = addMonths(asOf, 1);
@@ -121,11 +129,14 @@ export function renderTideReport({ month, rules, ruleSlugs, releaseLog, baseline
     changes.push("The signed release log lists no release dated in this period.");
   } else if (!prev.baseline) {
     changes.push("The signed release log has no earlier baseline for this period.");
-  } else if (prev.last.version !== release.version || baselineRules === undefined) {
+  } else if (
+    baselineRules === undefined ||
+    (prev.last.version !== release.version && previousMonthRules === undefined)
+  ) {
     changes.push("Comparing changes for this period requires both signed snapshots that bound it.");
   } else {
-    const diff = diffRules(baselineRules, reviewedRules);
-    changes.push(`Signed comparison ${prev.baseline.version} → ${release.version}.`);
+    const diff = diffRules(baselineRules, previousMonthRules ?? reviewedRules);
+    changes.push(`Signed comparison ${prev.baseline.version} → ${prev.last.version}.`);
     const byId = (left: RegistryV2Rule, right: RegistryV2Rule) =>
       left.id < right.id ? -1 : Number(left.id > right.id);
     const updated = [...diff.changed, ...diff.renamed].map(({ toRule }) => toRule).sort(byId);
@@ -232,6 +243,7 @@ async function main(argv: string[]): Promise<void> {
       sha256: { type: "string" },
       "historical-verifier": { type: "string" },
       "previous-bundle": { type: "string" },
+      "release-repository": { type: "string" },
       "site-tools": { type: "string" },
       card: { type: "string" },
     },
@@ -257,26 +269,71 @@ async function main(argv: string[]): Promise<void> {
     sha256,
     historicalVerifier: version === "2026.11.11" ? historicalVerifier : undefined,
   };
-  const [rules, releaseLog] = await Promise.all([readSiteRelease(input), readSiteReleaseLog(input)]);
-  let baselineRules: readonly RegistryV2Rule[] | undefined;
-  if (values["previous-bundle"]) {
-    const previous = previousWindow(asOf, releaseLog);
-    if (!previous.baseline || previous.last?.version !== version) {
-      throw new Error("The signed log does not identify two snapshots that bound the previous month.");
+  const releaseLog = await readSiteReleaseLog(input);
+  const release = releaseLog.filter(({ createdAt }) => createdAt.slice(0, 10) <= asOf).at(-1);
+  if (!release) throw new Error(`A signed data snapshot dated on or before ${asOf} UTC is required.`);
+  const repo = values["release-repository"];
+
+  async function load(entry: ReleaseLogEntry, path?: string) {
+    if (entry.version === input.version) return readSiteRelease(input);
+    if (!path) {
+      if (!repo || !/^\d{4}\.\d{2}\.\d{2}(?:\.\d+)?$/u.test(entry.version)) {
+        throw new Error(`A verified historical bundle is required for ${entry.version}.`);
+      }
+      const stage = await mkdtemp(join(tmpdir(), "ebb-tide-release-"));
+      try {
+        const name = `ebb-data-${entry.version}.json`;
+        execFileSync(
+          "gh",
+          [
+            "release",
+            "download",
+            `data-v${entry.version}`,
+            "--repo",
+            repo,
+            "--dir",
+            stage,
+            "--pattern",
+            name,
+            "--pattern",
+            name + ".sigstore.json",
+          ],
+          { timeout: 60_000 },
+        );
+        return await load(entry, join(stage, name));
+      } finally {
+        await rm(stage, { recursive: true, force: true });
+      }
     }
-    const baseline = values["previous-bundle"];
-    const entry = previous.baseline;
-    baselineRules = await readSiteRelease({
-      bundlePath: baseline,
-      signaturePath: baseline + ".sigstore.json",
+    return readSiteRelease({
+      bundlePath: path,
+      signaturePath: path + ".sigstore.json",
       version: entry.version,
       sha256: entry.bundleSha256.slice("sha256:".length),
       historicalVerifier: entry.version === "2026.11.11" ? historicalVerifier : undefined,
     });
   }
-  const records = generateRuleRecords(rules, SlugTracker.fromFile(join(root, "tools/site-data/slugs.lock.json")));
+
+  const previous = previousWindow(asOf, releaseLog);
+  const baseline = values["previous-bundle"];
+  if (baseline && (!previous.baseline || previous.last?.version !== release.version)) {
+    throw new Error("The signed log does not identify two snapshots that bound the previous month.");
+  }
+  const [rules, baselineRules, previousMonthRules] = await Promise.all([
+    load(release),
+    previous.baseline && previous.last && (baseline || repo) ? load(previous.baseline, baseline) : undefined,
+    previous.baseline && previous.last && previous.last.version !== release.version && repo
+      ? load(previous.last)
+      : undefined,
+  ]);
+  const records = generateRuleRecords(
+    previousMonthRules
+      ? [...new Map([...previousMonthRules, ...rules].map((rule) => [rule.id, rule])).values()]
+      : rules,
+    SlugTracker.fromFile(join(root, "tools/site-data/slugs.lock.json")),
+  );
   const ruleSlugs = new Map([...records].map(([id, { slug }]) => [id, slug]));
-  const report = renderTideReport({ month, rules, ruleSlugs, releaseLog, baselineRules });
+  const report = renderTideReport({ month, rules, ruleSlugs, releaseLog, baselineRules, previousMonthRules });
   if (values.card) {
     if (!values["site-tools"]) throw new Error(`--site-tools is required to render ${basename(values.card)}.`);
     await renderTideCard(report, resolve(values["site-tools"]), resolve(values.card));

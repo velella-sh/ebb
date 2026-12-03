@@ -1,6 +1,6 @@
 import type { LifecycleFinding, LifecycleScan, Severity } from "./domain.js";
 import { EbbError } from "./errors.js";
-import { isIsoDate } from "./registry.js";
+import { deadlineForVersion, isIsoDate } from "./registry.js";
 import type { RegistryV2Rule } from "./registry.js";
 import { required } from "./required.js";
 
@@ -64,9 +64,6 @@ export interface Forecast {
 const order = (left: ForecastEvent, right: ForecastEvent) =>
   left.date.localeCompare(right.date) || left.ruleId.localeCompare(right.ruleId);
 
-/** A registry rule with the dated end of life the forecast places on the calendar. */
-type DatedRule = RegistryV2Rule & { deadline: string };
-
 function findingRefs(findings: readonly LifecycleFinding[]): ForecastEvent["findings"] {
   return findings.map((finding) => ({
     id: finding.id,
@@ -123,25 +120,31 @@ export function buildForecast(
 ): Forecast {
   if (!isIsoDate(today)) throw new EbbError("invalid-date", `"${today}" is not a date (YYYY-MM-DD).`);
   const until = addMonths(today, months);
-  const inWindow = (date: string | undefined): date is string =>
-    date !== undefined && isIsoDate(date) && date >= today && date <= until;
+  const inWindow = (date: unknown): date is string => isIsoDate(date) && date >= today && date <= until;
 
   const findingsByRule = new Map<string, LifecycleFinding[]>();
   for (const finding of result.findings)
     findingsByRule.set(finding.ruleId, [...(findingsByRule.get(finding.ruleId) ?? []), finding]);
   const refs = (ruleId: string) => findingRefs(findingsByRule.get(ruleId) ?? []);
 
-  const events: ForecastEvent[] = rules
-    .filter((rule): rule is DatedRule => inWindow(rule.deadline))
-    .map((rule) => ({
-      date: rule.deadline,
+  const events: ForecastEvent[] = rules.flatMap((rule) => {
+    const lines = rule["x-release-line-deadlines"];
+    const dates = lines ? [...new Set(Object.values(lines))] : [rule.deadline];
+    const findings = findingsByRule.get(rule.id) ?? [];
+    return dates.filter(inWindow).map((date) => ({
+      date,
       ruleId: rule.id,
       ecosystem: rule.ecosystem,
       title: rule.title,
       severity: rule.severity,
       source: rule.sources[0]?.url ?? "",
-      findings: refs(rule.id),
+      findings: findingRefs(
+        lines
+          ? findings.filter(({ version }) => version !== undefined && deadlineForVersion(rule, version) === date)
+          : findings,
+      ),
     }));
+  });
   events.push(...unlistedRuleEvents(findingsByRule, new Set(rules.map((rule) => rule.id)), inWindow, refs));
   events.sort(order);
 

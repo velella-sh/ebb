@@ -105,6 +105,16 @@ export interface RegistryV2Rule {
   [extension: `x-${string}`]: Record<string, unknown>;
 }
 
+/** @internal True when a registry rule applies only to evidence of the represented use. */
+export function isSourceUsageRule(rule: RegistryV2Rule): boolean {
+  return rule["x-usage"]?.scope === "source";
+}
+
+/** @internal Whether this rule can contribute to a component's own lifecycle verdict. */
+export function isComponentRule(rule: RegistryV2Rule): boolean {
+  return !isSourceUsageRule(rule) && (rule.usage === undefined || rule.usage.some(({ kind }) => kind !== "symbol"));
+}
+
 export interface RegistryV2 {
   schemaVersion: typeof REGISTRY_V2_SCHEMA_VERSION;
   ecosystem: string;
@@ -178,9 +188,20 @@ function isExtensionKey(key: string): key is `x-${string}` {
 /** True for a real calendar date written as YYYY-MM-DD. */
 export function isIsoDate(value: unknown): value is string {
   if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
-  const [year, month, day] = value.split("-").map(Number) as [number, number, number];
-  const date = new Date(Date.UTC(year, month - 1, day));
-  return date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day;
+  const day = new Date(`${value}T00:00:00Z`);
+  return Number.isFinite(day.getTime()) && day.toISOString().slice(0, 10) === value;
+}
+
+/** Deadline for a version already matched by this rule. Grouped rules leave unverified lines undated. */
+export function deadlineForVersion(rule: RegistryV2Rule, version: string): string | undefined {
+  const deadlines = rule["x-release-line-deadlines"];
+  if (!deadlines) return rule.deadline;
+  const line = /^v?(?:0+!)?(\d+)(?:\.(\d+))?/i.exec(version.trim());
+  if (!line) return undefined;
+  const major = String(Number(line[1]));
+  const minor = line[2] === undefined ? undefined : deadlines[`${major}.${Number(line[2])}`];
+  const date = minor ?? deadlines[major];
+  return isIsoDate(date) ? date : undefined;
 }
 
 function dayNumber(date: string): number {
@@ -244,6 +265,17 @@ function descriptionIssues(rule: UnknownRecord, problem: Problem): void {
 /** The deadline, and the announced date a scheduled end of life needs (decision 0010). */
 function deadlineIssues(rule: UnknownRecord, problem: Problem): void {
   if (rule.deadline !== undefined && !isIsoDate(rule.deadline)) problem("deadline must be a valid date (YYYY-MM-DD)");
+  const lines = rule["x-release-line-deadlines"];
+  if (isRecord(lines)) {
+    if (
+      Object.keys(lines).length === 0 ||
+      Object.entries(lines).some(
+        ([line, date]) => !/^(?:0|[1-9]\d*)(?:\.(?:0|[1-9]\d*))?$/.test(line) || !isIsoDate(date),
+      )
+    ) {
+      problem("x-release-line-deadlines must map major or major.minor release lines to calendar dates");
+    }
+  }
   if (rule.event === "end-of-active-support" && rule.deadline === undefined) {
     problem("an end-of-active-support rule needs the announced date as its deadline");
   }
@@ -445,6 +477,13 @@ function ruleIssues(rule: unknown, index: number, ecosystem: string | undefined)
   }
   if (rule.usage !== undefined && (!Array.isArray(rule.usage) || !rule.usage.every(isUsageMatcher))) {
     problem("usage must be a list of valid usage matchers");
+  }
+  if (
+    isRecord(rule["x-usage"]) &&
+    rule["x-usage"].scope === "source" &&
+    (!Array.isArray(rule.usage) || !rule.usage.length)
+  ) {
+    problem('x-usage.scope "source" requires a usage matcher');
   }
   return issues;
 }

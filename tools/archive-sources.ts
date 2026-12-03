@@ -277,7 +277,7 @@ export async function backfillArchiveUrls(
 
   // 2. Read all registries
   const registryFiles = (await readdir(resolve(root, "registry"))).filter(
-    (f) => f.endsWith(".json") && f !== "sources.lock.json" && f !== "github-actions-shas.json",
+    (f) => f.endsWith(".json") && f !== "sources.lock.json" && f !== "github-actions-shas.json" && f !== "aliases.json",
   );
 
   let updatedRegistries = 0;
@@ -372,7 +372,7 @@ export async function main(args: string[] = process.argv.slice(2)): Promise<numb
   const rawLock = JSON.parse(await readFile(lockPath, "utf8"));
 
   const registryFiles = (await readdir(resolve(root, "registry"))).filter(
-    (f) => f.endsWith(".json") && f !== "sources.lock.json" && f !== "github-actions-shas.json",
+    (f) => f.endsWith(".json") && f !== "sources.lock.json" && f !== "github-actions-shas.json" && f !== "aliases.json",
   );
 
   const loadedRegistries: { name: string; rules: RegistryV2Rule[] }[] = [];

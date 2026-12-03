@@ -107,7 +107,18 @@ function classify(purl: string, ecosystems: readonly string[]): Classification {
   return { class: "no-confirmed-type", candidate: null, reason, references: [typeIndex] };
 }
 
-export function auditGenericPurls(rules: readonly RuleInput[]) {
+interface ImageVariant {
+  imagePurl: string;
+  baseOs: { purl: string };
+}
+
+export function auditGenericPurls(rules: readonly RuleInput[], variants: readonly ImageVariant[] = []) {
+  const imagesByBase = new Map<string, Set<string>>();
+  for (const { imagePurl, baseOs } of variants) {
+    const images = imagesByBase.get(baseOs.purl) ?? new Set<string>();
+    images.add(imagePurl);
+    imagesByBase.set(baseOs.purl, images);
+  }
   const identities = new Map<string, { ecosystems: Map<string, number>; sources: Set<string> }>();
   for (const rule of rules) {
     const parsed = parsePurl(rule.purl);
@@ -133,6 +144,7 @@ export function auditGenericPurls(rules: readonly RuleInput[]) {
           ecosystems.map(({ ecosystem }) => ecosystem),
         ),
         sources: [...row.sources].sort(lexical),
+        imagePurls: [...(imagesByBase.get(purl) ?? [])].sort(lexical),
       };
     });
   return {
@@ -169,15 +181,25 @@ function loadAudit(root: string, ref?: string) {
     });
   if (rules.length === 0) throw new Error("No registry rules were read for the generic PURL audit.");
   const variantsPresent = ref ? paths.includes(variantsPath) : existsSync(join(root, variantsPath));
+  const variants = variantsPresent
+    ? (
+        JSON.parse(
+          ref ? git(root, "show", `${commit}:${variantsPath}`) : readFileSync(join(root, variantsPath), "utf8"),
+        ) as {
+          rows: ImageVariant[];
+        }
+      ).rows
+    : [];
+  const report = auditGenericPurls(rules, variants);
   return {
     snapshot: { source: ref ? "git-commit" : "working-tree", commit },
     imageVariants: {
       path: variantsPath,
-      status: variantsPresent ? "present-unreviewed" : "unavailable",
-      skipped: 0,
+      status: variantsPresent ? "reviewed" : "unavailable",
+      linkedBaseIdentities: report.rows.filter((row) => row.imagePurls.length > 0).length,
       followup: "https://github.com/velella-sh/ebb/issues/749",
     },
-    ...auditGenericPurls(rules),
+    ...report,
   };
 }
 
@@ -188,14 +210,14 @@ function markdown(audit: ReturnType<typeof loadAudit>): string {
     `${audit.distinctGenericPurls} generic identities across ${audit.rulesWithGenericPurl} rule rows.`,
     `Source ${audit.snapshot.source} at \`${audit.snapshot.commit}\`.`,
     "",
-    `Image variants are ${audit.imageVariants.status}. The audit skipped ${audit.imageVariants.skipped} rows for image variants. [Image variant dataset](${audit.imageVariants.followup})`,
+    `Image variants are ${audit.imageVariants.status}. ${audit.imageVariants.linkedBaseIdentities} generic base OS identities already have image lineage; image PURLs are kept separate from their bases. [Image variant dataset](${audit.imageVariants.followup})`,
     "",
-    "| Generic PURL | Ecosystem and rule count | Class | Candidate | Reason |",
-    "| --- | --- | --- | --- | --- |",
+    "| Generic PURL | Ecosystem and rule count | Class | Candidate | Existing image PURLs | Reason |",
+    "| --- | --- | --- | --- | --- | --- |",
   ];
   const rows = audit.rows.map(
     (row) =>
-      `| \`${row.purl.replaceAll("|", "%7C")}\` | ${row.ecosystems.map(({ ecosystem, rules }) => `${ecosystem} (${rules})`).join(", ")} | ${row.class} | ${row.candidate ? `\`${row.candidate}\`` : "—"} | ${row.reason} ${row.references.map((source, index) => `[source ${index + 1}](${source})`).join(" ")} |`,
+      `| \`${row.purl.replaceAll("|", "%7C")}\` | ${row.ecosystems.map(({ ecosystem, rules }) => `${ecosystem} (${rules})`).join(", ")} | ${row.class} | ${row.candidate ? `\`${row.candidate}\`` : "—"} | ${row.imagePurls.map((image) => `\`${image}\``).join(", ") || "—"} | ${row.reason} ${row.references.map((source, index) => `[source ${index + 1}](${source})`).join(" ")} |`,
   );
   return [...header, ...rows].join("\n");
 }

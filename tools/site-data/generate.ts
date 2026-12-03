@@ -77,7 +77,13 @@ export async function generateSiteData(options: GenerateSiteDataOptions = {}): P
     const registryDir = join(root, "registry");
     const entries = await readdir(registryDir);
     const registryFiles = entries
-      .filter((f) => f.endsWith(".json") && !f.includes("sources.lock") && !f.includes("github-actions-shas"))
+      .filter(
+        (f) =>
+          f.endsWith(".json") &&
+          !f.includes("sources.lock") &&
+          !f.includes("github-actions-shas") &&
+          f !== "aliases.json",
+      )
       .sort();
 
     for (const file of registryFiles) {

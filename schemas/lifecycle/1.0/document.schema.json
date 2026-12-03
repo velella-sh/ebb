@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://velella.sh/ebb/schemas/lifecycle/1.0/document.schema.json",
+  "title": "Ebb Lifecycle Format 1.0 registry document",
+  "description": "ELF-DIST-01. A registry document with wire identifier ebb.registry.v2.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "ecosystem",
+    "rules"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": "ebb.registry.v2",
+      "description": "ELF-DIST-01. Identifier of the wire format."
+    },
+    "ecosystem": {
+      "$ref": "#/$defs/slug",
+      "description": "ELF-DIST-01. Slug of the rule ecosystem."
+    },
+    "freshness": {
+      "description": "ELF-DIST-01. How long a rule may go without review before tooling reports it as stale. Scans never fail on staleness.",
+      "type": "object",
+      "required": [
+        "maxReviewAgeDays"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "maxReviewAgeDays": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "ELF-DIST-01. Maximum review age in days."
+        }
+      }
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "$ref": "https://velella.sh/ebb/schemas/lifecycle/1.0/rule.schema.json",
+        "type": "object",
+        "properties": {
+          "x-ical": {
+            "type": "object",
+            "description": "ELF-RULE-05. Calendar event revision. Increase it when an existing deadline changes.",
+            "required": [
+              "sequence"
+            ],
+            "properties": {
+              "sequence": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2147483647,
+                "description": "ELF-RULE-05. Monotonically increasing bundle or calendar revision."
+              }
+            }
+          }
+        }
+      },
+      "description": "ELF-DIST-01. Lifecycle rules associated with the registry or rule count in a file entry."
+    },
+    "$schema": {
+      "const": "https://velella.sh/ebb/schemas/lifecycle/1.0/document.schema.json",
+      "description": "ELF-VERSION-01. Optional pointer to this schema. The wire version is declared separately."
+    }
+  },
+  "$defs": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    }
+  }
+}

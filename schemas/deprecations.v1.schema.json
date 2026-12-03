@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Ebb schema deprecation register",
+  "type": "object",
+  "required": ["entries", "frozen"],
+  "additionalProperties": false,
+  "properties": {
+    "entries": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "required": ["schema", "pointer", "description", "replacement", "announcedIn", "removeIn"],
+        "additionalProperties": false,
+        "properties": {
+          "schema": { "$ref": "#/$defs/schemaPath" },
+          "pointer": { "type": "string", "pattern": "^(?:/(?:[^~/]|~[01])*)*$" },
+          "description": { "type": "string", "minLength": 1 },
+          "replacement": { "type": "string", "minLength": 1 },
+          "announcedIn": { "$ref": "#/$defs/version" },
+          "removeIn": { "$ref": "#/$defs/version" }
+        }
+      }
+    },
+    "frozen": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "anyOf": [
+          { "$ref": "#/$defs/schemaPath" },
+          { "type": "string", "pattern": "^schemas/lifecycle/(?:[A-Za-z0-9_-][A-Za-z0-9_.-]*/)*$" }
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "schemaPath": {
+      "type": "string",
+      "pattern": "^schemas/(?:lifecycle/(?:[A-Za-z0-9_-][A-Za-z0-9_.-]*/)*)?[A-Za-z0-9_-][A-Za-z0-9_.-]*\\.json$",
+      "not": { "const": "schemas/deprecations.json" }
+    },
+    "version": { "type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$" }
+  }
+}

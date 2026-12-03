@@ -5,6 +5,10 @@ layout: doc
 permalink: /spec/changelog/
 ---
 
-## 1.0.0-rc.1 (unreleased)
+## 1.0.0-rc.2
 
-The [1.0 working draft](https://velella.sh/ebb/spec/1.0/) collects the rule, event, matching, evidence and signed distribution contracts. The compatibility and prediction chapters describe proposal work. Component data profiles and interchange mappings remain open. The [release candidate publication issue](https://github.com/velella-sh/ebb/issues/908) tracks release and public review.
+The [maintainer declaration profile](https://velella.sh/ebb/spec/1.0/declaration/) adds standalone JSON and npm and Python manifest forms, discovery and conflict handling, and conversion to rules and CLE. The [declaration schema](https://velella.sh/ebb/schemas/lifecycle/1.0/declaration.schema.json) is a new schema at its own canonical ID.
+
+## 1.0.0-rc.1
+
+The [first release candidate](https://velella.sh/ebb/spec/1.0/) defines the rule, event, matching, evidence and signed distribution contracts with stable requirement identifiers. It also documents versioning, the optional prediction and component data profiles, and informative interchange mappings. The [publication issue](https://github.com/velella-sh/ebb/issues/908) tracks public review.

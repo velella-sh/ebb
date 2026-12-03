@@ -39,6 +39,30 @@
       "purl": "pkg:generic/golang",
       "version": "1.21.0",
       "rules": ["go.runtime.end-of-support-1.21"]
+    },
+    {
+      "purl": "pkg:generic/golang",
+      "version": "1.15.15",
+      "rules": [],
+      "scope": "source"
+    },
+    {
+      "purl": "pkg:generic/golang",
+      "version": "1.16.0",
+      "rules": ["go.api.io-ioutil.deprecated"],
+      "scope": "source"
+    },
+    {
+      "purl": "pkg:generic/golang",
+      "version": "1.26.9",
+      "rules": ["go.api.io-ioutil.deprecated"],
+      "scope": "source"
+    },
+    {
+      "purl": "pkg:generic/golang",
+      "version": "1.27.0",
+      "rules": ["go.api.io-ioutil.deprecated", "go.godebug.asynctimerchan.removed"],
+      "scope": "source"
     }
   ]
 }

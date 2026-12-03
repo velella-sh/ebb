@@ -1,0 +1,39 @@
+name: Cutoff report preview
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+      - run: npm ci
+      - run: npm run build --silent
+      - name: Replay synthetic answers and validate the preview
+        run: |
+          node --test 'dist/tests/cutoff/*.test.js'
+          node dist/tools/cutoff-report.js --preview --out "$RUNNER_TEMP/cutoff-preview"
+          python3 - "$RUNNER_TEMP/cutoff-preview/preview-card.svg" <<'PY'
+          import sys
+          from xml.etree import ElementTree
+          card = ElementTree.parse(sys.argv[1]).getroot()
+          assert card.get("width") == "1200" and card.get("height") == "630"
+          namespace = {"svg": "http://www.w3.org/2000/svg"}
+          assert card.findtext("svg:title", namespaces=namespace)
+          assert "Synthetic preview" in card.findtext("svg:desc", namespaces=namespace)
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: cutoff-synthetic-preview
+          path: ${{ runner.temp }}/cutoff-preview/
+          if-no-files-found: error

@@ -1,0 +1,50 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { Ajv2020, type ValidateFunction } from "ajv/dist/2020.js";
+import { compareStrictSemver } from "../../src/vers/semver.js";
+import { git } from "./baseline.js";
+
+interface Deprecation {
+  schema: string;
+  pointer: string;
+  description: string;
+  replacement: string;
+  announcedIn: string;
+  removeIn: string;
+}
+
+interface Register {
+  entries: Deprecation[];
+  frozen: string[];
+}
+
+const registerPath = "schemas/deprecations.json";
+let validator: ValidateFunction<Register> | undefined;
+
+export function parseRegister(value: unknown): Register {
+  const validate = (validator ??= new Ajv2020({ allErrors: true }).compile<Register>(
+    JSON.parse(readFileSync(new URL("../../../schemas/deprecations.v1.schema.json", import.meta.url), "utf8")),
+  ));
+  if (!validate(value)) throw new Error(`Invalid schema deprecation register: ${JSON.stringify(validate.errors)}`);
+  const seen = new Set<string>();
+  for (const entry of value.entries) {
+    const key = `${entry.schema}#${entry.pointer}`;
+    if (seen.has(key)) throw new Error(`Duplicate deprecation entry for ${key}.`);
+    seen.add(key);
+    if (compareStrictSemver(entry.announcedIn, entry.removeIn) >= 0) {
+      throw new Error(`Removal version for ${key} must follow its announcement version.`);
+    }
+  }
+  return value;
+}
+
+export function readRegister(workspace: string, commit?: string): Register {
+  if (commit !== undefined && !git(workspace, "ls-tree", "--name-only", commit, "--", registerPath)) {
+    return { entries: [], frozen: [] };
+  }
+  const text =
+    commit === undefined
+      ? readFileSync(join(workspace, registerPath), "utf8")
+      : git(workspace, "show", `${commit}:${registerPath}`);
+  return parseRegister(JSON.parse(text));
+}

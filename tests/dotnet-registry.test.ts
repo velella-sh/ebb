@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { test } from "node:test";
 
-import { validateRegistryV2 } from "../src/registry.js";
+import { isSourceUsageRule, validateRegistryV2 } from "../src/registry.js";
 import { versContains } from "../src/vers/index.js";
 
 // Compiled to dist/tests/, two levels below the package root.
@@ -13,9 +13,9 @@ async function rules() {
   return validateRegistryV2(JSON.parse(await readFile(join(packageRoot, "registry/dotnet.json"), "utf8"))).rules;
 }
 
-test("the .NET registry has eighteen valid rules, each citing an authoritative source", async () => {
-  const all = await rules();
-  assert.equal(all.length, 18);
+test("the .NET registry has twenty-one component rules, each citing an authoritative source", async () => {
+  const all = (await rules()).filter((rule) => !isSourceUsageRule(rule));
+  assert.equal(all.length, 21);
   for (const rule of all) {
     assert.ok(
       rule.sources.every((source) => source.url.startsWith("https://")),
@@ -23,17 +23,17 @@ test("the .NET registry has eighteen valid rules, each citing an authoritative s
     );
     assert.ok(
       rule.sources.some((source) =>
-        /^https:\/\/(?:dotnet\.microsoft\.com\/platform\/support\/policy\/dotnet-core|dotnetcli\.blob\.core\.windows\.net\/dotnet\/release-metadata\/releases-index\.json|www\.nuget\.org\/packages\/(?:WindowsAzure\.Storage|Microsoft\.Azure\.(?:DocumentDB|ServiceBus|Storage\.Blob)))$/.test(
+        /^https:\/\/(?:dotnet\.microsoft\.com\/platform\/support\/policy\/dotnet-core|dotnet\.microsoft\.com\/en-us\/platform\/support\/policy\/aspnet|learn\.microsoft\.com\/en-us\/ef\/core\/what-is-new\/|dotnetcli\.blob\.core\.windows\.net\/dotnet\/release-metadata\/releases-index\.json|www\.nuget\.org\/packages\/(?:WindowsAzure\.Storage|Microsoft\.Azure\.(?:DocumentDB|ServiceBus|Storage\.Blob)))$/.test(
           source.url,
         ),
       ),
-      `${rule.id} cites the .NET policy, the releases index, or the package's NuGet page`,
+      `${rule.id} cites a Microsoft support policy, the releases index, or the package's NuGet page`,
     );
   }
 });
 
 test("each runtime rule covers its own release line, runtimes and SDKs alike, and nothing else", async () => {
-  const runtime = (await rules()).filter((rule) => rule.purl === "pkg:generic/dotnet");
+  const runtime = (await rules()).filter((rule) => rule.purl === "pkg:generic/dotnet" && !isSourceUsageRule(rule));
   assert.deepEqual(runtime.map((rule) => [rule.id, rule.deadline, rule.event]).sort(), [
     ["dotnet.runtime.end-of-support-1.0", "2019-06-27", "end-of-support"],
     ["dotnet.runtime.end-of-support-1.1", "2019-06-27", "end-of-support"],
@@ -94,7 +94,7 @@ test("the package rule matches every version of WindowsAzure.Storage, including 
 });
 
 test("each deprecated NuGet package rule matches every version and names its replacement", async () => {
-  const packages = (await rules()).filter((rule) => rule.purl.startsWith("pkg:nuget/"));
+  const packages = (await rules()).filter((rule) => rule.purl.startsWith("pkg:nuget/") && rule.event === "deprecated");
   assert.deepEqual(packages.map((rule) => [rule.purl, rule.deadline, rule.replacement]).sort(), [
     ["pkg:nuget/Microsoft.Azure.DocumentDB", "2023-03-31", "Microsoft.Azure.Cosmos"],
     ["pkg:nuget/Microsoft.Azure.ServiceBus", "2026-09-30", "Azure.Messaging.ServiceBus"],

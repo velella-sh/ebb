@@ -1,11 +1,11 @@
 ---
 title: Format versioning and extensions
-description: Draft lifecycle format compatibility policy.
+description: Lifecycle Format compatibility and extension policy.
 layout: doc
 permalink: /spec/1.0/versioning/
 ---
 
-This chapter proposes the compatibility policy for the specification. The [changelog](https://velella.sh/ebb/spec/changelog/) identifies the unpublished release candidate. The [schema compatibility work](https://github.com/velella-sh/ebb/issues/841) and [release candidate](https://github.com/velella-sh/ebb/issues/908) are tracked separately.
+The [changelog](https://velella.sh/ebb/spec/changelog/) identifies the specification release. The [schema compatibility epic](https://github.com/velella-sh/ebb/issues/841) tracks enforcement work.
 
 ### ELF-VERSION-01
 
@@ -13,11 +13,11 @@ The specification MUST use semantic versioning and identify a release by its spe
 
 ### ELF-VERSION-02
 
-A minor or patch specification release MUST keep documents accepted under the earlier compatible specification valid. Removing a field, narrowing an enum, adding a required field, tightening a type or pattern, and removing a permitted extension are breaking schema changes when they reject a previously accepted document. A semantic change that alters what a previously valid document means can also require a major version.
+A minor or patch specification release MUST preserve compatibility with conforming readers of the earlier specification. It MUST keep previously accepted documents valid. Removing a field, narrowing an enum, adding a required field, tightening a type or pattern, and removing a permitted extension are breaking schema changes when they reject a previously accepted document. Changing a previously valid document's meaning can also require a major version. An additive change in a minor release must fit an extension point a conforming earlier reader can already process or ignore.
 
 ### ELF-VERSION-03
 
-A producer of specification releases MUST announce a deprecation in an earlier published version before removing the deprecated contract in a major release. Release CI is intended to check schema compatibility against the last compatible publication and check deprecation notices for breaking changes. This draft has no previous 1.0 publication to check against. The [schema evolution report](https://velella.sh/ebb/schema-evolution/) compares the current package schemas against the last tagged package release. The published deprecation register and frozen-schema gate are tracked separately.
+A producer of specification releases MUST announce a deprecation in an earlier published version before removing the deprecated contract in a major release. Release CI MUST check compatibility against the last compatible publication and require a deprecation notice for a breaking change. The deployed [schema evolution report](https://velella.sh/ebb/schema-evolution/) compares the current package schemas against the last tagged package release. The [schema compatibility epic](https://github.com/velella-sh/ebb/issues/841) tracks the deprecation register and frozen-schema gate needed for enforcement.
 
 ### ELF-VERSION-04
 

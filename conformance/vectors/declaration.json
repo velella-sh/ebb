@@ -1,0 +1,803 @@
+[
+  {
+    "id": "declaration-standalone-conversion",
+    "spec": [
+      "ELF-DECLARATION-01",
+      "ELF-DECLARATION-02",
+      "ELF-DECLARATION-03",
+      "ELF-DECLARATION-07",
+      "ELF-DECLARATION-08"
+    ],
+    "profiles": [
+      "maintainer-declaration"
+    ],
+    "declaration": {
+      "format": "standalone",
+      "document": {
+        "$schema": "https://velella.sh/ebb/schemas/lifecycle/1.0/declaration.schema.json",
+        "component": "pkg:generic/example-tool",
+        "policy": "https://example.org/support",
+        "contact": "support@example.org",
+        "lines": [
+          {
+            "versions": "vers:semver/>=2.0.0|<3.0.0",
+            "released": {
+              "version": "2.0.0",
+              "date": "2025-01-15"
+            },
+            "endOfActiveSupport": "2026-01-15",
+            "endOfSupport": {
+              "date": "2026-12-01",
+              "planned": true
+            },
+            "endOfExtendedSupport": "2027-06-01",
+            "endOfLife": {
+              "date": "2027-06-01",
+              "planned": true
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "url": "https://example.org/standalone/0123456789abcdef0123456789abcdef01234567/lifecycle.json",
+        "ecosystem": "cli",
+        "observedAt": "2026-03-01",
+        "reviewedAt": "2026-03-02",
+        "reviewer": "example-reviewer",
+        "published": "2026-02-28T15:00:00Z"
+      }
+    },
+    "expected": {
+      "status": "valid",
+      "rules": [
+        {
+          "id": "declaration.04363e185ae00f0c9eae",
+          "ecosystem": "cli",
+          "purl": "pkg:generic/example-tool",
+          "vers": "vers:semver/>=2.0.0|<3.0.0",
+          "event": "end-of-active-support",
+          "deadline": "2026-01-15",
+          "title": "pkg:generic/example-tool end-of-active-support",
+          "summary": "Maintainer declaration gives 2026-01-15 as end-of-active-support for vers:semver/>=2.0.0|<3.0.0.",
+          "severity": "low",
+          "confidence": "confirmed",
+          "sources": [
+            {
+              "title": "Maintainer lifecycle declaration",
+              "url": "https://example.org/standalone/0123456789abcdef0123456789abcdef01234567/lifecycle.json",
+              "accessedAt": "2026-03-01"
+            }
+          ],
+          "provenance": {
+            "observedAt": "2026-03-01",
+            "reviewedAt": "2026-03-02",
+            "reviewer": "example-reviewer",
+            "method": "upstream"
+          }
+        },
+        {
+          "id": "declaration.6bbeda4f65ee0546fa9d",
+          "ecosystem": "cli",
+          "purl": "pkg:generic/example-tool",
+          "vers": "vers:semver/>=2.0.0|<3.0.0",
+          "event": "end-of-extended-support",
+          "deadline": "2027-06-01",
+          "title": "pkg:generic/example-tool end-of-extended-support",
+          "summary": "Maintainer declaration gives 2027-06-01 as end-of-extended-support for vers:semver/>=2.0.0|<3.0.0.",
+          "severity": "low",
+          "confidence": "confirmed",
+          "sources": [
+            {
+              "title": "Maintainer lifecycle declaration",
+              "url": "https://example.org/standalone/0123456789abcdef0123456789abcdef01234567/lifecycle.json",
+              "accessedAt": "2026-03-01"
+            }
+          ],
+          "provenance": {
+            "observedAt": "2026-03-01",
+            "reviewedAt": "2026-03-02",
+            "reviewer": "example-reviewer",
+            "method": "upstream"
+          }
+        },
+        {
+          "id": "declaration.521786fd7dfcb7abb20a",
+          "ecosystem": "cli",
+          "purl": "pkg:generic/example-tool",
+          "vers": "vers:semver/>=2.0.0|<3.0.0",
+          "event": "scheduled-end-of-life",
+          "deadline": "2027-06-01",
+          "title": "pkg:generic/example-tool scheduled-end-of-life",
+          "summary": "Maintainer declaration gives 2027-06-01 as scheduled-end-of-life for vers:semver/>=2.0.0|<3.0.0.",
+          "severity": "low",
+          "confidence": "likely",
+          "confidenceNote": "The maintainer marked this date as planned.",
+          "sources": [
+            {
+              "title": "Maintainer lifecycle declaration",
+              "url": "https://example.org/standalone/0123456789abcdef0123456789abcdef01234567/lifecycle.json",
+              "accessedAt": "2026-03-01"
+            }
+          ],
+          "provenance": {
+            "observedAt": "2026-03-01",
+            "reviewedAt": "2026-03-02",
+            "reviewer": "example-reviewer",
+            "method": "upstream"
+          }
+        }
+      ],
+      "cle": {
+        "$schema": "https://tc54.org/schemas/cle/cle-1.0.0.schema.json",
+        "identifier": "pkg:generic/example-tool",
+        "updatedAt": "2026-02-28T15:00:00Z",
+        "events": [
+          {
+            "id": 5,
+            "type": "endOfLife",
+            "effective": "2027-06-01T00:00:00Z",
+            "published": "2026-02-28T15:00:00Z",
+            "versions": [
+              {
+                "range": "vers:semver/>=2.0.0|<3.0.0"
+              }
+            ]
+          },
+          {
+            "id": 4,
+            "type": "endOfSupport",
+            "effective": "2027-06-01T00:00:00Z",
+            "published": "2026-02-28T15:00:00Z",
+            "versions": [
+              {
+                "range": "vers:semver/>=2.0.0|<3.0.0"
+              }
+            ],
+            "supportId": "extended"
+          },
+          {
+            "id": 3,
+            "type": "endOfSupport",
+            "effective": "2026-12-01T00:00:00Z",
+            "published": "2026-02-28T15:00:00Z",
+            "versions": [
+              {
+                "range": "vers:semver/>=2.0.0|<3.0.0"
+              }
+            ],
+            "supportId": "standard"
+          },
+          {
+            "id": 2,
+            "type": "endOfSupport",
+            "effective": "2026-01-15T00:00:00Z",
+            "published": "2026-02-28T15:00:00Z",
+            "versions": [
+              {
+                "range": "vers:semver/>=2.0.0|<3.0.0"
+              }
+            ],
+            "supportId": "active"
+          },
+          {
+            "id": 1,
+            "type": "released",
+            "effective": "2025-01-15T00:00:00Z",
+            "published": "2026-02-28T15:00:00Z",
+            "version": "2.0.0"
+          }
+        ],
+        "definitions": {
+          "support": [
+            {
+              "id": "active",
+              "description": "active support",
+              "url": "https://example.org/support"
+            },
+            {
+              "id": "standard",
+              "description": "standard support",
+              "url": "https://example.org/support"
+            },
+            {
+              "id": "extended",
+              "description": "extended support",
+              "url": "https://example.org/support"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "declaration-npm-conversion",
+    "spec": [
+      "ELF-DECLARATION-04",
+      "ELF-DECLARATION-07",
+      "ELF-DECLARATION-08"
+    ],
+    "profiles": [
+      "maintainer-declaration"
+    ],
+    "declaration": {
+      "format": "npm",
+      "document": {
+        "name": "@example/tool",
+        "lifecycle": {
+          "lines": [
+            {
+              "versions": "vers:npm/>=2.0.0|<3.0.0",
+              "endOfSupport": "2026-01-15"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "url": "https://example.org/npm/0123456789abcdef0123456789abcdef01234567/package.json",
+        "ecosystem": "npm",
+        "observedAt": "2026-03-01",
+        "reviewedAt": "2026-03-02",
+        "reviewer": "example-reviewer",
+        "published": "2026-02-28T15:00:00Z"
+      }
+    },
+    "expected": {
+      "status": "valid",
+      "rules": [
+        {
+          "id": "declaration.010e3704454534b5adee",
+          "ecosystem": "npm",
+          "purl": "pkg:npm/%40example/tool",
+          "vers": "vers:npm/>=2.0.0|<3.0.0",
+          "event": "end-of-support",
+          "deadline": "2026-01-15",
+          "title": "pkg:npm/%40example/tool end-of-support",
+          "summary": "Maintainer declaration gives 2026-01-15 as end-of-support for vers:npm/>=2.0.0|<3.0.0.",
+          "severity": "low",
+          "confidence": "confirmed",
+          "sources": [
+            {
+              "title": "Maintainer lifecycle declaration",
+              "url": "https://example.org/npm/0123456789abcdef0123456789abcdef01234567/package.json",
+              "accessedAt": "2026-03-01"
+            }
+          ],
+          "provenance": {
+            "observedAt": "2026-03-01",
+            "reviewedAt": "2026-03-02",
+            "reviewer": "example-reviewer",
+            "method": "upstream"
+          }
+        }
+      ],
+      "cle": {
+        "$schema": "https://tc54.org/schemas/cle/cle-1.0.0.schema.json",
+        "identifier": "pkg:npm/%40example/tool",
+        "updatedAt": "2026-02-28T15:00:00Z",
+        "events": [
+          {
+            "id": 1,
+            "type": "endOfSupport",
+            "effective": "2026-01-15T00:00:00Z",
+            "published": "2026-02-28T15:00:00Z",
+            "versions": [
+              {
+                "range": "vers:npm/>=2.0.0|<3.0.0"
+              }
+            ],
+            "supportId": "standard"
+          }
+        ],
+        "definitions": {
+          "support": [
+            {
+              "id": "standard",
+              "description": "standard support"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "declaration-pypi-conversion",
+    "spec": [
+      "ELF-DECLARATION-04",
+      "ELF-DECLARATION-07",
+      "ELF-DECLARATION-08"
+    ],
+    "profiles": [
+      "maintainer-declaration"
+    ],
+    "declaration": {
+      "format": "pypi",
+      "document": {
+        "project": {
+          "name": "Example_Tool",
+          "version": "2.0.0"
+        },
+        "tool": {
+          "lifecycle": {
+            "policy": "https://example.org/support",
+            "lines": [
+              {
+                "versions": "vers:pypi/>=2.0|<3.0",
+                "endOfLife": {
+                  "date": "2027-06-01",
+                  "planned": true
+                }
+              }
+            ]
+          }
+        }
+      },
+      "evidence": {
+        "url": "https://example.org/pypi/0123456789abcdef0123456789abcdef01234567/pyproject.toml",
+        "ecosystem": "python",
+        "observedAt": "2026-03-01",
+        "reviewedAt": "2026-03-02",
+        "reviewer": "example-reviewer",
+        "published": "2026-02-28T15:00:00Z"
+      }
+    },
+    "expected": {
+      "status": "valid",
+      "rules": [
+        {
+          "id": "declaration.b882c5a693cf04052df0",
+          "ecosystem": "python",
+          "purl": "pkg:pypi/example-tool",
+          "vers": "vers:pypi/>=2.0|<3.0",
+          "event": "scheduled-end-of-life",
+          "deadline": "2027-06-01",
+          "title": "pkg:pypi/example-tool scheduled-end-of-life",
+          "summary": "Maintainer declaration gives 2027-06-01 as scheduled-end-of-life for vers:pypi/>=2.0|<3.0.",
+          "severity": "low",
+          "confidence": "likely",
+          "confidenceNote": "The maintainer marked this date as planned.",
+          "sources": [
+            {
+              "title": "Maintainer lifecycle declaration",
+              "url": "https://example.org/pypi/0123456789abcdef0123456789abcdef01234567/pyproject.toml",
+              "accessedAt": "2026-03-01"
+            }
+          ],
+          "provenance": {
+            "observedAt": "2026-03-01",
+            "reviewedAt": "2026-03-02",
+            "reviewer": "example-reviewer",
+            "method": "upstream"
+          }
+        }
+      ],
+      "cle": {
+        "$schema": "https://tc54.org/schemas/cle/cle-1.0.0.schema.json",
+        "identifier": "pkg:pypi/example-tool",
+        "updatedAt": "2026-02-28T15:00:00Z",
+        "events": [
+          {
+            "id": 1,
+            "type": "endOfLife",
+            "effective": "2027-06-01T00:00:00Z",
+            "published": "2026-02-28T15:00:00Z",
+            "versions": [
+              {
+                "range": "vers:pypi/>=2.0|<3.0"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "declaration-versioned-purl",
+    "spec": [
+      "ELF-DECLARATION-01"
+    ],
+    "profiles": [
+      "maintainer-declaration"
+    ],
+    "declaration": {
+      "format": "standalone",
+      "document": {
+        "$schema": "https://velella.sh/ebb/schemas/lifecycle/1.0/declaration.schema.json",
+        "component": "pkg:npm/%40example/tool@2.0.0",
+        "lines": [
+          {
+            "versions": "vers:npm/>=2.0.0|<3.0.0",
+            "endOfSupport": "2026-01-15"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "status": "invalid",
+      "error": "ELF-DECLARATION-01"
+    }
+  },
+  {
+    "id": "declaration-calendar-day",
+    "spec": [
+      "ELF-DECLARATION-02"
+    ],
+    "profiles": [
+      "maintainer-declaration"
+    ],
+    "declaration": {
+      "format": "standalone",
+      "document": {
+        "$schema": "https://velella.sh/ebb/schemas/lifecycle/1.0/declaration.schema.json",
+        "component": "pkg:npm/%40example/tool",
+        "lines": [
+          {
+            "versions": "vers:npm/>=2.0.0|<3.0.0",
+            "endOfSupport": "2026-02-30"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "status": "invalid",
+      "error": "ELF-DECLARATION-02"
+    }
+  },
+  {
+    "id": "declaration-release-outside-range",
+    "spec": [
+      "ELF-DECLARATION-02"
+    ],
+    "profiles": [
+      "maintainer-declaration"
+    ],
+    "declaration": {
+      "format": "standalone",
+      "document": {
+        "$schema": "https://velella.sh/ebb/schemas/lifecycle/1.0/declaration.schema.json",
+        "component": "pkg:npm/%40example/tool",
+        "lines": [
+          {
+            "versions": "vers:npm/>=2.0.0|<3.0.0",
+            "released": {
+              "version": "3.0.0",
+              "date": "2026-01-01"
+            }
+          }
+        ]
+      }
+    },
+    "expected": {
+      "status": "invalid",
+      "error": "ELF-DECLARATION-02"
+    }
+  },
+  {
+    "id": "declaration-invalid-plan",
+    "spec": [
+      "ELF-DECLARATION-03"
+    ],
+    "profiles": [
+      "maintainer-declaration"
+    ],
+    "declaration": {
+      "format": "standalone",
+      "document": {
+        "$schema": "https://velella.sh/ebb/schemas/lifecycle/1.0/declaration.schema.json",
+        "component": "pkg:npm/%40example/tool",
+        "lines": [
+          {
+            "versions": "vers:npm/>=2.0.0|<3.0.0",
+            "endOfSupport": {
+              "date": "2026-12-01",
+              "planned": false
+            }
+          }
+        ]
+      }
+    },
+    "expected": {
+      "status": "invalid",
+      "error": "ELF-DECLARATION-03"
+    }
+  },
+  {
+    "id": "declaration-file-traversal",
+    "spec": [
+      "ELF-DECLARATION-04"
+    ],
+    "profiles": [
+      "maintainer-declaration"
+    ],
+    "declaration": {
+      "format": "npm",
+      "document": {
+        "name": "@example/tool",
+        "lifecycle": "../lifecycle.json"
+      }
+    },
+    "expected": {
+      "status": "invalid",
+      "error": "ELF-DECLARATION-04"
+    }
+  },
+  {
+    "id": "declaration-equivalent-root-and-reference",
+    "spec": [
+      "ELF-DECLARATION-05"
+    ],
+    "profiles": [
+      "maintainer-declaration"
+    ],
+    "declaration": {
+      "format": "npm",
+      "document": {
+        "name": "@example/tool",
+        "lifecycle": "./lifecycle.json"
+      },
+      "root": {
+        "$schema": "https://velella.sh/ebb/schemas/lifecycle/1.0/declaration.schema.json",
+        "component": "pkg:npm/%40example/tool",
+        "lines": [
+          {
+            "versions": "vers:npm/>=2.0.0|<3.0.0",
+            "endOfSupport": "2026-01-15"
+          }
+        ]
+      },
+      "files": {
+        "lifecycle.json": {
+          "$schema": "https://velella.sh/ebb/schemas/lifecycle/1.0/declaration.schema.json",
+          "component": "pkg:npm/%40example/tool",
+          "lines": [
+            {
+              "versions": "vers:npm/>=2.0.0|<3.0.0",
+              "endOfSupport": "2026-01-15"
+            }
+          ]
+        }
+      }
+    },
+    "expected": {
+      "status": "valid"
+    }
+  },
+  {
+    "id": "declaration-missing-reference",
+    "spec": [
+      "ELF-DECLARATION-05"
+    ],
+    "profiles": [
+      "maintainer-declaration"
+    ],
+    "declaration": {
+      "format": "npm",
+      "document": {
+        "name": "@example/tool",
+        "lifecycle": "./lifecycle.json"
+      }
+    },
+    "expected": {
+      "status": "invalid",
+      "error": "ELF-DECLARATION-05"
+    }
+  },
+  {
+    "id": "declaration-conflicting-root",
+    "spec": [
+      "ELF-DECLARATION-05"
+    ],
+    "profiles": [
+      "maintainer-declaration"
+    ],
+    "declaration": {
+      "format": "npm",
+      "document": {
+        "name": "@example/tool",
+        "lifecycle": {
+          "lines": [
+            {
+              "versions": "vers:npm/>=2.0.0|<3.0.0",
+              "endOfSupport": "2026-01-15"
+            }
+          ]
+        }
+      },
+      "root": {
+        "$schema": "https://velella.sh/ebb/schemas/lifecycle/1.0/declaration.schema.json",
+        "component": "pkg:npm/%40example/tool",
+        "lines": [
+          {
+            "versions": "vers:npm/>=2.0.0|<3.0.0",
+            "endOfSupport": "2026-02-15"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "status": "invalid",
+      "error": "ELF-DECLARATION-05"
+    }
+  },
+  {
+    "id": "declaration-cle-pointer",
+    "spec": [
+      "ELF-DECLARATION-06"
+    ],
+    "profiles": [
+      "maintainer-declaration"
+    ],
+    "declaration": {
+      "format": "standalone",
+      "document": {
+        "$schema": "https://velella.sh/ebb/schemas/lifecycle/1.0/declaration.schema.json",
+        "component": "pkg:npm/%40example/tool",
+        "cle": "https://example.org/cle.json"
+      }
+    },
+    "expected": {
+      "status": "valid",
+      "rules": [],
+      "cle": "https://example.org/cle.json"
+    }
+  },
+  {
+    "id": "declaration-feed-and-lines",
+    "spec": [
+      "ELF-DECLARATION-06"
+    ],
+    "profiles": [
+      "maintainer-declaration"
+    ],
+    "declaration": {
+      "format": "standalone",
+      "document": {
+        "$schema": "https://velella.sh/ebb/schemas/lifecycle/1.0/declaration.schema.json",
+        "component": "pkg:npm/%40example/tool",
+        "lines": [
+          {
+            "versions": "vers:npm/>=2.0.0|<3.0.0",
+            "endOfSupport": "2026-01-15"
+          }
+        ],
+        "cle": "https://example.org/cle.json"
+      }
+    },
+    "expected": {
+      "status": "invalid",
+      "error": "ELF-DECLARATION-06"
+    }
+  },
+  {
+    "id": "declaration-unpinned-source",
+    "spec": [
+      "ELF-DECLARATION-07"
+    ],
+    "profiles": [
+      "maintainer-declaration"
+    ],
+    "declaration": {
+      "format": "npm",
+      "document": {
+        "name": "@example/tool",
+        "lifecycle": {
+          "lines": [
+            {
+              "versions": "vers:npm/>=2.0.0|<3.0.0",
+              "endOfSupport": "2026-01-15"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "url": "https://example.org/main/package.json",
+        "ecosystem": "npm",
+        "observedAt": "2026-03-01",
+        "reviewedAt": "2026-03-02",
+        "reviewer": "example-reviewer",
+        "published": "2026-02-28T15:00:00Z"
+      }
+    },
+    "expected": {
+      "status": "invalid",
+      "error": "ELF-DECLARATION-07"
+    }
+  },
+  {
+    "id": "declaration-conflicting-vendor-evidence",
+    "spec": [
+      "ELF-DECLARATION-07"
+    ],
+    "profiles": [
+      "maintainer-declaration"
+    ],
+    "declaration": {
+      "format": "npm",
+      "document": {
+        "name": "@example/tool",
+        "lifecycle": {
+          "lines": [
+            {
+              "versions": "vers:npm/>=2.0.0|<3.0.0",
+              "endOfSupport": "2026-01-15"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "url": "https://example.org/npm/0123456789abcdef0123456789abcdef01234567/package.json",
+        "ecosystem": "npm",
+        "observedAt": "2026-03-01",
+        "reviewedAt": "2026-03-02",
+        "reviewer": "example-reviewer",
+        "published": "2026-02-28T15:00:00Z"
+      },
+      "vendorRules": [
+        {
+          "purl": "pkg:npm/%40example/tool",
+          "vers": "vers:npm/>=2.0.0|<3.0.0",
+          "event": "end-of-support",
+          "deadline": "2026-02-15"
+        }
+      ]
+    },
+    "expected": {
+      "status": "invalid",
+      "error": "ELF-DECLARATION-07"
+    }
+  },
+  {
+    "id": "declaration-bad-cle-timestamp",
+    "spec": [
+      "ELF-DECLARATION-08"
+    ],
+    "profiles": [
+      "maintainer-declaration"
+    ],
+    "declaration": {
+      "format": "npm",
+      "document": {
+        "name": "@example/tool",
+        "lifecycle": {
+          "lines": [
+            {
+              "versions": "vers:npm/>=2.0.0|<3.0.0",
+              "endOfSupport": "2026-01-15"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "url": "https://example.org/npm/0123456789abcdef0123456789abcdef01234567/package.json",
+        "ecosystem": "npm",
+        "observedAt": "2026-03-01",
+        "reviewedAt": "2026-03-02",
+        "reviewer": "example-reviewer",
+        "published": "2026-02-30T15:00:00Z"
+      }
+    },
+    "expected": {
+      "status": "invalid",
+      "error": "ELF-DECLARATION-08"
+    }
+  },
+  {
+    "id": "declaration-absent",
+    "spec": [
+      "ELF-DECLARATION-05"
+    ],
+    "profiles": [
+      "maintainer-declaration"
+    ],
+    "declaration": {
+      "format": "pypi",
+      "document": {
+        "project": {
+          "name": "example-tool"
+        }
+      }
+    },
+    "expected": {
+      "status": "absent"
+    }
+  }
+]

@@ -379,10 +379,10 @@
       "ecosystem": "database",
       "purl": "pkg:generic/postgresql",
       "vers": "vers:semver/>=14.0.0|<15.0.0",
-      "event": "scheduled-end-of-life",
-      "title": "PostgreSQL 14 reaches the end of its support on 2026-11-12",
-      "summary": "The PostgreSQL Global Development Group lists 14 as supported until its final release on November 12, 2026, after which it receives no further bug or security fixes. A database image tag or managed engine_version on this line will then run unsupported software.",
-      "severity": "low",
+      "event": "end-of-life",
+      "title": "PostgreSQL 14 is end-of-life",
+      "summary": "The PostgreSQL Global Development Group lists 14 as unsupported following its final release on 2026-11-12. The community no longer issues bug or security fixes for this major version.",
+      "severity": "high",
       "replacement": "PostgreSQL 16 or later",
       "replacements": [
         {
@@ -398,14 +398,14 @@
         {
           "title": "PostgreSQL versioning policy",
           "url": "https://www.postgresql.org/support/versioning/",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-02",
           "archiveUrl": "https://web.archive.org/web/20261024000000/https://www.postgresql.org/support/versioning/",
           "archivedAt": "2026-10-24"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-24",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-02",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -459,6 +459,30 @@
             "purpose": "Review the plan and confirm the engine_version change is the only database change, and that it is intended."
           }
         ]
+      }
+    },
+    {
+      "id": "database.postgresql.end-of-life-15",
+      "ecosystem": "database",
+      "purl": "pkg:generic/postgresql",
+      "vers": "vers:semver/>=15.0.0|<16.0.0",
+      "event": "scheduled-end-of-life",
+      "title": "PostgreSQL 15 reaches end of life on 2027-11-11",
+      "summary": "The PostgreSQL Global Development Group lists 2027-11-11 as the final release date for major version 15. Community bug and security fixes end after that release.",
+      "severity": "low",
+      "deadline": "2027-11-11",
+      "sources": [
+        {
+          "title": "PostgreSQL versioning policy",
+          "url": "https://www.postgresql.org/support/versioning/",
+          "accessedAt": "2026-12-02"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-02",
+        "reviewedAt": "2026-12-02",
+        "reviewer": "codex-agent",
+        "method": "manual"
       }
     },
     {
@@ -1825,6 +1849,59 @@
             "purpose": "Confirm each reported DB instance now reports a supported engine version."
           }
         ]
+      }
+    },
+    {
+      "id": "database.aws-rds-postgres.scheduled-end-of-support-15",
+      "ecosystem": "database",
+      "purl": "pkg:generic/aws-rds/postgres",
+      "vers": "vers:intdot/>=15|<16",
+      "event": "scheduled-end-of-life",
+      "title": "RDS for PostgreSQL 15 standard support ends on 2028-02-29",
+      "summary": "AWS lists 2028-02-29 as the end of standard support for the PostgreSQL 15 major engine version. Individual minor releases can lose standard support earlier.",
+      "severity": "low",
+      "deadline": "2028-02-29",
+      "sources": [
+        {
+          "title": "Release calendars for Amazon RDS for PostgreSQL",
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
+          "accessedAt": "2026-12-02"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-02",
+        "reviewedAt": "2026-12-02",
+        "reviewer": "codex-agent",
+        "method": "manual"
+      }
+    },
+    {
+      "id": "database.aws-rds-postgres.end-of-extended-support-15",
+      "ecosystem": "database",
+      "purl": "pkg:generic/aws-rds/postgres",
+      "vers": "vers:intdot/>=15|<16",
+      "event": "end-of-extended-support",
+      "title": "RDS for PostgreSQL 15 Extended Support ends on 2031-02-28",
+      "summary": "AWS schedules paid Extended Support for enrolled PostgreSQL 15 databases from 2028-03-01 through 2031-02-28 at the major engine version level. AWS has yet to designate a PostgreSQL 15 minor release as eligible.",
+      "severity": "low",
+      "deadline": "2031-02-28",
+      "sources": [
+        {
+          "title": "Release calendars for Amazon RDS for PostgreSQL",
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
+          "accessedAt": "2026-12-02"
+        },
+        {
+          "title": "Amazon RDS Extended Support with Amazon RDS",
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html",
+          "accessedAt": "2026-12-02"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-02",
+        "reviewedAt": "2026-12-02",
+        "reviewer": "codex-agent",
+        "method": "manual"
       }
     },
     {

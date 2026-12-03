@@ -26,6 +26,24 @@ The minimum is Go 1.26. The [Go release policy](https://go.dev/doc/devel/release
 go build ./...
 go test ./...
 go vet ./...
+go install golang.org/x/vuln/cmd/govulncheck@v1.10.0
+govulncheck ./...
 ```
+
+The conformance adapter reads newline-delimited vectors from stdin and writes one JSON result per line to stdout. Run the shared suite from the repository root with Node.js and `jq` installed.
+
+```bash
+npm ci
+npm run build --silent
+adapter="$(mktemp -d)/ebb-go-conformance"
+go -C readers/go build -o "$adapter" ./cmd/ebb-conformance
+capabilities=$("$adapter" -capabilities)
+node dist/src/bin.js conformance consumer \
+  --schemes "$(jq -er '.schemes | join(",")' <<<"$capabilities")" \
+  --profiles "$(jq -er '.profiles | join(",")' <<<"$capabilities")" \
+  -- "$adapter"
+```
+
+The adapter handles historical projections and reviewed aliases supplied in the vectors. The Go library evaluates the supplied snapshot.
 
 Go module releases use repository tags of the form `readers/go/vX.Y.Z`, with the module directory before the version. See the [Go modules reference](https://go.dev/ref/mod#vcs-version).

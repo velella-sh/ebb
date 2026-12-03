@@ -1,0 +1,28 @@
+---
+title: Lifecycle Format conformance
+description: Check lifecycle producer documents and run consumer adapters against portable vectors.
+layout: doc
+permalink: /conformance/
+---
+
+Use the test suite to check an implementation against the [Ebb Lifecycle Format](https://velella.sh/ebb/spec/1.0/). Producers can validate one document. Consumers can connect their own adapter and compare its answers with the expected results.
+
+## Check a producer document
+
+```sh
+npm install @velella/ebb
+npx ebb conformance producer node_modules/@velella/ebb/registry/npm.json
+```
+
+Use your own document path to test other outputs. The command checks the lifecycle schema and semantic requirements and reports failures with requirement identifiers and the implicated rule where available. Dates are compared with the current UTC day.
+
+## Run the consumer suite
+
+```sh
+npx ebb conformance consumer --report ./results.json -- \
+  node node_modules/@velella/ebb/conformance/adapters/ebb-js.mjs
+```
+
+Replace `node` and its argument with your adapter command. Append any adapter options after `--`. Use `--schemes npm,maven` or `--profiles ebb.prediction.v1,historical-projection` before `--` to declare supported capabilities. An empty list skips vectors that require a capability in that dimension. The default runs every vector. The command prints a summary, writes a JSON report, and exits nonzero when a vector fails or the command cannot run.
+
+For offline integration outside npm, download the `ebb-conformance` archive from [GitHub Releases](https://github.com/velella-sh/ebb/releases). Its README explains how to pass the same messages to your adapter from any runner. The [adapter protocol](https://github.com/velella-sh/ebb/blob/main/conformance/adapters/README.md) is line-delimited JSON.
