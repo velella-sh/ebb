@@ -27,3 +27,30 @@ Status was checked on 28 November 2026 UTC against the Ebb tasks and linked publ
 | Renovate | [Offer maintainer declarations](https://github.com/velella-sh/ebb/issues/981) | Not sent | — | — | [Package enrichment proposal](https://github.com/renovatebot/renovate/issues/40048) |
 
 The linked purl-spec, Dependency-Track, and Renovate issues were open with four, 32, and 15 reactions respectively at the check date. Those counts belong to the existing upstream topics. When a maintainer sends an Ebb proposal, record its public URL, sent date, current state, and reaction count in this table. Add a shipped integration under Published integrations once its artifact is available.
+
+## Evidence for the purl-spec discussion
+
+The [registry snapshot](https://github.com/velella-sh/ebb/tree/25507d104e311a702e2328de5c688100400fa62a/registry) has 50 rules covering 36 GitHub Action repository identities that could use a `githubactions` type if its final definition covers those artifacts. Four additional rules describe workflow commands such as `set-output` and use generic PURLs. Ebb stores the action identity separately from the affected VERS range. For example, the `actions/checkout` rule stores `pkg:github/actions/checkout` and `vers:semver/<5.0.0` separately.
+
+The same audit found 84 generic identities across 279 rules with no confirmed artifact type.
+
+| Scope | Identities | Rules |
+| --- | ---: | ---: |
+| Project features, APIs and platform settings | 50 | 58 |
+| Upstream products without a confirmed package or repository match | 20 | 184 |
+| Base distributions or build-file features | 8 | 22 |
+| Hosted runner image selectors | 3 | 5 |
+| Repositories of Helm charts | 2 | 2 |
+| Go distribution | 1 | 8 |
+
+Reproduce the two counts from the pinned snapshot after running `npm run build`.
+
+```sh
+ref=25507d104e311a702e2328de5c688100400fa62a
+git show "${ref}:registry/github-actions.json" |
+  jq '[.rules[] | select(.purl | startswith("pkg:github/"))] |
+      {rules: length, identities: (map(.purl) | unique | length)}'
+node dist/tools/purl-audit.js --ref "$ref" --json |
+  jq '.rows | map(select(.class == "no-confirmed-type")) | group_by(.reason) |
+      map({reason: .[0].reason, identities: length, rules: (map(.rules) | add)})'
+```
