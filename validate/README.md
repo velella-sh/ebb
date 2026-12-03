@@ -3,7 +3,7 @@
 Run the [lifecycle validator](https://velella.sh/ebb/validate/) after checking out your project and setting up Node.js 22 or newer.
 
 ```yaml
-- uses: velella-sh/ebb/validate@v0.2.3
+- uses: velella-sh/ebb/validate@v0.2.1
   with:
     path: lifecycle.json
 ```
