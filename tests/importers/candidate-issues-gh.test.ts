@@ -33,6 +33,8 @@ test("listExistingIssues asks gh for every issue and parses the JSON", async () 
     assert.deepEqual(await defaultGitHubRunner.listExistingIssues(), issues);
     const args = (await readFile(argsFile, "utf8")).trim().split("\n");
     assert.deepEqual(args.slice(0, 4), ["issue", "list", "--state", "all"]);
+    const projection = args[args.indexOf("--jq") + 1];
+    assert.match(projection ?? "", /^map\(\.body .*ebb-rule-candidate:/u);
     assert.ok(!args.includes("--repo"));
   });
   await withFakeGh("[]", async (argsFile) => {

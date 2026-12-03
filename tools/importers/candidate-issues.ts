@@ -250,7 +250,19 @@ export interface CandidateIssueRunner {
 
 export const defaultGitHubRunner: CandidateIssueRunner = {
   async listExistingIssues(repo?: string | undefined): Promise<IssueRecord[]> {
-    const args = ["issue", "list", "--state", "all", "--limit", "1000", "--json", "number,title,body,state,labels"];
+    const args = [
+      "issue",
+      "list",
+      "--state",
+      "all",
+      "--limit",
+      "1000",
+      "--json",
+      "number,title,body,state,labels",
+      // Candidate selection only reads the marker. Strip full issue bodies before gh writes its response.
+      "--jq",
+      'map(.body |= ((match("<!--[[:space:]]*ebb-rule-candidate:[[:space:]]*[^[:space:]]+[[:space:]]*-->") | .string) // ""))',
+    ];
     if (repo) {
       args.push("--repo", repo);
     }
