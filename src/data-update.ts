@@ -306,10 +306,12 @@ export function latestDataRelease(
   return best;
 }
 
+const isRuleRegistryPath = (path: string): boolean => !path.endsWith("-shas.json");
+
 function rulesByRegistry(files: Record<string, Record<string, unknown>>): Record<string, number> {
   return Object.fromEntries(
     Object.entries(files)
-      .filter(([path]) => !path.endsWith("-shas.json"))
+      .filter(([path]) => isRuleRegistryPath(path))
       .map(([path, content]) => [
         path.replace(/^registry\//, "").replace(/\.json$/, ""),
         Array.isArray(content.rules) ? content.rules.length : 0,
@@ -499,7 +501,9 @@ async function ruleChanges(
   const rulesBefore = rulesByRegistry(
     Object.fromEntries(
       await Promise.all(
-        Object.keys(files).map(async (path) => [path, (await before.read(path)) as Record<string, unknown>]),
+        Object.keys(files)
+          .filter(isRuleRegistryPath)
+          .map(async (path) => [path, (await before.read(path)) as Record<string, unknown>]),
       ),
     ),
   );

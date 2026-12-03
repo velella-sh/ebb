@@ -4,6 +4,7 @@ import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promis
 import { tmpdir } from "node:os";
 import { join, relative, resolve } from "node:path";
 import { test } from "node:test";
+import { buildDataBundle, serializeDataBundle } from "../../src/data-bundle.js";
 
 const npmCmd = process.platform === "win32" ? "npm.cmd" : "npm";
 
@@ -46,6 +47,14 @@ test("every exported entry point installs and loads cleanly from a packed tarbal
       cwd: appDir,
       stdio: "pipe",
     });
+
+    const snapshot = await buildDataBundle({
+      root: repoRoot,
+      createdAt: "2099-01-01T00:00:00Z",
+      minimumEbbVersion: "0.1.0",
+    });
+    await writeFile(join(appDir, "snapshot.json"), serializeDataBundle(snapshot));
+    await writeFile(join(appDir, "snapshot.json.sigstore.json"), "{}");
 
     const installedDistSrc = join(appDir, "node_modules", "@velella", "ebb", "dist", "src");
     // ./mcp is a public export; ./mcp/* is intentionally blocked (null).
@@ -104,6 +113,16 @@ assert.equal(pkg.default.name, "@velella/ebb");
 const compat = await import("@velella/ebb/compat");
 assert.equal(compat.firstSupporting("pkg:pypi/django", "pkg:generic/python", "3.13").version, "2.0a1");
 assert.equal(compat.supports("pkg:npm/next", "12.0.0", "pkg:generic/nodejs", "16.20.0").row.kind, "declared");
+
+const { updateData } = await import("@velella/ebb/data-update");
+const update = await updateData({
+  from: "snapshot.json",
+  cacheDirectory: "snapshot-cache",
+  verifySignature: () => ({ identity: "packed-test", issuer: "packed-test" }),
+});
+assert.equal(update.status, "updated");
+assert.ok(update.rules.npm.after > 0);
+assert.ok(!Object.hasOwn(update.rules, "github-actions-shas"));
 
 const images = await import("@velella/ebb/image-variants");
 assert.equal(images.baseImageOf("pkg:docker/library/node", "22").purl, "pkg:generic/debian");
