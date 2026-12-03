@@ -48,7 +48,19 @@ jobs:
           trivy plugin list
           npm ci
           npm run build
-          EBB_BIN="node $GITHUB_WORKSPACE/dist/src/bin.js" trivy ebb --help || true
+          trivy_bin=$(command -v trivy)
+          stub="$RUNNER_TEMP/ebb-plugin-smoke-bin"
+          mkdir -p "$stub"
+          cat > "$stub/trivy" <<'EOF'
+          #!/bin/sh
+          set -e
+          test "$*" = "image alpine:3.14 --format json --list-all-pkgs"
+          cat "$GITHUB_WORKSPACE/tests/fixtures/trivy/image-report.json"
+          EOF
+          chmod +x "$stub/trivy"
+          PATH="$stub:$PATH" EBB_BIN="node $GITHUB_WORKSPACE/dist/src/bin.js" \
+            "$trivy_bin" ebb image alpine:3.14 > plugin-result.txt
+          grep -F 'end-of-life' plugin-result.txt
 
       - name: Upload plugin assets to release
         if: github.event_name == 'release'

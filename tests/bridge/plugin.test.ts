@@ -4,6 +4,7 @@ import { chmodSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "nod
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { test } from "node:test";
+import { parse } from "yaml";
 
 const REPO_ROOT = resolve(process.cwd());
 const FIXTURES_DIR = join(REPO_ROOT, "tests", "fixtures", "trivy");
@@ -13,7 +14,12 @@ test("Trivy plugin manifest adheres to recorded plugin format", () => {
   assert.match(manifestContent, /name:\s*"ebb"/);
   assert.match(manifestContent, /version:\s*"0\.2\.1"/);
   assert.match(manifestContent, /usage:\s*"trivy ebb/);
-  assert.match(manifestContent, /bin:\s*ebb\.sh/);
+  const { platforms } = parse(manifestContent) as { platforms: { bin: string; uri: string }[] };
+  assert.equal(platforms.length, 4);
+  for (const { bin, uri } of platforms) {
+    assert.equal(bin, "ebb.sh");
+    assert.equal(uri, "./ebb.sh");
+  }
   assert.match(manifestContent, /os:\s*linux/);
   assert.match(manifestContent, /os:\s*darwin/);
 });
