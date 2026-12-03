@@ -60,7 +60,19 @@ export interface ImportUsageMatcher {
 
 export interface CallUsageMatcher {
   kind: "call";
-  language: "javascript" | "typescript" | "python" | "go" | "rust" | "csharp" | "ruby" | "php" | "swift" | "dart";
+  language:
+    | "javascript"
+    | "typescript"
+    | "python"
+    | "go"
+    | "java"
+    | "kotlin"
+    | "rust"
+    | "csharp"
+    | "ruby"
+    | "php"
+    | "swift"
+    | "dart";
   module: string;
   targets: string[];
 }
@@ -164,6 +176,8 @@ export interface LifecycleFinding {
   summary: string;
   severity: Severity;
   location: { path: string; line?: number };
+  /** Matched version or release line, when the scanner can identify it unambiguously. */
+  version?: string;
   deadline?: string;
   sources: EvidenceSource[];
 }

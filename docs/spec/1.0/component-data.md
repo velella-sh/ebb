@@ -1,0 +1,36 @@
+---
+title: Component data profiles
+description: Optional runtime compatibility, upgrade evidence and image variant data.
+layout: doc
+permalink: /spec/1.0/component-data/
+---
+
+### ELF-COMPONENT-01
+
+Core conformance MAY omit all three component data profiles. A consumer that claims a profile MUST retain its subject, range and source evidence when reporting a result. Compatibility evidence answers a relationship question. Lifecycle rules answer whether an event affects a given version.
+
+## Runtime support
+
+### ELF-COMPONENT-02
+
+A runtime support profile MUST identify both the framework release range and the runtime range covered by each row. In `ebb.compat.v1`, the document carries `schemaVersion` and `rows`, with an optional `$schema`. Each row identifies the versionless framework PURL in `subject`, its VERS range in `subjectVers`, and one or more `requires` entries with `purl` and `vers`. The `kind` is `documented` or `declared`. The `source` has a URL, title and access date. An optional `note` can qualify coverage.
+
+The documented Django row for `vers:pypi/>=5.1.3|<5.2` requires `pkg:generic/python` in `vers:pypi/>=3.10|<3.14` and links the installation FAQ. Documented rows take precedence over package metadata where both cover the same query. [Compatibility table format](https://velella.sh/ebb/formats/compat.v1/) · [Registry example](https://github.com/velella-sh/ebb/blob/main/registry/tables/runtime-support.compat.json)
+
+## Upgrade evidence
+
+### ELF-COMPONENT-03
+
+A build-tool constraint MUST use the same compatibility row shape as runtime support. A removed API MUST use a rule with the affected host PURL and VERS, `event: "removed"`, a matching `usage` object for the API, and upstream evidence. A consumer MUST restrict the API claim to the represented use.
+
+The compatibility format gives an Android Gradle Plugin 8.5 example with a minimum Gradle version of 8.7. The registry currently illustrates removal through `nodejs.symbol.util.isstring`, which records a call to `util.isString` for Node.js versions in `vers:semver/>=23.0.0`. The build-tool table and selected JDK, Go and .NET removals are tracked as dataset coverage work. [Build-tool example](https://velella.sh/ebb/formats/compat.v1/#examples) · [Registry example](https://github.com/velella-sh/ebb/blob/main/registry/nodejs.json) · [Upgrade coverage](https://github.com/velella-sh/ebb/issues/656)
+
+## Image variants
+
+### ELF-COMPONENT-04
+
+An image-variant lookup MUST use the exact `imagePurl` and `tag`. An exact digest lookup additionally requires an entry in `digests` with that digest and its evidence URL. Unresolved or conflicting tags yield unknown coverage.
+
+An `ebb.image-variants.v1` document has `schemaVersion`, `rows` and an optional `snapshot` recording the upstream commit, access date and library file hashes. Each row has `imagePurl`, `tag`, `sharedTags`, `architectures`, `baseOs` (`family`, `version`, `codename` and `purl`), and `source` (`repository`, `commit` and `path`). The related `ebb.codenames.v1` table associates a `family` and `codename` with its `version` and source.
+
+The registry row for `pkg:docker/library/node` and tag `22` identifies Debian 12 (`bookworm`) at the recorded Docker Official Images commit. Its `baseOs.purl` and `baseOs.version` can be used to look up relevant lifecycle rules. [Image variants and codenames formats](https://velella.sh/ebb/formats/image-variants-v1/) · [Registry example](https://github.com/velella-sh/ebb/blob/main/registry/tables/image-variants.json)

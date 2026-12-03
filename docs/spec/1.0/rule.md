@@ -5,7 +5,7 @@ layout: doc
 permalink: /spec/1.0/rule/
 ---
 
-The [rule v2 JSON Schema](https://github.com/velella-sh/ebb/blob/main/schemas/rule.v2.schema.json) defines the standalone rule shape. The [registry v2 schema](https://github.com/velella-sh/ebb/blob/main/schemas/registry.v2.schema.json) carries rules in a registry. These wire versions are independent of the draft's specification version.
+The [rule v2 JSON Schema](https://github.com/velella-sh/ebb/blob/main/schemas/rule.v2.schema.json) defines the standalone rule shape. The [registry v2 schema](https://github.com/velella-sh/ebb/blob/main/schemas/registry.v2.schema.json) carries rules in a registry. These wire versions are independent of the specification version. Prediction records live in a separate optional profile and leave the rule unchanged. [Prediction profile](https://velella.sh/ebb/spec/1.0/predictions/)
 
 ### ELF-RULE-01
 
@@ -114,6 +114,6 @@ This migration object shows the first step and verification entry on `npm.packag
 }
 ```
 
-## Current validation and pending work
+## Validation and coverage
 
-Every rule in the checked repository snapshot validates against the standalone schema. The runtime additionally validates actual calendar dates, canonical PURL and VERS semantics, review ordering, scheduled severity and conditional fields. JSON Schema validation alone establishes shape. This chapter describes the current contract. The [successor coverage epic](https://github.com/velella-sh/ebb/issues/657) and [draft prediction profile](https://velella.sh/ebb/spec/1.0/predictions/) track the open scope of the [rule chapter issue](https://github.com/velella-sh/ebb/issues/877).
+The conformance check validates every checked-in rule against the standalone schema. The runtime additionally validates actual calendar dates, canonical PURL and VERS semantics, and review ordering. The schema describes object shape and its declared conditions. Follow-up schema alignment belongs to the standalone format schema work. Coverage of structured replacements and runtime needs belongs to the successor work. [Registry schema validation](https://github.com/velella-sh/ebb/issues/915) · [Successor coverage](https://github.com/velella-sh/ebb/issues/657)

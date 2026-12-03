@@ -25,5 +25,6 @@ export function repository(t: TestContext) {
   git("init", "-qb", "main");
   git("config", "user.name", "Ebb schema fixture");
   git("config", "user.email", "schema-fixture@example.invalid");
+  write("schemas/deprecations.json", { entries: [], frozen: [] });
   return { path, git, write, tag };
 }

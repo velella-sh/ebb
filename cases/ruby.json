@@ -88,7 +88,27 @@
     {
       "purl": "pkg:gem/rails",
       "version": "8.0.0",
-      "rules": ["ruby.gem.rails-8.0.scheduled-end-of-life"]
+      "rules": ["ruby.gem.rails-8.0.scheduled-end-of-life", "ruby.gem.rails-8.0.end-of-active-support"]
+    },
+    {
+      "purl": "pkg:gem/rails",
+      "version": "8.0.5.2",
+      "rules": ["ruby.gem.rails-8.0.scheduled-end-of-life", "ruby.gem.rails-8.0.end-of-active-support"]
+    },
+    {
+      "purl": "pkg:gem/rails",
+      "version": "8.1.0",
+      "rules": ["ruby.gem.rails-8.1.end-of-active-support", "ruby.gem.rails-8.1.scheduled-end-of-life"]
+    },
+    {
+      "purl": "pkg:gem/rails",
+      "version": "8.1.4.1",
+      "rules": ["ruby.gem.rails-8.1.end-of-active-support", "ruby.gem.rails-8.1.scheduled-end-of-life"]
+    },
+    {
+      "purl": "pkg:gem/rails",
+      "version": "8.2.0",
+      "rules": []
     }
   ]
 }

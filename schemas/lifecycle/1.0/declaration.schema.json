@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://velella.sh/ebb/schemas/lifecycle/1.0/declaration.schema.json",
+  "title": "Ebb Lifecycle Format maintainer declaration",
+  "description": "ELF-DECLARATION-01. The standalone maintainer declaration.",
+  "type": "object",
+  "required": ["$schema", "component"],
+  "properties": {
+    "$schema": {
+      "const": "https://velella.sh/ebb/schemas/lifecycle/1.0/declaration.schema.json",
+      "description": "ELF-DECLARATION-01. The canonical declaration schema ID."
+    },
+    "component": {
+      "type": "string",
+      "pattern": "^pkg:[^@?#\\s]+$",
+      "description": "ELF-DECLARATION-01. The component's canonical, unversioned PURL."
+    }
+  },
+  "$ref": "#/$defs/content",
+  "unevaluatedProperties": false,
+  "$defs": {
+    "embedded": {
+      "description": "ELF-DECLARATION-04. The manifest form derives its component and schema.",
+      "type": "object",
+      "$ref": "#/$defs/content",
+      "unevaluatedProperties": false
+    },
+    "content": {
+      "type": "object",
+      "properties": {
+        "policy": {
+          "$ref": "#/$defs/https",
+          "description": "ELF-DECLARATION-01. The maintainer's support policy."
+        },
+        "contact": {
+          "type": "string",
+          "minLength": 1,
+          "description": "ELF-DECLARATION-01. A public contact, such as a URL or role address."
+        },
+        "cle": {
+          "$ref": "#/$defs/https",
+          "description": "ELF-DECLARATION-06. The maintainer's existing CLE document or index."
+        },
+        "lines": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/line" },
+          "description": "ELF-DECLARATION-02. Version lines with their dated lifecycle milestones."
+        }
+      },
+      "oneOf": [{ "required": ["lines"] }, { "required": ["cle"] }]
+    },
+    "https": { "type": "string", "pattern": "^https://[^\\s]+$" },
+    "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "milestone": {
+      "description": "ELF-DECLARATION-03. A dated boundary, optionally marked as a plan.",
+      "oneOf": [
+        { "$ref": "#/$defs/date" },
+        {
+          "type": "object",
+          "required": ["date", "planned"],
+          "properties": {
+            "date": { "$ref": "#/$defs/date", "description": "ELF-DECLARATION-03. The planned UTC day." },
+            "planned": { "const": true, "description": "ELF-DECLARATION-03. A changeable maintainer plan." }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "line": {
+      "type": "object",
+      "required": ["versions"],
+      "additionalProperties": false,
+      "minProperties": 2,
+      "properties": {
+        "versions": {
+          "type": "string",
+          "pattern": "^vers:[a-z0-9.+-]+/[^\\s]+$",
+          "description": "ELF-DECLARATION-02. A canonical VERS range."
+        },
+        "released": {
+          "type": "object",
+          "required": ["version", "date"],
+          "additionalProperties": false,
+          "description": "ELF-DECLARATION-02. One documented release within the range.",
+          "properties": {
+            "version": { "type": "string", "minLength": 1, "description": "ELF-DECLARATION-02. The exact released version." },
+            "date": { "$ref": "#/$defs/date", "description": "ELF-DECLARATION-02. The UTC release day." }
+          }
+        },
+        "endOfActiveSupport": { "$ref": "#/$defs/milestone", "description": "ELF-DECLARATION-02. The end of active support." },
+        "endOfSupport": { "$ref": "#/$defs/milestone", "description": "ELF-DECLARATION-02. The end of standard support." },
+        "endOfExtendedSupport": { "$ref": "#/$defs/milestone", "description": "ELF-DECLARATION-02. The end of a separate extended support program." },
+        "endOfLife": { "$ref": "#/$defs/milestone", "description": "ELF-DECLARATION-02. The terminal boundary, including the end of distribution." }
+      }
+    }
+  }
+}

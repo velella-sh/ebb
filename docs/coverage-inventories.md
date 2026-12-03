@@ -9,12 +9,12 @@ Evidence checked on **2026-11-28 UTC**. Coverage counts compare [checkout 50a805
 
 ## Databases
 
-Prioritize the established PostgreSQL engine and provider identities so that a community retirement cannot accidentally be applied to customer workloads on a managed service. Dates below retain the vendor's stated phase and precision.
+Prioritize the established PostgreSQL engine and provider identities so that a community retirement cannot accidentally be applied to customer workloads on a managed service. Dates below retain the vendor's stated phase and precision. Provider evidence was rechecked on 2026-12-02. The rule counts in this table describe the dated snapshots above.
 
 | Product, provider or edition | Ebb identity | Rules | Verified evidence and remaining gaps |
 | --- | --- | ---: | --- |
-| PostgreSQL Community | `pkg:generic/postgresql` | 5 / 5 | Majors 10–14 have rows. The community lists 14 as unsupported after its final release on 2026-11-12, and the cutoff for 15 as 2027-11-11. The 14 row still says scheduled, and 15 has no row. [PostgreSQL versioning policy](https://www.postgresql.org/support/versioning/) |
-| Amazon RDS for PostgreSQL | `pkg:generic/aws-rds/postgres` | 6 / 6 | Existing coverage spans 9.6 and 10–14. RDS 15 standard support ends 2028-02-29. Its paid Extended Support tier ends 2031-02-28. Both provider boundaries are separate gaps. [RDS release calendar](https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html) |
+| PostgreSQL Community | `pkg:generic/postgresql` | 5 / 5 | Majors 10–14 have rows. The community lists 14 as unsupported after its final release on 2026-11-12, and the cutoff for 15 as 2027-11-11. In the snapshots, the 14 row was still scheduled and 15 had no row. [PostgreSQL versioning policy](https://www.postgresql.org/support/versioning/) |
+| Amazon RDS for PostgreSQL | `pkg:generic/aws-rds/postgres` | 6 / 6 | The snapshots cover 9.6 and 10–14. The registry now records the RDS 15 major-line standard cutoff on **2028-02-29** and the paid Extended Support cutoff on **2031-02-28** for enrolled databases. Individual minor releases can leave standard support earlier. AWS had yet to designate an eligible 15.x minor at review. [RDS release calendar](https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html) · [Extended Support version policy](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support-versions.html) |
 | Amazon Aurora PostgreSQL | `pkg:generic/aws-aurora/postgresql` | 4 / 4 | Existing rows span 11–14. The Aurora 15 calendar gives a major-line standard boundary of 2028-02-29 and an Extended Support end of 2031-02-28. It also records individual minor cutoffs and currently names 15.10 for the extended tier. An Aurora rule needs its own major or minor scope. [Aurora PostgreSQL release calendar](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html) |
 | Azure Database for PostgreSQL Flexible Server | `pkg:generic/azure-database-postgresql` | 1 / 1 | The existing row covers the 11–13 standard-support boundary. Azure lists 2027-01-31 for version 14 standard support. Extended Support has its own terms and needs a separate entry. [Azure Flexible Server version policy](https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/concepts-version-policy#support-policy) |
 | Google Cloud SQL for PostgreSQL | `pkg:generic/google-cloud-sql-postgresql` | 2 / 2 | Existing rows cover transitions for 9.6–13. The provider lists 2027-02-01 as the Extended Support start for 14 and 2030-02-01 separately as its deprecation date. Both 14 boundaries are gaps. [Cloud SQL version policies](https://docs.cloud.google.com/sql/docs/postgres/db-versions) |
@@ -23,35 +23,75 @@ Prioritize the established PostgreSQL engine and provider identities so that a c
 
 ### First database batch
 
-Two community PostgreSQL rows fit [the first database rule batch](https://github.com/velella-sh/ebb/issues/1030) without adding a provider or edition identifier.
+[The first database rule batch](https://github.com/velella-sh/ebb/issues/1030) brings the community identity to six rules in the registry, up from five in the dated snapshots.
 
 | Candidate rule ID | Affected scope | Source boundary | Positive / negative case versions |
 | --- | --- | --- | --- |
-| `database.postgresql.end-of-life-14` (existing ID) | `vers:semver/>=14.0.0\|<15.0.0` | Community end of life on **2026-11-12**. Review promotion from scheduled to realized. [PostgreSQL policy](https://www.postgresql.org/support/versioning/) | `14.25` / `15.20` |
-| `database.postgresql.end-of-life-15` (proposed ID) | `vers:semver/>=15.0.0\|<16.0.0` | Scheduled community end of life on **2027-11-11**. [PostgreSQL policy](https://www.postgresql.org/support/versioning/) | `15.20` / `16.16` |
+| `database.postgresql.end-of-life-14` (existing ID) | `vers:semver/>=14.0.0\|<15.0.0` | Community end of life on **2026-11-12**. The registry now marks it as realized. [PostgreSQL policy](https://www.postgresql.org/support/versioning/) | `14.25` / `15.20` |
+| `database.postgresql.end-of-life-15` (new ID) | `vers:semver/>=15.0.0\|<16.0.0` | Scheduled community end of life on **2027-11-11**. [PostgreSQL policy](https://www.postgresql.org/support/versioning/) | `15.20` / `16.16` |
 
-Provider transitions remain a separate batch. Check how a future standard-support boundary with continuing paid coverage is represented before adding one.
+For PostgreSQL 14, the community rule records end of life on **2026-11-12**. The separate RDS rule for the same major records the scheduled end of AWS standard support on **2027-02-28**. AWS also offers paid Extended Support through **2030-02-28**. [PostgreSQL versioning policy](https://www.postgresql.org/support/versioning/) · [RDS release calendar](https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html)
 
 ## OS distributions
 
-Use the established host identities and `semver` normalization in the existing `container` registry for the first batch. The registry already distinguishes host PURLs from image PURLs such as `pkg:docker/library/alpine`. Keeping new host rows next to those existing rules avoids a separate registry and a migration of stable IDs. Revisit the file decision if future OS coverage needs architecture, repository or subscription qualifiers the current host identities cannot express.
+The first OS batch uses existing host PURLs and `semver` normalization in the `container` registry. Host IDs and Docker image IDs have separate rules. The counts below are exact host PURL counts in the first-batch candidate and in the signed 2026.11.11 baseline, respectively. Vendor evidence was checked on **2026-12-02**.
 
-| Distribution and scope | Existing host identity | Rules | Verified evidence and remaining gaps |
+| Distribution and scope | Host identity | Candidate / signed | Coverage result and remaining policy gaps |
 | --- | --- | ---: | --- |
-| Alpine release branches | `pkg:generic/alpine` | 1 / 1 | The host rule covers 3.20 and older. The 3.21 branch's standard `main` support ended **2026-11-01**. Alpine documents a distinct, generally shorter `community` window and possible fixes on request. An existing Docker image row for 3.21 covers a separate identity. [Alpine release branches](https://alpinelinux.org/releases/) |
-| Debian 12 bookworm | `pkg:generic/debian` | 3 / 1 | Existing host entries concern Debian 11 and older. Debian records full support through **2026-07-11** and LTS through **2028-06-30**, with a smaller set of supported architectures during LTS. The first boundary is suitable for the host file. Architecture and package scope needs to be captured before generalizing the LTS endpoint. [Debian 12 release information](https://www.debian.org/releases/bookworm/) |
-| Amazon Linux 2023 | `pkg:generic/amzn` | 1 / 1 | The existing host row concerns Amazon Linux 2 and earlier. AWS lists **2027-06-30** as the end of AL2023 standard support and **2029-06-30** as the end of maintenance. Verify how AL2023's calendar-version strings map to the shared identity and VERS range before adding its two phases. [Amazon Linux 2023 release cadence](https://docs.aws.amazon.com/linux/al2023/ug/release-cadence.html) |
-| Ubuntu 22.04 LTS host | `pkg:generic/ubuntu` | 3 / 1 | Existing host data has older-line endpoints and newer checkout extended-support rows. Canonical lists standard security maintenance through **May 2027**, expanded security maintenance through **May 2032**, and the Legacy add-on through **May 2037**. These are month-level values under distinct tiers. Check entitlement and date encoding before proposing a standard host boundary. [Canonical release cycle](https://ubuntu.com/about/release-cycle) |
-| Red Hat Enterprise Linux | `pkg:generic/rhel` | 2 / 1 | Existing host rows cover RHEL 7 and earlier and a checkout 7.x extended-support record. The provider describes an Extended Life Cycle Program for the last minor releases starting with RHEL 8.10 on **2029-06-01**. Purchase, minor-release and maintenance scope must remain separate. [Red Hat lifecycle policy](https://access.redhat.com/support/policy/updates/errata) |
+| Alpine release branches | `pkg:generic/alpine` | 2 / 1 | The batch records the **2026-11-01** end of standard `main` support for 3.21, alongside the existing row for 3.20 and older. The separate `community` support window and fixes on request need repository-level scope. [Alpine release branches](https://alpinelinux.org/releases/) |
+| Debian 12 Bookworm | `pkg:generic/debian` | 5 / 1 | The batch records **2026-07-11** as the last day of full support. The existing Bookworm rule records the **2028-06-30** LTS cutoff for i386, amd64, armhf, arm64, and ppc64el. Architecture and package scope need to be modeled before broadening that cutoff. The commercial ELTS tier also has its own eligibility. [Debian Releases](https://www.debian.org/releases/), [Bookworm support handover](https://www.debian.org/News/2026/20260712), [Debian Extended LTS](https://wiki.debian.org/LTS/Extended) |
+| Amazon Linux 2023 | `pkg:generic/amzn` | 1 / 1 | The snapshots cover Amazon Linux 2 and older. The registry now records the AL2023 standard support cutoff on **2027-06-30** and maintenance cutoff on **2029-06-30**. During maintenance AWS provides security updates and critical bug fixes. Both rules match `2023` and the published version `2023.12.20261119`. [Amazon Linux 2023 release cadence](https://docs.aws.amazon.com/linux/al2023/ug/release-cadence.html), [version release notes](https://docs.aws.amazon.com/linux/al2023/release-notes/relnotes-2023.12.20261119.html) |
+| Ubuntu 22.04 LTS host | `pkg:generic/ubuntu` | 3 / 1 | The host registry records older standard endpoints and Ubuntu Pro Legacy endpoints for 20.04 and 22.04. Canonical lists 22.04 standard security maintenance through **May 2027**, expanded security maintenance through **May 2032**, and Legacy coverage through **May 2037**. The first two 22.04 phases need separate month-precision entries with the correct entitlement. [Ubuntu release cycle](https://ubuntu.com/about/release-cycle) |
+| Red Hat Enterprise Linux | `pkg:generic/rhel` | 2 / 1 | The host registry records RHEL 7 and earlier and a separate 7.x extended-support event. Red Hat's Extended Life Cycle Premium begins for RHEL 8.10 on **2029-06-01**. Its subscription and minor-release scope remain a gap. [Red Hat lifecycle policy](https://access.redhat.com/support/policy/updates/errata) |
 
 ### First OS batch
 
-The first two host rows for [the OS rule batch](https://github.com/velella-sh/ebb/issues/1035) can use day-precision sources and the current identifiers.
-
-| Proposed rule ID | Affected scope | Source boundary | Positive / negative case versions |
+| Rule ID | Affected scope | Source boundary | Matching / nonmatching case versions |
 | --- | --- | --- | --- |
-| `container.host-alpine.end-of-support-3.21` | `vers:semver/>=3.21.0\|<3.22.0` | Alpine 3.21 `main` branch support ended **2026-11-01**. [Alpine release branches](https://alpinelinux.org/releases/) | `3.21.10` / `3.22.0` |
-| `container.host-debian.end-of-active-support-12` | `vers:semver/>=12.0.0\|<13.0.0` | Full support ended **2026-07-11**. Keep the 2028 limited LTS boundary separate. [Debian 12 release information](https://www.debian.org/releases/bookworm/) | `12.15` / `13.0` |
+| `container.host-alpine.end-of-support-3.21` | `vers:semver/>=3.21.0\|<3.22.0` | Alpine 3.21 `main` support ended **2026-11-01**. [Alpine release branches](https://alpinelinux.org/releases/) | `3.21.10` / `3.22.0` |
+| `container.host-debian.end-of-active-support-12` | `vers:semver/>=12.0.0\|<13.0.0` | The last day of full support was **2026-07-11**. Limited LTS continues through **2028-06-30**. [Debian 12.15 announcement](https://www.debian.org/News/2026/2026071102), [release index](https://www.debian.org/releases/) | `12.15` / `13.0.0` |
+
+The candidate checks use the installed npm tarball and generated static API. The [release verification issue](https://github.com/velella-sh/ebb/issues/1023) tracks verification after publication.
+
+
+## Frameworks
+
+Reviewed **2026-12-02 UTC** against the [documented runtime support table](https://velella.sh/ebb/api/v1/compat/runtime-support.json) published for [#831](https://github.com/velella-sh/ebb/issues/831). The ranks prioritize exact, uncovered support boundaries for widely used frameworks already in that table. Compatibility rows record which runtime versions a framework release works with. Lifecycle rules record when the framework team ends a support phase.
+
+| Rank | Framework identity and runtime coverage | Lifecycle coverage and remaining gaps |
+| --- | --- | --- |
+| 1 | `pkg:composer/laravel/framework` · documented PHP requirements for 10–13 · [Packagist](https://packagist.org/packages/laravel/framework) | Laravel 10 and 11 already have end-of-support rules. This batch adds the day-precision 12 bug-fix and 12–13 security boundaries in the [Laravel support policy](https://laravel.com/docs/13.x/releases#support-policy). The 13 bug-fix endpoint is published only as Q3 2027. |
+| 2 | `pkg:npm/%40angular/core` · documented Node.js ranges for 15–22 | Rules cover 19 and earlier and carry scheduled dates for 20–22. The [Angular schedule](https://angular.dev/reference/releases#actively-supported-versions) publishes future 21 and 22 LTS dates by month. It lists a day for 20's LTS end while still displaying LTS status, so review the phase when the project updates the status. |
+| 3 | `pkg:pypi/django` · documented Python ranges for 4.2 and 5.0–6.1 | Rules cover ended releases through 5.1 and the 6.0 mainstream endpoint. The [Django schedule](https://www.djangoproject.com/download/#supported-versions) publishes the 5.2 mainstream endpoint and the extended 5.2 and 6.0 endpoints at month precision. [#1129](https://github.com/velella-sh/ebb/issues/1129) tracks the 5.2 mainstream rule. |
+| 4 | `pkg:gem/rails` · documented Ruby ranges for 7.0–8.1 | Rails 7.2 has an end-of-life rule, and 8.0 has a scheduled rule citing the [Rails support announcement](https://rubyonrails.org/2025/10/29/new-rails-releases-and-end-of-support-announcement). [#1137](https://github.com/velella-sh/ebb/issues/1137) tracks the 8.0 and 8.1 phase changes, including the 8.0 security cutoff reaffirmed in the [November 2026 release notice](https://rubyonrails.org/2026/11/4/Rails-8.0.5.2-and-8.1.4.1-have-been-released). |
+| 5 | `pkg:composer/symfony/symfony` · documented PHP requirements for 6.4 and 7.0–8.2 | No bundle-wide Symfony lifecycle rules. Symfony 7.3's [end of support](https://symfony.com/releases/7.3) and Symfony 7.4's [bug-fix and security cutoffs](https://symfony.com/releases/7.4) are published by month. |
+
+### First framework batch
+
+The lifecycle API matches the published `laravel/framework` 12.0.0 against the end of bug-fix support on 2026-08-13 and the announced end of security fixes on 2027-02-24. Version 13.0.0 falls outside 12.x and has its own security endpoint of 2028-03-17. Version 11.0.0 retains its original 2026-03-12 endpoint. The [compatibility table](https://velella.sh/ebb/api/v1/compat/runtime-support.json) independently describes PHP 8.2–8.5 for Laravel 12 and PHP 8.3–8.5 for 13.
+
+The [Laravel API document](https://velella.sh/ebb/api/v1/composer/laravel/framework.json) includes the reviewed ranges after Pages deploys. Installed package checks use a tarball from this checkout ahead of a public npm release.
+
+## Official base images
+
+Reviewed **2026-12-02 UTC** against the [pinned Docker Official Images library](https://github.com/docker-library/official-images/tree/c788a3606c4d0231711ae26d9e6de137e60d1002/library). The snapshot contains 870 verified tag and public OS release mappings across ten images. The table covers all 19 library entries tracked in that snapshot. Each image name below has the identity `pkg:docker/library/<name>`. Apply the distribution's lifecycle rules to the `pkg:generic/<distribution>` returned by `baseImageOf`, independently of the application's own support policy.
+
+| Official images | Recorded base releases | Lifecycle coverage and remaining gaps |
+| --- | --- | --- |
+| `alpine` (10 tags) | Alpine 3.21–3.24 | The host rule records the end of 3.21 main support. This batch adds the next main support cutoffs from the [Alpine release branches](https://alpinelinux.org/releases/). Alpine's community repository follows a separate support window. |
+| `debian` (11 tags) | Debian 12, 13, 14 | Bookworm has full support and LTS boundaries. Trixie has [announced full support and LTS boundaries](https://www.debian.org/releases/trixie/) with architecture scope to review. Forky appears in the lineage but the [Debian release index](https://www.debian.org/releases/) lists no release or support-end date. |
+| `drupal` (370), `golang` (42), `node` (142), `postgres` (66), `python` (114), `ruby` (99) | Alpine 3.23–3.24 and Debian 12–13 | These tags use the same release rules and gaps as `alpine` and `debian`. For example, `node:22-alpine3.23` resolves to Alpine 3.23 and `node:22` resolves to Debian 12. |
+| `mariadb` (2) | Ubuntu 24.04 | `10.11-noble` resolves to Ubuntu 24.04. Canonical describes standard and subscription maintenance separately and publishes standard dates by month on its [release cycle](https://ubuntu.com/about/release-cycle). There is no matching 24.04 host rule in this batch. |
+| `ubuntu` (14) | Ubuntu 22.04, 24.04, 26.04, 26.10 | The 22.04 host row covers a subscription tier. Standard coverage and the tiers of newer LTS lines remain gaps. Canonical's [26.04 notes](https://documentation.ubuntu.com/release-notes/26.04/) and [26.10 notes](https://documentation.ubuntu.com/release-notes/26.10/) give April 2031 and July 2027 at month precision. |
+| `caddy`, `traefik` | Unresolved | The pinned files name Alpine without its release line. Windows variants are outside the table's supported distributions. |
+| `clickhouse`, `couchbase`, `couchdb`, `mysql`, `zookeeper` | Unresolved | The pinned library paths give application releases without a reviewed base distribution release. |
+| `phpmyadmin`, `redis` | Unresolved | The pinned paths give build profiles or distribution names without a reviewed base release. |
+
+### First official base-image batch
+
+Use the [pinned Alpine manifest](https://github.com/docker-library/official-images/blob/c788a3606c4d0231711ae26d9e6de137e60d1002/library/alpine) to resolve `alpine:3.22` and `alpine:3.22.8` to `pkg:generic/alpine` 3.22. `node:22-alpine3.23` resolves to 3.23 and `node:22-alpine3.24` resolves to 3.24. The rules record the main repository deadlines of 2027-05-01, 2027-11-01, and 2028-06-01 respectively. `node:22` remains on Debian 12, and an unrecorded tag has no lineage result.
+
+The packed reader and static API use the same identities, versions and source dates. The [image variants API](https://velella.sh/ebb/api/v1/image-variants.json) supplies the lineage, and the [Alpine API](https://velella.sh/ebb/api/v1/generic/alpine.json) supplies the corresponding ranges. The public API reflects the rules after Pages deploys. The npm package picks them up in a subsequent package release.
 
 ## PyPI packages
 
@@ -60,18 +100,18 @@ The [30-day download snapshot](https://raw.githubusercontent.com/hugovk/top-pypi
 | Download rank | Package identity | Rules | Primary evidence and review gap |
 | ---: | --- | ---: | --- |
 | 1 | `pkg:pypi/boto3` | 0 / 0 | AWS lists Boto3 1.x as generally available. Python runtime compatibility and SDK lifecycle are separate. A retirement boundary for the Boto3 line was not identified in the matrix. [AWS SDK lifecycle matrix](https://docs.aws.amazon.com/sdkref/latest/guide/version-support-matrix.html) |
-| 6 | `pkg:pypi/urllib3` | 0 / 0 | Maintainers say the 1.26.x stream is no longer maintained and give no cutoff day. This supports an undated support-end row with a range specific to that stream. [urllib3 migration guide](https://urllib3.readthedocs.io/en/stable/v2-migration-guide.html#sunsetting-urllib3-1-26-x) |
+| 6 | `pkg:pypi/urllib3` | 1 / 1 | The first batch records the undated end of support for 1.26.x. The maintainers' notice covers that series. [urllib3 migration guide](https://urllib3.readthedocs.io/en/stable/v2-migration-guide.html#sunsetting-urllib3-1-26-x) |
 | 8 | `pkg:pypi/requests` | 0 / 0 | The project's policy describes major, minor and hotfix releases. A version-line retirement cutoff requires additional evidence. [Requests release process](https://requests.readthedocs.io/en/latest/community/release-process/) |
-| 18 | `pkg:pypi/pydantic` | 0 / 0 | V1 active development has ended. Critical and security fixes continue until V3 under the maintainer policy. The remaining phase has a release trigger and no calendar day in the checked policy. [Pydantic version policy](https://pydantic.dev/docs/validation/latest/get-started/version-policy/#pydantic-v1) |
+| 18 | `pkg:pypi/pydantic` | 0 / 0 | V1 active development has ended, with no transition day published for an end-of-active-support rule. Critical and security fixes continue until V3 under the maintainer policy. This is a release trigger without a dated end of support. [Pydantic version policy](https://pydantic.dev/docs/validation/latest/get-started/version-policy/#pydantic-v1) |
 | 21 | `pkg:pypi/numpy` | 0 / 0 | NEP 29 documents downstream Python and NumPy compatibility and points to SPEC 0. A maintainer retirement boundary for a particular NumPy distribution line needs separate evidence. [NumPy NEP 29](https://numpy.org/neps/nep-0029-deprecation_policy.html) |
 | 22 | `pkg:pypi/botocore` | 0 / 0 | AWS lists Botocore 1.x as generally available separately from Boto3. A Python-version compatibility cutoff is a different event. [AWS SDK lifecycle matrix](https://docs.aws.amazon.com/sdkref/latest/guide/version-support-matrix.html) |
-| 466 | `pkg:pypi/django` | 20 / 20 | Existing rows record end of life for series through 5.1. The project records the mainstream support end for 6.0 on **2026-08-04** and its extended end at month precision, **April 2027**. Only the exact mainstream date enters the first batch. [Django support schedule](https://www.djangoproject.com/download/#supported-versions) |
+| 466 | `pkg:pypi/django` | 21 / 21 | The registry covers end of life through 5.1 and the end of 6.0 mainstream support on **2026-08-04**. The project gives its 6.0 extended end at month precision, **April 2027**. The mainstream transition for 5.2 LTS is tracked separately in [#1129](https://github.com/velella-sh/ebb/issues/1129). [Django support schedule](https://www.djangoproject.com/download/#supported-versions) |
 
 ### First PyPI batch
 
-Two independent rows fit [the first PyPI rule batch](https://github.com/velella-sh/ebb/issues/1037). Use an absent deadline for the undated event.
+The [first PyPI rule batch](https://github.com/velella-sh/ebb/issues/1037) covers one undated support end and one dated transition to extended support. The packed Node and browser entry points and the generated static API were checked with the versions below.
 
-| Proposed rule ID | Affected scope | Source boundary | Published positive / negative examples |
+| Rule ID | Affected scope | Source boundary | Published matching / nonmatching examples |
 | --- | --- | --- | --- |
 | `python.package.urllib3.end-of-support-1.26` | `vers:pypi/>=1.26\|<1.27.dev0` | End of support for 1.26.x, **day unspecified**. [Maintainer notice](https://urllib3.readthedocs.io/en/stable/v2-migration-guide.html#sunsetting-urllib3-1-26-x) | [1.26.20](https://pypi.org/project/urllib3/1.26.20/) / [2.0.7](https://pypi.org/project/urllib3/2.0.7/) |
 | `python.package.django.end-of-active-support-6.0` | `vers:pypi/>=6.0\|<6.1.dev0` | End of mainstream support on **2026-08-04**. [Django support schedule](https://www.djangoproject.com/download/#supported-versions) | [6.0.10](https://pypi.org/project/Django/6.0.10/) / [6.1.3](https://pypi.org/project/Django/6.1.3/) |
@@ -93,7 +133,9 @@ Evidence and popularity checked on **2026-11-28 UTC**. The Maven and NuGet table
 
 ### First Maven batch
 
-In [#1032](https://github.com/velella-sh/ebb/issues/1032), review one proposed rule, `java.maven.log4j.end-of-life-1x`, for `pkg:maven/log4j/log4j` and `vers:maven/>=1.0.0|<2.0.0`. Its source gives day-precision end of life on **2015-08-05**. The Maven Central [1.2.17 release](https://repo.maven.apache.org/maven2/log4j/log4j/1.2.17/log4j-1.2.17.pom) is a matching example. The legacy coordinate has no published 2.x line. Use `2.0.0` as a synthetic comparator boundary and [Log4j Core 2.24.3](https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j-core/2.24.3/log4j-core-2.24.3.pom) as a separately published, nonmatching package. Keep the 2.x maintenance phases in a later review.
+The first batch adds one rule, `java.maven.log4j.end-of-life-1x`, for `pkg:maven/log4j/log4j` and `vers:maven/>=1.0.0|<2.0.0`. Apache records end of life on **2015-08-05**. The case for Maven Central [1.2.17](https://repo.maven.apache.org/maven2/log4j/log4j/1.2.17/log4j-1.2.17.pom) matches. `2.0.0` is a synthetic comparator boundary for the legacy coordinate. The published [Log4j Core 2.24.3](https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j-core/2.24.3/log4j-core-2.24.3.pom) uses a separate coordinate and returns no match. [Apache end-of-life notice](https://logging.apache.org/log4j/1.x/download.html) · [Maven lifecycle batch](https://github.com/velella-sh/ebb/issues/1032)
+
+Log4j Core 2.3.x and 2.12.x still need an event that represents the exceptional-fix maintenance phase recorded above. The other Maven candidates retain the coverage and evidence gaps in the table.
 
 ## NuGet packages
 
@@ -109,7 +151,11 @@ The NuGet Gallery package pages supply the approximate total download counts sho
 
 ### First NuGet batch
 
-In [#1033](https://github.com/velella-sh/ebb/issues/1033), review one proposed rule, `dotnet.package.microsoft-aspnet-mvc.end-of-support-4`, for `pkg:nuget/Microsoft.AspNet.Mvc` and `vers:nuget/>=4.0.0|<5.0.0`. The policy gives day-precision end of support on **2019-07-01**. Use Gallery versions [4.0.20710](https://www.nuget.org/packages/Microsoft.AspNet.Mvc/4.0.20710) and [5.3.0](https://www.nuget.org/packages/Microsoft.AspNet.Mvc/5.3.0) as the matching and nonmatching examples. EF Core's dated boundaries can follow after the affected EF Core package scope is verified.
+The first batch adds one rule, `dotnet.package.microsoft-aspnet-mvc.end-of-support-4`, for `pkg:nuget/Microsoft.AspNet.Mvc` and `vers:nuget/>=4.0.0|<5.0.0-0`. Microsoft records end of support on **2019-07-01**. Gallery version [4.0.20710](https://www.nuget.org/packages/Microsoft.AspNet.Mvc/4.0.20710) matches. The upper bound excludes the published MVC 5 prerelease [5.0.0-beta1](https://www.nuget.org/packages/Microsoft.AspNet.Mvc/5.0.0-beta1) and the supported MVC 5 example [5.3.0](https://www.nuget.org/packages/Microsoft.AspNet.Mvc/5.3.0). [Microsoft ASP.NET support policy](https://dotnet.microsoft.com/en-us/platform/support/policy/aspnet) · [NuGet lifecycle batch](https://github.com/velella-sh/ebb/issues/1033)
+
+The EF Core follow-up adds two rules for `pkg:nuget/Microsoft.EntityFrameworkCore` with **2026-11-10** as the last supported day. The published versions [8.0.23](https://www.nuget.org/packages/Microsoft.EntityFrameworkCore/8.0.23) and [9.0.12](https://www.nuget.org/packages/Microsoft.EntityFrameworkCore/9.0.12) each match their own release line. The adjacent 7.0 and 10.0 releases and the 9.0.0 and 10.0.0 previews return no match. [EF Core follow-up](https://github.com/velella-sh/ebb/issues/1131)
+
+Json.NET still has no documented cutoff in the checked release history. EF6 requires separate undated rules, and the Service Bus row retains its existing deprecation coverage.
 
 ## npm packages
 

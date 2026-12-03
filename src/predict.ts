@@ -63,10 +63,19 @@ export function predictions(purl: string): EolPrediction[] {
   return candidates.filter(({ lineVers }) => !dated.some((rule) => ruleCoversLineRange(rule.vers, lineVers)));
 }
 
+/** Find a version's estimate in a supplied dataset while honoring reviewed end rules. */
+export function predictionForVersion(
+  candidates: readonly EolPrediction[],
+  dated: readonly RegistryV2Rule[],
+  version: string,
+): EolPrediction | null {
+  const prediction = candidates.find(({ lineVers }) => versContains(lineVers, version));
+  if (!prediction || dated.some((rule) => isDatedEnd(rule) && versContains(rule.vers, version))) return null;
+  return prediction;
+}
+
 /** Return the estimate for a version unless an active rule already provides an end date. */
 export function predictEol(purl: string, version: string): EolPrediction | null {
-  const prediction = predictions(purl).find(({ lineVers }) => versContains(lineVers, version));
-  if (!prediction || rulesFor(prediction.purl).some((rule) => isDatedEnd(rule) && versContains(rule.vers, version)))
-    return null;
-  return prediction;
+  const candidates = predictions(purl);
+  return candidates.length ? predictionForVersion(candidates, rulesFor(purl), version) : null;
 }

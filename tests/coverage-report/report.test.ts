@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
-import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { spawnSync } from "node:child_process";
+import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { delimiter, join } from "node:path";
 import { test } from "node:test";
 import { archiveWeeks, type CoverageWeek, loadWeeks } from "../../tools/coverage/history.js";
 import { buildCoverage, renderCoverage } from "../../tools/coverage/report.js";
@@ -85,4 +86,52 @@ test("append-only history carries two fixture weeks without replacing the first 
   assert.match(body, /2026-11-23 \| 2026.11.11 \| 3 \| 1 \| 0/u);
   const repeated = await archiveWeeks(directory, await loadWeeks([directory]), { ...report.headline, gaps: 9 });
   assert.equal(repeated.at(-1)?.gaps, 0);
+});
+
+test("Pages may use checked-in history when archive retrieval fails, while weekly publication stops", {
+  skip: process.platform === "win32",
+}, async (t) => {
+  const directory = await mkdtemp(join(tmpdir(), "ebb-coverage-inputs-"));
+  t.after(() => rm(directory, { recursive: true, force: true }));
+  const bin = join(directory, "bin");
+  await mkdir(bin);
+  await writeFile(join(bin, "jq"), "#!/usr/bin/env bash\ncat\n", { mode: 0o755 });
+  await writeFile(
+    join(bin, "gh"),
+    `#!/usr/bin/env bash
+case "$*" in
+  *issues*) echo '[]' ;;
+  *actions/artifacts*) echo 42; test "$GH_FAILURE" != list ;;
+  "run download 42"*) echo snapshot > "$9/2026-11-23.json"; test "$GH_FAILURE" != download ;;
+  *) exit 2 ;;
+esac
+`,
+    { mode: 0o755 },
+  );
+
+  for (const [mode, flags, expectedStatus] of [
+    ["list", [], 0],
+    ["list", ["--require-history"], 1],
+    ["download", [], 0],
+    ["download", ["--require-history"], 1],
+    ["success", ["--require-history"], 0],
+  ] as const) {
+    const inputs = await mkdtemp(join(directory, "inputs-"));
+    const result = spawnSync("bash", ["tools/coverage/prepare-inputs.sh", inputs, ...flags], {
+      encoding: "utf8",
+      env: {
+        ...process.env,
+        PATH: bin + delimiter + process.env.PATH,
+        GH_TOKEN: "fixture",
+        GITHUB_REPOSITORY: "test/ebb",
+        GH_FAILURE: mode,
+      },
+    });
+    assert.equal(result.status, expectedStatus, result.stdout + result.stderr);
+    if (mode === "success") {
+      assert.equal(await readFile(join(inputs, "prior", "2026-11-23.json"), "utf8"), "snapshot\n");
+    } else {
+      assert.deepEqual(await readdir(inputs), ["requests.json"], "discard incomplete history");
+    }
+  }
 });

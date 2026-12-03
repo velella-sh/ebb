@@ -1,3 +1,4 @@
+import { cleImporter } from "./cle.js";
 import { androidTargetSdkImporter } from "./android-1.js";
 import { ciImagesImporter } from "./ci-images-1.js";
 import { containerOfficialImagesImporter } from "./container.js";
@@ -40,6 +41,7 @@ import type { RegisteredImporter } from "./types.js";
 export const importers: readonly RegisteredImporter[] = [
   androidTargetSdkImporter,
   ciImagesImporter,
+  cleImporter,
   containerOfficialImagesImporter,
   cmakePolicyImporter,
   dartDiscontinuedImporter,

@@ -1250,6 +1250,55 @@ export const rules: readonly RegistryV2Rule[] = [
       method: "manual",
     },
   },
+  {
+    id: "java.maven.log4j.end-of-life-1x",
+    ecosystem: "java",
+    purl: "pkg:maven/log4j/log4j",
+    vers: "vers:maven/>=1.0.0|<2.0.0",
+    event: "end-of-life",
+    title: "Apache Log4j 1.x reached end of life",
+    summary:
+      "The Apache Logging Services Project Management Committee announced on 2015-08-05 that Log4j 1.x had reached end of life. Maven Central lists the releases under log4j:log4j.",
+    severity: "high",
+    deadline: "2015-08-05",
+    sources: [
+      {
+        title: "Download Apache Log4j 1.2 and end-of-life notice",
+        url: "https://logging.apache.org/log4j/1.x/download.html",
+        accessedAt: "2026-12-02",
+      },
+      {
+        title: "log4j:log4j version metadata on Maven Central",
+        url: "https://repo.maven.apache.org/maven2/log4j/log4j/maven-metadata.xml",
+        accessedAt: "2026-12-02",
+      },
+    ],
+    provenance: { observedAt: "2026-12-02", reviewedAt: "2026-12-02", reviewer: "codex-agent", method: "manual" },
+  },
+  {
+    id: "java.api.nashorn.removed",
+    ecosystem: "java",
+    purl: "pkg:generic/java",
+    vers: "vers:semver/>=15.0.0",
+    event: "removed",
+    title: "Bundled Nashorn scripting is removed",
+    summary: "JDK 15 removed its bundled Nashorn JavaScript engine, including the jdk.nashorn.api.scripting package.",
+    severity: "high",
+    replacement: "Choose a maintained scripting engine and migrate calls to its API.",
+    sources: [
+      {
+        title: "JEP 372: Remove the Nashorn JavaScript Engine",
+        url: "https://openjdk.org/jeps/372",
+        accessedAt: "2026-12-02",
+      },
+    ],
+    provenance: { observedAt: "2026-12-02", reviewedAt: "2026-12-02", reviewer: "codex-agent", method: "manual" },
+    usage: [
+      { kind: "import", language: "java", module: "jdk.nashorn.api.scripting.NashornScriptEngineFactory" },
+      { kind: "import", language: "kotlin", module: "jdk.nashorn.api.scripting.NashornScriptEngineFactory" },
+    ],
+    "x-usage": { scope: "source" },
+  },
 ] as const;
 
 export const data: RegistryV2 = {

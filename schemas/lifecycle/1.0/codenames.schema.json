@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://velella.sh/ebb/schemas/lifecycle/1.0/codenames.schema.json",
+  "title": "Ebb Lifecycle Format 1.0 release codenames",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "rows"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "ebb.codenames.v1",
+      "description": "ELF-COMPONENT-04. Identifier of the wire format."
+    },
+    "rows": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "family",
+          "codename",
+          "version",
+          "source"
+        ],
+        "properties": {
+          "family": {
+            "enum": [
+              "debian",
+              "ubuntu",
+              "nodejs-lts"
+            ],
+            "description": "ELF-COMPONENT-04. Operating system or release family."
+          },
+          "codename": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$",
+            "description": "ELF-COMPONENT-04. Codename published for the specified release."
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^[1-9][0-9]*(\\.[0-9]{2})?$",
+            "description": "ELF-COMPONENT-04. Version of the subject recorded by this field."
+          },
+          "source": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "url",
+              "accessedAt"
+            ],
+            "properties": {
+              "url": {
+                "type": "string",
+                "pattern": "^https://[^\\s]+$",
+                "description": "ELF-COMPONENT-04. HTTPS address of the source evidence."
+              },
+              "accessedAt": {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                "description": "ELF-COMPONENT-04. UTC calendar day the source was read."
+              }
+            },
+            "description": "ELF-COMPONENT-04. Source evidence for the record."
+          }
+        },
+        "if": {
+          "properties": {
+            "family": {
+              "const": "ubuntu"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "version": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]*\\.[0-9]{2}$"
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "version": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]*$"
+            }
+          }
+        }
+      },
+      "description": "ELF-COMPONENT-04. Records that make up this table."
+    }
+  }
+}

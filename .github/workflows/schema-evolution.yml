@@ -1,21 +1,14 @@
-name: Schema evolution advisory
+name: Schema evolution
 
 on:
   pull_request:
-    paths:
-      - "schemas/*.json"
-      - "schemas/lifecycle/**"
-      - "tools/schema-evolution/**"
-      - "tests/schema-evolution/**"
-      - ".github/workflows/schema-evolution.yml"
-      - "docs/schema-evolution.md"
 
 permissions:
   contents: read
 
 jobs:
   compare:
-    name: Compare with the last tagged schema release
+    name: Schema compatibility
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -28,26 +21,18 @@ jobs:
           node-version: "24"
       - run: npm ci
       - run: npm run build --silent
-      - name: Record the compatibility report
+      - name: Check compatibility and record the report
+        env:
+          EBB_SCHEMA_PR_BASE: ${{ github.event.pull_request.base.sha }}
         run: |
           status=0
           node dist/tools/schema-evolution/check.js > "$RUNNER_TEMP/schema-evolution.txt" 2>&1 || status=$?
-
+          cat "$RUNNER_TEMP/schema-evolution.txt"
           {
-            echo '### Schema evolution advisory'
-            echo
-            case "$status" in
-              0) echo 'No breaking or unknown changes were detected.' ;;
-              1) echo 'The strict local command found changes requiring review. This report also includes drift already on main.' ;;
-              *) echo 'The historical schema comparison could not run.' ;;
-            esac
+            echo '### Schema compatibility'
             echo
             echo '~~~text'
             cat "$RUNNER_TEMP/schema-evolution.txt"
             echo '~~~'
           } >> "$GITHUB_STEP_SUMMARY"
-
-          if [ "$status" -gt 1 ]; then
-            cat "$RUNNER_TEMP/schema-evolution.txt"
-            exit "$status"
-          fi
+          exit "$status"

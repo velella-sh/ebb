@@ -7,7 +7,10 @@ import test from "node:test";
 import { Ajv2020 } from "ajv/dist/2020.js";
 
 import { fetchComponent, fetchMeta, fetchRule, fetchSingleRule, fetchUpcoming, purlToApiPath } from "../src/api.js";
+import { CLE_SCHEMA } from "../src/export/cle.js";
 import { VERSION } from "../src/version.js";
+import { versContains } from "../src/vers.js";
+import { cleValidator } from "../tools/static-api/cle.js";
 import { generateStaticApi } from "../tools/static-api/generate.js";
 import { runSmokeTest } from "../tools/static-api/smoke.js";
 
@@ -105,6 +108,39 @@ test("static API generation produces valid files matching JSON schema and size b
     assert.equal(requestDoc.calendar, undefined);
     await assert.rejects(readFile(join(tempDir, "calendar/npm/request.ics"), "utf8"));
 
+    for (const [name, id, affected, neighbor, phases] of [
+      [
+        "alpine",
+        "container.host-alpine.end-of-support-3.21",
+        "3.21.10",
+        "3.25",
+        {
+          "end-of-support": "2026-11-01",
+        },
+      ],
+      ["alpine", "container.host-alpine.eol-3.22", "3.22", "3.25", { "scheduled-end-of-life": "2027-05-01" }],
+      ["alpine", "container.host-alpine.eol-3.23", "3.23", "3.25", { "scheduled-end-of-life": "2027-11-01" }],
+      ["alpine", "container.host-alpine.eol-3.24", "3.24", "3.25", { "scheduled-end-of-life": "2028-06-01" }],
+      [
+        "debian",
+        "container.host-debian.end-of-active-support-12",
+        "12.15",
+        "13.0.0",
+        {
+          "end-of-active-support": "2026-07-11",
+          "scheduled-end-of-life": "2028-06-30",
+        },
+      ],
+    ] as const) {
+      const component = JSON.parse(await readFile(join(tempDir, `generic/${name}.json`), "utf8"));
+      assert.equal(validate(component), true, `${name} component schema`);
+      const rules = component.rules as Array<{ id: string; event: string; deadline: string; vers: string }>;
+      const matching = rules.filter((rule) => versContains(rule.vers, affected));
+      assert.ok(matching.some((rule) => rule.id === id));
+      assert.deepEqual(Object.fromEntries(matching.map((rule) => [rule.event, rule.deadline])), phases);
+      assert.ok(!rules.some((rule) => versContains(rule.vers, neighbor)));
+    }
+
     const nodeDoc = JSON.parse(await readFile(join(tempDir, "generic/nodejs.json"), "utf8"));
     assert.equal(nodeDoc.calendar, "https://velella.sh/ebb/api/v1/calendar/generic/nodejs.ics");
     assert.equal(validate(nodeDoc), true, `generic/nodejs.json validation failed: ${JSON.stringify(validate.errors)}`);
@@ -166,6 +202,55 @@ test("static API generation produces valid files matching JSON schema and size b
     assert.equal(reqIndex.sha256, sha256Hex(requestJsonRaw));
     assert.equal(reqIndex.etag, `"${reqIndex.sha256.slice(0, 16)}"`);
     assert.equal(reqIndex.bytes, Buffer.byteLength(requestJsonRaw, "utf8"));
+
+    const validateCle = await cleValidator();
+    const cleFiles = new Map<string, unknown>();
+    const components = indexDoc.components as Record<
+      string,
+      { cle?: { path: string; sha256: string }; openeox?: { path: string; sha256: string } }
+    >;
+    for (const [purl, { cle }] of Object.entries(components)) {
+      if (!cle) continue;
+      const raw = await readFile(join(tempDir, cle.path), "utf8");
+      const doc: unknown = JSON.parse(raw);
+      assert.equal(cle.path, `cle/${purlToApiPath(purl)}`);
+      assert.equal(cle.sha256, sha256Hex(raw));
+      assert.ok(validateCle(doc), `${purl}: ${JSON.stringify(validateCle.errors)}`);
+      assert.equal(doc.identifier, purl);
+      cleFiles.set(purl, doc);
+    }
+    assert.ok(cleFiles.size > 0);
+    const vectors = JSON.parse(await readFile("conformance/vectors/cle.json", "utf8")) as Array<{
+      ruleId: string;
+      purl: string;
+      range: string;
+      effective: string;
+      type: string;
+      supportId: string;
+    }>;
+    for (const vector of vectors) {
+      const rule = allDoc.rules.find(({ id }: { id: string }) => id === vector.ruleId);
+      assert.equal(rule.purl, vector.purl);
+      assert.equal(rule.vers, vector.range);
+      assert.equal(`${rule.deadline}T00:00:00Z`, vector.effective);
+      const cle = cleFiles.get(vector.purl);
+      assert.ok(validateCle(cle));
+      assert.ok(
+        cle.events.some(
+          (event) =>
+            event.type === vector.type &&
+            event.effective === vector.effective &&
+            event.supportId === vector.supportId &&
+            event.versions?.some(({ range }) => range === vector.range),
+        ),
+      );
+    }
+    const nodeOpenEoX = components["pkg:generic/nodejs"]?.openeox;
+    assert.ok(nodeOpenEoX);
+    assert.equal(nodeOpenEoX.path, "openeox/generic/nodejs.json");
+    const rawOpenEoX = await readFile(join(tempDir, nodeOpenEoX.path), "utf8");
+    assert.equal(nodeOpenEoX.sha256, sha256Hex(rawOpenEoX));
+    assert.equal(JSON.parse(rawOpenEoX).experimental, true);
 
     // Validate upcoming.json
     const upcomingJsonRaw = await readFile(join(tempDir, "upcoming.json"), "utf8");
@@ -714,12 +799,41 @@ test("runSmokeTest validates target endpoints cleanly and detects broken URLs", 
       ];
     }),
   );
+  const cle = JSON.stringify({
+    $schema: CLE_SCHEMA,
+    identifier: "pkg:generic/php",
+    updatedAt: "2026-01-01T00:00:00Z",
+    events: [
+      {
+        id: 1,
+        type: "endOfLife",
+        effective: "2025-01-01T00:00:00Z",
+        published: "2025-01-01T00:00:00Z",
+        versions: [{ range: "vers:semver/8.0.0" }],
+      },
+    ],
+  });
+  const openEoX = JSON.stringify({ identifier: "pkg:generic/nodejs", experimental: true });
+  const clePath = "cle/generic/php.json";
+  const openEoXPath = "openeox/generic/nodejs.json";
+  Object.assign(components, {
+    "pkg:generic/php": {
+      ...components["pkg:generic/nodejs"],
+      purl: "pkg:generic/php",
+      name: "php",
+      cle: { path: clePath, sha256: sha256Hex(cle) },
+    },
+    "pkg:generic/nodejs": {
+      ...components["pkg:generic/nodejs"],
+      openeox: { path: openEoXPath, sha256: sha256Hex(openEoX) },
+    },
+  });
   validDocs["https://velella.sh/ebb/api/v1/index.json"] = {
     schemaVersion: "ebb.api.v1",
     version: "0.3.0",
     generatedAt: "2026-11-12T00:00:00.000Z",
     rulesCount: 0,
-    componentsCount: 2,
+    componentsCount: 3,
     ecosystemsCount: 0,
     components,
   };
@@ -729,6 +843,8 @@ test("runSmokeTest validates target endpoints cleanly and detects broken URLs", 
     if (/\/cards\/generic\/(nodejs|ubuntu)\.svg$/u.test(url)) {
       return new Response(svg, { headers: { "Content-Type": "image/svg+xml" } });
     }
+    if (url.endsWith(clePath)) return new Response(cle);
+    if (url.endsWith(openEoXPath)) return new Response(openEoX);
     if (validDocs[url]) {
       return {
         status: 200,

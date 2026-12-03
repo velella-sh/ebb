@@ -1,0 +1,120 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { test } from "node:test";
+import { Ajv2020 } from "ajv/dist/2020.js";
+import { check, checkAll, createEbb, rulesFor } from "../../src/index.js";
+import { check as browserCheck } from "../../src/browser.js";
+import { createCanonicalAliases } from "../../src/purl-alias-data.js";
+import { isIsoDate } from "../../src/registry.js";
+import { purlIdentity } from "../../src/purl.js";
+import { collectAliasIdentifiers } from "../../tools/purl-aliases-endoflife.js";
+import { auditGenericPurls } from "../../tools/purl-audit.js";
+import { registryRules } from "../../tools/rule-cases.js";
+
+const readJson = async (path: string) => JSON.parse(await readFile(path, "utf8"));
+
+test("published aliases match the current audit and compiled resolver", async () => {
+  const schema = await readJson("schemas/aliases.v1.schema.json");
+  const document = (await readJson("registry/aliases.json")) as {
+    aliases: { purl: string; canonical?: string; checkedAt: string }[];
+  };
+  const validate = new Ajv2020({ strict: false }).compile(schema);
+  assert.ok(validate(document), JSON.stringify(validate.errors));
+  const rules = await registryRules(process.cwd());
+  const audited = auditGenericPurls(rules).rows.flatMap(({ purl, candidate }) =>
+    candidate ? [[candidate, purl]] : [],
+  );
+  const mappings = document.aliases.flatMap(({ purl, canonical }) => (canonical ? [[canonical, purl]] : []));
+  assert.deepEqual(mappings, audited);
+  assert.deepEqual(mappings, [...createCanonicalAliases()]);
+  assert.equal(new Set(document.aliases.map(({ purl }) => purl)).size, document.aliases.length);
+  assert.equal(new Set(mappings.map(([canonical]) => canonical)).size, mappings.length);
+  const stored = new Set(rules.map(({ purl }) => purl));
+  for (const { purl, checkedAt, canonical } of document.aliases) {
+    assert.ok(stored.has(purl));
+    assert.ok(isIsoDate(checkedAt));
+    if (canonical) {
+      assert.equal(purlIdentity(canonical), canonical);
+      assert.ok(!stored.has(canonical), `alias would shadow a real registry PURL: ${canonical}`);
+    }
+  }
+  const first = document.aliases[0]!;
+  assert.equal(validate({ ...document, aliases: [{ ...first, deadline: "2099-01-01" }] }), false);
+});
+
+test("endoflife.date collects only exact unambiguous product identifiers and omits lifecycle data", async () => {
+  const fixture = {
+    result: [
+      {
+        name: "node",
+        releases: [{ eolFrom: "2027-01-01" }],
+        identifiers: [
+          { type: "purl", id: "pkg:github/nodejs/node" },
+          { type: "cpe", id: "cpe:2.3:a:nodejs:node.js" },
+        ],
+      },
+      { name: "a", identifiers: [{ type: "purl", id: "pkg:generic/ambiguous" }] },
+      { name: "b", identifiers: [{ type: "purl", id: "pkg:generic/ambiguous" }] },
+      { name: "ruby", identifiers: [{ type: "purl", id: "pkg:gem/ruby" }] },
+    ],
+  };
+  const context = {
+    now: new Date("2026-12-02"),
+    async fetchText(url: string) {
+      assert.equal(url, "https://endoflife.date/api/v1/products/full");
+      return JSON.stringify(fixture);
+    },
+  };
+  const result = await collectAliasIdentifiers(
+    context,
+    new Set(["pkg:github/nodejs/node", "pkg:generic/ruby", "pkg:generic/ambiguous"]),
+  );
+  assert.deepEqual(
+    [...result],
+    [
+      [
+        "pkg:github/nodejs/node",
+        {
+          endoflife: "node",
+          cpe: ["cpe:2.3:a:nodejs:node.js"],
+          source: "https://endoflife.date/api/v1/products/node/",
+        },
+      ],
+    ],
+  );
+});
+
+test("canonical and legacy PURLs report equivalent direct and batch results", async () => {
+  const legacy = "pkg:generic/nodejs";
+  const alias = "pkg:github/nodejs/node";
+  const version = "20.0.0";
+  assert.ok(rulesFor(legacy).length > 0);
+  assert.deepEqual(rulesFor(alias), rulesFor(legacy));
+  const direct = check(legacy, version);
+  assert.notEqual(direct.status, "ok");
+  const expected = { ...direct, matches: direct.matches.map((match) => ({ ...match, matchedVia: "alias" })) };
+  assert.deepEqual(check(alias, version), expected);
+  assert.deepEqual(browserCheck("pkg:github/NodeJS/Node@20.0.0#src", version), expected);
+  assert.deepEqual(
+    checkAll([
+      { purl: alias, version },
+      { purl: legacy, version },
+    ]).results,
+    [expected, direct],
+  );
+  assert.equal(check("pkg:github/nodejs/unknown", version).status, "ok");
+  const instance = createEbb({ ecosystems: [rulesFor(legacy)] });
+  assert.deepEqual(instance.rulesFor(alias), instance.rulesFor(legacy));
+  assert.equal(instance.check(alias, version).matches[0]?.matchedVia, "alias");
+  const canonicalRules = rulesFor(legacy)
+    .slice(0, 1)
+    .map((rule) => ({ ...rule, purl: alias }));
+  const isolated = createEbb({ ecosystems: [rulesFor(legacy), canonicalRules] });
+  assert.deepEqual(isolated.rulesFor(alias), canonicalRules);
+  assert.equal(
+    check("pkg:rpm/redhat/nodejs", version).matches.some(({ matchedVia }) => matchedVia),
+    false,
+  );
+  const schema = new Ajv2020({ strict: false }).compile(await readJson("schemas/result.v1.schema.json"));
+  assert.ok(schema(expected), JSON.stringify(schema.errors));
+});

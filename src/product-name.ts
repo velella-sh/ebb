@@ -85,9 +85,14 @@ export function productsFromRules(rules: readonly RegistryV2Rule[]): ProductReco
   return [...products.values()].sort((left, right) => left.purl.localeCompare(right.purl));
 }
 
+/** Count the version scopes without giving extra weight to separate events on the same range. */
+export function productVersionScopeCount(product: ProductRecord): number {
+  return new Set(product.rules.map((rule) => rule.vers)).size;
+}
+
 /**
  * Products matching a bare name after aliasing, ordered like lookup: prefer an exact
- * product name, then more rules, then id. Empty when nothing matches.
+ * product name, then broader version coverage, then id. Empty when nothing matches.
  * @deprecated Import from `@velella/ebb` instead; subpath imports will be removed in 1.0.
  */
 export function rankProductsForName(name: string, products: readonly ProductRecord[]): ProductRecord[] {
@@ -99,6 +104,7 @@ export function rankProductsForName(name: string, products: readonly ProductReco
   const named = matches.filter((product) => normalizeProductKey(product.name) === query);
   const candidates = named.length > 0 ? named : matches;
   return [...candidates].sort(
-    (left, right) => right.rules.length - left.rules.length || left.id.localeCompare(right.id),
+    (left, right) =>
+      productVersionScopeCount(right) - productVersionScopeCount(left) || left.id.localeCompare(right.id),
   );
 }

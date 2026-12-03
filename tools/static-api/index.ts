@@ -15,6 +15,8 @@ export async function main(argv: string[]): Promise<void> {
   const outArg = getArg(argv, "--out");
   const outDir = resolve(outArg ?? "dist/site/api/v1");
   const eolCompatOutDir = getArg(argv, "--eol-compat-out") ?? (outArg ? undefined : "dist/site/api/eol-compat/v1");
+  const lifecycleSchemasOutDir =
+    getArg(argv, "--lifecycle-schemas-out") ?? (outArg ? undefined : "dist/site/schemas/lifecycle/1.0");
   const baseUrl = getArg(argv, "--base-url");
   const createdAt = getArg(argv, "--created-at");
 
@@ -22,6 +24,7 @@ export async function main(argv: string[]): Promise<void> {
     root,
     outDir,
     ...(eolCompatOutDir ? { eolCompatOutDir } : {}),
+    ...(lifecycleSchemasOutDir ? { lifecycleSchemasOutDir } : {}),
     ...(baseUrl ? { baseUrl } : {}),
     ...(createdAt ? { createdAt } : {}),
   });

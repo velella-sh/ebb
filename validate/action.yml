@@ -1,0 +1,27 @@
+name: Ebb Lifecycle Validation
+description: Validate a maintainer lifecycle declaration or Lifecycle Format registry document
+inputs:
+  path:
+    description: Declaration file, registry file, or project directory (defaults to the workspace)
+    required: false
+    default: ''
+runs:
+  using: composite
+  steps:
+    - name: Validate lifecycle format
+      shell: bash
+      env:
+        EBB_PATH: ${{ inputs.path }}
+        EBB_ACTION_PATH: ${{ github.action_path }}
+        EBB_ACTION_REF: ${{ github.action_ref }}
+      run: |
+        version=$(node -p 'require(process.argv[1]).version' "$EBB_ACTION_PATH/../package.json")
+        if [[ "$EBB_ACTION_REF" =~ ^v[0-9]+\.[0-9]+\.[0-9]+($|-) && "$EBB_ACTION_REF" != "v$version" ]]; then
+          echo "::error::Ebb action tag does not match the npm package version"
+          exit 2
+        fi
+        args=(validate --format github)
+        if [[ -n "$EBB_PATH" ]]; then
+          args+=(-- "$EBB_PATH")
+        fi
+        npm exec --yes --ignore-scripts --package="@velella/ebb@$version" -- ebb "${args[@]}"

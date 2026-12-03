@@ -16,7 +16,8 @@ test("inventories each generic identity and counts the rules in each ecosystem",
     row("pkg:docker/library/ubuntu", "container"),
     row("pkg:generic/ubuntu", "container"),
   ];
-  const report = auditGenericPurls(rules);
+  const images = [{ imagePurl: "pkg:docker/library/ubuntu", baseOs: { purl: "pkg:generic/ubuntu" } }];
+  const report = auditGenericPurls(rules, images);
   assert.equal(report.distinctGenericPurls, 2);
   assert.equal(report.rulesWithGenericPurl, 4);
   assert.deepEqual(report.rows[0]?.ecosystems, [
@@ -28,7 +29,8 @@ test("inventories each generic identity and counts the rules in each ecosystem",
   assert.equal(report.rows[0]?.candidate, null);
   assert.equal(report.rows[1]?.class, "no-confirmed-type");
   assert.equal(report.rows[1]?.candidate, null);
-  assert.deepEqual(report, auditGenericPurls([...rules].reverse()));
+  assert.deepEqual(report.rows[1]?.imagePurls, ["pkg:docker/library/ubuntu"]);
+  assert.deepEqual(report, auditGenericPurls([...rules].reverse(), images));
 });
 
 test("keeps a registered project candidate distinct from a feature or hosted runner selector", () => {

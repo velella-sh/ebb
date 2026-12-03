@@ -101,6 +101,23 @@ function unambiguousProperties(old: SchemaObject, current: SchemaObject, key: st
   );
 }
 
+// A required, distinct kind makes these object alternatives disjoint. With the
+// same tags in the same positions, compare each branch at its published pointer.
+function sameKindBranches(before: unknown[], after: unknown[]): boolean {
+  const kindOf = (branch: unknown): string | undefined => {
+    const node = object(branch);
+    if (node?.type !== "object" || !list(node.required)?.includes("kind")) return;
+    const tag = object(object(node.properties)?.kind)?.const;
+    return typeof tag === "string" ? tag : undefined;
+  };
+  const tags = before.map(kindOf);
+  return (
+    before.length === after.length &&
+    new Set(tags).size === tags.length &&
+    tags.every((tag, index) => tag !== undefined && tag === kindOf(after[index]))
+  );
+}
+
 export function compareCatalogs(before: Catalog, after: Catalog): Change[] {
   const changes: Change[] = [];
   const ids = new Map<string, string>();
@@ -249,6 +266,8 @@ export function compareCatalogs(before: Catalog, after: Catalog): Change[] {
           if (difference(x, y).length || difference(y, x).length) {
             for (const [index, branch] of x.entries()) compareChild(branch, y[index], child(at, String(index)));
           }
+        } else if (key === "oneOf" && Array.isArray(x) && Array.isArray(y) && sameKindBranches(x, y)) {
+          for (const [index, branch] of x.entries()) compareChild(branch, y[index], child(at, String(index)));
         } else {
           emit(at, "unknown", `Changed ${key} needs a compatibility review.`);
         }

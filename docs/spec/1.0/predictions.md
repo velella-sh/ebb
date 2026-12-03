@@ -1,20 +1,24 @@
 ---
-title: Predicted dates (draft profile)
-description: Proposed treatment of optional planning estimates, ranges and confidence.
+title: Predicted dates
+description: Optional planning estimates, ranges and confidence.
 layout: doc
 permalink: /spec/1.0/predictions/
 ---
 
-This optional profile is a proposal under review. The [implementation candidate](https://github.com/velella-sh/ebb/pull/1082) describes a separate prediction object. The current rule v2 schema has `deadline` for the event date and no prediction field. [Rule object](https://velella.sh/ebb/spec/1.0/rule/)
+The optional `ebb.prediction.v1` profile records predictions as separate objects. The rule's `deadline` describes its event. A prediction's `predictedEnd` carries a point `date`, inclusive `low` and `high` calendar-day bounds, and a `precision` field that determines how to display the point estimate. [Prediction wire format](https://velella.sh/ebb/formats/prediction.v1/) · [Rule object](https://velella.sh/ebb/spec/1.0/rule/)
 
 ### ELF-PREDICT-01
 
-A consumer that displays an estimate under this proposed profile MUST label it as predicted, and MUST show its range and the estimate's confidence with that label. A proposed example reads “Predicted April 2028 (26 March to 23 April 2028, low confidence).” This display does not assert a vendor-announced date.
+A consumer that displays an estimate MUST label it as predicted, include its range and confidence, and reserve the announced-date label for dates established by authoritative evidence. The Ruby 3.4 example describes a prediction even though it includes a point date of 3 April 2028. [Registry example](https://github.com/velella-sh/ebb/blob/main/registry/tables/predictions.json)
 
 ### ELF-PREDICT-02
 
-A consumer MUST exclude predictions from lifecycle matching and verdicts. When authoritative evidence supplies the date, the producer MUST withdraw the competing estimate for the covered versions and publish the date through the reviewed rule process. The announced date belongs to the rule and can be shown without the prediction label.
+A consumer MUST exclude predictions from lifecycle verdicts. When authoritative evidence supplies a date, the producer MUST publish it through the reviewed rule process and suppress the competing estimate for the covered versions. An announced rule for all releases in a line removes the estimate for the line. An announced rule for a subset suppresses the estimate for queried versions in that subset.
+
+### ELF-PREDICT-03
+
+A consumer that displays a prediction MUST put its range and confidence beside the estimate and use the point's display precision. For Ruby 3.4, the displayed estimate is “Predicted April 2028 (26 March to 23 April 2028, low confidence).”
 
 ## Two confidence vocabularies
 
-A rule can carry `confidence` as `confirmed`, `likely` or `tentative`, with a `confidenceNote` explaining the claim. In the candidate prediction object, `high`, `medium` and `low` qualify the estimate instead. The candidate records the component and release-line range, the estimated date and bounds, evidence, and model and data versions. Vendor policy and observations from earlier releases can both support an estimate. A consumer can read that evidence without reproducing the model.
+A rule can carry `confidence` as `confirmed`, `likely` or `tentative`, with a `confidenceNote` explaining the claim. Prediction confidence uses `high`, `medium` and `low`. A prediction records the component and release-line range, estimate and bounds, evidence, and model and data versions. The `policy` method applies documented support policy to known or planned releases. The `cadence` method draws on observed release lifetimes. A consumer can read the evidence without reproducing the model.

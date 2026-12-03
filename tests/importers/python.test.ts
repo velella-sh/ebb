@@ -68,7 +68,7 @@ test("an exact end date ends a line on that day", async () => {
   );
 });
 
-test("when the schedule had not yet ended 3.10, it reproduces the hand-written rule except for one added source", async () => {
+test("the older schedule reproduces the grouped rule with its verified subset of line dates", async () => {
   const registry = JSON.parse(await readFile(resolve("registry/python.json"), "utf8")) as RegistryV2;
   const cycle = { "3.9": line("end-of-life", "2025-10-31", 596), "3.10": line("security", "2026-10-01", 619) };
   const drafts = await runImporter(pythonReleaseCycleImporter, inline(cycle, "2025-12-01"));
@@ -79,7 +79,12 @@ test("when the schedule had not yet ended 3.10, it reproduces the hand-written r
     ["python.runtime.eol-3.9-and-older"],
   );
   const [change] = diff.changed;
-  assert.deepEqual([change!.dates, change!.fields], [[], []], "the date and every field match the hand-written rule");
+  assert.deepEqual(change!.dates, []);
+  assert.deepEqual(
+    change!.fields.map(({ field }) => field),
+    ["x-release-line-deadlines"],
+  );
+  assert.deepEqual(change!.fields[0]?.after, { "3.9": "2025-10-31" });
   assert.deepEqual(
     change!.sources?.added.map((source) => source.url),
     ["https://peps.python.org/api/release-cycle.json"],

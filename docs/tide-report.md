@@ -1,6 +1,6 @@
 ---
 title: Tide report
-description: A monthly preview of lifecycle deadlines and recent evidence from signed Ebb data.
+description: A monthly digest of lifecycle deadlines and recent evidence from signed Ebb data.
 layout: doc
 permalink: /tide-report/
 ---
@@ -37,12 +37,19 @@ This snapshot lists no estimated deadlines in the window.
 
 The signed release log has no earlier baseline for November 2026. It describes the snapshot that records these dates, including [PostgreSQL 14 ending support on 12 November](https://velella.sh/ebb/rules/database-postgresql-end-of-life-14/). [PostgreSQL versioning policy](https://www.postgresql.org/support/versioning/)
 
-## Follow the data and previews
+## Follow Tide
 
+- Use **Watch → Custom → Discussions** on the [Ebb repository](https://github.com/velella-sh/ebb) to receive Discussion notifications. Public reports appear in [Announcements](https://github.com/velella-sh/ebb/discussions/categories/announcements).
 - Browse the [monthly deadlines](https://velella.sh/ebb/deadlines/) for the announced dates included in the site's signed snapshot.
 - Subscribe to the [Atom data-release feed](https://velella.sh/ebb/atom.xml) for signed data updates.
 - Open a completed [Tide preview run](https://github.com/velella-sh/ebb/actions/workflows/tide-report.yml) and download its month-named artifact for the Markdown and PNG. Scheduled previews run on the first Monday in UTC. The workflow also accepts a requested month when run manually.
-- [Discussion setup and the first public post](https://github.com/velella-sh/ebb/issues/909) are tracked by the maintainer.
+- Read the [December 2026 Tide report](https://github.com/velella-sh/ebb/discussions/1154), the first public report.
+
+## Publish a reviewed report
+
+The [Tide workflow](https://github.com/velella-sh/ebb/actions/workflows/tide-report.yml) creates a preview by default. A maintainer can use **Run workflow** with the reviewed UTC month and **Publish the generated report in Announcements** selected. Rerunning publication for that period reuses the same Discussion and edits the body only if the generated content changed. An unsuccessful publication opens an issue with a link to the run.
+
+Scheduled runs stay in preview mode until a maintainer sets the repository Actions variable `TIDE_PUBLISH_MONTHLY` to `true`. The first Monday is determined from the original run date in UTC.
 
 ## Reproduce a preview
 
@@ -58,3 +65,5 @@ node dist/tools/tide-report.js \
 ```
 
 For a PNG, add `--site-tools <node_modules> --card tide-card.png` with the site's pinned Mizzen and Lateen packages installed. The preview uses the site's existing SVG template, font and brand asset. When the signed log identifies both snapshots for a comparison, supply the earlier artifact with `--previous-bundle <bundle.json>` and keep its `.sigstore.json` file beside it. The signed log supplies the earlier snapshot's version and expected digest.
+
+To reproduce the workflow's historical selection and comparison, add `--release-repository velella-sh/ebb` with an authenticated GitHub CLI. The generator verifies the signed release log before downloading historical bundles and uses its digests to verify those bundles.

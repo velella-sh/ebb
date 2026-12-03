@@ -1,0 +1,495 @@
+[
+  {
+    "id": "identity-qualified",
+    "spec": [
+      "ELF-MATCH-01"
+    ],
+    "rules": [
+      {
+        "id": "example.ended",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/%40scope/example",
+        "vers": "vers:npm/>=1.0.0|<2.0.0",
+        "event": "end-of-life",
+        "title": "Synthetic rule",
+        "summary": "Fixture for lifecycle conformance.",
+        "severity": "low",
+        "deadline": "2025-01-01",
+        "sources": [
+          {
+            "title": "Fixture evidence",
+            "url": "https://example.test/policy",
+            "accessedAt": "2024-01-01"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2024-01-01",
+          "reviewedAt": "2024-01-01",
+          "reviewer": "fixture",
+          "method": "manual"
+        }
+      }
+    ],
+    "query": {
+      "purl": "pkg:npm/%40SCOPE/EXAMPLE@1.5.0?repository_url=https%3A%2F%2Fexample.test#lib",
+      "version": "1.5.0",
+      "asOf": "2025-06-01"
+    },
+    "expected": {
+      "status": "affected",
+      "event": "end-of-life",
+      "matchedRuleIds": [
+        "example.ended"
+      ],
+      "deadline": "2025-01-01"
+    },
+    "schemes": [
+      "npm"
+    ]
+  },
+  {
+    "id": "namespace-is-significant",
+    "spec": [
+      "ELF-MATCH-01",
+      "ELF-MATCH-03"
+    ],
+    "rules": [
+      {
+        "id": "example.ended",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/%40scope/example",
+        "vers": "vers:npm/>=1.0.0|<2.0.0",
+        "event": "end-of-life",
+        "title": "Synthetic rule",
+        "summary": "Fixture for lifecycle conformance.",
+        "severity": "low",
+        "deadline": "2025-01-01",
+        "sources": [
+          {
+            "title": "Fixture evidence",
+            "url": "https://example.test/policy",
+            "accessedAt": "2024-01-01"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2024-01-01",
+          "reviewedAt": "2024-01-01",
+          "reviewer": "fixture",
+          "method": "manual"
+        }
+      }
+    ],
+    "query": {
+      "purl": "pkg:npm/%40another/example",
+      "version": "1.5.0",
+      "asOf": "2025-06-01"
+    },
+    "expected": {
+      "status": "unknown",
+      "event": null,
+      "matchedRuleIds": [],
+      "deadline": null
+    },
+    "schemes": [
+      "npm"
+    ]
+  },
+  {
+    "id": "maven-case-sensitive",
+    "spec": [
+      "ELF-MATCH-01"
+    ],
+    "rules": [
+      {
+        "id": "example.ended",
+        "ecosystem": "java",
+        "purl": "pkg:maven/example/Artifact",
+        "vers": "vers:maven/>=1.0.0|<2.0.0",
+        "event": "end-of-life",
+        "title": "Synthetic rule",
+        "summary": "Fixture for lifecycle conformance.",
+        "severity": "low",
+        "deadline": "2025-01-01",
+        "sources": [
+          {
+            "title": "Fixture evidence",
+            "url": "https://example.test/policy",
+            "accessedAt": "2024-01-01"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2024-01-01",
+          "reviewedAt": "2024-01-01",
+          "reviewer": "fixture",
+          "method": "manual"
+        }
+      }
+    ],
+    "query": {
+      "purl": "pkg:maven/example/artifact",
+      "version": "1.5.0",
+      "asOf": "2025-06-01"
+    },
+    "expected": {
+      "status": "unknown",
+      "event": null,
+      "matchedRuleIds": [],
+      "deadline": null
+    },
+    "schemes": [
+      "maven"
+    ]
+  },
+  {
+    "id": "lower-bound-inclusive",
+    "spec": [
+      "ELF-MATCH-02",
+      "ELF-MATCH-03"
+    ],
+    "rules": [
+      {
+        "id": "example.ended",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/example",
+        "vers": "vers:npm/>=1.0.0|<2.0.0",
+        "event": "end-of-life",
+        "title": "Synthetic rule",
+        "summary": "Fixture for lifecycle conformance.",
+        "severity": "low",
+        "deadline": "2025-01-01",
+        "sources": [
+          {
+            "title": "Fixture evidence",
+            "url": "https://example.test/policy",
+            "accessedAt": "2024-01-01"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2024-01-01",
+          "reviewedAt": "2024-01-01",
+          "reviewer": "fixture",
+          "method": "manual"
+        }
+      }
+    ],
+    "query": {
+      "purl": "pkg:npm/example",
+      "version": "1.0.0",
+      "asOf": "2025-06-01"
+    },
+    "expected": {
+      "status": "affected",
+      "event": "end-of-life",
+      "matchedRuleIds": [
+        "example.ended"
+      ],
+      "deadline": "2025-01-01"
+    },
+    "schemes": [
+      "npm"
+    ]
+  },
+  {
+    "id": "upper-bound-exclusive",
+    "spec": [
+      "ELF-MATCH-02",
+      "ELF-MATCH-03"
+    ],
+    "rules": [
+      {
+        "id": "example.ended",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/example",
+        "vers": "vers:npm/>=1.0.0|<2.0.0",
+        "event": "end-of-life",
+        "title": "Synthetic rule",
+        "summary": "Fixture for lifecycle conformance.",
+        "severity": "low",
+        "deadline": "2025-01-01",
+        "sources": [
+          {
+            "title": "Fixture evidence",
+            "url": "https://example.test/policy",
+            "accessedAt": "2024-01-01"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2024-01-01",
+          "reviewedAt": "2024-01-01",
+          "reviewer": "fixture",
+          "method": "manual"
+        }
+      }
+    ],
+    "query": {
+      "purl": "pkg:npm/example",
+      "version": "2.0.0",
+      "asOf": "2025-06-01"
+    },
+    "expected": {
+      "status": "no-match",
+      "event": null,
+      "matchedRuleIds": [],
+      "deadline": null
+    },
+    "schemes": [
+      "npm"
+    ]
+  },
+  {
+    "id": "unparseable-version",
+    "spec": [
+      "ELF-MATCH-02"
+    ],
+    "rules": [
+      {
+        "id": "example.ended",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/example",
+        "vers": "vers:npm/>=1.0.0|<2.0.0",
+        "event": "end-of-life",
+        "title": "Synthetic rule",
+        "summary": "Fixture for lifecycle conformance.",
+        "severity": "low",
+        "deadline": "2025-01-01",
+        "sources": [
+          {
+            "title": "Fixture evidence",
+            "url": "https://example.test/policy",
+            "accessedAt": "2024-01-01"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2024-01-01",
+          "reviewedAt": "2024-01-01",
+          "reviewer": "fixture",
+          "method": "manual"
+        }
+      }
+    ],
+    "query": {
+      "purl": "pkg:npm/example",
+      "version": "not-a-version",
+      "asOf": "2025-06-01"
+    },
+    "expected": {
+      "status": "invalid-version",
+      "event": null,
+      "matchedRuleIds": [],
+      "deadline": null
+    },
+    "schemes": [
+      "npm"
+    ]
+  },
+  {
+    "id": "symbol-only",
+    "spec": [
+      "ELF-MATCH-04"
+    ],
+    "rules": [
+      {
+        "id": "example.ended",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/example",
+        "vers": "vers:npm/>=1.0.0|<2.0.0",
+        "event": "deprecated",
+        "title": "Synthetic rule",
+        "summary": "Fixture for lifecycle conformance.",
+        "severity": "low",
+        "deadline": "2025-01-01",
+        "sources": [
+          {
+            "title": "Fixture evidence",
+            "url": "https://example.test/policy",
+            "accessedAt": "2024-01-01"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2024-01-01",
+          "reviewedAt": "2024-01-01",
+          "reviewer": "fixture",
+          "method": "manual"
+        },
+        "usage": [
+          {
+            "kind": "symbol",
+            "language": "javascript",
+            "symbol": "fixture",
+            "shape": "call"
+          }
+        ]
+      }
+    ],
+    "query": {
+      "purl": "pkg:npm/example",
+      "version": "1.5.0",
+      "asOf": "2025-06-01"
+    },
+    "expected": {
+      "status": "no-match",
+      "event": null,
+      "matchedRuleIds": [],
+      "deadline": null
+    },
+    "schemes": [
+      "npm"
+    ]
+  },
+  {
+    "id": "hidden-observation",
+    "spec": [
+      "ELF-MATCH-05"
+    ],
+    "rules": [
+      {
+        "id": "example.ended",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/example",
+        "vers": "vers:npm/>=1.0.0|<2.0.0",
+        "event": "end-of-life",
+        "title": "Synthetic rule",
+        "summary": "Fixture for lifecycle conformance.",
+        "severity": "low",
+        "deadline": "2025-01-01",
+        "sources": [
+          {
+            "title": "Fixture evidence",
+            "url": "https://example.test/policy",
+            "accessedAt": "2024-01-01"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2024-01-01",
+          "reviewedAt": "2024-01-01",
+          "reviewer": "fixture",
+          "method": "manual"
+        }
+      }
+    ],
+    "query": {
+      "purl": "pkg:npm/example",
+      "version": "1.5.0",
+      "asOf": "2023-12-31",
+      "historical": true
+    },
+    "expected": {
+      "status": "unknown",
+      "event": null,
+      "matchedRuleIds": [],
+      "deadline": null
+    },
+    "schemes": [
+      "npm"
+    ],
+    "profiles": [
+      "historical-projection"
+    ]
+  },
+  {
+    "id": "visible-scheduled",
+    "spec": [
+      "ELF-MATCH-05",
+      "ELF-EVENT-02"
+    ],
+    "rules": [
+      {
+        "id": "example.ended",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/example",
+        "vers": "vers:npm/>=1.0.0|<2.0.0",
+        "event": "scheduled-end-of-life",
+        "title": "Synthetic rule",
+        "summary": "Fixture for lifecycle conformance.",
+        "severity": "low",
+        "deadline": "2025-07-01",
+        "sources": [
+          {
+            "title": "Fixture evidence",
+            "url": "https://example.test/policy",
+            "accessedAt": "2024-01-01"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2024-01-01",
+          "reviewedAt": "2024-01-01",
+          "reviewer": "fixture",
+          "method": "manual"
+        }
+      }
+    ],
+    "query": {
+      "purl": "pkg:npm/example",
+      "version": "1.5.0",
+      "asOf": "2025-06-30",
+      "historical": true
+    },
+    "expected": {
+      "status": "affected",
+      "event": "scheduled-end-of-life",
+      "matchedRuleIds": [
+        "example.ended"
+      ],
+      "deadline": "2025-07-01"
+    },
+    "schemes": [
+      "npm"
+    ],
+    "profiles": [
+      "historical-projection"
+    ]
+  },
+  {
+    "id": "reached-scheduled",
+    "spec": [
+      "ELF-MATCH-05",
+      "ELF-EVENT-02"
+    ],
+    "rules": [
+      {
+        "id": "example.ended",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/example",
+        "vers": "vers:npm/>=1.0.0|<2.0.0",
+        "event": "scheduled-end-of-life",
+        "title": "Synthetic rule",
+        "summary": "Fixture for lifecycle conformance.",
+        "severity": "low",
+        "deadline": "2025-07-01",
+        "sources": [
+          {
+            "title": "Fixture evidence",
+            "url": "https://example.test/policy",
+            "accessedAt": "2024-01-01"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2024-01-01",
+          "reviewedAt": "2024-01-01",
+          "reviewer": "fixture",
+          "method": "manual"
+        }
+      }
+    ],
+    "query": {
+      "purl": "pkg:npm/example",
+      "version": "1.5.0",
+      "asOf": "2025-07-01",
+      "historical": true
+    },
+    "expected": {
+      "status": "affected",
+      "event": "end-of-life",
+      "matchedRuleIds": [
+        "example.ended"
+      ],
+      "deadline": "2025-07-01"
+    },
+    "schemes": [
+      "npm"
+    ],
+    "profiles": [
+      "historical-projection"
+    ]
+  }
+]

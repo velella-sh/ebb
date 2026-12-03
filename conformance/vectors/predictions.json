@@ -1,0 +1,332 @@
+[
+  {
+    "id": "prediction-is-separate",
+    "spec": [
+      "ELF-PREDICT-01",
+      "ELF-PREDICT-02",
+      "ELF-PREDICT-03"
+    ],
+    "rules": [
+      {
+        "id": "example.ended",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/example",
+        "vers": "vers:npm/>=1.0.0|<2.0.0",
+        "event": "deprecated",
+        "title": "Synthetic rule",
+        "summary": "Fixture for lifecycle conformance.",
+        "severity": "low",
+        "deadline": "2025-01-01",
+        "sources": [
+          {
+            "title": "Fixture evidence",
+            "url": "https://example.test/policy",
+            "accessedAt": "2024-01-01"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2024-01-01",
+          "reviewedAt": "2024-01-01",
+          "reviewer": "fixture",
+          "method": "manual"
+        }
+      }
+    ],
+    "query": {
+      "purl": "pkg:npm/example",
+      "version": "1.5.0",
+      "asOf": "2025-06-01"
+    },
+    "expected": {
+      "status": "affected",
+      "event": "deprecated",
+      "matchedRuleIds": [
+        "example.ended"
+      ],
+      "prediction": {
+        "kind": "predicted",
+        "date": "2028-04-03",
+        "low": "2028-03-26",
+        "high": "2028-04-23",
+        "precision": "month",
+        "confidence": "low"
+      },
+      "deadline": "2025-01-01"
+    },
+    "schemes": [
+      "npm"
+    ],
+    "profiles": [
+      "ebb.prediction.v1"
+    ],
+    "predictions": [
+      {
+        "purl": "pkg:npm/example",
+        "line": "1",
+        "lineVers": "vers:npm/>=1.0.0|<2.0.0",
+        "predictedEnd": {
+          "date": "2028-04-03",
+          "low": "2028-03-26",
+          "high": "2028-04-23",
+          "precision": "month"
+        },
+        "confidence": "low",
+        "method": "cadence",
+        "evidence": [
+          {
+            "kind": "history",
+            "url": "https://example.test/policy",
+            "accessedAt": "2024-01-01",
+            "line": "0",
+            "firstReleased": "2022-01-01",
+            "end": "2024-01-01"
+          }
+        ],
+        "modelVersion": "1.0.0",
+        "dataVersion": "2024.01.01"
+      }
+    ]
+  },
+  {
+    "id": "announcement-suppresses-line",
+    "spec": [
+      "ELF-PREDICT-02"
+    ],
+    "rules": [
+      {
+        "id": "example.ended",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/example",
+        "vers": "vers:npm/>=1.0.0|<2.0.0",
+        "event": "end-of-life",
+        "title": "Synthetic rule",
+        "summary": "Fixture for lifecycle conformance.",
+        "severity": "low",
+        "deadline": "2025-01-01",
+        "sources": [
+          {
+            "title": "Fixture evidence",
+            "url": "https://example.test/policy",
+            "accessedAt": "2024-01-01"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2024-01-01",
+          "reviewedAt": "2024-01-01",
+          "reviewer": "fixture",
+          "method": "manual"
+        }
+      }
+    ],
+    "query": {
+      "purl": "pkg:npm/example",
+      "version": "1.5.0",
+      "asOf": "2025-06-01"
+    },
+    "expected": {
+      "status": "affected",
+      "event": "end-of-life",
+      "matchedRuleIds": [
+        "example.ended"
+      ],
+      "prediction": null,
+      "deadline": "2025-01-01"
+    },
+    "schemes": [
+      "npm"
+    ],
+    "profiles": [
+      "ebb.prediction.v1"
+    ],
+    "predictions": [
+      {
+        "purl": "pkg:npm/example",
+        "line": "1",
+        "lineVers": "vers:npm/>=1.0.0|<2.0.0",
+        "predictedEnd": {
+          "date": "2028-04-03",
+          "low": "2028-03-26",
+          "high": "2028-04-23",
+          "precision": "month"
+        },
+        "confidence": "low",
+        "method": "cadence",
+        "evidence": [
+          {
+            "kind": "history",
+            "url": "https://example.test/policy",
+            "accessedAt": "2024-01-01",
+            "line": "0",
+            "firstReleased": "2022-01-01",
+            "end": "2024-01-01"
+          }
+        ],
+        "modelVersion": "1.0.0",
+        "dataVersion": "2024.01.01"
+      }
+    ]
+  },
+  {
+    "id": "announcement-suppresses-subset",
+    "spec": [
+      "ELF-PREDICT-02"
+    ],
+    "rules": [
+      {
+        "id": "example.ended",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/example",
+        "vers": "vers:npm/>=1.0.0|<1.6.0",
+        "event": "end-of-life",
+        "title": "Synthetic rule",
+        "summary": "Fixture for lifecycle conformance.",
+        "severity": "low",
+        "deadline": "2025-01-01",
+        "sources": [
+          {
+            "title": "Fixture evidence",
+            "url": "https://example.test/policy",
+            "accessedAt": "2024-01-01"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2024-01-01",
+          "reviewedAt": "2024-01-01",
+          "reviewer": "fixture",
+          "method": "manual"
+        }
+      }
+    ],
+    "query": {
+      "purl": "pkg:npm/example",
+      "version": "1.5.0",
+      "asOf": "2025-06-01"
+    },
+    "expected": {
+      "status": "affected",
+      "event": "end-of-life",
+      "matchedRuleIds": [
+        "example.ended"
+      ],
+      "prediction": null,
+      "deadline": "2025-01-01"
+    },
+    "schemes": [
+      "npm"
+    ],
+    "profiles": [
+      "ebb.prediction.v1"
+    ],
+    "predictions": [
+      {
+        "purl": "pkg:npm/example",
+        "line": "1",
+        "lineVers": "vers:npm/>=1.0.0|<2.0.0",
+        "predictedEnd": {
+          "date": "2028-04-03",
+          "low": "2028-03-26",
+          "high": "2028-04-23",
+          "precision": "month"
+        },
+        "confidence": "low",
+        "method": "cadence",
+        "evidence": [
+          {
+            "kind": "history",
+            "url": "https://example.test/policy",
+            "accessedAt": "2024-01-01",
+            "line": "0",
+            "firstReleased": "2022-01-01",
+            "end": "2024-01-01"
+          }
+        ],
+        "modelVersion": "1.0.0",
+        "dataVersion": "2024.01.01"
+      }
+    ]
+  },
+  {
+    "id": "prediction-survives-outside-subset",
+    "spec": [
+      "ELF-PREDICT-02"
+    ],
+    "rules": [
+      {
+        "id": "example.ended",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/example",
+        "vers": "vers:npm/>=1.0.0|<1.6.0",
+        "event": "end-of-life",
+        "title": "Synthetic rule",
+        "summary": "Fixture for lifecycle conformance.",
+        "severity": "low",
+        "deadline": "2025-01-01",
+        "sources": [
+          {
+            "title": "Fixture evidence",
+            "url": "https://example.test/policy",
+            "accessedAt": "2024-01-01"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2024-01-01",
+          "reviewedAt": "2024-01-01",
+          "reviewer": "fixture",
+          "method": "manual"
+        }
+      }
+    ],
+    "query": {
+      "purl": "pkg:npm/example",
+      "version": "1.7.0",
+      "asOf": "2025-06-01"
+    },
+    "expected": {
+      "status": "no-match",
+      "event": null,
+      "matchedRuleIds": [],
+      "prediction": {
+        "kind": "predicted",
+        "date": "2028-04-03",
+        "low": "2028-03-26",
+        "high": "2028-04-23",
+        "precision": "month",
+        "confidence": "low"
+      },
+      "deadline": null
+    },
+    "schemes": [
+      "npm"
+    ],
+    "profiles": [
+      "ebb.prediction.v1"
+    ],
+    "predictions": [
+      {
+        "purl": "pkg:npm/example",
+        "line": "1",
+        "lineVers": "vers:npm/>=1.0.0|<2.0.0",
+        "predictedEnd": {
+          "date": "2028-04-03",
+          "low": "2028-03-26",
+          "high": "2028-04-23",
+          "precision": "month"
+        },
+        "confidence": "low",
+        "method": "cadence",
+        "evidence": [
+          {
+            "kind": "history",
+            "url": "https://example.test/policy",
+            "accessedAt": "2024-01-01",
+            "line": "0",
+            "firstReleased": "2022-01-01",
+            "end": "2024-01-01"
+          }
+        ],
+        "modelVersion": "1.0.0",
+        "dataVersion": "2024.01.01"
+      }
+    ]
+  }
+]

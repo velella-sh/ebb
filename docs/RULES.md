@@ -14,7 +14,7 @@ Every lifecycle claim in Ebb is a rule in `registry/`. A rule says which compone
 
 The format is `ebb.registry.v2`. Its JSON Schema is [`schemas/registry.v2.schema.json`](https://github.com/velella-sh/ebb/blob/main/schemas/registry.v2.schema.json), and the reasoning is in [Decision 0004](/decisions/0004-registry-v2/).
 
-A rule names a component by its [Package URL](https://github.com/package-url/purl-spec) and its versions by a [VERS](https://github.com/package-url/vers-spec) range. It never says how to find the component in a project: that is the job of whoever reads the data, such as a scanner. So a rule is useful to any tool that knows a purl and a version.
+A rule names a component by its [Package URL](https://github.com/package-url/purl-spec) and its versions by a [VERS](https://github.com/package-url/vers-spec) range. It never says how to find the component in a project: that is the job of whoever reads the data, such as a scanner. So a rule is useful to any tool that knows a purl and a version. Choose the PURL type and namespace using the [identifier guide](https://velella.sh/ebb/identifiers/).
 
 ## Manual rule reference and review
 
@@ -184,11 +184,14 @@ A second, smaller example lives in [`examples/registry.v2.example.json`](https:/
 | `replacements` | no | Machine-readable replacement candidates (purl, version range, name, kind, note). See [Structured replacements](#structured-replacements). |
 | `requires` | no | The lowest runtime versions the replacement works on, such as `{ "node": "18.0.0" }`. Only `node` and `python` are known. A consumer can warn when a project pins an older runtime. |
 | `deadline` | no | The date from the source, as `YYYY-MM-DD`. Omit it when the source gives none. |
+| `x-release-line-deadlines` | no | Vendor dates keyed by major or major.minor line for a grouped rule. Version-specific results use the matched line's date and omit it when there is no evidence for that line. A rule-level `deadline` gives the date by which the whole group has reached the event. |
 | `sources` | yes | At least one authoritative source, each with a `title`, an `https` `url`, and the `accessedAt` day you read it (`YYYY-MM-DD`). The date travels with the rule to every consumer. |
 | `provenance` | yes | Review metadata and audit trail. See [Provenance](#provenance). |
 | `migration` | no | Constraints, ordered steps, and verification commands. Consumers use it to plan the change. Step `targets` are `declaration`, `usages`, or `all`; step ids are unique within the rule. |
 | `usage` | no | Imports, calls, configuration keys, and deprecated symbols that show where a repository depends on the component. See [Symbol-level usage](#symbol-level-usage). |
 | `x-<ecosystem>` | no | Matching hints that consumers read, such as `x-npm.package`, `x-nodejs.major`, `x-python.kind`, or `x-github-actions.supportedFromMajor`. See [Ecosystem hints](#ecosystem-hints). |
+
+A scanner can pass the version or release line it matched as `LifecycleFinding.version`. Forecast uses this field to attach the finding to the corresponding date for grouped rules. Leave it unset when a declaration covers multiple release lines with different dates.
 
 ### Structured replacements
 
@@ -234,6 +237,25 @@ Every rule carries maintainer review metadata in `provenance`:
 | `method` | yes | How the rule was produced: `manual` (authored/reviewed by human), `imported` (drafted by an importer tool), or `upstream` (direct official platform feed). |
 | `importer` | no | Name of the importer tool when `method: "imported"` (e.g. `nodejs-schedule`, `endoflife-date`). |
 | `importerVersion` | no | Version string of the importer tool that drafted the rule. |
+
+### Source-scoped rules
+
+Set `"x-usage": { "scope": "source" }` with at least one `usage` matcher
+when a rule describes an API or a configuration setting inside a runtime. Use
+`rulesFor()` to retrieve the rule and compare `vers` against the target runtime.
+The package-level `check()` verdict excludes these rules.
+
+In `cases/<ecosystem>.json`, add `"scope": "source"` to test the version
+boundaries of these rules. Ordinary cases still check the component's lifecycle.
+See the [build-tool guide](/upgrade-rules/) and its examples.
+
+### Java and Kotlin calls
+
+For a Java or Kotlin `kind: "call"` matcher in `ebb.registry.v2`, set `module` to
+the fully qualified class name (package and class) and list the method names in
+`targets`. For example, `module: "com.example.BuildTool"` and
+`targets: ["configure"]` identify a call to `BuildTool.configure()`. Use
+`kind: "import"` for Java or Kotlin usage in the Lifecycle Format 1.0 wire schema.
 
 ### Symbol-level usage
 

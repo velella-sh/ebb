@@ -57,10 +57,10 @@ test("dotnet-2 drafts a rule for each candidate whose every version is deprecate
   assert.match(drafts.notes.join("\n"), /System\.Data\.SqlClient: only 2 of \d+ versions are deprecated/);
 });
 
-test("the committed package rule matches what the importer drafts from the recording", async () => {
+test("the committed NuGet deprecation rules match what the importer drafts from the recording", async () => {
   const drafts = (await execute(nugetDeprecationImporter, { replay: recording })).rules;
   const registry = validateRegistryV2(JSON.parse(await readFile("registry/dotnet.json", "utf8")));
-  const committed = registry.rules.filter((rule) => rule.purl.startsWith("pkg:nuget/"));
+  const committed = registry.rules.filter((rule) => rule.purl.startsWith("pkg:nuget/") && rule.event === "deprecated");
   assert.ok(committed.length >= 1);
   for (const rule of committed) {
     const draft = drafts.find((candidate) => candidate.id === rule.id);

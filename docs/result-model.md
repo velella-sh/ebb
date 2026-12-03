@@ -27,6 +27,7 @@ Stability tags on `Result` and `ResultMatch` match the JSDoc annotations in `src
 | Field | Type | Stability | Meaning |
 | --- | --- | --- | --- |
 | `ruleId` | `string` | `@stable` | Id of the matching registry rule. |
+| `matchedVia` | `"alias"` (optional) | `@stable` | A reviewed canonical PURL resolved to the stored rule identity. |
 | `event` | `"deprecated" \| "unsupported" \| "end-of-life" \| "removed" \| "scheduled"` | `@stable` | Lifecycle event on that rule, in `check`'s short form. |
 | `date` | `string \| null` | `@stable` | Deadline from the rule (`YYYY-MM-DD`), or `null` when the rule has no deadline. When `datePrecision` is `"month"`, this is the last day of that month so `daysLeft` stays usable. |
 | `datePrecision` | `"day" \| "month"` (optional) | `@experimental` | Vendor announcement precision. `"month"` when the rule carries `x-*.endOfLifeMonth`; omit for day-precision or undated rules. |
@@ -193,6 +194,16 @@ Example:
 
 ```json
 "nodejs.runtime.eol-22"
+```
+
+### `matchedVia`
+
+- **Stability:** `@stable`
+- **Type:** `"alias"` (optional)
+- **Meaning:** The requested PURL reached this rule through the [reviewed alias table](https://velella.sh/ebb/identifiers/). Direct matches omit this field.
+
+```json
+"alias"
 ```
 
 ### `event`

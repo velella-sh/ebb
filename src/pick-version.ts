@@ -8,7 +8,7 @@ import { CheckError, resolveCandidateRules } from "./check-core.js";
 import { EbbError } from "./errors.js";
 import { productsFromRules, rankProductsForName } from "./product-name.js";
 import { normalizePurl, parsePurl, purlIdentity } from "./purl.js";
-import { isIsoDate, lifecycleEventPrecedence } from "./registry.js";
+import { isComponentRule, isIsoDate, lifecycleEventPrecedence } from "./registry.js";
 import type { LifecycleEvent, RegistryV2Rule } from "./registry.js";
 import { daysLeft } from "./result.js";
 import { releaseLineFromVers } from "./rule-versions.js";
@@ -68,10 +68,6 @@ function requireIsoDate(value: string): void {
 /** The UTC calendar day. Called only when the caller did not pass `asOf`. */
 function utcToday(): string {
   return new Date().toISOString().slice(0, 10);
-}
-
-function isReleaseRule(rule: RegistryV2Rule): boolean {
-  return rule.usage === undefined || rule.usage.some((matcher) => matcher.kind !== "symbol");
 }
 
 function effectiveEvent(rule: RegistryV2Rule, asOf: string): LifecycleEvent {
@@ -294,7 +290,7 @@ function evaluate(
   custom: readonly RegistryV2Rule[] | undefined,
 ): SupportedVersionsResult {
   const selected = selectRules(purlOrName, custom);
-  const releaseRules = selected.rules.filter(isReleaseRule);
+  const releaseRules = selected.rules.filter(isComponentRule);
   const visible = releaseRules.filter((rule) => rule.provenance.observedAt <= asOf);
   if (visible.length === 0) {
     const note =

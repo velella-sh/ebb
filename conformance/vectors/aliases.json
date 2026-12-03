@@ -1,0 +1,127 @@
+[
+  {
+    "id": "canonical-repository-alias",
+    "spec": [
+      "ELF-MATCH-06"
+    ],
+    "profiles": [
+      "purl-aliases"
+    ],
+    "schemes": [
+      "semver"
+    ],
+    "rules": [
+      {
+        "id": "nodejs.runtime.eol-18",
+        "ecosystem": "nodejs",
+        "purl": "pkg:generic/nodejs",
+        "vers": "vers:semver/>=18.0.0|<19.0.0",
+        "event": "end-of-life",
+        "title": "Node.js 18 is end-of-life",
+        "summary": "Node.js 18 no longer receives security or bug fixes.",
+        "severity": "high",
+        "deadline": "2025-04-30",
+        "sources": [
+          {
+            "title": "Node.js Release Working Group schedule",
+            "url": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json",
+            "accessedAt": "2026-11-26",
+            "archiveUrl": "https://web.archive.org/web/20261017000000/https://github.com/nodejs/Release/blob/main/schedule.json",
+            "archivedAt": "2026-10-17",
+            "pointer": "/v18/end"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-10-17",
+          "reviewedAt": "2026-11-26",
+          "reviewer": "arminazimi",
+          "reviewers": [
+            "arminazimi"
+          ],
+          "method": "manual"
+        }
+      }
+    ],
+    "aliases": [
+      {
+        "purl": "pkg:generic/nodejs",
+        "canonical": "pkg:github/nodejs/node"
+      }
+    ],
+    "query": {
+      "purl": "pkg:github/nodejs/node",
+      "version": "18.20.8",
+      "asOf": "2026-12-02"
+    },
+    "expected": {
+      "status": "affected",
+      "event": "end-of-life",
+      "deadline": "2025-04-30",
+      "matchedRuleIds": [
+        "nodejs.runtime.eol-18"
+      ],
+      "matchedVia": "alias"
+    }
+  },
+  {
+    "id": "canonical-repository-alias-unaffected-version",
+    "spec": [
+      "ELF-MATCH-06"
+    ],
+    "profiles": [
+      "purl-aliases"
+    ],
+    "schemes": [
+      "semver"
+    ],
+    "rules": [
+      {
+        "id": "nodejs.runtime.eol-18",
+        "ecosystem": "nodejs",
+        "purl": "pkg:generic/nodejs",
+        "vers": "vers:semver/>=18.0.0|<19.0.0",
+        "event": "end-of-life",
+        "title": "Node.js 18 is end-of-life",
+        "summary": "Node.js 18 no longer receives security or bug fixes.",
+        "severity": "high",
+        "deadline": "2025-04-30",
+        "sources": [
+          {
+            "title": "Node.js Release Working Group schedule",
+            "url": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json",
+            "accessedAt": "2026-11-26",
+            "archiveUrl": "https://web.archive.org/web/20261017000000/https://github.com/nodejs/Release/blob/main/schedule.json",
+            "archivedAt": "2026-10-17",
+            "pointer": "/v18/end"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-10-17",
+          "reviewedAt": "2026-11-26",
+          "reviewer": "arminazimi",
+          "reviewers": [
+            "arminazimi"
+          ],
+          "method": "manual"
+        }
+      }
+    ],
+    "aliases": [
+      {
+        "purl": "pkg:generic/nodejs",
+        "canonical": "pkg:github/nodejs/node"
+      }
+    ],
+    "query": {
+      "purl": "pkg:github/nodejs/node",
+      "version": "19.0.0",
+      "asOf": "2026-12-02"
+    },
+    "expected": {
+      "status": "no-match",
+      "event": null,
+      "deadline": null,
+      "matchedRuleIds": []
+    }
+  }
+]

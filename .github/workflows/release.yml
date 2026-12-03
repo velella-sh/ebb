@@ -2,87 +2,242 @@ name: Release
 
 on:
   push:
-    tags:
-      - 'v*'
+    tags: ['v*']
+  pull_request:
+    paths:
+      - ".github/workflows/release.yml"
+  workflow_dispatch:
+    inputs:
+      attest:
+        description: Record candidate build provenance in GitHub's attestation store
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 jobs:
+  prepare:
+    name: Prepare npm release artifact
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.pack.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+
+      - run: npm ci
+      - run: npm run check
+      - run: npm run api:check
+      - run: npm run lint:rules
+      - run: npm run build:llms
+      - run: npm run size
+
+      - name: Pack and checksum the exact release bytes
+        id: pack
+        run: |
+          version=$(jq -er .version package.json)
+          budget=$(jq -er .ebb.sizeBudget package.json)
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            test "$GITHUB_REF_NAME" = "v$version"
+            test "$(jq -er .version jsr.json)" = "$version"
+          fi
+          destination="$RUNNER_TEMP/npm-release"
+          mkdir -p "$destination"
+          npm pack --pack-destination "$destination"
+          cd "$destination"
+          tarball="velella-ebb-$version.tgz"
+          size=$(wc -c < "$tarball")
+          printf 'Exact release tarball: %d / %d bytes\n' "$size" "$budget"
+          test "$size" -le "$budget"
+          sha256sum "$tarball" > "$tarball.sha256"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: npm-release
+          path: ${{ runner.temp }}/npm-release/
+          if-no-files-found: error
+
+  attest:
+    name: Attest and verify npm release artifact
+    needs: prepare
+    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.attest)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: npm-release
+          path: npm-release
+
+      - name: Check the prepared tarball before attesting
+        working-directory: npm-release
+        run: sha256sum --check ./*.sha256
+
+      - name: Attest the packed tarball
+        id: provenance
+        uses: actions/attest-build-provenance@00014ed6ed5efc5b1ab7f7f34a39eb55d41aa4f8 # v3.1.0
+        with:
+          subject-path: npm-release/velella-ebb-${{ needs.prepare.outputs.version }}.tgz
+
+      - name: Verify the originating workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.prepare.outputs.version }}
+          BUNDLE: ${{ steps.provenance.outputs.bundle-path }}
+        run: |
+          tarball="velella-ebb-$VERSION.tgz"
+          cp "$BUNDLE" "npm-release/$tarball.sigstore.json"
+          cd npm-release
+          gh attestation verify "$tarball" --bundle "$tarball.sigstore.json" \
+            --repo "$GITHUB_REPOSITORY" --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/release.yml" \
+            --source-ref "$GITHUB_REF" --source-digest "$GITHUB_SHA"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: npm-provenance
+          path: npm-release/*.sigstore.json
+          if-no-files-found: error
+
   release:
+    name: Publish and verify release
+    needs: [prepare, attest]
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
     permissions:
       contents: write
       id-token: write
-    name: Publish Release
-    runs-on: ubuntu-latest
+      attestations: read
+    env:
+      VERSION: ${{ needs.prepare.outputs.version }}
     steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
-      - name: Setup Node
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
-          registry-url: 'https://registry.npmjs.org'
+          registry-url: https://registry.npmjs.org
 
-      - name: Install dependencies
-        run: npm ci
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: npm-release
+          path: npm-release
 
-      - name: Verify checks
-        run: npm run check
-
-      - name: Verify API stability
-        run: npm run api:check
-
-      - name: Verify rule integrity
-        run: npm run lint:rules
-
-      - name: Check package size
-        run: npm run size
-
-      - name: Build package
-        run: npm run build
-
-      - name: Build LLMs documentation
-        run: npm run build:llms
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: npm-provenance
+          path: npm-release
 
       - name: Publish to npm with provenance
-        run: |
-          VERSION=$(node -p "require('./package.json').version")
-          if [ "$(npm view @velella/ebb@$VERSION version 2>/dev/null)" = "$VERSION" ]; then
-            echo "@velella/ebb@$VERSION is already published to npm, skipping."
-          else
-            if [[ "$VERSION" =~ - ]]; then
-              npm publish --provenance --access public --tag next
-            else
-              npm publish --provenance --access public --tag latest
-              # Clean up stale next dist-tag or point to current stable
-              npm dist-tag rm @velella/ebb next 2>/dev/null || npm dist-tag add @velella/ebb@$VERSION next 2>/dev/null || true
-            fi
-          fi
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          (cd npm-release && sha256sum --check "velella-ebb-$VERSION.tgz.sha256")
+          if [ "$(npm view @velella/ebb@"$VERSION" version 2>/dev/null)" = "$VERSION" ]; then
+            echo "@velella/ebb@$VERSION is already published to npm."
+          elif [[ "$VERSION" =~ - ]]; then
+            npm publish "./npm-release/velella-ebb-$VERSION.tgz" --provenance --access public --tag next
+          else
+            npm publish "./npm-release/velella-ebb-$VERSION.tgz" --provenance --access public --tag latest
+            npm dist-tag rm @velella/ebb next 2>/dev/null || npm dist-tag add @velella/ebb@"$VERSION" next 2>/dev/null || true
+          fi
 
-      - name: Setup Deno
-        uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2
+      - name: Verify npm tarball and registry provenance
+        run: |
+          candidate="$PWD/npm-release/velella-ebb-$VERSION.tgz"
+          work=$(mktemp -d)
+          cd "$work"
+          npm pack "@velella/ebb@$VERSION"
+          cmp "$candidate" "velella-ebb-$VERSION.tgz"
+          npm init -y >/dev/null
+          npm install "@velella/ebb@$VERSION" --save-exact --ignore-scripts --no-audit --no-fund
+          npm audit signatures
+          test "$(npm view "@velella/ebb@$VERSION" dist.attestations.provenance.predicateType)" = https://slsa.dev/provenance/v1
+
+      - uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2
         with:
           deno-version: v2.x
 
       - name: Publish to JSR with provenance
         run: |
-          git checkout -- evals/agents/results.json || true
-          deno publish --allow-dirty
+          if curl -fsS https://jsr.io/@velella/ebb/meta.json | jq -e --arg version "$VERSION" '.versions | has($version)' >/dev/null; then
+            echo "@velella/ebb@$VERSION is already published to JSR."
+          else
+            npm ci
+            tar -xzf "npm-release/velella-ebb-$VERSION.tgz" --strip-components=1 package/dist/src
+            deno publish --allow-dirty
+          fi
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
         with:
           generate_release_notes: true
+          body: ${{ startsWith(github.ref_name, 'v0.') && 'See the [canonical PURL migration note](https://velella.sh/ebb/migration-canonical-purls/) for identifier compatibility.' || '' }}
           draft: false
           prerelease: false
+          files: npm-release/*
+          fail_on_unmatched_files: true
+
+      - name: Verify public GitHub release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tarball="velella-ebb-$VERSION.tgz"
+          work=$(mktemp -d)
+          cd "$work"
+          gh release download "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --pattern "$tarball*"
+          sha256sum --check "$tarball.sha256"
+          gh attestation verify "$tarball" --bundle "$tarball.sigstore.json" \
+            --repo "$GITHUB_REPOSITORY" --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/release.yml" \
+            --source-ref "$GITHUB_REF" --source-digest "$GITHUB_SHA"
+
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+
+      - name: Verify the published lifecycle data release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(gh release list --repo "$GITHUB_REPOSITORY" --limit 200 --json tagName --jq '
+            [.[].tagName | select(test("^data-v[0-9]{4}\\.[0-9]{2}\\.[0-9]{2}(\\.[1-9][0-9]*)?$"))]
+            | max_by(ltrimstr("data-v") | split(".") | map(tonumber)) // empty')
+          test -n "$tag"
+          version="${tag#data-v}"
+          cd "$(mktemp -d)"
+          gh release download "$tag" --repo "$GITHUB_REPOSITORY" \
+            --pattern "ebb-data-$version*.json" --pattern 'release-log.jsonl*' --pattern SHA256SUMS
+          sha256sum --check SHA256SUMS
+          issuer=https://token.actions.githubusercontent.com
+          identity='^https://github\.com/velella-sh/ebb/\.github/workflows/data-release\.yml@refs/(?:tags/data-v\d{4}\.\d{2}\.\d{2}(?:\.\d+)?|heads/main)$'
+          for artifact in "ebb-data-$version.json" release-log.jsonl; do
+            cosign verify-blob --bundle "${artifact}.sigstore.json" \
+              --certificate-oidc-issuer "$issuer" --certificate-identity-regexp "$identity" "$artifact"
+          done
 
       - name: Update major tag (v0)
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git tag -fa v0 -m "Release v0"
+          gh auth setup-git
           git push origin v0 --force
+
+  conformance-asset:
+    needs: release
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    uses: ./.github/workflows/conformance-asset.yml

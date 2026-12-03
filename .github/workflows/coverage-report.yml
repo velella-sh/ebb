@@ -70,9 +70,10 @@ jobs:
       - name: Generate coverage from signed inputs
         env:
           GH_TOKEN: ${{ github.token }}
+          ARCHIVE_MODE: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.as_of)) && '--require-history' || '' }}
         run: |
           inputs="$RUNNER_TEMP/coverage-inputs"
-          bash tools/coverage/prepare-inputs.sh "$inputs"
+          bash tools/coverage/prepare-inputs.sh "$inputs" "$ARCHIVE_MODE"
           release_dir="$RUNNER_TEMP/coverage-release"
           bundle="ebb-data-$SITE_DATA_VERSION.json"
           gh release download "data-v$SITE_DATA_VERSION" --repo "$GITHUB_REPOSITORY" --dir "$release_dir" \
