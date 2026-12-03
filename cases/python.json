@@ -27,6 +27,16 @@
     },
     {
       "purl": "pkg:generic/python",
+      "version": "3.10.15",
+      "rules": ["python.runtime.eol-3.10-and-older"]
+    },
+    {
+      "purl": "pkg:generic/python",
+      "version": "3.11.1",
+      "rules": ["python.runtime.eol-3.11"]
+    },
+    {
+      "purl": "pkg:generic/python",
       "version": "3.12.4",
       "rules": [
         "python.module.asynchat.removed",

@@ -14,6 +14,15 @@ export const rules: readonly RegistryV2Rule[] = [
     summary: "These Python release lines no longer receive security or bug fixes from the Python core team.",
     severity: "high",
     replacement: "A supported Python release",
+    replacements: [
+      {
+        purl: "pkg:generic/python",
+        vers: "vers:pypi/>=3.11|<3.12",
+        name: "Python 3.11",
+        kind: "upgrade",
+        note: "Scheduled maintenance ends in October 2027.",
+      },
+    ],
     deadline: "2025-10-31",
     "x-release-line-deadlines": {
       "2.6": "2013-10-29",
@@ -78,9 +87,6 @@ export const rules: readonly RegistryV2Rule[] = [
       ],
     },
     "x-python": { kind: "runtime", maximumVersion: "3.9" },
-    replacements: [
-      { purl: "pkg:generic/python", vers: "vers:pypi/>=3.12|<3.13", name: "Python 3.12", kind: "upgrade" },
-    ],
   },
   {
     id: "python.package.nose.maintenance-only",
@@ -1866,6 +1872,15 @@ export const rules: readonly RegistryV2Rule[] = [
     summary: "These Python release lines no longer receive security or bug fixes from the Python core team.",
     severity: "high",
     replacement: "A supported Python release",
+    replacements: [
+      {
+        purl: "pkg:generic/python",
+        vers: "vers:pypi/>=3.11|<3.12",
+        name: "Python 3.11",
+        kind: "upgrade",
+        note: "Scheduled maintenance ends in October 2027.",
+      },
+    ],
     deadline: "2026-10-01",
     "x-release-line-deadlines": {
       "2.6": "2013-10-29",
@@ -1940,9 +1955,6 @@ export const rules: readonly RegistryV2Rule[] = [
       ],
     },
     "x-python": { kind: "runtime", maximumVersion: "3.10" },
-    replacements: [
-      { purl: "pkg:generic/python", vers: "vers:pypi/>=3.12|<3.13", name: "Python 3.12", kind: "upgrade" },
-    ],
   },
   {
     id: "python.runtime.eol-3.11",
@@ -1955,21 +1967,36 @@ export const rules: readonly RegistryV2Rule[] = [
       "The Python release cycle schedules Python 3.11 end of life as 2027-10 (month precision; no day-of-month is published). Security fixes from the Python core team stop after that month.",
     severity: "low",
     replacement: "A supported Python release",
+    replacements: [
+      {
+        purl: "pkg:generic/python",
+        vers: "vers:pypi/>=3.12|<3.13",
+        name: "Python 3.12",
+        kind: "upgrade",
+        note: "Scheduled maintenance ends in October 2028.",
+      },
+    ],
     deadline: "2027-10-31",
     sources: [
-      { title: "Status of Python versions", url: "https://devguide.python.org/versions/", accessedAt: "2026-11-15" },
+      { title: "Status of Python versions", url: "https://devguide.python.org/versions/", accessedAt: "2026-12-03" },
       {
         title: "Python release cycle (machine-readable)",
         url: "https://peps.python.org/api/release-cycle.json",
-        accessedAt: "2026-11-15",
+        accessedAt: "2026-12-03",
       },
       {
         title: "PEP 664 — Python 3.11 release schedule",
         url: "https://peps.python.org/pep-0664/",
-        accessedAt: "2026-11-15",
+        accessedAt: "2026-12-03",
       },
     ],
-    provenance: { observedAt: "2026-11-15", reviewedAt: "2026-11-15", reviewer: "unreviewed", method: "manual" },
+    provenance: {
+      observedAt: "2026-11-15",
+      reviewedAt: "2026-12-03",
+      reviewer: "codex-agent",
+      method: "manual",
+      reviewers: ["codex-agent"],
+    },
     migration: {
       constraints: [
         "Keep project metadata, local version files, CI matrices, containers, and deployment runtimes on a mutually supported Python version.",
@@ -2008,21 +2035,36 @@ export const rules: readonly RegistryV2Rule[] = [
       "The Python release cycle schedules Python 3.12 end of life as 2028-10 (month precision; no day-of-month is published). Security fixes from the Python core team stop after that month.",
     severity: "low",
     replacement: "A supported Python release",
+    replacements: [
+      {
+        purl: "pkg:generic/python",
+        vers: "vers:pypi/>=3.13|<3.14",
+        name: "Python 3.13",
+        kind: "upgrade",
+        note: "Scheduled maintenance ends in October 2029.",
+      },
+    ],
     deadline: "2028-10-31",
     sources: [
-      { title: "Status of Python versions", url: "https://devguide.python.org/versions/", accessedAt: "2026-11-15" },
+      { title: "Status of Python versions", url: "https://devguide.python.org/versions/", accessedAt: "2026-12-03" },
       {
         title: "Python release cycle (machine-readable)",
         url: "https://peps.python.org/api/release-cycle.json",
-        accessedAt: "2026-11-15",
+        accessedAt: "2026-12-03",
       },
       {
         title: "PEP 693 — Python 3.12 release schedule",
         url: "https://peps.python.org/pep-0693/",
-        accessedAt: "2026-11-15",
+        accessedAt: "2026-12-03",
       },
     ],
-    provenance: { observedAt: "2026-11-15", reviewedAt: "2026-11-15", reviewer: "unreviewed", method: "manual" },
+    provenance: {
+      observedAt: "2026-11-15",
+      reviewedAt: "2026-12-03",
+      reviewer: "codex-agent",
+      method: "manual",
+      reviewers: ["codex-agent"],
+    },
     migration: {
       constraints: [
         "Keep project metadata, local version files, CI matrices, containers, and deployment runtimes on a mutually supported Python version.",
@@ -2061,21 +2103,36 @@ export const rules: readonly RegistryV2Rule[] = [
       "The Python release cycle schedules Python 3.13 end of life as 2029-10 (month precision; no day-of-month is published). Security fixes from the Python core team stop after that month.",
     severity: "low",
     replacement: "A supported Python release",
+    replacements: [
+      {
+        purl: "pkg:generic/python",
+        vers: "vers:pypi/>=3.14|<3.15",
+        name: "Python 3.14",
+        kind: "upgrade",
+        note: "Scheduled maintenance ends in October 2030.",
+      },
+    ],
     deadline: "2029-10-31",
     sources: [
-      { title: "Status of Python versions", url: "https://devguide.python.org/versions/", accessedAt: "2026-11-15" },
+      { title: "Status of Python versions", url: "https://devguide.python.org/versions/", accessedAt: "2026-12-03" },
       {
         title: "Python release cycle (machine-readable)",
         url: "https://peps.python.org/api/release-cycle.json",
-        accessedAt: "2026-11-15",
+        accessedAt: "2026-12-03",
       },
       {
         title: "PEP 719 — Python 3.13 release schedule",
         url: "https://peps.python.org/pep-0719/",
-        accessedAt: "2026-11-15",
+        accessedAt: "2026-12-03",
       },
     ],
-    provenance: { observedAt: "2026-11-15", reviewedAt: "2026-11-15", reviewer: "unreviewed", method: "manual" },
+    provenance: {
+      observedAt: "2026-11-15",
+      reviewedAt: "2026-12-03",
+      reviewer: "codex-agent",
+      method: "manual",
+      reviewers: ["codex-agent"],
+    },
     migration: {
       constraints: [
         "Keep project metadata, local version files, CI matrices, containers, and deployment runtimes on a mutually supported Python version.",
@@ -2114,21 +2171,36 @@ export const rules: readonly RegistryV2Rule[] = [
       "The Python release cycle schedules Python 3.14 end of life as 2030-10 (month precision; no day-of-month is published). Security fixes from the Python core team stop after that month.",
     severity: "low",
     replacement: "A supported Python release",
+    replacements: [
+      {
+        purl: "pkg:generic/python",
+        vers: "vers:pypi/>=3.15|<3.16",
+        name: "Python 3.15",
+        kind: "upgrade",
+        note: "Scheduled maintenance ends in October 2031.",
+      },
+    ],
     deadline: "2030-10-31",
     sources: [
-      { title: "Status of Python versions", url: "https://devguide.python.org/versions/", accessedAt: "2026-11-15" },
+      { title: "Status of Python versions", url: "https://devguide.python.org/versions/", accessedAt: "2026-12-03" },
       {
         title: "Python release cycle (machine-readable)",
         url: "https://peps.python.org/api/release-cycle.json",
-        accessedAt: "2026-11-15",
+        accessedAt: "2026-12-03",
       },
       {
         title: "PEP 745 — Python 3.14 release schedule",
         url: "https://peps.python.org/pep-0745/",
-        accessedAt: "2026-11-15",
+        accessedAt: "2026-12-03",
       },
     ],
-    provenance: { observedAt: "2026-11-15", reviewedAt: "2026-11-15", reviewer: "unreviewed", method: "manual" },
+    provenance: {
+      observedAt: "2026-11-15",
+      reviewedAt: "2026-12-03",
+      reviewer: "codex-agent",
+      method: "manual",
+      reviewers: ["codex-agent"],
+    },
     migration: {
       constraints: [
         "Keep project metadata, local version files, CI matrices, containers, and deployment runtimes on a mutually supported Python version.",

@@ -64,6 +64,21 @@
       "purl": "pkg:generic/deno",
       "version": "0.1.0",
       "rules": ["deno.runtime.eol-0.x"]
+    },
+    {
+      "purl": "pkg:generic/bun",
+      "version": "0.8.1",
+      "rules": ["deno.bun.runtime.eol-0.x"]
+    },
+    {
+      "purl": "pkg:generic/bun",
+      "version": "1.0.36",
+      "rules": ["deno.bun.runtime.eol-1.0"]
+    },
+    {
+      "purl": "pkg:generic/bun",
+      "version": "1.4.5",
+      "rules": []
     }
   ]
 }
