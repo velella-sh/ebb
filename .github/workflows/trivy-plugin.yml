@@ -33,9 +33,13 @@ jobs:
           echo "Built ebb-trivy-plugin.tar.gz with checksum:"
           cat ebb-trivy-plugin.tar.gz.sha256
 
-      - name: Install Trivy
+      - name: Install pinned Trivy v0.77.0 with checksum
         run: |
-          curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sh -s -- -b /usr/local/bin v0.77.0
+          set -e
+          archive=trivy_0.77.0_Linux-64bit.tar.gz
+          curl -fsSL --output "$archive" "https://github.com/aquasecurity/trivy/releases/download/v0.77.0/$archive"
+          printf '%s  %s\n' c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6 "$archive" | sha256sum --check --strict
+          sudo tar -C /usr/local/bin -xzf "$archive" trivy
 
       - name: Install plugin from archive and run dry-run verification
         run: |

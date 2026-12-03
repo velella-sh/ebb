@@ -31,21 +31,19 @@ jobs:
       - name: Install pinned Trivy v0.77.0 with checksums
         run: |
           set -e
-          TRIVY_VERSION="0.77.0"
-          curl -fsSL -O "https://github.com/aquasecurity/trivy/releases/download/v${TRIVY_VERSION}/trivy_${TRIVY_VERSION}_Linux-64bit.tar.gz"
-          curl -fsSL -O "https://github.com/aquasecurity/trivy/releases/download/v${TRIVY_VERSION}/trivy_${TRIVY_VERSION}_checksums.txt"
-          sha256sum --check --ignore-missing "trivy_${TRIVY_VERSION}_checksums.txt"
-          sudo tar -C /usr/local/bin -xzf "trivy_${TRIVY_VERSION}_Linux-64bit.tar.gz" trivy
+          archive=trivy_0.77.0_Linux-64bit.tar.gz
+          curl -fsSL --output "$archive" "https://github.com/aquasecurity/trivy/releases/download/v0.77.0/$archive"
+          printf '%s  %s\n' c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6 "$archive" | sha256sum --check --strict
+          sudo tar -C /usr/local/bin -xzf "$archive" trivy
           trivy --version
 
       - name: Install pinned Grype v0.87.0 with checksums
         run: |
           set -e
-          GRYPE_VERSION="0.87.0"
-          curl -sSL -O "https://github.com/anchore/grype/releases/download/v${GRYPE_VERSION}/grype_${GRYPE_VERSION}_linux_amd64.tar.gz"
-          curl -sSL -O "https://github.com/anchore/grype/releases/download/v${GRYPE_VERSION}/grype_${GRYPE_VERSION}_checksums.txt"
-          sha256sum --check --ignore-missing "grype_${GRYPE_VERSION}_checksums.txt"
-          sudo tar -C /usr/local/bin -xzf "grype_${GRYPE_VERSION}_linux_amd64.tar.gz" grype
+          archive=grype_0.87.0_linux_amd64.tar.gz
+          curl -fsSL --output "$archive" "https://github.com/anchore/grype/releases/download/v0.87.0/$archive"
+          printf '%s  %s\n' be710d15f5477e5c77ce03d14e480263415d7ab135e04b8483663f688823087d "$archive" | sha256sum --check --strict
+          sudo tar -C /usr/local/bin -xzf "$archive" grype
           grype version
 
       - name: Scan pinned EOL container image and feed to Trivy bridge
