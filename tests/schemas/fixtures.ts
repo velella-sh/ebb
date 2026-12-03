@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readdir, readFile } from "node:fs/promises";
 import type { AnySchemaObject } from "ajv";
 import { Ajv2020 } from "ajv/dist/2020.js";
+import { isRegistryFile } from "../../src/rule-lint.js";
 import { lifecycleSchemaUrl } from "../../tools/static-api/schemas.js";
 
 export const lifecycleSchemaDir = "schemas/lifecycle/1.0";
@@ -29,9 +30,8 @@ export async function lifecycleValidators() {
 }
 
 export async function registryPaths(): Promise<string[]> {
-  const auxiliary = new Set(["aliases.json", "github-actions-shas.json", "sources.lock.json"]);
   return (await readdir("registry"))
-    .filter((name) => name.endsWith(".json") && !auxiliary.has(name))
+    .filter(isRegistryFile)
     .sort()
     .map((name) => "registry/" + name);
 }

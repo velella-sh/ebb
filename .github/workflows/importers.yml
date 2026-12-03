@@ -25,6 +25,13 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  declared:
+    if: ${{ !inputs.coverage-only && vars.EBB_DECLARED_WEEKLY == 'true' }}
+    permissions:
+      contents: write
+      pull-requests: write
+    uses: ./.github/workflows/declared-importer.yml
+
   draft:
     if: ${{ !inputs.coverage-only }}
     name: draft (${{ matrix.importer }})

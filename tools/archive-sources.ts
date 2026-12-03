@@ -11,6 +11,7 @@ import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { validateRegistryV2 } from "../src/registry.js";
 import type { RegistryV2, RegistryV2Rule } from "../src/registry.js";
+import { isRegistryFile } from "../src/rule-lint.js";
 import { buildEcosystemModules } from "./build-ecosystem-modules.js";
 
 export const ARCHIVE_REPORT_SCHEMA = "ebb.archive-report.v1" as const;
@@ -276,9 +277,7 @@ export async function backfillArchiveUrls(
   }
 
   // 2. Read all registries
-  const registryFiles = (await readdir(resolve(root, "registry"))).filter(
-    (f) => f.endsWith(".json") && f !== "sources.lock.json" && f !== "github-actions-shas.json" && f !== "aliases.json",
-  );
+  const registryFiles = (await readdir(resolve(root, "registry"))).filter(isRegistryFile);
 
   let updatedRegistries = 0;
   const loadedRegistries: { name: string; rules: RegistryV2Rule[] }[] = [];
@@ -371,9 +370,7 @@ export async function main(args: string[] = process.argv.slice(2)): Promise<numb
   const lockPath = resolve(root, "registry/sources.lock.json");
   const rawLock = JSON.parse(await readFile(lockPath, "utf8"));
 
-  const registryFiles = (await readdir(resolve(root, "registry"))).filter(
-    (f) => f.endsWith(".json") && f !== "sources.lock.json" && f !== "github-actions-shas.json" && f !== "aliases.json",
-  );
+  const registryFiles = (await readdir(resolve(root, "registry"))).filter(isRegistryFile);
 
   const loadedRegistries: { name: string; rules: RegistryV2Rule[] }[] = [];
   for (const file of registryFiles) {

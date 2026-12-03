@@ -24,6 +24,11 @@ feeds:
     date: createdAt
     formats: [rss, atom]
 collections:
+  declarations:
+    source: _data/site-records/declarations.json
+    id: component
+    references:
+      dataVersion: data-releases
   data-releases:
     source: _data/site-records/data-releases.json
     template: _templates/data-release.md

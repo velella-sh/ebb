@@ -74,11 +74,17 @@ jobs:
           gh release download "data-v${SITE_DATA_VERSION}" --repo velella-sh/ebb --dir "$release_dir" \
             --pattern "$bundle" --pattern "$bundle.sigstore.json" \
             --pattern release-log.jsonl --pattern release-log.jsonl.sigstore.json
+          git fetch --depth=1 https://github.com/velella-sh/ebb.git "refs/tags/data-v${SITE_DATA_VERSION}"
+          declaration_index=()
+          if git cat-file -e FETCH_HEAD:registry/declared.json 2>/dev/null; then
+            git show FETCH_HEAD:registry/declared.json > "$release_dir/declared.json"
+            declaration_index=(--declaration-index "$release_dir/declared.json")
+          fi
           node dist/tools/site-data/index.js \
             --bundle "$release_dir/$bundle" --signature "$release_dir/$bundle.sigstore.json" \
             --sha256 "$SITE_DATA_SHA256" --data-version "$SITE_DATA_VERSION" --as-of "$site_as_of" \
             --historical-verifier "$RUNNER_TEMP/site-tools/node_modules/@velella/ebb" \
-            --out "$RUNNER_TEMP/site-records" --mizzen-out docs/_data/site-records
+            --out "$RUNNER_TEMP/site-records" --mizzen-out docs/_data/site-records "${declaration_index[@]}"
       - name: Render the signed coverage report
         env:
           GH_TOKEN: ${{ github.token }}
@@ -224,6 +230,8 @@ jobs:
           npm run build:static-api -- --out "$RUNNER_TEMP/site/api/v1" \
             --eol-compat-out "$RUNNER_TEMP/site/api/eol-compat/v1" \
             --lifecycle-schemas-out "$RUNNER_TEMP/site/schemas/lifecycle/1.0"
+      - name: Check published declaration directory links
+        run: EBB_SITE_BUILT_HTML="$RUNNER_TEMP/site" node --test --test-name-pattern='the built declaration directory' dist/tests/declared-directory.test.js
       - name: Record built compatibility response
         id: eol-compat
         run: |

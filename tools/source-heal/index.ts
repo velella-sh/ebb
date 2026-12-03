@@ -4,6 +4,7 @@
 import { readFile, readdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import type { RegistryV2, RegistryV2Rule } from "../../src/registry.js";
+import { isRegistryFile } from "../../src/rule-lint.js";
 import { findArchivedSnapshot } from "./archive.js";
 import { findRelocatedSource } from "./relocate.js";
 
@@ -130,7 +131,7 @@ export async function applyHealToRegistry(
   const modifiedFiles: string[] = [];
   const entries = await readdir(registryDir);
   for (const entry of entries) {
-    if (!entry.endsWith(".json") || entry === "sources.lock.json" || entry === "aliases.json") continue;
+    if (!isRegistryFile(entry)) continue;
     const filePath = join(registryDir, entry);
     const content = await readFile(filePath, "utf8");
     const reg = JSON.parse(content) as RegistryV2;

@@ -1,8 +1,23 @@
 ---
 title: Projects with lifecycle declarations
 description: Submit a maintainer declaration and learn how Ebb reviews its lifecycle dates.
-layout: doc
+layout: list
 permalink: /declared/
+list:
+  collection: declarations
+  sort: component
+  fields: [component, source, badge, dataVersion]
+  columns:
+    - field: component
+      label: Project
+    - field: source
+      label: Upstream declaration
+      kind: url
+    - field: badge
+      label: Lifecycle badge
+      kind: url
+    - field: dataVersion
+      label: Data version
 ---
 
 Ebb can review lifecycle declarations for npm and PyPI packages. The project maintainer owns the policy and dates. Ebb checks the declaration against the published package and reviews the evidence before it becomes part of the dataset.
@@ -18,8 +33,8 @@ For npm, the published package metadata must identify the GitHub repository and 
 1. **Discovery.** The importer reads the declaration at the commit for the latest published package release. It checks the standalone file and the applicable manifest when both exist.
 2. **Validation.** Ebb checks the component identity, dates, and version ranges. Conflicting forms or invalid declarations do not produce new rules. A declaration with only a CLE link is recorded in the draft notes.
 3. **Review.** Dated milestones can produce draft rules with the declaration file as evidence. If a candidate rule overlaps reviewed vendor evidence, the importer holds it for a maintainer to review. A maintainer decides which changes to merge.
-4. **Release.** Approved rules become available in a later [signed data release](/data/). A submission alone does not set a publication date. The declaration importer currently runs on demand.
+4. **Release.** Approved rules become available in a later [signed data release](/data/). A submission alone does not set a publication date. The weekly workflow opens a pull request for draft changes when the crawler is enabled.
 
 ## Reviewed projects
 
-The reviewed declaration index has yet to be published. Once an entry is merged, the directory can link to the exact declaration commit, the project's badge, and the relevant data version.
+The directory shows reviewed entries from the source revision of the signed data release used to build this site. Each row links to the exact declaration commit and the project's badge.

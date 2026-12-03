@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { REGISTRY_V2_SCHEMA_VERSION, type RegistryV2Rule } from "../../src/registry.js";
 import { declaredImporter } from "../../tools/importers/declared-drafts.js";
+import { changedDeclarationEntries } from "../../tools/importers/declared-review.js";
 import { diffDrafts } from "../../tools/importers/diff.js";
 import { readRecording, replayContext } from "../../tools/importers/recording.js";
 import { runImporter } from "../../tools/importers/run.js";
@@ -24,8 +25,8 @@ const registry = (rules: RegistryV2Rule[]) => ({
   rules,
 });
 
-test("drafts the declared milestone from a commit-pinned source with pending upstream review", async () => {
-  const { rules, notes } = await run();
+test("drafts the milestone and index entry from a commit-pinned source with pending upstream review", async () => {
+  const { rules, notes, declarationEntries } = await run();
   assert.deepEqual(notes, []);
   assert.equal(rules.length, 1);
   const [draft] = rules;
@@ -40,10 +41,23 @@ test("drafts the declared milestone from a commit-pinned source with pending ups
   assert.equal(draft.sources[0]?.accessedAt, "2026-12-03");
   assert.equal(draft.provenance.method, "upstream");
   assert.equal(draft.provenance.reviewer, PENDING_REVIEWER);
+  assert.deepEqual(declarationEntries, [
+    {
+      component: draft.purl,
+      source: pinnedSource,
+      form: "lifecycle.json",
+      checkedAt: "2026-12-03",
+      validation: "valid",
+      nextEnd: draft.deadline,
+    },
+  ]);
 });
 
 test("an unchanged declaration keeps its reviewed rule ID on later observations and the boundary", async () => {
-  const [first] = (await run()).rules;
+  const {
+    rules: [first],
+    declarationEntries,
+  } = await run();
   assert.ok(first);
   const existing = { ...first, id: "declared.fixture.existing" };
   const rerun = await run([existing], "2026-12-04");
@@ -51,6 +65,11 @@ test("an unchanged declaration keeps its reviewed rule ID on later observations 
   assert.deepEqual(diff.unchanged, [existing.id]);
   assert.deepEqual(diff.added, []);
   assert.deepEqual(diff.removed, []);
+  const entry = declarationEntries?.[0];
+  assert.ok(entry);
+  assert.deepEqual(changedDeclarationEntries(rerun.declarationEntries ?? [], [entry]), []);
+  const repinned = { ...entry, source: entry.source.replace("1234567890", "abcdefabcd") };
+  assert.deepEqual(changedDeclarationEntries([repinned], [entry]), [repinned]);
 
   const crossed = await run([existing], "2027-06-01");
   assert.equal(crossed.rules[0]?.id, existing.id);
@@ -67,6 +86,7 @@ test("overlapping vendor deadlines go to review and an adjacent range remains in
     vers: "vers:pypi/>=2.5|<3.5",
     deadline: "2027-10-01",
     sources: [{ title: "Vendor support plan", url: "https://example.test/vendor", accessedAt: "2026-12-03" }],
+    provenance: { ...first.provenance, importer: "pypi-status", method: "imported" as const },
   };
   const held = await run([vendor]);
   assert.deepEqual(held.rules, []);

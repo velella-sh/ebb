@@ -1,6 +1,7 @@
 import type { ImageVariantTable } from "../../src/image-variants.js";
 import type { CompatibilityTable } from "../../src/compat.js";
 import type { RegistryV2Rule } from "../../src/registry.js";
+import type { DeclaredIndexEntry } from "./declared-index.js";
 
 /** Reviewer recorded on every importer draft. The bundled registries may never contain it. */
 export const PENDING_REVIEWER = "pending-review";
@@ -43,6 +44,8 @@ export interface ImporterOutput {
   rules: DraftRule[];
   /** What the importer skipped or could not decide, in a stable order, for the reviewer. */
   notes: string[];
+  /** Validated declaration index entries still awaiting maintainer review. */
+  declarationEntries?: DeclaredIndexEntry[];
 }
 
 export interface Importer {
@@ -95,6 +98,7 @@ export interface DraftRegistry {
   observedAt: string;
   rules: RegistryV2Rule[];
   notes: string[];
+  declarationEntries?: DeclaredIndexEntry[];
 }
 
 export async function fetchJson<T>(context: ImporterContext, url: string, options?: FetchOptions): Promise<T> {

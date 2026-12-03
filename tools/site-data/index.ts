@@ -4,6 +4,8 @@ import { readFile, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
+import { readDeclarationIndex } from "../importers/declared-index.js";
+import { writeDeclarationDirectory } from "./declarations.js";
 import { generateSiteData } from "./generate.js";
 import { writeSitePages } from "./pages.js";
 import { readSiteRelease } from "./release.js";
@@ -28,11 +30,13 @@ export async function main(argv: string[]): Promise<void> {
   const historicalVerifier = getArg(argv, "--historical-verifier");
   const mizzenOut = getArg(argv, "--mizzen-out");
   const ruleRoutesOut = getArg(argv, "--rule-routes-out");
+  const declarationIndex = getArg(argv, "--declaration-index");
   const asOf = getArg(argv, "--as-of");
   const shouldValidate = argv.includes("--validate") || bundlePath !== undefined;
   if (!bundlePath && (signaturePath || sha256 || historicalVerifier || mizzenOut || ruleRoutesOut)) {
     throw new Error("Signed release options require --bundle.");
   }
+  if (declarationIndex && !mizzenOut) throw new Error("--declaration-index requires signed Mizzen site records.");
   if (bundlePath && (!signaturePath || !sha256 || !dataVersion)) {
     throw new Error("Signed site data requires --signature, --sha256 and --data-version.");
   }
@@ -69,6 +73,8 @@ export async function main(argv: string[]): Promise<void> {
   }
   if (mizzenOut && rules && releaseLog) {
     await writeSitePages({ from: outDir, out: mizzenOut, version: result.dataVersion, rules, asOf, releaseLog });
+    const entries = declarationIndex ? await readDeclarationIndex(root, declarationIndex) : [];
+    await writeDeclarationDirectory(mizzenOut, entries, result.dataVersion);
   }
   if (ruleRoutesOut) {
     const { records } = JSON.parse(await readFile(join(outDir, "rules.json"), "utf8")) as {

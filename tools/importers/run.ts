@@ -77,7 +77,14 @@ export async function runImporter(importer: Importer, context: ImporterContext):
         .join("\n")}`,
     );
   }
-  return { importer: importer.id, ecosystem: importer.ecosystem, observedAt, rules, notes: output.notes };
+  return {
+    importer: importer.id,
+    ecosystem: importer.ecosystem,
+    observedAt,
+    rules,
+    notes: output.notes,
+    ...(output.declarationEntries !== undefined && { declarationEntries: output.declarationEntries }),
+  };
 }
 
 /** A context that reads from the network, for maintainer runs and scheduled CI. */

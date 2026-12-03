@@ -7,6 +7,7 @@ import { loadRegistries } from "../check-sources.js";
 import { declarationRule } from "../lifecycle-declaration.js";
 import { isoDate } from "./canonical.js";
 import type { DeclaredCandidate } from "./declared-candidates.js";
+import { declarationIndexEntry } from "./declared-index.js";
 import { readValidatedDeclarations } from "./declared-validate.js";
 import { compareClaims } from "./disagreements.js";
 import type { DraftRule, Importer } from "./types.js";
@@ -36,6 +37,8 @@ export function declaredImporter(
       const { declarations, notes } = await readValidatedDeclarations(context, options.candidates);
       const day = isoDate(context.now);
       const rules: DraftRule[] = [];
+      const imported = (rule: RegistryV2Rule) =>
+        rule.provenance.importer === this.id || rule.ecosystem === this.ecosystem;
       for (const { declaration, source } of declarations) {
         if (declaration.cle) notes.push(`Skipped ${declaration.component}: CLE-only declaration at ${source.url}.`);
         const existing = registered.filter((rule) => rule.purl === declaration.component && isComponentRule(rule));
@@ -52,12 +55,10 @@ export function declaredImporter(
             if (!draft) continue;
 
             const sameMilestone = existing.filter((rule) => observation(rule.event) === observation(draft.event));
-            const previous = sameMilestone.find(
-              (rule) => rule.ecosystem === this.ecosystem && rule.vers === draft.vers,
-            );
+            const previous = sameMilestone.find((rule) => imported(rule) && rule.vers === draft.vers);
             const range = parseVers(draft.vers);
             const overlapping = sameMilestone.filter(
-              (rule) => rule.ecosystem !== this.ecosystem && declarationRangesOverlap(range, parseVers(rule.vers)),
+              (rule) => !imported(rule) && declarationRangesOverlap(range, parseVers(rule.vers)),
             );
             for (const rule of overlapping) {
               const conflict = compareClaims({ importer: this.id, rule: draft }, { importer: rule.ecosystem, rule });
@@ -72,12 +73,18 @@ export function declaredImporter(
             if (overlapping.length === 0) rules.push(previous ? { ...draft, id: previous.id } : draft);
             else if (previous) {
               const { provenance: _provenance, ...unchanged } = previous;
-              rules.push(unchanged);
+              rules.push({ ...unchanged, ecosystem: this.ecosystem });
             }
           }
         }
       }
-      return { rules, notes };
+      return {
+        rules,
+        notes,
+        declarationEntries: declarations.map(({ declaration, source }) =>
+          declarationIndexEntry(declaration, source, day),
+        ),
+      };
     },
   };
 }

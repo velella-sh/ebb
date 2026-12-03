@@ -61,6 +61,7 @@ const UNSCHEDULED_IMPORTERS = new Set(["android-1", "kubernetes-2", "rust-2", "t
 
 test("the weekly workflow runs every schedulable importer whose registry file exists, and nothing else", async () => {
   const { existsSync } = await import("node:fs");
+  const { isRegistryFile } = await import("../src/rule-lint.js");
   const { parse } = await import("yaml");
   const workflow = parse(await read(".github/workflows/importers.yml")) as {
     permissions: unknown;
@@ -79,10 +80,10 @@ test("the weekly workflow runs every schedulable importer whose registry file ex
     );
   }
   const expected = importers
-    .filter(
-      (importer) =>
-        existsSync(resolve(`registry/${importer.ecosystem}.json`)) && !UNSCHEDULED_IMPORTERS.has(importer.id),
-    )
+    .filter((importer) => {
+      const file = `${importer.ecosystem}.json`;
+      return isRegistryFile(file) && existsSync(resolve("registry", file)) && !UNSCHEDULED_IMPORTERS.has(importer.id);
+    })
     .map((importer) => [importer.id, importer.ecosystem])
     .sort();
   const drafted = workflow.jobs.draft.strategy.matrix.include.map((entry) => [entry.importer, entry.ecosystem]).sort();

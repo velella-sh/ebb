@@ -6,6 +6,7 @@ import { gzipSync } from "node:zlib";
 import { DEFAULT_STATIC_API_BASE_URL } from "../../src/api.js";
 import { purlIdentity } from "../../src/purl.js";
 import type { RegistryV2, RegistryV2Rule } from "../../src/registry.js";
+import { isRegistryFile } from "../../src/rule-lint.js";
 import { generateEcosystemsCollection, generateReleasesCollection, generateUpcomingCollection } from "./collections.js";
 import { generateComponentRecord, type ComponentRecord } from "./components.js";
 import { generateLineRecordsForComponent, type ReleaseLineRecord } from "./lines.js";
@@ -76,15 +77,7 @@ export async function generateSiteData(options: GenerateSiteDataOptions = {}): P
   } else {
     const registryDir = join(root, "registry");
     const entries = await readdir(registryDir);
-    const registryFiles = entries
-      .filter(
-        (f) =>
-          f.endsWith(".json") &&
-          !f.includes("sources.lock") &&
-          !f.includes("github-actions-shas") &&
-          f !== "aliases.json",
-      )
-      .sort();
+    const registryFiles = entries.filter(isRegistryFile).sort();
 
     for (const file of registryFiles) {
       const raw = await readFile(join(registryDir, file), "utf8");

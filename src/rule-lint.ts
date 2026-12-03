@@ -31,11 +31,10 @@ export interface RuleLintResult {
   warnings: RuleLintIssue[];
 }
 
-/** Files under `registry/` that are not lifecycle registries. */
-const NOT_A_REGISTRY = new Set(["aliases.json", "sources.lock.json"]);
+const NOT_A_REGISTRY = /^(?:aliases|declared|sources\.lock)\.json$|-shas\.json$/u;
 
-function isRegistryFile(name: string): boolean {
-  return name.endsWith(".json") && !NOT_A_REGISTRY.has(name) && !name.endsWith("-shas.json");
+export function isRegistryFile(name: string): boolean {
+  return name.endsWith(".json") && !NOT_A_REGISTRY.test(name);
 }
 
 /** Every lifecycle registry under `root/registry`, in a stable order. */

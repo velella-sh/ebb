@@ -13,6 +13,7 @@ import { supportedVersions } from "../../src/pick-version.js";
 import type { EolPrediction, PredictionTable } from "../../src/predict.js";
 import { parsePurl, purlIdentity } from "../../src/purl.js";
 import type { RegistryV2, RegistryV2Rule, ReplacementItem } from "../../src/registry.js";
+import { isRegistryFile } from "../../src/rule-lint.js";
 import { sourcesOf } from "../../src/sources-of.js";
 import { writeCalendars } from "./calendar.js";
 import { type CardIndexEntry, checkTotalCardSize, loadCardEvidence, writeTimelineCard } from "./cards.js";
@@ -172,15 +173,7 @@ export async function generateStaticApi(options: GenerateStaticApiOptions): Prom
   // Read all registry files
   const registryDir = join(root, "registry");
   const registryEntries = await readdir(registryDir);
-  const registryFiles = registryEntries
-    .filter(
-      (f) =>
-        f.endsWith(".json") &&
-        !f.includes("sources.lock") &&
-        !f.includes("github-actions-shas") &&
-        f !== "aliases.json",
-    )
-    .sort();
+  const registryFiles = registryEntries.filter(isRegistryFile).sort();
 
   const allRules: RegistryV2Rule[] = [];
   const rulesByEcosystem = new Map<string, RegistryV2Rule[]>();

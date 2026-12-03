@@ -4,9 +4,11 @@ import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
+import { writeDeclarationDirectory } from "../tools/site-data/declarations.js";
 import { writeDeclaredBadges } from "../tools/static-api/declared-badge.js";
 
 const tools = process.env.EBB_SITE_TOOLS;
+const builtSite = process.env.EBB_SITE_BUILT_HTML;
 const dataVersion = "2099.01.01";
 const project = {
   component: "pkg:npm/%40scope/example",
@@ -64,4 +66,46 @@ test("the directory links verified projects to pinned sources, generated badges 
   for (const { component } of [invalid, missingSource, missingBadge]) {
     assert.ok(!page.includes(component), `${component} is excluded`);
   }
+});
+
+test("the built declaration directory exposes every verified project, badge and signed data version", {
+  skip: !builtSite,
+}, async () => {
+  assert.ok(builtSite);
+  const [page, rows] = await Promise.all([
+    readFile(join(builtSite, "declared", "index.html"), "utf8"),
+    readFile("docs/_data/site-records/declarations.json", "utf8").then(
+      (data) => JSON.parse(data) as Array<Pick<typeof project, "component" | "source" | "badge" | "dataVersion">>,
+    ),
+  ]);
+  for (const { component, source, badge, dataVersion } of rows) {
+    assert.ok(page.includes(component));
+    assert.ok(page.includes(`href="${source}"`));
+    assert.ok(page.includes(`href="/ebb${badge}"`));
+    assert.ok(page.includes(dataVersion));
+    assert.ok(page.includes(`href="/ebb/data-releases/${dataVersion}/"`));
+    assert.match(await readFile(join(builtSite, badge.slice(1)), "utf8"), /lifecycle:/u);
+  }
+});
+
+test("the production declaration projection excludes invalid entries and uses the signed version", async (t) => {
+  const out = await mkdtemp(join(tmpdir(), "ebb-declaration-projection-"));
+  t.after(() => rm(out, { recursive: true, force: true }));
+  const { component, source, validation } = project;
+  const entry = {
+    component,
+    source,
+    validation,
+    form: "lifecycle.json",
+    checkedAt: "2099-01-01",
+    nextEnd: null,
+  } as const;
+  await writeDeclarationDirectory(
+    out,
+    [entry, { ...entry, component: "pkg:npm/invalid", validation: "invalid" }],
+    dataVersion,
+  );
+  assert.deepEqual(JSON.parse(await readFile(join(out, "declarations.json"), "utf8")), [
+    { component, source, dataVersion, badge: project.badge },
+  ]);
 });
