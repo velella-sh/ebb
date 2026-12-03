@@ -1,5 +1,9 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
+import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { test } from "node:test";
 import { renderPrompt } from "../../evals/cutoff/context.js";
 import { readQuestions } from "../../evals/cutoff/questions.js";
@@ -58,6 +62,8 @@ test("model and answer input order cannot change the comparison, accessible card
     result,
     renderRecordedReport(set, [{ ...run, answers: [...run.answers].reverse() }, second], rawUrl),
   );
+  assert.equal(result.audit.origin, "provider-api");
+  assert.equal(result.audit.questionSetSha256, questionSetSha256(set));
   assert.equal(result.audit.total, 48);
   assert.equal(result.audit.rows.length, 20);
   assert.equal(new Set(result.audit.rows.map(({ id }) => id)).size, 20);
@@ -76,6 +82,16 @@ test("model and answer input order cannot change the comparison, accessible card
   assert.ok(result.svg.includes(`>${headline[2]}</text>`));
   assert.ok(result.svg.includes(`Lifecycle reference date ${set.asOf} UTC`));
   assert.doesNotMatch(result.svg, /<(?:script|image|foreignObject)\b/u);
+});
+
+test("the standalone preview audit identifies its synthetic source and pinned question set", async (t) => {
+  const out = await mkdtemp(join(tmpdir(), "ebb-cutoff-report-"));
+  t.after(() => rm(out, { recursive: true, force: true }));
+  execFileSync(process.execPath, ["dist/tools/cutoff-report.js", "--preview", "--out", out]);
+  const audit = JSON.parse(await readFile(join(out, "preview-audit.json"), "utf8"));
+  assert.equal(audit.origin, "synthetic-fixture");
+  assert.equal(audit.questionSetSha256, questionSetSha256(source));
+  assert.equal(audit.rows.length, 20);
 });
 
 test("Wilson intervals retain exact boundary rates and match a two-sided reference example", () => {

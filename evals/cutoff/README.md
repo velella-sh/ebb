@@ -74,7 +74,7 @@ node dist/tools/cutoff-report.js --recorded recordings/cutoff-raw-*.json \
   --out cutoff-output
 ```
 
-The report lists each outcome's count and Wilson interval for overall and per-ecosystem paired-arm rates. Its headline and SVG show the first model in model-ID order. For the manual audit, `cutoff-audit.json` selects up to 20 replies without replacement by sorting the SHA-256 digest of `ebb-cutoff-audit-v1`, a NUL separator and the provider/model/question/arm ID. Compare each raw reply independently with the question and its signed answer key. Report the disagreement count over audited replies in [#743](https://github.com/velella-sh/ebb/issues/743), along with the seed and row IDs so the sample can be reproduced.
+The report lists each outcome's count and Wilson interval for overall and per-ecosystem paired-arm rates. Its headline and SVG show the first model in model-ID order. Both audit JSON files include the question-set digest. The preview records `synthetic-fixture` as its source and the recorded-answer audit uses `provider-api`. For the manual audit, `cutoff-audit.json` selects up to 20 replies without replacement by sorting the SHA-256 digest of `ebb-cutoff-audit-v1`, a NUL separator and the provider/model/question/arm ID. Compare each raw reply independently with the question and its signed answer key. Report the disagreement count over audited replies in [#743](https://github.com/velella-sh/ebb/issues/743), along with the seed and row IDs so the sample can be reproduced.
 
 ## Plan for collecting and publishing real replies
 

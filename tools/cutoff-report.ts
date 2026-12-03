@@ -7,6 +7,7 @@ import { labels, type QuestionSet, readQuestions } from "../evals/cutoff/questio
 import {
   arms,
   auditSample,
+  questionSetSha256,
   type RecordedRun,
   type ScoredAnswer,
   scorePreview,
@@ -128,7 +129,11 @@ ${reproduction}
   return {
     page,
     svg: card(label, set.asOf, baseline!.endOfLife, withEbb!.endOfLife),
-    audit: auditSample(models, auditSeed),
+    audit: {
+      origin: preview ? "synthetic-fixture" : "provider-api",
+      questionSetSha256: questionSetSha256(set),
+      ...auditSample(models, auditSeed),
+    },
   };
 }
 
