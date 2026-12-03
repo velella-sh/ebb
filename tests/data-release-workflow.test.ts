@@ -271,6 +271,7 @@ test("data-release-7: manages failure issue on scheduled runs and reuses existin
 test("data-release-8: prepares a patch pull request with fresh data after release", () => {
   assert.match(commands, /npm version patch --no-git-tag-version/);
   assert.match(commands, /npm version patch --no-git-tag-version\s+node dist\/tools\/sync-patch-version\.js/);
+  assert.match(commands, /sync-patch-version\.js\s+npm run refresh:cli-time-golden/);
   assert.match(commands, /gh pr create/);
   assert.match(commands, /--body-file github-release-notes\.md/);
 });

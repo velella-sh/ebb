@@ -371,7 +371,8 @@ jobs:
           git checkout -B "$branch"
           npm version patch --no-git-tag-version
           node dist/tools/sync-patch-version.js
-          git add package.json package-lock.json jsr.json server.json src/version.ts
+          npm run refresh:cli-time-golden
+          git add package.json package-lock.json jsr.json server.json src/version.ts tests/fixtures/cli-time
           git commit -m "chore(release): bump package version for data release ${VERSION}"
           gh auth setup-git
           git push --force origin "$branch"
