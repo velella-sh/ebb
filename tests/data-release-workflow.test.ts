@@ -270,8 +270,31 @@ test("data-release-7: manages failure issue on scheduled runs and reuses existin
 
 test("data-release-8: prepares a patch pull request with fresh data after release", () => {
   assert.match(commands, /npm version patch --no-git-tag-version/);
+  assert.match(commands, /npm version patch --no-git-tag-version\s+node dist\/tools\/sync-patch-version\.js/);
   assert.match(commands, /gh pr create/);
   assert.match(commands, /--body-file github-release-notes\.md/);
+});
+
+test("the patch version is copied to the runtime and both registry manifests", {
+  skip: process.platform === "win32",
+}, async (t) => {
+  const cwd = await stepDirectory(t);
+  await mkdir(join(cwd, "src"));
+  await writeFile(join(cwd, "package.json"), JSON.stringify({ name: "@velella/ebb", version: "0.2.2" }));
+  await writeFile(join(cwd, "jsr.json"), JSON.stringify({ name: "@velella/ebb", version: "0.2.1" }));
+  const other = { registryType: "npm", identifier: "other-package", version: "1.0.0" };
+  const serverPackage = { registryType: "npm", identifier: "@velella/ebb", version: "0.2.1" };
+  await writeFile(join(cwd, "server.json"), JSON.stringify({ version: "0.2.1", packages: [other, serverPackage] }));
+  await writeFile(join(cwd, "src/version.ts"), 'export const VERSION = "0.2.1";\n');
+  const result = runStep(cwd, "node dist/tools/sync-patch-version.js");
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(await readFile(join(cwd, "src/version.ts"), "utf8"), 'export const VERSION = "0.2.2";\n');
+  const readJson = async (name: string) => JSON.parse(await readFile(join(cwd, name), "utf8"));
+  assert.deepEqual(await readJson("jsr.json"), { name: "@velella/ebb", version: "0.2.2" });
+  assert.deepEqual(await readJson("server.json"), {
+    version: "0.2.2",
+    packages: [other, { ...serverPackage, version: "0.2.2" }],
+  });
 });
 
 async function stepDirectory(t: TestContext): Promise<string> {

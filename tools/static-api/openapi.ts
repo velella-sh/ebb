@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
+import { VERSION } from "../../src/version.js";
 
 export interface EndpointSpec {
   path: string;
@@ -197,7 +198,7 @@ export async function generateOpenApi(options?: GenerateOpenApiOptions): Promise
       const pkg = JSON.parse(await readFile(join(root, "package.json"), "utf8")) as { version: string };
       version = pkg.version;
     } catch {
-      version = "0.2.1";
+      version = VERSION;
     }
   }
 
