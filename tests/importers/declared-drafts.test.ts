@@ -1,0 +1,85 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { REGISTRY_V2_SCHEMA_VERSION, type RegistryV2Rule } from "../../src/registry.js";
+import { declaredImporter } from "../../tools/importers/declared-drafts.js";
+import { diffDrafts } from "../../tools/importers/diff.js";
+import { readRecording, replayContext } from "../../tools/importers/recording.js";
+import { runImporter } from "../../tools/importers/run.js";
+import { PENDING_REVIEWER } from "../../tools/importers/types.js";
+
+const candidates = [{ ecosystem: "pypi", name: "Declared_Fixture", reason: "Synthetic fixture" }] as const;
+const recording = await readRecording("tests/importers/recordings/declared-pypi.json");
+const pinnedSource =
+  "https://raw.githubusercontent.com/example-org/declared-fixture/1234567890abcdef1234567890abcdef12345678/lifecycle.json";
+
+const run = (registryRules: readonly RegistryV2Rule[] = [], date?: string) =>
+  runImporter(
+    declaredImporter({ candidates, registryRules }),
+    replayContext(recording, date ? new Date(date) : undefined),
+  );
+
+const registry = (rules: RegistryV2Rule[]) => ({
+  schemaVersion: REGISTRY_V2_SCHEMA_VERSION,
+  ecosystem: "declared",
+  rules,
+});
+
+test("drafts the declared milestone from a commit-pinned source with pending upstream review", async () => {
+  const { rules, notes } = await run();
+  assert.deepEqual(notes, []);
+  assert.equal(rules.length, 1);
+  const [draft] = rules;
+  assert.ok(draft);
+  assert.equal(draft.purl, "pkg:pypi/declared-fixture");
+  assert.equal(draft.vers, "vers:pypi/>=2.0|<3.0");
+  assert.equal(draft.event, "scheduled-end-of-life");
+  assert.equal(draft.deadline, "2027-06-01");
+  assert.equal(draft.severity, "low");
+  assert.equal(draft.confidence, "confirmed");
+  assert.equal(draft.sources[0]?.url, pinnedSource);
+  assert.equal(draft.sources[0]?.accessedAt, "2026-12-03");
+  assert.equal(draft.provenance.method, "upstream");
+  assert.equal(draft.provenance.reviewer, PENDING_REVIEWER);
+});
+
+test("an unchanged declaration keeps its reviewed rule ID on later observations and the boundary", async () => {
+  const [first] = (await run()).rules;
+  assert.ok(first);
+  const existing = { ...first, id: "declared.fixture.existing" };
+  const rerun = await run([existing], "2026-12-04");
+  const diff = diffDrafts(rerun, registry([existing]));
+  assert.deepEqual(diff.unchanged, [existing.id]);
+  assert.deepEqual(diff.added, []);
+  assert.deepEqual(diff.removed, []);
+
+  const crossed = await run([existing], "2027-06-01");
+  assert.equal(crossed.rules[0]?.id, existing.id);
+  assert.equal(crossed.rules[0]?.event, "end-of-life");
+});
+
+test("overlapping vendor deadlines go to review and an adjacent range remains independent", async () => {
+  const [first] = (await run()).rules;
+  assert.ok(first);
+  const vendor = {
+    ...first,
+    id: "pypi.fixture.vendor",
+    ecosystem: "python",
+    vers: "vers:pypi/>=2.5|<3.5",
+    deadline: "2027-10-01",
+    sources: [{ title: "Vendor support plan", url: "https://example.test/vendor", accessedAt: "2026-12-03" }],
+  };
+  const held = await run([vendor]);
+  assert.deepEqual(held.rules, []);
+  assert.equal(held.notes.length, 1);
+  assert.match(held.notes[0]!, /pypi\.fixture\.vendor.*>=2\.5\|<3\.5.*disagreement on deadline/u);
+  assert.ok(held.notes[0]?.includes(pinnedSource));
+  assert.ok(held.notes[0]?.includes(vendor.sources[0]!.url));
+
+  const reviewed = { ...first, id: "declared.fixture.existing" };
+  const { unchanged, removed, changed } = diffDrafts(await run([vendor, reviewed]), registry([reviewed]));
+  assert.deepEqual({ unchanged, removed, changed }, { unchanged: [reviewed.id], removed: [], changed: [] });
+
+  const adjacent = await run([{ ...vendor, vers: "vers:pypi/>=3.0|<4.0" }]);
+  assert.deepEqual(adjacent.rules, [first]);
+  assert.deepEqual(adjacent.notes, []);
+});

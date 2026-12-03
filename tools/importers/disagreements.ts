@@ -44,7 +44,9 @@ export interface Disagreement {
 
 const keyOf = (purl: string, vers: string) => createHash("sha256").update(`${purl} ${vers}`).digest("hex").slice(0, 12);
 
-function claimOf(importer: string, rule: RegistryV2Rule): Claim {
+type ClaimRule = Pick<RegistryV2Rule, "id" | "event" | "deadline" | "sources" | "purl" | "vers">;
+
+function claimOf(importer: string, rule: ClaimRule): Claim {
   return {
     importer,
     ruleId: rule.id,
@@ -59,6 +61,17 @@ function differingFields(claims: readonly Claim[]): Disagreement["fields"] {
   if (new Set(claims.map((claim) => claim.event)).size > 1) fields.push("event");
   if (new Set(claims.map((claim) => claim.deadline)).size > 1) fields.push("deadline");
   return fields;
+}
+
+/** Describe a disagreement between a proposed observation and one overlapping registry rule. */
+export function compareClaims(
+  first: { importer: string; rule: ClaimRule },
+  second: { importer: string; rule: ClaimRule },
+): Disagreement | undefined {
+  const { purl, vers } = first.rule;
+  const claims = [claimOf(first.importer, first.rule), claimOf(second.importer, second.rule)];
+  const fields = differingFields(claims);
+  return fields.length ? { key: keyOf(purl, vers), purl, vers, fields, claims } : undefined;
 }
 
 /**

@@ -40,6 +40,40 @@ export interface DeclarationRequest {
   vendorRules?: Pick<RegistryV2Rule, "purl" | "vers" | "event" | "deadline">[];
 }
 
+/** Project one declared milestone. Review callers supply the actual review day and stamp provenance. */
+export function declarationRule(
+  component: string,
+  versions: string,
+  key: Milestone,
+  value: string | { date: string; planned: true },
+  evidence: Pick<NonNullable<DeclarationRequest["evidence"]>, "url" | "ecosystem" | "observedAt" | "reviewedAt">,
+): Omit<RegistryV2Rule, "provenance"> | undefined {
+  const planned = typeof value !== "string";
+  const deadline = typeof value === "string" ? value : value.date;
+  const declaredEvent = milestones[key].event;
+  const future = deadline > evidence.reviewedAt;
+  if (declaredEvent === "end-of-support" && future) return undefined;
+  const event = declaredEvent === "end-of-life" && future ? "scheduled-end-of-life" : declaredEvent;
+  const id = createHash("sha256")
+    .update(JSON.stringify([component, versions, key]))
+    .digest("hex")
+    .slice(0, 20);
+  return {
+    id: `declaration.${id}`,
+    ecosystem: evidence.ecosystem,
+    purl: component,
+    vers: versions,
+    event,
+    deadline,
+    title: `${component} ${event}`,
+    summary: `Maintainer declaration gives ${deadline} as ${event} for ${versions}.`,
+    severity: "low",
+    confidence: planned ? "likely" : "confirmed",
+    ...(planned && { confidenceNote: "The maintainer marked this date as planned." }),
+    sources: [{ title: "Maintainer lifecycle declaration", url: evidence.url, accessedAt: evidence.observedAt }],
+  };
+}
+
 function reject(requirement: string): never {
   throw new DeclarationError(declarationIssue(requirement, "", ""));
 }
@@ -124,44 +158,27 @@ export function declarationAnswer(input: DeclarationRequest, validate: SchemaVal
       for (const key of Object.keys(milestones) as Milestone[]) {
         const value = line[key];
         if (value === undefined) continue;
-        const planned = typeof value !== "string";
         const deadline = typeof value === "string" ? value : value.date;
-        const { program, event: declaredEvent } = milestones[key];
+        const { program } = milestones[key];
         if (program) programs.add(program);
         cleEvent(program ? "endOfSupport" : "endOfLife", deadline, {
           versions: [{ range: versions }],
           ...(program && { supportId: program }),
         });
-        const future = deadline > evidence.reviewedAt;
-        if (declaredEvent === "end-of-support" && future) continue;
-        const event = declaredEvent === "end-of-life" && future ? "scheduled-end-of-life" : declaredEvent;
+        const rule = declarationRule(doc.component, versions, key, value, evidence);
+        if (!rule) continue;
         if (
           input.vendorRules?.some(
             (vendor) =>
               vendor.purl === doc.component &&
               vendor.vers === versions &&
-              (vendor.event === event || (declaredEvent === "end-of-life" && vendor.event === declaredEvent)) &&
+              (vendor.event === rule.event || (key === "endOfLife" && vendor.event === "end-of-life")) &&
               vendor.deadline !== deadline,
           )
         )
           reject("07");
-        const id = createHash("sha256")
-          .update(JSON.stringify([doc.component, versions, key]))
-          .digest("hex")
-          .slice(0, 20);
         rules.push({
-          id: `declaration.${id}`,
-          ecosystem: evidence.ecosystem,
-          purl: doc.component,
-          vers: versions,
-          event,
-          deadline,
-          title: `${doc.component} ${event}`,
-          summary: `Maintainer declaration gives ${deadline} as ${event} for ${versions}.`,
-          severity: "low",
-          confidence: planned ? "likely" : "confirmed",
-          ...(planned && { confidenceNote: "The maintainer marked this date as planned." }),
-          sources: [{ title: "Maintainer lifecycle declaration", url: evidence.url, accessedAt: evidence.observedAt }],
+          ...rule,
           provenance: {
             observedAt: evidence.observedAt,
             reviewedAt: evidence.reviewedAt,

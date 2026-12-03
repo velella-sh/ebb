@@ -17,7 +17,10 @@ function coversAfter(range: VersRange, compare: (a: string, b: string) => number
   return covered ?? range.constraints.every(({ comparator }) => comparator === "!=");
 }
 
-function overlaps(first: VersRange, second: VersRange, compare: (a: string, b: string) => number): boolean {
+export function declarationRangesOverlap(first: VersRange, second: VersRange): boolean {
+  const scheme = versionScheme(first.scheme);
+  if (scheme !== versionScheme(second.scheme)) return false;
+  const { compare } = scheme;
   // Coverage changes only at a constraint. Check the boundary itself and the open space after it.
   return (
     (coversAfter(first, compare) && coversAfter(second, compare)) ||
@@ -63,7 +66,7 @@ export function declarationSemantics(doc: Declaration): Issue[] {
           add("02", `${path}/versions`, "use the same version ordering for every line");
           break;
         }
-        if (overlaps(prior.range, range, scheme.compare)) {
+        if (declarationRangesOverlap(prior.range, range)) {
           add("02", `${path}/versions`, `version range overlaps line ${prior.index + 1}`);
           break;
         }

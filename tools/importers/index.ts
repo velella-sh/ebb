@@ -7,6 +7,7 @@ import { dartDiscontinuedImporter } from "./dart-1.js";
 import { postgresqlVersioningImporter } from "./database-1.js";
 import { powershellLifecycleImporter } from "./shell-1.js";
 import { databaseVendorLifecycleImporter } from "./database-2.js";
+import { declaredImporter } from "./declared-drafts.js";
 import { dotnetReleasesImporter } from "./dotnet-1.js";
 import { nugetDeprecationImporter } from "./dotnet-2.js";
 import { endoflifeDateImporter } from "./endoflife.js";
@@ -45,6 +46,7 @@ export const importers: readonly RegisteredImporter[] = [
   containerOfficialImagesImporter,
   cmakePolicyImporter,
   dartDiscontinuedImporter,
+  declaredImporter(),
   postgresqlVersioningImporter,
   databaseVendorLifecycleImporter,
   dotnetReleasesImporter,
