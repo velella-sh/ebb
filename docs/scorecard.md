@@ -35,7 +35,7 @@ The published [OpenSSF API response](https://api.securityscorecards.dev/projects
 
 OpenSSF published a score of **6** for `dadd37d` on 2 December 2026. Branch-Protection and Code-Review both scored 0 in that result. The subsequent [main ruleset](https://github.com/velella-sh/ebb/rules/28593791) requires the Schema compatibility check. Requiring a pull request and independent approval, and choosing a separate PR-author identity, are still tracked in [#722](https://github.com/velella-sh/ebb/issues/722). The [public Scorecard](https://scorecard.dev/viewer/?uri=github.com/velella-sh/ebb) reports the score for each published result.
 
-Ebb has no OpenSSF Best Practices badge. The questionnaire remains unsubmitted while the maintainer decides whether to apply and reviews the evidence required for the passing level. [#724](https://github.com/velella-sh/ebb/issues/724) tracks that decision.
+Ebb deferred applying for the OpenSSF Best Practices badge on 3 December 2026. The [passing criteria](https://www.bestpractices.dev/en/criteria/0) require evidence for timely responses to vulnerability reports and for addressing known vulnerabilities. The evidence needed to answer those criteria has yet to be verified. The questionnaire is unsubmitted and there is no project badge link. [#724](https://github.com/velella-sh/ebb/issues/724) records this decision.
 
 ## Verify the candidate's file-based checks
 
