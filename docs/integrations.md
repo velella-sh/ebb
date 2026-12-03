@@ -20,7 +20,7 @@ Status was checked on 28 November 2026 UTC against the Ebb tasks and linked publ
 | Target | Ebb task | Status | Date sent | Proposal reactions | Public upstream context |
 | --- | --- | --- | --- | --- | --- |
 | SchemaStore | [Declaration schema catalog submission](https://github.com/velella-sh/ebb/issues/965) | Not sent | — | — | [Public catalog](https://www.schemastore.org/api/json/catalog.json) |
-| purl-spec | [Share the identifier audit](https://github.com/velella-sh/ebb/issues/935) | Not sent | — | — | [GitHub Actions PURL proposal](https://github.com/package-url/purl-spec/issues/698) |
+| purl-spec | [Share the identifier audit](https://github.com/velella-sh/ebb/issues/935) | [Evidence posted](https://github.com/package-url/purl-spec/issues/698#issuecomment-7371357591) | 2026-12-03 | 0 | [GitHub Actions PURL proposal](https://github.com/package-url/purl-spec/issues/698) |
 | CycloneDX and Ecma TC54 | [Share the lifecycle mapping](https://github.com/velella-sh/ebb/issues/966) | Not sent | — | — | [Property taxonomy](https://github.com/CycloneDX/cyclonedx-property-taxonomy) · [Ecma TC54](https://ecma-international.org/technical-committees/tc54/) |
 | OpenEoX | [Share the experimental mapping](https://github.com/velella-sh/ebb/issues/948) | Not sent | — | — | [OASIS OpenEoX committee](https://www.oasis-open.org/tc-openeox/) |
 | Dependency-Track | [Offer CLE and conformance examples](https://github.com/velella-sh/ebb/issues/953) | Not sent | — | — | [Component lifecycle issue](https://github.com/DependencyTrack/dependency-track/issues/3108) |
