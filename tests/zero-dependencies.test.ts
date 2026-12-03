@@ -53,10 +53,10 @@ test("src/ has zero external imports and depends solely on node built-ins and in
   }
 });
 
-test("npm ls --omit=dev reports an empty dependency tree", () => {
-  const output = execFileSync("npm", ["ls", "--omit=dev"], {
+test("npm reports an empty production dependency tree from the lockfile", () => {
+  const output = execFileSync("npm", ["ls", "--omit=dev", "--package-lock-only"], {
     cwd: resolve("."),
     encoding: "utf8",
   });
-  assert.match(output, /\(empty\)/, "npm ls --omit=dev must output (empty)");
+  assert.match(output, /\(empty\)/, "the production lockfile tree must be empty");
 });
