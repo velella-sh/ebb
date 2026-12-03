@@ -57,6 +57,13 @@ test("static API generation produces valid files matching JSON schema and size b
     assert.ok(result.ruleCount > 700, `Expected > 700 rules, got ${result.ruleCount}`);
     assert.ok(result.allGzipBytes > 0, "all.json gzip size should be computed");
 
+    const declarationBadge = join(tempDir, "badges", "declared");
+    assert.match(
+      await readFile(join(declarationBadge, "npm", "@velella", "ebb.svg"), "utf8"),
+      /<title>@velella\/ebb · lifecycle: declared<\/title>/u,
+    );
+    assert.equal(JSON.parse(await readFile(join(declarationBadge, "unknown.json"), "utf8")).message, "unknown");
+
     // Size budgets: index gzip < 50KB, search gzip < 25KB
     assert.ok(
       result.indexGzipBytes < 50 * 1024,

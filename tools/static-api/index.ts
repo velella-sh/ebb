@@ -27,6 +27,7 @@ export async function main(argv: string[]): Promise<void> {
     ...(lifecycleSchemasOutDir ? { lifecycleSchemasOutDir } : {}),
     ...(baseUrl ? { baseUrl } : {}),
     ...(createdAt ? { createdAt } : {}),
+    declarationIndexPath: getArg(argv, "--declaration-index"),
   });
 
   process.stderr.write(

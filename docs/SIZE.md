@@ -27,7 +27,7 @@ The tool calculates:
 
 In CI, every pull request runs this check (`.github/workflows/size.yml`) and fails if the packed size exceeds the defined budget in `package.json`.
 
-The [successor data budget decision](/decisions/successor-data-budget/) and [conformance budget decision](/decisions/conformance-size-budget/) record the measured increases.
+The [successor data budget decision](/decisions/successor-data-budget/) and [conformance budget decision](/decisions/conformance-size-budget/) record the measured increases. [Lifecycle badge budget decision](/decisions/lifecycle-badge-size-budget/)
 
 ## Raising the Budget
 

@@ -15,9 +15,11 @@ import { parsePurl, purlIdentity } from "../../src/purl.js";
 import type { RegistryV2, RegistryV2Rule, ReplacementItem } from "../../src/registry.js";
 import { isRegistryFile } from "../../src/rule-lint.js";
 import { sourcesOf } from "../../src/sources-of.js";
+import { readDeclarationIndex } from "../importers/declared-index.js";
 import { writeCalendars } from "./calendar.js";
 import { type CardIndexEntry, checkTotalCardSize, loadCardEvidence, writeTimelineCard } from "./cards.js";
 import { projectCle } from "./cle.js";
+import { writeDeclaredBadges } from "./declared-badge.js";
 import { exportOpenEoX } from "./openeox.js";
 import { readEolDateIds, writeEolDateApi } from "./eoldate.js";
 import { generateOpenApi } from "./openapi.js";
@@ -35,6 +37,8 @@ export interface GenerateStaticApiOptions {
   eolCompatOutDir?: string | undefined;
   /** Separate site directory for the canonical Lifecycle Format schema URLs. */
   lifecycleSchemasOutDir?: string | undefined;
+  /** Reviewed declaration index from the same data snapshot as the site, when available. */
+  declarationIndexPath?: string | undefined;
   /** Public base URL for the API. Defaults to "https://velella.sh/ebb/api/v1". */
   baseUrl?: string | undefined;
   /** Deterministic creation timestamp. Defaults to latest date from the data. */
@@ -172,6 +176,11 @@ export async function generateStaticApi(options: GenerateStaticApiOptions): Prom
 
   // Read all registry files
   const registryDir = join(root, "registry");
+  const declarationIndexPath = options.declarationIndexPath ?? join(registryDir, "declared.json");
+  const declarations =
+    options.declarationIndexPath || existsSync(declarationIndexPath)
+      ? await readDeclarationIndex(root, declarationIndexPath)
+      : [];
   const registryEntries = await readdir(registryDir);
   const registryFiles = registryEntries.filter(isRegistryFile).sort();
 
@@ -231,6 +240,7 @@ export async function generateStaticApi(options: GenerateStaticApiOptions): Prom
 
   // Ensure output directory exists
   await mkdir(outDir, { recursive: true });
+  await writeDeclaredBadges(outDir, declarations);
 
   const aliasesPath = join(registryDir, "aliases.json");
   if (existsSync(aliasesPath)) await copyFile(aliasesPath, join(outDir, "aliases.json"));
