@@ -41,3 +41,27 @@ node dist/src/cli.js conformance consumer \
   --vectors conformance/vectors/declaration.json --profiles maintainer-declaration \
   -- python readers/python/conformance_adapter.py
 ```
+
+## Publishing the reader
+
+For the first release, a maintainer registers a [pending Trusted Publisher](https://docs.pypi.org/trusted-publishers/creating-a-project-through-oidc/) in their PyPI account using the following settings.
+
+| Field | Value |
+| --- | --- |
+| PyPI project name | `velella-ebb` |
+| GitHub owner | `velella-sh` |
+| Repository name | `ebb` |
+| Workflow filename | `py-reader.yml` |
+| GitHub environment | `pypi` |
+
+The [Python reader workflow](https://github.com/velella-sh/ebb/actions/workflows/py-reader.yml) publishes the tested wheel and source distribution with attestations when a `readers/python/v<version>` tag matches both distribution filenames. Its verification job compares the downloaded PyPI wheel byte-for-byte with the tested wheel, verifies both attestations against the repository identity, and reruns the shared conformance suites from the published wheel in a fresh virtual environment.
+
+After publication, verify the released wheel locally from a virtual environment. Set `version` to the version shown in the release run.
+
+```sh
+version=0.1.0
+wheel_dir=$(mktemp -d)
+python -m pip install pypi-attestations==0.0.32
+python -m pip download --only-binary=:all: --no-deps --dest "$wheel_dir" "velella-ebb==$version"
+python -m pypi_attestations verify pypi --repository https://github.com/velella-sh/ebb "$wheel_dir/velella_ebb-$version-py3-none-any.whl"
+```
