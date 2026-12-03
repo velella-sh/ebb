@@ -35,6 +35,8 @@ The published [OpenSSF API response](https://api.securityscorecards.dev/projects
 
 OpenSSF published a score of **6** for `dadd37d` on 2 December 2026. Branch-Protection and Code-Review both scored 0 in that result. The subsequent [main ruleset](https://github.com/velella-sh/ebb/rules/28593791) requires the Schema compatibility check. Requiring a pull request and independent approval, and choosing a separate PR-author identity, are still tracked in [#722](https://github.com/velella-sh/ebb/issues/722). The [public Scorecard](https://scorecard.dev/viewer/?uri=github.com/velella-sh/ebb) reports the score for each published result.
 
+The [Preserve main history ruleset](https://github.com/velella-sh/ebb/rules/28638129) has blocked force pushes and deletion on `main` since 3 December 2026. Both rules apply without bypass and the separate Schema compatibility check remains required. Ebb's automation force-pushes only release tags or automation branches.
+
 Ebb deferred applying for the OpenSSF Best Practices badge on 3 December 2026. The [passing criteria](https://www.bestpractices.dev/en/criteria/0) require evidence for timely responses to vulnerability reports and for addressing known vulnerabilities. The evidence needed to answer those criteria has yet to be verified. The questionnaire is unsubmitted and there is no project badge link. [#724](https://github.com/velella-sh/ebb/issues/724) records this decision.
 
 ## Verify the candidate's file-based checks
@@ -53,7 +55,7 @@ The remaining pin findings cover inputs beyond GitHub Action references. The Doc
 
 On 28 November 2026, `npm audit` detected one transitively affected dependency path: the dev-only Cloudflare test emulator `miniflare@4.20260730.0` pins `sharp@0.35.2`. The advisory for bundled libheif is fixed in `0.35.4` and the one for bundled librsvg in `0.35.5`. [libheif advisory](https://github.com/lovell/sharp/security/advisories/GHSA-rgj7-g3m4-5g8c) · [librsvg advisory](https://github.com/lovell/sharp/security/advisories/GHSA-wq5f-xc86-pv6w)
 
-`npm audit fix --package-lock-only --dry-run --ignore-scripts` proposed no lockfile changes. The newest `miniflare` in the current range and the inspected v5 prerelease both pin the same vulnerable `sharp` version. The audit's forced proposal uses a `miniflare` version below the supported range. `npm audit --omit=dev` reported zero advisories. Select and test a compatible emulator upgrade or a reviewed transitive override under [#796](https://github.com/velella-sh/ebb/issues/796). This result applies to the npm install tree and does not resolve the public Scorecard OSV findings.
+On 3 December 2026, the latest stable Miniflare still pinned `sharp@0.35.2` and `ws@8.21.0`. The [ws advisory](https://github.com/advisories/GHSA-37g9-w4hg-h9qr) lists `8.23.0` as the first patched 8.x release. Ebb overrides these two dependencies only under Miniflare, resolving `sharp@0.35.5` and `ws@8.23.1`. After `npm ci`, `npm audit` reported zero advisories in the npm install tree. Recheck the overrides when stable Miniflare depends on patched versions. Scorecard separately reports OSV findings across the repository. [#796](https://github.com/velella-sh/ebb/issues/796)
 
 ### Advisory IDs in the published baseline
 
