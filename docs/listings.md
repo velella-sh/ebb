@@ -35,7 +35,7 @@ Last checked 2026-12-03. Recheck each row at every software release. Record a su
 
 | Place | URL | Submitted or released on | State |
 | --- | --- | --- | --- |
-| GitHub repository | [Ebb on GitHub](https://github.com/velella-sh/ebb) | 2026-12-03 | The About text and homepage match this kit. The repository has an older Ebb social card. The kit card and MCP topics are pending. |
+| GitHub repository | [Ebb on GitHub](https://github.com/velella-sh/ebb) | 2026-12-03 | The About text and homepage match this kit. The repository displays a [custom Ebb social preview](https://repository-images.githubusercontent.com/1450650180/ed7ae624-3152-4700-9391-1b71560b5035) and includes both `mcp` and `mcp-server` topics. |
 | npm | [`@velella/ebb`](https://www.npmjs.com/package/@velella/ebb) | 2026-11-14 | Version 0.2.0 is live. The current source has the kit description, MCP keywords and an updated README. Verify the npm page after the next release. |
 | Official MCP Registry | [Registry search](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.velella-sh%2Febb) | — | Pending. The current npm release does not provide `ebb mcp`. Publish a working package with the manifest, verify the namespace and submit the server. |
 | Awesome MCP Servers | [Developer Tools](https://github.com/punkpeye/awesome-mcp-servers#developer-tools) | — | Pending the MCP Registry listing. The list also requires a [Glama listing backlink](https://github.com/punkpeye/awesome-mcp-servers/blob/main/CONTRIBUTING.md). |
