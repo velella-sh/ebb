@@ -105,3 +105,18 @@ test("source examples and their expected outputs agree with the independent conv
     });
   }
 });
+
+test("Ebb's packaged manifest points to its valid root declaration", async () => {
+  const validate = (await lifecycleValidators()).get("declaration");
+  const root = await readJson("lifecycle.json");
+  const manifest = await readJson("package.json");
+  assert.equal(manifest.lifecycle, "./lifecycle.json");
+  assert.ok(manifest.files.includes("lifecycle.json"));
+  assert.ok(validate(root), JSON.stringify(validate.errors));
+  assert.deepEqual(
+    declarationAnswer({ format: "npm", document: manifest, root, files: { "lifecycle.json": root } }, validate),
+    {
+      status: "valid",
+    },
+  );
+});

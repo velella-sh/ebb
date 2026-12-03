@@ -38,6 +38,8 @@ Add `lifecycle` to `package.json`. Tools take the component from the package nam
 
 For a standalone declaration, use `"lifecycle": "./lifecycle.json"` and include the JSON file when packaging. An embedded declaration and a root file must agree.
 
+[Ebb’s declaration](https://github.com/velella-sh/ebb/blob/main/lifecycle.json) gives the first stable npm release date for each minor line and links the [security policy](https://github.com/velella-sh/ebb/security/policy). Under that policy, the latest stable minor receives security fixes until a newer stable minor is published.
+
 ## PyPI
 
 Add the following to `pyproject.toml`, keeping your existing `[project]` table. Tools derive the component from its `name`.

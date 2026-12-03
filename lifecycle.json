@@ -1,0 +1,15 @@
+{
+  "$schema": "https://velella.sh/ebb/schemas/lifecycle/1.0/declaration.schema.json",
+  "component": "pkg:npm/%40velella/ebb",
+  "policy": "https://github.com/velella-sh/ebb/security/policy",
+  "lines": [
+    {
+      "versions": "vers:npm/>=0.1.0|<0.2.0-0",
+      "released": { "version": "0.1.0", "date": "2026-11-11" }
+    },
+    {
+      "versions": "vers:npm/>=0.2.0|<0.3.0-0",
+      "released": { "version": "0.2.0", "date": "2026-11-14" }
+    }
+  ]
+}

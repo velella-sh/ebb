@@ -20,6 +20,7 @@
     "url": "git+https://github.com/velella-sh/ebb.git"
   },
   "license": "MIT",
+  "lifecycle": "./lifecycle.json",
   "type": "module",
   "bin": {
     "ebb": "./dist/src/bin.js"
@@ -130,6 +131,7 @@
     "./package.json": "./package.json"
   },
   "files": [
+    "lifecycle.json",
     "server.json",
     "dist/src",
     "data",
