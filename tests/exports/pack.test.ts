@@ -92,6 +92,40 @@ assert.ok(root.rulesFor("pkg:npm/request").length > 0);
 assert.equal(root.replacementFor("pkg:npm/node-sass", "9.0.0"), "pkg:npm/sass");
 assert.equal(root.checkAll([{ purl: "pkg:npm/left-pad", version: "1.3.0" }]).summary.byStatus.deprecated, 1);
 
+// Replay the declarations from issue #626 using the installed resolver and bundled rules.
+const { buildForecast } = await import("@velella/ebb/forecast");
+const pins = [
+  ["cog", "pkg:github/actions/upload-artifact", "6.0.0", "github-actions.upload-artifact.retired", null],
+  ["lwan-upload", "pkg:github/actions/upload-artifact", "3.0.0", "github-actions.upload-artifact.retired", "2025-01-30"],
+  ["Youtube-Downloader-Bot", "pkg:generic/python", "3.8.7", "python.runtime.eol-3.9-and-older", "2024-10-07"],
+  ["sourcecred", "pkg:docker/library/node", "12.0.0", "container.node.eol-21-and-older", "2022-04-30"],
+  ["hexagonal_ddd", "pkg:docker/library/mysql", "5.6.36", "container.mysql.eol-8.0-and-older", "2021-02-01"],
+  ["lazygit", "pkg:docker/library/alpine", "3.19.0", "container.alpine.eol-3.20-and-older", "2025-11-01"],
+  ["lwan-alpine", "pkg:docker/library/alpine", "3.14.0", "container.alpine.eol-3.20-and-older", "2023-05-01"],
+  ["kube-cleanup-operator", "pkg:docker/library/golang", "1.21.6", "container.golang.eol-1.25-and-older", "2024-08-13"],
+];
+const forecastRules = new Map();
+const findings = [];
+for (const [id, purl, version, ruleId, date] of pins) {
+  const result = root.check(purl, version);
+  if (date === null) {
+    assert.equal(result.status, "ok", id);
+    continue;
+  }
+  const match = result.matches.find((entry) => entry.ruleId === ruleId);
+  assert.equal(match?.date, date, id);
+  const rule = root.rulesFor(purl).find((entry) => entry.id === ruleId);
+  assert.ok(rule, ruleId);
+  forecastRules.set(ruleId, rule);
+  const { ecosystem, title, summary, severity, sources } = rule;
+  findings.push({ id, ruleId, version, detector: ecosystem, title, summary, severity, sources, location: { path: id } });
+}
+const forecast = buildForecast({ root: ".", findings }, [...forecastRules.values()], "2025-03-01", 36);
+const affectedPins = forecast.groups.flatMap(({ events }) =>
+  events.flatMap(({ date, findings }) => findings.map(({ id }) => [id, date])),
+);
+assert.deepEqual(affectedPins, [["lazygit", "2025-11-01"]]);
+
 const browser = await import("@velella/ebb/browser");
 for (const { purl, version, rules } of ${JSON.stringify(infrastructureCases)}) {
   for (const api of [root, browser]) {
@@ -146,7 +180,7 @@ console.log(JSON.stringify({ verifiedSubpaths: subpaths.length }));
     const verifyStdout = execFileSync(process.execPath, [verifyScript], {
       cwd: appDir,
       encoding: "utf8",
-      env: { ...process.env, EBB_SUBPATHS: JSON.stringify(subpaths) },
+      env: { ...process.env, EBB_DATA_DIR: join(tempRoot, "data"), EBB_SUBPATHS: JSON.stringify(subpaths) },
     });
     const parsed = JSON.parse(verifyStdout) as { verifiedSubpaths: number };
     assert.equal(parsed.verifiedSubpaths, subpaths.length);
