@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "ebb.importer-recording.v1",
+  "importer": "declared-pypi",
+  "recordedAt": "2026-12-03",
+  "synthetic": true,
+  "responses": [
+    {
+      "url": "https://pypi.org/pypi/declared-fixture/json",
+      "body": "{\"info\":{\"name\":\"Declared_Fixture\",\"version\":\"2.0\",\"project_urls\":{\"Source Code\":\"https://github.com/Example-Org/declared-fixture.git\",\"Issues\":\"https://github.com/not-evidence/issues\"}}}"
+    },
+    {
+      "url": "https://api.github.com/repos/example-org/declared-fixture/git/ref/tags/2.0",
+      "error": "GET https://api.github.com/repos/example-org/declared-fixture/git/ref/tags/2.0 failed: HTTP 404"
+    },
+    {
+      "url": "https://api.github.com/repos/example-org/declared-fixture/git/ref/tags/v2.0",
+      "body": "{\"ref\":\"refs/tags/v2.0\",\"object\":{\"type\":\"tag\",\"sha\":\"fedcba0987654321fedcba0987654321fedcba09\"}}"
+    },
+    {
+      "url": "https://api.github.com/repos/example-org/declared-fixture/git/tags/fedcba0987654321fedcba0987654321fedcba09",
+      "body": "{\"sha\":\"fedcba0987654321fedcba0987654321fedcba09\",\"object\":{\"type\":\"commit\",\"sha\":\"1234567890abcdef1234567890abcdef12345678\"}}"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/example-org/declared-fixture/1234567890abcdef1234567890abcdef12345678/lifecycle.json",
+      "body": "{\"$schema\":\"https://velella.sh/ebb/schemas/lifecycle/1.0/declaration.schema.json\",\"component\":\"pkg:pypi/declared-fixture\",\"lines\":[{\"versions\":\"vers:pypi/>=2.0|<3.0\",\"endOfLife\":\"2027-06-01\"}]}"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/example-org/declared-fixture/1234567890abcdef1234567890abcdef12345678/pyproject.toml",
+      "body": "[project]\nname = \"Declared_Fixture\"\n\n[tool.lifecycle]\n\n[[tool.lifecycle.lines]]\nversions = \"vers:pypi/>=2.0|<3.0\"\nendOfLife = \"2027-06-01\"\n"
+    },
+    {
+      "url": "https://pypi.org/pypi/no-repository-fixture/json",
+      "body": "{\"info\":{\"name\":\"No_Repository_Fixture\",\"version\":\"2.0\",\"project_urls\":{\"Homepage\":\"https://github.com/example-org/homepage\"}}}"
+    },
+    {
+      "url": "https://pypi.org/pypi/ambiguous-tag-fixture/json",
+      "body": "{\"info\":{\"name\":\"Ambiguous_Tag_Fixture\",\"version\":\"2.0\",\"project_urls\":{\"Repository\":\"https://github.com/example-org/ambiguous-tag-fixture\"}}}"
+    },
+    {
+      "url": "https://api.github.com/repos/example-org/ambiguous-tag-fixture/git/ref/tags/2.0",
+      "body": "{\"ref\":\"refs/tags/2.0\",\"object\":{\"type\":\"commit\",\"sha\":\"1234567890abcdef1234567890abcdef12345678\"}}"
+    },
+    {
+      "url": "https://api.github.com/repos/example-org/ambiguous-tag-fixture/git/ref/tags/v2.0",
+      "body": "{\"ref\":\"refs/tags/v2.0\",\"object\":{\"type\":\"commit\",\"sha\":\"abcd1234abcd1234abcd1234abcd1234abcd1234\"}}"
+    }
+  ]
+}

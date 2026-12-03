@@ -31,6 +31,6 @@ body:
     id: declaration
     attributes:
       label: Declaration path
-      description: Provide a path within the repository or the manifest field, such as package.json#lifecycle.
+      description: Provide a repository-relative path such as lifecycle.json, package.json, or pyproject.toml.
     validations:
       required: true

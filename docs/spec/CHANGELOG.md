@@ -11,4 +11,4 @@ The [maintainer declaration profile](https://velella.sh/ebb/spec/1.0/declaration
 
 ## 1.0.0-rc.1
 
-The [first release candidate](https://velella.sh/ebb/spec/1.0/) defines the rule, event, matching, evidence and signed distribution contracts with stable requirement identifiers. It also documents versioning, the optional prediction and component data profiles, and informative interchange mappings. The [publication issue](https://github.com/velella-sh/ebb/issues/908) tracks public review.
+The [first release candidate](https://github.com/velella-sh/ebb/tree/353eaaf52af9f8568dba241526e4baa02248440a/docs/spec/1.0) defines the rule, event, matching, evidence and signed distribution contracts with stable requirement identifiers. It also documents versioning, the optional prediction and component data profiles, and informative interchange mappings. The [publication issue](https://github.com/velella-sh/ebb/issues/908) tracks public review.

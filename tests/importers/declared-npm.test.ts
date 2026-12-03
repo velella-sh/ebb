@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { DECLARED_CANDIDATES } from "../../tools/importers/declared-candidates.js";
-import { readNpmDeclarations } from "../../tools/importers/declared.js";
+import { readNpmDeclarations, readNpmDeclarationSources } from "../../tools/importers/declared.js";
 import { readRecording, replayContext } from "../../tools/importers/recording.js";
 import { ImporterError } from "../../tools/importers/types.js";
 
@@ -75,4 +75,42 @@ test("does not conceal registry or GitHub service failures as missing declaratio
     ),
     /HTTP 429/u,
   );
+});
+
+test("re-reads the repo root, nested npm manifest and local reference at the same commit", async () => {
+  const raw = `https://raw.githubusercontent.com/example-org/fixture/${sha}`;
+  const replay = replayContext({
+    schemaVersion: "ebb.importer-recording.v1",
+    importer: "declared-npm",
+    recordedAt: "2026-12-03",
+    synthetic: true,
+    responses: [
+      {
+        url: "https://registry.npmjs.org/path-fixture/latest",
+        body: JSON.stringify({
+          name: "path-fixture",
+          version: "2.0.0",
+          repository: { url: "github:example-org/fixture", directory: "packages/fixture" },
+          gitHead: sha,
+          lifecycle: "../different-release-metadata.json",
+        }),
+      },
+      { url: `${raw}/lifecycle.json`, body: '{"component":"pkg:npm/path-fixture"}' },
+      {
+        url: `${raw}/packages/fixture/package.json`,
+        body: '{"name":"path-fixture","lifecycle":"./meta/lifecycle.json"}',
+      },
+      { url: `${raw}/packages/fixture/meta/lifecycle.json`, body: '{"component":"pkg:npm/path-fixture"}' },
+    ],
+  });
+  const { releases, notes } = await readNpmDeclarationSources(replay, [npm("path-fixture")]);
+  assert.deepEqual(notes, []);
+  assert.deepEqual(
+    releases[0]?.sources.map(({ path, url }) => [path, url]),
+    ["lifecycle.json", "packages/fixture/package.json", "packages/fixture/meta/lifecycle.json"].map((path) => [
+      path,
+      `${raw}/${path}`,
+    ]),
+  );
+  assert.deepEqual(replay.unused(), []);
 });

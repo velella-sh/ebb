@@ -8,7 +8,7 @@ on:
     branches: [main]
     paths: ["docs/**", "registry/**", "tools/cards/**", "tools/coverage/**", "tools/static-api/**", "tools/site-data/**", "schemas/site-data.v1.schema.json", "schemas/prediction.v1.schema.json", "schemas/lifecycle/**", "src/**", "llms.txt", "llms-full.txt", ".github/workflows/deploy-site.yml"]
   pull_request:
-    paths: ["docs/**", "registry/**", "tools/cards/**", "tools/coverage/**", "tools/static-api/**", "tools/site-data/**", "schemas/site-data.v1.schema.json", "schemas/prediction.v1.schema.json", "schemas/lifecycle/**", "src/**", "llms.txt", "llms-full.txt", ".github/workflows/deploy-site.yml", "evals/cutoff/**", "tests/cutoff/**", "tests/fixtures/site-tool-island/**"]
+    paths: ["docs/**", "registry/**", "tools/cards/**", "tools/coverage/**", "tools/static-api/**", "tools/site-data/**", "schemas/site-data.v1.schema.json", "schemas/prediction.v1.schema.json", "schemas/lifecycle/**", "src/**", "llms.txt", "llms-full.txt", ".github/workflows/deploy-site.yml", "evals/cutoff/**", "tests/cutoff/**", "tests/fixtures/site-tool-island/**", "tests/tide-archive.test.ts"]
   schedule:
     - cron: "0 3 1 * *"
   workflow_dispatch:
@@ -101,6 +101,8 @@ jobs:
       - name: Build the site
         run: |
           "$RUNNER_TEMP/site-tools/node_modules/.bin/mizzen" build docs --theme "$RUNNER_TEMP/site-tools/node_modules/@velella/lateen" --out "$RUNNER_TEMP/site"
+      - name: Check the Tide report archive
+        run: EBB_SITE_BUILT_HTML="$RUNNER_TEMP/site" node --test dist/tests/tide-archive.test.js
       - name: Check the site policy and the built pages
         run: |
           tools="$RUNNER_TEMP/site-tools"

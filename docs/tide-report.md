@@ -16,26 +16,9 @@ Tide prepares a monthly digest from the signed Ebb dataset used by the site. Eac
 
 A preview records its UTC reference day and signed data version. Empty sections stay visible and explain whether the snapshot has no matching deadlines or lacks a comparison baseline.
 
-## Example for December 2026
+## Report archive
 
-The following excerpt uses [signed data 2026.11.11](https://github.com/velella-sh/ebb/releases/tag/data-v2026.11.11) as of 2026-12-01 UTC. The preview includes the full list for each window.
-
-### Ending this month
-
-- **2 December 2026** — [Amazon EKS 1.34 leaves standard support](https://velella.sh/ebb/rules/kubernetes-amazon-eks-1-34/). [AWS release calendar](https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html)
-
-### Ending in the next 90 days
-
-- **31 January 2027** — [ElastiCache for Redis OSS 6 reaches end of standard support](https://velella.sh/ebb/rules/database-aws-elasticache-redis-scheduled-end-of-support-6/). [AWS engine versions](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/engine-versions.html)
-- **28 February 2027** — [Kubernetes 1.35 reaches end of life](https://velella.sh/ebb/rules/kubernetes-release-end-of-life-1-35/). [Kubernetes release history](https://kubernetes.io/releases/)
-
-### Predicted ends
-
-This snapshot lists no estimated deadlines in the window.
-
-### New and changed rules last month
-
-The signed release log has no earlier baseline for November 2026. It describes the snapshot that records these dates, including [PostgreSQL 14 ending support on 12 November](https://velella.sh/ebb/rules/database-postgresql-end-of-life-14/). [PostgreSQL versioning policy](https://www.postgresql.org/support/versioning/)
+- [December 2026](https://velella.sh/ebb/tide-report/2026-12/) — report, signed data and share card
 
 ## Follow Tide
 
@@ -43,11 +26,12 @@ The signed release log has no earlier baseline for November 2026. It describes t
 - Browse the [monthly deadlines](https://velella.sh/ebb/deadlines/) for the announced dates included in the site's signed snapshot.
 - Subscribe to the [Atom data-release feed](https://velella.sh/ebb/atom.xml) for signed data updates.
 - Open a completed [Tide preview run](https://github.com/velella-sh/ebb/actions/workflows/tide-report.yml) and download its month-named artifact for the Markdown and PNG. Scheduled previews run on the first Monday in UTC. The workflow also accepts a requested month when run manually.
-- Read the [December 2026 Tide report](https://github.com/velella-sh/ebb/discussions/1154), the first public report.
 
 ## Publish a reviewed report
 
 The [Tide workflow](https://github.com/velella-sh/ebb/actions/workflows/tide-report.yml) creates a preview by default. A maintainer can use **Run workflow** with the reviewed UTC month and **Publish the generated report in Announcements** selected. Rerunning publication for that period reuses the same Discussion and edits the body only if the generated content changed. An unsuccessful publication opens an issue with a link to the run.
+
+After publication, add the reviewed report in `docs/tide-report/YYYY-MM.md` and its PNG in `docs/assets/tide-report/YYYY-MM/`. Link the signed source artifacts used by that report and add the month to the archive above. Keep the earlier entries when adding a report.
 
 Scheduled runs stay in preview mode until a maintainer sets the repository Actions variable `TIDE_PUBLISH_MONTHLY` to `true`. The first Monday is determined from the original run date in UTC.
 
