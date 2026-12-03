@@ -310,13 +310,13 @@ Before building or signing any bundle, strict data quality gates must pass:
 
 You can trigger a data release manually in two ways:
 1. **Pushing a tag**: Push a tag matching `data-vYYYY.MM.DD` or `data-vYYYY.MM.DD.N`.
-2. **Workflow dispatch**: Run the workflow manually from the GitHub Actions tab or CLI:
+2. **Workflow dispatch**: Run the workflow manually on `main` from the GitHub Actions tab or CLI:
    ```bash
    # Dry run (builds, signs, and uploads artifact out/ without publishing):
-   gh workflow run data-release.yml -f dry_run=true
+   gh workflow run data-release.yml --ref main -f dry_run=true
 
    # Live release:
-   gh workflow run data-release.yml -f dry_run=false
+   gh workflow run data-release.yml --ref main -f dry_run=false
    ```
 
 ### Post-release verification on a clean runner

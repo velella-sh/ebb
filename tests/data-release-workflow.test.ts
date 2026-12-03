@@ -10,6 +10,7 @@ import { DATA_SIGNER } from "../src/data-bundle.js";
 import { appendReleaseLog } from "../src/data-release-log.js";
 
 interface Step {
+  id?: string;
   name?: string;
   uses?: string;
   run?: string;
@@ -33,6 +34,8 @@ interface Workflow {
       uses?: string;
       permissions?: Record<string, string>;
       env?: Record<string, string>;
+      outputs?: Record<string, string>;
+      with?: Record<string, string>;
       steps: Step[];
     }
   >;
@@ -50,10 +53,9 @@ test("it releases on data tags and weekly schedule, and a manual run is a dry ru
   assert.equal(workflow.on.workflow_dispatch?.inputs?.dry_run?.type, "boolean");
   // data-release-4: weekly schedule
   assert.ok(workflow.on.schedule && workflow.on.schedule.length > 0, "weekly schedule exists");
-  const publish = job.steps.find((step) => step.run?.includes("gh release create"));
-  assert.ok(publish, "a publish step exists");
-  assert.match(publish.if ?? "", /github\.ref_type == 'tag'/, "tags publish");
-  assert.match(publish.if ?? "", /github\.event_name == 'schedule'/, "scheduled runs publish");
+  const version = job.steps.find(({ id }) => id === "version");
+  assert.equal(version?.if, "steps.check_needed.outputs.needed == 'changed' || github.event_name != 'schedule'");
+  assert.equal(version?.env?.DRY_RUN, "${{ inputs.dry_run }}");
 });
 
 test("the release job can read source artifacts and has the existing publishing permissions", () => {
@@ -143,9 +145,17 @@ test("data release builds and checks the snapshot before publication and calls t
   assert.ok(snapshot >= 0 && snapshot < sign && sign < publish);
   assert.match(job.steps[snapshot]!.run!, /rebuild --rules out\/rules\.jsonl/);
   assert.match(job.steps[snapshot]!.run!, /cmp "\$table"/);
-  assert.match(job.steps[sign]!.if!, /github\.ref_type == 'tag'/);
+  const publishGate = "steps.version.outputs.publish == 'true'";
+  assert.equal(job.steps[sign]!.if, publishGate);
+  assert.equal(job.steps[publish]!.if, publishGate);
+  const createTag = job.steps.find(({ name }) => name === "Create the tag for a branch release");
+  assert.equal(createTag?.if, `${publishGate} && github.ref_type == 'branch'`);
+  assert.equal(job.outputs?.version, "${{ steps.bundle.outputs.version }}");
+  assert.match(job.steps.find(({ id }) => id === "bundle")?.run ?? "", /echo "version=\$\{VERSION\}"/);
   assert.match(workflow.jobs.dataset?.if ?? "", /published == 'true' && vars\.EBB_HF_DATASET != ''/);
   assert.equal(workflow.jobs.dataset?.uses, "./.github/workflows/dataset-publish.yml");
+  assert.equal(workflow.jobs.dataset?.with?.version, "${{ needs.release.outputs.version }}");
+  assert.match(mirrorWorkflow.jobs.publish?.if ?? "", /github\.event_name == 'workflow_dispatch'.*refs\/heads\/main/);
 });
 
 test("the release log is extended from the previous release, checked, signed, and published with the bundle", () => {
@@ -185,6 +195,7 @@ test("data-release-6: verifies published release on clean machine with ebb updat
   const verifyJob = workflow.jobs.verify;
   assert.ok(verifyJob, "verify job exists");
   assert.equal(verifyJob["runs-on"], "ubuntu-latest");
+  assert.match(verifyJob.if ?? "", /needs\.release\.outputs\.published == 'true'/);
   const verifyCommands = verifyJob.steps.map((s) => s.run ?? "").join("\n");
   assert.match(verifyCommands, /npm install -g @velella\/ebb/);
   assert.match(verifyCommands, /ebb update/);
@@ -227,8 +238,22 @@ function runStep(dir: string, commands: string, env: Record<string, string> = {}
   });
 }
 
+const branchGuard = job.steps.find(({ name }) => name === "Verify the branch for scheduled and manual runs")!;
 const versionStep = job.steps.find(({ name }) => name === "Work out the version")!.run!;
 const sourceStep = job.steps.find(({ name }) => name === "Quality gate - source report date-changed")!.run!;
+
+test("manual and scheduled releases reject every ref outside main", {
+  skip: process.platform === "win32",
+}, async (t) => {
+  const cwd = await stepDirectory(t);
+  assert.equal(branchGuard.if, "github.event_name != 'push'");
+  assert.equal(runStep(cwd, branchGuard.run!, { GITHUB_REF: "refs/heads/main" }).status, 0);
+  for (const ref of ["refs/heads/topic", "refs/tags/data-v2026.11.21", "refs/pull/12/merge"]) {
+    const result = runStep(cwd, branchGuard.run!, { GITHUB_REF: ref });
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /require the main branch/);
+  }
+});
 
 function logEntry(version: string): Parameters<typeof appendReleaseLog>[1] {
   return {
@@ -252,7 +277,7 @@ test("run 45668959310's first release that day produces valid GitHub outputs", {
   assert.equal(result.stderr, "");
   assert.equal(
     await readFile(join(cwd, "output.txt"), "utf8"),
-    "created_at=2026-11-21T07:03:01Z\nrevision=\ntag=data-v2026.11.21\n",
+    "created_at=2026-11-21T07:03:01Z\nrevision=\ntag=data-v2026.11.21\npublish=true\n",
   );
 });
 
@@ -268,18 +293,21 @@ test("same-day scheduled and manual releases use the highest verified revision; 
   const logPath = join(cwd, "previous-log.jsonl");
   await writeFile(logPath, log);
   for (const [env, suffix] of [
-    [{ GITHUB_EVENT_NAME: "schedule", GITHUB_REF_TYPE: "branch" }, "revision=11\ntag=data-v2026.11.21.11\n"],
+    [
+      { GITHUB_EVENT_NAME: "schedule", GITHUB_REF_TYPE: "branch" },
+      "revision=11\ntag=data-v2026.11.21.11\npublish=true\n",
+    ],
     [
       { GITHUB_EVENT_NAME: "workflow_dispatch", GITHUB_REF_TYPE: "branch", DRY_RUN: "false" },
-      "revision=11\ntag=data-v2026.11.21.11\n",
+      "revision=11\ntag=data-v2026.11.21.11\npublish=true\n",
     ],
     [
       { GITHUB_EVENT_NAME: "workflow_dispatch", GITHUB_REF_TYPE: "branch", DRY_RUN: "true" },
-      "revision=\ntag=data-dry-run\n",
+      "revision=\ntag=data-dry-run\npublish=false\n",
     ],
     [
       { GITHUB_EVENT_NAME: "push", GITHUB_REF_TYPE: "tag", GITHUB_REF_NAME: "data-v2026.11.21.12" },
-      "revision=12\ntag=data-v2026.11.21.12\n",
+      "revision=12\ntag=data-v2026.11.21.12\npublish=true\n",
     ],
   ] as const) {
     await writeFile(join(cwd, "output.txt"), "");

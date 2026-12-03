@@ -4,7 +4,7 @@ name: Data release
 # signature, and publishes the bundle and its signature as release assets. Format: docs/decisions/0006-data-bundle.md.
 #
 # Push a tag named data-vYYYY.MM.DD (or data-vYYYY.MM.DD.N for a second bundle on the same day) to release.
-# A manual run is a dry run unless you turn it off: it builds and signs, and keeps the files as a workflow artifact.
+# Manual runs on main build and sign a dry-run artifact by default. Set dry_run to false to publish.
 on:
   schedule:
     - cron: "0 7 * * 3" # Wednesdays, 07:00 UTC, after the Monday source check and Tuesday importers
@@ -35,8 +35,7 @@ jobs:
       issues: write
       pull-requests: write
     outputs:
-      version: ${{ steps.version.outputs.version }}
-      needed: ${{ steps.check_needed.outputs.needed }}
+      version: ${{ steps.bundle.outputs.version }}
       published: ${{ steps.publish.outputs.published }}
     env:
       IDENTITY_PATTERN: ^https://github\.com/velella-sh/ebb/\.github/workflows/data-release\.yml@refs/(?:tags/data-v\d{4}\.\d{2}\.\d{2}(?:\.\d+)?|heads/main)$
@@ -46,11 +45,11 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Verify branch on scheduled run
-        if: github.event_name == 'schedule'
+      - name: Verify the branch for scheduled and manual runs
+        if: github.event_name != 'push'
         run: |
-          if [ "${GITHUB_REF_NAME}" != "main" ]; then
-            echo "Cannot release from a branch other than main." >&2
+          if [ "$GITHUB_REF" != "refs/heads/main" ]; then
+            echo "Scheduled and manual data release runs require the main branch." >&2
             exit 1
           fi
 
@@ -119,12 +118,16 @@ jobs:
           CREATED_AT=$(TZ=UTC git log -1 --format=%cd --date=format-local:%Y-%m-%dT%H:%M:%SZ)
           DAY=$(echo "$CREATED_AT" | cut -dT -f1 | tr '-' '.')
           REVISION=""
-          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
+          PUBLISH=false
+          if [ "$GITHUB_EVENT_NAME" = "push" ] && [ "$GITHUB_REF_TYPE" = "tag" ]; then
+            PUBLISH=true
             TAG="${GITHUB_REF_NAME}"
             case "${TAG}" in
               data-v????.??.??.*) REVISION="${TAG##*.}" ;;
             esac
-          elif [ "${GITHUB_EVENT_NAME}" = "schedule" ] || [ "${DRY_RUN:-}" = "false" ]; then
+          elif [ "$GITHUB_EVENT_NAME" = "schedule" ] ||
+               { [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] && [ "${DRY_RUN:-}" = "false" ]; }; then
+            PUBLISH=true
             NEXT_REVISION=$(node dist/tools/data-release-log.js next-revision previous-log.jsonl "$DAY")
             if [ "$NEXT_REVISION" -eq 0 ]; then
               TAG="data-v${DAY}"
@@ -134,15 +137,16 @@ jobs:
             fi
           else
             TAG="data-dry-run"
-            REVISION=""
           fi
           {
             echo "created_at=${CREATED_AT}"
             echo "revision=${REVISION}"
             echo "tag=${TAG}"
+            echo "publish=${PUBLISH}"
           } >> "$GITHUB_OUTPUT"
 
       - name: Build the bundle twice and require identical bytes
+        id: bundle
         if: steps.check_needed.outputs.needed == 'changed' || github.event_name != 'schedule'
         env:
           CREATED_AT: ${{ steps.version.outputs.created_at }}
@@ -284,7 +288,7 @@ jobs:
           (cd out && sha256sum --check --strict SHA256SUMS)
 
       - name: Sign dataset checksums
-        if: github.ref_type == 'tag' || (github.event_name == 'schedule' && steps.check_needed.outputs.needed == 'changed')
+        if: steps.version.outputs.publish == 'true'
         run: |
           cosign sign-blob --yes --bundle out/DATASET-SHA256SUMS.sigstore.json out/DATASET-SHA256SUMS
           cosign verify-blob \
@@ -301,8 +305,8 @@ jobs:
           path: out/
           retention-days: 30
 
-      - name: Create tag if scheduled
-        if: github.event_name == 'schedule' && steps.check_needed.outputs.needed == 'changed'
+      - name: Create the tag for a branch release
+        if: steps.version.outputs.publish == 'true' && github.ref_type == 'branch'
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.version.outputs.tag }}
@@ -315,18 +319,14 @@ jobs:
 
       - name: Publish the release
         id: publish
-        if: github.ref_type == 'tag' || (github.event_name == 'schedule' && steps.check_needed.outputs.needed == 'changed')
+        if: steps.version.outputs.publish == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.version.outputs.tag }}
         run: |
-          RELEASE_TAG="${GITHUB_REF_NAME}"
-          if [ "${GITHUB_REF_TYPE}" != "tag" ]; then
-            RELEASE_TAG="${TAG}"
-          fi
           # A data bundle is not a release of the code, so it must never become the repository's "Latest"
           # release: that label is what the GitHub Marketplace listing and visitors read as the Action's version.
-          gh release create "${RELEASE_TAG}" out/* \
+          gh release create "$TAG" out/* \
             --title "Lifecycle data ${VERSION}" \
             --notes-file out/release-notes.md \
             --verify-tag \
@@ -334,7 +334,7 @@ jobs:
           echo "published=true" >> "$GITHUB_OUTPUT"
 
       - name: Open pull request for package patch release
-        if: github.ref_type == 'tag' || (github.event_name == 'schedule' && steps.check_needed.outputs.needed == 'changed')
+        if: steps.publish.outputs.published == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -379,7 +379,7 @@ jobs:
   verify:
     name: Verify published release from clean machine
     needs: release
-    if: github.ref_type == 'tag' || (github.event_name == 'schedule' && needs.release.outputs.needed == 'changed')
+    if: always() && needs.release.outputs.published == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
