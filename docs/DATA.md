@@ -323,8 +323,8 @@ You can trigger a data release manually in two ways:
 
 After publishing a real release:
 1. A fresh verification job (`verify`) spins up on a clean `ubuntu-latest` runner with no access to build files.
-2. It installs `@velella/ebb` from npm and runs `ebb update` and `ebb verify`.
-3. If either update or cryptographic verification fails, the job fails loudly.
+2. It uses the public npm CLI when it supports `update` and `verify`. Older public versions trigger a clean CLI build from the release commit.
+3. It downloads the exact newly published version into a fresh cache and verifies that cached bundle. Any update or cryptographic verification failure fails the job.
 
 ### Shipping fresh data in the npm package
 

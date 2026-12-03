@@ -198,8 +198,38 @@ test("data-release-6: verifies published release on clean machine with ebb updat
   assert.match(verifyJob.if ?? "", /needs\.release\.outputs\.published == 'true'/);
   const verifyCommands = verifyJob.steps.map((s) => s.run ?? "").join("\n");
   assert.match(verifyCommands, /npm install -g @velella\/ebb/);
-  assert.match(verifyCommands, /ebb update/);
-  assert.match(verifyCommands, /ebb verify/);
+  assert.match(verifyCommands, /ebb\(\) \{ node dist\/src\/bin\.js /);
+  assert.match(verifyCommands, /ebb update --data-version "\$VERSION"/);
+  assert.match(verifyCommands, /ebb verify "\$EBB_DATA_DIR\/data\/\$VERSION\/bundle\.json"/);
+});
+
+test("clean verification uses a capable npm CLI or builds the release CLI and verifies the exact version", {
+  skip: process.platform === "win32",
+}, async (t) => {
+  const cwd = await stepDirectory(t);
+  const step = workflow.jobs.verify!.steps.find(
+    ({ name }) => name === "Verify release with ebb update and ebb verify",
+  )!;
+  const script = `npm() { printf 'npm %s\n' "$*"; }
+  ebb() {
+    if [ "$1" = '--help' ]; then
+      [ "$SCENARIO" != 'modern' ] || printf '  ebb update [options]\n  ebb verify <file>\n'
+    else
+      printf 'published %s\n' "$*"
+    fi
+  }
+  node() { printf 'built %s\n' "$*"; }
+  ${step.run}`;
+  for (const [scenario, prefix] of [
+    ["modern", "published"],
+    ["legacy", "built dist/src/bin.js"],
+  ] as const) {
+    const result = runStep(cwd, script, { RUNNER_TEMP: cwd, SCENARIO: scenario, VERSION: "2026.12.03" });
+    assert.equal(result.status, 0, result.stderr);
+    assert.ok(result.stdout.includes(`${prefix} update --data-version 2026.12.03\n`));
+    assert.ok(result.stdout.includes(`${prefix} verify ${cwd}/ebb-release-verification/data/2026.12.03/bundle.json\n`));
+    assert.equal(result.stdout.includes("npm run build --silent"), scenario === "legacy");
+  }
 });
 
 test("data-release-7: manages failure issue on scheduled runs and reuses existing open issue", () => {
