@@ -65,7 +65,6 @@ test("readTrivyReport warns clearly when report is generated without --list-all-
   assert.equal(parsed.items.length, 1);
 });
 
-
 test("plugin workflow builds for software releases and manual smoke tests but only uploads for software releases", () => {
   const workflow = parse(readFileSync(".github/workflows/trivy-plugin.yml", "utf8")) as {
     on: Record<string, unknown>;
