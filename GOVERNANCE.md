@@ -12,7 +12,7 @@ The specification maintainer is the single decision-making role. The maintainer 
 | Additive | Adds a requirement or capability while preserving earlier conforming readers and accepted documents. |
 | Breaking | Rejects an accepted document, changes its meaning, or requires an earlier conforming reader to change. |
 
-Use the [format versioning requirements](docs/spec/1.0/versioning.md) and the [schema evolution guide](docs/schema-evolution.md) to evaluate compatibility. A change to prose can be normative when it changes how an implementation must behave.
+Use the [compatibility requirements](docs/spec/versioning.md) and the [schema evolution guide](docs/schema-evolution.md) to evaluate compatibility. A change to prose can be normative when it changes how an implementation must behave.
 
 ## Review and decision
 
