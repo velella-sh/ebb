@@ -274,11 +274,26 @@ export const defaultGitHubRunner: CandidateIssueRunner = {
     issue: RenderedCandidateIssue,
     repo?: string | undefined,
   ): Promise<{ number?: number | undefined; url?: string | undefined }> {
-    const args = ["issue", "create", "--title", issue.title, "--body", issue.body, "--label", issue.labels.join(",")];
-    if (repo) {
-      args.push("--repo", repo);
+    const repoArgs = repo ? ["--repo", repo] : [];
+    const { stdout: labelJson } = await execFileAsync("gh", [
+      "label",
+      "list",
+      "--limit",
+      "1000",
+      "--json",
+      "name",
+      ...repoArgs,
+    ]);
+    const available = new Set((JSON.parse(labelJson) as { name: string }[]).map(({ name }) => name));
+    const selected = issue.labels.filter((label) => available.has(label));
+    const missing = issue.labels.filter((label) => !available.has(label));
+    if (missing.length) {
+      console.warn(`Candidate ${issue.ruleId}: skipping unavailable repository labels: ${missing.join(", ")}`);
     }
-    const { stdout } = await execFileAsync("gh", args);
+
+    const args = ["issue", "create", "--title", issue.title, "--body", issue.body];
+    if (selected.length) args.push("--label", selected.join(","));
+    const { stdout } = await execFileAsync("gh", [...args, ...repoArgs]);
     const url = stdout.trim();
     const match = url.match(/\/issues\/(\d+)$/);
     const number = match ? Number.parseInt(match[1]!, 10) : undefined;
