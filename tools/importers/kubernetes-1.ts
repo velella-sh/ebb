@@ -136,6 +136,26 @@ function replacementText(removal: Removal): string | undefined {
   return `${replacement.apiVersion} ${removal.kind}${replacement.since ? `, available since ${replacement.since}` : ""}`;
 }
 
+function flowControlSuccessor(removal: Removal, removedApis: readonly Removal[]): Removal {
+  const group = "flowcontrol.apiserver.k8s.io";
+  const { replacement } = removal;
+  if (
+    removal.apiVersion !== `${group}/v1beta1` ||
+    !replacement ||
+    !("apiVersion" in replacement) ||
+    replacement.apiVersion !== `${group}/v1beta2`
+  ) {
+    return removal;
+  }
+  // Follow the guide's documented second transition for this same resource.
+  const stable = removedApis.find(
+    (api) => api.apiVersion === replacement.apiVersion && api.kind === removal.kind,
+  )?.replacement;
+  return stable && "apiVersion" in stable && stable.apiVersion === `${group}/v1`
+    ? { ...removal, replacement: stable }
+    : removal;
+}
+
 function rule(removal: Removal): DraftRule | undefined {
   const [group, version] = removal.apiVersion.split("/") as [string, string];
   const semver = kubernetesRuleVersion(version);
@@ -175,7 +195,9 @@ export const kubernetesDeprecationGuideImporter: Importer = {
     const { found, sentences } = removals(text);
     if (found.length === 0) return { rules: [], notes: ["No removal statements were found in the migration guide."] };
 
-    const rules = found.map(rule).filter((draft): draft is DraftRule => draft !== undefined);
+    const rules = found
+      .map((removal) => rule(flowControlSuccessor(removal, found)))
+      .filter((draft): draft is DraftRule => draft !== undefined);
     const unknown = [...new Set(found.map((entry) => entry.release))]
       .filter((release) => !RELEASE_ANNOUNCEMENTS[release])
       .sort((left, right) => Number(left.split(".")[1]) - Number(right.split(".")[1]));

@@ -91,8 +91,9 @@ The December audit still lists 11 text-only GitHub Actions rules. Four describe 
 | `actions/javascript-action` | [v1.0.1](https://github.com/actions/javascript-action/tree/v1.0.1) | [Node.js 12](https://github.com/actions/javascript-action/blob/v1.0.1/action.yml) |
 | `actions/publish-immutable-action` | [v0.0.4](https://github.com/actions/publish-immutable-action/releases/tag/v0.0.4) | [Node.js 20](https://github.com/actions/publish-immutable-action/blob/v0.0.4/action.yml) |
 
-Two same-component release suggestions and two API candidates still need different evidence.
+Two same-component release suggestions still need different evidence.
 
 - Debian 11's existing paid ELTS window ends in 2031. Debian 13's project-supported LTS window ends in 2030. Confirm the target's vendor-supported window before recommending a release at the end of ELTS. [Debian release schedule](https://www.debian.org/releases/index)
 - The Java 27 rule's text names the older Java 25 LTS, and the next feature release is still scheduled. Wait for a suitable newer release. [Oracle Java SE roadmap](https://www.oracle.com/java/technologies/java-se-support-roadmap.html)
-- Kubernetes 1.26 initially directed the two flow-control v1beta1 resources to v1beta2. That intermediate API was removed in 1.29. Consult the migration guide for the available APIs on each cluster in the upgrade path. [Kubernetes API migration guide](https://kubernetes.io/docs/reference/using-api/deprecation-guide/#flow-control-resources)
+
+For FlowSchema and PriorityLevelConfiguration, the structured candidate is stable v1 on Kubernetes 1.29 or later. The Kubernetes migration guide records the historical v1beta2 path for earlier clusters. [Kubernetes API migration guide](https://kubernetes.io/docs/reference/using-api/deprecation-guide/#flow-control-resources)

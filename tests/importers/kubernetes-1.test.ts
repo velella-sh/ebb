@@ -58,6 +58,12 @@ test("reads sentences that list several versions and several kinds", async () =>
     byId.get("kubernetes.flowcontrol-apiserver-k8s-io.flowschema.v1beta2.removed")?.replacement,
     "flowcontrol.apiserver.k8s.io/v1 FlowSchema, available since v1.29",
   );
+  for (const kind of ["FlowSchema", "PriorityLevelConfiguration"]) {
+    assert.equal(
+      byId.get(`kubernetes.flowcontrol-apiserver-k8s-io.${kind.toLowerCase()}.v1beta1.removed`)?.replacement,
+      `flowcontrol.apiserver.k8s.io/v1 ${kind}, available since v1.29`,
+    );
+  }
 });
 
 test("recorded drafts match the reviewed rules", async () => {

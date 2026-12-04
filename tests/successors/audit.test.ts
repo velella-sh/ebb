@@ -81,3 +81,15 @@ test("Spring Boot OSS rules point to the 4.1 release line through the public rep
   );
   assert.deepEqual(replacementsFor(purl, "4.1.3"), []);
 });
+
+test("removed Kubernetes flow control APIs point to stable v1 with cluster-version guidance", () => {
+  for (const kind of ["FlowSchema", "PriorityLevelConfiguration"]) {
+    const purl = `pkg:generic/kubernetes/flowcontrol.apiserver.k8s.io/${kind}`;
+    const [target] = replacementsFor(purl, "1.0.0-beta.1");
+    assert.equal(target?.purl, purl);
+    assert.equal(target?.kind, "upgrade");
+    assert.equal(target?.vers, "vers:semver/1.0.0");
+    assert.match(target?.note ?? "", /Kubernetes 1\.29.*1\.26–1\.28/u);
+    assert.deepEqual(replacementsFor(purl, "1.0.0"), []);
+  }
+});

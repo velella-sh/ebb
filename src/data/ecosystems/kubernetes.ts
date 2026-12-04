@@ -2777,13 +2777,13 @@ export const rules: readonly RegistryV2Rule[] = [
     summary:
       "The Kubernetes Deprecated API Migration Guide states that the flowcontrol.apiserver.k8s.io/v1beta1 API version of FlowSchema is no longer served as of v1.26, which was released on 2022-12-09.",
     severity: "high",
-    replacement: "flowcontrol.apiserver.k8s.io/v1beta2 FlowSchema",
+    replacement: "flowcontrol.apiserver.k8s.io/v1 FlowSchema, available since v1.29",
     deadline: "2022-12-09",
     sources: [
       {
         title: "Kubernetes Deprecated API Migration Guide",
         url: "https://kubernetes.io/docs/reference/using-api/deprecation-guide/",
-        accessedAt: "2026-10-17",
+        accessedAt: "2026-12-04",
         archiveUrl:
           "https://web.archive.org/web/20261017000000/https://kubernetes.io/docs/reference/using-api/deprecation-guide/",
         archivedAt: "2026-10-17",
@@ -2791,7 +2791,7 @@ export const rules: readonly RegistryV2Rule[] = [
       {
         title: "Kubernetes v1.26: Electrifying (release announcement, 2022-12-09)",
         url: "https://kubernetes.io/blog/2022/12/09/kubernetes-v1-26-release/",
-        accessedAt: "2026-10-17",
+        accessedAt: "2026-12-04",
         archiveUrl:
           "https://web.archive.org/web/20261017000000/https://kubernetes.io/blog/2022/12/09/kubernetes-v1-26-release/",
         archivedAt: "2026-10-17",
@@ -2799,22 +2799,21 @@ export const rules: readonly RegistryV2Rule[] = [
     ],
     provenance: {
       observedAt: "2026-10-20",
-      reviewedAt: "2026-10-20",
-      reviewer: "arminazimi",
-      reviewers: ["arminazimi"],
+      reviewedAt: "2026-12-04",
+      reviewer: "codex-agent",
+      reviewers: ["arminazimi", "codex-agent"],
       method: "manual",
     },
     migration: {
       constraints: [
         "Keep the resource's behavior unchanged: the same name, namespace, labels, and spec semantics.",
-        "The replacement (flowcontrol.apiserver.k8s.io/v1beta2 FlowSchema) can differ in required fields or field names from the removed version; read the FlowSchema entry in the Kubernetes Deprecated API Migration Guide and convert the manifest accordingly.",
+        "Choose an API version served by the target cluster. The migration guide documents the v1beta2 transition for Kubernetes 1.26–1.28 and stable v1 from 1.29.",
       ],
       steps: [
         {
           id: "update-api-version",
           title: "Change the FlowSchema apiVersion",
-          instructions:
-            "Change the reported `apiVersion` to the replacement version (flowcontrol.apiserver.k8s.io/v1beta2 FlowSchema).",
+          instructions: "On Kubernetes 1.29 or later, set the manifest apiVersion to flowcontrol.apiserver.k8s.io/v1.",
           targets: "declaration",
         },
         {
@@ -2847,6 +2846,15 @@ export const rules: readonly RegistryV2Rule[] = [
         },
       ],
     },
+    replacements: [
+      {
+        purl: "pkg:generic/kubernetes/flowcontrol.apiserver.k8s.io/FlowSchema",
+        name: "flowcontrol.apiserver.k8s.io/v1 FlowSchema",
+        kind: "upgrade",
+        vers: "vers:semver/1.0.0",
+        note: "Served since Kubernetes 1.29. For clusters on 1.26–1.28, follow the historical v1beta2 migration path.",
+      },
+    ],
   },
   {
     id: "kubernetes.flowcontrol-apiserver-k8s-io.flowschema.v1beta2.removed",
@@ -3038,13 +3046,13 @@ export const rules: readonly RegistryV2Rule[] = [
     summary:
       "The Kubernetes Deprecated API Migration Guide states that the flowcontrol.apiserver.k8s.io/v1beta1 API version of PriorityLevelConfiguration is no longer served as of v1.26, which was released on 2022-12-09.",
     severity: "high",
-    replacement: "flowcontrol.apiserver.k8s.io/v1beta2 PriorityLevelConfiguration",
+    replacement: "flowcontrol.apiserver.k8s.io/v1 PriorityLevelConfiguration, available since v1.29",
     deadline: "2022-12-09",
     sources: [
       {
         title: "Kubernetes Deprecated API Migration Guide",
         url: "https://kubernetes.io/docs/reference/using-api/deprecation-guide/",
-        accessedAt: "2026-10-17",
+        accessedAt: "2026-12-04",
         archiveUrl:
           "https://web.archive.org/web/20261017000000/https://kubernetes.io/docs/reference/using-api/deprecation-guide/",
         archivedAt: "2026-10-17",
@@ -3052,7 +3060,7 @@ export const rules: readonly RegistryV2Rule[] = [
       {
         title: "Kubernetes v1.26: Electrifying (release announcement, 2022-12-09)",
         url: "https://kubernetes.io/blog/2022/12/09/kubernetes-v1-26-release/",
-        accessedAt: "2026-10-17",
+        accessedAt: "2026-12-04",
         archiveUrl:
           "https://web.archive.org/web/20261017000000/https://kubernetes.io/blog/2022/12/09/kubernetes-v1-26-release/",
         archivedAt: "2026-10-17",
@@ -3060,29 +3068,28 @@ export const rules: readonly RegistryV2Rule[] = [
     ],
     provenance: {
       observedAt: "2026-10-20",
-      reviewedAt: "2026-10-20",
-      reviewer: "arminazimi",
-      reviewers: ["arminazimi"],
+      reviewedAt: "2026-12-04",
+      reviewer: "codex-agent",
+      reviewers: ["arminazimi", "codex-agent"],
       method: "manual",
     },
     migration: {
       constraints: [
         "Keep the resource's behavior unchanged: the same name, namespace, labels, and spec semantics.",
-        "The replacement (flowcontrol.apiserver.k8s.io/v1beta2 PriorityLevelConfiguration) can differ in required fields or field names from the removed version; read the PriorityLevelConfiguration entry in the Kubernetes Deprecated API Migration Guide and convert the manifest accordingly.",
+        "Choose an API version served by the target cluster. The migration guide documents the v1beta2 transition for Kubernetes 1.26–1.28 and stable v1 from 1.29.",
       ],
       steps: [
         {
           id: "update-api-version",
           title: "Change the PriorityLevelConfiguration apiVersion",
-          instructions:
-            "Change the reported `apiVersion` to the replacement version (flowcontrol.apiserver.k8s.io/v1beta2 PriorityLevelConfiguration).",
+          instructions: "On Kubernetes 1.29 or later, set the manifest apiVersion to flowcontrol.apiserver.k8s.io/v1.",
           targets: "declaration",
         },
         {
           id: "convert-fields",
           title: "Convert fields the new version changed",
           instructions:
-            "Apply the field changes the migration guide lists for PriorityLevelConfiguration, then check the manifest still expresses the same intent.",
+            "Rename spec.limited.assuredConcurrencyShares to spec.limited.nominalConcurrencyShares. In v1, an explicit zero stays zero. Check the migration guide before applying.",
           targets: "declaration",
         },
         {
@@ -3108,6 +3115,15 @@ export const rules: readonly RegistryV2Rule[] = [
         },
       ],
     },
+    replacements: [
+      {
+        purl: "pkg:generic/kubernetes/flowcontrol.apiserver.k8s.io/PriorityLevelConfiguration",
+        name: "flowcontrol.apiserver.k8s.io/v1 PriorityLevelConfiguration",
+        kind: "upgrade",
+        vers: "vers:semver/1.0.0",
+        note: "Served since Kubernetes 1.29. For clusters on 1.26–1.28, follow the historical v1beta2 migration path.",
+      },
+    ],
   },
   {
     id: "kubernetes.flowcontrol-apiserver-k8s-io.prioritylevelconfiguration.v1beta2.removed",

@@ -272,6 +272,11 @@
     },
     {
       "purl": "pkg:generic/kubernetes/flowcontrol.apiserver.k8s.io/FlowSchema",
+      "version": "1.0.0-beta.1",
+      "rules": ["kubernetes.flowcontrol-apiserver-k8s-io.flowschema.v1beta1.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/flowcontrol.apiserver.k8s.io/FlowSchema",
       "version": "1.0.0-beta.2",
       "rules": ["kubernetes.flowcontrol-apiserver-k8s-io.flowschema.v1beta2.removed"]
     },
@@ -284,6 +289,11 @@
       "purl": "pkg:generic/kubernetes/flowcontrol.apiserver.k8s.io/FlowSchema",
       "version": "1.0.0-beta.3",
       "rules": ["kubernetes.flowcontrol-apiserver-k8s-io.flowschema.v1beta3.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/flowcontrol.apiserver.k8s.io/PriorityLevelConfiguration",
+      "version": "1.0.0-beta.1",
+      "rules": ["kubernetes.flowcontrol-apiserver-k8s-io.prioritylevelconfiguration.v1beta1.removed"]
     },
     {
       "purl": "pkg:generic/kubernetes/flowcontrol.apiserver.k8s.io/PriorityLevelConfiguration",
