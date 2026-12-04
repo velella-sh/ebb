@@ -25,11 +25,9 @@
 npm install @velella/ebb
 ```
 
-> **Ask before you install.** Check the evidence before adding a dependency.
-
 ## An open format
 
-Read the [Lifecycle Format](docs/spec/README.md) and [schemas](docs/spec/schemas.md), [declare support dates](docs/lifecycle-file.md), or run the [conformance suite](docs/conformance.md). Use a reader in [TypeScript](docs/QUICKSTART.md), [Python](docs/python.md), or [Go](docs/go.md).
+The [Lifecycle Format](docs/spec/README.md) has [schemas](docs/spec/schemas.md), a [declaration guide](docs/lifecycle-file.md), and a [conformance suite](docs/conformance.md). Readers support [TypeScript](docs/QUICKSTART.md), [Python](docs/python.md), and [Go](docs/go.md).
 
 [![Ebb terminal demo](https://velella.sh/ebb/demo/terminal.svg)](https://velella.sh/ebb/demo/)
 
