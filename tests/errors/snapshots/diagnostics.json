@@ -422,6 +422,15 @@
         "docs": "https://velella.sh/ebb/errors/#invalid-date"
       }
     },
+    "upcoming/invalid-purl": {
+      "text": "Error: Invalid PURL type \"1npm\".\nFix: Supply a valid package URL such as \"pkg:npm/request\".\nDocs: https://velella.sh/ebb/errors/#invalid-purl",
+      "json": {
+        "code": "invalid-purl",
+        "message": "Invalid PURL type \"1npm\".",
+        "fix": "Supply a valid package URL such as \"pkg:npm/request\".",
+        "docs": "https://velella.sh/ebb/errors/#invalid-purl"
+      }
+    },
     "upcoming/invalid-date": {
       "text": "Error: 'as_of' must be a valid date (YYYY-MM-DD), got \"2026-02-29\".\nFix: Supply a real UTC calendar date in YYYY-MM-DD format.\nDocs: https://velella.sh/ebb/errors/#invalid-date",
       "json": {

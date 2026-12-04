@@ -197,6 +197,7 @@ it("snapshots real library, CLI text, CLI JSON, and MCP failures", async (t) => 
   await snapshotMcp("runtime_support", { ...runtime, version: "bad-version" }, "invalid-version");
   await snapshotMcp("sources_of", { ruleId: "missing.test.rule" }, "rule-not-found");
   await snapshotMcp("sources_of", { ruleId: "missing.test.rule", as_of: invalidDate }, "invalid-date");
+  await snapshotMcp("upcoming", { purl: invalidPurl }, "invalid-purl");
   await snapshotMcp("upcoming", { as_of: invalidDate }, "invalid-date");
   await snapshotMcp("missing_tool", {}, "internal");
 

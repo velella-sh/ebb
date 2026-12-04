@@ -21,8 +21,13 @@ export const predictTool: McpTool = {
   },
   handler({ purl, version }) {
     try {
-      if (typeof purl !== "string" || typeof version !== "string" || !version.trim()) {
-        throw new EbbError("invalid-version", "A PURL and a version are required.");
+      if (typeof purl !== "string" || !purl.trim()) {
+        return toolError(new EbbError("invalid-purl", "A PURL is required for prediction."));
+      }
+      if (typeof version !== "string" || !version.trim()) {
+        return toolError(
+          new EbbError("invalid-version", `A version is required to predict the deadline for "${purl}".`),
+        );
       }
       const result = { prediction: predictEol(purl, version.trim()) };
       return {

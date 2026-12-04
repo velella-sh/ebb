@@ -3,6 +3,7 @@ import { EbbError } from "../../errors.js";
 import { upcoming } from "../../index.js";
 import type { McpTool, McpToolResult } from "../types.js";
 import { isIsoDate } from "../../registry.js";
+import { parsePurl } from "../../purl.js";
 
 export const upcomingTool: McpTool = {
   definition: {
@@ -56,6 +57,7 @@ export const upcomingTool: McpTool = {
     }
 
     try {
+      if (purl?.toLowerCase().startsWith("pkg:")) parsePurl(purl);
       const res = upcoming({
         within,
         ecosystem,
