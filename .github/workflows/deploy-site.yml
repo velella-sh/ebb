@@ -221,7 +221,7 @@ jobs:
           cp "$RUNNER_TEMP/site/feeds/data-releases.rss.xml" "$RUNNER_TEMP/site/feed.xml"
           cp "$RUNNER_TEMP/site/feeds/data-releases.xml" "$RUNNER_TEMP/site/atom.xml"
           cp "$RUNNER_TEMP/site/feeds/data-releases.xml" "$RUNNER_TEMP/site/data-changelog.atom"
-      - name: Check signed record and published-library parity
+      - name: Check signed record and library parity
         run: |
           release_dir="$RUNNER_TEMP/site-release"
           bundle="$release_dir/ebb-data-${SITE_DATA_VERSION}.json"

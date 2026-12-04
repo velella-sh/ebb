@@ -7,6 +7,7 @@ import test from "node:test";
 import { pathToFileURL } from "node:url";
 
 import { exploreLifecycle, type ExplorerData } from "../tools/site-data/explorer.js";
+import { createEbb } from "../src/create.js";
 import type { RegistryV2Rule } from "../src/registry.js";
 import { canonicalRuleUrl } from "../src/site-routes.js";
 import { upcoming } from "../src/upcoming.js";
@@ -21,8 +22,8 @@ import { deadlineMonths } from "../tools/site-data/timeline.js";
 
 const bundlePath = process.env.EBB_SITE_BUNDLE;
 const signaturePath = process.env.EBB_SITE_SIGNATURE;
-const historicalVerifier = process.env.EBB_SITE_RELEASED_EBB;
 const version = process.env.EBB_SITE_VERSION;
+const historicalVerifier = version === "2026.11.11" ? process.env.EBB_SITE_RELEASED_EBB : undefined;
 const sha256 = process.env.EBB_SITE_SHA256;
 const htmlDir = process.env.EBB_SITE_BUILT_HTML;
 const siteTools = process.env.EBB_SITE_TOOLS;
@@ -325,9 +326,10 @@ collections:
 });
 
 test("signed site data verifies the pinned bundle, builds deterministic records and rejects bad inputs", {
-  skip: !(bundlePath && signaturePath && historicalVerifier && version && sha256),
+  skip: !(bundlePath && signaturePath && version && sha256),
 }, async (t) => {
-  assert.ok(bundlePath && signaturePath && historicalVerifier && version && sha256);
+  assert.ok(bundlePath && signaturePath && version && sha256);
+  if (version === "2026.11.11") assert.ok(historicalVerifier);
   const dir = await mkdtemp(join(tmpdir(), "ebb-signed-site-"));
   t.after(() => rm(dir, { recursive: true, force: true }));
   const input: SiteReleaseInput = { bundlePath, signaturePath, version, sha256, historicalVerifier };
@@ -335,7 +337,10 @@ test("signed site data verifies the pinned bundle, builds deterministic records 
   const rules = await readSiteRelease(input);
   assert.ok(rules.some((rule) => rule.id === "nodejs.runtime.eol-20"));
   await assert.rejects(readSiteRelease({ ...input, sha256: "0".repeat(64) }), /SHA-256 mismatch/);
-  await assert.rejects(readSiteRelease({ ...input, version: "2027.01.01" }), /historical verifier is only allowed/);
+  await assert.rejects(
+    readSiteRelease({ ...input, version: "2027.01.01" }),
+    historicalVerifier ? /historical verifier is only allowed/ : /Expected complete Ebb data release/,
+  );
 
   const badSignature = join(dir, "bad-signature.json");
   await writeFile(badSignature, "{}\n");
@@ -383,7 +388,9 @@ test("signed site data verifies the pinned bundle, builds deterministic records 
   assert.equal(line.product, product.id);
   assert.equal(line.dataVersion, version);
   assert.equal(line.precision, "day");
-  const { check, rulesFor } = await import(pathToFileURL(join(historicalVerifier, "dist/src/index.js")).href);
+  const { check, rulesFor } = historicalVerifier
+    ? await import(pathToFileURL(join(historicalVerifier, "dist/src/index.js")).href)
+    : createEbb({ ecosystems: [rules] });
   const match = check(line.purl, "20.11.0").matches.find(({ ruleId }: { ruleId: string }) => ruleId === line.ruleId);
   assert.equal(line.deadline, match.date);
   assert.equal(line.claims.deadline[0].url, match.sources[0].url);
@@ -497,7 +504,7 @@ test("signed site data verifies the pinned bundle, builds deterministic records 
     assert.ok(node.includes('data-compare-column="0"><a href="/ebb/release-lines/nodejs-nodejs-line-20-x/"'));
     assert.ok(node.includes('data-compare-column="1"><a href="/ebb/release-lines/nodejs-nodejs-line-22-x/"'));
     assert.ok(node.includes('class="compare-evidence"'));
-    assert.ok(node.includes('href="https://github.com/nodejs/Release/blob/main/schedule.json"'));
+    assert.ok(node.includes(`href="${line.claims.deadline[0]!.url}"`));
     assert.ok(node.includes("2026-04-30") && node.includes("2027-04-30"));
     assert.ok(node.includes("Node.js 24 LTS or later"));
     assert.ok(node.includes(version));

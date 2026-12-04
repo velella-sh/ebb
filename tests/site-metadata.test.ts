@@ -123,8 +123,13 @@ test("built lifecycle pages publish unique canonical metadata and generated shar
   }
 
   for (const distinct of [titles, descriptions, images, imageDigests]) assert.equal(distinct.size, routes.length);
-  assert.match(
-    sitemap,
-    /<loc>https:\/\/velella\.sh\/ebb\/rules\/nodejs-runtime-eol-20\/<\/loc>\s*<lastmod>2026-10-17<\/lastmod>/u,
-  );
+  const { record } = JSON.parse(await readFile(join(dir, routes[1]!, "index.json"), "utf8")) as {
+    record: { fields: { reviewedAt: string } };
+  };
+  const ruleLastmod =
+    /<loc>https:\/\/velella\.sh\/ebb\/rules\/nodejs-runtime-eol-20\/<\/loc>\s*<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/u.exec(
+      sitemap,
+    );
+  assert.ok(ruleLastmod);
+  assert.equal(ruleLastmod[1], record.fields.reviewedAt);
 });

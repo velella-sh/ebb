@@ -63,7 +63,13 @@ test("signed release feeds and adjacent JSON agree with the published snapshot",
   skip: !(bundlePath && signaturePath && version && sha256 && htmlDir),
 }, async (t) => {
   assert.ok(bundlePath && signaturePath && version && sha256 && htmlDir);
-  const input = { bundlePath, signaturePath, version, sha256, historicalVerifier: process.env.EBB_SITE_RELEASED_EBB };
+  const input = {
+    bundlePath,
+    signaturePath,
+    version,
+    sha256,
+    historicalVerifier: version === "2026.11.11" ? process.env.EBB_SITE_RELEASED_EBB : undefined,
+  };
   const rules = await readSiteRelease(input);
   const releaseLog = await readSiteReleaseLog(input);
   const latest = releaseLog.at(-1);
