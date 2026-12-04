@@ -31,6 +31,10 @@ npm install @velella/ebb
 
 ---
 
+## An open format
+
+The [Ebb Lifecycle Format](https://velella.sh/ebb/spec/) defines how to record software lifecycle events with their affected versions and source evidence. Use the [JSON Schemas](https://velella.sh/ebb/schemas/lifecycle/), publish your project's dates with the [declaration guide](https://velella.sh/ebb/lifecycle-file/), or test an implementation with the [conformance suite](https://velella.sh/ebb/conformance/). Readers are available for [TypeScript](https://velella.sh/ebb/quickstart/), [Python](https://velella.sh/ebb/python/) and [Go](https://velella.sh/ebb/go/).
+
 ## Three Ways In
 
 - **TypeScript / JS Library**: Zero-dependency, offline in-memory lookups in microsecond time across Node.js, browsers, Edge workers, Deno, and Bun. See [Quickstart](docs/QUICKSTART.md).
