@@ -1,3 +1,4 @@
+import { EbbError } from "../errors.js";
 export const MCP_PRINT_CONFIG_AGENTS = [
   "claude-code",
   "cursor",
@@ -34,7 +35,10 @@ function formatOutput(path: string, snippet: string): string {
  */
 export function getMcpAgentConfig(agent: string): McpAgentConfig {
   if (!isAgent(agent)) {
-    throw new Error(`Unsupported agent "${agent}". Expected one of: ${MCP_PRINT_CONFIG_AGENTS.join(", ")}.`);
+    throw new EbbError(
+      "internal",
+      `Unsupported agent "${agent}". Expected one of: ${MCP_PRINT_CONFIG_AGENTS.join(", ")}.`,
+    );
   }
 
   switch (agent) {

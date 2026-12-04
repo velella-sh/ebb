@@ -1,3 +1,4 @@
+import { EbbError } from "../errors.js";
 /**
  * Syft JSON document parser for xeol migration compatibility.
  */
@@ -107,14 +108,17 @@ export function readSyftDocument(content: string | SyftDocument): SyftReadResult
     try {
       doc = JSON.parse(content) as SyftDocument;
     } catch (err) {
-      throw new Error(`Failed to parse Syft JSON document: ${err instanceof Error ? err.message : String(err)}`);
+      throw new EbbError(
+        "data-unavailable",
+        `Failed to parse Syft JSON document: ${err instanceof Error ? err.message : String(err)}`,
+      );
     }
   } else {
     doc = content;
   }
 
   if (!doc || typeof doc !== "object") {
-    throw new Error("Syft document must be a valid JSON object");
+    throw new EbbError("data-unavailable", "Syft document must be a valid JSON object");
   }
 
   const artifacts = Array.isArray(doc.artifacts) ? doc.artifacts : [];

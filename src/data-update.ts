@@ -692,7 +692,10 @@ export async function update(options: DataUpdateOptions = {}): Promise<DataUpdat
   }
 
   if (options.version !== undefined && !/^\d{4}\.\d{2}\.\d{2}(?:\.\d+)?(?:-[a-zA-Z0-9.]+)?$/.test(options.version)) {
-    throw new DataUpdateError(`"${options.version}" is not a data version. Use a version such as 2026.10.01.`);
+    throw new DataUpdateError(
+      `"${options.version}" is not a data version. Use a version such as 2026.10.01.`,
+      "invalid-data-version",
+    );
   }
   const { pinnedVersion: _ignored, ...sourceOptions } = options;
   const before = await resolveActiveData(sourceOptions);

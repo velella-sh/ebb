@@ -1,3 +1,4 @@
+import { EbbError } from "../errors.js";
 /**
  * Lazy data loading and preloading for Ebb ecosystems.
  * Supports configurable data loaders for Node, Browser, Edge, and Workers.
@@ -119,7 +120,8 @@ export function getDataLoader(): DataLoader {
     if (nodeLoaderProvider) {
       activeDataLoader = nodeLoaderProvider();
     } else {
-      throw new Error(
+      throw new EbbError(
+        "data-unavailable",
         "No DataLoader configured. Call setDataLoader() before querying ecosystem data outside configured entry points.",
       );
     }
@@ -219,7 +221,8 @@ export function loadEcosystemSync(ecosystem: string): readonly RegistryV2Rule[] 
   if (cached !== undefined) return cached;
 
   if (typeof loader.readSync !== "function") {
-    throw new Error(
+    throw new EbbError(
+      "data-unavailable",
       `The configured data loader does not support synchronous loading for ecosystem "${ecosystem}". ` +
         `Call await preload(["${ecosystem}"]) or await loadEcosystem("${ecosystem}") before calling check().`,
     );

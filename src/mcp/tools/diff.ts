@@ -1,3 +1,4 @@
+import { toolError } from "../format.js";
 import { diff, formatDiffMarkdown } from "../../diff.js";
 import type { McpTool, McpToolResult } from "../types.js";
 
@@ -90,11 +91,7 @@ export const diffTool: McpTool = {
         isError: false,
       };
     } catch (err) {
-      const message = err instanceof Error ? err.message : String(err);
-      return {
-        content: [{ type: "text", text: `Error: ${message}` }],
-        isError: true,
-      };
+      return toolError(err);
     }
   },
 };

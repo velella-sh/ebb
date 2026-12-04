@@ -1,3 +1,4 @@
+import { EbbError } from "../errors.js";
 import { pointerSegment } from "./issues.js";
 import { SourceError, type Source } from "./locations.js";
 
@@ -7,7 +8,7 @@ const lifecycle = "tool.lifecycle";
 const rangeTable = "tool.lifecycle.lines";
 
 function readValue(raw: string): unknown {
-  if (!raw) throw new Error("expected a value");
+  if (!raw) throw new EbbError("data-unavailable", "expected a value");
   const token = new RegExp(`^(?:${quoted.source}|true|false)$`, "u");
   if (token.test(raw)) {
     if (raw.startsWith("'")) return raw.slice(1, -1);
@@ -18,17 +19,18 @@ function readValue(raw: string): unknown {
     if (!inner) return {};
     const fields = inner.match(new RegExp(`(?:${quoted.source}|[^,"'])+`, "gu")) ?? [];
     // Preserve empty, trailing and leading separators so malformed inline tables do not pass.
-    if (fields.join(",") !== inner) throw new Error("invalid inline table");
+    if (fields.join(",") !== inner) throw new EbbError("data-unavailable", "invalid inline table");
     const result: Record<string, unknown> = Object.create(null);
     for (const field of fields) {
       const match = assignment.exec(field.trim());
-      if (!match || Object.hasOwn(result, match[1]!)) throw new Error("invalid or duplicate inline table key");
-      if (match[2]!.startsWith("{")) throw new Error("nested inline tables are unsupported");
+      if (!match || Object.hasOwn(result, match[1]!))
+        throw new EbbError("data-unavailable", "invalid or duplicate inline table key");
+      if (match[2]!.startsWith("{")) throw new EbbError("data-unavailable", "nested inline tables are unsupported");
       result[match[1]!] = readValue(match[2]!);
     }
     return result;
   }
-  throw new Error("use a quoted string, a boolean, or an inline table");
+  throw new EbbError("data-unavailable", "use a quoted string, a boolean, or an inline table");
 }
 
 export function tomlSource(file: string, text: string): Source {

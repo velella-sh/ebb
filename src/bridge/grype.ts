@@ -1,3 +1,4 @@
+import { EbbError } from "../errors.js";
 import type { BridgePackageItem, ScannerBridgeInput } from "./types.js";
 
 /**
@@ -9,14 +10,17 @@ export function readSyftReport(content: string | Record<string, unknown>): Scann
     try {
       raw = JSON.parse(content) as Record<string, unknown>;
     } catch (err) {
-      throw new Error(`Failed to parse Syft JSON document: ${err instanceof Error ? err.message : String(err)}`);
+      throw new EbbError(
+        "data-unavailable",
+        `Failed to parse Syft JSON document: ${err instanceof Error ? err.message : String(err)}`,
+      );
     }
   } else {
     raw = content;
   }
 
   if (!raw || typeof raw !== "object") {
-    throw new Error("Syft document must be a valid JSON object");
+    throw new EbbError("data-unavailable", "Syft document must be a valid JSON object");
   }
 
   let target = "target";
@@ -98,14 +102,17 @@ export function readGrypeReport(content: string | Record<string, unknown>): Scan
     try {
       raw = JSON.parse(content) as Record<string, unknown>;
     } catch (err) {
-      throw new Error(`Failed to parse Grype report JSON: ${err instanceof Error ? err.message : String(err)}`);
+      throw new EbbError(
+        "data-unavailable",
+        `Failed to parse Grype report JSON: ${err instanceof Error ? err.message : String(err)}`,
+      );
     }
   } else {
     raw = content;
   }
 
   if (!raw || typeof raw !== "object") {
-    throw new Error("Grype report must be a valid JSON object");
+    throw new EbbError("data-unavailable", "Grype report must be a valid JSON object");
   }
 
   // If this is a Syft SBOM document containing artifacts, reuse Syft reader

@@ -1,3 +1,4 @@
+import { EbbError } from "../errors.js";
 import { enrichCycloneDx } from "./cyclonedx.js";
 import { type JsonRecord, type SbomSummary, isRecord } from "./model.js";
 import { enrichSpdx } from "./spdx.js";
@@ -9,7 +10,7 @@ export function enrichSbom(
   format?: SbomFormat,
   now = new Date(),
 ): { document: JsonRecord; summary: SbomSummary } {
-  if (!isRecord(input)) throw new Error("Expected a JSON SBOM object.");
+  if (!isRecord(input)) throw new EbbError("data-unavailable", "Expected a JSON SBOM object.");
   const document = structuredClone(input);
   const summary: SbomSummary = { checked: 0, enriched: 0, notIdentified: [] };
   const cyclonedx = document.bomFormat === "CycloneDX" && ["1.5", "1.6", "1.7"].includes(String(document.specVersion));
@@ -28,6 +29,10 @@ export function enrichSbom(
   if (cyclonedx && format !== "spdx") enrichCycloneDx(document, summary);
   else if ((spdx2 || spdx3Version) && format !== "cyclonedx")
     enrichSpdx(document, summary, now.toISOString().replace(/\.\d{3}Z$/u, "Z"), spdx3Version);
-  else throw new Error("Expected CycloneDX 1.5–1.7 JSON, SPDX 2.3 JSON, or SPDX 3.0 JSON-LD matching --format.");
+  else
+    throw new EbbError(
+      "data-unavailable",
+      "Expected CycloneDX 1.5–1.7 JSON, SPDX 2.3 JSON, or SPDX 3.0 JSON-LD matching --format.",
+    );
   return { document, summary };
 }

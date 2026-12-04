@@ -79,15 +79,14 @@ try {
 
 ### CLI Flag (`--offline`)
 
-<!-- test: tests/cli.test.ts ("stops update --offline and prints exactly one line on stderr") -->
+<!-- test: tests/cli.test.ts ("stops update --offline and prints the cause, fix and docs on stderr") -->
 Pass `--offline` to any CLI command to force offline behavior:
 ```bash
 # Succeeded: check never uses the network
 ebb check pkg:npm/express@4.18.2 --offline
 
-# Stopped: prints exactly one line on stderr and exits 1
+# Stops with exit 1 and prints the cause, fix, and documentation link
 ebb update --offline # exit 1
-# Stderr: Ebb is running in offline mode; network request stopped.
 ```
 
 ## Air-Gapped Updates from a Local File

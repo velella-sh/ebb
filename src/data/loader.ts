@@ -1,3 +1,4 @@
+import { EbbError } from "../errors.js";
 /**
  * Isomorphic data loader interface and built-in loaders.
  *
@@ -38,7 +39,10 @@ export function createFetchLoader(options: FetchLoaderOptions = {}): DataLoader 
   }
   const fetchFn = options.fetch ?? globalThis.fetch;
   if (typeof fetchFn !== "function") {
-    throw new Error("No global fetch available. Pass a custom fetch implementation in options.fetch.");
+    throw new EbbError(
+      "data-unavailable",
+      "No global fetch available. Pass a custom fetch implementation in options.fetch.",
+    );
   }
 
   return {
@@ -50,7 +54,7 @@ export function createFetchLoader(options: FetchLoaderOptions = {}): DataLoader 
         const fallbackUrl = `${baseUrl}/${eco}.json`;
         res = await fetchFn(fallbackUrl);
         if (!res.ok) {
-          throw new Error(`Failed to fetch static API ecosystem for ${eco}: HTTP ${res.status}`);
+          throw new EbbError("data-unavailable", `Failed to fetch static API ecosystem for ${eco}: HTTP ${res.status}`);
         }
       }
       return await res.json();
@@ -67,7 +71,7 @@ export function createJsonLoader(dataMap: Record<string, unknown>): DataLoader {
     const key = normalizePathToEcosystem(path);
     const val = dataMap[key] ?? dataMap[path] ?? dataMap[`registry/${key}.json`];
     if (val === undefined) {
-      throw new Error(`Ecosystem data for "${key}" is not registered in JSON loader.`);
+      throw new EbbError("data-unavailable", `Ecosystem data for "${key}" is not registered in JSON loader.`);
     }
     return val;
   };

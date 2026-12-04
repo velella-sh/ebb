@@ -19,8 +19,7 @@ import { dataStatus } from "./data-status.js";
 import { rollback, update, writeAtomically } from "./data-update.js";
 import { diff, formatDiffMarkdown, formatDiffText } from "./diff.js";
 import { verify, verifyArtifactSignature, type VerifiedSigner } from "./verify.js";
-import { UpcomingError } from "./upcoming.js";
-import { CheckError, type CheckResult } from "./check.js";
+import type { CheckResult } from "./check.js";
 import type { RegistryV2Rule } from "./registry.js";
 import { statusFromMatches } from "./check-core.js";
 import { checkAllWith, type CheckAllItem, type CheckAllResult } from "./check-all.js";
@@ -59,11 +58,11 @@ import {
   type ScannerBridgeInput,
 } from "./bridge/index.js";
 import { DEFAULT_FORECAST_MONTHS } from "./forecast.js";
-import { EbbError } from "./errors.js";
-import { formatPurl, parsePurl, PurlError } from "./purl.js";
-import { RulesForError, type RuleEvent } from "./rules-for.js";
+import { EbbError, type EbbErrorCode } from "./errors.js";
+import { wantsJson, writeCliError } from "./cli/errors.js";
+import { formatPurl, parsePurl } from "./purl.js";
+import type { RuleEvent } from "./rules-for.js";
 import { formatStaleText } from "./stale.js";
-import { VersError } from "./vers.js";
 import { VERSION } from "./version.js";
 import { predictions } from "./predict.js";
 
@@ -459,13 +458,13 @@ async function runSbom(args: string[], io: CliIo): Promise<number> {
       return 0;
     }
     const [command, file] = positionals;
-    if (command !== "enrich" || !file || positionals.length !== 2) throw new Error(sbomUsage);
+    if (command !== "enrich" || !file || positionals.length !== 2) throw new EbbError("internal", sbomUsage);
     const format = values.format;
     if (format !== undefined && format !== "cyclonedx" && format !== "spdx") {
-      throw new Error("--format must be cyclonedx or spdx.");
+      throw new EbbError("internal", "--format must be cyclonedx or spdx.");
     }
     if (values.out !== undefined && resolve(file) === resolve(values.out)) {
-      throw new Error("Choose an output path different from the input SBOM.");
+      throw new EbbError("internal", "Choose an output path different from the input SBOM.");
     }
     const { enrichSbom } = await import("./sbom/index.js");
     const input: unknown = JSON.parse(readFileSync(file, "utf8"));
@@ -481,8 +480,7 @@ async function runSbom(args: string[], io: CliIo): Promise<number> {
     }
     return 0;
   } catch (error) {
-    io.stderr.write(`Error: ${error instanceof Error ? error.message : String(error)}\n`);
-    return 2;
+    return writeCliError(io.stderr, error, { exit: 2, remedy: sbomUsage });
   }
 }
 
@@ -499,6 +497,16 @@ export async function runCli(
     return runConformance(args.slice(1), io);
   }
   if (args[0] === "sbom") return runSbom(args.slice(1), io);
+
+  const json = wantsJson(args);
+  const fail = (error: unknown, exit?: 1 | 2, remedy?: string) =>
+    writeCliError(io.stderr, error, {
+      json,
+      ...(exit !== undefined && { exit }),
+      ...(remedy !== undefined && { remedy }),
+    });
+  const inputError = (code: EbbErrorCode, message: string, remedy?: string) =>
+    fail(new EbbError(code, message), 2, remedy);
 
   let parsed: ReturnType<typeof parseArgs>;
   try {
@@ -545,15 +553,12 @@ export async function runCli(
       strict: true,
     });
   } catch (err) {
-    io.stderr.write(`Error: ${err instanceof Error ? err.message : String(err)}\n`);
-    return 2;
+    return fail(err, 2, 'Run "ebb --help" to see supported arguments.');
   }
 
   const { values, positionals } = parsed;
   const prevOffline = process.env.EBB_OFFLINE;
-  if (values.offline) {
-    process.env.EBB_OFFLINE = "1";
-  }
+  if (values.offline) process.env.EBB_OFFLINE = "1";
 
   if (values.version) {
     io.stdout.write(`ebb ${VERSION}\n`);
@@ -584,8 +589,7 @@ export async function runCli(
         io.stdout.write(printMcpConfig(values["print-config"]));
         return 0;
       } catch (err) {
-        io.stderr.write(`Error: ${err instanceof Error ? err.message : String(err)}\n`);
-        return 2;
+        return fail(err, 2);
       }
     }
 
@@ -596,8 +600,7 @@ export async function runCli(
         io.stdout.write(`${result.line}\n`);
         return 0;
       }
-      io.stderr.write(`${result.error ?? "self-test failed"}\n`);
-      return 1;
+      return fail(new EbbError("data-unavailable", result.error ?? "MCP self-test failed."), 1);
     }
 
     const { McpServer, listenStdio } = await import("./mcp/index.js");
@@ -620,10 +623,11 @@ export async function runCli(
     if (f === "json" || f === "markdown" || f === "text" || f === "ical" || f === "openmetrics" || f === "xeol-json") {
       format = f;
     } else {
-      io.stderr.write(
-        `Error: Invalid format "${values.format}". Expected: text, markdown, json, ical, openmetrics, xeol-json.\n`,
+      return inputError(
+        "internal",
+        `Invalid format "${values.format}".`,
+        "Select text, markdown, json, ical, openmetrics, or xeol-json.",
       );
-      return 2;
     }
   }
 
@@ -638,10 +642,11 @@ export async function runCli(
   if (minConfidence !== undefined) {
     const validLevels = ["tentative", "likely", "confirmed"];
     if (!validLevels.includes(minConfidence.toLowerCase())) {
-      io.stderr.write(
-        `Error: Invalid min-confidence "${minConfidence}". Must be one of: tentative, likely, confirmed\n`,
+      return inputError(
+        "internal",
+        `Invalid min-confidence "${minConfidence}".`,
+        "Select tentative, likely, or confirmed.",
       );
-      return 2;
     }
   }
 
@@ -689,16 +694,12 @@ export async function runCli(
       const versionArg = isCheckSubcommand ? positionals[2] : positionals[1];
 
       if (!purlArg) {
-        io.stderr.write("Error: Missing package argument. Usage: ebb check <purl> [version]\n");
-        return 2;
+        return inputError("invalid-purl", "Missing package argument.", "Usage: ebb check <purl> [version]");
       }
 
       const { purl, version } = extractPurlAndVersion(purlArg, versionArg);
       if (!version) {
-        io.stderr.write(
-          `Error: Version is required for "${purlArg}". Specify it as an argument or in the PURL (e.g. "${purlArg}@1.0.0").\n`,
-        );
-        return 2;
+        return inputError("invalid-version", `Version is required for "${purlArg}".`);
       }
 
       const asOf = values["as-of"] as string | undefined;
@@ -724,16 +725,12 @@ export async function runCli(
       const versionArg = positionals[3];
 
       if (!dateArg || !purlArg) {
-        io.stderr.write("Error: Missing arguments. Usage: ebb as-of <YYYY-MM-DD> <purl> [version]\n");
-        return 2;
+        return inputError("invalid-date", "Missing arguments.", "Usage: ebb as-of <YYYY-MM-DD> <purl> [version]");
       }
 
       const { purl, version } = extractPurlAndVersion(purlArg, versionArg);
       if (!version) {
-        io.stderr.write(
-          `Error: Version is required for "${purlArg}". Specify it as an argument or in the PURL (e.g. "${purlArg}@1.0.0").\n`,
-        );
-        return 2;
+        return inputError("invalid-version", `Version is required for "${purlArg}".`);
       }
 
       const client = asOf(dateArg);
@@ -782,8 +779,11 @@ export async function runCli(
 
       if (fileArgs.length === 1 && fileArgs[0] === "-") {
         if (!io.stdin) {
-          io.stderr.write("Error: No stdin stream available.\n");
-          return 2;
+          return inputError(
+            "package-file-not-found",
+            "No stdin stream available.",
+            "Pass a readable file or provide input on stdin.",
+          );
         }
         const content = await readStream(io.stdin);
         processCheckAllContent(content);
@@ -793,20 +793,27 @@ export async function runCli(
             const content = readFileSync(resolve(process.cwd(), fileArg), "utf8");
             processCheckAllContent(content);
           } catch (err) {
-            io.stderr.write(`Error reading file "${fileArg}": ${err instanceof Error ? err.message : String(err)}\n`);
-            return 2;
+            return inputError(
+              "package-file-not-found",
+              `Reading file "${fileArg}": ${err instanceof Error ? err.message : String(err)}`,
+              "Check the file path, permissions, and contents.",
+            );
           }
         }
       } else {
         if (process.stdin.isTTY) {
-          io.stderr.write(
-            "Error: Missing input file or piped data. Usage: ebb check-all <file...> or cat <file> | ebb check-all\n",
+          return inputError(
+            "package-file-not-found",
+            "Missing input file or piped data.",
+            "Usage: ebb check-all <file...> or cat <file> | ebb check-all",
           );
-          return 2;
         }
         if (!io.stdin) {
-          io.stderr.write("Error: No stdin stream available.\n");
-          return 2;
+          return inputError(
+            "package-file-not-found",
+            "No stdin stream available.",
+            "Pass a readable file or provide input on stdin.",
+          );
         }
         const content = await readStream(io.stdin);
         processCheckAllContent(content);
@@ -878,8 +885,7 @@ export async function runCli(
             asOf = mapped.asOf;
           }
         } catch (err) {
-          io.stderr.write(`Error: ${err instanceof Error ? err.message : String(err)}\n`);
-          return 2;
+          return fail(err, 2);
         }
       }
       const effectiveAsOf = asOf ?? (format === "openmetrics" ? new Date().toISOString().slice(0, 10) : undefined);
@@ -944,30 +950,40 @@ export async function runCli(
     if (first === "bridge") {
       const scanner = positionals[1]?.toLowerCase();
       if (!scanner || (scanner !== "trivy" && scanner !== "grype")) {
-        io.stderr.write(
-          "Error: Expected scanner name: trivy or grype. Usage: ebb bridge <trivy|grype> <report|-> [--format json|markdown] [--fail-on <level>]\n",
+        return inputError(
+          "internal",
+          "Expected scanner name: trivy or grype.",
+          "Usage: ebb bridge <trivy|grype> <report|-> [--format json|markdown] [--fail-on <level>]",
         );
-        return 2;
       }
 
       const reportArg = positionals[2];
       let content = "";
       if (reportArg === "-" || (!reportArg && !process.stdin.isTTY)) {
         if (!io.stdin) {
-          io.stderr.write("Error: No stdin stream available.\n");
-          return 2;
+          return inputError(
+            "package-file-not-found",
+            "No stdin stream available.",
+            "Pass a readable file or provide input on stdin.",
+          );
         }
         content = await readStream(io.stdin);
       } else if (reportArg) {
         try {
           content = readFileSync(resolve(process.cwd(), reportArg), "utf8");
         } catch (err) {
-          io.stderr.write(`Error reading file "${reportArg}": ${err instanceof Error ? err.message : String(err)}\n`);
-          return 2;
+          return inputError(
+            "package-file-not-found",
+            `Reading file "${reportArg}": ${err instanceof Error ? err.message : String(err)}`,
+            "Check the file path, permissions, and contents.",
+          );
         }
       } else {
-        io.stderr.write("Error: Missing report input file or piped data. Usage: ebb bridge <trivy|grype> <report|->\n");
-        return 2;
+        return inputError(
+          "package-file-not-found",
+          "Missing report input file or piped data.",
+          "Usage: ebb bridge <trivy|grype> <report|->",
+        );
       }
 
       let parsedInput: ScannerBridgeInput;
@@ -978,8 +994,7 @@ export async function runCli(
           parsedInput = readGrypeReport(content);
         }
       } catch (err) {
-        io.stderr.write(`Error: ${err instanceof Error ? err.message : String(err)}\n`);
-        return 2;
+        return fail(err, 2);
       }
 
       const asOf = values["as-of"] as string | undefined;
@@ -1021,14 +1036,12 @@ export async function runCli(
       const versionArg = positionals[2];
 
       if (!purlArg) {
-        io.stderr.write("Error: Missing package argument. Usage: ebb replacement <purl> [version]\n");
-        return 2;
+        return inputError("invalid-purl", "Missing package argument.", "Usage: ebb replacement <purl> [version]");
       }
 
       const { purl, version } = extractPurlAndVersion(purlArg, versionArg);
       if (!version) {
-        io.stderr.write(`Error: Version is required for "${purlArg}". Specify it as an argument or in the PURL.\n`);
-        return 2;
+        return inputError("invalid-version", `Version is required for "${purlArg}".`);
       }
 
       const replacement = replacementFor(purl, version);
@@ -1050,8 +1063,11 @@ export async function runCli(
     if (first === "versions") {
       const purlArg = positionals[1];
       if (!purlArg) {
-        io.stderr.write("Error: Missing package argument. Usage: ebb versions <purl> [--as-of YYYY-MM-DD]\n");
-        return 2;
+        return inputError(
+          "invalid-purl",
+          "Missing package argument.",
+          "Usage: ebb versions <purl> [--as-of YYYY-MM-DD]",
+        );
       }
 
       const asOfArg = typeof values["as-of"] === "string" ? values["as-of"] : undefined;
@@ -1074,8 +1090,7 @@ export async function runCli(
     if (first === "rules") {
       const purlArg = positionals[1];
       if (!purlArg) {
-        io.stderr.write("Error: Missing package argument. Usage: ebb rules <purl> [--event <event>]\n");
-        return 2;
+        return inputError("invalid-purl", "Missing package argument.", "Usage: ebb rules <purl> [--event <event>]");
       }
 
       const eventArg = typeof values.event === "string" ? (values.event as RuleEvent) : undefined;
@@ -1173,8 +1188,7 @@ export async function runCli(
       if (values.months) {
         const m = Number.parseInt(values.months as string, 10);
         if (!Number.isFinite(m) || m < 1) {
-          io.stderr.write("Error: Invalid months argument. Expected a positive integer.\n");
-          return 2;
+          return inputError("internal", "Invalid months argument.", "Supply a positive integer.");
         }
         monthsArg = m;
       }
@@ -1259,8 +1273,7 @@ export async function runCli(
     if (first === "sources" || first === "sources-of") {
       const ruleId = positionals[1];
       if (!ruleId) {
-        io.stderr.write("Error: Missing rule id argument. Usage: ebb sources <rule-id>\n");
-        return 2;
+        return inputError("rule-not-found", "Missing rule id argument.", "Usage: ebb sources <rule-id>");
       }
 
       const asOfArg = typeof values["as-of"] === "string" ? values["as-of"] : undefined;
@@ -1284,8 +1297,11 @@ export async function runCli(
         if (existsSync(activeBundle)) {
           fileArg = activeBundle;
         } else {
-          io.stderr.write("Error: Missing file argument. Usage: ebb verify <file> [--signature <sig-file>]\n");
-          return 2;
+          return inputError(
+            "package-file-not-found",
+            "Missing file argument.",
+            "Usage: ebb verify <file> [--signature <sig-file>]",
+          );
         }
       }
 
@@ -1297,16 +1313,22 @@ export async function runCli(
       try {
         fileBytes = readFileSync(filePath);
       } catch {
-        io.stderr.write(`Error: Bundle file not found: ${filePath}\n`);
-        return 2;
+        return inputError(
+          "package-file-not-found",
+          `Bundle file not found: ${filePath}`,
+          "Pass a readable file or provide input on stdin.",
+        );
       }
 
       let signatureJson: string;
       try {
         signatureJson = readFileSync(sigPath, "utf8");
       } catch {
-        io.stderr.write(`Error: Signature file not found: ${sigPath}\n`);
-        return 2;
+        return inputError(
+          "package-file-not-found",
+          `Signature file not found: ${sigPath}`,
+          "Pass a readable file or provide input on stdin.",
+        );
       }
 
       try {
@@ -1377,13 +1399,13 @@ export async function runCli(
         }
         return 0;
       } catch (err) {
-        const msg = err instanceof Error ? err.message : String(err);
-        if (format === "json") {
-          io.stdout.write(`${JSON.stringify({ ok: false, file: fileArg, error: msg }, null, 2)}\n`);
-        } else {
-          io.stderr.write(`Error: Verification failed for ${fileArg}: ${msg}\n`);
-        }
-        return 2;
+        return writeCliError(json ? io.stdout : io.stderr, err, {
+          json,
+          exit: 2,
+          context: `Verification failed for ${fileArg}`,
+          remedy: "Check that the signature matches the input file and comes from the expected signer.",
+          legacyFields: { file: fileArg },
+        });
       }
     }
 
@@ -1453,17 +1475,12 @@ export async function runCli(
         }
         return 0;
       } catch (err) {
-        if (err instanceof EbbError && err.code === "offline") {
-          io.stderr.write("Ebb is running in offline mode; network request stopped.\n");
-          return 1;
-        }
-        const msg = err instanceof Error ? err.message : String(err);
-        if (format === "json") {
-          io.stdout.write(`${JSON.stringify({ ok: false, error: msg }, null, 2)}\n`);
-        } else {
-          io.stderr.write(`Error: Update failed: ${msg}\n`);
-        }
-        return 1;
+        const legacyJson = json && !(err instanceof EbbError && err.code === "offline");
+        return writeCliError(legacyJson ? io.stdout : io.stderr, err, {
+          json,
+          exit: 1,
+          ...(legacyJson && { legacyFields: {} }),
+        });
       }
     }
 
@@ -1489,13 +1506,12 @@ export async function runCli(
         }
         return 0;
       } catch (err) {
-        const msg = err instanceof Error ? err.message : String(err);
-        if (format === "json") {
-          io.stdout.write(`${JSON.stringify({ ok: false, error: msg }, null, 2)}\n`);
-        } else {
-          io.stderr.write(`Error: Diff failed: ${msg}\n`);
-        }
-        return 2;
+        return writeCliError(json ? io.stdout : io.stderr, err, {
+          json,
+          exit: 2,
+          context: "Diff failed",
+          legacyFields: {},
+        });
       }
     }
 
@@ -1573,23 +1589,9 @@ export async function runCli(
       return runReleaseLog({ format }, io);
     }
 
-    io.stderr.write(`Error: Unknown command "${first}". Run "ebb --help" for usage.\n`);
-    return 2;
+    return inputError("internal", `Unknown command "${first}".`, 'Run "ebb --help" for usage.');
   } catch (err) {
-    if (
-      err instanceof EbbError ||
-      err instanceof CheckError ||
-      err instanceof VersError ||
-      err instanceof PurlError ||
-      err instanceof RulesForError ||
-      err instanceof UpcomingError
-    ) {
-      io.stderr.write(`Error: ${err.message}\n`);
-      return 2;
-    }
-    const message = err instanceof Error ? err.message : String(err);
-    io.stderr.write(`Error: ${message}\n`);
-    return 2;
+    return fail(err, 2);
   } finally {
     if (values.offline) {
       if (prevOffline === undefined) delete process.env.EBB_OFFLINE;
@@ -1613,7 +1615,6 @@ if (isMain) {
       process.exitCode = code;
     })
     .catch((err) => {
-      process.stderr.write(`${err instanceof Error ? err.message : String(err)}\n`);
-      process.exitCode = 2;
+      process.exitCode = writeCliError(process.stderr, err, { json: wantsJson(process.argv.slice(2)), exit: 2 });
     });
 }

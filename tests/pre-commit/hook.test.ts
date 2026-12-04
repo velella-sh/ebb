@@ -86,7 +86,7 @@ describe("Pre-commit hook CLI execution (hook.test.ts)", () => {
     const unreadable = resolve(process.cwd(), "nonexistent-missing-file.json");
     const code = await runCli(["check-all", unreadable, "--fail-on", "end-of-life"], mock.io);
     assert.equal(code, 2, "Unreadable file must exit with code 2");
-    assert.match(mock.getStderr(), /Error reading file/, "Stderr must describe read error");
+    assert.match(mock.getStderr(), /^Error: Reading file/, "Stderr must describe read error");
     assert.match(mock.getStderr(), /nonexistent-missing-file\.json/, "Stderr must name the unreadable file");
   });
 });

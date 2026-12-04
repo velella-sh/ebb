@@ -1,3 +1,5 @@
+import { toolError } from "../format.js";
+import { EbbError } from "../../errors.js";
 import { upcoming } from "../../index.js";
 import type { McpTool, McpToolResult } from "../types.js";
 import { isIsoDate } from "../../registry.js";
@@ -50,15 +52,7 @@ export const upcomingTool: McpTool = {
       typeof args.as_of === "string" ? args.as_of.trim() : typeof args.asOf === "string" ? args.asOf.trim() : undefined;
 
     if (asOfArg !== undefined && !isIsoDate(asOfArg)) {
-      return {
-        content: [
-          {
-            type: "text",
-            text: `Error: 'as_of' must be a valid date (YYYY-MM-DD), got "${asOfArg}".`,
-          },
-        ],
-        isError: true,
-      };
+      return toolError(new EbbError("invalid-date", `'as_of' must be a valid date (YYYY-MM-DD), got "${asOfArg}".`));
     }
 
     try {
@@ -95,16 +89,7 @@ export const upcomingTool: McpTool = {
         isError: false,
       };
     } catch (err) {
-      const message = err instanceof Error ? err.message : String(err);
-      return {
-        content: [
-          {
-            type: "text",
-            text: `Error fetching upcoming events: ${message}`,
-          },
-        ],
-        isError: true,
-      };
+      return toolError(err);
     }
   },
 };

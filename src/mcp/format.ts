@@ -1,3 +1,5 @@
+import { errorDetails, errorText } from "../errors.js";
+import type { McpToolResult } from "./types.js";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import type { CheckAllEntry, CheckAllResult, CheckMatch, CheckResult } from "../index.js";
@@ -209,5 +211,14 @@ export function formatCheckAllResult(result: CheckAllResult): {
       sources: Array.from(allSources),
       reviewers: Array.from(allReviewers),
     },
+  };
+}
+
+export function toolError(error: unknown, remedy?: string): McpToolResult {
+  const details = errorDetails(error, remedy);
+  return {
+    content: [{ type: "text", text: errorText(details) }],
+    structuredContent: details,
+    isError: true,
   };
 }

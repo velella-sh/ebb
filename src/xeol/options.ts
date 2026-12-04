@@ -1,3 +1,4 @@
+import { EbbError } from "../errors.js";
 /**
  * Mapping for xeol CLI options (lookahead and failure options) and exit codes.
  */
@@ -26,7 +27,7 @@ export function mapLookahead(lookahead?: string, baseDate?: Date | string): Look
   const base = baseDate instanceof Date ? baseDate : typeof baseDate === "string" ? new Date(baseDate) : new Date();
 
   if (Number.isNaN(base.getTime())) {
-    throw new Error(`Invalid base date provided for lookahead: '${baseDate}'`);
+    throw new EbbError("invalid-date", `Invalid base date provided for lookahead: '${baseDate}'`);
   }
 
   const trimmed = lookahead.trim().toLowerCase();
@@ -37,7 +38,7 @@ export function mapLookahead(lookahead?: string, baseDate?: Date | string): Look
 
   const match = trimmed.match(/^(\d+)([dwmy])$/);
   if (!match) {
-    throw new Error(`bad --lookahead value: '${lookahead}'`);
+    throw new EbbError("invalid-date", `bad --lookahead value: '${lookahead}'`);
   }
 
   const amount = Number.parseInt(match[1]!, 10);

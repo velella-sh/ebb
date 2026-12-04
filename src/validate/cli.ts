@@ -1,3 +1,5 @@
+import { wantsJson, writeCliError } from "../cli/errors.js";
+import { EbbError } from "../errors.js";
 import { stat } from "node:fs/promises";
 import { basename, relative, resolve } from "node:path";
 import { parseArgs } from "node:util";
@@ -28,18 +30,18 @@ export async function runValidate(args: string[], io: CliIo): Promise<number> {
       return 0;
     }
     const { kind, format } = values;
-    if (positionals.length > 1) throw new Error("provide at most one path");
+    if (positionals.length > 1) throw new EbbError("internal", "provide at most one path");
     if (kind !== undefined && kind !== "declaration" && kind !== "document") {
-      throw new Error("--kind must be declaration or document");
+      throw new EbbError("internal", "--kind must be declaration or document");
     }
     if (format !== "text" && format !== "json" && format !== "github") {
-      throw new Error("--format must be text, json, or github");
+      throw new EbbError("internal", "--format must be text, json, or github");
     }
     const path = resolve(cwd, positionals[0] ?? ".");
     const info = await stat(path);
     const directory = info.isDirectory();
-    if (!info.isFile() && !directory) throw new Error("expected a regular file or project directory");
-    if (kind === "document" && directory) throw new Error("--kind document requires a JSON file");
+    if (!info.isFile() && !directory) throw new EbbError("internal", "expected a regular file or project directory");
+    if (kind === "document" && directory) throw new EbbError("internal", "--kind document requires a JSON file");
 
     // Manifests have their own rules, while a generic JSON file can carry either document type.
     const generic = !directory && !["package.json", "pyproject.toml", "lifecycle.json"].includes(basename(path));
@@ -77,8 +79,7 @@ export async function runValidate(args: string[], io: CliIo): Promise<number> {
     }
     return writeReport(format, file, diagnostics, io);
   } catch (error) {
-    io.stderr.write(`Error: ${(error as Error).message}\n${usage}`);
-    return 2;
+    return writeCliError(io.stderr, error, { json: wantsJson(args), exit: 2, remedy: usage.trim() });
   }
 }
 

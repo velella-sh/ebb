@@ -1,3 +1,5 @@
+import { toolError } from "../format.js";
+import { EbbError } from "../../errors.js";
 import { replacementFor, replacementsFor } from "../../index.js";
 import type { McpTool, McpToolResult } from "../types.js";
 import { extractPurlAndVersion } from "./check.js";
@@ -49,30 +51,19 @@ export const replacementForTool: McpTool = {
   handler: (args: Record<string, unknown>): McpToolResult => {
     const purlArg = typeof args.purl === "string" ? args.purl : "";
     if (!purlArg.trim()) {
-      return {
-        content: [
-          {
-            type: "text",
-            text: "Error: 'purl' parameter is required and must not be empty.",
-          },
-        ],
-        isError: true,
-      };
+      return toolError(new EbbError("invalid-purl", "'purl' parameter is required and must not be empty."));
     }
 
     const explicitVersion = typeof args.version === "string" ? args.version : undefined;
     const { purl, version } = extractPurlAndVersion(purlArg, explicitVersion);
 
     if (!version) {
-      return {
-        content: [
-          {
-            type: "text",
-            text: `Error: A version is required to find a replacement for "${purl}". Provide it in the PURL (e.g. "${purl}@<version>") or pass the "version" argument.`,
-          },
-        ],
-        isError: true,
-      };
+      return toolError(
+        new EbbError(
+          "invalid-version",
+          `A version is required to find a replacement for "${purl}". Provide it in the PURL (e.g. "${purl}@<version>") or pass the "version" argument.`,
+        ),
+      );
     }
 
     try {
@@ -95,16 +86,7 @@ export const replacementForTool: McpTool = {
         isError: false,
       };
     } catch (err) {
-      const message = err instanceof Error ? err.message : String(err);
-      return {
-        content: [
-          {
-            type: "text",
-            text: `Error finding replacement: ${message}`,
-          },
-        ],
-        isError: true,
-      };
+      return toolError(err);
     }
   },
 };

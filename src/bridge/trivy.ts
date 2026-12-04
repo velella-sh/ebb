@@ -1,3 +1,4 @@
+import { EbbError } from "../errors.js";
 import type { BridgePackageItem, ScannerBridgeInput } from "./types.js";
 
 /**
@@ -14,14 +15,17 @@ export function readTrivyReport(content: string | Record<string, unknown>): Scan
     try {
       raw = JSON.parse(content) as Record<string, unknown>;
     } catch (err) {
-      throw new Error(`Failed to parse Trivy report JSON: ${err instanceof Error ? err.message : String(err)}`);
+      throw new EbbError(
+        "data-unavailable",
+        `Failed to parse Trivy report JSON: ${err instanceof Error ? err.message : String(err)}`,
+      );
     }
   } else {
     raw = content;
   }
 
   if (!raw || typeof raw !== "object") {
-    throw new Error("Trivy report must be a valid JSON object");
+    throw new EbbError("data-unavailable", "Trivy report must be a valid JSON object");
   }
 
   const target = String(raw.ArtifactName || "target");

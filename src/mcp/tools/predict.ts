@@ -1,3 +1,5 @@
+import { toolError } from "../format.js";
+import { EbbError } from "../../errors.js";
 import { predictEol } from "../../predict.js";
 import type { McpTool } from "../types.js";
 
@@ -20,7 +22,7 @@ export const predictTool: McpTool = {
   handler({ purl, version }) {
     try {
       if (typeof purl !== "string" || typeof version !== "string" || !version.trim()) {
-        throw new Error("A PURL and a version are required.");
+        throw new EbbError("invalid-version", "A PURL and a version are required.");
       }
       const result = { prediction: predictEol(purl, version.trim()) };
       return {
@@ -29,10 +31,7 @@ export const predictTool: McpTool = {
         content: [{ type: "text", text: JSON.stringify(result, null, 2) }],
       };
     } catch (error) {
-      return {
-        isError: true,
-        content: [{ type: "text", text: error instanceof Error ? error.message : String(error) }],
-      };
+      return toolError(error);
     }
   },
 };

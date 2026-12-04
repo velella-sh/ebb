@@ -1,5 +1,6 @@
+import { EbbError } from "../../errors.js";
 import { asOf, checkAll, type CheckAllItem } from "../../index.js";
-import { formatCheckAllResult } from "../format.js";
+import { formatCheckAllResult, toolError } from "../format.js";
 import type { McpTool, McpToolResult } from "../types.js";
 import { isIsoDate } from "../../registry.js";
 
@@ -33,7 +34,7 @@ export function tokenizeCommandLine(cmd: string): string[] {
 export function parseInstallCommand(command: string): { items: CheckAllItem[]; ecosystem: string } {
   const rawTokens = tokenizeCommandLine(command.trim());
   if (rawTokens.length === 0) {
-    throw new Error("Command cannot be empty.");
+    throw new EbbError("invalid-purl", "Command cannot be empty.");
   }
 
   // Strip leading sudo or npx if present
@@ -46,7 +47,7 @@ export function parseInstallCommand(command: string): { items: CheckAllItem[]; e
   }
 
   if (tokens.length === 0) {
-    throw new Error("Command cannot be empty after stripping wrappers.");
+    throw new EbbError("invalid-purl", "Command cannot be empty after stripping wrappers.");
   }
 
   const tool = tokens[0]?.toLowerCase();
@@ -59,7 +60,7 @@ export function parseInstallCommand(command: string): { items: CheckAllItem[]; e
       ecosystem = "npm";
       pkgTokens = tokens.slice(2);
     } else {
-      throw new Error(`Unrecognized npm subcommand "${sub}". Expected "install", "i", or "add".`);
+      throw new EbbError("invalid-purl", `Unrecognized npm subcommand "${sub}". Expected "install", "i", or "add".`);
     }
   } else if (tool === "pnpm") {
     const sub = tokens[1]?.toLowerCase();
@@ -67,7 +68,7 @@ export function parseInstallCommand(command: string): { items: CheckAllItem[]; e
       ecosystem = "npm";
       pkgTokens = tokens.slice(2);
     } else {
-      throw new Error(`Unrecognized pnpm subcommand "${sub}". Expected "add", "install", or "i".`);
+      throw new EbbError("invalid-purl", `Unrecognized pnpm subcommand "${sub}". Expected "add", "install", or "i".`);
     }
   } else if (tool === "yarn") {
     const sub = tokens[1]?.toLowerCase();
@@ -75,7 +76,7 @@ export function parseInstallCommand(command: string): { items: CheckAllItem[]; e
       ecosystem = "npm";
       pkgTokens = tokens.slice(2);
     } else {
-      throw new Error(`Unrecognized yarn subcommand "${sub}". Expected "add".`);
+      throw new EbbError("invalid-purl", `Unrecognized yarn subcommand "${sub}". Expected "add".`);
     }
   } else if (tool === "bun") {
     const sub = tokens[1]?.toLowerCase();
@@ -83,7 +84,7 @@ export function parseInstallCommand(command: string): { items: CheckAllItem[]; e
       ecosystem = "npm";
       pkgTokens = tokens.slice(2);
     } else {
-      throw new Error(`Unrecognized bun subcommand "${sub}". Expected "add", "i", or "install".`);
+      throw new EbbError("invalid-purl", `Unrecognized bun subcommand "${sub}". Expected "add", "i", or "install".`);
     }
   } else if (tool === "pip" || tool === "pip3") {
     const sub = tokens[1]?.toLowerCase();
@@ -91,7 +92,7 @@ export function parseInstallCommand(command: string): { items: CheckAllItem[]; e
       ecosystem = "pypi";
       pkgTokens = tokens.slice(2);
     } else {
-      throw new Error(`Unrecognized pip subcommand "${sub}". Expected "install".`);
+      throw new EbbError("invalid-purl", `Unrecognized pip subcommand "${sub}". Expected "install".`);
     }
   } else if (tool === "cargo") {
     const sub = tokens[1]?.toLowerCase();
@@ -99,7 +100,7 @@ export function parseInstallCommand(command: string): { items: CheckAllItem[]; e
       ecosystem = "cargo";
       pkgTokens = tokens.slice(2);
     } else {
-      throw new Error(`Unrecognized cargo subcommand "${sub}". Expected "add".`);
+      throw new EbbError("invalid-purl", `Unrecognized cargo subcommand "${sub}". Expected "add".`);
     }
   } else if (tool === "go") {
     const sub = tokens[1]?.toLowerCase();
@@ -107,10 +108,11 @@ export function parseInstallCommand(command: string): { items: CheckAllItem[]; e
       ecosystem = "golang";
       pkgTokens = tokens.slice(2);
     } else {
-      throw new Error(`Unrecognized go subcommand "${sub}". Expected "get".`);
+      throw new EbbError("invalid-purl", `Unrecognized go subcommand "${sub}". Expected "get".`);
     }
   } else {
-    throw new Error(
+    throw new EbbError(
+      "invalid-purl",
       `Unsupported install command "${tool}". Supported package managers: npm, pnpm, yarn, bun add, pip install, cargo add, go get.`,
     );
   }
@@ -231,7 +233,7 @@ export function parseInstallCommand(command: string): { items: CheckAllItem[]; e
   }
 
   if (items.length === 0) {
-    throw new Error("No packages could be identified in the install command.");
+    throw new EbbError("invalid-purl", "No packages could be identified in the install command.");
   }
 
   return { items, ecosystem };
@@ -277,30 +279,17 @@ export const checkInstallTool: McpTool = {
   handler: (args: Record<string, unknown>): McpToolResult => {
     const cmdArg = typeof args.command === "string" ? args.command : "";
     if (!cmdArg.trim()) {
-      return {
-        content: [
-          {
-            type: "text",
-            text: "Error: 'command' parameter is required and must not be empty.",
-          },
-        ],
-        isError: true,
-      };
+      return toolError(
+        new EbbError("internal", "'command' parameter is required and must not be empty."),
+        "Pass a supported package-manager install command.",
+      );
     }
 
     const asOfArg =
       typeof args.as_of === "string" ? args.as_of.trim() : typeof args.asOf === "string" ? args.asOf.trim() : undefined;
 
     if (asOfArg !== undefined && !isIsoDate(asOfArg)) {
-      return {
-        content: [
-          {
-            type: "text",
-            text: `Error: 'as_of' must be a valid date (YYYY-MM-DD), got "${asOfArg}".`,
-          },
-        ],
-        isError: true,
-      };
+      return toolError(new EbbError("invalid-date", `'as_of' must be a valid date (YYYY-MM-DD), got "${asOfArg}".`));
     }
 
     try {
@@ -325,16 +314,7 @@ export const checkInstallTool: McpTool = {
         isError: false,
       };
     } catch (err) {
-      const message = err instanceof Error ? err.message : String(err);
-      return {
-        content: [
-          {
-            type: "text",
-            text: `Error parsing or checking install command: ${message}`,
-          },
-        ],
-        isError: true,
-      };
+      return toolError(err);
     }
   },
 };

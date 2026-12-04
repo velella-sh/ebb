@@ -5,23 +5,23 @@ layout: doc
 permalink: /errors/
 ---
 
-# Ebb Error Codes
+# Ebb error codes
 
-Every error Ebb throws on purpose is an `EbbError` with a stable `code` field. Callers can branch on the code without matching message strings.
+An Ebb diagnostic has three lines. The first names the cause and the input or operation that failed. The second gives a fix. The last links to the entry for that code.
+
+With `--json`, these same details appear as `code`, `message`, `fix`, and `docs`. MCP tool failures set `isError` to true and include the same fields in `structuredContent`. An unknown lifecycle rule for a valid package remains a successful MCP result. Library callers can use `EbbError.code` to handle typed failures.
+
+## Handle a typed library error
 
 ```ts
 import { check } from "@velella/ebb";
 import { EbbError } from "@velella/ebb/errors";
 
 try {
-  const result = await check("pkg:npm/INVALID", "1.0.0");
-} catch (err) {
-  if (err instanceof EbbError) {
-    switch (err.code) {
-      case "invalid-purl": /* bad package URL */ break;
-      case "data-unavailable": /* offline or not yet downloaded */ break;
-    }
-  }
+  check("pkg:1npm/request", "2.88.2");
+} catch (error) {
+  if (!(error instanceof EbbError) || error.code !== "invalid-purl") throw error;
+  console.error(error.message);
 }
 ```
 
@@ -29,225 +29,105 @@ try {
 
 ### `invalid-purl`
 
-**Thrown by:** `parsePurl` / `check` / `checkAll` / `rulesFor` / `replacementFor`
-
-**Cause:** The input string is not a valid [PURL](https://github.com/package-url/purl-spec). Common reasons: missing `pkg:` scheme, missing type, missing name, duplicate qualifier key, bad percent-encoding.
-
-```ts
-import { check } from "@velella/ebb";
-import { EbbError } from "@velella/ebb/errors";
-
-try {
-  await check("invalid-purl", "1.0.0");
-} catch (err) {
-  if (err instanceof EbbError && err.code === "invalid-purl") {
-    console.error("Invalid package URL provided:", err.message);
-  }
-}
-```
-
-**Fix:** Validate the PURL before calling Ebb, or catch this code and surface the error to the user.
-
----
+- **Cause:** A package URL is malformed or required input is missing.
+- **Fix:** Supply a valid package URL such as `pkg:npm/request`.
+- **Example:** `Error: Invalid PURL type "1npm".`
+- **CLI exit:** `2`.
 
 ### `invalid-version`
 
-**Thrown by:** `check` / `checkAll`
-
-**Cause:** The version string is not valid for the scheme of the given package type (for example, a non-semver string where a semver string is required).
-
-```ts
-import { check } from "@velella/ebb";
-import { EbbError } from "@velella/ebb/errors";
-
-try {
-  await check("pkg:npm/express", "not-a-valid-version");
-} catch (err) {
-  if (err instanceof EbbError && err.code === "invalid-version") {
-    console.error("Invalid version string for package scheme:", err.message);
-  }
-}
-```
-
-**Fix:** Normalise or validate the version string before calling Ebb.
-
----
+- **Cause:** A required version is missing or fails the package's version syntax.
+- **Fix:** Supply a version in the scheme used by the package, either separately or in the PURL.
+- **Example:** `Error: Invalid semver version "v2.invalid".`
+- **CLI exit:** `2`.
 
 ### `invalid-data-version`
 
-**Thrown by:** `update` / `useData`
-
-**Cause:** The requested data bundle version string does not match the expected format (for example, `2026.10.01`).
-
-**Fix:** Use a version string from `listDataVersions()` or omit the version to use the latest.
-
----
+- **Cause:** A requested version does not match the data release format.
+- **Fix:** Supply a published data version such as `2026.12.04`.
+- **Example:** `Error: Invalid data version "January".`
+- **CLI exit:** `1` for `ebb update`. `2` for other commands.
 
 ### `data-unavailable`
 
-**Thrown by:** `check` / `checkAll` / `rulesFor` / `replacementFor` (when no local data has been downloaded yet)
-
-**Cause:** No data bundle has been downloaded to the local cache and no bundled data is available for the current query.
-
-```ts
-import { check } from "@velella/ebb";
-import { EbbError } from "@velella/ebb/errors";
-
-try {
-  await check("pkg:npm/express", "4.18.2");
-} catch (err) {
-  if (err instanceof EbbError && err.code === "data-unavailable") {
-    console.error("Offline or cache empty; run update() first.");
-  }
-}
-```
-
-**Fix:** Call `update()` once before querying, or use a bundled-data import (`@velella/ebb/bundled-rules`).
-
----
+- **Cause:** The requested rules, input data, or bundle cannot be loaded.
+- **Fix:** For rule lookups, use bundled data or run `ebb update` to populate the local cache.
+- **Example:** `Error: Version "9999.99.99" is not in the data release log.`
+- **CLI exit:** `1` for a failed `ebb update` or MCP self-test. `2` for a command error.
 
 ### `data-update-failed`
 
-**Thrown by:** `update`
-
-**Cause:** The download, signature verification, or JSON parsing of the remote data bundle failed. The existing local cache (if any) is kept intact.
-
-**Fix:** Check the network connection and try again. If the error persists, file a bug with the full error message.
-
----
+- **Cause:** A data update failed while downloading, verifying, parsing, or applying the bundle.
+- **Fix:** Check the update source or signature and retry.
+- **Example:** `Error: Cannot roll back because no previous bundle is available.`
+- **CLI exit:** `1` for `ebb update`. `2` for a verification command error.
 
 ### `invalid-date`
 
-**Thrown by:** `daysUntil` (via `check` / `checkAll`) and `makeForecast`
-
-**Cause:** A date string passed as `asOf` or `today` is not in `YYYY-MM-DD` ISO format.
-
-**Fix:** Use a correctly formatted ISO date string such as `new Date().toISOString().slice(0, 10)`.
-
----
+- **Cause:** The supplied date is malformed or impossible on the UTC calendar.
+- **Fix:** Supply a real UTC calendar date in `YYYY-MM-DD` format.
+- **Example:** `Error: 'as_of' must be a valid date (YYYY-MM-DD), got "2026-02-29".`
+- **CLI exit:** `2`.
 
 ### `package-file-not-found`
 
-**Thrown by:** `findPackageFile` / `findPackageFileSync`
-
-**Cause:** Ebb could not locate a required file (for example, a registry JSON) by walking up the directory tree from the calling module. This usually means the package was not installed correctly or the compiled code is in an unexpected location.
-
-**Fix:** Ensure `@velella/ebb` is installed as a dependency and that `dist/src/` exists. If you are bundling Ebb, make sure the registry and data files are included alongside the bundle.
-
----
+- **Cause:** A required input or bundled file could not be opened.
+- **Fix:** Check the path. Reinstall `@velella/ebb` if a bundled file is missing.
+- **Example:** `Error: Bundle file not found: /tmp/bundle.json.`
+- **CLI exit:** `2` for unreadable command inputs. `1` when the error occurs during an update.
 
 ### `rule-not-found`
 
-**Thrown by:** `sourcesOf`
-
-**Cause:** No registered lifecycle rule with the requested `ruleId` exists, or the rule was observed after the specified `asOf` date.
-
-```ts
-import { sourcesOf } from "@velella/ebb";
-import { EbbError } from "@velella/ebb/errors";
-
-try {
-  const sources = sourcesOf("unknown.package.id");
-} catch (err) {
-  if (err instanceof EbbError && err.code === "rule-not-found") {
-    console.error("Rule not found:", err.message);
-  }
-}
-```
-
-**Fix:** Verify that the rule ID matches an active lifecycle rule, or inspect available rules using `rulesFor`.
-
----
+- **Cause:** No rule with the requested ID exists for the selected date.
+- **Fix:** Use `ebb rules` with the package identifier to find a rule ID.
+- **Example:** `Error: No rule found for "unknown.package.id".`
+- **CLI exit:** `2`.
 
 ### `internal`
 
-**Thrown by:** `required` / `fromLookupProduct` / internal parse helpers
-
-**Cause:** An assertion that should never be false in correct usage was violated. This is a bug in Ebb or in a caller that passes data in an undocumented shape.
-
-**Fix:** Please [file a bug](https://github.com/velella-sh/ebb/issues/new) with the full error message and a minimal reproduction.
-
----
+- **Cause:** The command received unsupported arguments or encountered an unclassified error.
+- **Fix:** Follow the command-specific remedy. Report unexpected errors at the [issue tracker](https://github.com/velella-sh/ebb/issues/new).
+- **Example:** `Error: Unknown command "invented".`
+- **CLI exit:** `2` for command errors. `1` for operational failures during an update or cache operation.
 
 ### `offline`
 
-**Thrown by:** `update` / static API client / CLI
-
-**Cause:** Ebb is configured to run in offline mode (`EBB_OFFLINE=1` environment variable or `--offline` CLI flag). Network requests are prohibited before any network attempt.
-
-**Fix:** Unset `EBB_OFFLINE` or remove `--offline`, or perform an air-gapped update from a local file using `ebb update --from <bundle>`.
-
----
+- **Cause:** `--offline` or `EBB_OFFLINE` blocks the network request.
+- **Fix:** Remove the offline setting, or update from a local bundle with `ebb update --from`.
+- **Example:** `Error: Cannot update data: Ebb is running in offline mode (EBB_OFFLINE=1).`
+- **CLI exit:** `1` for `ebb update`.
 
 ### `no-network`
 
-**Thrown by:** `update`
-
-**Cause:** The network is unreachable, connection was refused, or timed out while attempting a remote data update.
-
-**Fix:** Check your internet connection or use `ebb update --from <bundle>` for air-gapped updates.
-
----
+- **Cause:** The connection to the update host failed or timed out.
+- **Fix:** Restore network access or run `ebb update --from` with a local bundle.
+- **Example:** `Error: Connection to the update host was refused.`
+- **CLI exit:** `1` for `ebb update`.
 
 ### `dns-failure`
 
-**Thrown by:** `update`
-
-**Cause:** DNS domain name resolution failed (e.g. `ENOTFOUND` or `EAI_AGAIN`) while contacting the update repository or mirror.
-
-**Fix:** Check your DNS configuration, verify the hostnames in `EBB_RELEASES_URL` or `EBB_DATA_URL`, or use a local mirror.
-
----
+- **Cause:** DNS could not resolve the update host.
+- **Fix:** Verify DNS and the hostname in the configured update URL.
+- **Example:** `Error: Could not resolve api.github.com.`
+- **CLI exit:** `1` for `ebb update`.
 
 ### `proxy-error`
 
-**Thrown by:** `update`
-
-**Cause:** Connection through an HTTP/HTTPS proxy failed or proxy authentication was required (e.g. HTTP 407).
-
-**Fix:** Verify your `HTTP_PROXY`, `HTTPS_PROXY`, or `ALL_PROXY` configuration and credentials.
-
----
+- **Cause:** The proxy connection failed or requires authentication.
+- **Fix:** Check the configured proxy URL and authentication.
+- **Example:** `Error: The update host returned HTTP 407.`
+- **CLI exit:** `1` for `ebb update`.
 
 ### `rate-limited`
 
-**Thrown by:** `update`
-
-**Cause:** The remote update host rejected the request due to rate limiting (HTTP 429).
-
-**Fix:** Wait before retrying, configure an authentication token, or configure an internal mirror via `EBB_RELEASES_URL`.
-
----
+- **Cause:** The update host limited the request rate.
+- **Fix:** Wait for the update host's rate limit to reset.
+- **Example:** `Error: The update host returned HTTP 429.`
+- **CLI exit:** `1` for `ebb update`.
 
 ### `cache-read-only`
 
-**Thrown by:** `update`
-
-**Cause:** The target cache directory cannot be written (filesystem is read-only or lacks write permission). Reading existing data from this cache continues to work.
-
-**Fix:** Ensure the cache directory has write permissions, or set `EBB_DATA_DIR` to a writable location.
-
----
-
-## All throws in `src/`
-
-| File | Line | Class | Code | Message (abbreviated) |
-|---|---|---|---|---|
-| `src/purl.ts` | multiple | `PurlError` | `invalid-purl` | Various purl parse errors |
-| `src/vers/semver.ts` | 120, 125 | `VersError` | `invalid-version` | `Invalid semver version "…"` |
-| `src/vers/maven.ts` | 242 | `VersError` | `invalid-version` | `Invalid Maven version "…"` |
-| `src/vers/pep440.ts` | 44 | `VersError` | `invalid-version` | `Invalid PEP 440 version "…"` |
-| `src/vers/gem.ts` | 12 | `VersError` | `invalid-version` | `Invalid RubyGems version "…"` |
-| `src/vers/nuget.ts` | 15 | `VersError` | `invalid-version` | `Invalid NuGet version "…"` |
-| `src/vers/schemes.ts` | 15 | `VersError` | `invalid-version` | `Invalid intdot version "…"` |
-| `src/data-bundle.ts` | multiple | `DataBundleError` | `invalid-data-version` | Various bundle errors |
-| `src/data-update.ts` | multiple | `DataUpdateError` | `data-update-failed` | Various download/verify errors |
-| `src/data-update.ts` | multiple | `DataUpdateError` | `cache-read-only` | `Cache directory "…" is read-only.` |
-| `src/data-source.ts` | multiple | `DataPinError` | `data-unavailable` | Various source errors |
-| `src/result.ts` | 92 | `EbbError` | `invalid-date` | `"…" is not a date (YYYY-MM-DD).` |
-| `src/forecast.ts` | 113 | `EbbError` | `invalid-date` | `"…" is not a date (YYYY-MM-DD).` |
-| `src/package-files.ts` | 24, 42 | `EbbError` | `package-file-not-found` | `Ebb package file not found: …` |
-| `src/sources-of.ts` | multiple | `EbbError` | `rule-not-found` | `Rule "…" not found in registered lifecycle rules.` |
-| `src/required.ts` | 6 | `EbbError` | `internal` | `missing …` |
-| `src/result-compat.ts` | 86, 93 | `EbbError` | `internal` | `Cannot map …` |
-| `src/data-update.ts` | 203 | `DataUpdateError` | `data-update-failed` | `The release list is not valid JSON.` |
+- **Cause:** Ebb cannot write to the chosen cache directory.
+- **Fix:** Set `EBB_DATA_DIR` to a writable cache directory.
+- **Example:** `Error: Cache directory "/data/ebb" is read-only.`
+- **CLI exit:** `1` for `ebb update`.

@@ -1,3 +1,5 @@
+import { wantsJson, writeCliError } from "../cli/errors.js";
+import { EbbError } from "../errors.js";
 import { readFile, writeFile } from "node:fs/promises";
 import { parseArgs } from "node:util";
 import { findPackageFileSync } from "../package-files.js";
@@ -31,8 +33,10 @@ export async function runConformance(
     const end = args.indexOf("--");
     const [command, ...commandArgs] = args.slice(end + 1);
     if (mode !== "consumer" || end < 1 || !command) {
-      io.stderr.write(usage);
-      return 2;
+      return writeCliError(io.stderr, new EbbError("internal", `Unknown conformance command "${command}".`), {
+        exit: 2,
+        remedy: usage.trim(),
+      });
     }
     const { values } = parseArgs({
       args: args.slice(1, end),
@@ -63,7 +67,7 @@ export async function runConformance(
             ),
         )
       )
-        throw new Error(`${path}: expected a nonempty array of conformance vectors`);
+        throw new EbbError("data-unavailable", `${path}: expected a nonempty array of conformance vectors`);
       vectors.push(...entries);
     }
     const results = await runConsumer([command, ...commandArgs], vectors, {
@@ -79,7 +83,6 @@ export async function runConformance(
     );
     return fail ? 1 : 0;
   } catch (error) {
-    io.stderr.write(`Error: ${error instanceof Error ? error.message : String(error)}\n`);
-    return 2;
+    return writeCliError(io.stderr, error, { json: wantsJson(args), exit: 2, remedy: usage.trim() });
   }
 }

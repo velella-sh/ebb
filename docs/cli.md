@@ -524,10 +524,13 @@ ebb mcp --self-test
 
 ## Exit codes
 
-The CLI conforms to standard Unix conventions for script and CI integration:
+Existing exit codes are unchanged. See [Ebb error codes](/errors/) for the cause, fix, and command-specific status for a typed error.
 
 | Exit code | Meaning | Description |
 |-----------|---------|-------------|
 | `0` | Success | Verdict is `ok`, all batch components passed within `--fail-on` threshold, or query succeeded. |
-| `1` | Finding | Lifecycle finding detected that meets or exceeds `--fail-on` threshold. |
+| `1` | Finding or operational failure | A lifecycle finding meets the threshold, or an operation such as update, cache maintenance, or MCP self-test fails. |
 | `2` | Error | CLI error (invalid argument, malformed PURL, or missing input). |
+
+
+CLI errors use three lines in text mode. With `--json`, the diagnostic has `code`, `message`, `fix`, and `docs`. Failed verification, diff, and most failed update commands keep their JSON response on stdout. Command argument errors and blocked offline updates emit the diagnostic on stderr.
