@@ -1,0 +1,1647 @@
+{
+  "requirements": [
+    {
+      "id": "ELF-COMPONENT-01",
+      "chapter": "component-data.md",
+      "roles": [
+        "consumer"
+      ],
+      "sentences": [
+        {
+          "text": "A consumer that claims a profile MUST retain its subject, range and source evidence when reporting a result.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "consumer"
+          ]
+        }
+      ],
+      "vectors": [],
+      "tests": []
+    },
+    {
+      "id": "ELF-COMPONENT-02",
+      "chapter": "component-data.md",
+      "roles": [
+        "producer"
+      ],
+      "sentences": [
+        {
+          "text": "A runtime support profile MUST identify both the framework release range and the runtime range covered by each row.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "producer"
+          ]
+        }
+      ],
+      "vectors": [],
+      "tests": []
+    },
+    {
+      "id": "ELF-COMPONENT-03",
+      "chapter": "component-data.md",
+      "roles": [
+        "consumer",
+        "producer"
+      ],
+      "sentences": [
+        {
+          "text": "A build-tool constraint MUST use the same compatibility row shape as runtime support.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "producer"
+          ]
+        },
+        {
+          "text": "A removed API MUST use a rule with the affected host PURL and VERS, `event: \"removed\"`, a matching `usage` object for the API, and upstream evidence.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "producer"
+          ]
+        },
+        {
+          "text": "A consumer MUST restrict the API claim to the represented use.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "consumer"
+          ]
+        }
+      ],
+      "vectors": [],
+      "tests": []
+    },
+    {
+      "id": "ELF-COMPONENT-04",
+      "chapter": "component-data.md",
+      "roles": [
+        "consumer"
+      ],
+      "sentences": [
+        {
+          "text": "An image-variant lookup MUST use the exact `imagePurl` and `tag`.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "consumer"
+          ]
+        }
+      ],
+      "vectors": [],
+      "tests": []
+    },
+    {
+      "id": "ELF-DECLARATION-01",
+      "chapter": "declaration.md",
+      "roles": [
+        "producer"
+      ],
+      "sentences": [
+        {
+          "text": "A standalone declaration MUST be a JSON object with the canonical `$schema` URL and a canonical, unversioned `component` PURL with no qualifiers or subpath.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "producer"
+          ]
+        }
+      ],
+      "vectors": [
+        {
+          "file": "conformance/vectors/declaration.json",
+          "id": "declaration-standalone-conversion"
+        },
+        {
+          "file": "conformance/vectors/declaration.json",
+          "id": "declaration-versioned-purl"
+        }
+      ],
+      "tests": [
+        "tests/importers/declared-validate.test.ts"
+      ]
+    },
+    {
+      "id": "ELF-DECLARATION-02",
+      "chapter": "declaration.md",
+      "roles": [
+        "producer"
+      ],
+      "sentences": [
+        {
+          "text": "An inline timetable MUST contain one or more `lines`.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "producer"
+          ]
+        },
+        {
+          "text": "Each line MUST use a canonical `versions` VERS range and contain at least one milestone.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "producer"
+          ]
+        },
+        {
+          "text": "Calendar dates MUST be valid UTC days in `YYYY-MM-DD` form.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "producer"
+          ]
+        }
+      ],
+      "vectors": [
+        {
+          "file": "conformance/vectors/declaration.json",
+          "id": "declaration-standalone-conversion"
+        },
+        {
+          "file": "conformance/vectors/declaration.json",
+          "id": "declaration-calendar-day"
+        },
+        {
+          "file": "conformance/vectors/declaration.json",
+          "id": "declaration-release-outside-range"
+        }
+      ],
+      "tests": [
+        "tests/importers/declared-validate.test.ts",
+        "tests/validate/report.test.ts"
+      ]
+    },
+    {
+      "id": "ELF-DECLARATION-03",
+      "chapter": "declaration.md",
+      "roles": [
+        "producer"
+      ],
+      "sentences": [
+        {
+          "text": "A support or end-of-life milestone MUST be a day string or an object containing exactly `date` and `planned: true`.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "producer"
+          ]
+        }
+      ],
+      "vectors": [
+        {
+          "file": "conformance/vectors/declaration.json",
+          "id": "declaration-standalone-conversion"
+        },
+        {
+          "file": "conformance/vectors/declaration.json",
+          "id": "declaration-invalid-plan"
+        }
+      ],
+      "tests": []
+    },
+    {
+      "id": "ELF-DECLARATION-04",
+      "chapter": "declaration.md",
+      "roles": [
+        "consumer",
+        "producer"
+      ],
+      "sentences": [
+        {
+          "text": "Embedded objects MUST omit `$schema` and `component`.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "producer"
+          ]
+        },
+        {
+          "text": "A reader MUST derive the canonical `pkg:npm` PURL from `name`, or the canonical `pkg:pypi` PURL from `[project].name`.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "consumer"
+          ]
+        },
+        {
+          "text": "npm file references MUST be local JSON paths relative to their manifest and confined to that package directory, with no traversal, URI, query or fragment.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "producer"
+          ]
+        },
+        {
+          "text": "The referenced standalone component MUST match the manifest-derived identity.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "producer"
+          ]
+        }
+      ],
+      "vectors": [
+        {
+          "file": "conformance/vectors/declaration.json",
+          "id": "declaration-npm-conversion"
+        },
+        {
+          "file": "conformance/vectors/declaration.json",
+          "id": "declaration-pypi-conversion"
+        },
+        {
+          "file": "conformance/vectors/declaration.json",
+          "id": "declaration-file-traversal"
+        }
+      ],
+      "tests": [
+        "tests/importers/declared-validate.test.ts",
+        "tests/validate/discover.test.ts"
+      ]
+    },
+    {
+      "id": "ELF-DECLARATION-05",
+      "chapter": "declaration.md",
+      "roles": [
+        "consumer"
+      ],
+      "sentences": [
+        {
+          "text": "A reader MUST check repository-root `lifecycle.json` before the applicable manifest at the same commit.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "consumer"
+          ]
+        },
+        {
+          "text": "Conflicting documents MUST be reported as an error without choosing a winner.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "consumer"
+          ]
+        }
+      ],
+      "vectors": [
+        {
+          "file": "conformance/vectors/declaration.json",
+          "id": "declaration-equivalent-root-and-reference"
+        },
+        {
+          "file": "conformance/vectors/declaration.json",
+          "id": "declaration-missing-reference"
+        },
+        {
+          "file": "conformance/vectors/declaration.json",
+          "id": "declaration-conflicting-root"
+        },
+        {
+          "file": "conformance/vectors/declaration.json",
+          "id": "declaration-absent"
+        }
+      ],
+      "tests": [
+        "tests/importers/declared-validate.test.ts",
+        "tests/validate/discover.test.ts"
+      ]
+    },
+    {
+      "id": "ELF-DECLARATION-06",
+      "chapter": "declaration.md",
+      "roles": [
+        "consumer",
+        "producer"
+      ],
+      "sentences": [
+        {
+          "text": "A declaration MUST have either `cle` or `lines`.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "producer"
+          ]
+        },
+        {
+          "text": "A reader MUST preserve the CLE pointer and verify the referenced component identity before importing any feed dates.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "consumer"
+          ]
+        }
+      ],
+      "vectors": [
+        {
+          "file": "conformance/vectors/declaration.json",
+          "id": "declaration-cle-pointer"
+        },
+        {
+          "file": "conformance/vectors/declaration.json",
+          "id": "declaration-feed-and-lines"
+        }
+      ],
+      "tests": []
+    },
+    {
+      "id": "ELF-DECLARATION-07",
+      "chapter": "declaration.md",
+      "roles": [
+        "producer"
+      ],
+      "sentences": [
+        {
+          "text": "A producer converting declared dates to Ebb rules MUST use `component` as `purl`, the line's `versions` as `vers`, the declared day as `deadline`, and the contributing file URL pinned to a full commit as its source.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "producer"
+          ]
+        },
+        {
+          "text": "If the declaration disagrees with overlapping reviewed vendor evidence, the conflict MUST be reported for review before any existing rule is changed.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "producer"
+          ]
+        }
+      ],
+      "vectors": [
+        {
+          "file": "conformance/vectors/declaration.json",
+          "id": "declaration-standalone-conversion"
+        },
+        {
+          "file": "conformance/vectors/declaration.json",
+          "id": "declaration-npm-conversion"
+        },
+        {
+          "file": "conformance/vectors/declaration.json",
+          "id": "declaration-pypi-conversion"
+        },
+        {
+          "file": "conformance/vectors/declaration.json",
+          "id": "declaration-unpinned-source"
+        },
+        {
+          "file": "conformance/vectors/declaration.json",
+          "id": "declaration-conflicting-vendor-evidence"
+        }
+      ],
+      "tests": []
+    },
+    {
+      "id": "ELF-DECLARATION-08",
+      "chapter": "declaration.md",
+      "roles": [
+        "producer"
+      ],
+      "sentences": [
+        {
+          "text": "A CLE conversion MUST preserve the component, milestone, range or exact version, and effective day.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "producer"
+          ]
+        }
+      ],
+      "vectors": [
+        {
+          "file": "conformance/vectors/declaration.json",
+          "id": "declaration-standalone-conversion"
+        },
+        {
+          "file": "conformance/vectors/declaration.json",
+          "id": "declaration-npm-conversion"
+        },
+        {
+          "file": "conformance/vectors/declaration.json",
+          "id": "declaration-pypi-conversion"
+        },
+        {
+          "file": "conformance/vectors/declaration.json",
+          "id": "declaration-bad-cle-timestamp"
+        }
+      ],
+      "tests": []
+    },
+    {
+      "id": "ELF-DIST-01",
+      "chapter": "distribution.md",
+      "roles": [
+        "producer"
+      ],
+      "sentences": [
+        {
+          "text": "A registry MUST declare `schemaVersion: \"ebb.registry.v2\"`, its `ecosystem`, and a `rules` array.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "producer"
+          ]
+        },
+        {
+          "text": "Registry rules MUST satisfy the [rule and evidence requirements](https://velella.sh/ebb/spec/rule/).",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "producer"
+          ]
+        }
+      ],
+      "vectors": [],
+      "tests": [
+        "tests/conformance/producer.test.ts"
+      ]
+    },
+    {
+      "id": "ELF-DIST-02",
+      "chapter": "distribution.md",
+      "roles": [
+        "consumer"
+      ],
+      "sentences": [
+        {
+          "text": "A consumer claiming the bundle profile MUST read and validate the declared bundle format.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "consumer"
+          ]
+        }
+      ],
+      "vectors": [],
+      "tests": []
+    },
+    {
+      "id": "ELF-DIST-03",
+      "chapter": "distribution.md",
+      "roles": [
+        "consumer"
+      ],
+      "sentences": [
+        {
+          "text": "A consumer MUST check the bundle's declared file set, sizes, SHA-256 digests and registry validity.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "consumer"
+          ]
+        }
+      ],
+      "vectors": [],
+      "tests": []
+    },
+    {
+      "id": "ELF-DIST-04",
+      "chapter": "distribution.md",
+      "roles": [
+        "consumer"
+      ],
+      "sentences": [
+        {
+          "text": "A consumer accepting a signed bundle MUST verify the detached Sigstore bundle against the downloaded bytes, a trusted issuer, and the expected publisher identity.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "consumer"
+          ]
+        },
+        {
+          "text": "A failed identity or signature check MUST prevent acceptance.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "consumer"
+          ]
+        },
+        {
+          "text": "A consumer installing an update MUST enforce its supported format and rollback rules.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "consumer"
+          ]
+        }
+      ],
+      "vectors": [],
+      "tests": []
+    },
+    {
+      "id": "ELF-EVENT-01",
+      "chapter": "events.md",
+      "roles": [
+        "consumer",
+        "producer"
+      ],
+      "sentences": [
+        {
+          "text": "A producer MUST use one of the seven events below.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "producer"
+          ]
+        },
+        {
+          "text": "A supplied `deadline` MUST denote the boundary described by that event.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "producer"
+          ]
+        },
+        {
+          "text": "A reader MUST preserve an absent date as unknown.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "consumer"
+          ]
+        }
+      ],
+      "vectors": [
+        {
+          "file": "conformance/vectors/events.json",
+          "id": "deprecated"
+        },
+        {
+          "file": "conformance/vectors/events.json",
+          "id": "end-of-support"
+        },
+        {
+          "file": "conformance/vectors/events.json",
+          "id": "end-of-life"
+        },
+        {
+          "file": "conformance/vectors/events.json",
+          "id": "removed"
+        },
+        {
+          "file": "conformance/vectors/events.json",
+          "id": "scheduled-end-of-life"
+        },
+        {
+          "file": "conformance/vectors/events.json",
+          "id": "end-of-active-support"
+        },
+        {
+          "file": "conformance/vectors/events.json",
+          "id": "end-of-extended-support"
+        }
+      ],
+      "tests": [
+        "tests/conformance/producer.test.ts"
+      ]
+    },
+    {
+      "id": "ELF-EVENT-02",
+      "chapter": "events.md",
+      "roles": [
+        "consumer",
+        "producer"
+      ],
+      "sentences": [
+        {
+          "text": "A producer MUST supply the announced `deadline` for `scheduled-end-of-life` and `end-of-active-support`.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "producer"
+          ]
+        },
+        {
+          "text": "A `scheduled-end-of-life` rule MUST carry `severity: \"low\"`.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "producer"
+          ]
+        },
+        {
+          "text": "A reader MUST retain the stored event.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "consumer"
+          ]
+        }
+      ],
+      "vectors": [
+        {
+          "file": "conformance/vectors/events.json",
+          "id": "scheduled-end-of-life"
+        },
+        {
+          "file": "conformance/vectors/events.json",
+          "id": "end-of-active-support"
+        },
+        {
+          "file": "conformance/vectors/matching.json",
+          "id": "visible-scheduled"
+        },
+        {
+          "file": "conformance/vectors/matching.json",
+          "id": "reached-scheduled"
+        }
+      ],
+      "tests": [
+        "tests/conformance/producer.test.ts"
+      ]
+    },
+    {
+      "id": "ELF-EVENT-03",
+      "chapter": "events.md",
+      "roles": [
+        "consumer"
+      ],
+      "sentences": [
+        {
+          "text": "When summarizing multiple applicable records as one event, a consumer MUST use this precedence, highest first.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "consumer"
+          ]
+        }
+      ],
+      "vectors": [
+        {
+          "file": "conformance/vectors/events.json",
+          "id": "multiple-events"
+        }
+      ],
+      "tests": []
+    },
+    {
+      "id": "ELF-EVIDENCE-01",
+      "chapter": "evidence.md",
+      "roles": [
+        "producer"
+      ],
+      "sentences": [
+        {
+          "text": "A rule MUST list at least one authoritative evidence source.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "producer"
+          ]
+        },
+        {
+          "text": "Every item MUST supply a non-empty `title`, HTTPS `url` and `accessedAt` calendar day.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "producer"
+          ]
+        },
+        {
+          "text": "A `pointer`, when provided, MUST be a non-empty [RFC 6901 JSON Pointer](https://www.rfc-editor.org/rfc/rfc6901.html) beginning with `/`, identifying the evidence within a structured source.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "producer"
+          ]
+        }
+      ],
+      "vectors": [],
+      "tests": [
+        "tests/conformance/producer.test.ts",
+        "tests/validate/document.test.ts"
+      ]
+    },
+    {
+      "id": "ELF-EVIDENCE-02",
+      "chapter": "evidence.md",
+      "roles": [
+        "producer"
+      ],
+      "sentences": [
+        {
+          "text": "A producer MUST record `observedAt`, `reviewedAt`, `reviewer` and `method`.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "producer"
+          ]
+        },
+        {
+          "text": "The review day MUST be on or after the observation day.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "producer"
+          ]
+        },
+        {
+          "text": "If provided, `reviewers` MUST contain at least one non-empty reviewer name and lists the reviewers.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "producer"
+          ]
+        }
+      ],
+      "vectors": [],
+      "tests": []
+    },
+    {
+      "id": "ELF-EVIDENCE-03",
+      "chapter": "evidence.md",
+      "roles": [
+        "consumer"
+      ],
+      "sentences": [
+        {
+          "text": "A consumer SHOULD show the evidence next to the applicable verdict.",
+          "keywords": [
+            "SHOULD"
+          ],
+          "roles": [
+            "consumer"
+          ]
+        }
+      ],
+      "vectors": [],
+      "tests": []
+    },
+    {
+      "id": "ELF-EVIDENCE-04",
+      "chapter": "evidence.md",
+      "roles": [
+        "consumer",
+        "producer"
+      ],
+      "sentences": [
+        {
+          "text": "If present, `confidence` MUST be `confirmed`, `likely` or `tentative`.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "producer"
+          ]
+        },
+        {
+          "text": "A tentative claim MUST have a non-empty `confidenceNote` explaining the gap.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "producer"
+          ]
+        },
+        {
+          "text": "Consumers SHOULD show that note alongside the result and keep any derived confidence separate from the value stated by the rule.",
+          "keywords": [
+            "SHOULD"
+          ],
+          "roles": [
+            "consumer"
+          ]
+        }
+      ],
+      "vectors": [],
+      "tests": []
+    },
+    {
+      "id": "ELF-MATCH-01",
+      "chapter": "matching.md",
+      "roles": [
+        "consumer"
+      ],
+      "sentences": [
+        {
+          "text": "A consumer MUST compare canonical component identities according to the [Package URL specification](https://github.com/package-url/purl-spec).",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "consumer"
+          ]
+        }
+      ],
+      "vectors": [
+        {
+          "file": "conformance/vectors/matching.json",
+          "id": "identity-qualified"
+        },
+        {
+          "file": "conformance/vectors/matching.json",
+          "id": "namespace-is-significant"
+        },
+        {
+          "file": "conformance/vectors/matching.json",
+          "id": "maven-case-sensitive"
+        }
+      ],
+      "tests": []
+    },
+    {
+      "id": "ELF-MATCH-02",
+      "chapter": "matching.md",
+      "roles": [
+        "consumer"
+      ],
+      "sentences": [
+        {
+          "text": "A consumer MUST use the scheme in the rule's [VERS range](https://github.com/package-url/vers-spec/tree/v1.2.1) to evaluate the version.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "consumer"
+          ]
+        },
+        {
+          "text": "A version that the applicable scheme cannot parse or compare MUST produce an indeterminate or invalid-input result.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "consumer"
+          ]
+        },
+        {
+          "text": "The consumer MUST distinguish it from a successful comparison outside the range.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "consumer"
+          ]
+        }
+      ],
+      "vectors": [
+        {
+          "file": "conformance/vectors/matching.json",
+          "id": "lower-bound-inclusive"
+        },
+        {
+          "file": "conformance/vectors/matching.json",
+          "id": "upper-bound-exclusive"
+        },
+        {
+          "file": "conformance/vectors/matching.json",
+          "id": "unparseable-version"
+        }
+      ],
+      "tests": []
+    },
+    {
+      "id": "ELF-MATCH-03",
+      "chapter": "matching.md",
+      "roles": [
+        "consumer"
+      ],
+      "sentences": [
+        {
+          "text": "A consumer MUST distinguish an affected version with one or more matching rules, a known component with no matching rule for the version, and an unknown component with no applicable known rules for any version.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "consumer"
+          ]
+        },
+        {
+          "text": "A consumer MUST NOT present missing coverage as evidence of support.",
+          "keywords": [
+            "MUST NOT"
+          ],
+          "roles": [
+            "consumer"
+          ]
+        }
+      ],
+      "vectors": [
+        {
+          "file": "conformance/vectors/matching.json",
+          "id": "namespace-is-significant"
+        },
+        {
+          "file": "conformance/vectors/matching.json",
+          "id": "lower-bound-inclusive"
+        },
+        {
+          "file": "conformance/vectors/matching.json",
+          "id": "upper-bound-exclusive"
+        }
+      ],
+      "tests": []
+    },
+    {
+      "id": "ELF-MATCH-04",
+      "chapter": "matching.md",
+      "roles": [
+        "consumer"
+      ],
+      "sentences": [
+        {
+          "text": "For package-level evaluation, a consumer MUST exclude a symbol-only rule from the component's lifecycle verdict.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "consumer"
+          ]
+        }
+      ],
+      "vectors": [
+        {
+          "file": "conformance/vectors/matching.json",
+          "id": "symbol-only"
+        }
+      ],
+      "tests": []
+    },
+    {
+      "id": "ELF-MATCH-05",
+      "chapter": "matching.md",
+      "roles": [
+        "consumer"
+      ],
+      "sentences": [
+        {
+          "text": "A consumer that offers a historical projection MUST interpret `asOf` as a valid UTC calendar day and exclude rules whose `provenance.observedAt` falls after it.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "consumer"
+          ]
+        },
+        {
+          "text": "It MUST preserve the event stored in the source rule and keep any [prediction](https://velella.sh/ebb/spec/predictions/) out of this calculation.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "consumer"
+          ]
+        }
+      ],
+      "vectors": [
+        {
+          "file": "conformance/vectors/matching.json",
+          "id": "hidden-observation"
+        },
+        {
+          "file": "conformance/vectors/matching.json",
+          "id": "visible-scheduled"
+        },
+        {
+          "file": "conformance/vectors/matching.json",
+          "id": "reached-scheduled"
+        }
+      ],
+      "tests": []
+    },
+    {
+      "id": "ELF-MATCH-06",
+      "chapter": "matching.md",
+      "roles": [
+        "consumer"
+      ],
+      "sentences": [
+        {
+          "text": "It MUST preserve the data's stored PURL, version range and rule ID when evaluating an alias.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "consumer"
+          ]
+        }
+      ],
+      "vectors": [
+        {
+          "file": "conformance/vectors/aliases.json",
+          "id": "canonical-repository-alias"
+        },
+        {
+          "file": "conformance/vectors/aliases.json",
+          "id": "canonical-repository-alias-unaffected-version"
+        }
+      ],
+      "tests": []
+    },
+    {
+      "id": "ELF-PREDICT-01",
+      "chapter": "predictions.md",
+      "roles": [
+        "consumer"
+      ],
+      "sentences": [
+        {
+          "text": "A consumer that displays an estimate MUST label it as predicted, include its range and confidence, and reserve the announced-date label for dates established by authoritative evidence.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "consumer"
+          ]
+        }
+      ],
+      "vectors": [
+        {
+          "file": "conformance/vectors/predictions.json",
+          "id": "prediction-is-separate"
+        }
+      ],
+      "tests": []
+    },
+    {
+      "id": "ELF-PREDICT-02",
+      "chapter": "predictions.md",
+      "roles": [
+        "consumer",
+        "producer"
+      ],
+      "sentences": [
+        {
+          "text": "A consumer MUST exclude predictions from lifecycle verdicts.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "consumer"
+          ]
+        },
+        {
+          "text": "When authoritative evidence supplies a date, the producer MUST publish it through the reviewed rule process and suppress the competing estimate for the covered versions.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "producer"
+          ]
+        }
+      ],
+      "vectors": [
+        {
+          "file": "conformance/vectors/predictions.json",
+          "id": "prediction-is-separate"
+        },
+        {
+          "file": "conformance/vectors/predictions.json",
+          "id": "announcement-suppresses-line"
+        },
+        {
+          "file": "conformance/vectors/predictions.json",
+          "id": "announcement-suppresses-subset"
+        },
+        {
+          "file": "conformance/vectors/predictions.json",
+          "id": "prediction-survives-outside-subset"
+        }
+      ],
+      "tests": []
+    },
+    {
+      "id": "ELF-PREDICT-03",
+      "chapter": "predictions.md",
+      "roles": [
+        "consumer"
+      ],
+      "sentences": [
+        {
+          "text": "A consumer that displays a prediction MUST put its range and confidence beside the estimate and use the point's display precision.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "consumer"
+          ]
+        }
+      ],
+      "vectors": [
+        {
+          "file": "conformance/vectors/predictions.json",
+          "id": "prediction-is-separate"
+        }
+      ],
+      "tests": []
+    },
+    {
+      "id": "ELF-RULE-01",
+      "chapter": "rule.md",
+      "roles": [
+        "producer"
+      ],
+      "sentences": [
+        {
+          "text": "A producer MUST supply every field marked required.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "producer"
+          ]
+        },
+        {
+          "text": "Each field MUST have the type and meaning below.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "producer"
+          ]
+        }
+      ],
+      "vectors": [],
+      "tests": [
+        "tests/validate/document.test.ts"
+      ]
+    },
+    {
+      "id": "ELF-RULE-02",
+      "chapter": "rule.md",
+      "roles": [
+        "producer"
+      ],
+      "sentences": [
+        {
+          "text": "The producer MUST preserve a rule's `id` when correcting its evidence, dates or affected range.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "producer"
+          ]
+        },
+        {
+          "text": "A rule's `purl` and `vers` MUST describe the component and range together.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "producer"
+          ]
+        },
+        {
+          "text": "An event's severity and date MUST satisfy [event constraints](https://velella.sh/ebb/spec/events/#elf-event-02).",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "producer"
+          ]
+        }
+      ],
+      "vectors": [],
+      "tests": [
+        "tests/conformance/producer.test.ts"
+      ]
+    },
+    {
+      "id": "ELF-RULE-03",
+      "chapter": "rule.md",
+      "roles": [
+        "producer"
+      ],
+      "sentences": [
+        {
+          "text": "Each structured replacement MUST have a versionless `purl`, non-empty `name` and `kind` of `successor`, `alternative` or `upgrade`.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "producer"
+          ]
+        }
+      ],
+      "vectors": [],
+      "tests": []
+    },
+    {
+      "id": "ELF-RULE-04",
+      "chapter": "rule.md",
+      "roles": [
+        "producer"
+      ],
+      "sentences": [
+        {
+          "text": "A supplied migration object MUST have non-empty arrays for `constraints`, `steps` and `verification`.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "producer"
+          ]
+        }
+      ],
+      "vectors": [],
+      "tests": []
+    },
+    {
+      "id": "ELF-RULE-05",
+      "chapter": "rule.md",
+      "roles": [
+        "consumer",
+        "producer"
+      ],
+      "sentences": [
+        {
+          "text": "The value MUST agree with the core fields.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "producer"
+          ]
+        },
+        {
+          "text": "A core consumer MUST ignore extension fields it does not recognize.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "consumer"
+          ]
+        }
+      ],
+      "vectors": [],
+      "tests": []
+    },
+    {
+      "id": "ELF-SBOM-01",
+      "chapter": "mapping.md",
+      "roles": [
+        "consumer"
+      ],
+      "sentences": [
+        {
+          "text": "An enricher MUST preserve unrelated SBOM fields and match the component's PURL and release against the active lifecycle rules.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "consumer"
+          ]
+        }
+      ],
+      "vectors": [
+        {
+          "file": "conformance/vectors/sbom.json",
+          "id": "cyclonedx-produce"
+        },
+        {
+          "file": "conformance/vectors/sbom.json",
+          "id": "cyclonedx-consume"
+        },
+        {
+          "file": "conformance/vectors/sbom.json",
+          "id": "spdx-2-produce"
+        },
+        {
+          "file": "conformance/vectors/sbom.json",
+          "id": "spdx-2-consume"
+        },
+        {
+          "file": "conformance/vectors/sbom.json",
+          "id": "spdx-3-produce"
+        },
+        {
+          "file": "conformance/vectors/sbom.json",
+          "id": "spdx-3-consume"
+        }
+      ],
+      "tests": []
+    },
+    {
+      "id": "ELF-SBOM-02",
+      "chapter": "mapping.md",
+      "roles": [
+        "consumer"
+      ],
+      "sentences": [],
+      "vectors": [
+        {
+          "file": "conformance/vectors/sbom.json",
+          "id": "cyclonedx-produce"
+        },
+        {
+          "file": "conformance/vectors/sbom.json",
+          "id": "cyclonedx-consume"
+        },
+        {
+          "file": "conformance/vectors/sbom.json",
+          "id": "spdx-2-produce"
+        },
+        {
+          "file": "conformance/vectors/sbom.json",
+          "id": "spdx-2-consume"
+        },
+        {
+          "file": "conformance/vectors/sbom.json",
+          "id": "spdx-3-produce"
+        },
+        {
+          "file": "conformance/vectors/sbom.json",
+          "id": "spdx-3-consume"
+        }
+      ],
+      "tests": []
+    },
+    {
+      "id": "ELF-SBOM-03",
+      "chapter": "mapping.md",
+      "roles": [
+        "consumer"
+      ],
+      "sentences": [],
+      "vectors": [
+        {
+          "file": "conformance/vectors/sbom.json",
+          "id": "cyclonedx-produce"
+        },
+        {
+          "file": "conformance/vectors/sbom.json",
+          "id": "cyclonedx-consume"
+        }
+      ],
+      "tests": []
+    },
+    {
+      "id": "ELF-SBOM-04",
+      "chapter": "mapping.md",
+      "roles": [
+        "consumer"
+      ],
+      "sentences": [],
+      "vectors": [
+        {
+          "file": "conformance/vectors/sbom.json",
+          "id": "spdx-2-produce"
+        },
+        {
+          "file": "conformance/vectors/sbom.json",
+          "id": "spdx-2-consume"
+        }
+      ],
+      "tests": []
+    },
+    {
+      "id": "ELF-SBOM-05",
+      "chapter": "mapping.md",
+      "roles": [
+        "consumer"
+      ],
+      "sentences": [],
+      "vectors": [
+        {
+          "file": "conformance/vectors/sbom.json",
+          "id": "spdx-3-produce"
+        },
+        {
+          "file": "conformance/vectors/sbom.json",
+          "id": "spdx-3-consume"
+        }
+      ],
+      "tests": []
+    },
+    {
+      "id": "ELF-SCOPE-01",
+      "chapter": "README.md",
+      "roles": [
+        "consumer",
+        "producer"
+      ],
+      "sentences": [
+        {
+          "text": "A conforming producer MUST provide a rule for each lifecycle claim, with a component identity, an affected range and evidence.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "producer"
+          ]
+        },
+        {
+          "text": "A conforming consumer MUST apply the requirements for the profiles it claims.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "consumer"
+          ]
+        }
+      ],
+      "vectors": [],
+      "tests": []
+    },
+    {
+      "id": "ELF-SCOPE-02",
+      "chapter": "README.md",
+      "roles": [
+        "process"
+      ],
+      "sentences": [
+        {
+          "text": "Producers and consumers MUST NOT identify the format by an Ebb package version.",
+          "keywords": [
+            "MUST NOT"
+          ],
+          "roles": [
+            "process"
+          ]
+        }
+      ],
+      "vectors": [],
+      "tests": [],
+      "process": {
+        "check": "the specification has an unversioned canonical address and a dated changelog",
+        "reason": "This names the public format and its publication history. It is not a wire document assertion."
+      }
+    },
+    {
+      "id": "ELF-VERSION-01",
+      "chapter": "versioning.md",
+      "roles": [
+        "process"
+      ],
+      "sentences": [
+        {
+          "text": "The specification MUST NOT carry a version number.",
+          "keywords": [
+            "MUST NOT"
+          ],
+          "roles": [
+            "process"
+          ]
+        }
+      ],
+      "vectors": [],
+      "tests": [],
+      "process": {
+        "check": "the specification has an unversioned canonical address and a dated changelog",
+        "reason": "The published specification address and chronology are checked in CI."
+      }
+    },
+    {
+      "id": "ELF-VERSION-02",
+      "chapter": "versioning.md",
+      "roles": [
+        "process"
+      ],
+      "sentences": [
+        {
+          "text": "A change to the specification or its schemas MUST preserve compatibility with conforming readers and MUST keep previously accepted documents valid.",
+          "keywords": [
+            "MUST",
+            "MUST"
+          ],
+          "roles": [
+            "process"
+          ]
+        },
+        {
+          "text": "A breaking change MUST introduce a new wire format identifier, such as `ebb.registry.v3`, instead of changing an existing one.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "process"
+          ]
+        }
+      ],
+      "vectors": [],
+      "tests": [],
+      "process": {
+        "check": "Schema compatibility",
+        "reason": "CI compares schemas against the previous release to detect incompatible wire changes."
+      }
+    },
+    {
+      "id": "ELF-VERSION-03",
+      "chapter": "versioning.md",
+      "roles": [
+        "process"
+      ],
+      "sentences": [
+        {
+          "text": "A producer of the specification MUST record a deprecation in the changelog before a later wire format identifier replaces the deprecated contract.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "process"
+          ]
+        },
+        {
+          "text": "Release CI MUST check schema compatibility against the last published package release and require a deprecation notice for a breaking change.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "process"
+          ]
+        }
+      ],
+      "vectors": [],
+      "tests": [],
+      "process": {
+        "check": "Schema compatibility",
+        "reason": "CI checks that a breaking change has a matching deprecation record."
+      }
+    },
+    {
+      "id": "ELF-VERSION-04",
+      "chapter": "versioning.md",
+      "roles": [
+        "consumer",
+        "producer"
+      ],
+      "sentences": [
+        {
+          "text": "An extension MUST agree with the rule's required fields.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "producer"
+          ]
+        },
+        {
+          "text": "A core consumer MUST ignore an extension it does not understand.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "consumer"
+          ]
+        }
+      ],
+      "vectors": [],
+      "tests": []
+    },
+    {
+      "id": "ELF-VERSION-05",
+      "chapter": "versioning.md",
+      "roles": [
+        "process"
+      ],
+      "sentences": [],
+      "vectors": [],
+      "tests": [],
+      "process": {
+        "check": "Schema compatibility",
+        "reason": "The comparator classifies the change and the gate requires semantic review for unknown cases."
+      }
+    }
+  ],
+  "totals": {
+    "ids": 49,
+    "keywords": 81,
+    "idsWithoutVectors": 24
+  }
+}
