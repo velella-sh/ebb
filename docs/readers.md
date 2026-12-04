@@ -23,23 +23,18 @@ The CycloneDX example reads an SBOM and reports affected components with their l
 
 ## Python
 
-The Python reader lives in its own repository, [velella-sh/ebb-python](https://github.com/velella-sh/ebb-python). Use a virtual environment and install a wheel built from a checkout of that repository.
+Install `velella-ebb` from PyPI into a virtual environment. It needs Python 3.11 or later.
 
 ```sh
-git clone https://github.com/velella-sh/ebb-python
-python -m venv .venv
-. .venv/bin/activate
-python -m pip install build
-python -m build ebb-python
-python -m pip install ebb-python/dist/*.whl
+python -m pip install velella-ebb==0.1.0
 ```
 
 ```python
 from velella_ebb import load
 
-reader = load("registry/npm.json")
+reader = load("npm.json")
 result = reader.check("pkg:npm/next", "12.3.4")
 print(result.status, result.event, result.deadline)
 ```
 
-The Python reader passes 23 shared matching, event, prediction and alias vectors and 17 maintainer-declaration vectors. The suite skips the Maven version vector. Use SemVer, npm or PEP 440 ranges. The [Python reader README](https://github.com/velella-sh/ebb-python#readme) shows the test commands and bundle verification.
+The package passes 23 shared matching, event, prediction and alias vectors and 17 maintainer-declaration vectors. It skips the Maven version vector. [Ebb for Python](https://velella.sh/ebb/python/) covers installation, conformance and attestation checks.
