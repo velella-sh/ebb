@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdtempSync, readFileSync, rmSync, unlinkSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, unlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { resolve } from "node:path";
 import { describe, it } from "node:test";
@@ -7,7 +7,7 @@ import { pathToFileURL } from "node:url";
 import type * as ActionMain from "../action/main.js";
 
 const actionPath = pathToFileURL(resolve(process.cwd(), "action/main.js")).href;
-const { runAction, formatAnnotation, shouldFail } = (await import(actionPath)) as typeof ActionMain;
+const { runAction, formatAnnotation, formatSummary, shouldFail } = (await import(actionPath)) as typeof ActionMain;
 
 function createMockIo() {
   let stdoutData = "";
@@ -173,5 +173,104 @@ describe("GitHub Action (action/main.js)", () => {
     const summaryContent = readFileSync(summaryPath, "utf8");
     assert.equal(summaryContent.includes("Offing can fix this"), false);
     unlinkSync(summaryPath);
+  });
+});
+
+describe("GitHub Action summaries", () => {
+  const summary = {
+    total: 0,
+    byStatus: { ok: 0, scheduled: 0, deprecated: 0, unsupported: 0, "end-of-life": 0, removed: 0 },
+    byEvent: { scheduled: 0, deprecated: 0, unsupported: 0, "end-of-life": 0, removed: 0 },
+    errors: 0,
+  };
+
+  it("writes the counts and empty state", () => {
+    assert.equal(
+      formatSummary({ results: [], summary }, []),
+      [
+        "### Ebb Lifecycle Check Summary",
+        "",
+        "| Status | Count |",
+        "| --- | ---: |",
+        "| **Total Checked** | 0 |",
+        "| ok | 0 |",
+        "| scheduled | 0 |",
+        "| deprecated | 0 |",
+        "| unsupported | 0 |",
+        "| end-of-life | 0 |",
+        "| removed | 0 |",
+        "| error | 0 |",
+        "",
+        "No lifecycle findings.",
+        "",
+      ].join("\n"),
+    );
+  });
+
+  it("renders a finding with evidence and replacement without breaking the table", () => {
+    const text = formatSummary({ results: [], summary }, [
+      {
+        label: "team|component",
+        status: "end-of-life",
+        date: "2026-12-01",
+        replacement: "next",
+        ruleId: "example",
+        sources: [{ url: "https://example.com/evidence" }],
+      },
+    ]);
+    assert.match(
+      text,
+      /\| team&#124;component \| end-of-life \| 2026-12-01 \| next \| example \| \[Evidence\]\(<https:\/\/example\.com\/evidence>\) \|\n$/u,
+    );
+    assert.doesNotMatch(text, /<details>/u);
+  });
+
+  it("collapses 450 of 500 findings and bounds very large summaries", () => {
+    const findings = Array.from({ length: 500 }, (_, i) => ({
+      label: `component-${i}`,
+      status: "deprecated",
+      ruleId: "example",
+    }));
+    const text = formatSummary({ results: [], summary }, findings);
+    assert.match(text, /\| component-49 .*\n\n<details>\n<summary>More findings \(450\)<\/summary>/u);
+    assert.match(text, /\| component-499 .*\n\n<\/details>\n$/u);
+
+    const long = findings.map((finding) => ({
+      ...finding,
+      label: "&".repeat(1000),
+      replacement: "&".repeat(1000),
+    }));
+    const bounded = formatSummary({ results: [], summary }, long);
+    assert.ok(Buffer.byteLength(bounded) < 1024 * 1024);
+    assert.match(bounded, /findings omitted from this summary due to the size limit/u);
+  });
+
+  it("keeps the threshold and explains SHA-pinned entries from the canary SBOMs", (t) => {
+    const fixtures = JSON.parse(readFileSync("tests/action-canary/pinned-action-refs.json", "utf8")) as Array<{
+      repository: string;
+      components: unknown[];
+    }>;
+    assert.ok(fixtures.length > 0);
+    const root = mkdtempSync(resolve(tmpdir(), "ebb-action-sha-"));
+    t.after(() => rmSync(root, { recursive: true, force: true }));
+    const path = resolve(root, "fixture.json");
+    for (const fixture of fixtures) {
+      const mock = createMockIo();
+      writeFileSync(path, JSON.stringify({ bomFormat: "CycloneDX", components: fixture.components }));
+      assert.equal(runAction({ INPUT_FILE: path, INPUT_FAIL_ON: "end-of-life" }, mock.io), 1, fixture.repository);
+      assert.match(mock.stdout, /Provide a verified release version for this pinned Action/u, fixture.repository);
+    }
+  });
+
+  it("explains a missing SBOM and its remedy in the job summary", (t) => {
+    const root = mkdtempSync(resolve(tmpdir(), "ebb-action-summary-"));
+    t.after(() => rmSync(root, { recursive: true, force: true }));
+    const summaryPath = resolve(root, "summary.md");
+    const mock = createMockIo();
+    assert.equal(
+      runAction({ INPUT_FILE: resolve(root, "missing.cdx.json"), GITHUB_STEP_SUMMARY: summaryPath }, mock.io),
+      2,
+    );
+    assert.match(readFileSync(summaryPath, "utf8"), /Error reading file.*Verify the input file.*\[Usage\]/u);
   });
 });

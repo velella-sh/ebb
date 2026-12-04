@@ -906,7 +906,9 @@ export async function runCli(
       if (format === "xeol-json") {
         io.stdout.write(formatXeolJson(effectiveSyftItems, outcome, syftDoc));
       } else if (format === "json") {
-        io.stdout.write(`${JSON.stringify(outcome, null, 2)}\n`);
+        // The composite GitHub Action renders its summary from the same evaluation.
+        const report = process.env.EBB_ACTION_CONTEXT === "1" ? { ...outcome, items, dataStatus: status } : outcome;
+        io.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
       } else if (format === "markdown") {
         io.stdout.write(formatCheckAllMarkdown(items, outcome, { noHint, dataStatus: status, asOf }));
       } else if (format === "openmetrics") {

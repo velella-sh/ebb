@@ -7,7 +7,7 @@ Integrate continuous lifecycle checks directly into your GitHub Actions workflow
 ## Features
 
 - **Zero dependencies**: Fast, lightweight, pure Node.js execution.
-- **Job Summary**: Automatically writes formatted Markdown summaries to GitHub Step Summary.
+- **Job Summary**: Lists verdict counts before findings, then reports deadlines, available replacements and links to the evidence. Up to 50 findings are expanded by default.
 - **Workflow Annotations**: Emits inline GitHub annotations (`::warning::`, `::error::`) on findings.
 - **Configurable Thresholds**: Control failure severity with `fail-on` (`scheduled`, `deprecated`, `unsupported`, `end-of-life`, `removed`, `error`, `none`).
 
@@ -87,3 +87,7 @@ the result locally for the next workflow step.
 | `sbom-output` | Output path in enrichment mode. | `"ebb-enriched-sbom.json"` |
 | `as-of` | Reference date (YYYY-MM-DD) for calculating remaining days on scheduled lifecycles. | Current date |
 | `no-hint` | Deprecated (no-op). | `"false"` |
+
+## Output
+
+The `report` output is JSON with the number of components checked, verdict counts, the exit code, CLI time in milliseconds, and the summary size in bytes. Use the job summary to view evidence and error remedies.

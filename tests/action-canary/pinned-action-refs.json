@@ -1,0 +1,38 @@
+[
+  {
+    "repository": "astral-sh/uv",
+    "components": [
+      {
+        "type": "library",
+        "name": "actions/checkout",
+        "version": "de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+        "purl": "pkg:github/actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+      }
+    ],
+    "commit": "03d0f8f8fec327067e9295136b3308018d76faee"
+  },
+  {
+    "repository": "psf/requests",
+    "components": [
+      {
+        "type": "library",
+        "name": "actions/checkout",
+        "version": "9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0",
+        "purl": "pkg:github/actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0"
+      },
+      {
+        "type": "library",
+        "name": "actions/setup-python",
+        "version": "6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+        "purl": "pkg:github/actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0"
+      },
+      {
+        "type": "library",
+        "name": "actions/upload-artifact",
+        "version": "bbbca2ddaa5d8feaa63e36b76fdaad77386f024f",
+        "purl": "pkg:github/actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f"
+      }
+    ],
+    "commit": "76dfda3dbbe33933fa68700320ad889a3b97aa6a"
+  }
+]

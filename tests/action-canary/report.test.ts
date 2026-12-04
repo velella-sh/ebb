@@ -85,3 +85,18 @@ test("canary attaches declared official Docker bases without building or evaluat
     ["pkg:docker/library/golang@1.27-alpine3.24", "pkg:docker/library/alpine@3.24"],
   );
 });
+
+test("the Action retains error verdicts for commit pins and the canary links the unassessed refs", () => {
+  const shaOnly = collectReport({
+    CANARY_REPOSITORY: "test/pinned",
+    ACTION_OUTCOME: "failure",
+    ACTION_REPORT: JSON.stringify({
+      exitCode: 1,
+      components: 2,
+      statuses: { ok: 1, error: 1 },
+      unresolvedActionRefs: 1,
+    }),
+  });
+  assert.equal(shaOnly.hardFailure, false);
+  assert.match(summarize(["test/pinned"], new Map([["test/pinned", shaOnly]])).markdown, /Unassessed.+#1622/u);
+});
