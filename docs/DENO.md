@@ -25,10 +25,10 @@ It has **zero runtime dependencies** and works with Deno's native TypeScript sup
 
 ### Installation & Import
 
-:::code-tabs{labels='["JSR (Recommended)", "npm: Specifier"]'}
+:::code-tabs{labels='["JSR (offline)", "npm (root API)"]'}
 ```bash
-# Add from JSR
-deno add jsr:@velella/ebb
+# Add Ebb from JSR
+deno add jsr:@velella/ebb@0.2.0
 ```
 ```typescript
 // Direct ESM import without prior install
@@ -41,10 +41,10 @@ console.log(result.status); // "deprecated"
 
 ### Basic Usage
 
-Import and evaluate package lifecycles:
+After adding Ebb from JSR, use the browser entry point to evaluate package lifecycles:
 
 ```typescript
-import { check, checkAll, replacementFor } from "@velella/ebb";
+import { check, checkAll, replacementFor } from "@velella/ebb/browser";
 
 // Single component check
 const result = check("pkg:npm/left-pad", "1.3.0");
@@ -62,10 +62,10 @@ const batch = checkAll([
 console.log(batch.summary);
 ```
 
-Run with standard Deno permissions:
+Run this example with zero permissions:
 
 :::terminal
-$ deno run --allow-read --allow-env --allow-sys main.ts
+$ deno run main.ts
 :::
 
 ---
@@ -75,7 +75,7 @@ $ deno run --allow-read --allow-env --allow-sys main.ts
 If your Deno environment runs with strict permissions (zero `--allow-read` or sandboxed workers), import from `@velella/ebb/browser` which uses in-memory bundled data:
 
 ```typescript
-import { check } from "@velella/ebb/browser";
+import { check } from "jsr:@velella/ebb@0.2.0/browser";
 
 // Zero permissions required (--allow-read NOT needed)
 const result = check("pkg:npm/left-pad", "1.3.0");
