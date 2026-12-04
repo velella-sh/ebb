@@ -2,22 +2,18 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { BUNDLED_ECOSYSTEMS } from "../src/data-bundle.js";
 import { validateRegistryV2 } from "../src/registry.js";
-import type { RegistryV2 } from "../src/registry.js";
-
-export function renderEcosystemModule(validated: RegistryV2): string {
+export function renderEcosystemModule(ecosystem: string): string {
   return `// Generated file - do not edit directly. Run npm run build:ecosystems.
+import registry from "../../../registry/${ecosystem}.json" with { type: "json" };
 import type { RegistryV2, RegistryV2Rule } from "../../registry.js";
 
-export const ecosystem = ${JSON.stringify(validated.ecosystem)} as const;
+export const ecosystem = ${JSON.stringify(ecosystem)} as const;
 
-export const rules: readonly RegistryV2Rule[] = ${JSON.stringify(validated.rules)} as const;
-
-export const data: RegistryV2 = {
-  schemaVersion: ${JSON.stringify(validated.schemaVersion)},
-  ecosystem: ${JSON.stringify(validated.ecosystem)},
-  ${validated.freshness ? `freshness: ${JSON.stringify(validated.freshness)},` : ""}
-  rules: [...rules],
-};
+// Keep the generated module isolated from the public JSON object. The loader
+// attaches compilation metadata to individual rule objects.
+const document = structuredClone(registry) as RegistryV2;
+export const rules: readonly RegistryV2Rule[] = document.rules;
+export const data: RegistryV2 = { ...document, rules: [...rules] };
 
 export default rules;
 `;
@@ -27,16 +23,10 @@ export function buildEcosystemModules(root = process.cwd()): void {
   const targetDir = resolve(root, "src/data/ecosystems");
   mkdirSync(targetDir, { recursive: true });
 
-  const manifest: Array<{ ecosystem: string; rulesCount: number; path: string }> = [];
-
   for (const ecosystem of BUNDLED_ECOSYSTEMS) {
     const jsonPath = resolve(root, `registry/${ecosystem}.json`);
-    const content = JSON.parse(readFileSync(jsonPath, "utf8"));
-    const validated = validateRegistryV2(content);
-
-    const outPath = resolve(targetDir, `${ecosystem}.ts`);
-    writeFileSync(outPath, renderEcosystemModule(validated), "utf8");
-    manifest.push({ ecosystem, rulesCount: validated.rules.length, path: `src/data/ecosystems/${ecosystem}.ts` });
+    validateRegistryV2(readFileSync(jsonPath, "utf8"));
+    writeFileSync(resolve(targetDir, `${ecosystem}.ts`), renderEcosystemModule(ecosystem), "utf8");
   }
 
   // Also write an index module
@@ -65,7 +55,22 @@ ${indexMap}
 `;
 
   writeFileSync(resolve(targetDir, "index.ts"), indexContent, "utf8");
-  console.log(`Generated ${manifest.length} ecosystem data modules in ${targetDir}`);
+  console.log(`Generated ${BUNDLED_ECOSYSTEMS.length} ecosystem data modules in ${targetDir}`);
+}
+
+// TypeScript emits these modules one directory deeper than their original sources.
+function linkBuiltEcosystemModules(): void {
+  for (const ecosystem of BUNDLED_ECOSYSTEMS) {
+    const path = resolve("dist/src/data/ecosystems", `${ecosystem}.js`);
+    const source = readFileSync(path, "utf8");
+    const original = `"../../../registry/${ecosystem}.json"`;
+    const rewritten = `"../../../../registry/${ecosystem}.json"`;
+    if (source.includes(original)) {
+      writeFileSync(path, source.replace(original, rewritten));
+    } else if (!source.includes(rewritten)) {
+      throw new Error(`Missing registry import in ${path}`);
+    }
+  }
 }
 
 const isMain =
@@ -73,5 +78,6 @@ const isMain =
   (process.argv[1].endsWith("build-ecosystem-modules.ts") || process.argv[1].endsWith("build-ecosystem-modules.js"));
 
 if (isMain) {
-  buildEcosystemModules();
+  if (process.argv[2] === "--link-built") linkBuiltEcosystemModules();
+  else buildEcosystemModules();
 }

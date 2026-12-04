@@ -17,7 +17,9 @@ function isBrowserAvailable(type: BrowserType): boolean {
 // Bundle ebb/browser for client execution
 async function buildBrowserBundle(): Promise<string> {
   const result = await esbuild.build({
-    entryPoints: ["src/browser.ts"],
+    ...(process.env.EBB_PACKED_PROJECT
+      ? { stdin: { contents: 'export * from "@velella/ebb/browser";', resolveDir: process.env.EBB_PACKED_PROJECT } }
+      : { entryPoints: ["src/browser.ts"] }),
     bundle: true,
     format: "esm",
     platform: "browser",

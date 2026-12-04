@@ -52,7 +52,7 @@ jobs:
           fi
           destination="$RUNNER_TEMP/npm-release"
           mkdir -p "$destination"
-          npm pack --pack-destination "$destination"
+          npm run pack:release --silent -- "$destination"
           cd "$destination"
           tarball="velella-ebb-$version.tgz"
           size=$(wc -c < "$tarball")
@@ -80,7 +80,8 @@ jobs:
           (cd "$destination" && sha256sum --check "$tarball.sha256")
           results="$RUNNER_TEMP/exact-package-test.tap"
           EBB_TEST_TARBALL="$destination/$tarball" node --test --test-reporter=tap \
-            dist/tests/exports/pack.test.js dist/tests/mcp/packed.test.js dist/tests/bridge/cli.test.js | tee "$results"
+            dist/tests/exports/pack.test.js dist/tests/mcp/packed.test.js dist/tests/bridge/cli.test.js \
+            dist/tests/package-diet/offline.test.js | tee "$results"
           grep -Fxq '# skipped 0' "$results"
           (cd "$destination" && sha256sum --check "$tarball.sha256")
           {
@@ -204,10 +205,23 @@ jobs:
       - name: Verify npm tarball and registry provenance
         run: |
           candidate="$PWD/npm-release/velella-ebb-$VERSION.tgz"
+          packed_budget=$(jq -er .ebb.sizeBudget package.json)
+          unpacked_budget=$(jq -er .ebb.unpackedSizeBudget package.json)
           work=$(mktemp -d)
           cd "$work"
           npm pack "@velella/ebb@$VERSION"
           cmp "$candidate" "velella-ebb-$VERSION.tgz"
+          npm pack "$candidate" --dry-run --json --ignore-scripts > candidate.json
+          npm view "@velella/ebb@$VERSION" dist --json > published.json
+          packed=$(jq -er '.[0].size' candidate.json)
+          unpacked=$(jq -er '.unpackedSize' published.json)
+          files=$(jq -er '.fileCount' published.json)
+          test "$packed" -le "$packed_budget"
+          test "$unpacked" -le "$unpacked_budget"
+          test "$unpacked" = "$(jq -er '.[0].unpackedSize' candidate.json)"
+          test "$files" = "$(jq -er '.[0].entryCount' candidate.json)"
+          printf 'npm @velella/ebb@%s: %s bytes packed, %s bytes unpacked, %s files\n' \
+            "$VERSION" "$packed" "$unpacked" "$files" | tee -a "$GITHUB_STEP_SUMMARY"
           npm init -y >/dev/null
           npm install "@velella/ebb@$VERSION" --save-exact --ignore-scripts --no-audit --no-fund
           npm audit signatures

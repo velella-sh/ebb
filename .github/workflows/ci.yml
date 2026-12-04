@@ -67,7 +67,7 @@ jobs:
         run: npm run api:check
       - name: Install the packed package and load it
         run: |
-          npm pack --silent
+          npm run pack:release --silent
           mkdir -p "$RUNNER_TEMP/consumer"
           cd "$RUNNER_TEMP/consumer"
           npm init -y >/dev/null

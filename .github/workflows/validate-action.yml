@@ -36,7 +36,7 @@ jobs:
         run: |
           npm ci
           npm run build --silent
-          archive=$(npm pack --pack-destination "$RUNNER_TEMP" --silent)
+          archive=$(npm run pack:release --silent -- "$RUNNER_TEMP")
           cp examples/declaration/standalone/lifecycle.json ../valid.json
           sed 's/2026-01-15/2026-02-29/' ../valid.json > '../invalid fixture.json'
           cd ..

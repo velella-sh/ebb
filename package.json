@@ -155,13 +155,16 @@
     "!schemas/declared.v1.schema.json",
     "!schemas/deprecations.json",
     "!schemas/deprecations.v1.schema.json",
+    "!schemas/eval-task.v1.schema.json",
+    "!schemas/source-heal.v1.schema.json",
+    "!schemas/source-report.v1.schema.json",
     "!schemas/vendor/cyclonedx-*",
     "!schemas/vendor/cle-1.0.0.schema.json",
     "!conformance/vectors/cle.json",
     "!schemas/lifecycle/"
   ],
   "scripts": {
-    "build": "tsc -b tsconfig.json && node dist/tools/annotate-jsr-types.js && node dist/tools/site-data/pack-routes.js && node tools/conformance-validator.mjs",
+    "build": "tsc -b tsconfig.json && node dist/tools/build-ecosystem-modules.js --link-built && node dist/tools/annotate-jsr-types.js && node dist/tools/site-data/pack-routes.js && node tools/conformance-validator.mjs",
     "build:ecosystems": "node dist/tools/build-ecosystem-modules.js",
     "build:llms": "npm run build --silent && node dist/tools/build-llms.js",
     "build:static-api": "npm run build --silent && node dist/tools/static-api/index.js",
@@ -183,6 +186,7 @@
     "check:links": "npm run build --silent && node dist/tools/markdown.js --check-internal",
     "archive:sources": "npm run build --silent && node dist/tools/archive-sources.js",
     "refresh:cli-time-golden": "npm run build --silent && node dist/tools/refresh-cli-time-golden.js",
+    "pack:release": "node dist/tools/pack-minify.js",
     "size": "npm run build --silent && node dist/tools/size.js",
     "build:data-bundle": "npm run build --silent && node dist/tools/build-data-bundle.js",
     "check:rules": "npm run lint:rules",
@@ -192,7 +196,8 @@
     "node": ">=22"
   },
   "ebb": {
-    "sizeBudget": 698000,
+    "sizeBudget": 550000,
+    "unpackedSizeBudget": 4500000,
     "siteDataBudget": 8388608,
     "staticApiBudgets": {
       "indexGzip": 51200,
