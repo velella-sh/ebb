@@ -1347,15 +1347,34 @@ export const rules: readonly RegistryV2Rule[] = [
     title: "Bundled Nashorn scripting is removed",
     summary: "JDK 15 removed its bundled Nashorn JavaScript engine, including the jdk.nashorn.api.scripting package.",
     severity: "high",
-    replacement: "Choose a maintained scripting engine and migrate calls to its API.",
+    replacement: "Use standalone OpenJDK Nashorn and migrate imports from jdk.nashorn to org.openjdk.nashorn.",
+    replacements: [
+      {
+        purl: "pkg:maven/org.openjdk.nashorn/nashorn-core",
+        name: "OpenJDK Nashorn",
+        kind: "successor",
+        vers: "vers:maven/15.7",
+        note: "Java 11+. Update Nashorn imports and the JPMS module to org.openjdk.nashorn. Version 15.7 removes Security Manager support.",
+      },
+    ],
     sources: [
       {
         title: "JEP 372: Remove the Nashorn JavaScript Engine",
         url: "https://openjdk.org/jeps/372",
-        accessedAt: "2026-12-02",
+        accessedAt: "2026-12-04",
+      },
+      {
+        title: "OpenJDK Nashorn project README",
+        url: "https://github.com/openjdk/nashorn#readme",
+        accessedAt: "2026-12-04",
+      },
+      {
+        title: "OpenJDK Nashorn changelog",
+        url: "https://github.com/openjdk/nashorn/blob/main/CHANGELOG.md",
+        accessedAt: "2026-12-04",
       },
     ],
-    provenance: { observedAt: "2026-12-02", reviewedAt: "2026-12-02", reviewer: "codex-agent", method: "manual" },
+    provenance: { observedAt: "2026-12-02", reviewedAt: "2026-12-04", reviewer: "codex-agent", method: "manual" },
     usage: [
       { kind: "import", language: "java", module: "jdk.nashorn.api.scripting.NashornScriptEngineFactory" },
       { kind: "import", language: "kotlin", module: "jdk.nashorn.api.scripting.NashornScriptEngineFactory" },

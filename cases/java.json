@@ -127,6 +127,12 @@
       "scope": "source"
     },
     {
+      "purl": "pkg:generic/java",
+      "version": "17.0.0",
+      "rules": ["java.api.nashorn.removed"],
+      "scope": "source"
+    },
+    {
       "purl": "pkg:maven/mysql/mysql-connector-java",
       "version": "8.0.33",
       "rules": ["java.maven.mysql.mysql-connector-java.relocated"]

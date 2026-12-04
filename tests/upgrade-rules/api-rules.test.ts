@@ -40,3 +40,13 @@ test("upgrade rules are available to scanners and excluded from component verdic
   }
   assert.equal(check("pkg:generic/golang", "1.25.0").status, "unsupported");
 });
+
+test("the Nashorn source rule names its standalone Maven successor", () => {
+  const rule = rulesFor("pkg:generic/java").find(({ id }) => id === "java.api.nashorn.removed");
+  assert.ok(rule);
+  const [target] = rule.replacements ?? [];
+  assert.equal(target?.purl, "pkg:maven/org.openjdk.nashorn/nashorn-core");
+  assert.equal(target?.kind, "successor");
+  assert.equal(target?.vers, "vers:maven/15.7");
+  assert.match(target?.note ?? "", /Java 11\+.*org\.openjdk\.nashorn.*Security Manager/u);
+});
