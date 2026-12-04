@@ -266,11 +266,20 @@ describe("GitHub Action summaries", () => {
     const root = mkdtempSync(resolve(tmpdir(), "ebb-action-summary-"));
     t.after(() => rmSync(root, { recursive: true, force: true }));
     const summaryPath = resolve(root, "summary.md");
+    const reportPath = resolve(root, "outputs.txt");
     const mock = createMockIo();
     assert.equal(
-      runAction({ INPUT_FILE: resolve(root, "missing.cdx.json"), GITHUB_STEP_SUMMARY: summaryPath }, mock.io),
+      runAction(
+        { INPUT_FILE: resolve(root, "missing.cdx.json"), GITHUB_STEP_SUMMARY: summaryPath, GITHUB_OUTPUT: reportPath },
+        mock.io,
+      ),
       2,
     );
-    assert.match(readFileSync(summaryPath, "utf8"), /Error reading file.*Verify the input file.*\[Usage\]/u);
+    const summary = readFileSync(summaryPath, "utf8");
+    assert.match(summary, /Error reading file.*Verify the input file.*\[Usage\]/u);
+    const report = JSON.parse(readFileSync(reportPath, "utf8").slice("report=".length));
+    assert.equal(report.exitCode, 2);
+    assert.equal(report.summaryBytes, Buffer.byteLength(summary));
+    assert.ok(report.cliMs > 0);
   });
 });

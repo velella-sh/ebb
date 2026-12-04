@@ -57,10 +57,16 @@ function writeSummary(summaryFile, text) {
   }
 }
 
-function fail(env, io, cause, remedy) {
+function writeReport(env, report) {
+  if (env.GITHUB_OUTPUT) appendFileSync(env.GITHUB_OUTPUT, `report=${JSON.stringify(report)}\n`, "utf8");
+}
+
+function fail(env, io, cause, remedy, cliMs = 0) {
   const details = `${cell(cause)} ${cell(remedy)}`;
-  writeSummary(env.GITHUB_STEP_SUMMARY, `### Ebb Action error\n\n${details} [Usage](${usage})\n`);
+  const summary = `### Ebb Action error\n\n${details} [Usage](${usage})\n`;
+  writeSummary(env.GITHUB_STEP_SUMMARY, summary);
   io.stderr.write(`Error: ${details}\n`);
+  writeReport(env, { exitCode: 2, components: 0, cliMs, summaryBytes: Buffer.byteLength(summary + "\n") });
   return 2;
 }
 
@@ -211,7 +217,7 @@ export function runAction(env = process.env, io = { stdout: process.stdout, stde
     outcome = JSON.parse(result.stdout);
     if (!Array.isArray(outcome.results) || !outcome.summary?.byStatus) throw new Error("Ebb CLI returned an invalid report.");
   } catch (error) {
-    return fail(env, io, error.message, "Verify the input file, Node version and npm access, then rerun the Action.");
+    return fail(env, io, error.message, "Verify the input file, Node version and npm access, then rerun the Action.", cliMs);
   }
 
   // The initial published CLI can still be used by a preview ref while its JSON has no Action context.
@@ -241,18 +247,15 @@ export function runAction(env = process.env, io = { stdout: process.stdout, stde
   const statuses = { ...outcome.summary.byStatus, error: outcome.summary.errors };
   const worstStatus = Object.keys(levels).reverse().find((status) => statuses[status] > 0) ?? "ok";
   const exitCode = shouldFail(worstStatus, failOn) ? 1 : 0;
-  if (env.GITHUB_OUTPUT) {
-    const report = {
-      exitCode,
-      components: outcome.summary.total,
-      statuses,
-      cliMs,
-      summaryBytes: Buffer.byteLength(summary + "\n"),
-      summaryFormatVersion: 1,
-      unresolvedActionRefs: findings.filter((finding) => finding.knownSha).length,
-    };
-    appendFileSync(env.GITHUB_OUTPUT, `report=${JSON.stringify(report)}\n`, "utf8");
-  }
+  writeReport(env, {
+    exitCode,
+    components: outcome.summary.total,
+    statuses,
+    cliMs,
+    summaryBytes: Buffer.byteLength(summary + "\n"),
+    summaryFormatVersion: 1,
+    unresolvedActionRefs: findings.filter((finding) => finding.knownSha).length,
+  });
   return exitCode;
 }
 
