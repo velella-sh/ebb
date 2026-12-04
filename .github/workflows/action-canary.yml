@@ -35,7 +35,14 @@ jobs:
         with:
           persist-credentials: false
       - id: matrix
-        run: echo "repositories=$(jq -c . .github/action-canary/repos.json)" >> "$GITHUB_OUTPUT"
+        env:
+          FORCE_FAILURE: ${{ inputs.force-failure }}
+        run: |
+          filter='.'
+          if [[ "$FORCE_FAILURE" == true ]]; then
+            filter='.[0:1]'
+          fi
+          echo "repositories=$(jq -c "$filter" .github/action-canary/repos.json)" >> "$GITHUB_OUTPUT"
 
   scan:
     name: Scan ${{ matrix.entry.owner }}/${{ matrix.entry.name }}
@@ -106,7 +113,7 @@ jobs:
         continue-on-error: true
         uses: ./ebb
         with:
-          file: ${{ inputs.force-failure && strategy.job-index == 0 && 'canary-missing.cdx.json' || 'canary.cdx.json' }}
+          file: ${{ inputs.force-failure && 'canary-missing.cdx.json' || 'canary.cdx.json' }}
           fail-on: end-of-life
       - name: Record outcomes
         if: ${{ !cancelled() }}
@@ -152,12 +159,18 @@ jobs:
           skip-decompress: false
       - name: Summarize metrics
         id: summary
+        env:
+          REPOSITORIES: ${{ needs.plan.outputs.repositories }}
         run: |
-          count=$(node .github/action-canary/report.mjs summary .github/action-canary/repos.json canary-reports)
+          printf '%s\n' "$REPOSITORIES" > canary-repositories.json
+          count=$(node .github/action-canary/report.mjs summary canary-repositories.json canary-reports)
           echo "failures=$count" >> "$GITHUB_OUTPUT"
           cat canary-summary.md >> "$GITHUB_STEP_SUMMARY"
       - name: Record execution failures in the canary issue
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && steps.summary.outputs.failures != '0'
+        if: >-
+          steps.summary.outputs.failures != '0' &&
+          (github.event_name == 'schedule' ||
+          (github.event_name == 'workflow_dispatch' && (github.ref == 'refs/heads/main' || inputs.force-failure)))
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -204,13 +217,15 @@ jobs:
             exit 0
           fi
           branch="chore/action-canary-$(date -u +%Y-%m)"
-          if git ls-remote --exit-code origin "refs/heads/$branch" >/dev/null 2>&1; then
-            exit 0
+          if ! git ls-remote --exit-code origin "refs/heads/$branch" >/dev/null; then
+            git switch -c "$branch"
+            git add "$file"
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m 'Advance Action canary source pins'
+            git push -u origin "$branch"
           fi
-          git switch -c "$branch"
-          git add "$file"
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-            commit -m 'Advance Action canary source pins'
-          git push -u origin "$branch"
-          gh pr create --draft --head "$branch" --base main --title 'Advance Action canary source pins' \
-            --body 'Refresh the pinned public source commits. Run the canary to measure verdicts for the updated source revisions.'
+          prs=$(gh pr list --head "$branch" --state all --json number --jq length)
+          if [[ "$prs" == 0 ]]; then
+            gh pr create --draft --head "$branch" --base main --title 'Advance Action canary source pins' \
+              --body 'Refresh the pinned public source commits. Run the canary to measure verdicts for the updated source revisions.'
+          fi
