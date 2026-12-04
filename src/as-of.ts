@@ -9,6 +9,7 @@ import {
   type CheckResult,
   normalizeVersionInput,
   orderMatches,
+  ruleMatchesVersion,
   checkCandidates,
   statusFromMatches,
 } from "./check-core.js";
@@ -26,8 +27,7 @@ import { type Rule, type RulesForOptions, rulesFor } from "./rules-for-core.js";
 import { type UpcomingOptions, type UpcomingResult, upcoming } from "./upcoming.js";
 import { type SourcesOfResult, sourcesOf } from "./sources-of.js";
 import { type SupportedVersionsResult, supportedVersions as supportedVersionsQuery } from "./pick-version.js";
-import { VersError, versContains } from "./vers.js";
-import { getCompiledVers } from "./vers/compile.js";
+import { VersError } from "./vers.js";
 
 // Legacy types preserved for subpath backwards compatibility
 import type { LifecycleScan } from "./domain.js";
@@ -127,7 +127,7 @@ export function asOf(date: string, options?: AsOfOptions): AsOfClient {
 
     const matches: CheckMatch[] = [];
     for (const rule of visible) {
-      if (!versContains(getCompiledVers(rule), normalised)) continue;
+      if (!ruleMatchesVersion(rule, version, normalised)) continue;
 
       const isScheduled = rule.event === "scheduled-end-of-life" || rule.event === "end-of-extended-support";
       const ruleDate = deadlineForVersion(rule, normalised) ?? null;
@@ -156,7 +156,7 @@ export function asOf(date: string, options?: AsOfOptions): AsOfClient {
 
     const ordered = orderMatches(matches);
     const extRule = visible.find(
-      (rule) => rule.event === "end-of-extended-support" && versContains(getCompiledVers(rule), normalised),
+      (rule) => rule.event === "end-of-extended-support" && ruleMatchesVersion(rule, version, normalised),
     );
     const extendedSupportUntil = extRule?.deadline;
     let status = statusFromMatches(ordered);

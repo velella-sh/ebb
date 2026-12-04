@@ -196,13 +196,10 @@ const checkEventByLifecycle: Record<LifecycleEvent, CheckEvent> = {
 /** Most serious event first — shared by `status` and match ordering. */
 const statusPrecedence: readonly CheckEvent[] = lifecycleEventPrecedence.map((event) => checkEventByLifecycle[event]);
 
-/**
- * Whether the rule's range contains `version`. Invalid versions and malformed
- * rule `vers` strings throw (same idea as an invalid purl throwing `PurlError`);
- * they must not look like a quiet non-match.
- */
-function ruleMatchesVersion(rule: RegistryV2Rule, version: string): boolean {
-  return versContains(getCompiledVers(rule), version);
+/** @internal Match with the rule's scheme, retaining significant PEP 440 local labels. */
+export function ruleMatchesVersion(rule: RegistryV2Rule, version: string, normalizedVersion: string): boolean {
+  const range = getCompiledVers(rule);
+  return versContains(range, range.scheme === "pypi" ? version : normalizedVersion);
 }
 
 /** Reject empty / whitespace-only input before any range compare. */
@@ -296,7 +293,7 @@ export function check(purlOrName: string, version: string, asOf?: string): Check
   if (asOf !== undefined) daysUntil(null, asOf);
   const { rules: candidates, matchedVia } = checkCandidates(purlOrName);
   const normalised = requireVersionInput(version);
-  const matchingRules = candidates.filter((rule) => ruleMatchesVersion(rule, normalised));
+  const matchingRules = candidates.filter((rule) => ruleMatchesVersion(rule, version, normalised));
   const extRule = matchingRules.find((rule) => rule.event === "end-of-extended-support");
   const extendedSupportUntil = extRule?.deadline;
   const matches = orderMatches(matchingRules.map((rule) => toCheckMatch(rule, normalised, asOf, matchedVia)));

@@ -6,7 +6,7 @@ import { checkProducer } from "../../src/conformance/producer.js";
 import type { RegistryV2 } from "../../src/registry.js";
 import { lifecycleValidators, readJson, registryPaths } from "../schemas/fixtures.js";
 
-const vectorFiles = ["matching", "events", "predictions", "aliases"];
+const vectorFiles = ["matching", "events", "predictions", "aliases", "vers-edges", "dates", "replacements"];
 const fixtures = await Promise.all(
   vectorFiles.map(
     async (name) =>

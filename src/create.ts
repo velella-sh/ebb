@@ -13,6 +13,7 @@ import {
   type CheckStatus,
   normalizeVersionInput,
   orderMatches,
+  ruleMatchesVersion,
 } from "./check-core.js";
 import { type CheckAllItem, type CheckAllResult, checkAllWith } from "./check-all-core.js";
 import { formatReplacement } from "./replacement-core.js";
@@ -31,8 +32,8 @@ import {
 } from "./registry.js";
 import { confidenceOf } from "./confidence.js";
 import type { Rule, RulesForOptions } from "./rules-for-core.js";
-import { compileRulesVers, getCompiledVers } from "./vers/compile.js";
-import { VersError, versContains } from "./vers.js";
+import { compileRulesVers } from "./vers/compile.js";
+import { VersError } from "./vers.js";
 
 /** Preloaded ecosystem data accepted by createEbb. */
 export interface EcosystemDataInput {
@@ -188,7 +189,7 @@ export function createEbb(options: CreateEbbOptions): EbbInstance {
 
     const matches = orderMatches(
       candidates
-        .filter((rule) => versContains(getCompiledVers(rule), normalised))
+        .filter((rule) => ruleMatchesVersion(rule, version, normalised))
         .map((rule) => {
           const match = toCheckMatch(rule, normalised, effectiveAsOf);
           if (matchedVia) match.matchedVia = matchedVia;

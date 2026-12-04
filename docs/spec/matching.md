@@ -55,7 +55,7 @@ The examples use the current repository's rules. Each cites the requirement it e
 | --- | --- |
 | Component identity | `check()` resolves a PURL through canonical normalization. The historical client's optional custom-rule array currently filters the supplied PURL text directly. |
 | Coverage result | The version-check result uses `ok` for both a known component with no matching rule and an unknown PURL. The candidate index distinguishes the two before comparing versions. |
-| Version parsing | The version checker trims whitespace and removes a leading `v` and build metadata before comparing. A bounded comparison propagates an invalid-version error. The current wildcard containment path matches without invoking a scheme comparator. |
+| Version parsing | The version checker trims whitespace and removes a leading `v` and build metadata for common version spellings. The `pypi` comparator retains PEP 440 local version labels. A bounded comparison propagates an invalid-version error. The current wildcard containment path matches without invoking a scheme comparator. |
 | Evaluation date | The version checker's optional `asOf` parameter supplies the countdown reference. If extended support applies, it also adjusts the summary status relative to that deadline. The separate historical projection filters evidence by observation day and can present an effective event. Both preserve the stored rule. |
 | Display ordering | The wire-event precedence is described in the [event chapter](https://velella.sh/ebb/spec/events/#elf-event-03). The legacy result projects scheduled end of life, end of active support and end of extended support onto the same `scheduled` result value, so those results are ordered by deadline. |
 
