@@ -28,4 +28,4 @@ features:
 
 ## The Ebb Lifecycle Format
 
-The [Lifecycle Format](/spec/) describes how to publish evidence-backed lifecycle events for a software component and its affected versions. Maintainers can publish their own support dates with a [lifecycle declaration](/lifecycle-file/). Implementers can run the [conformance suite](/conformance/) or use the existing readers for [TypeScript](/quickstart/), [Python](/python/) and [Go](/go/).
+The [Lifecycle Format](https://velella.sh/ebb/spec/) describes how to publish evidence-backed lifecycle events for a software component and its affected versions. Maintainers can publish their own support dates with a [lifecycle declaration](https://velella.sh/ebb/lifecycle-file/). Implementers can run the [conformance suite](https://velella.sh/ebb/conformance/) or use the existing readers for [TypeScript](https://velella.sh/ebb/quickstart/), [Python](https://velella.sh/ebb/python/) and [Go](https://velella.sh/ebb/go/).
