@@ -70,13 +70,16 @@ test("model and answer input order cannot change the comparison, accessible card
   assert.equal(result.audit.rows[0]!.id, "test-provider/fixture-primary/ci-images-002/baseline");
   assert.equal(
     createHash("sha256").update(result.page).digest("hex"),
-    "6a775d00c0e075937f056fd7231a25bb961f630f27fdb14f2cc590b3d6e5e8d8",
+    "7d3d84701b11a92bd98792de7387b1001c0ae345464a29a777e39cd379554377",
   );
   assert.match(result.page, /\| Baseline \| 12 \| \d+\/12/u);
   assert.match(result.page, /\| With Ebb \| 12 \| \d+\/12/u);
   assert.match(result.svg, /width="1200" height="630".*aria-labelledby="cutoff-title cutoff-desc"/u);
   const headline = /Baseline \*\*(\d+\.\d+%)\*\* · With Ebb \*\*(\d+\.\d+%)\*\*/u.exec(result.page);
   assert.ok(headline);
+  const frontmatter = result.page.split("---\n")[1]!;
+  assert.ok(frontmatter.includes(`description: fixture-primary · Baseline ${headline[1]} · With Ebb ${headline[2]}`));
+  assert.doesNotMatch(frontmatter, /^image:/mu);
   assert.ok(result.svg.includes(`Baseline ${headline[1]}. With Ebb ${headline[2]}.`));
   assert.ok(result.svg.includes(`>${headline[1]}</text>`));
   assert.ok(result.svg.includes(`>${headline[2]}</text>`));
