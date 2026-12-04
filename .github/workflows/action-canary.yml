@@ -1,12 +1,6 @@
 name: Ebb Action canary
 
 on:
-  pull_request:
-    paths:
-      - '.github/action-canary/**'
-      - '.github/workflows/action-canary.yml'
-      - 'action.yml'
-      - 'action/**'
   schedule:
     - cron: '17 6 * * 1'
     - cron: '37 6 1 * *'
