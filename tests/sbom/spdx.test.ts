@@ -32,7 +32,10 @@ test("SPDX 2.3 keeps SPDX package data and adds a valid-until date and rule refe
   assert.ok(pkg?.externalRefs.some((ref) => ref.referenceCategory === "OTHER" && ref.referenceLocator === eol));
   assert.deepEqual(document.relationships, input.relationships);
   assert.deepEqual(enrichSbom(document), result);
-  assert.equal(JSON.stringify(enrichSbom(document).document), JSON.stringify(document));
+  assert.equal(
+    JSON.stringify(enrichSbom(document, "spdx", new Date("2031-02-01T10:00:00Z")).document),
+    JSON.stringify(document),
+  );
 });
 
 test("SPDX 3.0 JSON-LD enriches packages identified by the software field or a packageUrl external identifier", () => {
@@ -64,5 +67,8 @@ test("SPDX 3.0 JSON-LD enriches packages identified by the software field or a p
   assert.deepEqual(supplied?.supportLevel, ["limitedSupport"]);
   assert.deepEqual(relationship, input["@graph"][2]);
   assert.deepEqual(enrichSbom(document), result);
-  assert.equal(JSON.stringify(enrichSbom(document).document), JSON.stringify(document));
+  assert.equal(
+    JSON.stringify(enrichSbom(document, "spdx", new Date("2031-02-01T10:00:00Z")).document),
+    JSON.stringify(document),
+  );
 });

@@ -137,6 +137,8 @@
     "data",
     "conformance",
     "!conformance/vectors/declaration.json",
+    "!conformance/vectors/sbom.json",
+    "!conformance/adapters/sbom-js.mjs",
     "registry",
     "schemas",
     "skills",
@@ -190,7 +192,7 @@
     "node": ">=22"
   },
   "ebb": {
-    "sizeBudget": 695100,
+    "sizeBudget": 698000,
     "siteDataBudget": 8388608,
     "staticApiBudgets": {
       "indexGzip": 51200,

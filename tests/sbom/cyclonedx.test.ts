@@ -31,16 +31,17 @@ test("CycloneDX enrichment preserves the input, order, unknown fields and unrela
   const document = result.document as typeof input;
   const [sass, bad] = document.components;
   assert.deepEqual(result.summary, { checked: 2, enriched: 1, notIdentified: ["app", "bad PURL"] });
-  assert.deepEqual(sass?.properties, [
+  assert.deepEqual(sass?.properties?.slice(0, 3), [
     { name: "environment", value: "build" },
     { name: eol, value: "2024-07-24" },
+    { name: "ebb:lifecycle:ruleId", value: "npm.package.node-sass.eol" },
   ]);
   assert.ok(
-    sass?.externalReferences.some(
+    sass?.externalReferences?.some(
       (ref) => ref.type === "evidence" && ref.url === `${evidenceBase}npm.package.node-sass.eol.json`,
     ),
   );
-  assert.deepEqual(sass?.externalReferences[0], input.components[0]?.externalReferences?.[0]);
+  assert.deepEqual(sass?.externalReferences?.[0], input.components[0]?.externalReferences?.[0]);
   assert.deepEqual(sass?.vendorMetadata, { keep: true });
   assert.deepEqual(sass?.components, original.components[0]?.components);
   assert.deepEqual(bad, original.components[1]);
@@ -62,7 +63,10 @@ test("CycloneDX refresh retains supplier data and removes milestone values owned
   const first = enrichSbom(input).document as typeof input & {
     components: { externalReferences?: unknown[] }[];
   };
-  assert.deepEqual(first.components[0]?.properties, input.components[0]?.properties);
+  assert.deepEqual(
+    first.components[0]?.properties?.filter(({ name }) => name === eol),
+    input.components[0]?.properties,
+  );
   const changed = first.components[1];
   assert.ok(changed);
   changed.purl = "pkg:npm/ebb-test-unknown@9.0.0";

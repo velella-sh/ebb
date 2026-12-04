@@ -34,3 +34,11 @@ version=0.2.1 # the Ebb release that published the asset
 sha256sum --check "ebb-conformance-$version.tar.gz.sha256"
 gh attestation verify "ebb-conformance-$version.tar.gz" --repo velella-sh/ebb
 ```
+
+## SBOM lifecycle profile
+
+The optional `vectors/sbom.json` suite covers the [SBOM lifecycle profile](https://velella.sh/ebb/spec/mapping/#sbom-lifecycle-profile) for CycloneDX 1.6, SPDX 2.3 and SPDX 3.0.1. In an `enrich` vector, the input is a document, an inline rule set and the clock timestamp. The expected answer is the complete enriched document. A `read` vector supplies an enriched document and expects an array of rule IDs, evidence URLs and optional replacements. The source checkout and the released conformance archive carry these optional vectors and their JavaScript adapter.
+
+```sh
+ebb conformance consumer --profiles sbom-lifecycle --vectors conformance/vectors/sbom.json -- node conformance/adapters/sbom-js.mjs
+```

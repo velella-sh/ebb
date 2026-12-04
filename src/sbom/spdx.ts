@@ -1,4 +1,5 @@
 import {
+  type Evidence,
   type JsonRecord,
   type SbomSummary,
   evidenceComment,
@@ -9,6 +10,7 @@ import {
   previousValue,
   records,
 } from "./model.js";
+import { annotateSpdx2, spdx3Annotations } from "./spdx-annotations.js";
 
 const spdx2ReferenceType = "LocationRef-ebb-lifecycle";
 const supportLevel = "endOfSupport";
@@ -17,7 +19,7 @@ function jsonLdRecords(value: unknown, key: string): JsonRecord[] {
   return isRecord(value) ? [value] : records(value, key);
 }
 
-function enrichPackage(pkg: JsonRecord, summary: SbomSummary, spdx3: boolean): void {
+function enrichPackage(pkg: JsonRecord, summary: SbomSummary, spdx3: boolean): Evidence[] {
   const refKey = spdx3 ? "externalRef" : "externalRefs";
   const refs = spdx3 ? jsonLdRecords(pkg[refKey], refKey) : records(pkg[refKey], refKey);
   const old = refs.filter((ref) => {
@@ -40,7 +42,7 @@ function enrichPackage(pkg: JsonRecord, summary: SbomSummary, spdx3: boolean): v
     purl = identity?.referenceLocator;
   }
   const evidence = evidenceFor(pkg, purl, spdx3 ? pkg.software_packageVersion : pkg.versionInfo, summary);
-  if (!old.length && !evidence.length) return;
+  if (!old.length && !evidence.length) return evidence;
 
   const dateKey = spdx3 ? "validUntilTime" : "validUntilDate";
   const ownedDate = typeof pkg[dateKey] === "string" && old.some((ref) => previousValue(ref, dateKey) === pkg[dateKey]);
@@ -80,13 +82,21 @@ function enrichPackage(pkg: JsonRecord, summary: SbomSummary, spdx3: boolean): v
   if (spdx3 && support !== undefined) pkg.supportLevel = support;
   else if (ownedSupport) delete pkg.supportLevel;
   pkg[refKey] = [...refs.filter((ref) => !old.includes(ref)), ...added];
+  return evidence;
 }
 
-export function enrichSpdx(document: JsonRecord, summary: SbomSummary, spdx3: boolean): void {
-  const packages = spdx3
-    ? records(document["@graph"], "@graph").filter((node) =>
-        Array.isArray(node.type) ? node.type.includes("software_Package") : node.type === "software_Package",
-      )
-    : records(document.packages, "packages");
-  for (const pkg of packages) enrichPackage(pkg, summary, spdx3);
+export function enrichSpdx(document: JsonRecord, summary: SbomSummary, timestamp: string, spdx3Version?: string): void {
+  if (spdx3Version === undefined) {
+    for (const pkg of records(document.packages, "packages"))
+      annotateSpdx2(pkg, enrichPackage(pkg, summary, false), timestamp);
+    return;
+  }
+  const graph = records(document["@graph"], "@graph");
+  const annotations = spdx3Annotations(document, graph, spdx3Version, timestamp);
+  for (const node of graph) {
+    if (Array.isArray(node.type) ? node.type.includes("software_Package") : node.type === "software_Package") {
+      annotations.add(node, enrichPackage(node, summary, true));
+    }
+  }
+  annotations.finish();
 }

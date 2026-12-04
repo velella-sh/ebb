@@ -46,7 +46,7 @@ The Lifecycle Format has no version number. Producers and consumers MUST NOT ide
 | [Predictions](https://velella.sh/ebb/spec/predictions/) | Optional profile |
 | [Component data profiles](https://velella.sh/ebb/spec/component-data/) | Optional runtime support, upgrade evidence and image variant profiles |
 | [Maintainer declarations](https://velella.sh/ebb/spec/declaration/) | Optional profile for JSON, npm and Python declarations |
-| [Interchange mappings](https://velella.sh/ebb/spec/mapping/) | Informative projections across four target formats |
+| [Interchange mappings](https://velella.sh/ebb/spec/mapping/) | Informative projections and the optional SBOM lifecycle profile |
 
 See the [changelog](https://velella.sh/ebb/spec/changelog/) and [declaration publication issue](https://github.com/velella-sh/ebb/issues/959).
 

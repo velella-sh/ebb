@@ -7,6 +7,10 @@ permalink: /spec/changelog/
 
 The Lifecycle Format has no version numbers. Each entry records a change by its UTC date.
 
+## 2026-12-04 · SBOM lifecycle profile
+
+The [SBOM lifecycle profile](https://velella.sh/ebb/spec/mapping/#sbom-lifecycle-profile) defines how enriched CycloneDX and SPDX documents carry matched rule IDs, source URLs and replacement guidance. It retains the existing standard milestone dates and adds portable producer and consumer examples.
+
 ## 2026-12-04
 
 The specification and its schemas moved to unversioned addresses. The specification is at `https://velella.sh/ebb/spec/` and each schema ID has the form `https://velella.sh/ebb/schemas/lifecycle/<name>.schema.json`. [ELF-VERSION-01](https://velella.sh/ebb/spec/versioning/#elf-version-01) and [ELF-VERSION-02](https://velella.sh/ebb/spec/versioning/#elf-version-02) now describe a single living specification with additive changes.

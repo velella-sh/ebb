@@ -1,5 +1,6 @@
 import { check } from "../check.js";
 import { resolveCandidateRules } from "../check-core.js";
+import type { ReplacementItem } from "../domain.js";
 import { PurlError, normalizePurl, parsePurl } from "../purl.js";
 import type { LifecycleEvent } from "../registry.js";
 import { VersError } from "../vers.js";
@@ -16,10 +17,15 @@ export const ruleUrlPrefix = "https://velella.sh/ebb/api/v1/rules/";
 const commentPrefix = "Ebb lifecycle: ";
 const ownershipSeparator = "; Ebb fields: ";
 
+export const profilePrefix = "ebb:lifecycle:";
+
 export interface Evidence {
+  ruleId: string;
   event: LifecycleEvent;
   url: string;
+  evidenceUrls: string[];
   date?: string;
+  replacement?: { text?: string; targets?: ReplacementItem[] };
 }
 
 export function isRecord(value: unknown): value is JsonRecord {
@@ -44,7 +50,7 @@ export function isEbbReference(url: unknown, comment: unknown): boolean {
 export function previousValue(reference: JsonRecord, key: string): string | undefined {
   const comment = reference.comment;
   if (typeof comment !== "string") return undefined;
-  const fields = comment.split(ownershipSeparator)[1];
+  const fields = comment.split(ownershipSeparator)[1]?.split(";")[0];
   const prefix = `${key}=`;
   return fields
     ?.split(",")
@@ -73,7 +79,21 @@ export function evidenceFor(component: JsonRecord, purl: unknown, version: unkno
           if (!event) return [];
           const date = match.confidence === "confirmed" && match.datePrecision !== "month" ? match.date : null;
           return [
-            { event, url: `${ruleUrlPrefix}${encodeURIComponent(match.ruleId)}.json`, ...(date ? { date } : {}) },
+            {
+              ruleId: match.ruleId,
+              event,
+              url: `${ruleUrlPrefix}${encodeURIComponent(match.ruleId)}.json`,
+              evidenceUrls: [...new Set(match.sources.map((source) => source.url))],
+              ...(date ? { date } : {}),
+              ...(match.replacement || match.replacements
+                ? {
+                    replacement: {
+                      ...(match.replacement ? { text: match.replacement } : {}),
+                      ...(match.replacements ? { targets: match.replacements } : {}),
+                    },
+                  }
+                : {}),
+            },
           ];
         });
         summary.checked++;

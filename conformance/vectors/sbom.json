@@ -1,0 +1,670 @@
+[
+  {
+    "id": "cyclonedx-produce",
+    "spec": [
+      "ELF-SBOM-01",
+      "ELF-SBOM-02",
+      "ELF-SBOM-03"
+    ],
+    "profiles": [
+      "sbom-lifecycle"
+    ],
+    "format": "cyclonedx",
+    "operation": "enrich",
+    "document": {
+      "bomFormat": "CycloneDX",
+      "specVersion": "1.6",
+      "version": 1,
+      "components": [
+        {
+          "type": "library",
+          "name": "old-example",
+          "purl": "pkg:npm/old-example@1.0.0"
+        }
+      ]
+    },
+    "rules": [
+      {
+        "id": "npm.package.old-example.eol",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/old-example",
+        "vers": "vers:npm/<2.0.0",
+        "event": "end-of-life",
+        "title": "End of support",
+        "summary": "The old example is retired.",
+        "severity": "high",
+        "deadline": "2025-03-01",
+        "confidence": "confirmed",
+        "replacement": "new-example",
+        "replacements": [
+          {
+            "purl": "pkg:npm/new-example",
+            "name": "new-example",
+            "kind": "successor"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Vendor evidence",
+            "url": "https://example.test/announcement",
+            "accessedAt": "2024-12-01"
+          },
+          {
+            "title": "Vendor evidence",
+            "url": "https://example.test/support?lines=1,2",
+            "accessedAt": "2024-12-01"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2024-12-01",
+          "reviewedAt": "2024-12-01",
+          "reviewer": "example",
+          "method": "manual"
+        }
+      }
+    ],
+    "timestamp": "2026-12-04T12:00:00Z",
+    "expected": {
+      "bomFormat": "CycloneDX",
+      "specVersion": "1.6",
+      "version": 1,
+      "components": [
+        {
+          "type": "library",
+          "name": "old-example",
+          "purl": "pkg:npm/old-example@1.0.0",
+          "properties": [
+            {
+              "name": "cdx:lifecycle:milestone:endOfLife",
+              "value": "2025-03-01"
+            },
+            {
+              "name": "ebb:lifecycle:ruleId",
+              "value": "npm.package.old-example.eol"
+            },
+            {
+              "name": "ebb:lifecycle:evidenceUrl",
+              "value": "{\"ruleId\":\"npm.package.old-example.eol\",\"url\":\"https://example.test/announcement\"}"
+            },
+            {
+              "name": "ebb:lifecycle:evidenceUrl",
+              "value": "{\"ruleId\":\"npm.package.old-example.eol\",\"url\":\"https://example.test/support?lines=1,2\"}"
+            },
+            {
+              "name": "ebb:lifecycle:replacement",
+              "value": "{\"ruleId\":\"npm.package.old-example.eol\",\"text\":\"new-example\",\"targets\":[{\"purl\":\"pkg:npm/new-example\",\"name\":\"new-example\",\"kind\":\"successor\"}]}"
+            }
+          ],
+          "externalReferences": [
+            {
+              "type": "evidence",
+              "url": "https://velella.sh/ebb/api/v1/rules/npm.package.old-example.eol.json",
+              "comment": "Ebb lifecycle: end-of-life (2025-03-01); Ebb fields: cdx:lifecycle:milestone:endOfLife=2025-03-01; ebb:lifecycle:properties [{\"name\":\"ebb:lifecycle:ruleId\",\"value\":\"npm.package.old-example.eol\"},{\"name\":\"ebb:lifecycle:evidenceUrl\",\"value\":\"{\\\"ruleId\\\":\\\"npm.package.old-example.eol\\\",\\\"url\\\":\\\"https://example.test/announcement\\\"}\"},{\"name\":\"ebb:lifecycle:evidenceUrl\",\"value\":\"{\\\"ruleId\\\":\\\"npm.package.old-example.eol\\\",\\\"url\\\":\\\"https://example.test/support?lines=1,2\\\"}\"},{\"name\":\"ebb:lifecycle:replacement\",\"value\":\"{\\\"ruleId\\\":\\\"npm.package.old-example.eol\\\",\\\"text\\\":\\\"new-example\\\",\\\"targets\\\":[{\\\"purl\\\":\\\"pkg:npm/new-example\\\",\\\"name\\\":\\\"new-example\\\",\\\"kind\\\":\\\"successor\\\"}]}\"}]"
+            },
+            {
+              "type": "evidence",
+              "url": "https://example.test/announcement",
+              "comment": "Ebb lifecycle source"
+            },
+            {
+              "type": "evidence",
+              "url": "https://example.test/support?lines=1,2",
+              "comment": "Ebb lifecycle source"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "cyclonedx-consume",
+    "spec": [
+      "ELF-SBOM-01",
+      "ELF-SBOM-02",
+      "ELF-SBOM-03"
+    ],
+    "profiles": [
+      "sbom-lifecycle"
+    ],
+    "format": "cyclonedx",
+    "operation": "read",
+    "document": {
+      "bomFormat": "CycloneDX",
+      "specVersion": "1.6",
+      "version": 1,
+      "components": [
+        {
+          "type": "library",
+          "name": "old-example",
+          "purl": "pkg:npm/old-example@1.0.0",
+          "properties": [
+            {
+              "name": "cdx:lifecycle:milestone:endOfLife",
+              "value": "2025-03-01"
+            },
+            {
+              "name": "ebb:lifecycle:ruleId",
+              "value": "npm.package.old-example.eol"
+            },
+            {
+              "name": "ebb:lifecycle:evidenceUrl",
+              "value": "{\"ruleId\":\"npm.package.old-example.eol\",\"url\":\"https://example.test/announcement\"}"
+            },
+            {
+              "name": "ebb:lifecycle:evidenceUrl",
+              "value": "{\"ruleId\":\"npm.package.old-example.eol\",\"url\":\"https://example.test/support?lines=1,2\"}"
+            },
+            {
+              "name": "ebb:lifecycle:replacement",
+              "value": "{\"ruleId\":\"npm.package.old-example.eol\",\"text\":\"new-example\",\"targets\":[{\"purl\":\"pkg:npm/new-example\",\"name\":\"new-example\",\"kind\":\"successor\"}]}"
+            }
+          ],
+          "externalReferences": [
+            {
+              "type": "evidence",
+              "url": "https://velella.sh/ebb/api/v1/rules/npm.package.old-example.eol.json",
+              "comment": "Ebb lifecycle: end-of-life (2025-03-01); Ebb fields: cdx:lifecycle:milestone:endOfLife=2025-03-01; ebb:lifecycle:properties [{\"name\":\"ebb:lifecycle:ruleId\",\"value\":\"npm.package.old-example.eol\"},{\"name\":\"ebb:lifecycle:evidenceUrl\",\"value\":\"{\\\"ruleId\\\":\\\"npm.package.old-example.eol\\\",\\\"url\\\":\\\"https://example.test/announcement\\\"}\"},{\"name\":\"ebb:lifecycle:evidenceUrl\",\"value\":\"{\\\"ruleId\\\":\\\"npm.package.old-example.eol\\\",\\\"url\\\":\\\"https://example.test/support?lines=1,2\\\"}\"},{\"name\":\"ebb:lifecycle:replacement\",\"value\":\"{\\\"ruleId\\\":\\\"npm.package.old-example.eol\\\",\\\"text\\\":\\\"new-example\\\",\\\"targets\\\":[{\\\"purl\\\":\\\"pkg:npm/new-example\\\",\\\"name\\\":\\\"new-example\\\",\\\"kind\\\":\\\"successor\\\"}]}\"}]"
+            },
+            {
+              "type": "evidence",
+              "url": "https://example.test/announcement",
+              "comment": "Ebb lifecycle source"
+            },
+            {
+              "type": "evidence",
+              "url": "https://example.test/support?lines=1,2",
+              "comment": "Ebb lifecycle source"
+            }
+          ]
+        }
+      ]
+    },
+    "expected": [
+      {
+        "ruleId": "npm.package.old-example.eol",
+        "evidenceUrls": [
+          "https://example.test/announcement",
+          "https://example.test/support?lines=1,2"
+        ],
+        "replacement": {
+          "text": "new-example",
+          "targets": [
+            {
+              "purl": "pkg:npm/new-example",
+              "name": "new-example",
+              "kind": "successor"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "spdx-2-produce",
+    "spec": [
+      "ELF-SBOM-01",
+      "ELF-SBOM-02",
+      "ELF-SBOM-04"
+    ],
+    "profiles": [
+      "sbom-lifecycle"
+    ],
+    "format": "spdx-2",
+    "operation": "enrich",
+    "document": {
+      "spdxVersion": "SPDX-2.3",
+      "SPDXID": "SPDXRef-DOCUMENT",
+      "name": "fixture",
+      "dataLicense": "CC0-1.0",
+      "documentNamespace": "https://example.test/spdx",
+      "creationInfo": {
+        "created": "2026-12-04T12:00:00Z",
+        "creators": [
+          "Tool: fixture-1"
+        ]
+      },
+      "packages": [
+        {
+          "SPDXID": "SPDXRef-example",
+          "name": "old-example",
+          "downloadLocation": "NOASSERTION",
+          "versionInfo": "1.0.0",
+          "externalRefs": [
+            {
+              "referenceCategory": "PACKAGE-MANAGER",
+              "referenceType": "purl",
+              "referenceLocator": "pkg:npm/old-example@1.0.0"
+            }
+          ]
+        }
+      ]
+    },
+    "rules": [
+      {
+        "id": "npm.package.old-example.eol",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/old-example",
+        "vers": "vers:npm/<2.0.0",
+        "event": "end-of-life",
+        "title": "End of support",
+        "summary": "The old example is retired.",
+        "severity": "high",
+        "deadline": "2025-03-01",
+        "confidence": "confirmed",
+        "replacement": "new-example",
+        "replacements": [
+          {
+            "purl": "pkg:npm/new-example",
+            "name": "new-example",
+            "kind": "successor"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Vendor evidence",
+            "url": "https://example.test/announcement",
+            "accessedAt": "2024-12-01"
+          },
+          {
+            "title": "Vendor evidence",
+            "url": "https://example.test/support?lines=1,2",
+            "accessedAt": "2024-12-01"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2024-12-01",
+          "reviewedAt": "2024-12-01",
+          "reviewer": "example",
+          "method": "manual"
+        }
+      }
+    ],
+    "timestamp": "2026-12-04T12:00:00Z",
+    "expected": {
+      "spdxVersion": "SPDX-2.3",
+      "SPDXID": "SPDXRef-DOCUMENT",
+      "name": "fixture",
+      "dataLicense": "CC0-1.0",
+      "documentNamespace": "https://example.test/spdx",
+      "creationInfo": {
+        "created": "2026-12-04T12:00:00Z",
+        "creators": [
+          "Tool: fixture-1"
+        ]
+      },
+      "packages": [
+        {
+          "SPDXID": "SPDXRef-example",
+          "name": "old-example",
+          "downloadLocation": "NOASSERTION",
+          "versionInfo": "1.0.0",
+          "externalRefs": [
+            {
+              "referenceCategory": "PACKAGE-MANAGER",
+              "referenceType": "purl",
+              "referenceLocator": "pkg:npm/old-example@1.0.0"
+            },
+            {
+              "referenceCategory": "OTHER",
+              "referenceType": "LocationRef-ebb-lifecycle",
+              "referenceLocator": "https://velella.sh/ebb/api/v1/rules/npm.package.old-example.eol.json",
+              "comment": "Ebb lifecycle: end-of-life (2025-03-01); Ebb fields: validUntilDate=2025-03-01T00:00:00Z"
+            }
+          ],
+          "validUntilDate": "2025-03-01T00:00:00Z",
+          "annotations": [
+            {
+              "annotationType": "OTHER",
+              "annotator": "Organization: Ebb",
+              "annotationDate": "2026-12-04T12:00:00Z",
+              "comment": "{\"profile\":\"ebb:lifecycle:\",\"ruleId\":\"npm.package.old-example.eol\",\"event\":\"end-of-life\",\"ruleUrl\":\"https://velella.sh/ebb/api/v1/rules/npm.package.old-example.eol.json\",\"evidenceUrls\":[\"https://example.test/announcement\",\"https://example.test/support?lines=1,2\"],\"date\":\"2025-03-01\",\"replacement\":{\"text\":\"new-example\",\"targets\":[{\"purl\":\"pkg:npm/new-example\",\"name\":\"new-example\",\"kind\":\"successor\"}]}}"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "spdx-2-consume",
+    "spec": [
+      "ELF-SBOM-01",
+      "ELF-SBOM-02",
+      "ELF-SBOM-04"
+    ],
+    "profiles": [
+      "sbom-lifecycle"
+    ],
+    "format": "spdx-2",
+    "operation": "read",
+    "document": {
+      "spdxVersion": "SPDX-2.3",
+      "SPDXID": "SPDXRef-DOCUMENT",
+      "name": "fixture",
+      "dataLicense": "CC0-1.0",
+      "documentNamespace": "https://example.test/spdx",
+      "creationInfo": {
+        "created": "2026-12-04T12:00:00Z",
+        "creators": [
+          "Tool: fixture-1"
+        ]
+      },
+      "packages": [
+        {
+          "SPDXID": "SPDXRef-example",
+          "name": "old-example",
+          "downloadLocation": "NOASSERTION",
+          "versionInfo": "1.0.0",
+          "externalRefs": [
+            {
+              "referenceCategory": "PACKAGE-MANAGER",
+              "referenceType": "purl",
+              "referenceLocator": "pkg:npm/old-example@1.0.0"
+            },
+            {
+              "referenceCategory": "OTHER",
+              "referenceType": "LocationRef-ebb-lifecycle",
+              "referenceLocator": "https://velella.sh/ebb/api/v1/rules/npm.package.old-example.eol.json",
+              "comment": "Ebb lifecycle: end-of-life (2025-03-01); Ebb fields: validUntilDate=2025-03-01T00:00:00Z"
+            }
+          ],
+          "validUntilDate": "2025-03-01T00:00:00Z",
+          "annotations": [
+            {
+              "annotationType": "OTHER",
+              "annotator": "Organization: Ebb",
+              "annotationDate": "2026-12-04T12:00:00Z",
+              "comment": "{\"profile\":\"ebb:lifecycle:\",\"ruleId\":\"npm.package.old-example.eol\",\"event\":\"end-of-life\",\"ruleUrl\":\"https://velella.sh/ebb/api/v1/rules/npm.package.old-example.eol.json\",\"evidenceUrls\":[\"https://example.test/announcement\",\"https://example.test/support?lines=1,2\"],\"date\":\"2025-03-01\",\"replacement\":{\"text\":\"new-example\",\"targets\":[{\"purl\":\"pkg:npm/new-example\",\"name\":\"new-example\",\"kind\":\"successor\"}]}}"
+            }
+          ]
+        }
+      ]
+    },
+    "expected": [
+      {
+        "ruleId": "npm.package.old-example.eol",
+        "evidenceUrls": [
+          "https://example.test/announcement",
+          "https://example.test/support?lines=1,2"
+        ],
+        "replacement": {
+          "text": "new-example",
+          "targets": [
+            {
+              "purl": "pkg:npm/new-example",
+              "name": "new-example",
+              "kind": "successor"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "spdx-3-produce",
+    "spec": [
+      "ELF-SBOM-01",
+      "ELF-SBOM-02",
+      "ELF-SBOM-05"
+    ],
+    "profiles": [
+      "sbom-lifecycle"
+    ],
+    "format": "spdx-3",
+    "operation": "enrich",
+    "document": {
+      "@context": "https://spdx.org/rdf/3.0.1/spdx-context.jsonld",
+      "@graph": [
+        {
+          "type": "software_Package",
+          "spdxId": "https://example.test/package",
+          "name": "old-example",
+          "software_packageUrl": "pkg:npm/old-example@1.0.0",
+          "creationInfo": {
+            "type": "CreationInfo",
+            "specVersion": "3.0.1",
+            "createdBy": [
+              "https://example.test/author"
+            ],
+            "created": "2026-12-04T12:00:00Z"
+          }
+        },
+        {
+          "type": "Organization",
+          "spdxId": "https://example.test/author",
+          "name": "Fixture",
+          "creationInfo": {
+            "type": "CreationInfo",
+            "specVersion": "3.0.1",
+            "createdBy": [
+              "https://example.test/author"
+            ],
+            "created": "2026-12-04T12:00:00Z"
+          }
+        }
+      ]
+    },
+    "rules": [
+      {
+        "id": "npm.package.old-example.eol",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/old-example",
+        "vers": "vers:npm/<2.0.0",
+        "event": "end-of-life",
+        "title": "End of support",
+        "summary": "The old example is retired.",
+        "severity": "high",
+        "deadline": "2025-03-01",
+        "confidence": "confirmed",
+        "replacement": "new-example",
+        "replacements": [
+          {
+            "purl": "pkg:npm/new-example",
+            "name": "new-example",
+            "kind": "successor"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Vendor evidence",
+            "url": "https://example.test/announcement",
+            "accessedAt": "2024-12-01"
+          },
+          {
+            "title": "Vendor evidence",
+            "url": "https://example.test/support?lines=1,2",
+            "accessedAt": "2024-12-01"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2024-12-01",
+          "reviewedAt": "2024-12-01",
+          "reviewer": "example",
+          "method": "manual"
+        }
+      }
+    ],
+    "timestamp": "2026-12-04T12:00:00Z",
+    "expected": {
+      "@context": "https://spdx.org/rdf/3.0.1/spdx-context.jsonld",
+      "@graph": [
+        {
+          "type": "software_Package",
+          "spdxId": "https://example.test/package",
+          "name": "old-example",
+          "software_packageUrl": "pkg:npm/old-example@1.0.0",
+          "creationInfo": {
+            "type": "CreationInfo",
+            "specVersion": "3.0.1",
+            "createdBy": [
+              "https://example.test/author"
+            ],
+            "created": "2026-12-04T12:00:00Z"
+          },
+          "validUntilTime": "2025-03-01T00:00:00Z",
+          "supportLevel": [
+            "endOfSupport"
+          ],
+          "externalRef": [
+            {
+              "type": "ExternalRef",
+              "externalRefType": "eolNotice",
+              "locator": [
+                "https://velella.sh/ebb/api/v1/rules/npm.package.old-example.eol.json"
+              ],
+              "comment": "Ebb lifecycle: end-of-life (2025-03-01); Ebb fields: validUntilTime=2025-03-01T00:00:00Z,supportLevel=endOfSupport"
+            }
+          ]
+        },
+        {
+          "type": "Organization",
+          "spdxId": "https://example.test/author",
+          "name": "Fixture",
+          "creationInfo": {
+            "type": "CreationInfo",
+            "specVersion": "3.0.1",
+            "createdBy": [
+              "https://example.test/author"
+            ],
+            "created": "2026-12-04T12:00:00Z"
+          }
+        },
+        {
+          "type": "SoftwareAgent",
+          "spdxId": "urn:ebb:lifecycle:annotator",
+          "name": "Ebb",
+          "creationInfo": {
+            "type": "CreationInfo",
+            "specVersion": "3.0.1",
+            "createdBy": [
+              "urn:ebb:lifecycle:annotator"
+            ],
+            "created": "2026-12-04T12:00:00Z"
+          }
+        },
+        {
+          "type": "Annotation",
+          "spdxId": "urn:ebb:lifecycle:annotation:https%3A%2F%2Fexample.test%2Fpackage:npm.package.old-example.eol",
+          "annotationType": "other",
+          "contentType": "application/json",
+          "subject": "https://example.test/package",
+          "statement": "{\"profile\":\"ebb:lifecycle:\",\"ruleId\":\"npm.package.old-example.eol\",\"event\":\"end-of-life\",\"ruleUrl\":\"https://velella.sh/ebb/api/v1/rules/npm.package.old-example.eol.json\",\"evidenceUrls\":[\"https://example.test/announcement\",\"https://example.test/support?lines=1,2\"],\"date\":\"2025-03-01\",\"replacement\":{\"text\":\"new-example\",\"targets\":[{\"purl\":\"pkg:npm/new-example\",\"name\":\"new-example\",\"kind\":\"successor\"}]}}",
+          "creationInfo": {
+            "type": "CreationInfo",
+            "specVersion": "3.0.1",
+            "createdBy": [
+              "urn:ebb:lifecycle:annotator"
+            ],
+            "created": "2026-12-04T12:00:00Z"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "spdx-3-consume",
+    "spec": [
+      "ELF-SBOM-01",
+      "ELF-SBOM-02",
+      "ELF-SBOM-05"
+    ],
+    "profiles": [
+      "sbom-lifecycle"
+    ],
+    "format": "spdx-3",
+    "operation": "read",
+    "document": {
+      "@context": "https://spdx.org/rdf/3.0.1/spdx-context.jsonld",
+      "@graph": [
+        {
+          "type": "software_Package",
+          "spdxId": "https://example.test/package",
+          "name": "old-example",
+          "software_packageUrl": "pkg:npm/old-example@1.0.0",
+          "creationInfo": {
+            "type": "CreationInfo",
+            "specVersion": "3.0.1",
+            "createdBy": [
+              "https://example.test/author"
+            ],
+            "created": "2026-12-04T12:00:00Z"
+          },
+          "validUntilTime": "2025-03-01T00:00:00Z",
+          "supportLevel": [
+            "endOfSupport"
+          ],
+          "externalRef": [
+            {
+              "type": "ExternalRef",
+              "externalRefType": "eolNotice",
+              "locator": [
+                "https://velella.sh/ebb/api/v1/rules/npm.package.old-example.eol.json"
+              ],
+              "comment": "Ebb lifecycle: end-of-life (2025-03-01); Ebb fields: validUntilTime=2025-03-01T00:00:00Z,supportLevel=endOfSupport"
+            }
+          ]
+        },
+        {
+          "type": "Organization",
+          "spdxId": "https://example.test/author",
+          "name": "Fixture",
+          "creationInfo": {
+            "type": "CreationInfo",
+            "specVersion": "3.0.1",
+            "createdBy": [
+              "https://example.test/author"
+            ],
+            "created": "2026-12-04T12:00:00Z"
+          }
+        },
+        {
+          "type": "SoftwareAgent",
+          "spdxId": "urn:ebb:lifecycle:annotator",
+          "name": "Ebb",
+          "creationInfo": {
+            "type": "CreationInfo",
+            "specVersion": "3.0.1",
+            "createdBy": [
+              "urn:ebb:lifecycle:annotator"
+            ],
+            "created": "2026-12-04T12:00:00Z"
+          }
+        },
+        {
+          "type": "Annotation",
+          "spdxId": "urn:ebb:lifecycle:annotation:https%3A%2F%2Fexample.test%2Fpackage:npm.package.old-example.eol",
+          "annotationType": "other",
+          "contentType": "application/json",
+          "subject": "https://example.test/package",
+          "statement": "{\"profile\":\"ebb:lifecycle:\",\"ruleId\":\"npm.package.old-example.eol\",\"event\":\"end-of-life\",\"ruleUrl\":\"https://velella.sh/ebb/api/v1/rules/npm.package.old-example.eol.json\",\"evidenceUrls\":[\"https://example.test/announcement\",\"https://example.test/support?lines=1,2\"],\"date\":\"2025-03-01\",\"replacement\":{\"text\":\"new-example\",\"targets\":[{\"purl\":\"pkg:npm/new-example\",\"name\":\"new-example\",\"kind\":\"successor\"}]}}",
+          "creationInfo": {
+            "type": "CreationInfo",
+            "specVersion": "3.0.1",
+            "createdBy": [
+              "urn:ebb:lifecycle:annotator"
+            ],
+            "created": "2026-12-04T12:00:00Z"
+          }
+        }
+      ]
+    },
+    "expected": [
+      {
+        "ruleId": "npm.package.old-example.eol",
+        "evidenceUrls": [
+          "https://example.test/announcement",
+          "https://example.test/support?lines=1,2"
+        ],
+        "replacement": {
+          "text": "new-example",
+          "targets": [
+            {
+              "purl": "pkg:npm/new-example",
+              "name": "new-example",
+              "kind": "successor"
+            }
+          ]
+        }
+      }
+    ]
+  }
+]
