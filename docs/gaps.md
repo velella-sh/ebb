@@ -9,7 +9,7 @@ Choose a row with a primary source and follow the [add a product guide](https://
 
 <!-- coverage:begin -->
 
-Reference date 2026-11-28 UTC · Signed data 2026.11.11
+Reference date 2026-12-04 UTC · Signed data 2026.11.11
 
 ## Runtime release lines (37)
 
@@ -770,9 +770,15 @@ Reference date 2026-11-28 UTC · Signed data 2026.11.11
 | pkg&#58;generic/google-kubernetes-engine | Text-only guidance (needs-review) — GKE 1.35 or later · Rule `terraform.gke.end-of-support-1.33` | [Source](https://cloud.google.com/kubernetes-engine/versioning) | [New product form](https://github.com/velella-sh/ebb/issues/new?template=new-product.yml) |
 | pkg&#58;generic/terraform | Text-only guidance (needs-review) — The same expression without the surrounding quotes, such as var.name · Rule `terraform.syntax.interpolation-only` | [Source](https://github.com/hashicorp/terraform/releases/tag/v0.12.14) | [New product form](https://github.com/velella-sh/ebb/issues/new?template=new-product.yml) |
 
-## Rules due for review (0)
+## Rules due for review (5)
 
-No gaps were recorded in this category.
+| Component | Reason | Starting evidence | Contribution |
+| --- | --- | --- | --- |
+| pkg&#58;cargo/ansi\_term | Last reviewed 2026-10-17; 48 days old, above the 45-day review window. · Rule `rust.crate.ansi-term.unmaintained` | [Source](https://rustsec.org/advisories/RUSTSEC-2021-0139.html) | [New product form](https://github.com/velella-sh/ebb/issues/new?template=new-product.yml) |
+| pkg&#58;cargo/atty | Last reviewed 2026-10-17; 48 days old, above the 45-day review window. · Rule `rust.crate.atty.unmaintained` | [Source](https://rustsec.org/advisories/RUSTSEC-2024-0375.html) | [New product form](https://github.com/velella-sh/ebb/issues/new?template=new-product.yml) |
+| pkg&#58;cargo/failure | Last reviewed 2026-10-17; 48 days old, above the 45-day review window. · Rule `rust.crate.failure.unmaintained` | [Source](https://rustsec.org/advisories/RUSTSEC-2020-0036.html) | [New product form](https://github.com/velella-sh/ebb/issues/new?template=new-product.yml) |
+| pkg&#58;cargo/tempdir | Last reviewed 2026-10-17; 48 days old, above the 45-day review window. · Rule `rust.crate.tempdir.unmaintained` | [Source](https://rustsec.org/advisories/RUSTSEC-2018-0017.html) | [New product form](https://github.com/velella-sh/ebb/issues/new?template=new-product.yml) |
+| pkg&#58;generic/rust | Last reviewed 2026-10-17; 48 days old, above the 45-day review window. · Rule `rust.toolchain.end-of-support-1.98-and-older` | [Source](https://www.rust-lang.org/policies/security) | [New product form](https://github.com/velella-sh/ebb/issues/new?template=new-product.yml) |
 
 ## Unreachable evidence (0)
 
