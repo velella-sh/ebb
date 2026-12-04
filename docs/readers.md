@@ -11,15 +11,13 @@ Install `@velella/ebb` and use the library or CLI to check components. [JavaScri
 
 ## Go
 
-The Go module lives in [velella-sh/ebb-go](https://github.com/velella-sh/ebb-go) and uses Go 1.26 or later. Install the pinned version in your application's module.
+Add the `github.com/velella-sh/ebb-go` module to your Go 1.26 or later module.
 
 ```sh
 go get github.com/velella-sh/ebb-go@v0.1.1
 ```
 
-The earlier path `github.com/velella-sh/ebb/readers/go` is deprecated. Import `github.com/velella-sh/ebb-go` as `ebb`. Read a local registry with `ebb.LoadRegistry` and pass it to `ebb.NewChecker` using `ebb.WithRegistry`. Reuse the checker across components with `checker.Check(purl, version)`. The checker also accepts verified bundles and supports the SemVer, npm, Go and PEP 440 VERS schemes. [Go module documentation](https://github.com/velella-sh/ebb-go#readme)
-
-The CycloneDX example reads an SBOM and reports affected components with their lifecycle events and evidence. [SBOM scanner example](https://github.com/velella-sh/ebb-go/tree/main/examples/sbom)
+The earlier path `github.com/velella-sh/ebb/readers/go` is deprecated. Import `github.com/velella-sh/ebb-go` as `ebb`. Read a local registry with `ebb.LoadRegistry` and pass it to `ebb.NewChecker` using `ebb.WithRegistry`. Reuse the checker across components with `checker.Check(purl, version)`. The module passes 23 shared matching, event, prediction and alias vectors and skips the Maven version vector. [Ebb for Go](https://velella.sh/ebb/go/) covers installation, an example and conformance.
 
 ## Python
 
