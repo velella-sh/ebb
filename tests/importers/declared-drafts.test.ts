@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 import { REGISTRY_V2_SCHEMA_VERSION, type RegistryV2Rule } from "../../src/registry.js";
 import { declaredImporter } from "../../tools/importers/declared-drafts.js";
@@ -23,6 +24,12 @@ const registry = (rules: RegistryV2Rule[]) => ({
   schemaVersion: REGISTRY_V2_SCHEMA_VERSION,
   ecosystem: "declared",
   rules,
+});
+
+test("the workflow creates declaration review pull requests as GitHub drafts", async () => {
+  const workflow = await readFile(".github/workflows/declared-importer.yml", "utf8");
+  assert.match(workflow, /^\s*gh pr create --draft --head "\$branch" .* --body-file body\.md$/mu);
+  assert.match(workflow, /^\s*gh pr edit "\$open_pr" --title "\$title" --body-file body\.md$/mu);
 });
 
 test("drafts the milestone and index entry from a commit-pinned source with pending upstream review", async () => {

@@ -33,7 +33,7 @@ For npm, the published package metadata must identify the GitHub repository and 
 1. **Discovery.** The importer reads the declaration at the commit for the latest published package release. It checks the standalone file and the applicable manifest when both exist.
 2. **Validation.** Ebb checks the component identity, dates, and version ranges. Conflicting forms or invalid declarations do not produce new rules. A declaration with only a CLE link is recorded in the draft notes.
 3. **Review.** Dated milestones can produce draft rules with the declaration file as evidence. If a candidate rule overlaps reviewed vendor evidence, the importer holds it for a maintainer to review. A maintainer decides which changes to merge.
-4. **Release.** Approved rules become available in a later [signed data release](https://velella.sh/ebb/data/). A submission alone does not set a publication date. The weekly workflow opens a pull request for draft changes when the crawler is enabled.
+4. **Release.** Approved rules become available in a later [signed data release](https://velella.sh/ebb/data/). A submission alone does not set a publication date. When enabled, the weekly crawler opens a draft pull request for changes that need review.
 
 ## Reviewed projects
 

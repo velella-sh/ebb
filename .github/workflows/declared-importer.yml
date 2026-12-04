@@ -83,5 +83,5 @@ jobs:
           if [ -n "$open_pr" ]; then
             gh pr edit "$open_pr" --title "$title" --body-file body.md
           else
-            gh pr create --head "$branch" --base "$DEFAULT_BRANCH" --title "$title" --body-file body.md
+            gh pr create --draft --head "$branch" --base "$DEFAULT_BRANCH" --title "$title" --body-file body.md
           fi
