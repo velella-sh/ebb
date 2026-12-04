@@ -414,12 +414,30 @@ test("the release needs the signed log of the latest stable data release", {
     [ "$SCENARIO" != 'invalid-signature' ] || return 1
     touch log-verified
   }
+  git() {
+    [ -f log-verified ] || return 1
+    case "$*" in
+      'fetch --no-tags --depth=1 origin refs/tags/data-v2026.11.11')
+        [ "$SCENARIO" != 'missing-release-tag' ] ;;
+      'ls-tree FETCH_HEAD -- registry/declared.json')
+        if [ "$SCENARIO" = 'prior-index' ]; then echo registry/declared.json; fi ;;
+      'show FETCH_HEAD:registry/declared.json')
+        cat fixture-index.json ;;
+      *) return 1 ;;
+    esac
+  }
   node() {
-    [ "$*" = 'dist/tools/data-release-needed.js previous-log.jsonl' ] || return 1
     if [ "$SCENARIO" = 'bootstrap' ]; then
+      [ "$*" = 'dist/tools/data-release-needed.js previous-log.jsonl' ] || return 1
       [ -f previous-log.jsonl ] && [ ! -s previous-log.jsonl ] || return 1
     else
+      [ "$*" = 'dist/tools/data-release-needed.js previous-log.jsonl --previous-declaration-index previous-declared.json' ] || return 1
       [ -f log-verified ] && cmp fixture-log.jsonl previous-log.jsonl || return 1
+      if [ "$SCENARIO" = 'prior-index' ]; then
+        cmp fixture-index.json previous-declared.json || return 1
+      else
+        jq -e '.schemaVersion == "ebb.declared.v1" and .entries == []' previous-declared.json >/dev/null || return 1
+      fi
     fi
     echo changed
   }
@@ -427,16 +445,20 @@ test("the release needs the signed log of the latest stable data release", {
   for (const [scenario, eligible, version] of [
     ["bootstrap", true, "2026.11.11"],
     ["valid", true, "2026.11.11"],
+    ["prior-index", true, "2026.11.11"],
     ["lookup-failure", false, "2026.11.11"],
     ["download-failure", false, "2026.11.11"],
     ["invalid-signature", false, "2026.11.11"],
     ["wrong-version", false, "2026.11.10"],
+    ["missing-release-tag", false, "2026.11.11"],
   ] as const) {
     await rm(join(cwd, "log-verified"), { force: true });
     await rm(join(cwd, "previous-log.jsonl"), { force: true });
     await writeFile(join(cwd, "fixture-log.jsonl"), appendReleaseLog("", logEntry(version)));
+    await writeFile(join(cwd, "fixture-index.json"), '{"schemaVersion":"ebb.declared.v1","entries":[]}\n');
     await writeFile(join(cwd, "output.txt"), "");
     const result = runStep(cwd, script, {
+      GITHUB_EVENT_NAME: "schedule",
       GITHUB_REF_NAME: "data-v2026.11.12",
       OIDC_ISSUER: "issuer",
       IDENTITY_PATTERN: "expected-signer",
@@ -445,7 +467,9 @@ test("the release needs the signed log of the latest stable data release", {
     const output = await readFile(join(cwd, "output.txt"), "utf8");
     assert.equal(result.status, eligible ? 0 : 1, `${scenario}: ${result.stderr}`);
     assert.equal(output.includes("needed=changed"), eligible, scenario);
-    if (!eligible) await assert.rejects(readFile(join(cwd, "previous-log.jsonl"), "utf8"), { code: "ENOENT" });
+    if (!eligible && scenario !== "missing-release-tag") {
+      await assert.rejects(readFile(join(cwd, "previous-log.jsonl"), "utf8"), { code: "ENOENT" });
+    }
   }
 });
 

@@ -116,7 +116,19 @@ jobs:
           else
             : > previous-log.jsonl
           fi
-          STATUS=$(node dist/tools/data-release-needed.js previous-log.jsonl)
+          if [ "${GITHUB_EVENT_NAME:-}" = "schedule" ] && [ -n "$PREVIOUS_TAG" ]; then
+            # Pages reads the reviewed index from the release's source tree, outside the data bundle.
+            git fetch --no-tags --depth=1 origin "refs/tags/${PREVIOUS_TAG}"
+            PREVIOUS_DECLARATION_ENTRY=$(git ls-tree FETCH_HEAD -- registry/declared.json)
+            if [ -n "$PREVIOUS_DECLARATION_ENTRY" ]; then
+              git show FETCH_HEAD:registry/declared.json > previous-declared.json
+            else
+              printf '%s\n' '{"schemaVersion":"ebb.declared.v1","entries":[]}' > previous-declared.json
+            fi
+            STATUS=$(node dist/tools/data-release-needed.js previous-log.jsonl --previous-declaration-index previous-declared.json)
+          else
+            STATUS=$(node dist/tools/data-release-needed.js previous-log.jsonl)
+          fi
           echo "needed=${STATUS}" >> "$GITHUB_OUTPUT"
           if [ "${STATUS}" = "unchanged" ]; then
             echo "Data is unchanged since last release."

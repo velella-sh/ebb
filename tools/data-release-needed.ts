@@ -1,9 +1,8 @@
-// Detects whether the registry data has changed since the last release in the release log.
+// Detects changes to the rules and reviewed declaration directory since the last data release.
 //
-//   node dist/tools/data-release-needed.js [logPath] [--root <root>]
+//   node dist/tools/data-release-needed.js [logPath] [--root <root>] [--previous-declaration-index <path>]
 //
 // Prints "changed" or "unchanged" and exits 0 either way.
-// Compares the bundle content digest, ignoring commit count or files outside the data bundle.
 
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
@@ -11,14 +10,28 @@ import { pathToFileURL } from "node:url";
 
 import { buildDataBundle } from "../src/data-bundle.js";
 import { verifyReleaseLog } from "../src/data-release-log.js";
+import { readDeclarationIndex } from "./importers/declared-index.js";
 
 function option(argv: string[], name: string): string | undefined {
   const index = argv.indexOf(name);
   return index >= 0 ? argv[index + 1] : undefined;
 }
 
+async function reviewedDeclarationSources(root: string, indexPath?: string): Promise<string[]> {
+  const entries = await readDeclarationIndex(root, indexPath);
+  return entries
+    .filter(({ validation }) => validation === "valid")
+    .map(({ component, source }) => JSON.stringify([component, source]))
+    .sort();
+}
+
 export async function isDataReleaseNeeded(
-  options: { logPath?: string | undefined; logText?: string | undefined; root?: string | undefined } = {},
+  options: {
+    logPath?: string | undefined;
+    logText?: string | undefined;
+    root?: string | undefined;
+    previousDeclarationIndex?: string | undefined;
+  } = {},
 ): Promise<"changed" | "unchanged"> {
   let logText = options.logText;
   if (logText === undefined && options.logPath) {
@@ -44,23 +57,31 @@ export async function isDataReleaseNeeded(
   }
 
   const lastEntry = entries.at(-1)!;
+  const root = options.root ?? resolve(".");
 
   // Build the current bundle (content digest is deterministic from registry content)
   const currentBundle = await buildDataBundle({
-    root: options.root ?? resolve("."),
+    root,
     createdAt: "2026-01-01T00:00:00Z",
     minimumEbbVersion: "0.1.0",
   });
 
-  if (currentBundle.manifest.contentDigest === lastEntry.contentDigest) {
-    return "unchanged";
+  if (options.previousDeclarationIndex) {
+    const [previous, current] = await Promise.all([
+      reviewedDeclarationSources(root, options.previousDeclarationIndex),
+      reviewedDeclarationSources(root),
+    ]);
+    if (previous.length !== current.length || previous.some((entry, index) => entry !== current[index])) {
+      return "changed";
+    }
   }
 
-  return "changed";
+  return currentBundle.manifest.contentDigest === lastEntry.contentDigest ? "unchanged" : "changed";
 }
 
 export async function main(argv: string[]): Promise<void> {
   const root = option(argv, "--root");
+  const previousDeclarationIndex = option(argv, "--previous-declaration-index");
   let logPath = option(argv, "--log");
   if (!logPath) {
     for (const arg of argv) {
@@ -71,7 +92,7 @@ export async function main(argv: string[]): Promise<void> {
     }
   }
 
-  const result = await isDataReleaseNeeded({ logPath, root });
+  const result = await isDataReleaseNeeded({ logPath, previousDeclarationIndex, root });
   process.stdout.write(`${result}\n`);
 }
 

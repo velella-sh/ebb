@@ -67,6 +67,57 @@ test("data-release-needed: reports changed when registry data was modified", asy
   assert.equal(result, "changed");
 });
 
+test("data-release-needed: releases changes to reviewed directory links even when the rules match", async () => {
+  const indexRoot = join(tempDir, "index-root");
+  await cp(join(root, "registry"), join(indexRoot, "registry"), { recursive: true });
+  await cp(join(root, "schemas"), join(indexRoot, "schemas"), { recursive: true });
+  const bundle = await buildDataBundle({
+    root: indexRoot,
+    createdAt: "2026-10-16T09:30:00Z",
+    minimumEbbVersion: "0.1.0",
+  });
+  const logText = appendReleaseLog("", {
+    version: "2026.10.16",
+    contentDigest: bundle.manifest.contentDigest,
+    bundleSha256: "sha256:" + "0".repeat(64),
+    createdAt: "2026-10-16T09:30:00Z",
+  });
+  const currentPath = join(indexRoot, "registry", "declared.json");
+  const previousDeclarationIndex = join(indexRoot, "prior-declared.json");
+  const writeIndex = (path: string, entries: unknown[]) =>
+    writeFile(path, JSON.stringify({ schemaVersion: "ebb.declared.v1", entries }));
+  const example = {
+    component: "pkg:npm/example",
+    source: `https://raw.githubusercontent.com/o/r/${"1".repeat(40)}/lifecycle.json`,
+    checkedAt: "2026-10-16",
+    form: "lifecycle.json",
+    validation: "valid",
+    nextEnd: null,
+  };
+  const options = { logText, root: indexRoot, previousDeclarationIndex };
+
+  await writeIndex(currentPath, [example]);
+  await writeIndex(previousDeclarationIndex, []);
+  assert.equal(await isDataReleaseNeeded(options), "changed");
+
+  await writeIndex(previousDeclarationIndex, [
+    { ...example, checkedAt: "2026-10-15" },
+    { ...example, component: "pkg:npm/unreviewed", validation: "invalid" },
+  ]);
+  assert.equal(await isDataReleaseNeeded(options), "unchanged");
+
+  await writeIndex(currentPath, [{ ...example, source: example.source.replace("1".repeat(40), "2".repeat(40)) }]);
+  assert.equal(await isDataReleaseNeeded(options), "changed");
+
+  await writeIndex(currentPath, []);
+  assert.equal(await isDataReleaseNeeded(options), "changed");
+
+  await writeIndex(previousDeclarationIndex, [{ ...example, source: "https://example.com/unpinned" }]);
+  await assert.rejects(isDataReleaseNeeded(options), /Invalid declarations index/u);
+  await rm(previousDeclarationIndex);
+  await assert.rejects(isDataReleaseNeeded(options), { code: "ENOENT" });
+});
+
 test("data-release-needed: ignores non-registry files that do not alter the bundle content", async () => {
   const bundle = await buildDataBundle({
     root,
