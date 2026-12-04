@@ -2,6 +2,8 @@
  * Browser and Edge entry point for `@velella/ebb`.
  * Zero Node.js dependencies; works in Chromium, Firefox, WebKit,
  * Cloudflare Workers, Vercel Edge, Deno, and Bun.
+ *
+ * @module
  */
 
 import {

@@ -1,6 +1,8 @@
 /**
  * VERS version range parsing and containment.
  * https://github.com/package-url/vers-spec
+ *
+ * @module
  */
 
 import { required } from "./required.js";

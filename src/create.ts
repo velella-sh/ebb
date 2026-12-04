@@ -1,6 +1,8 @@
 /**
  * `createEbb({ ecosystems })`: factory to create a scoped Ebb instance
  * with rules for specific ecosystems only.
+ *
+ * @module
  */
 
 import {

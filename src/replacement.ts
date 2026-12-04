@@ -1,6 +1,8 @@
 /**
  * `replacementFor(purl, version)`: suggested replacement for a matched component version.
  * Node.js entry point with active data resolver wired.
+ *
+ * @module
  */
 
 import { getActiveDataSync } from "./data-source.js";

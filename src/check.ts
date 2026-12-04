@@ -1,6 +1,8 @@
 /**
  * `check(purlOrName, version, asOf?)`: one answer for a component's lifecycle status.
  * Node.js entry point with active data resolver wired.
+ *
+ * @module
  */
 
 import { getActiveDataSync } from "./data-source.js";

@@ -1,6 +1,8 @@
 /**
  * `checkAll(items, options?)`: batch lifecycle evaluation.
  * Node.js entry point with active data resolver wired.
+ *
+ * @module
  */
 
 import { getActiveDataSync } from "./data-source.js";

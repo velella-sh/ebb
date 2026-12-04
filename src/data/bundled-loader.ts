@@ -1,5 +1,7 @@
 /**
  * Synchronous in-memory bundled data loader for Browser and Edge environments.
+ *
+ * @module
  */
 
 import { BUNDLED_DATA } from "./bundled-data.js";

@@ -1,6 +1,8 @@
 /**
  * `rulesFor(purl)`: every active lifecycle rule registered for a component.
  * Node.js entry point with active data resolver wired.
+ *
+ * @module
  */
 
 import { getActiveDataSync } from "./data-source.js";

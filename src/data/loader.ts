@@ -1,5 +1,7 @@
 /**
  * Isomorphic data loader interface and built-in loaders.
+ *
+ * @module
  */
 
 /**

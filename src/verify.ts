@@ -1,6 +1,8 @@
 /**
  * Artifact and data bundle cryptographic verification for Ebb.
  * Operates with zero runtime dependencies using standard node:crypto.
+ *
+ * @module
  */
 
 export {

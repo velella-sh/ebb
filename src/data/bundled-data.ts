@@ -1,6 +1,8 @@
 /**
  * In-memory index of all bundled ecosystem data.
  * Zero Node dependencies; safe for Browser and Edge runtimes.
+ *
+ * @module
  */
 
 import { data as android } from "./ecosystems/android.js";

@@ -1,5 +1,7 @@
 /**
  * Canonical list of ecosystems bundled with Ebb.
+ *
+ * @module
  */
 
 export const BUNDLED_ECOSYSTEMS = [

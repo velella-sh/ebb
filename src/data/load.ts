@@ -1,6 +1,8 @@
 /**
  * Lazy data loading and preloading for Ebb ecosystems.
  * Supports configurable data loaders for Node, Browser, Edge, and Workers.
+ *
+ * @module
  */
 
 import { BUNDLED_ECOSYSTEMS } from "./ecosystems.js";
