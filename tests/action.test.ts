@@ -276,7 +276,10 @@ describe("GitHub Action summaries", () => {
       2,
     );
     const summary = readFileSync(summaryPath, "utf8");
-    assert.match(summary, /Error reading file.*Verify the input file.*\[Usage\]/u);
+    assert.match(
+      summary,
+      /Reading file.*Check the file path.*\[Error reference\]\(https:\/\/velella\.sh\/ebb\/errors\/#package-file-not-found\).*\[Usage\]/u,
+    );
     const report = JSON.parse(readFileSync(reportPath, "utf8").slice("report=".length));
     assert.equal(report.exitCode, 2);
     assert.equal(report.summaryBytes, Buffer.byteLength(summary));

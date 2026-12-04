@@ -25,7 +25,7 @@ it("prints the three diagnostic parts for seven failures from the installed offl
       ["install", "--offline", "--ignore-scripts", "--no-audit", "--no-fund", tarball],
       { cwd, stdio: "pipe" },
     );
-    const cli = join(cwd, "node_modules", "@velella", "ebb", "dist", "src", "cli.js");
+    const cli = join(cwd, "node_modules", "@velella", "ebb", "dist", "src", "bin.js");
     const run = (args: readonly string[], input?: string) =>
       spawnSync(process.execPath, [cli, "--quiet", ...args], {
         cwd,

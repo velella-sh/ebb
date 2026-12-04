@@ -61,13 +61,28 @@ function writeReport(env, report) {
   if (env.GITHUB_OUTPUT) appendFileSync(env.GITHUB_OUTPUT, `report=${JSON.stringify(report)}\n`, "utf8");
 }
 
-function fail(env, io, cause, remedy, cliMs = 0) {
+function fail(env, io, cause, remedy, cliMs = 0, docs) {
   const details = `${cell(cause)} ${cell(remedy)}`;
-  const summary = `### Ebb Action error\n\n${details} [Usage](${usage})\n`;
+  const reference = docs ? `[Error reference](${docs}) ` : "";
+  const summary = `### Ebb Action error\n\n${details} ${reference}[Usage](${usage})\n`;
   writeSummary(env.GITHUB_STEP_SUMMARY, summary);
   io.stderr.write(`Error: ${details}\n`);
   writeReport(env, { exitCode: 2, components: 0, cliMs, summaryBytes: Buffer.byteLength(summary + "\n") });
   return 2;
+}
+
+function readCliDiagnostic(text) {
+  try {
+    const { message, fix, docs } = JSON.parse(text);
+    if (
+      typeof message === "string" && typeof fix === "string" && typeof docs === "string" &&
+      /^https:\/\/velella\.sh\/ebb\/errors\/#[a-z-]+$/.test(docs)
+    ) {
+      return { message, fix, docs };
+    }
+  } catch {
+    // Older published CLI versions write plain text.
+  }
 }
 
 function cliCommand(ref) {
@@ -212,6 +227,8 @@ export function runAction(env = process.env, io = { stdout: process.stdout, stde
   let outcome;
   try {
     if (result.error || result.status === null || result.status > 1) {
+      const diagnostic = readCliDiagnostic(result.stderr);
+      if (diagnostic) return fail(env, io, diagnostic.message, diagnostic.fix, cliMs, diagnostic.docs);
       throw new Error(result.error?.message || result.stderr?.trim() || "Ebb CLI did not complete.");
     }
     outcome = JSON.parse(result.stdout);
