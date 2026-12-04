@@ -149,3 +149,13 @@ test("three fixture months produce stable history, Wilson rates, month pages, an
   assert.doesNotMatch(rendered.svg, /change from/u);
   assert.match(renderCutoffHistory([first, second])!.svg, /change from 2026-11/u);
 });
+
+test("the legacy report rejects mixing a monthly method with an unversioned recording", () => {
+  const withMethod = {
+    ...run,
+    model: "fixture-monthly",
+    methodId: "ebb-cutoff-monthly-v1",
+    methodSha256: "a".repeat(64),
+  };
+  assert.throws(() => renderRecordedReport(set, [run, withMethod], rawUrl), /different cutoff methods/u);
+});

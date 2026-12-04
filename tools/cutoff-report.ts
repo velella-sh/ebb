@@ -141,6 +141,10 @@ ${reproduction}
 export function renderRecordedReport(set: QuestionSet, runs: RecordedRun[], raw: string) {
   if (!releaseUrl.test(raw)) throw new Error("Supply the Ebb GitHub release URL for the raw recordings.");
   if (runs.length === 0) throw new Error("Supply at least one provider recording.");
+  const first = runs[0]!;
+  if (runs.some((run) => run.methodId !== first.methodId || run.methodSha256 !== first.methodSha256)) {
+    throw new Error("Cannot combine recordings from different cutoff methods.");
+  }
   const models = runs.map((run) => {
     const rows = scoreRecorded(set, run);
     const { model, provider, date, cutoff, cutoffSource, settings } = run;
@@ -314,7 +318,7 @@ export function renderCutoffHistory(history: CutoffMonth[]) {
     });
     return `## ${provider}/${model}\n\n${sections.join("\n\n")}`;
   });
-  const trendSection = `## Monthly trend\n\n${trend}\n`;
+  const trendSection = `## Latest monthly report\n\n[${latest.month}](https://velella.sh/ebb/cutoff-report/${latest.month}/) · ${first.model} · Baseline **${percent(baseline!)}** · With Ebb **${percent(withEbb!)}**\n\n## Monthly trend\n\n${trend}\n`;
   const monthPage =
     `---\ntitle: Cutoff report for ${latest.month}\ndescription: Paired model recommendations against signed Ebb lifecycle data.\nlayout: doc\npermalink: /cutoff-report/${latest.month}/\n---\n\n` +
     `[Comparison card](https://velella.sh/ebb/assets/cutoff/${latest.month}.svg)\n\nReference day ${latest.date} UTC · Method ${latest.method.id}.\n\n${monthSections.join("\n\n")}\n`;
@@ -342,11 +346,11 @@ async function monthlyOutput(inputFile: string, rawUrl: string, out: string) {
       ),
     };
   };
-  if (sha256(await readFile(format.control.questions)) !== (await readMethod()).controlSha256) {
+  const method = await readMethod();
+  if (sha256(await readFile(format.control.questions)) !== method.controlSha256) {
     throw new Error("The control question file must match the frozen release.");
   }
-  const [method, monthly, control, historyFile] = await Promise.all([
-    readMethod(),
+  const [monthly, control, historyFile] = await Promise.all([
     readSet("monthly"),
     readSet("control"),
     readFile("evals/cutoff/history.json", "utf8"),
