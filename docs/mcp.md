@@ -295,7 +295,7 @@ Call to compare two lifecycle data versions, dates, files, or active data and in
 Call before choosing a runtime or a major version. Returns known release lines, the recommended line, and whether coverage is complete.
 
 - **Parameters**:
-  - `purl` *(string, required)*: Package URL or product name (e.g. `node`, `python`, `pkg:generic/nodejs`).
+  - `purl` *(string, required)*: Package URL or product name (e.g. `node`, `python`, `pkg:github/nodejs/node`).
   - `as_of` *(string, optional)*: Reference date `YYYY-MM-DD`. When set, the system clock is not read.
 - **Example call**:
   ```json

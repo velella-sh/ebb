@@ -82,7 +82,7 @@ Scheduled release line with an explicit `asOf` day (`check("node", "22.12.0", "2
 }
 ```
 
-Supported or unknown package with no matching rule (`check("pkg:generic/nodejs", "24.0.0")`):
+Supported or unknown package with no matching rule (`check("pkg:github/nodejs/node", "24.0.0")`):
 
 <!-- example: output result.v1.schema.json -->
 ```json
