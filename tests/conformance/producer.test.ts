@@ -14,6 +14,8 @@ const fixtures = await Promise.all(
         id: string;
         spec: string[];
         rules: RegistryV2["rules"];
+        profiles?: string[];
+        expected: Record<string, unknown>;
       }[],
   ),
 );
@@ -53,6 +55,10 @@ test("all authored vectors validate and cite every matching, event and predictio
     }
   }
   assert.equal(validate([{ id: "missing-fields" }]), false);
+  const { profiles, expected, ...replacement } = fixtures.at(-1)![0]!;
+  assert.equal(validate([{ ...replacement, expected }]), false, "replacement answer needs the profile");
+  const { replacements: _replacements, ...coreAnswer } = expected;
+  assert.equal(validate([{ ...replacement, profiles, expected: coreAnswer }]), false, "profile needs its answer");
 });
 
 test("producer reports invalid documents, unique IDs, HTTPS, matching schemes, real dates and future-event constraints", async () => {

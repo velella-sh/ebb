@@ -86,11 +86,12 @@
             }
           }
         },
-        "if": { "properties": { "expected": { "type": "object", "required": ["replacements"] } } },
-        "then": {
+        "if": {
           "required": ["profiles"],
           "properties": { "profiles": { "type": "array", "contains": { "const": "replacements" } } }
-        }
+        },
+        "then": { "properties": { "expected": { "type": "object", "required": ["replacements"] } } },
+        "else": { "properties": { "expected": { "type": "object", "not": { "required": ["replacements"] } } } }
       },
       { "$ref": "#/$defs/declarationVector" },
       { "$ref": "#/$defs/sbomVector" }
