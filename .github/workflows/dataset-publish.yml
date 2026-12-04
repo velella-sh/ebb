@@ -51,6 +51,11 @@ jobs:
             --certificate-identity-regexp '^https://github\.com/velella-sh/ebb/\.github/workflows/data-release\.yml@refs/(tags/data-v[0-9]{4}\.[0-9]{2}\.[0-9]{2}(\.[0-9]+)?|heads/main)$' \
             DATASET-SHA256SUMS
           sha256sum --check --strict DATASET-SHA256SUMS
+          # Every downloaded snapshot file must be covered by the signed inventory.
+          export LC_ALL=C
+          diff -u \
+            <({ cut -c 67- DATASET-SHA256SUMS; printf '%s\n' DATASET-SHA256SUMS DATASET-SHA256SUMS.sigstore.json; } | sort) \
+            <(find . -maxdepth 1 -type f -print | sed 's@^\./@@' | sort)
           jq --arg version "$VERSION" -e '.dataVersion == $version' dataset-manifest.json
       - name: Mirror a versioned snapshot and update the dataset card
         env:

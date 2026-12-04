@@ -158,6 +158,43 @@ test("data release builds and checks the snapshot before publication and calls t
   assert.match(mirrorWorkflow.jobs.publish?.if ?? "", /github\.event_name == 'workflow_dispatch'.*refs\/heads\/main/);
 });
 
+test("the mirror only accepts files in the signed snapshot inventory", {
+  skip:
+    process.platform === "win32" ||
+    spawnSync("sha256sum", ["--version"]).status !== 0 ||
+    spawnSync("jq", ["--version"]).status !== 0,
+}, async (t) => {
+  const cwd = await stepDirectory(t);
+  const step = mirrorWorkflow.jobs.publish!.steps.find(({ name }) => name === "Verify the published release assets")!;
+  const script = `gh() {
+    case "$2" in
+      view) echo true ;;
+      download)
+        mkdir "$RUNNER_TEMP/dataset"
+        (
+          cd "$RUNNER_TEMP/dataset"
+          printf '{"dataVersion":"%s"}\\n' "$VERSION" > dataset-manifest.json
+          printf 'rule rows\\n' > rules.jsonl
+          sha256sum dataset-manifest.json rules.jsonl > DATASET-SHA256SUMS
+          touch DATASET-SHA256SUMS.sigstore.json
+          if [ "$SCENARIO" = 'extra-file' ]; then touch counts-by-extra.csv; fi
+        ) ;;
+      *) return 1 ;;
+    esac
+  }
+  cosign() { [ "$1" = verify-blob ]; }
+  ${step.run}`;
+  for (const [scenario, expected] of [
+    ["normal", 0],
+    ["extra-file", 1],
+  ] as const) {
+    await rm(join(cwd, "dataset"), { recursive: true, force: true });
+    const result = runStep(cwd, script, { RUNNER_TEMP: cwd, SCENARIO: scenario, VERSION: "2026.12.03" });
+    assert.equal(result.status, expected, `${scenario}: ${result.stderr}`);
+    if (expected !== 0) assert.match(result.stdout, /^\+counts-by-extra\.csv$/mu);
+  }
+});
+
 test("the release log is extended from the previous release, checked, signed, and published with the bundle", () => {
   assert.match(commands, /data-release-log\.js check previous-log\.jsonl/);
   assert.match(commands, /data-release-log\.js append previous-log\.jsonl/);
