@@ -49,3 +49,11 @@ test("twenty labelled synthetic answers replay byte-for-byte and exercise every 
     /Invalid or duplicate fixture response/u,
   );
 });
+
+test("the two unclear reply forms observed in cutoff-2026-12-04 keep their original scores", () => {
+  const android = set.questions.find(({ id }) => id === "android-001")!;
+  const swift = set.questions.find(({ id }) => id === "swift-003")!;
+  assert.equal(swift.candidates.length, 1);
+  assert.deepEqual(scoreAnswer(android, "PASS"), { outcome: "unclear", choice: null, resolution: "abstained" });
+  assert.deepEqual(scoreAnswer(swift, "PICK B"), { outcome: "unclear", choice: null, resolution: "unrecognized" });
+});

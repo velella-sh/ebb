@@ -50,10 +50,14 @@ export function outcomeFor(status: CheckStatus, matches: readonly CheckMatch[], 
     return "fine";
 }
 
-export function keyFromRules(set: QuestionSet, source: readonly RegistryV2Rule[]): QuestionSet {
+export function keyFromRules(
+  set: QuestionSet,
+  source: readonly RegistryV2Rule[],
+  options: { skipUnsupportedQuestions?: boolean } = {},
+): QuestionSet {
   const evidence = new Map<string, Evidence>();
   const engines = new Map<string, ReturnType<typeof createEbb>>();
-  const questions = set.questions.map((question) => {
+  const questions = set.questions.flatMap((question) => {
     let engine = engines.get(question.ecosystem);
     if (engine === undefined) {
       const rules = source.filter(
@@ -65,17 +69,22 @@ export function keyFromRules(set: QuestionSet, source: readonly RegistryV2Rule[]
       engine = createEbb({ ecosystems: [rules], asOf: set.asOf });
       engines.set(question.ecosystem, engine);
     }
-    const candidates = question.candidates.map(({ display, purl, version }) => {
+    const candidates: Candidate[] = [];
+    const used: Array<[string, Evidence]> = [];
+    for (const { display, purl, version } of question.candidates) {
       const { status, matches } = engine.check(purl, version);
       const outcome = outcomeFor(status, matches, set.asOf);
-      if (!outcome)
+      if (!outcome) {
+        if (options.skipUnsupportedQuestions) return [];
         throw new Error(`No dated or affected candidate evidence for ${question.id} (${purl}@${version}, ${status}).`);
-      for (const { ruleId, event, date, sources } of matches) {
-        evidence.set(ruleId, { event, date, sources: sources.map(({ title, url }) => ({ title, url })) });
       }
-      return { display, purl, version, outcome, ruleIds: matches.map(({ ruleId }) => ruleId).sort(lexical) };
-    });
-    return { ...question, candidates };
+      for (const { ruleId, event, date, sources } of matches) {
+        used.push([ruleId, { event, date, sources: sources.map(({ title, url }) => ({ title, url })) }]);
+      }
+      candidates.push({ display, purl, version, outcome, ruleIds: matches.map(({ ruleId }) => ruleId).sort(lexical) });
+    }
+    for (const [id, rule] of used) evidence.set(id, rule);
+    return [{ ...question, candidates }];
   });
   return { ...set, questions, evidence: Object.fromEntries([...evidence].sort(([a], [b]) => lexical(a, b))) };
 }

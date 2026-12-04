@@ -37,3 +37,27 @@ jobs:
           name: cutoff-synthetic-preview
           path: ${{ runner.temp }}/cutoff-preview/
           if-no-files-found: error
+
+  signatures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+      - name: Sign and verify a synthetic asset with the workflow identity
+        env:
+          WORKFLOW_REF: ${{ github.workflow_ref }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/cutoff-signature-preview"
+          cp evals/cutoff/fixtures/synthetic.json "$RUNNER_TEMP/cutoff-signature-preview/cutoff-synthetic.json"
+          bash evals/cutoff/sign-assets.sh sign "$RUNNER_TEMP/cutoff-signature-preview" "https://github.com/${WORKFLOW_REF}"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: cutoff-synthetic-signatures
+          path: ${{ runner.temp }}/cutoff-signature-preview/
+          if-no-files-found: error
