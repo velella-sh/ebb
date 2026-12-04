@@ -100,6 +100,7 @@ const res = check("pkg:npm/request", "2.88.2");
 
 Run directly without installing via `npx`:
 
+<!-- example: exit 1 -->
 :::terminal
 $ npx @velella/ebb check pkg\:npm/request@2.88.2
 ✖ pkg\:npm/request@2.88.2: deprecated
@@ -114,13 +115,13 @@ $ npx @velella/ebb check pkg\:npm/request@2.88.2
 
 ```bash
 # Check with custom output formatting (markdown, json, or text)
-npx @velella/ebb check node 18.20.4 --format markdown
+npx @velella/ebb check node 18.20.4 --format markdown # exit 1
 
 # Batch check a CycloneDX SBOM file
-npx @velella/ebb check-all bom.json --fail-on deprecated
+npx @velella/ebb check-all bom.json --fail-on deprecated # exit 1
 
 # Pipe a list of Package URLs from stdin
-cat purls.txt | npx @velella/ebb check-all
+cat purls.txt | npx @velella/ebb check-all # exit 1
 
 # Discover suggested replacements
 npx @velella/ebb replacement pkg:npm/node-sass 9.0.0
@@ -179,6 +180,7 @@ $ curl -sSL https://velella.sh/ebb/api/v1/upcoming.json | jq .
 
 ### Programmatic TypeScript Client
 
+<!-- example: network fetches records from the public static API -->
 ```ts
 import { fetchComponent } from "@velella/ebb/api";
 

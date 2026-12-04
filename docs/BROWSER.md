@@ -69,6 +69,7 @@ By default, the browser entry point bundles lifecycle data in-memory:
 
 To omit bundled data from the initial client build, configure Ebb to load lifecycle rules on demand over HTTP from the [Ebb Static API](/static-api/):
 
+<!-- example: network loads rules from the static API -->
 ```typescript
 import { check, createFetchLoader, setDataLoader, preload } from "@velella/ebb/browser";
 

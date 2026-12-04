@@ -36,6 +36,7 @@ For a first-supporting query, use exact subject versions and inclusive lower bou
 
 A Django compatibility row with a patch boundary from the project's installation FAQ.
 
+<!-- example: output compat.v1.schema.json#/$defs/row -->
 ```json
 {
   "subject": "pkg:pypi/django",
@@ -54,6 +55,7 @@ A Django compatibility row with a patch boundary from the project's installation
 
 An npm declaration applies only to the listed releases.
 
+<!-- example: output compat.v1.schema.json#/$defs/row -->
 ```json
 {
   "subject": "pkg:npm/%40npmcli/move-file",
@@ -72,6 +74,7 @@ An npm declaration applies only to the listed releases.
 
 Build tools can reuse the format. For example, the Android Gradle Plugin compatibility table documents Gradle 8.7 as the minimum for AGP 8.5.
 
+<!-- example: output compat.v1.schema.json#/$defs/row -->
 ```json
 {
   "subject": "pkg:generic/android/agp",

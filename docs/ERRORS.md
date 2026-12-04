@@ -11,6 +11,7 @@ Every error Ebb throws on purpose is an `EbbError` with a stable `code` field. C
 
 ```ts
 import { check } from "@velella/ebb";
+import { EbbError } from "@velella/ebb/errors";
 
 try {
   const result = await check("pkg:npm/INVALID", "1.0.0");
@@ -34,6 +35,7 @@ try {
 
 ```ts
 import { check } from "@velella/ebb";
+import { EbbError } from "@velella/ebb/errors";
 
 try {
   await check("invalid-purl", "1.0.0");
@@ -56,6 +58,7 @@ try {
 
 ```ts
 import { check } from "@velella/ebb";
+import { EbbError } from "@velella/ebb/errors";
 
 try {
   await check("pkg:npm/express", "not-a-valid-version");
@@ -88,6 +91,7 @@ try {
 
 ```ts
 import { check } from "@velella/ebb";
+import { EbbError } from "@velella/ebb/errors";
 
 try {
   await check("pkg:npm/express", "4.18.2");
@@ -139,7 +143,8 @@ try {
 **Cause:** No registered lifecycle rule with the requested `ruleId` exists, or the rule was observed after the specified `asOf` date.
 
 ```ts
-import { sourcesOf, EbbError } from "@velella/ebb";
+import { sourcesOf } from "@velella/ebb";
+import { EbbError } from "@velella/ebb/errors";
 
 try {
   const sources = sourcesOf("unknown.package.id");

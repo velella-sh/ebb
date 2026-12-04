@@ -49,6 +49,7 @@ Maintainers and contributors can review automated heal pull requests with the fo
 ## Example Heal Reports
 
 ### Example: Relocated Source
+<!-- example: output source-heal.v1.schema.json -->
 ```json
 {
   "schemaVersion": "ebb.source-heal.v1",
@@ -69,6 +70,7 @@ Maintainers and contributors can review automated heal pull requests with the fo
 ```
 
 ### Example: Archived Copy Found
+<!-- example: output source-heal.v1.schema.json -->
 ```json
 {
   "schemaVersion": "ebb.source-heal.v1",
@@ -89,6 +91,7 @@ Maintainers and contributors can review automated heal pull requests with the fo
 ```
 
 ### Example: Rejected Candidate / Unhealed
+<!-- example: output source-heal.v1.schema.json -->
 ```json
 {
   "schemaVersion": "ebb.source-heal.v1",

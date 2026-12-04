@@ -55,6 +55,7 @@ Defined in `src/domain.ts` and used by both `ResultMatch.sources` and `LookupFin
 
 Scheduled release line with an explicit `asOf` day (`check("node", "22.12.0", "2026-04-01")`):
 
+<!-- example: output result.v1.schema.json -->
 ```json
 {
   "schemaVersion": 1,
@@ -83,6 +84,7 @@ Scheduled release line with an explicit `asOf` day (`check("node", "22.12.0", "2
 
 Supported or unknown package with no matching rule (`check("pkg:generic/nodejs", "24.0.0")`):
 
+<!-- example: output result.v1.schema.json -->
 ```json
 {
   "schemaVersion": 1,

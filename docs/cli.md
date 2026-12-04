@@ -13,14 +13,14 @@ Ebb includes an official zero-dependency command-line interface (`ebb`) that let
 
 :::code-tabs{labels='["npx", "bunx", "global"]'}
 ```bash
-npx @velella/ebb check pkg:npm/request@2.88.2
+npx @velella/ebb check pkg:npm/request@2.88.2 # exit 1
 ```
 ```bash
-bunx @velella/ebb check pkg:npm/request@2.88.2
+bunx @velella/ebb check pkg:npm/request@2.88.2 # exit 1
 ```
 ```bash
 npm install -g @velella/ebb
-ebb check pkg:npm/request@2.88.2
+ebb check pkg:npm/request@2.88.2 # exit 1
 ```
 :::
 
@@ -28,6 +28,7 @@ ebb check pkg:npm/request@2.88.2
 
 Ebb produces structured, human-readable terminal output with ANSI colors, source links, replacement guidance, and remaining days for scheduled end-of-life events:
 
+<!-- example: exit 1 -->
 :::terminal
 $ ebb check pkg\:npm/request@2.88.2
 ✖ pkg\:npm/request@2.88.2: deprecated
@@ -77,19 +78,19 @@ Text and Markdown include a canonical lifecycle evidence link when a matching ru
 
 ```bash
 # PURL with embedded version
-ebb check pkg:npm/request@2.88.2
+ebb check pkg:npm/request@2.88.2 # exit 1
 
 # Product name with version argument
-ebb check node 16.0.0
+ebb check node 16.0.0 # exit 1
 
 # Markdown output for PR comments
-ebb check pkg:npm/request@2.88.2 --format markdown
+ebb check pkg:npm/request@2.88.2 --format markdown # exit 1
 
 # With specific evaluation date
 ebb check pkg:docker/library/node@22.0.0 --as-of 2026-04-01
 
 # JSON output
-ebb check pkg:npm/request@2.88.2 --json
+ebb check pkg:npm/request@2.88.2 --json # exit 1
 ```
 
 ### `ebb as-of <date> <purl> [version]`
@@ -108,7 +109,7 @@ Examples:
 ebb as-of 2026-04-01 pkg:npm/request@2.88.2
 
 # Check future status of Node.js 22 with JSON output
-ebb as-of 2027-05-01 node 22.11.0 --json
+ebb as-of 2027-05-01 node 22.11.0 --json # exit 1
 ```
 
 ### `ebb check-all [file...]`
@@ -126,25 +127,25 @@ Options:
 Examples:
 ```bash
 # From a CycloneDX or SPDX SBOM or JSON list
-ebb check-all bom.json
+ebb check-all bom.json # exit 1
 
 # Check several files at once
-ebb check-all bom.json sbom.spdx.json
+ebb check-all bom.json sbom.spdx.json # exit 1
 
 # Output xeol-compatible JSON from a Syft document
 ebb check-all sbom.syft.json --format xeol-json
 
 # Time-travel batch evaluation
-ebb check-all bom.json --as-of 2026-04-01
+ebb check-all bom.json --as-of 2026-04-01 # exit 1
 
 # Markdown summary for CI PR comment
-ebb check-all bom.json --format markdown
+ebb check-all bom.json --format markdown # exit 1
 
 # From standard input
-cat dependencies.txt | ebb check-all
+cat dependencies.txt | ebb check-all # exit 1
 
 # Output machine-readable JSON
-ebb check-all bom.json --json
+ebb check-all bom.json --json # exit 1
 ```
 
 ### `ebb sbom enrich <file>`
@@ -171,15 +172,20 @@ Pairs scanner reports with Ebb lifecycle findings, preserving all original scann
 ```bash
 # Pair a Trivy JSON report
 ebb bridge trivy report.json
+```
 
+<!-- example: network runs Grype on a container image -->
+```bash
 # Stream Grype output directly through the bridge
 grype alpine:3.14 -o json | ebb bridge grype -
+```
 
+```bash
 # Format as JSON
 ebb bridge trivy report.json --format json
 
 # Fail pipeline if any findings reach threshold (default: deprecated)
-ebb bridge trivy report.json --fail-on end-of-life
+ebb bridge trivy report.json --fail-on end-of-life # exit 1
 ```
 
 ### `ebb replacement <purl> [version]`
@@ -243,7 +249,7 @@ ebb upcoming --within 90d --ecosystem npm
 ebb upcoming --format ical > upcoming.ics
 
 # Fail in CI if any deadline falls within 30 days
-ebb upcoming --fail-within 30d
+ebb upcoming --fail-within 30d # exit 1
 ```
 
 ### `ebb forecast [options]`
@@ -293,7 +299,7 @@ Lists lifecycle rules whose review window has expired, and rules that will expir
 
 ```bash
 # Per-registry freshness windows
-ebb stale
+ebb stale # exit 1
 
 # Fixed reference day
 ebb stale --as-of 2026-11-14
@@ -321,6 +327,7 @@ ebb sources npm.package.request.deprecated --json
 
 Verifies a lifecycle data bundle or release artifact against its Sigstore keyless signature offline. Enforces signer identity, content digest, file integrity, and rollback protection. See [Lifecycle Data](DATA.md).
 
+<!-- example: illustrative requires a locally downloaded signed bundle -->
 ```bash
 # Verify a bundle against its default companion signature (<file>.sigstore.json)
 ebb verify dist/data/bundle.json
@@ -336,22 +343,37 @@ ebb verify dist/data/bundle.json --json
 
 Updates lifecycle data safely, atomically, and reversibly without upgrading the npm package. Downloads the newest signed data release, verifies the Sigstore signature offline, and updates the local user cache. Supports rollback to previous versions.
 
+<!-- example: network downloads a signed data release -->
 ```bash
 # Update to the latest verified data release
 ebb update
+```
 
+<!-- example: illustrative requires a locally downloaded signed bundle -->
+```bash
 # Update from a local bundle file and adjacent signature (offline / air-gapped)
 ebb update --from path/to/ebb-data-2026.10.16.json
+```
 
+```bash
 # Explicit offline mode preventing any network requests
-ebb update --offline
+ebb update --offline # exit 1
+```
 
+<!-- example: network checks the public release index -->
+```bash
 # Check for updates without downloading
 ebb update --check
+```
 
+<!-- example: illustrative requires a previously downloaded active bundle -->
+```bash
 # Roll back to the previous cached data version or bundled data
 ebb update --rollback
+```
 
+<!-- example: network downloads signed data releases -->
+```bash
 # Pin a specific data version
 ebb update 2026.10.15
 
@@ -372,22 +394,33 @@ Compares two data releases, bundle files, dates, or active data and reports adde
 ```bash
 # Compare bundled data to active cached data
 ebb diff
+```
 
+<!-- example: illustrative requires downloaded data releases and the local release log -->
+```bash
 # Compare two versions
 ebb diff 2026.10.01 2026.10.16
 
 # Compare active data since a specific release version
 ebb diff --since 2026.10.16
+```
 
+<!-- example: network may download the referenced signed release -->
+```bash
 # Compare active data since a release version, downloading bundle if needed
 ebb diff --since 2026.10.01 --fetch
+```
 
+<!-- example: illustrative requires locally downloaded bundles -->
+```bash
 # Compare bundle files
 ebb diff dist/bundle-v1.json dist/bundle-v2.json
 
 # Generate Markdown release notes
 ebb diff 2026.10.01 2026.10.16 --format markdown
+```
 
+```bash
 # Filter by ecosystem
 ebb diff --ecosystem npm --json
 ```

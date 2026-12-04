@@ -63,7 +63,7 @@ The following audit compares the 892-rule registry from November 28, 2026 before
 | Needs review | 494 | 219 |
 | **Text-only total** | **647** | **230** |
 
-The historic roadmap count of 757 used every non-empty text replacement in the November 26 snapshot, including 151 rules that had structured candidates. The text-only count for that snapshot was 606. See the [audit record](https://github.com/velella-sh/ebb/issues/693) for the revisions and replay command.
+The historic roadmap count of 757 used every non-empty text replacement in the 2026-11-26 snapshot, including 151 rules that had structured candidates. The text-only count for that snapshot was 606. See the [audit record](https://github.com/velella-sh/ebb/issues/693) for the revisions and replay command.
 
 Remaining text-only guidance includes native functions and configuration changes, unnamed vendor targets, and intermediate API versions the vendor has since removed. For named package successors, the audit leaves the compatible version open when the source provides no shared API range. For example, the published migration notes for Pragmatic drag and drop, dnd-kit, tox, Celery, Hatch, PDM, runipy, and SIE SDK identify the targets and describe workflow changes.
 

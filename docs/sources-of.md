@@ -140,7 +140,8 @@ ebb sources npm.package.request.deprecated --as-of 2027-01-01
 When given an unknown or non-existent rule ID, `sourcesOf` throws a typed `EbbError` with reason code `"rule-not-found"`:
 
 ```ts
-import { sourcesOf, EbbError } from "@velella/ebb";
+import { sourcesOf } from "@velella/ebb";
+import { EbbError } from "@velella/ebb/errors";
 
 try {
   sourcesOf("unknown.package.id");

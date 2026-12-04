@@ -61,8 +61,10 @@ clients use this revision with the rule ID to update the existing event, even wh
 A case says what the rule must judge: this purl, at this version, is matched by exactly these rules. Add at least one version the rule covers and one it does not to `cases/<ecosystem>.json`, so the range is checked from both sides:
 
 ```json
-{ "purl": "pkg:generic/nodejs", "version": "20.18.0", "rules": ["nodejs.runtime.eol-20"] },
-{ "purl": "pkg:generic/nodejs", "version": "24.1.0", "rules": [] }
+[
+  { "purl": "pkg:generic/nodejs", "version": "20.18.0", "rules": ["nodejs.runtime.eol-20"] },
+  { "purl": "pkg:generic/nodejs", "version": "24.1.0", "rules": [] }
+]
 ```
 
 `rules` lists every version rule that must match, and no other may. Symbol rules (a `usage` entry of kind `symbol`) are left out, because they judge a call in source code rather than a version.
@@ -88,6 +90,7 @@ Put the evidence link in the description. Rules are reviewed data; a maintainer 
 
 ## A complete rule
 
+<!-- example: output registry.v2.schema.json -->
 ```json
 {
   "schemaVersion": "ebb.registry.v2",
@@ -208,20 +211,22 @@ A rule can declare one or more structured replacement candidates in `replacement
 Example:
 
 ```json
-"replacements": [
-  {
-    "purl": "pkg:npm/undici",
-    "name": "undici",
-    "kind": "alternative",
-    "note": "Modern HTTP/1.1 client for Node.js"
-  },
-  {
-    "purl": "pkg:npm/axios",
-    "name": "axios",
-    "kind": "alternative",
-    "note": "Promise-based HTTP client"
-  }
-]
+{
+  "replacements": [
+    {
+      "purl": "pkg:npm/undici",
+      "name": "undici",
+      "kind": "alternative",
+      "note": "Modern HTTP/1.1 client for Node.js"
+    },
+    {
+      "purl": "pkg:npm/axios",
+      "name": "axios",
+      "kind": "alternative",
+      "note": "Promise-based HTTP client"
+    }
+  ]
+}
 ```
 
 ### Provenance
@@ -276,6 +281,7 @@ Symbol entries are read by parser-backed usage analysis. Regex-based analysis ig
 
 A complete rule, also in [`examples/registry.v2.symbol.example.json`](https://github.com/velella-sh/ebb/blob/main/examples/registry.v2.symbol.example.json):
 
+<!-- example: output registry.v2.schema.json -->
 ```json
 {
   "schemaVersion": "ebb.registry.v2",

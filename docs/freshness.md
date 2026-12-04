@@ -58,7 +58,7 @@ You can adjust the freshness threshold to match your team's compliance window:
 2. **CLI flag:**
    ```bash
    ebb data-status --max-age 14
-   ebb check node 18.20.4 --max-age 14
+   ebb check node 18.20.4 --max-age 14 # exit 1
    ```
 
 3. **Programmatic option:**
@@ -91,6 +91,7 @@ The GitHub Action uses bundled data or a verified bundle cached in the job. To r
 
 Run `ebb update` or `ebb update --check` before your test and scan suites:
 
+<!-- example: network checks for and downloads signed data releases -->
 ```bash
 # Check if a signed newer bundle is available
 ebb update --check
@@ -141,7 +142,7 @@ Each cited source tracked by Ebb is evaluated against the following report statu
 | `date-missing` | 0 | Stated deadline not found in source text |
 | `unreachable` | 0 | HTTP error or connection timeout |
 | `blocked` | 0 | Anti-bot challenge or unverified response |
-| `unrecorded` | 253 | Cited in a rule but not yet locked |
+| `unrecorded` | 259 | Cited in a rule but not yet locked |
 | `stale` | 0 | Past human review freshness window |
 <!-- ebb-source-status-counts:end -->
 

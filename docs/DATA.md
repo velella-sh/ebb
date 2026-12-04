@@ -20,6 +20,7 @@ Ebb's rules live in `registry/`. Every release of `@velella/ebb` ships them, so 
 
 ## Using it from code
 
+<!-- example: network downloads signed data releases -->
 ```ts
 import { updateData } from "@velella/ebb/data-update";
 import { configureActiveData, getActiveData } from "@velella/ebb/data-source";
@@ -126,6 +127,7 @@ Ebb accepts a bundle only if **all** of these hold, checked offline:
 
 Cryptographic bundle verification is exported from the `@velella/ebb/verify` subpath:
 
+<!-- example: illustrative takes a signed bundle and trusted-root JSON supplied by the caller -->
 ```ts
 import { verify, refreshTrustedRoot } from "@velella/ebb/verify";
 
@@ -141,6 +143,7 @@ refreshTrustedRoot(customTrustedRootJson);
 
 Verify any downloaded bundle or release artifact directly using the CLI:
 
+<!-- example: illustrative requires a locally downloaded signed bundle -->
 :::terminal
 $ ebb verify dist/data/bundle.json
 Verified: dist/data/bundle.json
@@ -155,6 +158,7 @@ Files: 26
 
 Or output machine-readable JSON:
 
+<!-- example: illustrative requires a locally downloaded signed bundle -->
 :::terminal
 $ ebb verify dist/data/bundle.json --signature dist/data/bundle.json.sigstore.json --json
 :::
@@ -204,8 +208,9 @@ Ebb separates software release lifecycles from data releases. You do not need to
 
 ### Safe, atomic update
 
+<!-- example: network downloads signed data before checking and rolling back -->
 ```ts
-import { update, rollback } from "@velella/ebb";
+import { update, rollback } from "@velella/ebb/data-update";
 
 // Fetch the newest verified data release
 const result = await update();
@@ -224,13 +229,17 @@ console.log(reverted.status); // "rolled-back"
 ```
 
 CLI:
+<!-- example: network checks for and downloads signed data releases -->
 ```bash
 # Update active lifecycle data
 ebb update
 
 # Check for updates without writing to disk
 ebb update --check
+```
 
+<!-- example: illustrative requires a previously downloaded active bundle -->
+```bash
 # Roll back to the previous version
 ebb update --rollback
 ```
@@ -247,8 +256,9 @@ ebb update --rollback
 
 `diff()` compares two lifecycle data versions, bundles, dates, or active data and reports all added, changed, removed, and renamed rules with field-level delta tracking.
 
+<!-- example: illustrative compares specific versions only available after downloading them -->
 ```ts
-import { diff, formatDiffMarkdown } from "@velella/ebb";
+import { diff, formatDiffMarkdown } from "@velella/ebb/diff";
 
 // Compare two releases
 const result = await diff("2026.10.01", "2026.10.16");
@@ -263,7 +273,10 @@ console.log(markdown);
 ```bash
 # Compare bundled data to active data
 ebb diff
+```
 
+<!-- example: illustrative requires previously downloaded data releases -->
+```bash
 # Compare two versions
 ebb diff 2026.10.01 2026.10.16
 

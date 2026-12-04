@@ -61,6 +61,8 @@ When `asOf` is set to a future date:
 - Any `scheduled-end-of-life` rule whose `deadline` is after the given date remains **`scheduled`**, with `daysLeft` calculated from the future `asOf` date.
 
 ```ts
+import { asOf } from "@velella/ebb";
+
 // Node 22 EOL deadline is 2027-04-30
 const beforeDeadline = asOf("2027-04-29").check("node", "22.11.0");
 console.log(beforeDeadline.status); // "scheduled" (1 day left)
@@ -76,6 +78,8 @@ When `asOf` is set to a past date:
 - **Reproducibility**: Calling `asOf(date).check(...)` on historical dates reproduces the exact state of knowledge at that time, regardless of when the code executes.
 
 ```ts
+import { asOf } from "@velella/ebb";
+
 // Rule observed on 2026-10-17 is hidden on 2026-10-12
 const pastAudit = asOf("2026-10-12").check("node", "20.0.0");
 console.log(pastAudit.status); // "ok" (not yet observed in Ebb on that day)
@@ -121,19 +125,19 @@ console.log(`- Clean (OK):  ${batch.summary.byStatus.ok}`);
 ### Evaluate status as of a date
 
 ```bash
-ebb as-of 2027-05-01 node 22.11.0
+ebb as-of 2027-05-01 node 22.11.0 # exit 1
 ```
 
 ### JSON output
 
 ```bash
-ebb as-of 2027-05-01 pkg:generic/nodejs@22.11.0 --json
+ebb as-of 2027-05-01 pkg:generic/nodejs@22.11.0 --json # exit 1
 ```
 
 ### Batch check with `--as-of` flag
 
 ```bash
-ebb check-all sbom.json --as-of 2028-01-01
+ebb check-all sbom.json --as-of 2028-01-01 # exit 1
 ```
 
 ---

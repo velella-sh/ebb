@@ -62,6 +62,7 @@ $ curl -s https://velella.sh/ebb/api/v1/meta.json | jq .
 :::
 
 Output:
+<!-- example: output static-api.v1.schema.json -->
 ```json
 {
   "$schema": "https://velella.sh/ebb/api/v1/schemas/static-api.v1.schema.json",
@@ -94,6 +95,7 @@ $ curl -s https://velella.sh/ebb/api/v1/npm/request.json | jq .
 :::
 
 Output:
+<!-- example: output static-api.v1.schema.json#/$defs/componentDocument -->
 ```json
 {
   "$schema": "https://velella.sh/ebb/api/v1/schemas/static-api.v1.schema.json",
@@ -116,6 +118,24 @@ Output:
       "severity": "high",
       "replacement": "Native fetch or a maintained HTTP client",
       "deadline": "2020-02-11",
+      "sources": [
+        {
+          "title": "request package deprecation notice",
+          "url": "https://www.npmjs.com/package/request",
+          "accessedAt": "2026-10-13",
+          "archiveUrl": "https://web.archive.org/web/20261013000000/https://www.npmjs.com/package/request",
+          "archivedAt": "2026-10-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-13",
+        "reviewedAt": "2026-10-14",
+        "reviewer": "arminazimi",
+        "reviewers": [
+          "arminazimi"
+        ],
+        "method": "manual"
+      },
       "url": "https://velella.sh/ebb/api/v1/rules/npm.package.request.deprecated.json"
     }
   ],
@@ -216,6 +236,7 @@ $ curl -s https://velella.sh/ebb/api/v1/search-index.json | jq '.prefixes["req"]
 
 Ebb provides zero-dependency client helpers exported from `@velella/ebb/api` that use standard web `fetch()` with built-in timeouts, automatic retry on network errors, and typed "not found" handling:
 
+<!-- example: network fetches records from the public static API -->
 ```ts
 import {
   fetchMeta,
@@ -253,7 +274,10 @@ if (unknown === null) {
 ### Timeout and Retry Options
 All client helpers accept a `timeout` option (default: `5000` ms) and automatically retry once on network failure:
 
+<!-- example: network requires an internal mirror -->
 ```ts
+import { fetchComponent } from "@velella/ebb/api";
+
 const comp = await fetchComponent("pkg:npm/request", {
   baseUrl: "https://my-internal-mirror.corp/ebb/api/v1",
   timeout: 3000,

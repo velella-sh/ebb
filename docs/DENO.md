@@ -30,6 +30,7 @@ It has **zero runtime dependencies** and works with Deno's native TypeScript sup
 # Add Ebb from JSR
 deno add jsr:@velella/ebb@0.2.0
 ```
+<!-- example: illustrative uses the Deno npm: loader -->
 ```typescript
 // Direct ESM import without prior install
 import { check } from "npm:@velella/ebb";
@@ -74,6 +75,7 @@ $ deno run main.ts
 
 If your Deno environment runs with strict permissions (zero `--allow-read` or sandboxed workers), import from `@velella/ebb/browser` which uses in-memory bundled data:
 
+<!-- example: illustrative uses the Deno JSR loader -->
 ```typescript
 import { check } from "jsr:@velella/ebb@0.2.0/browser";
 

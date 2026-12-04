@@ -101,6 +101,7 @@ Notice what happens in that run:
 
 Every valid entry in `results` has the schema documented in [Result model](result-model.md):
 
+<!-- example: output result.v1.schema.json -->
 ```json
 {
   "schemaVersion": 1,

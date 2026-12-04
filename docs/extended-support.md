@@ -67,6 +67,7 @@ When a component has both standard and extended support rules, Ebb evaluates the
 
 Calls to `check(purl, version, asOf?)` expose extended support through `result.extendedSupportUntil`:
 
+<!-- example: output result.v1.schema.json -->
 ```json
 {
   "schemaVersion": 1,
@@ -75,13 +76,48 @@ Calls to `check(purl, version, asOf?)` expose extended support through `result.e
     {
       "ruleId": "java.maven.spring-boot.legacy-2x.end-of-support",
       "event": "unsupported",
-      "date": null
+      "date": null,
+      "daysLeft": null,
+      "replacement": "Spring Boot 4.1.x",
+      "sources": [
+        {
+          "title": "Spring Boot 2.7.18 and the end of open-source support for 2.x",
+          "url": "https://spring.io/blog/2023/11/23/spring-boot-2-7-18-available-now/",
+          "accessedAt": "2026-12-04"
+        },
+        {
+          "title": "Spring Boot 4.1 support dates",
+          "url": "https://api.spring.io/projects/spring-boot/generations/4.1.x",
+          "accessedAt": "2026-12-04"
+        }
+      ],
+      "reviewedAt": "2026-12-04",
+      "confidence": "confirmed",
+      "replacements": [
+        {
+          "purl": "pkg:maven/org.springframework.boot/spring-boot",
+          "name": "Spring Boot 4.1.x",
+          "kind": "upgrade",
+          "vers": "vers:maven/>=4.1.0|<4.2.0-alpha",
+          "note": "Use a current GA 4.1 patch with Java 17 or later. Follow Spring's staged upgrade guidance."
+        }
+      ]
     },
     {
       "ruleId": "java.maven.spring-boot.extended-support-2.7",
       "event": "scheduled",
       "date": "2029-06-30",
-      "daysLeft": 946
+      "daysLeft": 946,
+      "replacement": "Spring Boot 4.1.x",
+      "sources": [
+        {
+          "title": "Spring Boot support policy",
+          "url": "https://spring.io/projects/spring-boot#support",
+          "accessedAt": "2026-11-27"
+        }
+      ],
+      "reviewedAt": "2026-11-27",
+      "confidence": "confirmed"
     }
   ],
   "version": "2.7.18",

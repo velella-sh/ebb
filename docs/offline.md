@@ -59,15 +59,22 @@ When remote updates cannot connect, Ebb distinguishes network failure causes and
 Setting `EBB_OFFLINE=1` guarantees that no network request will be attempted:
 ```bash
 export EBB_OFFLINE=1
-ebb update
+ebb update # exit 1
 ```
 If an update is attempted without a local file, Ebb immediately throws `DataUpdateError` with reason code `offline` before making any network calls.
 
 <!-- test: tests/static-api.test.ts ("EBB_OFFLINE=1 blocks static API client requests with offline code") -->
 The static API client also honors `EBB_OFFLINE=1` and refuses requests immediately:
 ```ts
+import { fetchMeta } from "@velella/ebb/api";
+import { EbbError } from "@velella/ebb/errors";
+
 process.env.EBB_OFFLINE = "1";
-await fetchMeta(); // Throws EbbError with code "offline"
+try {
+  await fetchMeta();
+} catch (error) {
+  if (!(error instanceof EbbError) || error.code !== "offline") throw error;
+}
 ```
 
 ### CLI Flag (`--offline`)
@@ -79,7 +86,7 @@ Pass `--offline` to any CLI command to force offline behavior:
 ebb check pkg:npm/express@4.18.2 --offline
 
 # Stopped: prints exactly one line on stderr and exits 1
-ebb update --offline
+ebb update --offline # exit 1
 # Stderr: Ebb is running in offline mode; network request stopped.
 ```
 
@@ -100,8 +107,9 @@ Ensure both files remain adjacent in the same directory.
 
 <!-- test: tests/data-update.test.ts ("update({ from: bundleFile }) works even when EBB_OFFLINE=1") -->
 Run `ebb update --from <bundle>`:
+<!-- example: illustrative requires a locally downloaded signed bundle -->
 ```bash
-ebb update --from /path/to/ebb-data-2026.10.16.json
+ebb update --from /path/to/ebb-data-2026.10.16.json # exit 1
 ```
 This command works even when `EBB_OFFLINE=1` or `--offline` is set.
 
@@ -118,6 +126,7 @@ If verification fails or the signature file is missing, the update is rejected a
 
 <!-- test: tests/data-update.test.ts ("rollback() reverts to previous cached version and back to bundled data") -->
 Every local file update creates a rollback copy in `previous.json`. If you need to revert:
+<!-- example: illustrative requires a previously downloaded active bundle -->
 ```bash
 ebb update --rollback
 ```
@@ -137,8 +146,9 @@ Host the following files on an internal HTTPS web server:
 ### 2. Configure Ebb to Use the Mirror
 
 Set the `EBB_RELEASES_URL` environment variable:
+<!-- example: network fetches a signed data release through a configured mirror -->
 ```bash
-export EBB_RELEASES_URL="https://mirror.internal.corp/ebb/releases.json"
+export EBB_DATA_URL="https://mirror.internal.corp/ebb/releases.json"
 ebb update
 ```
 Ebb will fetch the release index and bundle assets from your mirror.

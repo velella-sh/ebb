@@ -8,7 +8,7 @@ The recording is generated from [`terminal.tape`](terminal.tape) using [VHS](htt
 
 1. **Check component lifecycle**:
    ```bash
-   npx @velella/ebb check pkg:npm/request@2.88.2
+   npx @velella/ebb check pkg:npm/request@2.88.2 # exit 1
    ```
 2. **Find recommended replacement**:
    ```bash

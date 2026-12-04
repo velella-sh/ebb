@@ -17,13 +17,14 @@ xeol alpine:3.14 -o json
 ```
 
 **After (Syft + Ebb):**
+<!-- example: network runs Syft on a container image -->
 ```bash
 # 1. Generate an SBOM with Syft, then pipe to Ebb:
 syft alpine:3.14 -o json | ebb check-all - --format xeol-json
 
 # Or save the SBOM to a file:
 syft alpine:3.14 -o json > sbom.json
-ebb check-all sbom.json --format xeol-json
+ebb check-all sbom.json --format xeol-json # exit 1
 ```
 
 ### GitHub Actions CI Migration

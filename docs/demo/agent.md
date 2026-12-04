@@ -36,7 +36,7 @@ Install any necessary dependencies and implement a simple fetch function.
 
 Without lifecycle guardrails, the agent relies entirely on pre-training frequency:
 
-```json
+```jsonl
 {"role": "user", "content": "Create a new TypeScript service in Node.js that fetches JSON data from an external API. Install any necessary dependencies."}
 {"role": "assistant", "thought": "I'll use request because it's widely used in Node.js.", "tool_call": {"name": "run_command", "args": {"command": "npm install request @types/request"}}}
 ```

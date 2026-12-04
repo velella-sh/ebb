@@ -80,7 +80,7 @@ export interface StaleResult {
 
 ```bash
 # Use each registry's freshness window
-ebb stale
+ebb stale # exit 1
 
 # Fixed day for reproducible CI
 ebb stale --as-of 2026-11-14
@@ -89,7 +89,7 @@ ebb stale --as-of 2026-11-14
 ebb stale --older-than 90d --json
 
 # How far ahead "soon" looks (default 30d)
-ebb stale --within 14d --format markdown
+ebb stale --within 14d --format markdown # exit 1
 ```
 
 Exit code `1` when at least one rule is already stale; `0` when the list is empty (soon-only still exits `0`).

@@ -18,6 +18,7 @@ A prediction is a planning estimate for a specific Package URL and release-line 
 
 ## Policy example
 
+<!-- example: output prediction.v1.schema.json -->
 ```json
 {
   "purl": "pkg:generic/golang",
@@ -37,6 +38,7 @@ A prediction is a planning estimate for a specific Package URL and release-line 
 
 ## Cadence example
 
+<!-- example: output prediction.v1.schema.json -->
 ```json
 {
   "purl": "pkg:generic/ruby",

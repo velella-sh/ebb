@@ -11,6 +11,7 @@ Status: accepted
 
 Lifecycle data can be published and consumed separately from the package release as a **data bundle**, one JSON document of type `ebb.data-bundle.v1` ([schema](https://github.com/velella-sh/ebb/blob/main/schemas/data-bundle.v1.schema.json)). It holds a manifest and the files the detectors read.
 
+<!-- example: illustrative historical bundle uses shortened digests and registry content -->
 ```json
 {
   "manifest": {

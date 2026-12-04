@@ -11,6 +11,7 @@ Ebb exports software lifecycle data in OpenMetrics format for Prometheus and Gra
 
 ## Three-line setup
 
+<!-- example: illustrative uses a configured cron service and node_exporter directories -->
 ```bash
 # 1. Cron line: evaluate dependencies daily and write metrics atomically
 0 6 * * * ebb check-all /etc/ebb/sbom.json --format openmetrics > /var/lib/node_exporter/textfile/ebb.prom.$$ && mv /var/lib/node_exporter/textfile/ebb.prom.$$ /var/lib/node_exporter/textfile/ebb.prom

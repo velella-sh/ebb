@@ -22,6 +22,7 @@ Every contributing declaration for a tag must identify the same base distributio
 
 These three entries use the same pinned upstream snapshot. The bare tag `node:22` comes from `22/bookworm`, `python:3.12-slim-bookworm` comes from `3.12/slim-bookworm`, and `postgres:17-alpine3.23` comes from `17/alpine3.23`. The example is a selection from the importer output.
 
+<!-- example: output image-variants.v1.schema.json -->
 ```json
 {
   "schemaVersion": "ebb.image-variants.v1",
@@ -70,6 +71,7 @@ These three entries use the same pinned upstream snapshot. The bare tag `node:22
 
 An `ebb.codenames.v1` document contains a `rows` array with one row for each pair of `family` and `codename`. The families are `debian`, `ubuntu`, and `nodejs-lts`. Codenames use lowercase upstream identifiers. Debian and Node.js lines use integers represented as strings. Ubuntu uses the `YY.MM` line with its leading month zero retained. `source.url` identifies the official source and `source.accessedAt` is the calendar day it was checked in UTC.
 
+<!-- example: output codenames.v1.schema.json -->
 ```json
 {
   "schemaVersion": "ebb.codenames.v1",
