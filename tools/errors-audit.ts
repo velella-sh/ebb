@@ -60,7 +60,7 @@ for (const name of readdirSync(src, { recursive: true, encoding: "utf8" })) {
       const line = source.getLineAndCharacterOfPosition(node.getStart(source)).line + 1;
       const body = expression.getText(source).replace(/\s+/g, " ");
       const errorClass = /\bnew (\w+)\(/.exec(body)?.[1] ?? "—";
-      const code = /\bnew EbbError\(["']([a-z-]+)["']/.exec(body)?.[1] ?? "—";
+      const code = /\b(?:new EbbError|inputError)\(\s*["']([a-z-]+)["']/.exec(body)?.[1] ?? "—";
       const fix = /(?:\bFix:|\bSuggested next step:|\bremedy:)/i.test(body);
       const docs = /https?:\/\/|docsLink\(/.test(body);
       const exit =
