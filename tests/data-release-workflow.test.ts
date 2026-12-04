@@ -195,6 +195,57 @@ test("the mirror only accepts files in the signed snapshot inventory", {
   }
 });
 
+test("the mirror card only advertises predictions when they are in the snapshot", {
+  skip: process.platform === "win32" || spawnSync("sha256sum", ["--version"]).status !== 0,
+}, async (t) => {
+  const script = `
+    git() {
+      case "$*" in
+        'clone --branch main --single-branch '*) mkdir "$RUNNER_TEMP/hf" ;;
+        "-C $RUNNER_TEMP/hf add -- "*|"-C $RUNNER_TEMP/hf diff --cached --quiet") ;;
+        "-C $RUNNER_TEMP/hf rev-parse HEAD") printf '%040d\\n' 1 ;;
+        *) return 1 ;;
+      esac
+    }
+    curl() {
+      local url="\${@: -3:1}"
+      cp "$RUNNER_TEMP/hf/\${url#*/resolve/*/}" "\${@: -1}"
+    }
+    export -f git curl
+    (
+      mkdir "$RUNNER_TEMP/dataset"
+      cd "$RUNNER_TEMP/dataset"
+      printf '{}\\n' > rules.jsonl
+      if [ "$SCENARIO" = 'with-predictions' ]; then printf '{}\\n' > predictions.jsonl; fi
+      sha256sum ./*.jsonl > DATASET-SHA256SUMS
+      touch DATASET-SHA256SUMS.sigstore.json
+    )
+    cd "$TEST_ROOT"
+    bash tools/dataset-mirror.sh
+  `;
+  for (const scenario of ["rules-only", "with-predictions"]) {
+    const cwd = await stepDirectory(t);
+    const result = runStep(cwd, script, {
+      RUNNER_TEMP: cwd,
+      SCENARIO: scenario,
+      HF_DATASET: "test/ebb",
+      HF_TOKEN: "test-token",
+      VERSION: "2026.12.04",
+    });
+    assert.equal(result.status, 0, `${scenario}: ${result.stderr}`);
+    const card = await readFile(join(cwd, "hf", "README.md"), "utf8");
+    const { configs } = parse(card.split("---")[1]!) as { configs: { data_files: { path: string }[] }[] };
+    const files = configs.flatMap(({ data_files }) => data_files.map(({ path }) => path));
+    assert.deepEqual(
+      files,
+      scenario === "rules-only"
+        ? ["snapshots/2026.12.04/rules.jsonl"]
+        : ["snapshots/2026.12.04/rules.jsonl", "snapshots/2026.12.04/predictions.jsonl"],
+    );
+    for (const file of files) assert.equal(await readFile(join(cwd, "hf", file), "utf8"), "{}\n");
+  }
+});
+
 test("the release log is extended from the previous release, checked, signed, and published with the bundle", () => {
   assert.match(commands, /data-release-log\.js check previous-log\.jsonl/);
   assert.match(commands, /data-release-log\.js append previous-log\.jsonl/);

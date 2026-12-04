@@ -38,10 +38,16 @@ configs:
   data_files:
   - split: train
     path: $snapshot/rules.jsonl
+CARD
+    if [[ -f "$assets/predictions.jsonl" ]]; then
+      cat <<CARD
 - config_name: predictions
   data_files:
   - split: train
     path: $snapshot/predictions.jsonl
+CARD
+    fi
+    cat <<CARD
 ---
 
 # Ebb lifecycle dataset
