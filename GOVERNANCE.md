@@ -1,8 +1,8 @@
 # Ebb Lifecycle Format governance
 
-The repository owner approved this governance for the [Ebb Lifecycle Format](docs/spec/README.md) on 3 December 2026. [Approval record](https://github.com/velella-sh/ebb/issues/856)
+The repository owner approved this governance for the [Ebb Lifecycle Format](docs/spec/README.md) on 3 December 2026. [Approval record](https://github.com/velella-sh/ebb/issues/856) On 4 December 2026 the owner removed the required public comment window.
 
-The specification maintainer is the single decision-making role. The maintainer classifies proposed changes, reviews public feedback, and records the outcome and reason.
+The specification maintainer is the single decision-making role. The maintainer classifies proposed changes, reviews feedback, and records the outcome and reason.
 
 ## Change classes
 
@@ -17,8 +17,8 @@ Use the [format versioning requirements](docs/spec/1.0/versioning.md) and the [s
 ## Review and decision
 
 1. Open a public [specification change issue](.github/ISSUE_TEMPLATE/spec-change.yml) identifying the affected requirement, the problem, the proposed wording and the effect on readers.
-2. For a normative change, create a [numbered proposal](docs/spec/proposals/README.md) and keep the public comment window open for at least 14 days. Record its UTC opening and closing dates and link the public thread.
-3. After the window, the specification maintainer addresses comments and records the decision, reason and accepted wording or follow-up work. An editorial correction can proceed through an ordinary documentation review.
+2. For a normative change, create a [numbered proposal](docs/spec/proposals/README.md). Comments on the change issue are welcome, but there is no required comment period.
+3. The specification maintainer decides the change and records the decision, reason and accepted wording or follow-up work in the proposal. An editorial correction can proceed through an ordinary documentation review.
 
 ## Licences
 

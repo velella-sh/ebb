@@ -29,13 +29,6 @@ Provide the proposed normative wording, with any new or changed requirement IDs.
 
 Describe which data, producers or consumers are affected. Include relevant versioning or deprecation implications and the conformance examples that would demonstrate the change.
 
-## Comment window
-
-Record the opening and closing UTC calendar dates and the thread for comments.
-
-- Opens YYYY-MM-DD
-- Closes YYYY-MM-DD
-
 ## Decision
 
 Record the outcome and its UTC date. Explain the reasons and link the accepted wording or follow-up work. Retain the proposal and this section for every outcome.

@@ -9,7 +9,7 @@ Use a proposal when a change would alter the [Ebb Lifecycle Format](https://vele
 
 Copy the [proposal template](https://velella.sh/ebb/spec/proposals/template/) to `docs/spec/proposals/NNNN-short-topic.md`. Assign the next available four-digit number and retain it through review and decision. The template reserves `0000`, so the first record uses `0001`. Numbers stay assigned to postponed and rejected proposals.
 
-Link the affected requirement IDs and implementation or conformance evidence. Include the proposed wording, compatibility effects and comment-window dates. When a decision is recorded, keep the final decision, date and reasons in the same numbered file. Spec proposal and decision records live in this directory. Implementation decisions for Ebb's code live in `docs/decisions/`.
+Link the affected requirement IDs and implementation or conformance evidence. Include the proposed wording and compatibility effects. When a decision is recorded, keep the final decision, date and reasons in the same numbered file. Spec proposal and decision records live in this directory. Implementation decisions for Ebb's code live in `docs/decisions/`.
 
 ## Release-candidate decisions
 
