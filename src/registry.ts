@@ -170,7 +170,7 @@ export const SCHEMES_BY_PURL_TYPE: Record<string, readonly string[]> = {
   nuget: ["nuget"],
   gem: ["gem"],
   composer: ["composer", "semver"],
-  github: ["semver"],
+  github: ["semver", "pypi"], // CPython releases use PEP 440 tags.
 };
 
 function isRecord(value: unknown): value is UnknownRecord {

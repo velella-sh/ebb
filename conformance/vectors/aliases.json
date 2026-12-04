@@ -123,5 +123,337 @@
       "deadline": null,
       "matchedRuleIds": []
     }
+  },
+  {
+    "id": "canonical-repository-alias-helm",
+    "spec": [
+      "ELF-MATCH-06"
+    ],
+    "profiles": [
+      "purl-aliases"
+    ],
+    "schemes": [
+      "semver"
+    ],
+    "rules": [
+      {
+        "id": "infrastructure.helm.eol-2",
+        "ecosystem": "infrastructure",
+        "purl": "pkg:generic/helm",
+        "vers": "vers:semver/>=2.0.0|<3.0.0-0",
+        "event": "end-of-support",
+        "title": "Helm 2 security support ended",
+        "summary": "The Helm project ended security fixes for Helm 2 on 2020-11-13.",
+        "severity": "high",
+        "confidence": "likely",
+        "sources": [
+          {
+            "title": "Helm 2 and the Charts Project Are Now Unsupported",
+            "url": "https://helm.sh/blog/helm-2-becomes-unsupported/",
+            "accessedAt": "2026-11-28"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-11-28",
+          "reviewedAt": "2026-11-28",
+          "reviewer": "unreviewed",
+          "method": "manual"
+        },
+        "deadline": "2020-11-13",
+        "replacement": "Follow the Helm upgrade documentation to move to a maintained release."
+      }
+    ],
+    "aliases": [
+      {
+        "purl": "pkg:generic/helm",
+        "canonical": "pkg:github/helm/helm"
+      }
+    ],
+    "query": {
+      "purl": "pkg:github/helm/helm",
+      "version": "2.17.0",
+      "asOf": "2026-12-05"
+    },
+    "expected": {
+      "status": "affected",
+      "event": "end-of-support",
+      "deadline": "2020-11-13",
+      "matchedRuleIds": [
+        "infrastructure.helm.eol-2"
+      ],
+      "matchedVia": "alias"
+    }
+  },
+  {
+    "id": "canonical-repository-alias-python",
+    "spec": [
+      "ELF-MATCH-06"
+    ],
+    "profiles": [
+      "purl-aliases"
+    ],
+    "schemes": [
+      "pypi"
+    ],
+    "rules": [
+      {
+        "id": "python.runtime.eol-3.10-and-older",
+        "ecosystem": "python",
+        "purl": "pkg:generic/python",
+        "vers": "vers:pypi/<3.11",
+        "event": "end-of-life",
+        "title": "Python 3.10 and older are end-of-life",
+        "summary": "These Python release lines no longer receive security or bug fixes from the Python core team.",
+        "severity": "high",
+        "replacement": "A supported Python release",
+        "replacements": [
+          {
+            "purl": "pkg:generic/python",
+            "vers": "vers:pypi/>=3.11|<3.12",
+            "name": "Python 3.11",
+            "kind": "upgrade",
+            "note": "Scheduled maintenance ends in October 2027."
+          }
+        ],
+        "deadline": "2026-10-01",
+        "x-release-line-deadlines": {
+          "2.6": "2013-10-29",
+          "2.7": "2020-01-01",
+          "3.0": "2009-06-27",
+          "3.1": "2012-04-09",
+          "3.2": "2016-02-20",
+          "3.3": "2017-09-29",
+          "3.4": "2019-03-18",
+          "3.5": "2020-09-30",
+          "3.6": "2021-12-23",
+          "3.7": "2023-06-27",
+          "3.8": "2024-10-07",
+          "3.9": "2025-10-31",
+          "3.10": "2026-10-01"
+        },
+        "sources": [
+          {
+            "title": "Status of Python versions",
+            "url": "https://devguide.python.org/versions/",
+            "accessedAt": "2026-12-03",
+            "archiveUrl": "https://web.archive.org/web/20261016000000/https://devguide.python.org/versions/",
+            "archivedAt": "2026-10-16"
+          },
+          {
+            "title": "Python release cycle (machine-readable)",
+            "url": "https://peps.python.org/api/release-cycle.json",
+            "accessedAt": "2026-12-03",
+            "archiveUrl": "https://web.archive.org/web/20261017000000/https://peps.python.org/api/release-cycle.json",
+            "archivedAt": "2026-10-17",
+            "pointer": "/3.10/end_of_life"
+          },
+          {
+            "title": "PEP 619 — Python 3.10 release schedule",
+            "url": "https://peps.python.org/pep-0619/",
+            "accessedAt": "2026-12-03",
+            "archiveUrl": "https://web.archive.org/web/20261017000000/https://peps.python.org/pep-0619/",
+            "archivedAt": "2026-10-17"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-10-17",
+          "reviewedAt": "2026-12-03",
+          "reviewer": "codex-agent",
+          "reviewers": [
+            "arminazimi",
+            "codex-agent"
+          ],
+          "method": "imported",
+          "importer": "python-release-cycle"
+        },
+        "migration": {
+          "constraints": [
+            "Keep project metadata, local version files, CI matrices, containers, and deployment runtimes on a mutually supported Python version.",
+            "Confirm binary wheels and framework dependencies support the selected Python release."
+          ],
+          "steps": [
+            {
+              "id": "update-python-declaration",
+              "title": "Update the Python requirement",
+              "instructions": "Raise the reported requires-python range or pinned runtime to a supported Python release.",
+              "targets": "declaration"
+            },
+            {
+              "id": "align-python-runtimes",
+              "title": "Align runtime surfaces",
+              "instructions": "Update matching version files, CI matrices, container images, and deployment configuration.",
+              "targets": "all"
+            }
+          ],
+          "verification": [
+            {
+              "command": "python --version",
+              "purpose": "Confirm the active Python runtime is supported."
+            },
+            {
+              "command": "python -m pytest",
+              "purpose": "Run the Python test suite on the target runtime."
+            },
+            {
+              "command": "python -m pip check",
+              "purpose": "Check installed dependency compatibility."
+            }
+          ]
+        },
+        "x-python": {
+          "kind": "runtime",
+          "maximumVersion": "3.10"
+        }
+      }
+    ],
+    "aliases": [
+      {
+        "purl": "pkg:generic/python",
+        "canonical": "pkg:github/python/cpython"
+      }
+    ],
+    "query": {
+      "purl": "pkg:github/python/cpython",
+      "version": "3.10.19",
+      "asOf": "2026-12-05"
+    },
+    "expected": {
+      "status": "affected",
+      "event": "end-of-life",
+      "deadline": "2026-10-01",
+      "matchedRuleIds": [
+        "python.runtime.eol-3.10-and-older"
+      ],
+      "matchedVia": "alias"
+    }
+  },
+  {
+    "id": "canonical-repository-alias-redis",
+    "spec": [
+      "ELF-MATCH-06"
+    ],
+    "profiles": [
+      "purl-aliases"
+    ],
+    "schemes": [
+      "semver"
+    ],
+    "rules": [
+      {
+        "id": "database.redis.end-of-life-7.0",
+        "ecosystem": "database",
+        "purl": "pkg:generic/redis",
+        "vers": "vers:semver/>=7.0.0|<7.1.0",
+        "event": "end-of-life",
+        "title": "Redis 7.0 is end-of-life",
+        "summary": "Redis 7.0 reached end of life on 2024-07-29 and no longer receives fixes from the vendor: the Redis Open Source supported-versions table drops it, and 7.0.15 from 2024-01-09 is the last patch for the line.",
+        "severity": "high",
+        "replacement": "Redis 7.4 or later",
+        "replacements": [
+          {
+            "purl": "pkg:generic/redis",
+            "name": "Redis 7.4",
+            "kind": "upgrade",
+            "vers": "vers:semver/>=7.4.0|<7.5.0",
+            "note": "The Redis release policy lists 7.4 in extended maintenance through 2029-12-01."
+          }
+        ],
+        "deadline": "2024-07-29",
+        "sources": [
+          {
+            "title": "Redis Open Source version management",
+            "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
+            "accessedAt": "2026-11-28",
+            "archiveUrl": "https://web.archive.org/web/20261029000000/https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
+            "archivedAt": "2026-10-29"
+          },
+          {
+            "title": "endoflife.date: Redis",
+            "url": "https://endoflife.date/redis",
+            "accessedAt": "2026-11-28",
+            "archiveUrl": "https://web.archive.org/web/20261029000000/https://endoflife.date/redis",
+            "archivedAt": "2026-10-29"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-10-29",
+          "reviewedAt": "2026-11-28",
+          "reviewer": "codex-agent",
+          "reviewers": [
+            "arminazimi",
+            "codex-agent"
+          ],
+          "method": "manual"
+        },
+        "migration": {
+          "constraints": [
+            "Redis persists data in RDB snapshots and the AOF log; a dataset written by a newer server cannot be read by an older one, so a backup taken before the upgrade is the only way back.",
+            "Replication and ACL behavior changed across the 7.x minor lines; read the release notes for every minor you cross and move traffic to an upgraded replica before switching over.",
+            "Changing a Compose image tag restarts the container but does not migrate data: point the new version at the existing volume, or restore the backup into a fresh one.",
+            "Managed Redis services such as ElastiCache and Memorystore name their own engine version and are not matched by this rule; check their support policy separately."
+          ],
+          "steps": [
+            {
+              "id": "back-up-data",
+              "title": "Back up the data first",
+              "instructions": "Take a verified RDB snapshot (BGSAVE) or copy the AOF and its directory for every Redis instance in the reported files before changing any version. Keep the backup until the new version serves traffic without errors.",
+              "targets": "all"
+            },
+            {
+              "id": "upgrade-server",
+              "title": "Upgrade the Redis server",
+              "instructions": "Start the target Redis version against the existing data directory on a staging instance, or as a replica of the current server, and check the log and INFO for load errors. On Compose, change the image tag and confirm the container starts with the same volume.",
+              "targets": "declaration"
+            },
+            {
+              "id": "raise-declared-version",
+              "title": "Raise the declared version",
+              "instructions": "Change the image tag in every Compose file that runs Redis, including overrides, to the release in the replacement. Do this in every environment, not only the reported line.",
+              "targets": "all"
+            },
+            {
+              "id": "align-clients",
+              "title": "Check clients and tooling",
+              "instructions": "Update Redis client libraries, ACL users that depend on renamed commands, and CI service containers or local setup documentation that assume the old Redis version.",
+              "targets": "all"
+            }
+          ],
+          "verification": [
+            {
+              "command": "docker compose config",
+              "purpose": "Confirm the Compose file is valid and shows the intended Redis image tag after the change."
+            },
+            {
+              "command": "redis-cli INFO server",
+              "purpose": "Confirm redis_version on the running server reports the target release."
+            },
+            {
+              "command": "terraform plan",
+              "purpose": "Review the plan and confirm no Terraform-managed resource still declares the retired Redis version line."
+            }
+          ]
+        }
+      }
+    ],
+    "aliases": [
+      {
+        "purl": "pkg:generic/redis",
+        "canonical": "pkg:github/redis/redis"
+      }
+    ],
+    "query": {
+      "purl": "pkg:github/redis/redis",
+      "version": "7.0.0",
+      "asOf": "2026-12-05"
+    },
+    "expected": {
+      "status": "affected",
+      "event": "end-of-life",
+      "deadline": "2024-07-29",
+      "matchedRuleIds": [
+        "database.redis.end-of-life-7.0"
+      ],
+      "matchedVia": "alias"
+    }
   }
 ]

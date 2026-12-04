@@ -8,7 +8,7 @@ import { createCanonicalAliases } from "../../src/purl-alias-data.js";
 import { isIsoDate } from "../../src/registry.js";
 import { purlIdentity } from "../../src/purl.js";
 import { collectAliasIdentifiers } from "../../tools/purl-aliases-endoflife.js";
-import { auditGenericPurls } from "../../tools/purl-audit.js";
+import { auditGenericPurls, readRepositoryReviews } from "../../tools/purl-audit.js";
 import { registryRules } from "../../tools/rule-cases.js";
 
 const readJson = async (path: string) => JSON.parse(await readFile(path, "utf8"));
@@ -21,8 +21,8 @@ test("published aliases match the current audit and compiled resolver", async ()
   const validate = new Ajv2020({ strict: false }).compile(schema);
   assert.ok(validate(document), JSON.stringify(validate.errors));
   const rules = await registryRules(process.cwd());
-  const audited = auditGenericPurls(rules).rows.flatMap(({ purl, candidate }) =>
-    candidate ? [[candidate, purl]] : [],
+  const audited = auditGenericPurls(rules, [], readRepositoryReviews(process.cwd())).rows.flatMap(
+    ({ purl, candidate }) => (candidate ? [[candidate, purl]] : []),
   );
   const mappings = document.aliases.flatMap(({ purl, canonical }) => (canonical ? [[canonical, purl]] : []));
   assert.deepEqual(mappings, audited);

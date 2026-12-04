@@ -206,6 +206,13 @@
       "checkedAt": "2026-12-02"
     },
     {
+      "purl": "pkg:generic/helm",
+      "canonical": "pkg:github/helm/helm",
+      "cpe": [],
+      "source": "https://helm.sh/docs/v2/developers/",
+      "checkedAt": "2026-12-05"
+    },
+    {
       "purl": "pkg:generic/kubernetes",
       "canonical": "pkg:github/kubernetes/kubernetes",
       "source": "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/types/github-definition.json",
@@ -265,21 +272,25 @@
     },
     {
       "purl": "pkg:generic/python",
+      "canonical": "pkg:github/python/cpython",
       "cpe": [
         "cpe:/a:python:python",
         "cpe:2.3:a:python:python"
       ],
       "endoflife": "python",
-      "source": "https://endoflife.date/api/v1/products/python/",
+      "source": "https://devguide.python.org/contrib/project/directory-structure/",
+      "endoflifeSource": "https://endoflife.date/api/v1/products/python/",
       "checkedAt": "2026-12-02"
     },
     {
       "purl": "pkg:generic/redis",
+      "canonical": "pkg:github/redis/redis",
       "cpe": [
         "cpe:2.3:a:redis:redis"
       ],
       "endoflife": "redis",
-      "source": "https://endoflife.date/api/v1/products/redis/",
+      "source": "https://redis.io/docs/latest/operate/oss_and_stack/",
+      "endoflifeSource": "https://endoflife.date/api/v1/products/redis/",
       "checkedAt": "2026-12-02"
     },
     {

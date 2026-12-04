@@ -1,0 +1,123 @@
+[
+  {
+    "purl": "pkg:generic/cmake",
+    "canonical": null,
+    "project": "https://gitlab.kitware.com/cmake/cmake",
+    "tags": "https://github.com/Kitware/CMake/tree/v3.9.0",
+    "checkedAt": "2026-12-05",
+    "reason": "Kitware hosts development on GitLab and identifies its GitHub repository as a mirror."
+  },
+  {
+    "purl": "pkg:generic/dart",
+    "canonical": null,
+    "project": "https://github.com/dart-lang/sdk/blob/main/CONTRIBUTING.md",
+    "tags": "https://github.com/dart-lang/sdk/tree/3.12.0",
+    "checkedAt": "2026-12-05",
+    "reason": "The GitHub repository tracks issues and mirrors SDK code. The contribution guide routes all source changes to the Gerrit repository at dart.googlesource.com."
+  },
+  {
+    "purl": "pkg:generic/dotnet",
+    "canonical": null,
+    "project": "https://github.com/dotnet/runtime",
+    "tags": "https://github.com/dotnet/runtime/tree/v8.0.0",
+    "checkedAt": "2026-12-05",
+    "reason": "The unified runtime repository covers .NET 5 and later. The rules also cover .NET Core 1.0 through 3.1, whose runtime and framework were released from other repositories."
+  },
+  {
+    "purl": "pkg:generic/golang",
+    "canonical": null,
+    "project": "https://github.com/golang/go#the-go-programming-language",
+    "tags": "https://github.com/golang/go/tree/go1.25.0",
+    "checkedAt": "2026-12-05",
+    "reason": "The Go project names go.googlesource.com/go as canonical and describes the GitHub repository as a mirror."
+  },
+  {
+    "purl": "pkg:generic/helm",
+    "canonical": "pkg:github/helm/helm",
+    "project": "https://helm.sh/docs/v2/developers/",
+    "tags": "https://github.com/helm/helm/tree/v2.17.0",
+    "checkedAt": "2026-12-05",
+    "reason": "The Helm developer guide uses this repository for development. The v-prefixed release tags use the same semantic versions as the Helm client rules."
+  },
+  {
+    "purl": "pkg:generic/java",
+    "canonical": null,
+    "project": "https://openjdk.org/projects/jdk/",
+    "tags": "https://github.com/openjdk/jdk/tree/jdk-26-ga",
+    "checkedAt": "2026-12-05",
+    "reason": "The rules cover JDK support from multiple vendors. The OpenJDK development repository has its own build and GA tag conventions and does not identify those supported distributions."
+  },
+  {
+    "purl": "pkg:generic/minio",
+    "canonical": null,
+    "project": "https://github.com/minio/minio",
+    "tags": "https://github.com/minio/minio/tree/RELEASE.2025-10-15T17-29-55Z",
+    "checkedAt": "2026-12-05",
+    "reason": "MinIO tags use dates and times, which cannot be compared using the existing semantic-version scheme."
+  },
+  {
+    "purl": "pkg:generic/mongodb",
+    "canonical": null,
+    "project": "https://github.com/mongodb/mongo",
+    "tags": "https://github.com/mongodb/mongo/tree/r8.2.0",
+    "checkedAt": "2026-12-05",
+    "reason": "The repository is for MongoDB Server, but its r-prefixed tags cannot be supplied directly to the semantic-version matcher."
+  },
+  {
+    "purl": "pkg:generic/mysql",
+    "canonical": null,
+    "project": "https://dev.mysql.com/doc/mysql-installation-excerpt/8.0/en/installing-development-tree.html",
+    "tags": "https://github.com/mysql/mysql-server/tree/mysql-8.0.43",
+    "checkedAt": "2026-12-05",
+    "reason": "Oracle identifies this as the MySQL Server source, but repository tags include a mysql- prefix the semantic-version matcher cannot compare."
+  },
+  {
+    "purl": "pkg:generic/odoo",
+    "canonical": null,
+    "project": "https://www.odoo.com/documentation/19.0/administration/on_premise/source.html",
+    "tags": "https://github.com/odoo/odoo/tags",
+    "checkedAt": "2026-12-05",
+    "reason": "Odoo documents versioned branches rather than release tags for the Community repository. The rules use a semantic-version range."
+  },
+  {
+    "purl": "pkg:generic/php",
+    "canonical": null,
+    "project": "https://www.php.net/git.php",
+    "tags": "https://github.com/php/php-src/tree/php-8.2.0",
+    "checkedAt": "2026-12-05",
+    "reason": "PHP lists this as its source repository, but php-prefixed tags cannot be supplied directly to the semantic-version matcher."
+  },
+  {
+    "purl": "pkg:generic/postgresql",
+    "canonical": null,
+    "project": "https://www.postgresql.org/docs/current/git.html",
+    "tags": "https://github.com/postgres/postgres/tree/REL_15_0",
+    "checkedAt": "2026-12-05",
+    "reason": "PostgreSQL hosts the official repository on its infrastructure and labels the GitHub repository a mirror. Its REL tags also differ from the rule versions."
+  },
+  {
+    "purl": "pkg:generic/python",
+    "canonical": "pkg:github/python/cpython",
+    "project": "https://devguide.python.org/contrib/project/directory-structure/",
+    "tags": "https://github.com/python/cpython/tree/v3.13.0",
+    "checkedAt": "2026-12-05",
+    "reason": "The Developer’s Guide names the official CPython repository and identifies CPython as the interpreter distributed on python.org. Its tags use the PEP 440 versions in the rules."
+  },
+  {
+    "purl": "pkg:generic/redis",
+    "canonical": "pkg:github/redis/redis",
+    "project": "https://redis.io/docs/latest/operate/oss_and_stack/",
+    "tags": "https://github.com/redis/redis/tree/7.0.0",
+    "checkedAt": "2026-12-05",
+    "reason": "Redis identifies this as its core source repository. The Redis Open Source release tags use the semantic versions in the rules."
+  },
+  {
+    "purl": "pkg:generic/scala",
+    "canonical": null,
+    "project": "https://scala-lang.org/development/",
+    "tags": "https://github.com/scala/scala/tree/v2.11.12",
+    "checkedAt": "2026-12-05",
+    "reason": "Scala 2 and Scala 3 have separate source repositories. The generic rules include releases from both.",
+    "otherRepository": "https://github.com/scala/scala3/tree/3.2.2"
+  }
+]

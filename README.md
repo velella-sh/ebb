@@ -59,23 +59,25 @@ node.matches[0]?.date; // "2025-04-30"
 import { check } from "@velella/ebb";
 
 check("pkg:npm/left-pad", "1.3.0");
-check("pkg:generic/nodejs", "28.0.0");
+check("pkg:github/nodejs/node", "28.0.0");
 check("node", "18.20.4");
-check("pkg:generic/nodejs", "22.11.0", "2026-04-01");
+check("pkg:github/nodejs/node", "22.11.0", "2026-04-01");
 ```
 
 ```ts
 import { checkAll, rulesFor } from "@velella/ebb";
 
-const pythonEolRules = rulesFor("pkg:generic/python", { event: "end-of-life" });
+const pythonEolRules = rulesFor("pkg:github/python/cpython", { event: "end-of-life" });
 pythonEolRules.some((rule) => rule.id === "python.runtime.eol-3.10-and-older");
 
 const batch = checkAll([
   { purl: "pkg:npm/request", version: "2.88.2" },
-  { purl: "pkg:generic/nodejs", version: "18.20.4" },
+  { purl: "pkg:github/nodejs/node", version: "18.20.4" },
 ]);
 batch.summary.total;
 ```
+
+The legacy keys `pkg:generic/nodejs` and `pkg:generic/python` still work.
 
 ## CLI Usage
 

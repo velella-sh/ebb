@@ -43,6 +43,15 @@ Canonical PURL `pkg:github/erlang/otp`.
 - `elixir.erlang.eol-25`
 - `elixir.erlang.eol-26`
 
+### `pkg:generic/helm`
+
+Canonical PURL `pkg:github/helm/helm`.
+
+- `infrastructure.helm.end-of-active-support-2`
+- `infrastructure.helm.end-of-active-support-3`
+- `infrastructure.helm.eol-2`
+- `infrastructure.helm.eol-3`
+
 ### `pkg:generic/kubernetes`
 
 Canonical PURL `pkg:github/kubernetes/kubernetes`.
@@ -156,6 +165,95 @@ Canonical PURL `pkg:github/powershell/powershell`.
 - `shell.powershell.end-of-life-7.3`
 - `shell.powershell.end-of-life-7.4`
 - `shell.powershell.end-of-life-7.5`
+
+### `pkg:generic/python`
+
+Canonical PURL `pkg:github/python/cpython`.
+
+- `python.module.aifc.removed`
+- `python.module.asynchat.removed`
+- `python.module.asyncore.removed`
+- `python.module.audioop.removed`
+- `python.module.cgi.removed`
+- `python.module.cgitb.removed`
+- `python.module.chunk.removed`
+- `python.module.crypt.removed`
+- `python.module.distutils.removed`
+- `python.module.imghdr.removed`
+- `python.module.imp.removed`
+- `python.module.lib2to3.removed`
+- `python.module.mailcap.removed`
+- `python.module.msilib.removed`
+- `python.module.nis.removed`
+- `python.module.nntplib.removed`
+- `python.module.ossaudiodev.removed`
+- `python.module.pipes.removed`
+- `python.module.smtpd.removed`
+- `python.module.sndhdr.removed`
+- `python.module.spwd.removed`
+- `python.module.sunau.removed`
+- `python.module.telnetlib.removed`
+- `python.module.uu.removed`
+- `python.module.xdrlib.removed`
+- `python.runtime.eol-3.10-and-older`
+- `python.runtime.eol-3.11`
+- `python.runtime.eol-3.12`
+- `python.runtime.eol-3.13`
+- `python.runtime.eol-3.14`
+- `python.runtime.eol-3.15`
+- `python.runtime.eol-3.16`
+- `python.runtime.eol-3.9-and-older`
+- `python.symbol.ast.constant-nodes`
+- `python.symbol.asyncio.child-watcher`
+- `python.symbol.asyncio.get-event-loop`
+- `python.symbol.configparser.safeconfigparser`
+- `python.symbol.ctypes.setpointertype`
+- `python.symbol.datetime.utcfromtimestamp`
+- `python.symbol.datetime.utcnow`
+- `python.symbol.glob.glob0`
+- `python.symbol.http.server.cgihttprequesthandler`
+- `python.symbol.imp.cache-from-source`
+- `python.symbol.imp.find-module`
+- `python.symbol.imp.get-magic`
+- `python.symbol.imp.get-suffixes`
+- `python.symbol.imp.get-tag`
+- `python.symbol.imp.load-module`
+- `python.symbol.imp.load-source`
+- `python.symbol.imp.new-module`
+- `python.symbol.imp.reload`
+- `python.symbol.imp.source-from-cache`
+- `python.symbol.importlib.util.module-for-loader`
+- `python.symbol.importlib.util.set-loader`
+- `python.symbol.importlib.util.set-package`
+- `python.symbol.io.openwrapper`
+- `python.symbol.locale.format`
+- `python.symbol.locale.getdefaultlocale`
+- `python.symbol.locale.resetlocale`
+- `python.symbol.pkgutil.find-loader`
+- `python.symbol.platform.java-ver`
+- `python.symbol.pty.master-open`
+- `python.symbol.shutil.rmtree-onerror`
+- `python.symbol.sqlite3.enable-shared-cache`
+- `python.symbol.sqlite3.optimizedunicode`
+- `python.symbol.ssl.match-hostname`
+- `python.symbol.ssl.rand-pseudo-bytes`
+- `python.symbol.ssl.wrap-socket`
+- `python.symbol.sys.enablelegacywindowsfsencoding`
+- `python.symbol.sysconfig.expand-makefile-vars`
+- `python.symbol.typing.bytestring`
+- `python.symbol.typing.no-type-check-decorator`
+- `python.symbol.unittest.make-suite`
+- `python.symbol.unittest.removed-aliases`
+- `python.symbol.urllib.request.urlopen-cafile`
+- `python.symbol.webbrowser.macosx`
+
+### `pkg:generic/redis`
+
+Canonical PURL `pkg:github/redis/redis`.
+
+- `database.redis.end-of-life-5.0`
+- `database.redis.end-of-life-6.0`
+- `database.redis.end-of-life-7.0`
 
 ### `pkg:generic/ruby`
 

@@ -1,0 +1,36 @@
+{
+  "snapshot": {
+    "source": "git-commit",
+    "commit": "b8409d994da25e710d2278289504d9c4ac70067a",
+    "checkedAt": "2026-12-05"
+  },
+  "imageVariants": {
+    "path": "registry/tables/image-variants.json",
+    "status": "reviewed",
+    "linkedBaseIdentities": 3,
+    "followup": "https://github.com/velella-sh/ebb/issues/749"
+  },
+  "totalRules": 922,
+  "classes": {
+    "registered-type": {
+      "identities": 11,
+      "rules": 145
+    },
+    "proposed-type": {
+      "identities": 141,
+      "rules": 196
+    },
+    "no-confirmed-type": {
+      "identities": 84,
+      "rules": 279
+    }
+  },
+  "reachability": {
+    "storedRegisteredRules": 302,
+    "aliasedRules": 145,
+    "reachableRules": 447,
+    "percent": 48.5
+  },
+  "distinctGenericPurls": 236,
+  "rulesWithGenericPurl": 620
+}

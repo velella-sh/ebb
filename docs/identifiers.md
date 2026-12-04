@@ -23,13 +23,32 @@ CPE and endoflife.date IDs are identifiers for joining metadata. Ebb records the
 
 ## Audit the registry
 
-The 26 November 2026 audit snapshot has 229 generic identifiers and 575 rule rows. The current checkout reports 236 identifiers and 611 rows. It identifies 11 registered repository aliases, 141 managed-service selectors awaiting a type and 84 identifiers without a confirmed type. The report lists each excluded identity, its reason, the original rule sources in JSON and any independently identified images.
+The audit counts stored rules and generic rules reachable through a reviewed registered PURL alias.
+
+| Snapshot | Generic rule rows | Reachable rules | Reachable share |
+| --- | ---: | ---: | ---: |
+| December baseline | 620 | 447 / 922 | 48.5% |
+| 0.2.2 with aliases | 620 | 530 / 922 | 57.5% |
+| After the planned 0.2.4 switch | 392 | 530 / 922 | 57.5% |
+
+The reachable share is below 60% because the review retains generic keys for repository mirrors, release tags incompatible with the existing VERS scheme, and identities that refer to distributions, hosted services or features. Switching the stored key for already reachable rules leaves the reachable share unchanged.
+
+| Reason to keep a generic identity | Identities | Rule rows |
+| --- | ---: | ---: |
+| Managed service awaiting a registered type | 144 | 201 |
+| Operating system distribution | 10 | 32 |
+| Kubernetes API kind | 42 | 50 |
+| Feature or setting inside a project | 11 | 12 |
+| Rejected repository candidate | 15 | 97 |
+
+[Baseline](https://github.com/velella-sh/ebb/blob/main/metrics/purl/baseline-2026-12.json) · [0.2.2 result](https://github.com/velella-sh/ebb/blob/main/metrics/purl/after-0.2.2.json) · [Remaining generic identities](https://github.com/velella-sh/ebb/blob/main/metrics/purl/remaining.json)
 
 ```sh
 npm run build
 node dist/tools/purl-audit.js
 node dist/tools/purl-audit.js --ref 862a418 --json
-node dist/tools/purl-aliases-endoflife.js --checked-at 2026-12-02 --output registry/aliases.json --runtime-output src/purl-alias-data.ts
+node dist/tools/purl-audit.js --remaining
+node dist/tools/purl-audit.js --migration-md
 ```
 
 Pass `--input <file>` to reproduce the alias table using a saved response from the upstream `/api/v1/products/full` endpoint. See the [migration note](https://velella.sh/ebb/migration-canonical-purls/) for affected rule IDs and release policy.

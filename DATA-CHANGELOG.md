@@ -6,6 +6,10 @@ An Atom feed of these data updates is published at [`data-changelog.atom`](data-
 
 ---
 
+## Upcoming canonical PURL aliases
+
+Helm, CPython and Redis now resolve from `pkg:github/helm/helm`, `pkg:github/python/cpython` and `pkg:github/redis/redis`. The stored-key switch is planned no earlier than software release `0.2.4`, and the legacy keys keep matching until at least `1.0`. Rule IDs stay stable. [Migration note](https://velella.sh/ebb/migration-canonical-purls/)
+
 ## [0.4.0] - 2026-11-14
 
 ### Summary

@@ -5,11 +5,20 @@ import { isIsoDate } from "../src/registry.js";
 import { ENDOFLIFE_API } from "./importers/endoflife.js";
 import { liveContext } from "./importers/run.js";
 import { fetchJson, type ImporterContext } from "./importers/types.js";
-import { auditGenericPurls } from "./purl-audit.js";
+import { canonicalRepositories, readRepositoryReviews } from "./purl-audit.js";
 import { registryRules } from "./rule-cases.js";
 
 type Product = { name?: string; identifiers?: { type?: string; id?: string }[] };
 type Products = { result: Product[] };
+type AliasEntry = {
+  purl: string;
+  canonical?: string;
+  cpe: string[];
+  source: string;
+  endoflife?: string;
+  endoflifeSource?: string;
+  checkedAt: string;
+};
 
 export async function collectAliasIdentifiers(context: ImporterContext, keys: ReadonlySet<string>) {
   const { result } = await fetchJson<Products>(context, `${ENDOFLIFE_API}/full`);
@@ -37,6 +46,7 @@ async function main() {
   const { values } = parseArgs({
     options: {
       input: { type: "string" },
+      "canonical-only": { type: "boolean" },
       "checked-at": { type: "string" },
       output: { type: "string" },
       "runtime-output": { type: "string" },
@@ -44,41 +54,63 @@ async function main() {
   });
   const date = values["checked-at"] ?? new Date().toISOString().slice(0, 10);
   if (!isIsoDate(date)) throw new Error("--checked-at must be a calendar date (YYYY-MM-DD).");
-  const context = values.input
-    ? { now: new Date(date), fetchText: () => readFile(values.input!, "utf8") }
-    : liveContext(new Date(date));
-  const rules = await registryRules(process.cwd());
-  const canonicalByPurl = new Map(
-    auditGenericPurls(rules).rows.flatMap(({ purl, candidate, references }) =>
-      candidate ? [[purl, { canonical: candidate, source: references[0]! }] as const] : [],
-    ),
-  );
+  const root = process.cwd();
+  const rules = await registryRules(root);
   const keys = new Set(rules.map(({ purl }) => purl));
-  const identifiers = await collectAliasIdentifiers(
-    context,
-    new Set([...keys, ...[...canonicalByPurl.values()].map(({ canonical }) => canonical)]),
+  const canonicalByPurl = new Map(
+    [...canonicalRepositories(readRepositoryReviews(root))]
+      .filter(([purl]) => keys.has(purl))
+      .sort(([a], [b]) => a.localeCompare(b)),
   );
-  const aliases = [...keys].sort().flatMap((purl) => {
-    const canonical = canonicalByPurl.get(purl);
-    const legacyEntry = identifiers.get(purl);
-    const canonicalEntry = canonical && identifiers.get(canonical.canonical);
-    const entry =
-      legacyEntry && canonicalEntry && legacyEntry.endoflife !== canonicalEntry.endoflife
-        ? undefined
-        : (legacyEntry ?? canonicalEntry);
-    if (!canonical && !entry) return [];
-    return [
-      {
+  let aliases: AliasEntry[];
+  if (values["canonical-only"]) {
+    if (values.input) throw new Error("--canonical-only reads the existing registry/aliases.json.");
+    const existing = JSON.parse(await readFile("registry/aliases.json", "utf8")) as { aliases: AliasEntry[] };
+    const merged = new Map(existing.aliases.map((row) => [row.purl, row]));
+    for (const [purl, { canonical, source }] of canonicalByPurl) {
+      const row = merged.get(purl);
+      if (row?.canonical === canonical) continue;
+      merged.set(purl, {
         purl,
-        ...(canonical ?? {}),
-        cpe: entry?.cpe ?? [],
-        ...(entry ? { endoflife: entry.endoflife } : {}),
-        source: canonical?.source ?? entry!.source,
-        ...(canonical && entry ? { endoflifeSource: entry.source } : {}),
-        checkedAt: date,
-      },
-    ];
-  });
+        canonical,
+        cpe: row?.cpe ?? [],
+        ...(row?.endoflife ? { endoflife: row.endoflife } : {}),
+        source,
+        ...(row?.endoflife ? { endoflifeSource: row.endoflifeSource ?? row.source } : {}),
+        checkedAt: row?.checkedAt ?? date,
+      });
+    }
+    aliases = [...merged.values()].sort((a, b) => (a.purl < b.purl ? -1 : Number(a.purl > b.purl)));
+  } else {
+    const context = values.input
+      ? { now: new Date(date), fetchText: () => readFile(values.input!, "utf8") }
+      : liveContext(new Date(date));
+    const identifiers = await collectAliasIdentifiers(
+      context,
+      new Set([...keys, ...[...canonicalByPurl.values()].map(({ canonical }) => canonical)]),
+    );
+    aliases = [...keys].sort().flatMap((purl) => {
+      const canonical = canonicalByPurl.get(purl);
+      const legacyEntry = identifiers.get(purl);
+      const canonicalEntry = canonical && identifiers.get(canonical.canonical);
+      const entry =
+        legacyEntry && canonicalEntry && legacyEntry.endoflife !== canonicalEntry.endoflife
+          ? undefined
+          : (legacyEntry ?? canonicalEntry);
+      if (!canonical && !entry) return [];
+      return [
+        {
+          purl,
+          ...(canonical ? { canonical: canonical.canonical } : {}),
+          cpe: entry?.cpe ?? [],
+          ...(entry ? { endoflife: entry.endoflife } : {}),
+          source: canonical?.source ?? entry!.source,
+          ...(canonical && entry ? { endoflifeSource: entry.source } : {}),
+          checkedAt: date,
+        },
+      ];
+    });
+  }
   const serialized = `${JSON.stringify({ schemaVersion: "ebb.aliases.v1", aliases }, null, 2)}\n`;
   if (values.output) await writeFile(values.output, serialized);
   else process.stdout.write(serialized);
