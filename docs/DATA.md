@@ -328,10 +328,7 @@ After publishing a real release:
 
 ### Shipping fresh data in the npm package
 
-Following every published data release:
-1. The workflow automatically prepares a patch release of `@velella/ebb` by incrementing the patch version in `package.json` and opening a pull request (`chore/data-${VERSION}`).
-2. The PR description embeds the generated release notes and data diff summary.
-3. Merging and publishing the npm package remains the responsibility of the repository maintainer.
+After a data release, the workflow looks up the current public npm version of `@velella/ebb`. When it matches the version in the release checkout, the workflow bumps the patch version and opens `chore/data-${VERSION}` with the release notes and data diff. If the versions differ or npm cannot be reached, the workflow skips the patch PR and preserves the version in the checkout. The repository maintainer merges the patch PR and publishes the package.
 
 ### When a release fails
 

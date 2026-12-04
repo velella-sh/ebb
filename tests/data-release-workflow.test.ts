@@ -313,6 +313,41 @@ test("data-release-8: prepares a patch pull request with fresh data after releas
   assert.match(commands, /--body-file github-release-notes\.md/);
 });
 
+test("the data release only proposes a software bump from the public npm version", {
+  skip: process.platform === "win32",
+}, async (t) => {
+  const cwd = await stepDirectory(t);
+  const script = job.steps.find((step) => step.name === "Open pull request for package patch release")?.run;
+  assert.ok(script);
+  const stubs = `
+    jq() { [ "$*" = "-er .version package.json" ] && printf '0.2.1\\n'; }
+    npm() {
+      if [ "$*" = "view @velella/ebb version --registry https://registry.npmjs.org" ]; then
+        [ -n "$PUBLIC_VERSION" ] && printf '%s\\n' "$PUBLIC_VERSION"
+      else
+        printf 'npm %s\\n' "$*"
+      fi
+    }
+    git() { printf 'git %s\\n' "$*"; }
+    node() { printf 'node %s\\n' "$*"; }
+    gh() {
+      printf 'gh %s\\n' "$*"
+      [ "$1 $2" != "pr view" ]
+    }
+  `;
+  for (const publicVersion of ["0.2.0", "0.2.1", ""]) {
+    const result = runStep(cwd, stubs + script, { PUBLIC_VERSION: publicVersion, VERSION: "2026.12.04" });
+    assert.equal(result.status, 0, result.stderr);
+    if (publicVersion === "0.2.1") {
+      assert.match(result.stdout, /npm version patch --no-git-tag-version/);
+      assert.match(result.stdout, /gh pr create --head chore\/data-2026\.12\.04/);
+    } else {
+      assert.match(result.stdout, /[Ss]kipped/);
+      assert.doesNotMatch(result.stdout, /^(?:git|gh|npm version) /m);
+    }
+  }
+});
+
 test("the patch version is copied to the runtime and both registry manifests", {
   skip: process.platform === "win32",
 }, async (t) => {

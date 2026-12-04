@@ -377,6 +377,16 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          source_version=$(jq -er .version package.json)
+          if ! public_version=$(npm view @velella/ebb version --registry https://registry.npmjs.org); then
+            echo "::warning::Could not read the public npm version; skipped the package patch pull request."
+            exit 0
+          fi
+          if [ "$source_version" != "$public_version" ]; then
+            printf 'Package patch pull request skipped. Source version %s differs from public npm version %s.\n' "$source_version" "$public_version"
+            exit 0
+          fi
+
           branch="chore/data-${VERSION}"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
