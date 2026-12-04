@@ -5,12 +5,14 @@ import esbuild from "esbuild";
 import { Miniflare } from "miniflare";
 
 // Cloudflare Workers free plan limit: 1 MB compressed / 3 MB uncompressed
+const packedProject = process.env.EBB_PACKED_PROJECT;
+const edgeEntry = packedProject ? "@velella/ebb" : "./dist/src/browser.js";
 const CF_FREE_LIMIT_COMPRESSED_BYTES = 1_048_576;
 const CF_FREE_LIMIT_RAW_BYTES = 3_145_728;
 
 test("edge: measures Worker bundle size against Cloudflare free plan budget", async () => {
   const workerEntry = `
-    import { check, checkAll, createEbb, preload, replacementFor, rulesFor } from "./dist/src/browser.js";
+    import { check, checkAll, createEbb, preload, replacementFor, rulesFor } from "${edgeEntry}";
 
     export default {
       async fetch(request) {
@@ -28,7 +30,7 @@ test("edge: measures Worker bundle size against Cloudflare free plan budget", as
   const buildResult = await esbuild.build({
     stdin: {
       contents: workerEntry,
-      resolveDir: process.cwd(),
+      resolveDir: packedProject ?? process.cwd(),
       loader: "ts",
     },
     bundle: true,
@@ -69,7 +71,7 @@ test("edge: runs under workerd (Cloudflare Workers runtime)", async () => {
       rulesFor,
       createFetchLoader,
       setDataLoader,
-    } from "./dist/src/browser.js";
+    } from "${edgeEntry}";
 
     export default {
       async fetch(request) {
@@ -111,7 +113,7 @@ test("edge: runs under workerd (Cloudflare Workers runtime)", async () => {
   const buildResult = await esbuild.build({
     stdin: {
       contents: workerEntry,
-      resolveDir: process.cwd(),
+      resolveDir: packedProject ?? process.cwd(),
       loader: "ts",
     },
     bundle: true,

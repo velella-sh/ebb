@@ -6,14 +6,12 @@ import { createInterface } from "node:readline";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { Ajv2020 } from "ajv/dist/2020.js";
 
-import { BUNDLED_ECOSYSTEMS } from "../src/data-bundle.js";
 import { severityValues } from "../src/domain.js";
 import { parsePurl, purlIdentity } from "../src/purl.js";
 import { lifecycleEvents, validateRegistryV2 } from "../src/registry.js";
 import type { RegistryV2Rule } from "../src/registry.js";
 import { defaultRuleFiles, lintRuleFiles, renderRuleLintText } from "../src/rule-lint.js";
 import { parseVers, versContains, versionScheme } from "../src/vers/index.js";
-import { renderEcosystemModule } from "./build-ecosystem-modules.js";
 import { checkCases, matchingRules, readCases, registryRules, renderCaseFailure } from "./rule-cases.js";
 
 const toolRoot = fileURLToPath(new URL("../../", import.meta.url));
@@ -41,7 +39,6 @@ export async function addRule(root: string, rule: RegistryV2Rule, match: string,
   if (!/^[a-z][a-z0-9-]*$/.test(rule.ecosystem)) throw new Error("Invalid registry name.");
   const registryPath = `registry/${rule.ecosystem}.json`;
   const casePath = `cases/${rule.ecosystem}.json`;
-  const modulePath = `src/data/ecosystems/${rule.ecosystem}.ts`;
   const registry = validateRegistryV2(await readFile(join(root, registryPath), "utf8"));
   const schema = JSON.parse(await readFile(join(toolRoot, "schemas/rule.v2.schema.json"), "utf8"));
   const validator = new Ajv2020({ allErrors: true });
@@ -83,9 +80,6 @@ export async function addRule(root: string, rule: RegistryV2Rule, match: string,
     [registryPath, `${JSON.stringify(nextRegistry, null, 2)}\n`],
     [casePath, format(casePath, JSON.stringify({ cases: nextCases }))],
   ]);
-  if (BUNDLED_ECOSYSTEMS.some((ecosystem) => ecosystem === rule.ecosystem)) {
-    files.set(modulePath, format(modulePath, renderEcosystemModule(nextRegistry)));
-  }
 
   // Validate a staged copy first. An invalid rule or failing case never edits the contributor's files.
   const stage = await mkdtemp(join(root, ".new-rule-"));

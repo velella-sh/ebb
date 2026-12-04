@@ -1,4 +1,3 @@
-import { execSync } from "node:child_process";
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -7,23 +6,47 @@ import { gzipSync } from "node:zlib";
 import { generateSiteData } from "./site-data/generate.js";
 import { generateStaticApi } from "./static-api/generate.js";
 
-interface PackFile {
-  path: string;
-  size: number;
-  mode: number;
+import { type PackFile, packRegistryJson, packRelease } from "./pack-minify.js";
+
+export function groupSizes(files: readonly PackFile[]): Array<[string, number]> {
+  const groups = new Map([
+    ["dist/src/data", 0],
+    ["other dist/src", 0],
+    ["registry/*.json", 0],
+    ["registry/tables", 0],
+    ["schemas", 0],
+    ["conformance", 0],
+    ["other", 0],
+  ]);
+  for (const { path, size } of files) {
+    const group = path.startsWith("dist/src/data/")
+      ? "dist/src/data"
+      : path.startsWith("dist/src/")
+        ? "other dist/src"
+        : /^registry\/[^/]+\.json$/u.test(path)
+          ? "registry/*.json"
+          : path.startsWith("registry/tables/")
+            ? "registry/tables"
+            : path.startsWith("schemas/")
+              ? "schemas"
+              : path.startsWith("conformance/")
+                ? "conformance"
+                : "other";
+    groups.set(group, (groups.get(group) ?? 0) + size);
+  }
+  return [...groups].sort((a, b) => b[1] - a[1]);
 }
 
-interface PackResult {
-  id: string;
-  name: string;
-  version: string;
-  size: number;
-  unpackedSize: number;
-  shasum: string;
-  integrity: string;
-  filename: string;
-  files: PackFile[];
-  entryCount: number;
+export function packageBudgetErrors(
+  sizes: { size: number; unpackedSize: number },
+  budgets: { packed: number; unpacked: number },
+): string[] {
+  return [
+    { label: "Packed", size: sizes.size, budget: budgets.packed },
+    { label: "Unpacked", size: sizes.unpackedSize, budget: budgets.unpacked },
+  ]
+    .filter(({ size, budget }) => size > budget)
+    .map(({ label, size, budget }) => `${label} size (${size} bytes) exceeds budget of ${budget} bytes`);
 }
 
 export const STATIC_API_BUDGETS = {
@@ -44,6 +67,7 @@ export async function measureSize(options?: { apiDir?: string; siteDataDir?: str
   packedSize: number;
   unpackedSize: number;
   budget: number;
+  unpackedBudget: number;
   topFiles: PackFile[];
   dataGzipSize: number;
   staticApi: {
@@ -58,41 +82,39 @@ export async function measureSize(options?: { apiDir?: string; siteDataDir?: str
   };
 }> {
   const pkgJson = JSON.parse(readFileSync("package.json", "utf-8"));
-  const budget = pkgJson.ebb?.sizeBudget ?? 550000;
+  const { sizeBudget: budget, unpackedSizeBudget: unpackedBudget } = pkgJson.ebb as {
+    sizeBudget: number;
+    unpackedSizeBudget: number;
+  };
+  if (![budget, unpackedBudget].every((value) => Number.isSafeInteger(value) && value > 0)) {
+    throw new Error("Set positive integer ebb.sizeBudget and ebb.unpackedSizeBudget values in package.json");
+  }
   const apiBudgets = {
     indexGzip: pkgJson.ebb?.staticApiBudgets?.indexGzip ?? STATIC_API_BUDGETS.indexGzip,
     searchGzip: pkgJson.ebb?.staticApiBudgets?.searchGzip ?? STATIC_API_BUDGETS.searchGzip,
     allGzip: pkgJson.ebb?.staticApiBudgets?.allGzip ?? STATIC_API_BUDGETS.allGzip,
   };
 
-  const stdout = execSync("npm pack --dry-run --json", { encoding: "utf-8" });
-  const parsed: PackResult[] = JSON.parse(stdout);
-  const pack = parsed[0];
-  if (!pack) {
-    throw new Error("No pack result returned by npm pack");
-  }
+  const pack = packRelease();
 
   // Top 10 largest files
   const topFiles = [...pack.files].sort((a, b) => b.size - a.size).slice(0, 10);
 
-  // Measure gzip size of data files in registry
-  let totalDataRaw = Buffer.alloc(0);
-  for (const f of pack.files) {
-    if (f.path.startsWith("registry/") && f.path.endsWith(".json")) {
-      try {
-        const content = readFileSync(f.path);
-        totalDataRaw = Buffer.concat([totalDataRaw, content]);
-      } catch {
-        // File may be generated
-      }
-    }
-  }
-  const dataGzipSize = totalDataRaw.length > 0 ? gzipSync(totalDataRaw).length : 0;
+  const registryFiles = pack.files.filter(({ path }) => /^registry\/(?:tables\/)?[^/]+\.json$/u.test(path));
+  const registryData = Buffer.concat(registryFiles.map(({ path }) => packRegistryJson(path, ".")));
+  const dataGzipSize = registryData.length > 0 ? gzipSync(registryData).length : 0;
 
   console.log(`Package: ${pack.name}@${pack.version}`);
   console.log(`Packed size:   ${formatBytes(pack.size)}`);
   console.log(`Unpacked size: ${formatBytes(pack.unpackedSize)}`);
-  console.log(`Size budget:   ${formatBytes(budget)}`);
+  console.log(`Packed budget: ${formatBytes(budget)}`);
+  console.log(`Unpacked budget: ${formatBytes(unpackedBudget)}`);
+  console.log(`Files: ${pack.entryCount}`);
+
+  console.log("\nUnpacked size by group:");
+  for (const [group, size] of groupSizes(pack.files)) {
+    console.log(`  ${group.padEnd(22)} ${formatBytes(size)}`);
+  }
   if (dataGzipSize > 0) {
     console.log(`Registry data (gzipped): ${formatBytes(dataGzipSize)}`);
   }
@@ -173,11 +195,9 @@ export async function measureSize(options?: { apiDir?: string; siteDataDir?: str
     `  Total size:        ${formatBytes(siteDataTotalBytes)} (${siteDataTotalFiles} files) (budget: ${formatBytes(siteDataBudget)})`,
   );
 
-  let failed = false;
-  if (pack.size > budget) {
-    console.error(`\n❌ Error: Packed size (${pack.size} bytes) exceeds budget of ${budget} bytes!`);
-    failed = true;
-  }
+  const budgetErrors = packageBudgetErrors(pack, { packed: budget, unpacked: unpackedBudget });
+  let failed = budgetErrors.length > 0;
+  for (const error of budgetErrors) console.error(`\n❌ Error: ${error}`);
   if (indexGzip > apiBudgets.indexGzip) {
     console.error(
       `\n❌ Error: index.json gzip size (${indexGzip} bytes) exceeds budget of ${apiBudgets.indexGzip} bytes!`,
@@ -210,6 +230,7 @@ export async function measureSize(options?: { apiDir?: string; siteDataDir?: str
     packedSize: pack.size,
     unpackedSize: pack.unpackedSize,
     budget,
+    unpackedBudget,
     topFiles,
     dataGzipSize,
     staticApi: {

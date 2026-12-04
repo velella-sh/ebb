@@ -63,7 +63,6 @@ test("the standalone tool confirms and writes a rule, its ecosystem module and p
       { purl: "pkg:npm/test-quick-add", version: "2.0.0", rules: [] },
     ]);
     assert.deepEqual(await checkCases(root), { checked: 2, failures: [] });
-    assert.match(await readFile(join(root, "src/data/ecosystems/npm.ts"), "utf8"), /npm\.package\.test-quick-add\.eol/);
   } finally {
     await rm(root, { recursive: true, force: true });
   }

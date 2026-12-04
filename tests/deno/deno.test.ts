@@ -1,10 +1,13 @@
 import assert from "node:assert/strict";
 import { execFile, execFileSync, spawnSync } from "node:child_process";
 import { once } from "node:events";
-import { readFile } from "node:fs";
+import { mkdtempSync, readFile, rmSync } from "node:fs";
 import { createServer } from "node:http";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { test } from "node:test";
 import { promisify } from "node:util";
+import { packageTarball } from "../package-tarball.js";
 
 function isDenoAvailable(): boolean {
   try {
@@ -80,17 +83,25 @@ test("deno: executes standard root entry with file permissions", { skip: !isDeno
 });
 
 test("deno: checks the packaged root from an HTTP module URL, as on JSR", { skip: !isDenoAvailable() }, async (t) => {
+  const directory = mkdtempSync(join(tmpdir(), "ebb-jsr-pack-"));
+  t.after(() => rmSync(directory, { recursive: true, force: true }));
+  const tarball = packageTarball(process.cwd(), directory);
+  execFileSync("tar", ["-xzf", tarball, "-C", directory]);
+
   const server = createServer((request, response) => {
     const { pathname } = new URL(request.url ?? "/", "http://localhost");
-    const file = /^\/(dist\/src\/[\w./-]+\.js)$/.exec(pathname)?.[1];
+    const file = /^\/(dist\/src\/[\w./-]+\.js|registry\/[\w./-]+\.json)$/.exec(pathname)?.[1];
     if (!file) {
       response.writeHead(404).end();
       return;
     }
 
-    readFile(file, (error, source) => {
+    readFile(join(directory, "package", file), (error, source) => {
       if (error) response.writeHead(404).end();
-      else response.writeHead(200, { "Content-Type": "application/javascript" }).end(source);
+      else {
+        const mime = file.endsWith(".json") ? "application/json" : "application/javascript";
+        response.writeHead(200, { "Content-Type": mime }).end(source);
+      }
     });
   });
   server.listen(0, "127.0.0.1");

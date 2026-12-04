@@ -37,7 +37,7 @@ test("every exported entry point installs and loads cleanly from a packed tarbal
       "utf8",
     );
 
-    execFileSync(npmCmd, ["install", "--prefer-offline", "--no-audit", "--no-fund", tarballPath], {
+    execFileSync(npmCmd, ["install", "--offline", "--ignore-scripts", "--no-audit", "--no-fund", tarballPath], {
       cwd: appDir,
       stdio: "pipe",
     });
@@ -50,10 +50,20 @@ test("every exported entry point installs and loads cleanly from a packed tarbal
     await writeFile(join(appDir, "snapshot.json"), serializeDataBundle(snapshot));
     await writeFile(join(appDir, "snapshot.json.sigstore.json"), "{}");
 
-    const installedDistSrc = join(appDir, "node_modules", "@velella", "ebb", "dist", "src");
+    const installedPkg = join(appDir, "node_modules", "@velella", "ebb");
+    const installedDistSrc = join(installedPkg, "dist", "src");
+    const { exports } = JSON.parse(await readFile(join(installedPkg, "package.json"), "utf8")) as {
+      exports: Record<string, string | Record<string, string> | null>;
+    };
+    const explicitSubpaths = Object.entries(exports).filter(
+      ([name, value]) => name.startsWith("./") && !name.includes("*") && value !== null,
+    );
+    const registryDir = join(installedPkg, "registry");
+    const registryPaths = (await readdir(registryDir)).filter((name) => name.endsWith(".json"));
+    registryPaths.push(...(await readdir(join(registryDir, "tables"))).map((name) => `tables/${name}`));
     // ./mcp is a public export; ./mcp/* is intentionally blocked (null).
     const subpaths = (await collectJsModules(installedDistSrc)).filter(
-      (name) => name !== "index" && name !== "mcp" && !name.startsWith("mcp/") && name !== "pick-version",
+      (name) => name !== "mcp" && !name.startsWith("mcp/") && name !== "pick-version",
     );
     assert.ok(subpaths.length >= 40, `expected >= 40 dist/src subpaths in tarball, found ${subpaths.length}`);
 
@@ -63,6 +73,14 @@ test("every exported entry point installs and loads cleanly from a packed tarbal
       verifyScript,
       `
 import assert from "node:assert/strict";
+import { Socket } from "node:net";
+import { createRequire } from "node:module";
+import { readFile } from "node:fs/promises";
+const offline = () => { throw new Error("packed check attempted to access the network"); };
+globalThis.fetch = offline;
+Socket.prototype.connect = offline;
+const require = createRequire(import.meta.url);
+assert.throws(() => require("@velella/ebb"), /ESM-only/);
 
 const root = await import("@velella/ebb");
 assert.deepEqual(Object.keys(root).sort(), [
@@ -160,11 +178,33 @@ const mcp = await import("@velella/ebb/mcp");
 assert.equal(typeof mcp.McpServer, "function");
 await assert.rejects(() => import("@velella/ebb/mcp/format"), (err) => err?.code === "ERR_PACKAGE_PATH_NOT_EXPORTED");
 
+const dataRoot = new URL("./node_modules/@velella/ebb/", import.meta.url);
+for (const path of ${JSON.stringify(registryPaths)}) {
+  const jsonFile = new URL(\`registry/\${path}\`, dataRoot);
+  const registry = JSON.parse(await readFile(jsonFile, "utf8"));
+  const imported = await import(\`@velella/ebb/registry/\${path}\`, { with: { type: "json" } });
+  assert.deepEqual(imported.default, registry, path);
+  if (registry.schemaVersion === "ebb.registry.v2") {
+    const name = registry.ecosystem;
+    const module = await import(\`@velella/ebb/data/ecosystems/\${name}\`);
+    assert.deepEqual(structuredClone(module.rules), registry.rules, name);
+    assert.deepEqual(structuredClone(module.data), registry, name);
+    assert.notEqual(module.rules[0], imported.default.rules[0], name);
+  }
+}
+for (const [path, target] of ${JSON.stringify(explicitSubpaths)}) {
+  const options = typeof target === "string" && target.endsWith(".json") ? { with: { type: "json" } } : undefined;
+  assert.equal(typeof await import(\`@velella/ebb/\${path.slice(2)}\`, options), "object", path);
+}
 const subpaths = JSON.parse(process.env.EBB_SUBPATHS);
 for (const subpath of subpaths) {
   const mod = await import(\`@velella/ebb/\${subpath}\`);
   assert.equal(typeof mod, "object", \`expected object module for \${subpath}\`);
   assert.notEqual(mod, null, \`expected non-null module for \${subpath}\`);
+  if (subpath.startsWith("data/ecosystems/")) {
+    const alias = subpath.replace("data/ecosystems/", "data/");
+    assert.equal(await import(\`@velella/ebb/\${alias}\`), mod, alias);
+  }
 }
 console.log(JSON.stringify({ verifiedSubpaths: subpaths.length }));
 `,

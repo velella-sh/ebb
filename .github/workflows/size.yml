@@ -24,10 +24,10 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Measure package size
+      - name: Check packed and unpacked package budgets
         shell: bash
         run: |
-          npm run size | tee size-report.txt
+          npm run size 2>&1 | tee size-report.txt
 
       - name: Publish size summary
         if: always()

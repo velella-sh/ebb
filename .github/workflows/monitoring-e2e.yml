@@ -32,7 +32,7 @@ jobs:
       - name: Build and pack CLI
         run: |
           npm run build
-          npm pack --silent
+          npm run pack:release --silent
 
       - name: Validate Prometheus alerts with promtool
         run: |

@@ -1,0 +1,69 @@
+import { execFileSync } from "node:child_process";
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const npm = process.platform === "win32" ? "npm.cmd" : "npm";
+
+export interface PackFile {
+  path: string;
+  size: number;
+}
+
+export interface PackResult {
+  name: string;
+  version: string;
+  size: number;
+  unpackedSize: number;
+  filename: string;
+  files: PackFile[];
+  entryCount: number;
+}
+
+function pack(cwd: string, args: string[]): PackResult {
+  const stdout = execFileSync(npm, ["pack", "--ignore-scripts", "--json", ...args], { cwd, encoding: "utf8" });
+  const result = (JSON.parse(stdout) as PackResult[])[0];
+  if (!result) throw new Error("npm pack did not return a package");
+  return result;
+}
+
+export function packRegistryJson(path: string, root: string): Buffer {
+  const raw = readFileSync(join(root, path));
+  // The signed dataset's prediction table also ships in npm. Preserve its published hash.
+  if (path === "registry/tables/predictions.json") return raw;
+  return Buffer.from(JSON.stringify(JSON.parse(raw.toString("utf8"))));
+}
+
+export function packRelease(
+  options: { root?: string; destination?: string; report?: (message: string) => void } = {},
+): PackResult {
+  const root = resolve(options.root ?? ".");
+  const contents = pack(root, ["--dry-run"]);
+  const stage = mkdtempSync(join(tmpdir(), "ebb-pack-"));
+  try {
+    for (const { path, size } of contents.files) {
+      const source = join(root, path);
+      const target = join(stage, path);
+      mkdirSync(dirname(target), { recursive: true });
+
+      if (/^registry\/(?:tables\/)?[^/]+\.json$/u.test(path)) {
+        const content = packRegistryJson(path, root);
+        writeFileSync(target, content);
+        if (content.length < size) options.report?.(`${path}: ${size - content.length} bytes saved`);
+      } else {
+        copyFileSync(source, target);
+      }
+    }
+
+    return pack(stage, options.destination ? ["--pack-destination", resolve(options.destination)] : ["--dry-run"]);
+  } finally {
+    rmSync(stage, { recursive: true, force: true });
+  }
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const destination = process.argv[2] ?? ".";
+  const result = packRelease({ destination, report: (message) => console.error(message) });
+  console.log(result.filename);
+}

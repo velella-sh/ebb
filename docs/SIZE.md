@@ -7,33 +7,42 @@ permalink: /size/
 
 # Package Size and Budget
 
-The npm package has no runtime dependencies. CI caps the packed tarball using `ebb.sizeBudget` in [`package.json`](https://github.com/velella-sh/ebb/blob/main/package.json). `npm run size` prints the cap and the measured size. See [dated performance measurements](/benchmarks/) for the test environment and commands. [Infrastructure size decision](/decisions/infrastructure-size-budget/) · [Compatibility size decision](/decisions/compatibility-size-budget/) · [Conformance size decision](/decisions/conformance-size-budget/) · [PURL alias size decision](/decisions/purl-alias-size-budget/)
+The npm package has no runtime dependencies. CI enforces both limits in [package.json](https://github.com/velella-sh/ebb/blob/main/package.json). The compressed npm tarball may be at most 550,000 bytes (`ebb.sizeBudget`). Its extracted files may total at most 4,500,000 bytes (`ebb.unpackedSizeBudget`).
 
-Consumers can import `@velella/ebb/data/<ecosystem>` to use a single ecosystem. Package tarball size and a downstream application’s bundle size are measured separately.
+Consumers can import `@velella/ebb/data/<ecosystem>` to bundle a single ecosystem. See the [dated performance measurements](/benchmarks/) for application bundle sizes and timings.
 
-## How Size is Measured
-
-Package size is measured automatically using `npm pack --dry-run --json` via:
+## How Size Is Measured
 
 :::terminal
 $ npm run size
 :::
 
-The tool calculates:
-1. Total packed tarball size.
-2. Total unpacked size.
-3. Top 10 largest files included in the package.
-4. Gzipped size of the core registry data.
+The command measures the same staged package prepared for release by `npm run pack:release`. It reports packed bytes, unpacked bytes, file count, unpacked bytes by group, and the ten largest files. It also checks the existing static API and site data budgets. GitHub Actions runs the command on every pull request.
 
-In CI, every pull request runs this check (`.github/workflows/size.yml`) and fails if the packed size exceeds the defined budget in `package.json`.
+The [package diet decision](/decisions/package-diet-budget/) records the baseline and savings. Earlier decisions cover [infrastructure](/decisions/infrastructure-size-budget/), [compatibility](/decisions/compatibility-size-budget/), [conformance](/decisions/conformance-size-budget/), [PURL aliases](/decisions/purl-alias-size-budget/), [successors](/decisions/successor-data-budget/), and the [lifecycle badge](/decisions/lifecycle-badge-size-budget/).
 
-The [successor data budget decision](/decisions/successor-data-budget/) and [conformance budget decision](/decisions/conformance-size-budget/) record the measured increases. [Lifecycle badge budget decision](/decisions/lifecycle-badge-size-budget/)
+## Package Contents
 
-## Raising the Budget
+| Path | Consumer or use |
+| --- | --- |
+| `ATTRIBUTION.md` | Attribution for the shipped data. |
+| `LICENSE` | MIT terms for the library and tooling. |
+| `LICENSE-DATA` | CC BY 4.0 terms for the lifecycle data. |
+| `README.md` | npm package documentation and quickstart. |
+| `conformance/` | Released consumer vectors and adapter for the `ebb conformance` command. |
+| `data/` | Sigstore trust root used for offline bundle signature verification and its attribution. |
+| `dist/` | Compiled library exports and types, CLI, MCP server, offline declaration validator, and rule route lookup. |
+| `lifecycle.json` | The package’s own machine-readable lifecycle declaration, referenced in `package.json`. |
+| `llms-full.txt` | Expanded Ebb reference for offline agent tools. |
+| `llms.txt` | Compact Ebb reference and links for agent tools. |
+| `package.json` | npm package identity, exports, binary, and configuration. |
+| `registry/` | Offline ecosystem rules and tables read by the library, public registry subpaths, and browser-compatible data modules. |
+| `schemas/` | JSON schemas for the distributed data formats and consumer artifacts. |
+| `server.json` | Published MCP server package metadata. |
+| `skills/` | The documented Ebb agent skill and its manifests. |
 
-The budget exists to prevent accidental packaging bloat (e.g. shipping build artifacts, tests, or unminified vendor files).
+The eval-task, source-heal, and source-report schemas serve repository tooling. Their source and tests remain in the repository. The `./*` export maps the compiled JavaScript tree, including the conformance modules, so removing its modules would break subpaths.
 
-To raise the budget:
-1. Open a discussion or decision record explaining why the size increase is necessary (e.g. addition of new ecosystem data rules).
-2. Update `"sizeBudget"` in `package.json` under the `"ebb"` key.
-3. Run `npm run size` to verify the new cap against the packed tarball.
+## Raising a Budget
+
+Document why the increase is needed and the measured change. Update the affected `ebb.sizeBudget` or `ebb.unpackedSizeBudget` in `package.json`, then run `npm run size`. The release workflow checks both limits again against the exact published npm artifact.
