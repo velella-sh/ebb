@@ -61,4 +61,6 @@ The [package release workflow](https://github.com/velella-sh/ebb/blob/main/.gith
 
 ## Check a release candidate
 
-A pull request that changes the release workflow builds, measures, and uploads a candidate tarball and its checksum as the `npm-release` workflow artifact. A maintainer can run the Release workflow on `main` to repeat those checks. To also record candidate build provenance in GitHub's attestation store, explicitly set the `attest` input to true. That run verifies the candidate's workflow, branch and commit and supplies the signed bundle as the separate `npm-provenance` workflow artifact. A manual run builds artifacts without publishing a package or GitHub release.
+A pull request that changes the release workflow builds and measures a candidate tarball. Clean consumer tests install that exact tarball and exercise the public exports, CLI, MCP server and scanner bridge. The job summary records the source commit, tarball checksum and test counts. The workflow uploads the tarball and its checksum as the `npm-release` artifact after the tests pass without skips.
+
+A maintainer can run the Release workflow on `main` to repeat those checks. To also record candidate build provenance in GitHub's attestation store, explicitly set the `attest` input to true. That run verifies the candidate's workflow, branch and commit and supplies the signed bundle as the separate `npm-provenance` workflow artifact. A manual run builds artifacts without publishing a package or GitHub release.

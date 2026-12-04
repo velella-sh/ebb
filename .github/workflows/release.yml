@@ -43,9 +43,11 @@ jobs:
         run: |
           version=$(jq -er .version package.json)
           budget=$(jq -er .ebb.sizeBudget package.json)
+          test "$(jq -er .version jsr.json)" = "$version"
+          test "$(jq -er .version server.json)" = "$version"
+          test "$(jq -er '.packages[] | select(.registryType == "npm" and .identifier == "@velella/ebb") | .version' server.json)" = "$version"
           if [ "$GITHUB_EVENT_NAME" = push ]; then
             test "$GITHUB_REF_NAME" = "v$version"
-            test "$(jq -er .version jsr.json)" = "$version"
           fi
           destination="$RUNNER_TEMP/npm-release"
           mkdir -p "$destination"
@@ -57,6 +59,27 @@ jobs:
           test "$size" -le "$budget"
           sha256sum "$tarball" > "$tarball.sha256"
           echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Test the exact tarball from a clean consumer
+        shell: bash
+        env:
+          VERSION: ${{ steps.pack.outputs.version }}
+        run: |
+          destination="$RUNNER_TEMP/npm-release"
+          tarball="velella-ebb-$VERSION.tgz"
+          (cd "$destination" && sha256sum --check "$tarball.sha256")
+          results="$RUNNER_TEMP/exact-package-test.tap"
+          EBB_TEST_TARBALL="$destination/$tarball" node --test --test-reporter=tap \
+            dist/tests/exports/pack.test.js dist/tests/mcp/packed.test.js dist/tests/bridge/cli.test.js | tee "$results"
+          grep -Fxq '# skipped 0' "$results"
+          (cd "$destination" && sha256sum --check "$tarball.sha256")
+          {
+            printf '### Clean consumer checks for %s\n\n' "$GITHUB_SHA"
+            printf '```text\n'
+            cat "$destination/$tarball.sha256"
+            grep -E '^# (tests|pass|fail|skipped) ' "$results"
+            printf '```\n'
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

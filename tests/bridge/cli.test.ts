@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { test } from "node:test";
 import { runCli } from "../../src/cli.js";
+import { packageTarball } from "../package-tarball.js";
 
 const REPO_ROOT = resolve(process.cwd());
 const TRIVY_FIXTURE = join(REPO_ROOT, "tests", "fixtures", "trivy", "image-report.json");
@@ -81,13 +82,7 @@ test("ebb bridge works from npm pack tarball in a clean project on both recorded
   const tempRoot = await mkdtemp(join(tmpdir(), "ebb-bridge-pack-test-"));
 
   try {
-    const packStdout = execFileSync(npmCmd, ["pack", "--silent", "--ignore-scripts", "--pack-destination", tempRoot], {
-      cwd: REPO_ROOT,
-      encoding: "utf8",
-    }).trim();
-    const tarballName = packStdout.split(/\r?\n/).filter(Boolean).at(-1);
-    assert.ok(tarballName, `expected npm pack output, got: "${packStdout}"`);
-    const tarballPath = join(tempRoot, tarballName);
+    const tarballPath = packageTarball(REPO_ROOT, tempRoot);
 
     const appDir = join(tempRoot, "app");
     await mkdir(appDir, { recursive: true });

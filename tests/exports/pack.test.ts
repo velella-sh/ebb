@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import { join, relative, resolve } from "node:path";
 import { test } from "node:test";
 import { buildDataBundle, serializeDataBundle } from "../../src/data-bundle.js";
+import { packageTarball } from "../package-tarball.js";
 
 const npmCmd = process.platform === "win32" ? "npm.cmd" : "npm";
 
@@ -26,14 +27,7 @@ test("every exported entry point installs and loads cleanly from a packed tarbal
   const repoRoot = resolve(".");
   const tempRoot = await mkdtemp(join(tmpdir(), "ebb-pack-test-"));
   try {
-    // Build already runs before tests; skip prepack so parallel test workers do not race on dist/.
-    const packStdout = execFileSync(npmCmd, ["pack", "--silent", "--ignore-scripts", "--pack-destination", tempRoot], {
-      cwd: repoRoot,
-      encoding: "utf8",
-    }).trim();
-    const tarballName = packStdout.split(/\r?\n/).filter(Boolean).at(-1);
-    assert.ok(tarballName, `expected npm pack to print tarball filename, got: "${packStdout}"`);
-    const tarballPath = join(tempRoot, tarballName);
+    const tarballPath = packageTarball(repoRoot, tempRoot);
 
     const appDir = join(tempRoot, "app");
     await mkdir(appDir, { recursive: true });

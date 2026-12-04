@@ -2,8 +2,9 @@ import assert from "node:assert/strict";
 import { execFileSync, spawn, type ChildProcessWithoutNullStreams } from "node:child_process";
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { basename, join, resolve } from "node:path";
 import { describe, it } from "node:test";
+import { packageTarball } from "../package-tarball.js";
 import { StdioJsonRpcSession } from "./stdio-wait.js";
 
 const npmCmd = process.platform === "win32" ? "npm.cmd" : "npm";
@@ -29,18 +30,8 @@ describe("MCP packed tarball stdio", () => {
     let child: ChildProcessWithoutNullStreams | undefined;
     let session: StdioJsonRpcSession | undefined;
     try {
-      const packStdout = execFileSync(
-        npmCmd,
-        ["pack", "--silent", "--ignore-scripts", "--pack-destination", tempRoot],
-        {
-          cwd: repoRoot,
-          encoding: "utf8",
-        },
-      ).trim();
-      const tarballName = packStdout.split(/\r?\n/).filter(Boolean).at(-1);
-      assert.ok(tarballName, `expected npm pack output, got: ${packStdout}`);
-      assert.equal(tarballName, expectedTarballName(rootPkg.version));
-      const tarballPath = join(tempRoot, tarballName);
+      const tarballPath = packageTarball(repoRoot, tempRoot);
+      assert.equal(basename(tarballPath), expectedTarballName(rootPkg.version));
 
       const appDir = join(tempRoot, "app");
       mkdirSync(appDir, { recursive: true });
