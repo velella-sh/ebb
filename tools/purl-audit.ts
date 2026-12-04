@@ -299,13 +299,14 @@ function loadAudit(root: string, ref?: string, checkedAt?: string) {
   const aliases = aliasContents
     ? (JSON.parse(aliasContents) as { aliases: { purl: string; canonical?: string }[] }).aliases
     : [];
-  const publishedAliases = new Set(
+  const publishedAliases = new Map(
     aliases.flatMap(({ purl, canonical }) =>
-      canonical && registeredTypes.has(parsePurl(canonical).type) ? [purl] : [],
+      canonical && registeredTypes.has(parsePurl(canonical).type) ? [[purl, canonical] as const] : [],
     ),
   );
+  const publishedIdentities = new Set(publishedAliases.keys());
   const reviews = readRepositoryReviews(root, ref ? commit : undefined);
-  const report = auditGenericPurls(rules, variants, reviews, publishedAliases);
+  const report = auditGenericPurls(rules, variants, reviews, publishedIdentities);
   return {
     snapshot: { source: ref ? "git-commit" : "working-tree", commit, checkedAt },
     imageVariants: {
@@ -315,16 +316,12 @@ function loadAudit(root: string, ref?: string, checkedAt?: string) {
       followup: "https://github.com/velella-sh/ebb/issues/749",
     },
     ...report,
-    migration: migrationRules(rules, canonicalRepositories(reviews), publishedAliases),
-    remaining: () => remainingIdentities(report.rows, publishedAliases),
+    migration: migrationRules(rules, publishedAliases),
+    remaining: () => remainingIdentities(report.rows, publishedIdentities),
   };
 }
 
-function migrationRules(
-  rules: readonly RuleInput[],
-  repositories: ReadonlyMap<string, CanonicalAlias>,
-  publishedAliases: ReadonlySet<string>,
-) {
+function migrationRules(rules: readonly RuleInput[], publishedAliases: ReadonlyMap<string, string>) {
   const idsByPurl = new Map<string, string[]>();
   for (const { id, purl } of rules) {
     if (!id || !publishedAliases.has(purl)) continue;
@@ -334,7 +331,7 @@ function migrationRules(
   }
   return [...idsByPurl]
     .sort(([a], [b]) => lexical(a, b))
-    .map(([purl, ids]) => ({ purl, canonical: repositories.get(purl)!.canonical, ids: ids.sort(lexical) }));
+    .map(([purl, ids]) => ({ purl, canonical: publishedAliases.get(purl)!, ids: ids.sort(lexical) }));
 }
 
 export function migrationMarkdown(entries: ReturnType<typeof migrationRules>): string {
@@ -371,7 +368,9 @@ export function remainingIdentities(rows: readonly AuditRow[], publishedAliases:
     } else {
       throw new Error(`No remaining-identity reason was reviewed for ${row.purl}.`);
     }
-    return [{ purl: row.purl, rules: row.rules, reasonClass, reason: row.reason, references: row.references }];
+    const references =
+      reasonClass === "managed-service" ? [...new Set([serviceProposal, ...row.references])] : row.references;
+    return [{ purl: row.purl, rules: row.rules, reasonClass, reason: row.reason, references }];
   });
 }
 

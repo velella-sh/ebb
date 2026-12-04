@@ -17,7 +17,7 @@ An image identified by Docker or OCI has its own lifecycle. The image variant ta
 
 ## Reviewed aliases
 
-The [published alias table](https://velella.sh/ebb/api/v1/aliases.json) maps canonical repository PURLs to their legacy Ebb keys. `check()` and `checkAll()` mark a match resolved through the table with `matchedVia: "alias"`. `rulesFor()` returns the original stored rules. All three compare the version using the original rule's VERS. An existing exact PURL takes precedence when the active data contains both identities.
+The [published alias table](https://velella.sh/ebb/api/v1/aliases.json) pairs canonical repository PURLs with their legacy Ebb keys. Lookup follows either direction when the requested identity has no exact stored rule. `check()` and `checkAll()` mark a match resolved through the table with `matchedVia: "alias"`. `rulesFor()` returns the original stored rules. All three compare the version using the original rule's VERS. An existing exact PURL takes precedence when the active data contains both identities.
 
 CPE and endoflife.date IDs are identifiers for joining metadata. Ebb records them with the evidence URL and review day only where endoflife.date reports the same unversioned PURL verbatim. Each legacy or reviewed canonical PURL may identify at most one product in that source. Ebb does not translate a CPE, product name or vendor namespace into a rule key. Lifecycle dates come from Ebb rule evidence. [Alias schema](https://velella.sh/ebb/api/v1/schemas/aliases.v1.schema.json) · [endoflife.date API](https://endoflife.date/docs/api/v1/)
 
