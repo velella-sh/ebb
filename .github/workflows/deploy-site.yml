@@ -24,8 +24,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      SITE_DATA_VERSION: "2026.11.11"
-      SITE_DATA_SHA256: "09f3f558e6708b6f7ec8fd4df0494601d4c1c99eb50526f7db20591a3852f3a4"
+      SITE_DATA_VERSION: "2026.12.04"
+      SITE_DATA_SHA256: "b266115299683b67090d812e0900f1bf98e3c093f082723d7d2c61758974a2c9"
     outputs:
       eol-compat-sha256: ${{ steps.eol-compat.outputs.sha256 }}
     permissions:
@@ -228,7 +228,22 @@ jobs:
           EBB_SITE_BUNDLE="$bundle" EBB_SITE_SIGNATURE="$bundle.sigstore.json" \
             EBB_SITE_RELEASED_EBB="$RUNNER_TEMP/site-tools/node_modules/@velella/ebb" \
             EBB_SITE_VERSION="$SITE_DATA_VERSION" EBB_SITE_SHA256="$SITE_DATA_SHA256" EBB_SITE_AS_OF="$SITE_AS_OF" \
-            EBB_SITE_BUILT_HTML="$RUNNER_TEMP/site" node --test dist/tests/site-data-signed.test.js dist/tests/site-metadata.test.js dist/tests/site-feeds.test.js dist/tests/cutoff/questions.test.js
+            EBB_SITE_BUILT_HTML="$RUNNER_TEMP/site" node --test dist/tests/site-data-signed.test.js dist/tests/site-metadata.test.js dist/tests/site-feeds.test.js
+      - name: Check the frozen cutoff question key
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(jq -er .dataVersion evals/cutoff/questions.json)
+          sha256=$(jq -er .sha256 evals/cutoff/questions.json)
+          release_dir="$RUNNER_TEMP/cutoff-release"
+          bundle="ebb-data-$version.json"
+          gh release download "data-v$version" --repo velella-sh/ebb --dir "$release_dir" \
+            --pattern "$bundle" --pattern "$bundle.sigstore.json" \
+            --pattern release-log.jsonl --pattern release-log.jsonl.sigstore.json
+          EBB_SITE_BUNDLE="$release_dir/$bundle" EBB_SITE_SIGNATURE="$release_dir/$bundle.sigstore.json" \
+            EBB_SITE_RELEASED_EBB="$RUNNER_TEMP/site-tools/node_modules/@velella/ebb" \
+            EBB_SITE_VERSION="$version" EBB_SITE_SHA256="$sha256" \
+            node --test dist/tests/cutoff/questions.test.js
       - name: Build static API
         run: |
           declaration_index="$RUNNER_TEMP/site-release/declared.json"
