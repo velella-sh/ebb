@@ -5,7 +5,7 @@ layout: doc
 permalink: /cutoff-report/
 ---
 
-[Download the comparison card](/ebb/assets/cutoff-card.svg). [Raw recordings and reproduction files](https://github.com/velella-sh/ebb/releases/tag/cutoff-2026-12-04).
+[Download the comparison card](https://velella.sh/ebb/assets/cutoff-card.svg). [Raw recordings and reproduction files](https://github.com/velella-sh/ebb/releases/tag/cutoff-2026-12-04).
 
 ## End-of-life recommendations by prompt arm
 

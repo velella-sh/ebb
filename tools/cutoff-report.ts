@@ -93,7 +93,7 @@ function render(set: QuestionSet, models: ReportModel[], raw: string | null) {
   });
   const frontmatter = preview
     ? "# Cutoff evaluation preview\n\n**Synthetic preview. These rates summarize authored fixture answers only.**"
-    : `---\ntitle: Cutoff evaluation report\ndescription: ${label} · Baseline ${baseline!.endOfLife} · With Ebb ${withEbb!.endOfLife}\nlayout: doc\npermalink: /cutoff-report/\n---\n\n[Download the comparison card](/ebb/assets/cutoff-card.svg). [Raw recordings and reproduction files](${raw}).`;
+    : `---\ntitle: Cutoff evaluation report\ndescription: ${label} · Baseline ${baseline!.endOfLife} · With Ebb ${withEbb!.endOfLife}\nlayout: doc\npermalink: /cutoff-report/\n---\n\n[Download the comparison card](https://velella.sh/ebb/assets/cutoff-card.svg). [Raw recordings and reproduction files](${raw}).`;
   const reproduction = raw
     ? [
         `gh release download ${raw.split("/").at(-1)} --repo velella-sh/ebb --dir recordings \\`,
