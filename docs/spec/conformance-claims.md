@@ -23,10 +23,10 @@ The suite version was `1.0.0-rc.2`, tested on 2026-12-02 UTC from [checkout c5c2
 
 | Reader | Tested schemes | Tested profiles | Results |
 | --- | --- | --- | --- |
-| [Go v0.1.0](https://pkg.go.dev/github.com/velella-sh/ebb/readers/go@v0.1.0) | `semver`, `npm`, `golang`, `pep440`, `pypi` | Core, `ebb.prediction.v1`, `historical-projection`, `purl-aliases` | 23 passed, 0 failed, 1 outside scope |
+| [Go v0.1.0](https://pkg.go.dev/github.com/velella-sh/ebb/readers/go@v0.1.0), now [ebb-go](https://github.com/velella-sh/ebb-go) | `semver`, `npm`, `golang`, `pep440`, `pypi` | Core, `ebb.prediction.v1`, `historical-projection`, `purl-aliases` | 23 passed, 0 failed, 1 outside scope |
 | [Python 0.1.0 wheel built from source](https://github.com/velella-sh/ebb/tree/c5c20bafb4b07ab86e749b3222e126ba334f63b8/readers/python#readme) | `semver`, `npm`, `pep440`, `pypi` | Core, `ebb.prediction.v1`, `historical-projection`, `purl-aliases`, `maintainer-declaration` | 23 passed, 0 failed, 1 outside scope in the default suite. All 17 declaration vectors passed. |
 
-The [Go reader instructions](https://github.com/velella-sh/ebb/tree/c5c20bafb4b07ab86e749b3222e126ba334f63b8/readers/go#develop) describe running the shared suite. To replay the Go result using the published module, install the adapter with `go install github.com/velella-sh/ebb/readers/go/cmd/ebb-conformance@v0.1.0` and use that binary.
+The Go module moved to [velella-sh/ebb-go](https://github.com/velella-sh/ebb-go). Its v0.1.1 release was rerun on 2026-12-04 UTC against the suite built from [commit 96ee2af](https://github.com/velella-sh/ebb/tree/96ee2af85063b430471775f819eba48d2bb99a48) with the same result: 23 passed, 0 failed, 1 outside scope. To replay it, install the adapter with `go install github.com/velella-sh/ebb-go/cmd/ebb-conformance@v0.1.1` and use that binary. The [instructions](https://github.com/velella-sh/ebb-go#develop) describe running the shared suite.
 
 ## Report an incorrect claim
 
