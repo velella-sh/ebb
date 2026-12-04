@@ -27,6 +27,8 @@ jobs:
           cache: npm
       - run: npm run build --silent
       - name: Draft from commit-pinned declarations
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: node dist/tools/importers/run.js declared --out drafts.json
       - name: Compare draft entries and rules with the reviewed registry
         id: review

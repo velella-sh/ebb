@@ -88,7 +88,7 @@ export async function runImporter(importer: Importer, context: ImporterContext):
 }
 
 /** A context that reads from the network, for maintainer runs and scheduled CI. */
-export function liveContext(now: Date = new Date(), timeoutMs = 30_000): ImporterContext {
+export function liveContext(now: Date = new Date(), timeoutMs = 30_000, githubToken?: string): ImporterContext {
   return {
     now,
     async fetchText(url, options) {
@@ -96,17 +96,39 @@ export function liveContext(now: Date = new Date(), timeoutMs = 30_000): Importe
       let failure = "no attempt";
       for (let attempt = 0; attempt < 2; attempt++) {
         try {
-          const response = await fetch(url, {
+          const followPermanentRedirect = options?.redirect === "same-origin";
+          const authenticateGitHub =
+            followPermanentRedirect && githubToken && new URL(url).origin === "https://api.github.com";
+          const request: RequestInit = {
             method,
-            redirect: options?.redirect ?? "follow",
+            redirect: followPermanentRedirect ? "manual" : "follow",
             headers: {
               "user-agent": "ebb-importer (+https://github.com/velella-sh/ebb)",
               accept: options?.accept ?? "application/json,text/plain,text/html;q=0.8,*/*;q=0.5",
+              ...(authenticateGitHub ? { authorization: `Bearer ${githubToken}` } : {}),
               ...(options?.body === undefined ? {} : { "content-type": "application/json" }),
             },
             ...(options?.body === undefined ? {} : { body: options.body }),
             signal: AbortSignal.timeout(timeoutMs),
-          });
+          };
+          if (options?.redirect === "error") request.redirect = "error";
+          let response = await fetch(url, request);
+          if (followPermanentRedirect && (response.status === 301 || response.status === 308)) {
+            const location = response.headers.get("location");
+            if (location) {
+              const origin = new URL(url);
+              const target = new URL(location, origin);
+              if (
+                target.protocol === "https:" &&
+                target.origin === origin.origin &&
+                !target.username &&
+                !target.password
+              ) {
+                await response.body?.cancel();
+                response = await fetch(target, { ...request, redirect: "error" });
+              }
+            }
+          }
           if (response.ok) return await response.text();
           failure = `HTTP ${response.status}`;
           if (response.status < 500) break;
@@ -167,15 +189,17 @@ export async function execute(
     }
     return drafts;
   }
+  const githubToken = importer.id === "declared" ? (process.env.GH_TOKEN ?? process.env.GITHUB_TOKEN) : undefined;
+  const live = liveContext(now, undefined, githubToken);
   if (options.record) {
-    const recorder = recordingContext(liveContext(now));
+    const recorder = recordingContext(live);
     try {
       return await run(recorder.context);
     } finally {
       await writeRecording(options.record, recorder.recording(importer.id));
     }
   }
-  return run(liveContext(now));
+  return run(live);
 }
 
 async function registeredImporters(): Promise<readonly RegisteredImporter[]> {

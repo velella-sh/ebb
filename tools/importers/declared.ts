@@ -5,7 +5,7 @@ import type { DeclaredCandidate } from "./declared-candidates.js";
 import { NPM_NAME, registryUrl } from "./npm.js";
 import { normalizeProject, PYPI_NAME } from "./pypi.js";
 import { fetchJson, ImporterError } from "./types.js";
-import type { ImporterContext } from "./types.js";
+import type { FetchOptions, ImporterContext } from "./types.js";
 
 type JsonObject = Record<string, unknown>;
 
@@ -70,9 +70,9 @@ function pinnedFile(manifest: JsonObject, path: string) {
 
 const notFound = (error: unknown) => error instanceof ImporterError && /HTTP 404\b/u.test(error.message);
 
-async function optionalText(context: ImporterContext, source: string) {
+async function optionalText(context: ImporterContext, source: string, redirect: FetchOptions["redirect"] = "error") {
   try {
-    return await context.fetchText(source, { redirect: "error" });
+    return await context.fetchText(source, { redirect });
   } catch (error) {
     if (!notFound(error)) throw error;
     return undefined;
@@ -181,7 +181,7 @@ function sourceRepositories(value: unknown): string[] {
 
 async function resolveTag(context: ImporterContext, repository: string, tag: string) {
   const git = `https://api.github.com/repos/${repository}/git`;
-  const reference = await optionalText(context, `${git}/ref/tags/${encodeURIComponent(tag)}`);
+  const reference = await optionalText(context, `${git}/ref/tags/${encodeURIComponent(tag)}`, "same-origin");
   if (reference === undefined) return undefined;
   const value: unknown = JSON.parse(reference);
   if (!isObject(value) || value.ref !== `refs/tags/${tag}`) {
@@ -194,7 +194,7 @@ async function resolveTag(context: ImporterContext, repository: string, tag: str
     if (object.type === "commit") return sha;
     if (object.type !== "tag" || seen.has(sha) || seen.size === 5) break;
     seen.add(sha);
-    const body = await optionalText(context, `${git}/tags/${sha}`);
+    const body = await optionalText(context, `${git}/tags/${sha}`, "same-origin");
     if (body === undefined) break;
     const annotation: unknown = JSON.parse(body);
     if (!isObject(annotation) || annotation.sha !== sha) break;

@@ -11,8 +11,8 @@ export const PENDING_REVIEWER = "pending-review";
  * tests replay recordings and no importer needs its own network code.
  */
 export interface FetchOptions {
-  /** Keep a page of a verified upstream feed on its origin. */
-  redirect?: "error";
+  /** Reject redirects, or allow one permanent redirect within the original HTTPS origin. */
+  redirect?: "error" | "same-origin";
   /** Value for the `Accept` header, for sources that serve several formats from one URL. */
   accept?: string;
   /**
