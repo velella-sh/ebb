@@ -71,9 +71,9 @@ for (const name of readdirSync(src, { recursive: true, encoding: "utf8" })) {
             : kind === "stderr"
               ? (/\breturn ([012]);/.exec(node.parent.parent.getText(source))?.[1] ?? "—")
               : "—";
-      const cell = (value: string) => value.replace(/\|/g, "\\|").replace(/\x60/g, "’");
+      const cells = [file, `${line}`, kind, errorClass, code, body, exit, fix ? "yes" : "—", docs ? "yes" : "—"];
       groups[surface].push(
-        [file, `${line}`, kind, errorClass, code, cell(body), exit, fix ? "yes" : "—", docs ? "yes" : "—"].join(" | "),
+        cells.map((value) => value.replace(/[&<>\\|`]/g, (character) => `&#${character.charCodeAt(0)};`)).join(" | "),
       );
     }
     ts.forEachChild(node, visit);
