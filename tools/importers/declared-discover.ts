@@ -6,7 +6,7 @@ import { ImporterError, fetchJson } from "./types.js";
 import type { ImporterContext } from "./types.js";
 
 // Proposed stable URL in #870 and #939. Discovery does not fetch or validate the schema.
-export const DECLARATION_SCHEMA_URL = "https://velella.sh/ebb/schemas/lifecycle/1.0/declaration.schema.json";
+export const DECLARATION_SCHEMA_URL = "https://velella.sh/ebb/schemas/lifecycle/declaration.schema.json";
 const endpoint = "https://api.github.com/search/code";
 const importer = "declared-discover";
 const pageSize = 30;

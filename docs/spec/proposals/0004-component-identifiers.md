@@ -7,7 +7,7 @@ permalink: /spec/proposals/0004-component-identifiers/
 
 ## Summary
 
-Record how a consumer compares component identities and how Ebb uses a reviewed table to resolve aliases. [ELF-MATCH-01](https://velella.sh/ebb/spec/1.0/matching/#elf-match-01) · [ELF-MATCH-06](https://velella.sh/ebb/spec/1.0/matching/#elf-match-06) · [Identifier rules issue](https://github.com/velella-sh/ebb/issues/882) · [Matching aliases issue](https://github.com/velella-sh/ebb/issues/918)
+Record how a consumer compares component identities and how Ebb uses a reviewed table to resolve aliases. [ELF-MATCH-01](https://velella.sh/ebb/spec/matching/#elf-match-01) · [ELF-MATCH-06](https://velella.sh/ebb/spec/matching/#elf-match-06) · [Identifier rules issue](https://github.com/velella-sh/ebb/issues/882) · [Matching aliases issue](https://github.com/velella-sh/ebb/issues/918)
 
 ## Motivation
 
@@ -21,7 +21,7 @@ Existing lifecycle records used a versionless PURL and kept the affected version
 
 ### After
 
-The normative comparison uses canonical type, namespace and name. The version is evaluated separately, and qualifiers and subpaths are excluded from that identity comparison. An optional reviewed alias preserves the stored PURL, range and rule ID. Ebb chooses a confirmed registered type when it describes the artifact, retains generic keys where no type is confirmed, and distinguishes an image from its base operating system. [Matching requirements](https://velella.sh/ebb/spec/1.0/matching/) · [Ebb identifier guide](https://velella.sh/ebb/identifiers/)
+The normative comparison uses canonical type, namespace and name. The version is evaluated separately, and qualifiers and subpaths are excluded from that identity comparison. An optional reviewed alias preserves the stored PURL, range and rule ID. Ebb chooses a confirmed registered type when it describes the artifact, retains generic keys where no type is confirmed, and distinguishes an image from its base operating system. [Matching requirements](https://velella.sh/ebb/spec/matching/) · [Ebb identifier guide](https://velella.sh/ebb/identifiers/)
 
 ## Compatibility
 
@@ -33,4 +33,4 @@ Retrospective record. The source change records its review in the pull requests.
 
 ## Decision
 
-Recorded in 1.0.0-rc.1 and implemented in the alias table on 2026-12-02 UTC. Explicit aliases let a verified upstream identity reach the same lifecycle evidence without changing stored keys. [Spec publication](https://github.com/velella-sh/ebb/pull/1134) · [Alias implementation](https://github.com/velella-sh/ebb/pull/1143)
+Recorded in the specification and implemented in the alias table on 2026-12-02 UTC. Explicit aliases let a verified upstream identity reach the same lifecycle evidence without changing stored keys. [Spec publication](https://github.com/velella-sh/ebb/pull/1134) · [Alias implementation](https://github.com/velella-sh/ebb/pull/1143)

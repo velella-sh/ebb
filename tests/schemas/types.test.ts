@@ -54,7 +54,7 @@ function toType(schema: Schema, definitions: Record<string, Schema>): string {
 }
 
 test("the 1.0 wire rule agrees with the exported RegistryV2Rule type", async () => {
-  const schema = JSON.parse(await readFile("schemas/lifecycle/1.0/rule.schema.json", "utf8")) as Schema;
+  const schema = JSON.parse(await readFile("schemas/lifecycle/rule.schema.json", "utf8")) as Schema;
   const wireType = toType(schema, schema.$defs ?? {});
   const source = `
 import type { RegistryV2Rule } from "./src/index.js";

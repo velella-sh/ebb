@@ -41,7 +41,7 @@ test("the packed standalone schema implementation agrees with Ajv on each declar
     assert.equal((declarationAnswer(request, validateDeclaration) as { status: string }).status, "valid", path);
   }
 
-  for (const file of ["docs/lifecycle-file.md", "docs/spec/1.0/declaration.md"]) {
+  for (const file of ["docs/lifecycle-file.md", "docs/spec/declaration.md"]) {
     const content = await readFile(file, "utf8");
     for (const [, language, raw] of content.matchAll(/```(json|toml)\n([\s\S]*?)\n```/gu)) {
       if (language === "toml") {

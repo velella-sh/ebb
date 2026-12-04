@@ -16,7 +16,7 @@ test("chooses the latest stable reachable tag and reads its committed schemas", 
   repo.write(schema, { type: "object" });
   repo.tag("1.0.0");
   repo.write("schemas/vendor/vendored.schema.json", false);
-  repo.write("schemas/lifecycle/1.0/example.schema.json", { type: "string" });
+  repo.write("schemas/lifecycle/example.schema.json", { type: "string" });
   const commit = repo.tag("1.1.0");
   repo.tag("1.2.0-rc.1");
   repo.git("switch", "-qc", "other-release");
@@ -26,7 +26,7 @@ test("chooses the latest stable reachable tag and reads its committed schemas", 
   const baseline = readReleaseBaseline(repo.path);
   assert.equal(baseline.tag, "v1.1.0");
   assert.equal(baseline.commit, commit);
-  assert.deepEqual([...baseline.schemas.keys()], ["schemas/lifecycle/1.0/example.schema.json", schema]);
+  assert.deepEqual([...baseline.schemas.keys()], ["schemas/lifecycle/example.schema.json", schema]);
 
   rmSync(join(repo.path, schema));
   repo.write("schemas/new.schema.json", true);

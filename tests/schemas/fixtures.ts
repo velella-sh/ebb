@@ -5,7 +5,7 @@ import { Ajv2020 } from "ajv/dist/2020.js";
 import { isRegistryFile } from "../../src/rule-lint.js";
 import { lifecycleSchemaUrl } from "../../tools/static-api/schemas.js";
 
-export const lifecycleSchemaDir = "schemas/lifecycle/1.0";
+export const lifecycleSchemaDir = "schemas/lifecycle";
 
 export async function readJson(path: string): Promise<AnySchemaObject> {
   return JSON.parse(await readFile(path, "utf8")) as AnySchemaObject;

@@ -2,10 +2,10 @@
 title: Predicted dates
 description: Optional planning estimates, ranges and confidence.
 layout: doc
-permalink: /spec/1.0/predictions/
+permalink: /spec/predictions/
 ---
 
-The optional `ebb.prediction.v1` profile records predictions as separate objects. The rule's `deadline` describes its event. A prediction's `predictedEnd` carries a point `date`, inclusive `low` and `high` calendar-day bounds, and a `precision` field that determines how to display the point estimate. [Prediction wire format](https://velella.sh/ebb/formats/prediction.v1/) · [Rule object](https://velella.sh/ebb/spec/1.0/rule/)
+The optional `ebb.prediction.v1` profile records predictions as separate objects. The rule's `deadline` describes its event. A prediction's `predictedEnd` carries a point `date`, inclusive `low` and `high` calendar-day bounds, and a `precision` field that determines how to display the point estimate. [Prediction wire format](https://velella.sh/ebb/formats/prediction.v1/) · [Rule object](https://velella.sh/ebb/spec/rule/)
 
 ### ELF-PREDICT-01
 

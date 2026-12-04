@@ -22,14 +22,14 @@ const registry: RegistryV2 = { schemaVersion: "ebb.registry.v2", ecosystem: "npm
 
 test("all authored vectors validate and cite every matching, event and prediction requirement", async () => {
   const ajv = new Ajv2020();
-  for (const name of ["rule", "prediction"]) ajv.addSchema(await readJson(`schemas/lifecycle/1.0/${name}.schema.json`));
+  for (const name of ["rule", "prediction"]) ajv.addSchema(await readJson(`schemas/lifecycle/${name}.schema.json`));
   const validate = ajv.compile(await readJson("conformance/vector.schema.json"));
   const { get } = await lifecycleValidators();
   const validateDocument = get("document");
   const ids = new Set<string>();
   for (const name of ["matching", "events", "predictions"]) {
     const records = fixtures.flat();
-    const spec = await readFile(`docs/spec/1.0/${name}.md`, "utf8");
+    const spec = await readFile(`docs/spec/${name}.md`, "utf8");
     const headings = [...spec.matchAll(/^### (ELF-[A-Z]+-\d+)$/gm)].map(([, id]) => id);
     for (const id of headings)
       assert.ok(
@@ -53,7 +53,7 @@ test("all authored vectors validate and cite every matching, event and predictio
 
 test("producer reports invalid documents, unique IDs, HTTPS, matching schemes, real dates and future-event constraints", async () => {
   assert.deepEqual(await checkProducer(registry, today), []);
-  const $schema = "https://velella.sh/ebb/schemas/lifecycle/1.0/document.schema.json";
+  const $schema = "https://velella.sh/ebb/schemas/lifecycle/document.schema.json";
   assert.deepEqual(await checkProducer({ ...registry, $schema }, today), []);
   assert.match(
     (await checkProducer({ ...registry, $schema: "https://example.test/other" }, today)).join("\n"),

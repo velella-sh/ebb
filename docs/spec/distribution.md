@@ -2,12 +2,12 @@
 title: Distribution and signatures
 description: Registry and bundle formats, content hashes, and Sigstore verification.
 layout: doc
-permalink: /spec/1.0/distribution/
+permalink: /spec/distribution/
 ---
 
 ### ELF-DIST-01
 
-A registry MUST declare `schemaVersion: "ebb.registry.v2"`, its `ecosystem`, and a `rules` array. The optional `freshness.maxReviewAgeDays` is a review threshold. Registry rules MUST satisfy the [rule and evidence requirements](https://velella.sh/ebb/spec/1.0/rule/). [Registry v2 schema](https://github.com/velella-sh/ebb/blob/main/schemas/registry.v2.schema.json)
+A registry MUST declare `schemaVersion: "ebb.registry.v2"`, its `ecosystem`, and a `rules` array. The optional `freshness.maxReviewAgeDays` is a review threshold. Registry rules MUST satisfy the [rule and evidence requirements](https://velella.sh/ebb/spec/rule/). [Registry v2 schema](https://github.com/velella-sh/ebb/blob/main/schemas/registry.v2.schema.json)
 
 ### ELF-DIST-02
 

@@ -5,7 +5,7 @@ layout: doc
 permalink: /schema-evolution/
 ---
 
-The schema evolution report compares the working tree with the newest reachable stable package tag. It applies the [Lifecycle Format versioning policy](https://velella.sh/ebb/spec/1.0/versioning/) to Ebb’s first-party schemas. The current [deprecation register](https://github.com/velella-sh/ebb/blob/main/schemas/deprecations.json) records published exceptions and frozen paths.
+The schema evolution report compares the working tree with the newest reachable stable package tag. It applies the [Lifecycle Format versioning policy](https://velella.sh/ebb/spec/versioning/) to Ebb’s first-party schemas. The current [deprecation register](https://github.com/velella-sh/ebb/blob/main/schemas/deprecations.json) records published exceptions and frozen paths.
 
 ## Run the comparison
 
@@ -24,10 +24,10 @@ The baseline is read from immutable Git objects at the resolved commit. The comm
 
 | Class | Before | After | Draft requirement |
 | --- | --- | --- | --- |
-| Breaking | `"required": ["observedAt"]` | `"required": ["observedAt", "method"]` rejects older records without `method`. | [ELF-VERSION-02](https://velella.sh/ebb/spec/1.0/versioning/#elf-version-02) |
-| Additive | `"enum": ["manual"]` | `"enum": ["manual", "imported"]` still accepts the earlier value. | [ELF-VERSION-02](https://velella.sh/ebb/spec/1.0/versioning/#elf-version-02) |
-| Editorial | `"description": "Rule date."` | `"description": "Date the rule was observed."` clarifies an annotation. | [ELF-VERSION-05](https://velella.sh/ebb/spec/1.0/versioning/#elf-version-05) |
-| Unknown | `"oneOf": [{ "type": "string" }]` | `"oneOf": [{ "type": "string" }, { "const": "manual" }]` requires checking branch overlap. | [ELF-VERSION-05](https://velella.sh/ebb/spec/1.0/versioning/#elf-version-05) |
+| Breaking | `"required": ["observedAt"]` | `"required": ["observedAt", "method"]` rejects older records without `method`. | [ELF-VERSION-02](https://velella.sh/ebb/spec/versioning/#elf-version-02) |
+| Additive | `"enum": ["manual"]` | `"enum": ["manual", "imported"]` still accepts the earlier value. | [ELF-VERSION-02](https://velella.sh/ebb/spec/versioning/#elf-version-02) |
+| Editorial | `"description": "Rule date."` | `"description": "Date the rule was observed."` clarifies an annotation. | [ELF-VERSION-05](https://velella.sh/ebb/spec/versioning/#elf-version-05) |
+| Unknown | `"oneOf": [{ "type": "string" }]` | `"oneOf": [{ "type": "string" }, { "const": "manual" }]` requires checking branch overlap. | [ELF-VERSION-05](https://velella.sh/ebb/spec/versioning/#elf-version-05) |
 
 The tool handles required fields, enums, standard types, simple numeric and length bounds, and property changes where its surrounding rules make them unambiguous. It resolves JSON Pointer references into first-party local files. Changed external, unresolved or unsupported reference forms are unknown. Replacing a pattern, adding a typed property to a previously open object, changing an exclusive branch, or changing an unsupported keyword requires a semantic review. Classifications describe the changed constraints. Check real instances when surrounding schemas can interact through a reference or an exclusive branch. Use the draft [JSON Schema core](https://json-schema.org/draft/2020-12/json-schema-core) and [validation vocabulary](https://json-schema.org/draft/2020-12/json-schema-validation) for keyword interactions.
 
@@ -54,10 +54,10 @@ Add an entry to `schemas/deprecations.json` while the deprecated field still wor
 }
 ```
 
-The gate requires an exact file and JSON Pointer match, the same entry in the earlier reachable package release tag, and a current package version at or after `removeIn`. The example above is hypothetical. The valid removal window follows [ELF-VERSION-03](https://velella.sh/ebb/spec/1.0/versioning/#elf-version-03). Unknown findings require classification with a compatibility test.
+The gate requires an exact file and JSON Pointer match, the same entry in the earlier reachable package release tag, and a current package version at or after `removeIn`. The example above is hypothetical. The valid removal window follows [ELF-VERSION-03](https://velella.sh/ebb/spec/versioning/#elf-version-03). Unknown findings require classification with a compatibility test.
 
 ## Freeze a published schema
 
-The register’s `frozen` list accepts individual file paths or complete directories under `schemas/lifecycle/`. Add `schemas/lifecycle/1.0/` when the specification reaches `1.0.0` final. Once it is frozen on the base branch, CI rejects changes to the directory’s schema bytes and filenames, and rejects removing the freeze from the register. A release tag with a frozen entry also protects that scope in the local check.
+The register’s `frozen` list accepts individual file paths or complete directories under `schemas/lifecycle/`. The Lifecycle Format has no version numbers, so its schemas change only additively under [ELF-VERSION-02](https://velella.sh/ebb/spec/versioning/#elf-version-02) and are not frozen. Once a path is frozen on the base branch, CI rejects changes to the directory’s schema bytes and filenames, and rejects removing the freeze from the register. A release tag with a frozen entry also protects that scope in the local check.
 
-GitHub can retain a passing check from an earlier base if the branch rules allow an out-of-date pull request to merge. When the final 1.0 freeze lands, update and recheck any open pull request that changes the frozen schemas before merging it.
+GitHub can retain a passing check from an earlier base if the branch rules allow an out-of-date pull request to merge. When a freeze lands, update and recheck any open pull request that changes the frozen schemas before merging it.

@@ -1,26 +1,53 @@
 ---
 title: Ebb Lifecycle Format
-description: Current and archived versions of the format for evidence-backed software lifecycle data.
+description: Scope, terminology and conformance for evidence-backed lifecycle data.
 layout: doc
 permalink: /spec/
 ---
 
-The Ebb Lifecycle Format defines how to describe a software lifecycle event, identify the versions it applies to, and carry evidence for the claim. Its specification version is independent of the Ebb implementation and package version.
+This specification describes lifecycle events for software components. A rule joins a Package URL to a VERS range and states what happened, which evidence supports it, and when the evidence was observed and reviewed. The format leaves vulnerability identifiers, licence obligations, and identity relationships beyond the Package URL to their own specifications.
 
-## Current release candidate
+## Terms
 
-[Read 1.0.0-rc.2](https://velella.sh/ebb/spec/1.0/) and use the [1.0 JSON Schema catalog](https://velella.sh/ebb/schemas/lifecycle/1.0/) to find schema IDs. The final 1.0.0 specification is pending.
+| Term | Meaning |
+| --- | --- |
+| Component | A package, platform or other software item identified by a Package URL. |
+| Rule | A stable record of one lifecycle event for one component and one affected version range. |
+| Event | A change in lifecycle state or an announced boundary in the support timeline. |
+| Release line | A producer's named series of component releases. Its version range determines membership. |
+| Prediction | A planning estimate for an unannounced date, recorded in an optional profile. |
+| Maintainer declaration | A component maintainer’s machine-readable timetable or link to a CLE feed. |
+| Producer | A party that creates or publishes records or distributions in the format. |
+| Consumer | A party that reads or reports on a record or distribution. |
 
-## Cite a release candidate
+## Conformance
 
-| Version | Specification source | Schema files |
-| --- | --- | --- |
-| 1.0.0-rc.2 (current) | [Source at publication](https://github.com/velella-sh/ebb/tree/ec56dec4e793ea2fbb4b4dfcdc005c085e650d73/docs/spec/1.0) | [Schemas at publication](https://github.com/velella-sh/ebb/tree/ec56dec4e793ea2fbb4b4dfcdc005c085e650d73/schemas/lifecycle/1.0) |
-| 1.0.0-rc.1 (archived) | [Source at publication](https://github.com/velella-sh/ebb/tree/353eaaf52af9f8568dba241526e4baa02248440a/docs/spec/1.0) | [Schemas first published during rc.1](https://github.com/velella-sh/ebb/tree/dadd37d972a9ad771d64554b9a12ea2949e36637/schemas/lifecycle/1.0) |
+The uppercase requirement keywords have the meanings defined in [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119.html) and [RFC 8174](https://www.rfc-editor.org/rfc/rfc8174.html). Each requirement heading has a stable identifier of the form `ELF-<section>-<n>`. A vector cites the uppercase identifier and links to its lowercase fragment. Examples and implementation notes are informative unless a requirement explicitly refers to them.
 
-For a version-specific citation, open the relevant chapter or schema from its commit-pinned directory and use that file’s link.
+### ELF-SCOPE-01
 
-## Changes and proposals
+A conforming producer MUST provide a rule for each lifecycle claim, with a component identity, an affected range and evidence. A conforming consumer MUST apply the requirements for the profiles it claims. Core conformance covers rule structure, the event vocabulary, evidence and version matching. The signed bundle profile adds the distribution verification requirements.
 
-- [Specification changelog](https://velella.sh/ebb/spec/changelog/)
-- [Specification proposal and decision records](https://velella.sh/ebb/spec/proposals/)
+### ELF-SCOPE-02
+
+The Lifecycle Format has no version number. Producers and consumers MUST NOT identify the format by an Ebb package version. A wire format keeps its own declared identifier, such as `ebb.registry.v2`, and the [changelog](https://velella.sh/ebb/spec/changelog/) records each change by date.
+
+## Sections
+
+| Section | Status |
+| --- | --- |
+| Scope, terms and conformance | This page |
+| [Rule object](https://velella.sh/ebb/spec/rule/) | Current rule v2 contract |
+| [Events](https://velella.sh/ebb/spec/events/) | Current events and ordering |
+| [Matching](https://velella.sh/ebb/spec/matching/) | Current semantics and implementation comparisons |
+| [Evidence and provenance](https://velella.sh/ebb/spec/evidence/) | Current evidence fields |
+| [Distribution and signatures](https://velella.sh/ebb/spec/distribution/) | Current published formats |
+| [Versioning and extensions](https://velella.sh/ebb/spec/versioning/) | Compatibility policy |
+| [Predictions](https://velella.sh/ebb/spec/predictions/) | Optional profile |
+| [Component data profiles](https://velella.sh/ebb/spec/component-data/) | Optional runtime support, upgrade evidence and image variant profiles |
+| [Maintainer declarations](https://velella.sh/ebb/spec/declaration/) | Optional profile for JSON, npm and Python declarations |
+| [Interchange mappings](https://velella.sh/ebb/spec/mapping/) | Informative projections across four target formats |
+
+See the [changelog](https://velella.sh/ebb/spec/changelog/) and [declaration publication issue](https://github.com/velella-sh/ebb/issues/959).
+
+The [JSON Schema catalog](https://velella.sh/ebb/schemas/lifecycle/) links to the stable rule, document, bundle and profile validators.

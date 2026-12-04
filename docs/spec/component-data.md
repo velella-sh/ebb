@@ -2,7 +2,7 @@
 title: Component data profiles
 description: Optional runtime compatibility, upgrade evidence and image variant data.
 layout: doc
-permalink: /spec/1.0/component-data/
+permalink: /spec/component-data/
 ---
 
 ### ELF-COMPONENT-01

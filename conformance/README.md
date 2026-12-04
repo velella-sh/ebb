@@ -1,6 +1,6 @@
 # Ebb Lifecycle Format conformance suite
 
-The vectors cover the core matching and event requirements and the optional prediction profile in the [Ebb Lifecycle Format](https://velella.sh/ebb/spec/1.0/). The archived schemas describe the producer's input. Vector expectations come from the cited normative requirements, using synthetic lifecycle evidence.
+The vectors cover the core matching and event requirements and the optional prediction profile in the [Ebb Lifecycle Format](https://velella.sh/ebb/spec/). The archived schemas describe the producer's input. Vector expectations come from the cited normative requirements, using synthetic lifecycle evidence.
 
 ## Read a vector
 
@@ -14,7 +14,7 @@ The source checkout and release archive carry the optional maintainer-declaratio
 
 ## Producers
 
-Validate documents against `schemas/lifecycle/1.0/document.schema.json` and resolve its references by `$id` using the schemas supplied in the archive. Also apply the semantic requirements in the specification. Ebb users can run `ebb conformance producer <file>` for both layers of checks.
+Validate documents against `schemas/lifecycle/document.schema.json` and resolve its references by `$id` using the schemas supplied in the archive. Also apply the semantic requirements in the specification. Ebb users can run `ebb conformance producer <file>` for both layers of checks.
 
 ## Consumers
 
@@ -30,6 +30,7 @@ Compare the JSON objects without regard to object-key order and preserve list or
 Verify the downloaded release asset before extraction:
 
 ```sh
-sha256sum --check ebb-conformance-1.0.0-rc.2.tar.gz.sha256
-gh attestation verify ebb-conformance-1.0.0-rc.2.tar.gz --repo velella-sh/ebb
+version=0.2.1 # the Ebb release that published the asset
+sha256sum --check "ebb-conformance-$version.tar.gz.sha256"
+gh attestation verify "ebb-conformance-$version.tar.gz" --repo velella-sh/ebb
 ```

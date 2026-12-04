@@ -255,7 +255,7 @@ For a Java or Kotlin `kind: "call"` matcher in `ebb.registry.v2`, set `module` t
 the fully qualified class name (package and class) and list the method names in
 `targets`. For example, `module: "com.example.BuildTool"` and
 `targets: ["configure"]` identify a call to `BuildTool.configure()`. Use
-`kind: "import"` for Java or Kotlin usage in the Lifecycle Format 1.0 wire schema.
+`kind: "import"` for Java or Kotlin usage in the Lifecycle Format wire schema.
 
 ### Symbol-level usage
 

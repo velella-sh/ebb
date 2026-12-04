@@ -8,7 +8,9 @@ import { DATA_SIGNER } from "../src/data-bundle.js";
 import { asOf, check } from "../src/index.js";
 import { lifecycleEventPrecedence, type RegistryV2Rule } from "../src/registry.js";
 
-const spec = "docs/spec/1.0";
+const spec = "docs/spec";
+// Pages in docs/spec that describe the specification rather than form one of its chapters.
+const nonChapterPages = new Set(["CHANGELOG.md", "conformance-claims.md", "schemas.md"]);
 const [rule, events, evidence, matching, distribution, mapping] = await Promise.all(
   ["rule", "events", "evidence", "matching", "distribution", "mapping"].map((name) =>
     readFile(join(spec, name + ".md"), "utf8"),
@@ -111,15 +113,15 @@ test("the signer in the standalone guide is the one enforced by the verifier", (
 test("the specification index links every chapter and requirement fragments stay unique", async () => {
   const chapters = await Promise.all(
     (await readdir(spec))
-      .filter((name) => name.endsWith(".md"))
+      .filter((name) => name.endsWith(".md") && !nonChapterPages.has(name))
       .map(async (name) => [name, await readFile(join(spec, name), "utf8")] as const),
   );
-  const index = await readFile(join(spec, "index.md"), "utf8");
+  const index = await readFile(join(spec, "README.md"), "utf8");
   const ids = new Map<string, string>();
   for (const [filename, page] of chapters) {
-    const permalink = page.match(/^permalink: (\/spec\/1\.0\/\S*)$/mu)?.[1];
+    const permalink = page.match(/^permalink: (\/spec\/\S*)$/mu)?.[1];
     assert.ok(permalink, `Missing specification permalink for ${filename}`);
-    if (filename !== "index.md") {
+    if (filename !== "README.md") {
       assert.ok(index.includes(`](https://velella.sh/ebb${permalink})`), `Missing index link for ${filename}`);
     }
     for (const heading of page.matchAll(/^### (ELF-[A-Z]+-\d+)$/gmu)) {
@@ -130,7 +132,7 @@ test("the specification index links every chapter and requirement fragments stay
   }
   assert.ok(ids.size >= 25);
   for (const [, page] of chapters) {
-    for (const target of page.matchAll(/\(https:\/\/velella\.sh\/ebb\/spec\/1\.0\/([a-z-]+)\/#(elf-[a-z]+-\d+)\)/gu)) {
+    for (const target of page.matchAll(/\(https:\/\/velella\.sh\/ebb\/spec\/([a-z-]+)\/#(elf-[a-z]+-\d+)\)/gu)) {
       assert.equal(ids.get(target[2]!.toUpperCase()), target[1] + ".md");
     }
   }

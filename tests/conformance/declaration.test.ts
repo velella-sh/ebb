@@ -6,7 +6,7 @@ import { Ajv2020 } from "ajv/dist/2020.js";
 import { declarationAnswer, declarationSchemaId, type DeclarationRequest } from "../../tools/lifecycle-declaration.js";
 import { lifecycleValidators, readJson } from "../schemas/fixtures.js";
 
-const specification = "docs/spec/1.0/declaration.md";
+const specification = "docs/spec/declaration.md";
 const vectorPath = "conformance/vectors/declaration.json";
 
 interface DeclarationVector {
@@ -23,7 +23,7 @@ async function vectors() {
 test("declaration vectors are portable and cover each normative requirement with valid and invalid examples", async () => {
   const ajv = new Ajv2020();
   for (const name of ["rule", "prediction"]) {
-    ajv.addSchema(await readJson(`schemas/lifecycle/1.0/${name}.schema.json`));
+    ajv.addSchema(await readJson(`schemas/lifecycle/${name}.schema.json`));
   }
   const checkVectors = ajv.compile(await readJson("conformance/vector.schema.json"));
   const validate = (await lifecycleValidators()).get("declaration");
@@ -47,7 +47,7 @@ test("declaration vectors are portable and cover each normative requirement with
 
 test("the documented standalone and npm examples use the public schema and embedded definition", async () => {
   const ajv = new Ajv2020();
-  const declarationSchema = await readJson("schemas/lifecycle/1.0/declaration.schema.json");
+  const declarationSchema = await readJson("schemas/lifecycle/declaration.schema.json");
   ajv.addSchema(declarationSchema);
   const embedded = ajv.getSchema(declarationSchemaId + "#/$defs/embedded");
   assert.ok(embedded);

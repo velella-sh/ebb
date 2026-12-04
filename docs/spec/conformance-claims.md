@@ -5,21 +5,21 @@ layout: doc
 permalink: /spec/conformance-claims/
 ---
 
-This policy follows the [Ebb Lifecycle Format governance](../../GOVERNANCE.md). The reader results below apply to `1.0.0-rc.2`.
+This policy follows the [Ebb Lifecycle Format governance](../../GOVERNANCE.md). The reader results below record the suite they were tested against.
 
-An implementation may claim “conforms to Ebb Lifecycle Format 1.0” as a consumer or producer once it passes the applicable [conformance suite](https://velella.sh/ebb/conformance/) for every scheme and profile the claim declares. A producer checks the documents it emits against the schema and the specification's semantic requirements. A consumer runs the vectors for its declared schemes and profiles. An applicable skipped vector does not count as a pass.
+An implementation may claim “conforms to the Ebb Lifecycle Format” as a consumer or producer once it passes the applicable [conformance suite](https://velella.sh/ebb/conformance/) for every scheme and profile the claim declares. A producer checks the documents it emits against the schema and the specification's semantic requirements. A consumer runs the vectors for its declared schemes and profiles. An applicable skipped vector does not count as a pass.
 
-Include the implementation version, role, suite version, schemes, profiles, and UTC test date. When running against a release candidate or a source checkout, identify the candidate and the exact checkout tested. Link the report or commands so readers can repeat the test.
+Include the implementation version, role, suite source, schemes, profiles, and UTC test date. Identify the suite by the Ebb release that published it or by the exact Ebb commit it was built from. Link the report or commands so readers can repeat the test.
 
 ## README example
 
-> Acme Reader 2.3.0 conforms to Ebb Lifecycle Format 1.0 (consumer). Suite 1.0.0, schemes `semver` and `npm`, core profile, tested YYYY-MM-DD UTC.
+> Acme Reader 2.3.0 conforms to the Ebb Lifecycle Format (consumer). Suite from Ebb 0.2.1, schemes `semver` and `npm`, core profile, tested YYYY-MM-DD UTC.
 
-Replace the example scope and date with the recorded result. Use the release-candidate version in a claim about a candidate.
+Replace the example scope and date with the recorded result.
 
-## Reference reader results for 1.0.0-rc.2
+## Reference reader results
 
-The suite version was `1.0.0-rc.2`, tested on 2026-12-02 UTC from [checkout c5c20ba](https://github.com/velella-sh/ebb/tree/c5c20bafb4b07ab86e749b3222e126ba334f63b8). Both are consumers. Both skipped the `maven-case-sensitive` vector because Maven is outside their declared schemes.
+The suite was tested on 2026-12-02 UTC from [checkout c5c20ba](https://github.com/velella-sh/ebb/tree/c5c20bafb4b07ab86e749b3222e126ba334f63b8). Both are consumers. Both skipped the `maven-case-sensitive` vector because Maven is outside their declared schemes.
 
 | Reader | Tested schemes | Tested profiles | Results |
 | --- | --- | --- | --- |

@@ -28,7 +28,7 @@ jobs:
           tar -xzf ./*.tar.gz
           jq -e '.[0] | .id and .query and .rules' conformance/vectors/matching.json
           test -f conformance/adapters/README.md
-          test -f schemas/lifecycle/1.0/document.schema.json
+          test -f schemas/lifecycle/document.schema.json
   publish:
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest

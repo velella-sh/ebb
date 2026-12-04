@@ -17,7 +17,7 @@ The weekly release workflow checks whether evidence or rule data has changed bef
 
 ## Columns
 
-Rule fields follow the [Lifecycle Format 1.0 rule schema](https://velella.sh/ebb/schemas/lifecycle/1.0/rule.schema.json). CSV and JSONL carry the same fields. Missing values use empty CSV cells and JSON nulls. Columns ending in `Json` store compact JSON as a string, preserving arrays and objects. CSV escapes commas, quotes, and newlines with double-quote quoting.
+Rule fields follow the [Lifecycle Format rule schema](https://velella.sh/ebb/schemas/lifecycle/rule.schema.json). CSV and JSONL carry the same fields. Missing values use empty CSV cells and JSON nulls. Columns ending in `Json` store compact JSON as a string, preserving arrays and objects. CSV escapes commas, quotes, and newlines with double-quote quoting.
 
 | Columns | Meaning |
 | --- | --- |

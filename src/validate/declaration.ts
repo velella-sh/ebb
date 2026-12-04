@@ -1,7 +1,7 @@
 import { normalizePurl } from "../purl.js";
 import { errorPointer, type Issue, type SchemaValidator } from "./issues.js";
 
-export const declarationSchemaId = "https://velella.sh/ebb/schemas/lifecycle/1.0/declaration.schema.json";
+export const declarationSchemaId = "https://velella.sh/ebb/schemas/lifecycle/declaration.schema.json";
 
 export const milestoneNames = ["endOfActiveSupport", "endOfSupport", "endOfExtendedSupport", "endOfLife"] as const;
 type Day = string | { date: string; planned: true };

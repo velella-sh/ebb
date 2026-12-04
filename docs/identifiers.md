@@ -5,7 +5,7 @@ layout: doc
 permalink: /identifiers/
 ---
 
-Use a [registered Package URL type](https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json) when the identified artifact and namespace agree with its definition. For example, use `pkg:pypi/django` for the Python package, `pkg:docker/library/postgres` for the official image, and `pkg:github/nodejs/node` for the upstream Node.js repository. The registry version and VERS range remain separate from the component identity. See [rule fields](https://velella.sh/ebb/spec/1.0/rule/) and [component matching](https://velella.sh/ebb/spec/1.0/matching/#elf-match-01).
+Use a [registered Package URL type](https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json) when the identified artifact and namespace agree with its definition. For example, use `pkg:pypi/django` for the Python package, `pkg:docker/library/postgres` for the official image, and `pkg:github/nodejs/node` for the upstream Node.js repository. The registry version and VERS range remain separate from the component identity. See [rule fields](https://velella.sh/ebb/spec/rule/) and [component matching](https://velella.sh/ebb/spec/matching/#elf-match-01).
 
 | Audit class | Identifier to use |
 | --- | --- |

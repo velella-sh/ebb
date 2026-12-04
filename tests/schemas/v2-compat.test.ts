@@ -22,7 +22,7 @@ function propertyDescriptions(schema: AnySchemaObject): string[] {
   return labels;
 }
 
-test("the v2 and 1.0 document schemas agree on the registry corpus and their documented exceptions", async () => {
+test("the v2 and lifecycle document schemas agree on the registry corpus and their documented exceptions", async () => {
   const schemas = await lifecycleValidators();
   const validate = schemas.get("document");
   const legacy = new Ajv2020({ allErrors: true }).compile(await readJson("schemas/registry.v2.schema.json"));
@@ -119,7 +119,7 @@ test("the v2 and 1.0 document schemas agree on the registry corpus and their doc
   assert.equal(validate(withSchema), true);
   assert.equal(validate({ ...withSchema, $schema: "https://example.test/other.json" }), false);
   for (const file of schemas.files) {
-    assert.deepEqual(propertyDescriptions(await readJson("schemas/lifecycle/1.0/" + file)), [], file);
+    assert.deepEqual(propertyDescriptions(await readJson("schemas/lifecycle/" + file)), [], file);
   }
 });
 

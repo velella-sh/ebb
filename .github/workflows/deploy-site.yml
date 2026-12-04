@@ -232,7 +232,7 @@ jobs:
           if [ -f "$declaration_index" ]; then args+=(--declaration-index "$declaration_index"); fi
           npm run build:static-api -- --out "$RUNNER_TEMP/site/api/v1" \
             --eol-compat-out "$RUNNER_TEMP/site/api/eol-compat/v1" \
-            --lifecycle-schemas-out "$RUNNER_TEMP/site/schemas/lifecycle/1.0" "${args[@]}"
+            --lifecycle-schemas-out "$RUNNER_TEMP/site/schemas/lifecycle" "${args[@]}"
       - name: Check published declaration directory links
         run: EBB_SITE_BUILT_HTML="$RUNNER_TEMP/site" node --test --test-name-pattern='the built declaration directory' dist/tests/declared-directory.test.js
       - name: Record built compatibility response

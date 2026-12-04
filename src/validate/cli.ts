@@ -9,7 +9,7 @@ import { SourceError } from "./locations.js";
 import { type Format, validationReport } from "./report.js";
 
 const usage = "Usage: ebb validate [path] [--kind declaration|document] [--format text|json|github]\n";
-const documentSchema = "https://velella.sh/ebb/schemas/lifecycle/1.0/document.schema.json";
+const documentSchema = "https://velella.sh/ebb/schemas/lifecycle/document.schema.json";
 
 export async function runValidate(args: string[], io: CliIo): Promise<number> {
   const cwd = process.cwd();

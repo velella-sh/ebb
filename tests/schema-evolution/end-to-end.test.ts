@@ -98,13 +98,13 @@ test("PR gate reports existing release drift and rejects further restrictions at
 
 test("protects frozen file bytes, filenames and register scopes", (t) => {
   const repo = repository(t);
-  const path = "schemas/lifecycle/1.0/frozen.json";
-  const frozen = ["schemas/lifecycle/1.0/"];
+  const path = "schemas/lifecycle/frozen.json";
+  const frozen = ["schemas/lifecycle/"];
   repo.write(path, { type: "string" });
   repo.write(registry, { entries: [], frozen });
   repo.tag("1.0.0");
   writeFileSync(join(repo.path, path), '{\n  "type": "string"\n}\n');
-  repo.write("schemas/lifecycle/1.0/new.json", true);
+  repo.write("schemas/lifecycle/new.json", true);
   repo.write(registry, { entries: [], frozen: [] });
   const result = run(repo.path);
   assert.equal(result.status, 1);
@@ -115,11 +115,11 @@ test("protects frozen file bytes, filenames and register scopes", (t) => {
 
 test("PR gate protects a frozen scope before it appears in a package tag", (t) => {
   const repo = repository(t);
-  const path = "schemas/lifecycle/1.0/frozen.json";
+  const path = "schemas/lifecycle/frozen.json";
   repo.write(file, true);
   repo.tag("1.0.0");
   repo.write(path, { type: "string" });
-  repo.write(registry, { entries: [], frozen: ["schemas/lifecycle/1.0/"] });
+  repo.write(registry, { entries: [], frozen: ["schemas/lifecycle/"] });
   repo.git("add", ".");
   repo.git("commit", "-qm", "Freeze the published specification");
   const prBase = repo.git("rev-parse", "HEAD");

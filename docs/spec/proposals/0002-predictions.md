@@ -1,13 +1,13 @@
 ---
 title: 0002 · Keep predicted dates outside lifecycle verdicts
-description: Record how the release candidate separates planning estimates and lifecycle dates.
+description: Record how the specification separates planning estimates and lifecycle dates.
 layout: doc
 permalink: /spec/proposals/0002-predictions/
 ---
 
 ## Summary
 
-Record the status of model estimates as optional planning data. [ELF-PREDICT-01 through ELF-PREDICT-03](https://velella.sh/ebb/spec/1.0/predictions/) · [Predicted dates issue](https://github.com/velella-sh/ebb/issues/885)
+Record the status of model estimates as optional planning data. [ELF-PREDICT-01 through ELF-PREDICT-03](https://velella.sh/ebb/spec/predictions/) · [Predicted dates issue](https://github.com/velella-sh/ebb/issues/885)
 
 ## Motivation
 
@@ -17,11 +17,11 @@ A point estimate can resemble an announced date. A consumer needs its bounds, di
 
 ### Before
 
-The core rule's `deadline` gave the boundary of the event described by its source. [Rule contract](https://velella.sh/ebb/spec/1.0/rule/)
+The core rule's `deadline` gave the boundary of the event described by its source. [Rule contract](https://velella.sh/ebb/spec/rule/)
 
 ### After
 
-The optional `ebb.prediction.v1` profile carries the estimate, range and confidence separately. A displaying consumer labels it as predicted, preserves display precision and keeps it outside lifecycle verdicts. Reviewed authoritative dates displace estimates over the versions they cover. [Prediction profile requirements](https://velella.sh/ebb/spec/1.0/predictions/)
+The optional `ebb.prediction.v1` profile carries the estimate, range and confidence separately. A displaying consumer labels it as predicted, preserves display precision and keeps it outside lifecycle verdicts. Reviewed authoritative dates displace estimates over the versions they cover. [Prediction profile requirements](https://velella.sh/ebb/spec/predictions/)
 
 ## Compatibility
 
@@ -33,4 +33,4 @@ Retrospective record. The source change records its review in the pull request.
 
 ## Decision
 
-Recorded in 1.0.0-rc.1 on 2026-12-02 UTC. Separate records support planning while leaving event verdicts evidence-backed. [Published change](https://github.com/velella-sh/ebb/pull/1134)
+Recorded in the specification on 2026-12-02 UTC. Separate records support planning while leaving event verdicts evidence-backed. [Published change](https://github.com/velella-sh/ebb/pull/1134)

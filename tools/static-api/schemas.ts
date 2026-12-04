@@ -2,8 +2,8 @@ import { createHash } from "node:crypto";
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
-const lifecycleSchemaDirectory = "schemas/lifecycle/1.0";
-export const lifecycleSchemaUrl = "https://velella.sh/ebb/schemas/lifecycle/1.0/";
+const lifecycleSchemaDirectory = "schemas/lifecycle";
+export const lifecycleSchemaUrl = "https://velella.sh/ebb/schemas/lifecycle/";
 
 async function readLifecycleSchemas(root: string) {
   const directory = join(root, lifecycleSchemaDirectory);

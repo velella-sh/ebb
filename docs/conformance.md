@@ -5,7 +5,7 @@ layout: doc
 permalink: /conformance/
 ---
 
-Use the test suite to check an implementation against the [Ebb Lifecycle Format](https://velella.sh/ebb/spec/1.0/). Producers can validate one document. Consumers can connect their own adapter and compare its answers with the expected results.
+Use the test suite to check an implementation against the [Ebb Lifecycle Format](https://velella.sh/ebb/spec/). Producers can validate one document. Consumers can connect their own adapter and compare its answers with the expected results.
 
 ## Check a producer document
 

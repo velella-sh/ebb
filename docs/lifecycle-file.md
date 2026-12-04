@@ -13,7 +13,7 @@ Put `lifecycle.json` in the repository root.
 
 ```json
 {
-  "$schema": "https://velella.sh/ebb/schemas/lifecycle/1.0/declaration.schema.json",
+  "$schema": "https://velella.sh/ebb/schemas/lifecycle/declaration.schema.json",
   "component": "pkg:generic/example-tool",
   "lines": [
     { "versions": "vers:semver/>=2.0.0|<3.0.0", "endOfSupport": "2027-01-15" }
@@ -63,4 +63,4 @@ At each release, update the affected line and verify its dates against your publ
 
 Consumers implementing this profile can validate the structure, read dates from the same commit, and cite the file when reporting affected versions. Updating it keeps the interpretation close to the project that made the decision.
 
-[Declaration specification](https://velella.sh/ebb/spec/1.0/declaration/) · [Draft 2020-12 schema](https://velella.sh/ebb/schemas/lifecycle/1.0/declaration.schema.json)
+[Declaration specification](https://velella.sh/ebb/spec/declaration/) · [Draft 2020-12 schema](https://velella.sh/ebb/schemas/lifecycle/declaration.schema.json)

@@ -2,7 +2,7 @@
 title: Maintainer lifecycle declarations
 description: The Lifecycle Format profile for project-maintained dates and support policy.
 layout: doc
-permalink: /spec/1.0/declaration/
+permalink: /spec/declaration/
 ---
 
 Maintainers usually know their support dates before downstream inventories do. A small version-controlled declaration lets a producer use the project's own file as evidence and gives its maintainers a way to correct a date in the same repository.
@@ -21,11 +21,11 @@ An inline timetable MUST contain one or more `lines`. Each line MUST use a canon
 
 ### ELF-DECLARATION-03
 
-A support or end-of-life milestone MUST be a day string or an object containing exactly `date` and `planned: true`. A planned date comes from a maintainer and can change. A model's estimate belongs in the [prediction profile](https://velella.sh/ebb/spec/1.0/predictions/). A `released` milestone records a release that already happened.
+A support or end-of-life milestone MUST be a day string or an object containing exactly `date` and `planned: true`. A planned date comes from a maintainer and can change. A model's estimate belongs in the [prediction profile](https://velella.sh/ebb/spec/predictions/). A `released` milestone records a release that already happened.
 
 ```json
 {
-  "$schema": "https://velella.sh/ebb/schemas/lifecycle/1.0/declaration.schema.json",
+  "$schema": "https://velella.sh/ebb/schemas/lifecycle/declaration.schema.json",
   "component": "pkg:generic/example-tool",
   "policy": "https://example.org/support",
   "contact": "support@example.org",
@@ -88,7 +88,7 @@ A maintainer MAY point to its own existing CLE feed with `cle`, an HTTPS URL for
 
 ```json
 {
-  "$schema": "https://velella.sh/ebb/schemas/lifecycle/1.0/declaration.schema.json",
+  "$schema": "https://velella.sh/ebb/schemas/lifecycle/declaration.schema.json",
   "component": "pkg:generic/example-tool",
   "cle": "https://example.org/lifecycle.cle.json"
 }
@@ -102,7 +102,7 @@ A producer converting declared dates to Ebb rules MUST use `component` as `purl`
 
 | Declared field | Ebb rule projection |
 | --- | --- |
-| `released` | Release evidence. The [core event vocabulary](https://velella.sh/ebb/spec/1.0/events/) has no release event, so keep this milestone in the declaration and CLE. |
+| `released` | Release evidence. The [core event vocabulary](https://velella.sh/ebb/spec/events/) has no release event, so keep this milestone in the declaration and CLE. |
 | `endOfActiveSupport` | `end-of-active-support` |
 | `endOfSupport` | `end-of-support` on or after the boundary. Keep a future standard-support day in the declaration and CLE until the boundary. |
 | `endOfExtendedSupport` | `end-of-extended-support` |
@@ -124,4 +124,4 @@ A CLE conversion MUST preserve the component, milestone, range or exact version,
 
 Support events carry `versions: [{ "range": "<VERS>" }]` and reference the corresponding `definitions.support` program. Include `policy` as the program URL when supplied. CLE carries future effective dates and the support boundaries. The source declaration remains the record of its explicit `planned` flag and `contact`, which CLE has no fields for.
 
-The [fixture set](https://github.com/velella-sh/ebb/tree/main/examples/declaration) supplies standalone JSON, npm, and Python declarations with their expected Ebb and CLE outputs. [Declaration JSON Schema](https://velella.sh/ebb/schemas/lifecycle/1.0/declaration.schema.json) · [CLE Schema](https://tc54.org/schemas/cle/cle-1.0.0.schema.json)
+The [fixture set](https://github.com/velella-sh/ebb/tree/main/examples/declaration) supplies standalone JSON, npm, and Python declarations with their expected Ebb and CLE outputs. [Declaration JSON Schema](https://velella.sh/ebb/schemas/lifecycle/declaration.schema.json) · [CLE Schema](https://tc54.org/schemas/cle/cle-1.0.0.schema.json)

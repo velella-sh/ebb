@@ -13,7 +13,7 @@ const example = {
 
 test("validates the checked-in register and a worked example", () => {
   readRegister(process.cwd());
-  const register = { entries: [example], frozen: ["schemas/lifecycle/1.0/"] };
+  const register = { entries: [example], frozen: ["schemas/lifecycle/"] };
   assert.deepEqual(parseRegister(register), register);
   assert.throws(() => parseRegister({ ...register, entries: [{ ...example, pointer: "/~2" }] }), /Invalid/u);
   assert.throws(() => parseRegister({ ...register, frozen: ["schemas/lifecycle/../"] }), /Invalid/u);

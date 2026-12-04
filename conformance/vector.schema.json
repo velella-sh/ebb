@@ -12,8 +12,8 @@
         "properties": {
           "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
           "spec": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "pattern": "^ELF-[A-Z]+-[0-9]{2}$" } },
-          "rules": { "type": "array", "items": { "$ref": "https://velella.sh/ebb/schemas/lifecycle/1.0/rule.schema.json" } },
-          "predictions": { "type": "array", "items": { "$ref": "https://velella.sh/ebb/schemas/lifecycle/1.0/prediction.schema.json#/$defs/prediction" } },
+          "rules": { "type": "array", "items": { "$ref": "https://velella.sh/ebb/schemas/lifecycle/rule.schema.json" } },
+          "predictions": { "type": "array", "items": { "$ref": "https://velella.sh/ebb/schemas/lifecycle/prediction.schema.json#/$defs/prediction" } },
           "aliases": {
             "type": "array",
             "minItems": 1,
@@ -116,7 +116,7 @@
           }
         },
         "expected": {
-          "oneOf": [{"type": "object", "required": ["status"], "additionalProperties": false, "properties": {"status": {"const": "absent"}}}, {"type": "object", "required": ["status", "error"], "additionalProperties": false, "properties": {"status": {"const": "invalid"}, "error": {"type": "string", "pattern": "^ELF-DECLARATION-[0-9]{2}$"}}}, {"type": "object", "required": ["status"], "additionalProperties": false, "properties": {"status": {"const": "valid"}, "rules": {"type": "array", "items": {"$ref": "https://velella.sh/ebb/schemas/lifecycle/1.0/rule.schema.json"}}, "cle": {"anyOf": [{"type": "object"}, {"type": "string"}]}}}]
+          "oneOf": [{"type": "object", "required": ["status"], "additionalProperties": false, "properties": {"status": {"const": "absent"}}}, {"type": "object", "required": ["status", "error"], "additionalProperties": false, "properties": {"status": {"const": "invalid"}, "error": {"type": "string", "pattern": "^ELF-DECLARATION-[0-9]{2}$"}}}, {"type": "object", "required": ["status"], "additionalProperties": false, "properties": {"status": {"const": "valid"}, "rules": {"type": "array", "items": {"$ref": "https://velella.sh/ebb/schemas/lifecycle/rule.schema.json"}}, "cle": {"anyOf": [{"type": "object"}, {"type": "string"}]}}}]
         }
       }
     },

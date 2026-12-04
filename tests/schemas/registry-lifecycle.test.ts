@@ -13,7 +13,7 @@ import {
 } from "../../tools/static-api/schemas.js";
 import { lifecycleSchemaDir, lifecycleValidators, readJson, registryPaths } from "./fixtures.js";
 
-test("every rule document and component table validates against its 1.0 schema", async () => {
+test("every rule document and component table validates against its lifecycle schema", async () => {
   const schemas = await lifecycleValidators();
   const validateRegistry = schemas.get("document");
   const failures: string[] = [];
