@@ -172,10 +172,18 @@ describe("data-changelog: atom feed generator", () => {
     assert.match(xml, /<\?xml version="1.0" encoding="utf-8"\?>/);
     assert.match(xml, /<feed xmlns="http:\/\/www\.w3\.org\/2005\/Atom">/);
     assert.match(xml, /<title>Ebb Lifecycle Data Changelog<\/title>/);
+    assert.match(xml, /href="https:\/\/github\.com\/velella-sh\/ebb\/releases\/tag\/v0\.4\.0"/);
     assert.match(xml, /<id>tag:velella\.sh,2026-11-14:ebb:data-release:0\.4\.0<\/id>/);
     assert.match(xml, /<summary type="text">Release 0\.4\.0 summary<\/summary>/);
     assert.match(xml, /<content type="html"><!\[CDATA\[<p>Release 0\.4\.0 html content<\/p>\]\]><\/content>/);
     assert.match(xml, /<name>arminazimi<\/name>/);
+  });
+
+  it("uses the data release tag for dated snapshots and same-day revisions", () => {
+    for (const version of ["2026.12.04", "2026.12.04.2"]) {
+      const feed = generateAtomFeed([{ version, date: "2026-12-04", summary: "Review update", content: "" }]);
+      assert.ok(feed.includes(`href="https://github.com/velella-sh/ebb/releases/tag/data-v${version}"`));
+    }
   });
 });
 

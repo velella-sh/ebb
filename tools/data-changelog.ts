@@ -166,7 +166,8 @@ export function generateAtomFeed(releases: ChangelogRelease[], options: AtomFeed
   const entriesXml = releases
     .map((rel) => {
       const entryId = `tag:velella.sh,${rel.date}:ebb:data-release:${rel.version}`;
-      const entryUrl = `https://github.com/velella-sh/ebb/releases/tag/v${rel.version}`;
+      const tagPrefix = /^\d{4}\.\d{2}\.\d{2}(?:\.\d+)?$/u.test(rel.version) ? "data-v" : "v";
+      const entryUrl = `https://github.com/velella-sh/ebb/releases/tag/${tagPrefix}${rel.version}`;
       const entryUpdated = `${rel.date}T00:00:00Z`;
       const entryAuthor = rel.author ?? author;
 
