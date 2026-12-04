@@ -22,6 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       version: ${{ steps.pack.outputs.version }}
+      prerelease: ${{ steps.channel.outputs.prerelease }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -59,6 +60,15 @@ jobs:
           test "$size" -le "$budget"
           sha256sum "$tarball" > "$tarball.sha256"
           echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Classify the release channel
+        id: channel
+        env:
+          VERSION: ${{ steps.pack.outputs.version }}
+        run: |
+          prerelease=false
+          if [[ "${VERSION%%+*}" == *-* ]]; then prerelease=true; fi
+          echo "prerelease=$prerelease" >> "$GITHUB_OUTPUT"
 
       - name: Test the exact tarball from a clean consumer
         shell: bash
@@ -165,11 +175,12 @@ jobs:
       - name: Publish to npm with provenance
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          PRERELEASE: ${{ needs.prepare.outputs.prerelease }}
         run: |
           (cd npm-release && sha256sum --check "velella-ebb-$VERSION.tgz.sha256")
           if [ "$(npm view @velella/ebb@"$VERSION" version 2>/dev/null)" = "$VERSION" ]; then
             echo "@velella/ebb@$VERSION is already published to npm."
-          elif [[ "$VERSION" =~ - ]]; then
+          elif [[ "$PRERELEASE" == true ]]; then
             npm publish "./npm-release/velella-ebb-$VERSION.tgz" --provenance --access public --tag next
           else
             npm publish "./npm-release/velella-ebb-$VERSION.tgz" --provenance --access public --tag latest
@@ -208,7 +219,7 @@ jobs:
           generate_release_notes: true
           body: ${{ startsWith(github.ref_name, 'v0.') && 'See the [canonical PURL migration note](https://velella.sh/ebb/migration-canonical-purls/) for identifier compatibility.' || '' }}
           draft: false
-          prerelease: false
+          prerelease: ${{ needs.prepare.outputs.prerelease == 'true' }}
           files: npm-release/*
           fail_on_unmatched_files: true
 
@@ -248,6 +259,7 @@ jobs:
           done
 
       - name: Update major tag (v0)
+        if: needs.prepare.outputs.prerelease == 'false'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
