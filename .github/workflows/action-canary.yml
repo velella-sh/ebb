@@ -81,6 +81,8 @@ jobs:
           echo "checkout_ms=$((now - CHECKOUT_START))" >> "$GITHUB_OUTPUT"
           echo "ms=$now" >> "$GITHUB_OUTPUT"
       - name: Build CycloneDX SBOM
+        env:
+          SYFT_GOLANG_USE_PACKAGES_LIB: 'false'
         uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
         with:
           path: source
