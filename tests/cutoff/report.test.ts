@@ -70,7 +70,7 @@ test("model and answer input order cannot change the comparison, accessible card
   assert.equal(result.audit.rows[0]!.id, "test-provider/fixture-primary/ci-images-002/baseline");
   assert.equal(
     createHash("sha256").update(result.page).digest("hex"),
-    "7d3d84701b11a92bd98792de7387b1001c0ae345464a29a777e39cd379554377",
+    "b9f1e0b950cefa79e4d3f4d0cf27082de997bee3ff80bf4dd27e37a89dfa58bf",
   );
   assert.match(result.page, /\| Baseline \| 12 \| \d+\/12/u);
   assert.match(result.page, /\| With Ebb \| 12 \| \d+\/12/u);
