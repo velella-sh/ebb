@@ -87,4 +87,11 @@ The proposed first run uses two pinned model snapshots, 150 questions and two ar
 
 At a planning allowance of 2,000 input tokens and 32 output tokens per call, the total is about $0.90 before taxes. This is a token-based estimate. Confirm snapshot availability and pricing before dispatch. OpenAI lists the proposed snapshot for shutdown on 14 January 2027. [OpenAI deprecation schedule](https://developers.openai.com/api/docs/deprecations)
 
+Record the OpenAI run with `OPENAI_API_KEY` exported in your own shell. The first command is a smoke run: it sends the first N questions in both arms, prints each raw reply and writes nothing. The second records all 300 calls. It sends one user message per call, makes no retries, stops at the first API error and refuses to overwrite an existing file.
+
+```bash
+node dist/evals/cutoff/record.js --limit 5
+node dist/evals/cutoff/record.js --out recordings/cutoff-raw-openai-gpt-4.1-mini-2025-04-14.json
+```
+
 After an authorized run, verify the question set and both arms and complete the manual scorer audit. A maintainer can then attach the checked `cutoff-raw-*.json` files and `cutoff-questions.json` (a copy of the exact source question set) to the approved release and publish the generated Markdown and SVG to `docs/cutoff-report.md` and `docs/assets/cutoff-card.svg`. Mizzen uses the report's headline rates to generate the PNG for link previews. Check the deployed page, SVG download and PNG link preview before closing [#822](https://github.com/velella-sh/ebb/issues/822). Live recording and release publication are tracked in [#698](https://github.com/velella-sh/ebb/issues/698) and [#807](https://github.com/velella-sh/ebb/issues/807).
