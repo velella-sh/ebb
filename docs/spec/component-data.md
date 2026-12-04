@@ -9,6 +9,8 @@ permalink: /spec/component-data/
 
 Core conformance MAY omit all three component data profiles. A consumer that claims a profile MUST retain its subject, range and source evidence when reporting a result. Compatibility evidence answers a relationship question. Lifecycle rules answer whether an event affects a given version.
 
+For compatibility, the result retains the framework or tool's `subject` and `subjectVers`, the applicable runtime's range in `requires`, and the evidence in `source`.
+
 ## Runtime support
 
 ### ELF-COMPONENT-02
@@ -22,6 +24,8 @@ The documented Django row for `vers:pypi/>=5.1.3|<5.2` requires `pkg:generic/pyt
 ### ELF-COMPONENT-03
 
 A build-tool constraint MUST use the same compatibility row shape as runtime support. A removed API MUST use a rule with the affected host PURL and VERS, `event: "removed"`, a matching `usage` object for the API, and upstream evidence. A consumer MUST restrict the API claim to the represented use.
+
+When a removal rule refers to one symbol, a package-level query for the host version still evaluates the package's own rules. A usage-level query can report the symbol's removal.
 
 The compatibility format gives an Android Gradle Plugin 8.5 example with a minimum Gradle version of 8.7. The registry currently illustrates removal through `nodejs.symbol.util.isstring`, which records a call to `util.isString` for Node.js versions in `vers:semver/>=23.0.0`. The build-tool table and selected JDK, Go and .NET removals are tracked as dataset coverage work. [Build-tool example](https://velella.sh/ebb/formats/compat.v1/#examples) · [Registry example](https://github.com/velella-sh/ebb/blob/main/registry/nodejs.json) · [Upgrade coverage](https://github.com/velella-sh/ebb/issues/656)
 

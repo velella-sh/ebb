@@ -7,6 +7,22 @@ permalink: /spec/changelog/
 
 The Lifecycle Format has no version numbers. Each entry records a change by its UTC date.
 
+## 2026-12-05 · Rule extensions and validation
+
+[ELF-RULE-05](https://velella.sh/ebb/spec/rule/#elf-rule-05) shows that the core verdict stays the same when a producer supplies an unrecognized extension. The [producer validation notes](https://velella.sh/ebb/spec/rule/#validation-and-coverage) identify which checks require two revisions.
+
+## 2026-12-05 · Evidence presentation
+
+[ELF-EVIDENCE-03](https://velella.sh/ebb/spec/evidence/#elf-evidence-03) distinguishes the source access day from the rule review day. [ELF-EVIDENCE-04](https://velella.sh/ebb/spec/evidence/#elf-evidence-04) illustrates how to present derived confidence separately from a rule's stated confidence.
+
+## 2026-12-05 · Component profile results
+
+[ELF-COMPONENT-01](https://velella.sh/ebb/spec/component-data/#elf-component-01) shows the required ranges and evidence in a compatibility result. [ELF-COMPONENT-03](https://velella.sh/ebb/spec/component-data/#elf-component-03) distinguishes removal of a symbol from the host package's lifecycle verdict.
+
+## 2026-12-05 · Requirement coverage map
+
+The [conformance suite](https://velella.sh/ebb/conformance/#requirement-coverage) records every requirement with its vectors or process check. The existing requirement identifiers and anchors are preserved.
+
 ## 2026-12-04 · SBOM lifecycle profile
 
 The [SBOM lifecycle profile](https://velella.sh/ebb/spec/mapping/#sbom-lifecycle-profile) defines how enriched CycloneDX and SPDX documents carry matched rule IDs, source URLs and replacement guidance. It retains the existing standard milestone dates and adds portable producer and consumer examples.

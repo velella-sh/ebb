@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Ebb Lifecycle Format reader requirement vectors",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["id", "spec", "profiles", "query", "expected"],
+    "properties": {
+      "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+      "spec": {
+        "type": "array",
+        "minItems": 1,
+        "uniqueItems": true,
+        "items": { "type": "string", "pattern": "^ELF-[A-Z]+-[0-9]{2}$" }
+      },
+      "profiles": { "const": ["spec-requirements"] },
+      "rules": {
+        "type": "array",
+        "items": { "$ref": "https://velella.sh/ebb/schemas/lifecycle/rule.schema.json" }
+      },
+      "tables": {
+        "type": "array",
+        "items": { "$ref": "https://velella.sh/ebb/schemas/lifecycle/runtime-support.schema.json" }
+      },
+      "query": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["operation", "purl"],
+        "properties": {
+          "operation": { "enum": ["lifecycle", "compatibility", "image"] },
+          "purl": { "$ref": "#/$defs/purl" },
+          "version": { "$ref": "#/$defs/nonEmpty" },
+          "asOf": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+          "runtimePurl": { "$ref": "#/$defs/purl" },
+          "runtimeVersion": { "$ref": "#/$defs/nonEmpty" },
+          "tag": { "$ref": "#/$defs/nonEmpty" }
+        }
+      },
+      "expected": { "type": "object" }
+    },
+    "oneOf": [
+      {
+        "required": ["rules"],
+        "properties": {
+          "query": {
+            "type": "object",
+            "required": ["version", "asOf"],
+            "properties": { "operation": { "const": "lifecycle" } }
+          },
+          "expected": {
+            "type": "object",
+            "required": ["status", "matches"],
+            "additionalProperties": false,
+            "properties": {
+              "status": { "enum": ["ok", "deprecated", "removed", "end-of-life", "unsupported", "scheduled"] },
+              "matches": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["ruleId", "sources", "reviewedAt", "confidence", "confidenceNote", "derivedConfidence"],
+                  "properties": {
+                    "ruleId": { "$ref": "#/$defs/nonEmpty" },
+                    "sources": { "type": "array", "minItems": 1, "items": { "type": "object" } },
+                    "reviewedAt": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+                    "confidence": { "$ref": "#/$defs/confidence" },
+                    "confidenceNote": { "type": ["null", "string"] },
+                    "derivedConfidence": { "$ref": "#/$defs/confidence" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "required": ["tables"],
+        "properties": {
+          "query": {
+            "type": "object",
+            "required": ["version", "runtimePurl", "runtimeVersion"],
+            "properties": { "operation": { "const": "compatibility" } }
+          },
+          "expected": {
+            "type": "object",
+            "required": ["status", "row"],
+            "additionalProperties": false,
+            "properties": {
+              "status": { "enum": ["supported", "not-supported"] },
+              "row": { "$ref": "https://velella.sh/ebb/schemas/lifecycle/runtime-support.schema.json#/$defs/row" }
+            }
+          }
+        }
+      },
+      {
+        "properties": {
+          "query": {
+            "type": "object",
+            "required": ["tag"],
+            "properties": { "operation": { "const": "image" } }
+          },
+          "expected": {
+            "type": "object",
+            "required": ["status"],
+            "properties": {
+              "status": { "enum": ["known", "unknown"] }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "$defs": {
+    "nonEmpty": { "type": "string", "minLength": 1 },
+    "purl": { "type": "string", "pattern": "^pkg:" },
+    "confidence": { "enum": [null, "confirmed", "likely", "tentative"] }
+  }
+}

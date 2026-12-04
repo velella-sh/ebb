@@ -55,6 +55,8 @@ The matched usage kinds and language sets are specified in the rule schema. An i
 
 A producer MAY use an object-valued `x-<slug>` field for additional ecosystem data. The value MUST agree with the core fields. A core consumer MUST ignore extension fields it does not recognize. For example, `"x-npm": {"package":"left-pad"}` repeats the package-name hint without changing its identity. The registry schema separately defines the recognized `x-ical.sequence` calendar revision.
 
+For a core consumer, adding an unrecognized extension leaves the matched rules and their verdict the same as when the extension is absent.
+
 ## Complete rule
 
 This valid rule example uses the registry’s `npm.package.left-pad.deprecated` record with selected optional fields.
@@ -117,3 +119,5 @@ This migration object shows the first step and verification entry on `npm.packag
 ## Validation and coverage
 
 The conformance check validates every checked-in rule against the standalone schema. The runtime additionally validates actual calendar dates, canonical PURL and VERS semantics, and review ordering. The schema describes object shape and its declared conditions. Follow-up schema alignment belongs to the standalone format schema work. Coverage of structured replacements and runtime needs belongs to the successor work. [Registry schema validation](https://github.com/velella-sh/ebb/issues/915) · [Successor coverage](https://github.com/velella-sh/ebb/issues/657)
+
+Checking whether a producer preserved a rule ID across a correction requires the earlier revision alongside the updated document. A standalone producer vector only validates the supplied document.

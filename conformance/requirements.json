@@ -17,7 +17,12 @@
           ]
         }
       ],
-      "vectors": [],
+      "vectors": [
+        {
+          "file": "conformance/vectors/requirements.json",
+          "id": "compatibility-result-retains-subject-range-and-source"
+        }
+      ],
       "tests": []
     },
     {
@@ -37,7 +42,16 @@
           ]
         }
       ],
-      "vectors": [],
+      "vectors": [
+        {
+          "file": "conformance/vectors/producer.json",
+          "id": "producer-compatibility-record"
+        },
+        {
+          "file": "conformance/vectors/producer.json",
+          "id": "producer-compatibility-missing-runtime-range"
+        }
+      ],
       "tests": []
     },
     {
@@ -76,7 +90,24 @@
           ]
         }
       ],
-      "vectors": [],
+      "vectors": [
+        {
+          "file": "conformance/vectors/producer.json",
+          "id": "producer-compatibility-record"
+        },
+        {
+          "file": "conformance/vectors/producer.json",
+          "id": "producer-compatibility-missing-runtime-range"
+        },
+        {
+          "file": "conformance/vectors/requirements.json",
+          "id": "removed-api-does-not-mark-host-release-removed"
+        },
+        {
+          "file": "conformance/vectors/requirements.json",
+          "id": "compatibility-result-retains-subject-range-and-source"
+        }
+      ],
       "tests": []
     },
     {
@@ -96,7 +127,24 @@
           ]
         }
       ],
-      "vectors": [],
+      "vectors": [
+        {
+          "file": "conformance/vectors/producer.json",
+          "id": "producer-image-variant-record"
+        },
+        {
+          "file": "conformance/vectors/producer.json",
+          "id": "producer-image-variant-requires-tag"
+        },
+        {
+          "file": "conformance/vectors/requirements.json",
+          "id": "exact-image-tag-retains-digest-evidence"
+        },
+        {
+          "file": "conformance/vectors/requirements.json",
+          "id": "digest-on-another-tag-is-unknown"
+        }
+      ],
       "tests": []
     },
     {
@@ -478,7 +526,16 @@
           ]
         }
       ],
-      "vectors": [],
+      "vectors": [
+        {
+          "file": "conformance/vectors/producer.json",
+          "id": "producer-complete-registry"
+        },
+        {
+          "file": "conformance/vectors/producer.json",
+          "id": "producer-registry-missing-ecosystem"
+        }
+      ],
       "tests": [
         "tests/conformance/producer.test.ts"
       ]
@@ -749,7 +806,16 @@
           ]
         }
       ],
-      "vectors": [],
+      "vectors": [
+        {
+          "file": "conformance/vectors/producer.json",
+          "id": "producer-complete-registry"
+        },
+        {
+          "file": "conformance/vectors/producer.json",
+          "id": "producer-source-must-use-https"
+        }
+      ],
       "tests": [
         "tests/conformance/producer.test.ts",
         "tests/validate/document.test.ts"
@@ -790,7 +856,16 @@
           ]
         }
       ],
-      "vectors": [],
+      "vectors": [
+        {
+          "file": "conformance/vectors/producer.json",
+          "id": "producer-complete-registry"
+        },
+        {
+          "file": "conformance/vectors/producer.json",
+          "id": "producer-review-must-follow-observation"
+        }
+      ],
       "tests": []
     },
     {
@@ -810,7 +885,12 @@
           ]
         }
       ],
-      "vectors": [],
+      "vectors": [
+        {
+          "file": "conformance/vectors/requirements.json",
+          "id": "verdict-retains-source-and-tentative-note"
+        }
+      ],
       "tests": []
     },
     {
@@ -849,7 +929,24 @@
           ]
         }
       ],
-      "vectors": [],
+      "vectors": [
+        {
+          "file": "conformance/vectors/producer.json",
+          "id": "producer-complete-registry"
+        },
+        {
+          "file": "conformance/vectors/producer.json",
+          "id": "producer-tentative-needs-note"
+        },
+        {
+          "file": "conformance/vectors/requirements.json",
+          "id": "verdict-retains-source-and-tentative-note"
+        },
+        {
+          "file": "conformance/vectors/requirements.json",
+          "id": "derived-confidence-is-separate-from-stated-confidence"
+        }
+      ],
       "tests": []
     },
     {
@@ -999,6 +1096,10 @@
         {
           "file": "conformance/vectors/matching.json",
           "id": "symbol-only"
+        },
+        {
+          "file": "conformance/vectors/requirements.json",
+          "id": "removed-api-does-not-mark-host-release-removed"
         }
       ],
       "tests": []
@@ -1197,7 +1298,16 @@
           ]
         }
       ],
-      "vectors": [],
+      "vectors": [
+        {
+          "file": "conformance/vectors/producer.json",
+          "id": "producer-complete-registry"
+        },
+        {
+          "file": "conformance/vectors/producer.json",
+          "id": "producer-rule-missing-component"
+        }
+      ],
       "tests": [
         "tests/validate/document.test.ts"
       ]
@@ -1237,7 +1347,16 @@
           ]
         }
       ],
-      "vectors": [],
+      "vectors": [
+        {
+          "file": "conformance/vectors/producer.json",
+          "id": "producer-complete-registry"
+        },
+        {
+          "file": "conformance/vectors/producer.json",
+          "id": "producer-range-scheme-must-match"
+        }
+      ],
       "tests": [
         "tests/conformance/producer.test.ts"
       ]
@@ -1259,7 +1378,16 @@
           ]
         }
       ],
-      "vectors": [],
+      "vectors": [
+        {
+          "file": "conformance/vectors/producer.json",
+          "id": "producer-complete-registry"
+        },
+        {
+          "file": "conformance/vectors/producer.json",
+          "id": "producer-replacement-must-be-versionless"
+        }
+      ],
       "tests": []
     },
     {
@@ -1279,7 +1407,16 @@
           ]
         }
       ],
-      "vectors": [],
+      "vectors": [
+        {
+          "file": "conformance/vectors/producer.json",
+          "id": "producer-complete-registry"
+        },
+        {
+          "file": "conformance/vectors/producer.json",
+          "id": "producer-migration-must-have-verification"
+        }
+      ],
       "tests": []
     },
     {
@@ -1309,7 +1446,20 @@
           ]
         }
       ],
-      "vectors": [],
+      "vectors": [
+        {
+          "file": "conformance/vectors/producer.json",
+          "id": "producer-complete-registry"
+        },
+        {
+          "file": "conformance/vectors/producer.json",
+          "id": "producer-extension-must-be-object"
+        },
+        {
+          "file": "conformance/vectors/requirements.json",
+          "id": "unknown-extension-preserves-core-verdict"
+        }
+      ],
       "tests": []
     },
     {
@@ -1476,7 +1626,24 @@
           ]
         }
       ],
-      "vectors": [],
+      "vectors": [
+        {
+          "file": "conformance/vectors/producer.json",
+          "id": "producer-complete-registry"
+        },
+        {
+          "file": "conformance/vectors/producer.json",
+          "id": "producer-rule-missing-component"
+        },
+        {
+          "file": "conformance/vectors/requirements.json",
+          "id": "unknown-extension-preserves-core-verdict"
+        },
+        {
+          "file": "conformance/vectors/requirements.json",
+          "id": "removed-api-does-not-mark-host-release-removed"
+        }
+      ],
       "tests": []
     },
     {
@@ -1621,7 +1788,20 @@
           ]
         }
       ],
-      "vectors": [],
+      "vectors": [
+        {
+          "file": "conformance/vectors/producer.json",
+          "id": "producer-complete-registry"
+        },
+        {
+          "file": "conformance/vectors/producer.json",
+          "id": "producer-extension-must-be-object"
+        },
+        {
+          "file": "conformance/vectors/requirements.json",
+          "id": "unknown-extension-preserves-core-verdict"
+        }
+      ],
       "tests": []
     },
     {
@@ -1642,6 +1822,6 @@
   "totals": {
     "ids": 49,
     "keywords": 81,
-    "idsWithoutVectors": 24
+    "idsWithoutVectors": 8
   }
 }

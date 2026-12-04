@@ -1,0 +1,365 @@
+[
+  {
+    "id": "verdict-retains-source-and-tentative-note",
+    "spec": [
+      "ELF-EVIDENCE-03",
+      "ELF-EVIDENCE-04"
+    ],
+    "profiles": [
+      "spec-requirements"
+    ],
+    "rules": [
+      {
+        "id": "npm.package.example.deprecated",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/example",
+        "vers": "vers:npm/<2.0.0",
+        "event": "deprecated",
+        "title": "Example 1.x is deprecated",
+        "summary": "The maintainer announced deprecation.",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "Example package maintenance notice",
+            "url": "https://example.test/maintenance",
+            "accessedAt": "2026-03-01",
+            "archiveUrl": "https://example.test/archive/maintenance",
+            "archivedAt": "2026-03-01"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-03-01",
+          "reviewedAt": "2026-03-02",
+          "reviewer": "example-maintainer",
+          "method": "manual"
+        },
+        "confidence": "tentative",
+        "confidenceNote": "The announcement did not give an exact day."
+      }
+    ],
+    "query": {
+      "operation": "lifecycle",
+      "purl": "pkg:npm/example",
+      "version": "1.4.0",
+      "asOf": "2026-03-04"
+    },
+    "expected": {
+      "status": "deprecated",
+      "matches": [
+        {
+          "ruleId": "npm.package.example.deprecated",
+          "sources": [
+            {
+              "title": "Example package maintenance notice",
+              "url": "https://example.test/maintenance",
+              "accessedAt": "2026-03-01",
+              "archiveUrl": "https://example.test/archive/maintenance",
+              "archivedAt": "2026-03-01"
+            }
+          ],
+          "reviewedAt": "2026-03-02",
+          "confidence": "tentative",
+          "confidenceNote": "The announcement did not give an exact day.",
+          "derivedConfidence": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "unknown-extension-preserves-core-verdict",
+    "spec": [
+      "ELF-RULE-05",
+      "ELF-VERSION-04",
+      "ELF-SCOPE-01"
+    ],
+    "profiles": [
+      "spec-requirements"
+    ],
+    "rules": [
+      {
+        "id": "npm.package.example.deprecated",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/example",
+        "vers": "vers:npm/<2.0.0",
+        "event": "deprecated",
+        "title": "Example 1.x is deprecated",
+        "summary": "The maintainer announced deprecation.",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "Example package maintenance notice",
+            "url": "https://example.test/maintenance",
+            "accessedAt": "2026-03-01",
+            "archiveUrl": "https://example.test/archive/maintenance",
+            "archivedAt": "2026-03-01"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-03-01",
+          "reviewedAt": "2026-03-02",
+          "reviewer": "example-maintainer",
+          "method": "manual"
+        },
+        "confidence": "tentative",
+        "confidenceNote": "The announcement did not give an exact day.",
+        "x-example-policy": {
+          "status": "supported",
+          "differentDate": "2030-01-01"
+        }
+      }
+    ],
+    "query": {
+      "operation": "lifecycle",
+      "purl": "pkg:npm/example",
+      "version": "1.4.0",
+      "asOf": "2026-03-04"
+    },
+    "expected": {
+      "status": "deprecated",
+      "matches": [
+        {
+          "ruleId": "npm.package.example.deprecated",
+          "sources": [
+            {
+              "title": "Example package maintenance notice",
+              "url": "https://example.test/maintenance",
+              "accessedAt": "2026-03-01",
+              "archiveUrl": "https://example.test/archive/maintenance",
+              "archivedAt": "2026-03-01"
+            }
+          ],
+          "reviewedAt": "2026-03-02",
+          "confidence": "tentative",
+          "confidenceNote": "The announcement did not give an exact day.",
+          "derivedConfidence": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "derived-confidence-is-separate-from-stated-confidence",
+    "spec": [
+      "ELF-EVIDENCE-04"
+    ],
+    "profiles": [
+      "spec-requirements"
+    ],
+    "rules": [
+      {
+        "id": "npm.package.example.deprecated",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/example",
+        "vers": "vers:npm/<2.0.0",
+        "event": "deprecated",
+        "title": "Example 1.x is deprecated",
+        "summary": "The maintainer announced deprecation.",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "Example package maintenance notice",
+            "url": "https://example.test/maintenance",
+            "accessedAt": "2026-03-01",
+            "archiveUrl": "https://example.test/archive/maintenance",
+            "archivedAt": "2026-03-01"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-03-01",
+          "reviewedAt": "2026-03-02",
+          "reviewer": "example-maintainer",
+          "method": "manual"
+        }
+      }
+    ],
+    "query": {
+      "operation": "lifecycle",
+      "purl": "pkg:npm/example",
+      "version": "1.4.0",
+      "asOf": "2026-03-04"
+    },
+    "expected": {
+      "status": "deprecated",
+      "matches": [
+        {
+          "ruleId": "npm.package.example.deprecated",
+          "sources": [
+            {
+              "title": "Example package maintenance notice",
+              "url": "https://example.test/maintenance",
+              "accessedAt": "2026-03-01",
+              "archiveUrl": "https://example.test/archive/maintenance",
+              "archivedAt": "2026-03-01"
+            }
+          ],
+          "reviewedAt": "2026-03-02",
+          "confidence": null,
+          "confidenceNote": null,
+          "derivedConfidence": "confirmed"
+        }
+      ]
+    }
+  },
+  {
+    "id": "removed-api-does-not-mark-host-release-removed",
+    "spec": [
+      "ELF-COMPONENT-03",
+      "ELF-MATCH-04",
+      "ELF-SCOPE-01"
+    ],
+    "profiles": [
+      "spec-requirements"
+    ],
+    "rules": [
+      {
+        "id": "npm.symbol.example.old-api",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/example",
+        "vers": "vers:npm/<2.0.0",
+        "event": "removed",
+        "title": "Example 1.x is deprecated",
+        "summary": "The maintainer announced deprecation.",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "Example package maintenance notice",
+            "url": "https://example.test/maintenance",
+            "accessedAt": "2026-03-01",
+            "archiveUrl": "https://example.test/archive/maintenance",
+            "archivedAt": "2026-03-01"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-03-01",
+          "reviewedAt": "2026-03-02",
+          "reviewer": "example-maintainer",
+          "method": "manual"
+        },
+        "confidence": "tentative",
+        "confidenceNote": "The announcement did not give an exact day.",
+        "usage": [
+          {
+            "kind": "symbol",
+            "language": "javascript",
+            "module": "example",
+            "symbol": "oldApi",
+            "shape": "call"
+          }
+        ],
+        "x-usage": {
+          "scope": "source"
+        }
+      }
+    ],
+    "query": {
+      "operation": "lifecycle",
+      "purl": "pkg:npm/example",
+      "version": "1.4.0",
+      "asOf": "2026-03-04"
+    },
+    "expected": {
+      "status": "ok",
+      "matches": []
+    }
+  },
+  {
+    "id": "compatibility-result-retains-subject-range-and-source",
+    "spec": [
+      "ELF-COMPONENT-01",
+      "ELF-COMPONENT-03"
+    ],
+    "profiles": [
+      "spec-requirements"
+    ],
+    "tables": [
+      {
+        "schemaVersion": "ebb.compat.v1",
+        "rows": [
+          {
+            "subject": "pkg:maven/com.android.tools.build/gradle",
+            "subjectVers": "vers:maven/>=8.5.0|<8.6.0",
+            "requires": [
+              {
+                "purl": "pkg:generic/gradle",
+                "vers": "vers:semver/>=8.7.0"
+              }
+            ],
+            "kind": "documented",
+            "source": {
+              "title": "Build tool compatibility",
+              "url": "https://example.test/compat",
+              "accessedAt": "2026-03-01"
+            }
+          }
+        ]
+      }
+    ],
+    "query": {
+      "operation": "compatibility",
+      "purl": "pkg:maven/com.android.tools.build/gradle",
+      "version": "8.5.2",
+      "runtimePurl": "pkg:generic/gradle",
+      "runtimeVersion": "8.7.0"
+    },
+    "expected": {
+      "status": "supported",
+      "row": {
+        "subject": "pkg:maven/com.android.tools.build/gradle",
+        "subjectVers": "vers:maven/>=8.5.0|<8.6.0",
+        "requires": [
+          {
+            "purl": "pkg:generic/gradle",
+            "vers": "vers:semver/>=8.7.0"
+          }
+        ],
+        "kind": "documented",
+        "source": {
+          "title": "Build tool compatibility",
+          "url": "https://example.test/compat",
+          "accessedAt": "2026-03-01"
+        }
+      }
+    }
+  },
+  {
+    "id": "exact-image-tag-retains-digest-evidence",
+    "spec": [
+      "ELF-COMPONENT-04"
+    ],
+    "profiles": [
+      "spec-requirements"
+    ],
+    "query": {
+      "operation": "image",
+      "purl": "pkg:docker/library/node",
+      "tag": "22@sha256:7c400d78797d8cbe3f6bb21d2227b86af4cd24b0014cc9f62ff989cc16de988e"
+    },
+    "expected": {
+      "status": "known",
+      "family": "debian",
+      "version": "12",
+      "codename": "bookworm",
+      "purl": "pkg:generic/debian",
+      "digestEvidence": {
+        "digest": "sha256:7c400d78797d8cbe3f6bb21d2227b86af4cd24b0014cc9f62ff989cc16de988e",
+        "url": "https://github.com/docker-library/repo-info/blob/32f8ee7c7afacc8b35f80884907b1779e58cea4a/repos/node/remote/22.md"
+      }
+    }
+  },
+  {
+    "id": "digest-on-another-tag-is-unknown",
+    "spec": [
+      "ELF-COMPONENT-04"
+    ],
+    "profiles": [
+      "spec-requirements"
+    ],
+    "query": {
+      "operation": "image",
+      "purl": "pkg:docker/library/node",
+      "tag": "22-bookworm@sha256:7c400d78797d8cbe3f6bb21d2227b86af4cd24b0014cc9f62ff989cc16de988e"
+    },
+    "expected": {
+      "status": "unknown"
+    }
+  }
+]

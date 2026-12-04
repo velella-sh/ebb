@@ -5,6 +5,25 @@ interface ProducerIssue extends Issue {
   text: string;
 }
 
+function ruleFieldRequirement(field: string): string {
+  const [name] = field.split(/[.[]/u);
+  switch (name) {
+    case "sources":
+      return "ELF-EVIDENCE-01";
+    case "provenance":
+      return "ELF-EVIDENCE-02";
+    case "confidence":
+    case "confidenceNote":
+      return "ELF-EVIDENCE-04";
+    case "replacements":
+      return "ELF-RULE-03";
+    case "migration":
+      return "ELF-RULE-04";
+    default:
+      return name?.startsWith("x-") ? "ELF-RULE-05" : "ELF-RULE-01";
+  }
+}
+
 export async function producerIssues(document: unknown, asOf: string): Promise<ProducerIssue[]> {
   const { validate } = await standaloneValidators();
   if (!validate(document)) {
@@ -13,20 +32,19 @@ export async function producerIssues(document: unknown, asOf: string): Promise<P
       const { instancePath, params } = error;
       const index = instancePath.match(/^\/rules\/(\d+)/u)?.[1];
       const rule = index === undefined ? undefined : rules?.[Number(index)]?.id;
-      const field = params.missingProperty ?? instancePath.split("/").at(-1);
+      const pointer = errorPointer(error);
+      const field = pointer.split("/")[3] ?? "";
       const id =
         index === undefined
           ? "ELF-DIST-01"
-          : instancePath.includes("/sources/") || field === "sources"
-            ? "ELF-EVIDENCE-01"
-            : field === "deadline" || field === "severity"
-              ? "ELF-EVENT-02"
-              : "ELF-RULE-01";
+          : field === "deadline" || field === "severity"
+            ? "ELF-EVENT-02"
+            : ruleFieldRequirement(field);
       const message = error.message ?? error.keyword;
       return {
         id,
         message,
-        pointer: errorPointer(error),
+        pointer,
         text: `${id} ${rule ?? "document"} ${instancePath || "/"}: ${message}${params.missingProperty ? ` (${params.missingProperty})` : ""}`,
       };
     });
@@ -37,14 +55,14 @@ export async function producerIssues(document: unknown, asOf: string): Promise<P
     const [, rule, fieldText] = /^rule "([^"]+)": (.*)$/u.exec(text) ?? [];
     const index = rule === undefined ? undefined : indices.get(rule);
     const message = fieldText ?? text;
-    const id =
-      message.includes("sources[") || message.includes("provenance")
-        ? "ELF-EVIDENCE-01"
-        : message.includes("deadline")
-          ? "ELF-EVENT-01"
-          : "ELF-RULE-02";
     const field = /^(?:unknown field "([^"]+)"|([a-zA-Z][\w.[\]-]*)\b)/u.exec(message);
     const key = field?.[1] ?? field?.[2];
+    const requirement = ruleFieldRequirement(key ?? "");
+    const id = message.includes("deadline")
+      ? "ELF-EVENT-01"
+      : requirement === "ELF-RULE-01"
+        ? "ELF-RULE-02"
+        : requirement;
     const path = `/${
       key
         ?.split(/[.[\]]/u)
@@ -80,5 +98,16 @@ export async function producerIssues(document: unknown, asOf: string): Promise<P
 }
 
 export async function checkProducer(document: unknown, asOf: string): Promise<string[]> {
+  const format = (document as { schemaVersion?: unknown } | null)?.schemaVersion;
+  if (format === "ebb.compat.v1" || format === "ebb.image-variants.v1") {
+    const { validateCompatibility, validateImageVariants } = await standaloneValidators();
+    const compatibility = format === "ebb.compat.v1";
+    const validate = compatibility ? validateCompatibility : validateImageVariants;
+    if (validate(document)) return [];
+    const id = compatibility ? "ELF-COMPONENT-02" : "ELF-COMPONENT-04";
+    return (validate.errors ?? []).map(
+      (error) => `${id} ${errorPointer(error) || "/"}: ${error.message ?? error.keyword}`,
+    );
+  }
   return (await producerIssues(document, asOf)).map(({ text }) => text);
 }

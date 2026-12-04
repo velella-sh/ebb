@@ -38,6 +38,10 @@ A producer MUST record `observedAt`, `reviewedAt`, `reviewer` and `method`. The 
 
 A consumer SHOULD show the evidence next to the applicable verdict. Identify the source by title, give its URL and access day, and show the review date where available. Use the archived address as a separate preserved reference when supplied. Automated source reachability and rule review record different checks.
 
+The access day belongs to the source entry. The review day belongs to the rule. Producer validation checks those input fields, and a consumer vector checks their presentation together with the verdict.
+
 ### ELF-EVIDENCE-04
 
 If present, `confidence` MUST be `confirmed`, `likely` or `tentative`. `confirmed` identifies a claim backed directly by a primary source, `likely` a claim supported by an import or an established schedule, and `tentative` a claim with partial or inferred evidence. A tentative claim MUST have a non-empty `confidenceNote` explaining the gap. Consumers SHOULD show that note alongside the result and keep any derived confidence separate from the value stated by the rule.
+
+For example, a consumer that derives `confirmed` for a rule with no supplied confidence leaves the supplied value absent and labels `confirmed` as derived.

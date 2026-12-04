@@ -22,6 +22,8 @@ export async function standaloneValidators() {
   return (await import(standalone)) as {
     validate: SchemaValidator;
     validateDeclaration: SchemaValidator;
+    validateCompatibility: SchemaValidator;
+    validateImageVariants: SchemaValidator;
   };
 }
 

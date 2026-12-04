@@ -1,0 +1,794 @@
+[
+  {
+    "id": "producer-complete-registry",
+    "spec": [
+      "ELF-SCOPE-01",
+      "ELF-DIST-01",
+      "ELF-RULE-01",
+      "ELF-RULE-02",
+      "ELF-RULE-03",
+      "ELF-RULE-04",
+      "ELF-RULE-05",
+      "ELF-EVIDENCE-01",
+      "ELF-EVIDENCE-02",
+      "ELF-EVIDENCE-04",
+      "ELF-VERSION-04"
+    ],
+    "document": {
+      "schemaVersion": "ebb.registry.v2",
+      "ecosystem": "npm",
+      "rules": [
+        {
+          "id": "npm.package.example.deprecated",
+          "ecosystem": "npm",
+          "purl": "pkg:npm/example",
+          "vers": "vers:npm/<2.0.0",
+          "event": "deprecated",
+          "title": "Example 1.x is deprecated",
+          "summary": "The maintainer announced deprecation.",
+          "severity": "medium",
+          "sources": [
+            {
+              "title": "Example release announcement",
+              "url": "https://example.test/announcement",
+              "accessedAt": "2026-03-01",
+              "archiveUrl": "https://example.test/archive",
+              "archivedAt": "2026-03-01"
+            }
+          ],
+          "provenance": {
+            "observedAt": "2026-03-01",
+            "reviewedAt": "2026-03-02",
+            "reviewer": "example-maintainer",
+            "method": "manual"
+          },
+          "replacements": [
+            {
+              "purl": "pkg:npm/successor",
+              "name": "successor",
+              "kind": "successor"
+            }
+          ],
+          "migration": {
+            "constraints": [
+              "Keep current behavior."
+            ],
+            "steps": [
+              {
+                "id": "upgrade",
+                "title": "Upgrade",
+                "instructions": "Install successor.",
+                "targets": "declaration"
+              }
+            ],
+            "verification": [
+              {
+                "command": "npm test",
+                "purpose": "Verify existing behavior."
+              }
+            ]
+          },
+          "confidence": "tentative",
+          "confidenceNote": "The announcement did not give an exact day.",
+          "x-example": {
+            "maintainerData": true
+          }
+        }
+      ]
+    },
+    "expected": {
+      "status": "valid"
+    }
+  },
+  {
+    "id": "producer-registry-missing-ecosystem",
+    "spec": [
+      "ELF-DIST-01"
+    ],
+    "document": {
+      "schemaVersion": "ebb.registry.v2",
+      "rules": []
+    },
+    "expected": {
+      "status": "invalid",
+      "error": "ELF-DIST-01"
+    }
+  },
+  {
+    "id": "producer-rule-missing-component",
+    "spec": [
+      "ELF-RULE-01",
+      "ELF-SCOPE-01"
+    ],
+    "document": {
+      "schemaVersion": "ebb.registry.v2",
+      "ecosystem": "npm",
+      "rules": [
+        {
+          "id": "npm.package.example.deprecated",
+          "ecosystem": "npm",
+          "vers": "vers:npm/<2.0.0",
+          "event": "deprecated",
+          "title": "Example 1.x is deprecated",
+          "summary": "The maintainer announced deprecation.",
+          "severity": "medium",
+          "sources": [
+            {
+              "title": "Example release announcement",
+              "url": "https://example.test/announcement",
+              "accessedAt": "2026-03-01",
+              "archiveUrl": "https://example.test/archive",
+              "archivedAt": "2026-03-01"
+            }
+          ],
+          "provenance": {
+            "observedAt": "2026-03-01",
+            "reviewedAt": "2026-03-02",
+            "reviewer": "example-maintainer",
+            "method": "manual"
+          },
+          "replacements": [
+            {
+              "purl": "pkg:npm/successor",
+              "name": "successor",
+              "kind": "successor"
+            }
+          ],
+          "migration": {
+            "constraints": [
+              "Keep current behavior."
+            ],
+            "steps": [
+              {
+                "id": "upgrade",
+                "title": "Upgrade",
+                "instructions": "Install successor.",
+                "targets": "declaration"
+              }
+            ],
+            "verification": [
+              {
+                "command": "npm test",
+                "purpose": "Verify existing behavior."
+              }
+            ]
+          },
+          "confidence": "tentative",
+          "confidenceNote": "The announcement did not give an exact day.",
+          "x-example": {
+            "maintainerData": true
+          }
+        }
+      ]
+    },
+    "expected": {
+      "status": "invalid",
+      "error": "ELF-RULE-01"
+    }
+  },
+  {
+    "id": "producer-range-scheme-must-match",
+    "spec": [
+      "ELF-RULE-02"
+    ],
+    "document": {
+      "schemaVersion": "ebb.registry.v2",
+      "ecosystem": "npm",
+      "rules": [
+        {
+          "id": "npm.package.example.deprecated",
+          "ecosystem": "npm",
+          "purl": "pkg:npm/example",
+          "vers": "vers:maven/<2.0.0",
+          "event": "deprecated",
+          "title": "Example 1.x is deprecated",
+          "summary": "The maintainer announced deprecation.",
+          "severity": "medium",
+          "sources": [
+            {
+              "title": "Example release announcement",
+              "url": "https://example.test/announcement",
+              "accessedAt": "2026-03-01",
+              "archiveUrl": "https://example.test/archive",
+              "archivedAt": "2026-03-01"
+            }
+          ],
+          "provenance": {
+            "observedAt": "2026-03-01",
+            "reviewedAt": "2026-03-02",
+            "reviewer": "example-maintainer",
+            "method": "manual"
+          },
+          "replacements": [
+            {
+              "purl": "pkg:npm/successor",
+              "name": "successor",
+              "kind": "successor"
+            }
+          ],
+          "migration": {
+            "constraints": [
+              "Keep current behavior."
+            ],
+            "steps": [
+              {
+                "id": "upgrade",
+                "title": "Upgrade",
+                "instructions": "Install successor.",
+                "targets": "declaration"
+              }
+            ],
+            "verification": [
+              {
+                "command": "npm test",
+                "purpose": "Verify existing behavior."
+              }
+            ]
+          },
+          "confidence": "tentative",
+          "confidenceNote": "The announcement did not give an exact day.",
+          "x-example": {
+            "maintainerData": true
+          }
+        }
+      ]
+    },
+    "expected": {
+      "status": "invalid",
+      "error": "ELF-RULE-02"
+    }
+  },
+  {
+    "id": "producer-replacement-must-be-versionless",
+    "spec": [
+      "ELF-RULE-03"
+    ],
+    "document": {
+      "schemaVersion": "ebb.registry.v2",
+      "ecosystem": "npm",
+      "rules": [
+        {
+          "id": "npm.package.example.deprecated",
+          "ecosystem": "npm",
+          "purl": "pkg:npm/example",
+          "vers": "vers:npm/<2.0.0",
+          "event": "deprecated",
+          "title": "Example 1.x is deprecated",
+          "summary": "The maintainer announced deprecation.",
+          "severity": "medium",
+          "sources": [
+            {
+              "title": "Example release announcement",
+              "url": "https://example.test/announcement",
+              "accessedAt": "2026-03-01",
+              "archiveUrl": "https://example.test/archive",
+              "archivedAt": "2026-03-01"
+            }
+          ],
+          "provenance": {
+            "observedAt": "2026-03-01",
+            "reviewedAt": "2026-03-02",
+            "reviewer": "example-maintainer",
+            "method": "manual"
+          },
+          "replacements": [
+            {
+              "purl": "pkg:npm/successor@1.2.0",
+              "name": "successor",
+              "kind": "successor"
+            }
+          ],
+          "migration": {
+            "constraints": [
+              "Keep current behavior."
+            ],
+            "steps": [
+              {
+                "id": "upgrade",
+                "title": "Upgrade",
+                "instructions": "Install successor.",
+                "targets": "declaration"
+              }
+            ],
+            "verification": [
+              {
+                "command": "npm test",
+                "purpose": "Verify existing behavior."
+              }
+            ]
+          },
+          "confidence": "tentative",
+          "confidenceNote": "The announcement did not give an exact day.",
+          "x-example": {
+            "maintainerData": true
+          }
+        }
+      ]
+    },
+    "expected": {
+      "status": "invalid",
+      "error": "ELF-RULE-03"
+    }
+  },
+  {
+    "id": "producer-migration-must-have-verification",
+    "spec": [
+      "ELF-RULE-04"
+    ],
+    "document": {
+      "schemaVersion": "ebb.registry.v2",
+      "ecosystem": "npm",
+      "rules": [
+        {
+          "id": "npm.package.example.deprecated",
+          "ecosystem": "npm",
+          "purl": "pkg:npm/example",
+          "vers": "vers:npm/<2.0.0",
+          "event": "deprecated",
+          "title": "Example 1.x is deprecated",
+          "summary": "The maintainer announced deprecation.",
+          "severity": "medium",
+          "sources": [
+            {
+              "title": "Example release announcement",
+              "url": "https://example.test/announcement",
+              "accessedAt": "2026-03-01",
+              "archiveUrl": "https://example.test/archive",
+              "archivedAt": "2026-03-01"
+            }
+          ],
+          "provenance": {
+            "observedAt": "2026-03-01",
+            "reviewedAt": "2026-03-02",
+            "reviewer": "example-maintainer",
+            "method": "manual"
+          },
+          "replacements": [
+            {
+              "purl": "pkg:npm/successor",
+              "name": "successor",
+              "kind": "successor"
+            }
+          ],
+          "migration": {
+            "constraints": [
+              "Keep current behavior."
+            ],
+            "steps": [
+              {
+                "id": "upgrade",
+                "title": "Upgrade",
+                "instructions": "Install successor.",
+                "targets": "declaration"
+              }
+            ],
+            "verification": []
+          },
+          "confidence": "tentative",
+          "confidenceNote": "The announcement did not give an exact day.",
+          "x-example": {
+            "maintainerData": true
+          }
+        }
+      ]
+    },
+    "expected": {
+      "status": "invalid",
+      "error": "ELF-RULE-04"
+    }
+  },
+  {
+    "id": "producer-extension-must-be-object",
+    "spec": [
+      "ELF-RULE-05",
+      "ELF-VERSION-04"
+    ],
+    "document": {
+      "schemaVersion": "ebb.registry.v2",
+      "ecosystem": "npm",
+      "rules": [
+        {
+          "id": "npm.package.example.deprecated",
+          "ecosystem": "npm",
+          "purl": "pkg:npm/example",
+          "vers": "vers:npm/<2.0.0",
+          "event": "deprecated",
+          "title": "Example 1.x is deprecated",
+          "summary": "The maintainer announced deprecation.",
+          "severity": "medium",
+          "sources": [
+            {
+              "title": "Example release announcement",
+              "url": "https://example.test/announcement",
+              "accessedAt": "2026-03-01",
+              "archiveUrl": "https://example.test/archive",
+              "archivedAt": "2026-03-01"
+            }
+          ],
+          "provenance": {
+            "observedAt": "2026-03-01",
+            "reviewedAt": "2026-03-02",
+            "reviewer": "example-maintainer",
+            "method": "manual"
+          },
+          "replacements": [
+            {
+              "purl": "pkg:npm/successor",
+              "name": "successor",
+              "kind": "successor"
+            }
+          ],
+          "migration": {
+            "constraints": [
+              "Keep current behavior."
+            ],
+            "steps": [
+              {
+                "id": "upgrade",
+                "title": "Upgrade",
+                "instructions": "Install successor.",
+                "targets": "declaration"
+              }
+            ],
+            "verification": [
+              {
+                "command": "npm test",
+                "purpose": "Verify existing behavior."
+              }
+            ]
+          },
+          "confidence": "tentative",
+          "confidenceNote": "The announcement did not give an exact day.",
+          "x-example": "extension"
+        }
+      ]
+    },
+    "expected": {
+      "status": "invalid",
+      "error": "ELF-RULE-05"
+    }
+  },
+  {
+    "id": "producer-source-must-use-https",
+    "spec": [
+      "ELF-EVIDENCE-01"
+    ],
+    "document": {
+      "schemaVersion": "ebb.registry.v2",
+      "ecosystem": "npm",
+      "rules": [
+        {
+          "id": "npm.package.example.deprecated",
+          "ecosystem": "npm",
+          "purl": "pkg:npm/example",
+          "vers": "vers:npm/<2.0.0",
+          "event": "deprecated",
+          "title": "Example 1.x is deprecated",
+          "summary": "The maintainer announced deprecation.",
+          "severity": "medium",
+          "sources": [
+            {
+              "title": "Example release announcement",
+              "url": "http://example.test/announcement",
+              "accessedAt": "2026-03-01",
+              "archiveUrl": "https://example.test/archive",
+              "archivedAt": "2026-03-01"
+            }
+          ],
+          "provenance": {
+            "observedAt": "2026-03-01",
+            "reviewedAt": "2026-03-02",
+            "reviewer": "example-maintainer",
+            "method": "manual"
+          },
+          "replacements": [
+            {
+              "purl": "pkg:npm/successor",
+              "name": "successor",
+              "kind": "successor"
+            }
+          ],
+          "migration": {
+            "constraints": [
+              "Keep current behavior."
+            ],
+            "steps": [
+              {
+                "id": "upgrade",
+                "title": "Upgrade",
+                "instructions": "Install successor.",
+                "targets": "declaration"
+              }
+            ],
+            "verification": [
+              {
+                "command": "npm test",
+                "purpose": "Verify existing behavior."
+              }
+            ]
+          },
+          "confidence": "tentative",
+          "confidenceNote": "The announcement did not give an exact day.",
+          "x-example": {
+            "maintainerData": true
+          }
+        }
+      ]
+    },
+    "expected": {
+      "status": "invalid",
+      "error": "ELF-EVIDENCE-01"
+    }
+  },
+  {
+    "id": "producer-review-must-follow-observation",
+    "spec": [
+      "ELF-EVIDENCE-02"
+    ],
+    "document": {
+      "schemaVersion": "ebb.registry.v2",
+      "ecosystem": "npm",
+      "rules": [
+        {
+          "id": "npm.package.example.deprecated",
+          "ecosystem": "npm",
+          "purl": "pkg:npm/example",
+          "vers": "vers:npm/<2.0.0",
+          "event": "deprecated",
+          "title": "Example 1.x is deprecated",
+          "summary": "The maintainer announced deprecation.",
+          "severity": "medium",
+          "sources": [
+            {
+              "title": "Example release announcement",
+              "url": "https://example.test/announcement",
+              "accessedAt": "2026-03-01",
+              "archiveUrl": "https://example.test/archive",
+              "archivedAt": "2026-03-01"
+            }
+          ],
+          "provenance": {
+            "observedAt": "2026-03-01",
+            "reviewedAt": "2026-02-28",
+            "reviewer": "example-maintainer",
+            "method": "manual"
+          },
+          "replacements": [
+            {
+              "purl": "pkg:npm/successor",
+              "name": "successor",
+              "kind": "successor"
+            }
+          ],
+          "migration": {
+            "constraints": [
+              "Keep current behavior."
+            ],
+            "steps": [
+              {
+                "id": "upgrade",
+                "title": "Upgrade",
+                "instructions": "Install successor.",
+                "targets": "declaration"
+              }
+            ],
+            "verification": [
+              {
+                "command": "npm test",
+                "purpose": "Verify existing behavior."
+              }
+            ]
+          },
+          "confidence": "tentative",
+          "confidenceNote": "The announcement did not give an exact day.",
+          "x-example": {
+            "maintainerData": true
+          }
+        }
+      ]
+    },
+    "expected": {
+      "status": "invalid",
+      "error": "ELF-EVIDENCE-02"
+    }
+  },
+  {
+    "id": "producer-tentative-needs-note",
+    "spec": [
+      "ELF-EVIDENCE-04"
+    ],
+    "document": {
+      "schemaVersion": "ebb.registry.v2",
+      "ecosystem": "npm",
+      "rules": [
+        {
+          "id": "npm.package.example.deprecated",
+          "ecosystem": "npm",
+          "purl": "pkg:npm/example",
+          "vers": "vers:npm/<2.0.0",
+          "event": "deprecated",
+          "title": "Example 1.x is deprecated",
+          "summary": "The maintainer announced deprecation.",
+          "severity": "medium",
+          "sources": [
+            {
+              "title": "Example release announcement",
+              "url": "https://example.test/announcement",
+              "accessedAt": "2026-03-01",
+              "archiveUrl": "https://example.test/archive",
+              "archivedAt": "2026-03-01"
+            }
+          ],
+          "provenance": {
+            "observedAt": "2026-03-01",
+            "reviewedAt": "2026-03-02",
+            "reviewer": "example-maintainer",
+            "method": "manual"
+          },
+          "replacements": [
+            {
+              "purl": "pkg:npm/successor",
+              "name": "successor",
+              "kind": "successor"
+            }
+          ],
+          "migration": {
+            "constraints": [
+              "Keep current behavior."
+            ],
+            "steps": [
+              {
+                "id": "upgrade",
+                "title": "Upgrade",
+                "instructions": "Install successor.",
+                "targets": "declaration"
+              }
+            ],
+            "verification": [
+              {
+                "command": "npm test",
+                "purpose": "Verify existing behavior."
+              }
+            ]
+          },
+          "confidence": "tentative",
+          "x-example": {
+            "maintainerData": true
+          }
+        }
+      ]
+    },
+    "expected": {
+      "status": "invalid",
+      "error": "ELF-EVIDENCE-04"
+    }
+  },
+  {
+    "id": "producer-compatibility-record",
+    "spec": [
+      "ELF-COMPONENT-02",
+      "ELF-COMPONENT-03"
+    ],
+    "document": {
+      "schemaVersion": "ebb.compat.v1",
+      "rows": [
+        {
+          "subject": "pkg:maven/com.android.tools.build/gradle",
+          "subjectVers": "vers:maven/>=8.5.0|<8.6.0",
+          "requires": [
+            {
+              "purl": "pkg:generic/gradle",
+              "vers": "vers:semver/>=8.7.0"
+            }
+          ],
+          "kind": "documented",
+          "source": {
+            "title": "Build tool compatibility",
+            "url": "https://example.test/compat",
+            "accessedAt": "2026-03-01"
+          }
+        }
+      ]
+    },
+    "expected": {
+      "status": "valid"
+    }
+  },
+  {
+    "id": "producer-compatibility-missing-runtime-range",
+    "spec": [
+      "ELF-COMPONENT-02",
+      "ELF-COMPONENT-03"
+    ],
+    "document": {
+      "schemaVersion": "ebb.compat.v1",
+      "rows": [
+        {
+          "subject": "pkg:maven/com.android.tools.build/gradle",
+          "subjectVers": "vers:maven/>=8.5.0|<8.6.0",
+          "requires": [
+            {
+              "purl": "pkg:generic/gradle"
+            }
+          ],
+          "kind": "documented",
+          "source": {
+            "title": "Build tool compatibility",
+            "url": "https://example.test/compat",
+            "accessedAt": "2026-03-01"
+          }
+        }
+      ]
+    },
+    "expected": {
+      "status": "invalid",
+      "error": "ELF-COMPONENT-02"
+    }
+  },
+  {
+    "id": "producer-image-variant-record",
+    "spec": [
+      "ELF-COMPONENT-04"
+    ],
+    "document": {
+      "schemaVersion": "ebb.image-variants.v1",
+      "rows": [
+        {
+          "imagePurl": "pkg:docker/library/node",
+          "tag": "example-slim",
+          "sharedTags": [],
+          "architectures": [
+            "amd64"
+          ],
+          "baseOs": {
+            "purl": "pkg:generic/debian",
+            "family": "debian",
+            "version": "12",
+            "codename": "bookworm"
+          },
+          "source": {
+            "repository": "https://github.com/docker-library/official-images",
+            "commit": "0000000000000000000000000000000000000000",
+            "path": "library/node"
+          }
+        }
+      ]
+    },
+    "expected": {
+      "status": "valid"
+    }
+  },
+  {
+    "id": "producer-image-variant-requires-tag",
+    "spec": [
+      "ELF-COMPONENT-04"
+    ],
+    "document": {
+      "schemaVersion": "ebb.image-variants.v1",
+      "rows": [
+        {
+          "imagePurl": "pkg:docker/library/node",
+          "sharedTags": [],
+          "architectures": [
+            "amd64"
+          ],
+          "baseOs": {
+            "purl": "pkg:generic/debian",
+            "family": "debian",
+            "version": "12",
+            "codename": "bookworm"
+          },
+          "source": {
+            "repository": "https://github.com/docker-library/official-images",
+            "commit": "0000000000000000000000000000000000000000",
+            "path": "library/node"
+          }
+        }
+      ]
+    },
+    "expected": {
+      "status": "invalid",
+      "error": "ELF-COMPONENT-04"
+    }
+  }
+]

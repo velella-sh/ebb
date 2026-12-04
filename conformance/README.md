@@ -42,3 +42,15 @@ The optional `vectors/sbom.json` suite covers the [SBOM lifecycle profile](https
 ```sh
 ebb conformance consumer --profiles sbom-lifecycle --vectors conformance/vectors/sbom.json -- node conformance/adapters/sbom-js.mjs
 ```
+
+## Requirement coverage
+
+The release archive includes `requirements.json`. It lists every requirement's chapter, normative sentences, vectors, and named tests. Publication requirements cite their CI checks with reasons. In a source checkout, `npm run build` then `node dist/tools/spec/requirements.js` regenerates the map.
+
+`vectors/producer.json` uses `producer-vector.schema.json`. Write a vector's `document` to a JSON file and run `ebb conformance producer <file>`. A valid document exits successfully. An invalid document exits with a diagnostic under the cited requirement ID. Registry documents receive structure and rule checks. Compatibility and image-variant tables receive their profile schema checks.
+
+`vectors/requirements.json` uses `requirement-vector.schema.json` and retains the line-delimited consumer protocol. It covers evidence display, unrecognized extensions, scoped API removals, compatibility results, and exact image lookups. The image vectors use the bundled image-variant table. Run these vectors with the JavaScript adapter from an installed Ebb package.
+
+```sh
+ebb conformance consumer --profiles spec-requirements --vectors conformance/vectors/requirements.json -- node conformance/adapters/requirements-js.mjs
+```
