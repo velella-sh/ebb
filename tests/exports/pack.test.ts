@@ -63,7 +63,7 @@ test("every exported entry point installs and loads cleanly from a packed tarbal
     registryPaths.push(...(await readdir(join(registryDir, "tables"))).map((name) => `tables/${name}`));
     // ./mcp is a public export; ./mcp/* is intentionally blocked (null).
     const subpaths = (await collectJsModules(installedDistSrc)).filter(
-      (name) => name !== "index" && name !== "mcp" && !name.startsWith("mcp/") && name !== "pick-version",
+      (name) => name !== "mcp" && !name.startsWith("mcp/") && name !== "pick-version",
     );
     assert.ok(subpaths.length >= 40, `expected >= 40 dist/src subpaths in tarball, found ${subpaths.length}`);
 
@@ -187,8 +187,6 @@ for (const path of ${JSON.stringify(registryPaths)}) {
   if (registry.schemaVersion === "ebb.registry.v2") {
     const name = registry.ecosystem;
     const module = await import(\`@velella/ebb/data/ecosystems/\${name}\`);
-    const alias = await import(\`@velella/ebb/data/\${name}\`);
-    assert.equal(alias, module, name);
     assert.deepEqual(structuredClone(module.rules), registry.rules, name);
     assert.deepEqual(structuredClone(module.data), registry, name);
     assert.notEqual(module.rules[0], imported.default.rules[0], name);
@@ -203,6 +201,10 @@ for (const subpath of subpaths) {
   const mod = await import(\`@velella/ebb/\${subpath}\`);
   assert.equal(typeof mod, "object", \`expected object module for \${subpath}\`);
   assert.notEqual(mod, null, \`expected non-null module for \${subpath}\`);
+  if (subpath.startsWith("data/ecosystems/")) {
+    const alias = subpath.replace("data/ecosystems/", "data/");
+    assert.equal(await import(\`@velella/ebb/\${alias}\`), mod, alias);
+  }
 }
 console.log(JSON.stringify({ verifiedSubpaths: subpaths.length }));
 `,
