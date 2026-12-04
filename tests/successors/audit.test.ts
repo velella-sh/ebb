@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { check } from "../../src/index.js";
+import { check, replacementsFor } from "../../src/index.js";
+import { versContains } from "../../src/vers.js";
 import { auditSuccessors, successorKinds } from "../../tools/successors-audit.js";
 import { rule } from "../coverage-report/fixture.js";
 
@@ -53,4 +54,30 @@ test("runtime upgrade targets survive matching at the source branch's cutoff", (
     assert.equal(target?.vers, vers, ruleId);
   }
   assert.deepEqual(check("pkg:generic/bun", "1.4.5", "2026-12-03").matches, []);
+});
+
+test("Spring Boot OSS rules point to the 4.1 release line through the public replacement API", () => {
+  const purl = "pkg:maven/org.springframework.boot/spring-boot";
+  const versions = ["1.5.22.RELEASE", "2.7.18", "3.1.12", "3.5.16"];
+  const targetRange = "vers:maven/>=4.1.0|<4.2.0-alpha";
+  for (const version of versions) {
+    const matches = check(purl, version, "2026-12-04").matches.filter((match) =>
+      match.ruleId.includes(".end-of-support"),
+    );
+    assert.ok(matches.length > 0, version);
+    for (const match of matches) {
+      assert.equal(match.replacements?.[0]?.vers, targetRange, match.ruleId);
+    }
+    const [candidate] = replacementsFor(purl, version);
+    assert.equal(candidate?.purl, purl, version);
+    assert.equal(candidate?.kind, "upgrade", version);
+    assert.equal(candidate?.vers, targetRange, version);
+  }
+
+  const releaseCandidates = ["4.1.0-RC1", "4.1.0", "4.1.3", "4.2.0-M1", "4.2.0"];
+  assert.deepEqual(
+    releaseCandidates.filter((version) => versContains(targetRange, version)),
+    ["4.1.0", "4.1.3"],
+  );
+  assert.deepEqual(replacementsFor(purl, "4.1.3"), []);
 });

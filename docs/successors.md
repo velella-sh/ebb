@@ -45,6 +45,8 @@ An empty candidate list leaves the text guidance as the consumer's starting poin
 
 A Maven relocation names the target coordinates. Read the affected version’s POM for the target version. A relocation without a `version` element keeps the original version. For example, MySQL Connector/J 8.0.33 moves from `mysql:mysql-connector-java` to `com.mysql:mysql-connector-j` at 8.0.33. [Maven relocation reference](https://maven.apache.org/pom.html#relocation) · [MySQL 8.0.33 POM](https://repo1.maven.org/maven2/mysql/mysql-connector-java/8.0.33/mysql-connector-java-8.0.33.pom)
 
+For older Spring Boot lines outside open-source support, the structured upgrade target is Spring Boot 4.1.x. Choose its latest general-availability patch and use Java 17 or later. Follow the vendor's staged migration guidance when crossing major versions. Spring lists 4.1.x open-source support through July 31, 2027. [Spring Boot 4.1 support dates](https://api.spring.io/projects/spring-boot/generations/4.1.x) · [Spring Boot 4.1 system requirements](https://docs.spring.io/spring-boot/4.1/system-requirements.html) · [Upgrade guide](https://docs.spring.io/spring-boot/upgrading.html)
+
 ## Coverage
 
 The [successor audit](https://github.com/velella-sh/ebb/blob/main/tools/successors-audit.ts) inventories rules with text guidance and no structured items. Run `npm run build` and `node dist/tools/successors-audit.js --json` from a checkout to reproduce the counts or pass `--registry` to inspect a saved snapshot.

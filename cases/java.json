@@ -32,6 +32,30 @@
     },
     {
       "purl": "pkg:maven/org.springframework.boot/spring-boot",
+      "version": "1.5.22.RELEASE",
+      "rules": ["java.maven.spring-boot.extended-support-1.5", "java.maven.spring-boot.legacy-1x.end-of-support"]
+    },
+    {
+      "purl": "pkg:maven/org.springframework.boot/spring-boot",
+      "version": "3.1.12",
+      "rules": [
+        "java.maven.spring-boot.end-of-support-3.1",
+        "java.maven.spring-boot.extended-support-3.1",
+        "java.maven.spring-boot.legacy-3x.end-of-support"
+      ]
+    },
+    {
+      "purl": "pkg:maven/org.springframework.boot/spring-boot",
+      "version": "3.5.16",
+      "rules": ["java.maven.spring-boot.extended-support-3.5", "java.maven.spring-boot.legacy-3x.end-of-support"]
+    },
+    {
+      "purl": "pkg:maven/org.springframework.boot/spring-boot",
+      "version": "4.1.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:maven/org.springframework.boot/spring-boot",
       "version": "2.7.18",
       "rules": ["java.maven.spring-boot.extended-support-2.7", "java.maven.spring-boot.legacy-2x.end-of-support"]
     },
