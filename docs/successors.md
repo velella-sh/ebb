@@ -43,6 +43,8 @@ Next.js 16, Angular 22, and Django 5.2 illustrate minimum runtime versions. Chec
 
 An empty candidate list leaves the text guidance as the consumer's starting point. A candidate without `vers` names a target whose compatible version still needs to be selected for the project.
 
+A Maven relocation names the target coordinates. Read the affected version’s POM for the target version. A relocation without a `version` element keeps the original version. For example, MySQL Connector/J 8.0.33 moves from `mysql:mysql-connector-java` to `com.mysql:mysql-connector-j` at 8.0.33. [Maven relocation reference](https://maven.apache.org/pom.html#relocation) · [MySQL 8.0.33 POM](https://repo1.maven.org/maven2/mysql/mysql-connector-java/8.0.33/mysql-connector-java-8.0.33.pom)
+
 ## Coverage
 
 The [successor audit](https://github.com/velella-sh/ebb/blob/main/tools/successors-audit.ts) inventories rules with text guidance and no structured items. Run `npm run build` and `node dist/tools/successors-audit.js --json` from a checkout to reproduce the counts or pass `--registry` to inspect a saved snapshot.

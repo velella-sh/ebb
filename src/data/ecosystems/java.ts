@@ -398,11 +398,14 @@ export const rules: readonly RegistryV2Rule[] = [
       'The POM of mysql:mysql-connector-java 8.0.33 declares a relocation to com.mysql:mysql-connector-j. Its message says: "MySQL Connector/J artifacts moved to reverse-DNS compliant Maven 2+ coordinates."',
     severity: "medium",
     replacement: "com.mysql:mysql-connector-j",
+    replacements: [
+      { purl: "pkg:maven/com.mysql/mysql-connector-j", name: "com.mysql:mysql-connector-j", kind: "successor" },
+    ],
     sources: [
       {
         title: "mysql:mysql-connector-java 8.0.33 POM on Maven Central",
         url: "https://repo1.maven.org/maven2/mysql/mysql-connector-java/8.0.33/mysql-connector-java-8.0.33.pom",
-        accessedAt: "2026-10-17",
+        accessedAt: "2026-12-04",
         archiveUrl:
           "https://web.archive.org/web/20261017000000/https://repo1.maven.org/maven2/mysql/mysql-connector-java/8.0.33/mysql-connector-java-8.0.33.pom",
         archivedAt: "2026-10-17",
@@ -410,9 +413,9 @@ export const rules: readonly RegistryV2Rule[] = [
     ],
     provenance: {
       observedAt: "2026-10-17",
-      reviewedAt: "2026-10-17",
-      reviewer: "arminazimi",
-      reviewers: ["arminazimi"],
+      reviewedAt: "2026-12-04",
+      reviewer: "codex-agent",
+      reviewers: ["codex-agent", "arminazimi"],
       method: "imported",
       importer: "java-2",
     },
@@ -463,11 +466,12 @@ export const rules: readonly RegistryV2Rule[] = [
     summary: "The POM of org.slf4j:slf4j-log4j12 2.1.0-alpha1 declares a relocation to org.slf4j:slf4j-reload4j.",
     severity: "medium",
     replacement: "org.slf4j:slf4j-reload4j",
+    replacements: [{ purl: "pkg:maven/org.slf4j/slf4j-reload4j", name: "org.slf4j:slf4j-reload4j", kind: "successor" }],
     sources: [
       {
         title: "org.slf4j:slf4j-log4j12 2.1.0-alpha1 POM on Maven Central",
         url: "https://repo1.maven.org/maven2/org/slf4j/slf4j-log4j12/2.1.0-alpha1/slf4j-log4j12-2.1.0-alpha1.pom",
-        accessedAt: "2026-10-17",
+        accessedAt: "2026-12-04",
         archiveUrl:
           "https://web.archive.org/web/20261017000000/https://repo1.maven.org/maven2/org/slf4j/slf4j-log4j12/2.1.0-alpha1/slf4j-log4j12-2.1.0-alpha1.pom",
         archivedAt: "2026-10-17",
@@ -475,9 +479,9 @@ export const rules: readonly RegistryV2Rule[] = [
     ],
     provenance: {
       observedAt: "2026-10-17",
-      reviewedAt: "2026-10-17",
-      reviewer: "arminazimi",
-      reviewers: ["arminazimi"],
+      reviewedAt: "2026-12-04",
+      reviewer: "codex-agent",
+      reviewers: ["codex-agent", "arminazimi"],
       method: "imported",
       importer: "java-2",
     },
@@ -530,11 +534,18 @@ export const rules: readonly RegistryV2Rule[] = [
       "The POM of org.hibernate:hibernate-entitymanager 6.0.0.Alpha7 declares a relocation to org.hibernate.orm:hibernate-entitymanager.",
     severity: "medium",
     replacement: "org.hibernate.orm:hibernate-entitymanager",
+    replacements: [
+      {
+        purl: "pkg:maven/org.hibernate.orm/hibernate-entitymanager",
+        name: "org.hibernate.orm:hibernate-entitymanager",
+        kind: "successor",
+      },
+    ],
     sources: [
       {
         title: "org.hibernate:hibernate-entitymanager 6.0.0.Alpha7 POM on Maven Central",
         url: "https://repo1.maven.org/maven2/org/hibernate/hibernate-entitymanager/6.0.0.Alpha7/hibernate-entitymanager-6.0.0.Alpha7.pom",
-        accessedAt: "2026-10-20",
+        accessedAt: "2026-12-04",
         archiveUrl:
           "https://web.archive.org/web/20261020000000/https://repo1.maven.org/maven2/org/hibernate/hibernate-entitymanager/6.0.0.Alpha7/hibernate-entitymanager-6.0.0.Alpha7.pom",
         archivedAt: "2026-10-20",
@@ -542,9 +553,9 @@ export const rules: readonly RegistryV2Rule[] = [
     ],
     provenance: {
       observedAt: "2026-10-20",
-      reviewedAt: "2026-10-20",
-      reviewer: "arminazimi",
-      reviewers: ["arminazimi"],
+      reviewedAt: "2026-12-04",
+      reviewer: "codex-agent",
+      reviewers: ["codex-agent", "arminazimi"],
       method: "imported",
       importer: "java-2",
     },

@@ -101,6 +101,36 @@
       "version": "15.0.0",
       "rules": ["java.api.nashorn.removed"],
       "scope": "source"
+    },
+    {
+      "purl": "pkg:maven/mysql/mysql-connector-java",
+      "version": "8.0.33",
+      "rules": ["java.maven.mysql.mysql-connector-java.relocated"]
+    },
+    {
+      "purl": "pkg:maven/mysql/mysql-connector-java",
+      "version": "8.0.30",
+      "rules": []
+    },
+    {
+      "purl": "pkg:maven/org.slf4j/slf4j-log4j12",
+      "version": "2.1.0-alpha1",
+      "rules": ["java.maven.org.slf4j.slf4j-log4j12.relocated"]
+    },
+    {
+      "purl": "pkg:maven/org.slf4j/slf4j-log4j12",
+      "version": "1.7.32",
+      "rules": []
+    },
+    {
+      "purl": "pkg:maven/org.hibernate/hibernate-entitymanager",
+      "version": "6.0.0.Alpha7",
+      "rules": ["java.maven.org.hibernate.hibernate-entitymanager.relocated"]
+    },
+    {
+      "purl": "pkg:maven/org.hibernate/hibernate-entitymanager",
+      "version": "5.6.15.Final",
+      "rules": []
     }
   ]
 }

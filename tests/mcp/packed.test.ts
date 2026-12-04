@@ -194,6 +194,7 @@ describe("MCP packed tarball stdio", () => {
       const successorExamples = [
         ["pkg:npm/react-beautiful-dnd", "13.1.1", "pkg:npm/%40atlaskit/pragmatic-drag-and-drop", "successor"],
         ["pkg:pypi/pytest-runner", "6.0.0", "pkg:pypi/tox", "alternative"],
+        ["pkg:maven/mysql/mysql-connector-java", "8.0.33", "pkg:maven/com.mysql/mysql-connector-j", "successor"],
         ["pkg:generic/golang", "1.25.0", "pkg:generic/golang", "upgrade"],
         [
           "pkg:generic/kubernetes/extensions/Ingress",

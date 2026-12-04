@@ -115,6 +115,13 @@ export const mavenRelocationImporter: Importer = {
         summary: `The POM of ${candidate} ${newest} declares a relocation to ${target}.${first.message ? ` Its message says: "${first.message}"` : ""}`,
         severity: "medium",
         replacement: target,
+        replacements: [
+          {
+            purl: formatPurl({ type: "maven", namespace: targetGroup, name: targetArtifact }),
+            name: target,
+            kind: "successor",
+          },
+        ],
         sources: [{ title: `${candidate} ${newest} POM on Maven Central`, url }],
       });
     }

@@ -27,6 +27,20 @@ test("drafts relocation rules from the real recording", async () => {
       ["java.maven.org.slf4j.slf4j-log4j12.relocated", "vers:maven/>=2.0.13", "org.slf4j:slf4j-reload4j"],
     ],
   );
+  assert.deepEqual(
+    drafts.rules.map((rule) => rule.replacements),
+    [
+      [{ purl: "pkg:maven/com.mysql/mysql-connector-j", name: "com.mysql:mysql-connector-j", kind: "successor" }],
+      [
+        {
+          purl: "pkg:maven/org.hibernate.orm/hibernate-entitymanager",
+          name: "org.hibernate.orm:hibernate-entitymanager",
+          kind: "successor",
+        },
+      ],
+      [{ purl: "pkg:maven/org.slf4j/slf4j-reload4j", name: "org.slf4j:slf4j-reload4j", kind: "successor" }],
+    ],
+  );
   assert.ok(
     drafts.rules.every((rule) => rule.provenance.importer === "java-2" && rule.provenance.observedAt === "2026-10-17"),
   );
