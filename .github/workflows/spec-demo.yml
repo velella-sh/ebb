@@ -1,0 +1,59 @@
+name: Lifecycle Format demo
+
+on:
+  pull_request:
+    paths:
+      - "docs/demo/spec.*"
+      - ".github/workflows/spec-demo.yml"
+      - "src/**"
+      - "schemas/lifecycle/**"
+      - "conformance/**"
+  push:
+    branches: [main]
+    paths:
+      - "docs/demo/spec.*"
+      - ".github/workflows/spec-demo.yml"
+      - "src/**"
+      - "schemas/lifecycle/**"
+      - "conformance/**"
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+        with:
+          cache: npm
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: "1.26"
+          cache: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Install released adapters
+        env:
+          EBB_DEMO_DIR: ${{ runner.temp }}/ebb-spec-demo
+        run: |
+          mkdir -p "$EBB_DEMO_DIR"
+          GOBIN="$EBB_DEMO_DIR" go install github.com/velella-sh/ebb-go/cmd/ebb-conformance@v0.1.1
+          python -m pip install --only-binary=:all: velella-ebb==0.1.0
+          curl --fail --silent --show-error \
+            https://raw.githubusercontent.com/velella-sh/ebb-python/b5d13c25798ed06ef20da4b7908940e7a0d09201/conformance_adapter.py \
+            --output "$EBB_DEMO_DIR/conformance_adapter.py"
+      - run: npm run build
+      - name: Replay the terminal demo commands
+        shell: bash
+        env:
+          EBB_DEMO_DIR: ${{ runner.temp }}/ebb-spec-demo
+        run: |
+          # shellcheck disable=SC2016
+          sed -n 's/^Type `\(.*\)`$/\1/p' docs/demo/spec.tape | bash -euo pipefail
+          jq -e '.pass > 0 and .fail == 0' "$EBB_DEMO_DIR/python.json" "$EBB_DEMO_DIR/go.json"

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 440" width="860" height="440" role="img" aria-labelledby="title description">
+  <title id="title">Ebb Lifecycle Format terminal demo</title>
+  <desc id="description">Ebb validates a sample lifecycle.json file. The Python and Go readers each pass 23 conformance vectors, fail none, and skip one Maven vector outside their supported schemes.</desc>
+  <rect width="860" height="440" rx="10" fill="#1e1e2e"/>
+  <rect width="860" height="38" rx="10" fill="#181825"/>
+  <rect y="28" width="860" height="10" fill="#181825"/>
+  <circle cx="24" cy="19" r="6" fill="#f38ba8"/>
+  <circle cx="44" cy="19" r="6" fill="#f9e2af"/>
+  <circle cx="64" cy="19" r="6" fill="#a6e3a1"/>
+  <text x="430" y="24" text-anchor="middle" fill="#cdd6f4" font-family="system-ui, sans-serif" font-size="13">terminal — Ebb Lifecycle Format</text>
+  <g transform="translate(24,62)" fill="#cdd6f4" font-family="JetBrains Mono, Menlo, Monaco, monospace" font-size="13">
+    <text y="0"><tspan fill="#a6e3a1">$</tspan> cat &gt; lifecycle.json &lt;&lt;'JSON'</text>
+    <text y="19">{</text>
+    <text x="16" y="38">"$schema": "https://velella.sh/ebb/schemas/lifecycle/declaration.schema.json",</text>
+    <text x="16" y="57">"component": "pkg:npm/example",</text>
+    <text x="16" y="76">"lines": [{ "versions": "vers:npm/&gt;=2.0.0|&lt;3.0.0", "endOfSupport": "2027-01-15" }]</text>
+    <text y="95">}</text>
+    <text y="114">JSON</text>
+
+    <text y="152"><tspan fill="#a6e3a1">$</tspan> ebb validate lifecycle.json</text>
+    <text y="171" fill="#a6e3a1">Valid: lifecycle.json</text>
+
+    <text y="209"><tspan fill="#a6e3a1">$</tspan> ebb conformance consumer --schemes semver,npm,pep440,pypi \</text>
+    <text x="16" y="228">--profiles "$profiles" --report python.json -- python conformance_adapter.py</text>
+    <text y="247"><tspan fill="#a6e3a1">23 passed, 0 failed, 1 skipped.</tspan> Report: python.json</text>
+
+    <text y="285"><tspan fill="#a6e3a1">$</tspan> ebb conformance consumer --schemes semver,npm,golang,pep440,pypi \</text>
+    <text x="16" y="304">--profiles "$profiles" --report go.json -- ./ebb-conformance</text>
+    <text y="323"><tspan fill="#a6e3a1">23 passed, 0 failed, 1 skipped.</tspan> Report: go.json</text>
+    <text y="354" fill="#a6adc8">Both readers skip Maven, a version scheme outside their declared scope.</text>
+  </g>
+</svg>
