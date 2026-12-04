@@ -24,10 +24,11 @@ If you maintain a project, start with a declaration for one release line. If you
 ## Maintainer launch checklist
 
 - [x] The [unversioned specification](https://velella.sh/ebb/spec/) is public.
-- [ ] Verify the conformance archive, checksum and attestation from the final release candidate in [the release verification ticket](https://github.com/velella-sh/ebb/issues/989). The [unversioned-spec pull request preview](https://github.com/velella-sh/ebb/actions/runs/47361161328) passed; it did not publish the archive.
-- [x] Both independent readers are available. [Python 0.1.0](https://github.com/velella-sh/ebb-python/releases/tag/v0.1.0) · [Go v0.1.1](https://github.com/velella-sh/ebb-go/releases/tag/v0.1.1)
-- [ ] Verify the [demo and site links](https://github.com/velella-sh/ebb/issues/854) after the preparation changes merge.
+- [ ] Verify the conformance archive, checksum and attestation from the final release candidate in [the release verification ticket](https://github.com/velella-sh/ebb/issues/989). The [SBOM profile pull request preview](https://github.com/velella-sh/ebb/actions/runs/47365595580) passed.
+- [x] Both independent readers are available. [Python 0.1.1](https://github.com/velella-sh/ebb-python/releases/tag/v0.1.1) · [Go v0.1.1](https://github.com/velella-sh/ebb-go/releases/tag/v0.1.1)
+- [x] Verified the public [home page link to the specification](https://velella.sh/ebb/) and the [terminal demo](https://velella.sh/ebb/demo/spec.svg).
 - [ ] Review the [upstream outreach status](https://github.com/velella-sh/ebb/issues/985) before release. Report proposals and adoption separately.
-- [ ] Approve the announcement copy above, choose the launch date and venues, and approve the copy for each selected venue.
+- [x] The maintainer approved the announcement copy above on 4 December 2026. [Draft review](https://github.com/velella-sh/ebb/issues/982)
+- [ ] Choose the launch date and venues, and approve the copy for each selected venue.
 
 After the owner sets the date and venues, the posting task records the baseline immediately before posting and adds the public URLs here. [Posting](https://github.com/velella-sh/ebb/issues/990) · [First 48 hours](https://github.com/velella-sh/ebb/issues/991) · [Growth snapshots](https://github.com/velella-sh/ebb/issues/992)
