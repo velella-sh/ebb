@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { Ajv2020 } from "ajv/dist/2020.js";
-import { type Outcome, skip } from "./consumer.js";
+import type { Outcome } from "./consumer.js";
 import type { Block } from "./inventory.js";
 
 const knownVersions: Record<string, string> = {
@@ -26,6 +26,9 @@ export function suggestedSchema(value: unknown): string | undefined {
   if ("predictedEnd" in object && "lineVers" in object) return "prediction.v1.schema.json";
   if ("subjectVers" in object && "requires" in object) return "compat.v1.schema.json#/$defs/row";
   if ("recordType" in object && "links" in object) return "site-data.v1.schema.json";
+  if ("dataVersion" in object && "ecosystems" in object) return "site-data.v1.schema.json#/$defs/ecosystemsDocument";
+  if ("dataVersion" in object && "months" in object) return "site-data.v1.schema.json#/$defs/upcomingDocument";
+  if ("dataVersion" in object && "releases" in object) return "site-data.v1.schema.json#/$defs/releasesDocument";
   return undefined;
 }
 
@@ -44,8 +47,9 @@ export function validateJson(blocks: readonly Block[], root: string): Outcome[] 
   return blocks
     .filter((block) => block.kind === "JSON output")
     .map((block) => {
-      const skipped = skip(block);
-      if (skipped) return skipped;
+      if (block.marker?.type === "illustrative") {
+        return { block, status: "illustrative", detail: block.marker.detail };
+      }
       const fail = (detail: string): Outcome => ({ block, status: "failed", detail });
       try {
         const value: unknown = JSON.parse(block.code);

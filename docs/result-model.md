@@ -128,6 +128,7 @@ Example:
 
 Example:
 
+<!-- example: output result.v1.schema.json#/properties/matches -->
 ```json
 [
   {
@@ -276,6 +277,7 @@ Example:
 
 Example:
 
+<!-- example: output result.v1.schema.json#/$defs/match/properties/replacements -->
 ```json
 [
   {
@@ -295,6 +297,7 @@ Example:
 
 Example:
 
+<!-- example: output result.v1.schema.json#/$defs/match/properties/sources -->
 ```json
 [
   {

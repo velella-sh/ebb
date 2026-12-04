@@ -240,6 +240,7 @@ A release line record represents a major or minor version stream (such as Node.j
 
 ### `ecosystems.json`
 Contains all active ecosystems, their component counts, and references to component IDs:
+<!-- example: output site-data.v1.schema.json#/$defs/ecosystemsDocument -->
 ```json
 {
   "dataVersion": "2026.11.15",
@@ -255,6 +256,7 @@ Contains all active ecosystems, their component counts, and references to compon
 
 ### `upcoming.json`
 Contains upcoming lifecycle deadlines grouped by month (`YYYY-MM`), derived strictly using the data version date:
+<!-- example: output site-data.v1.schema.json#/$defs/upcomingDocument -->
 ```json
 {
   "dataVersion": "2026.11.15",
@@ -276,6 +278,7 @@ Contains upcoming lifecycle deadlines grouped by month (`YYYY-MM`), derived stri
 
 ### `releases.json`
 Lists rule changes across signed data releases, referencing rule IDs:
+<!-- example: output site-data.v1.schema.json#/$defs/releasesDocument -->
 ```json
 {
   "dataVersion": "2026.11.15",
@@ -293,6 +296,7 @@ Lists rule changes across signed data releases, referencing rule IDs:
 
 ### `redirects.json`
 Key-value mapping of previously published slugs that were renamed, preserving URL permanence for site generators:
+<!-- example: output site-data.v1.schema.json#/$defs/redirectsDocument -->
 ```json
 {
   "npm-old-name": "npm-new-name"
