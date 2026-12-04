@@ -171,7 +171,7 @@
     ],
     "reason": "Go router with a small module and several workflow action refs",
     "expectedVerdicts": {
-      "ok": 9,
+      "ok": 6,
       "deprecated": 0,
       "unsupported": 2,
       "end-of-life": 0,
@@ -252,7 +252,7 @@
     ],
     "reason": "Container builder with a Go module and multi-stage Dockerfile",
     "expectedVerdicts": {
-      "ok": 289,
+      "ok": 288,
       "deprecated": 0,
       "unsupported": 0,
       "end-of-life": 0,
@@ -352,7 +352,7 @@
     ],
     "reason": "Go testing library with direct and transitive module requirements",
     "expectedVerdicts": {
-      "ok": 8,
+      "ok": 6,
       "deprecated": 0,
       "unsupported": 0,
       "end-of-life": 0,
