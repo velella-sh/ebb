@@ -25,3 +25,7 @@ features:
     icon: check
     url: /trust/
 ---
+
+## The Ebb Lifecycle Format
+
+The [Lifecycle Format](/spec/) describes how to publish evidence-backed lifecycle events for a software component and its affected versions. Maintainers can publish their own support dates with a [lifecycle declaration](/lifecycle-file/). Implementers can run the [conformance suite](/conformance/) or use the existing readers for [TypeScript](/quickstart/), [Python](/python/) and [Go](/go/).
