@@ -33,7 +33,7 @@ npm install @velella/ebb
 
 ## Three Ways In
 
-- **TypeScript / JS Library**: Zero-dependency, offline in-memory lookups in microsecond time across Node.js, browsers, Edge workers, Deno, and Bun. See [Quickstart](docs/QUICKSTART.md).
+- **TypeScript / JS Library**: Zero-dependency, offline in-memory lookups across Node.js, browsers, Edge workers, Deno, and Bun. A warm single-package lookup had a median of 9.1 µs in the [Node.js benchmark](docs/benchmarks.md#recorded-ci-measurement). See [Quickstart](docs/QUICKSTART.md).
 - **Command Line (CLI)**: Inspect packages, query upcoming deadlines, find replacements, or audit CycloneDX SBOMs from the terminal. See [CLI Documentation](docs/cli.md).
 - **AI Coding Agents (MCP & Skills)**: Equip Claude Code, Cursor, Codex, and Gemini with proactive check-before-install guardrails. See [MCP Server](docs/mcp.md) and [Agent Skills](docs/skills.md).
 
