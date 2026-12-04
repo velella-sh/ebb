@@ -14,7 +14,7 @@ Install a pinned version into a virtual environment.
 ```sh
 python -m venv .venv
 . .venv/bin/activate
-python -m pip install velella-ebb==0.1.0
+python -m pip install velella-ebb==0.1.1
 ```
 
 ## Check a component
@@ -41,14 +41,14 @@ For signed data releases, verify the bundle with `cosign verify-blob` as describ
 
 ## Conformance
 
-`velella-ebb` 0.1.0, installed from PyPI into a clean virtual environment, passes the shared [Lifecycle Format conformance](https://velella.sh/ebb/conformance/) suite.
+`velella-ebb` 0.1.1, installed from PyPI into a clean virtual environment, passes the shared [Lifecycle Format conformance](https://velella.sh/ebb/conformance/) suite.
 
 | Suite | Passed | Failed | Skipped |
 | --- | --- | --- | --- |
 | Matching, events, predictions and aliases | 23 | 0 | 1 |
 | Maintainer declarations | 17 | 0 | 0 |
 
-The skipped vector needs Maven version ranges, which this reader does not declare. The suite comes from Ebb commit `96ee2af`, pinned in the repository's `conformance.lock` and recorded in the [v0.1.0 release notes](https://github.com/velella-sh/ebb-python/releases/tag/v0.1.0).
+The skipped vector needs Maven version ranges, which this reader does not declare. The suite comes from Ebb commit `ccbca9b`, pinned in the repository's `conformance.lock` and recorded in the [v0.1.1 release notes](https://github.com/velella-sh/ebb-python/releases/tag/v0.1.1).
 
 ## Verify the package
 
@@ -56,8 +56,8 @@ Each release is published from the repository's release workflow with PyPI attes
 
 ```sh
 python -m pip install pypi-attestations==0.0.32
-python -m pip download --only-binary=:all: --no-deps --dest dist velella-ebb==0.1.0
+python -m pip download --only-binary=:all: --no-deps --dest dist velella-ebb==0.1.1
 python -m pypi_attestations verify pypi \
   --repository https://github.com/velella-sh/ebb-python \
-  dist/velella_ebb-0.1.0-py3-none-any.whl
+  dist/velella_ebb-0.1.1-py3-none-any.whl
 ```

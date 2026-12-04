@@ -24,7 +24,7 @@ The earlier path `github.com/velella-sh/ebb/readers/go` is deprecated. Import `g
 Install `velella-ebb` from PyPI into a virtual environment. It needs Python 3.11 or later.
 
 ```sh
-python -m pip install velella-ebb==0.1.0
+python -m pip install velella-ebb==0.1.1
 ```
 
 ```python
