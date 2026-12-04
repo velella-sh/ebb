@@ -142,6 +142,7 @@ export function runAction(env = process.env, io = { stdout: process.stdout, stde
   }
 
   // 1. Run CLI for JSON output
+  const cliStarted = performance.now();
   const jsonArgs = ["check-all", targetFile, "--json"];
   if (asOf) jsonArgs.push("--as-of", asOf);
   if (noHint) jsonArgs.push("--no-hint");
@@ -212,7 +213,18 @@ export function runAction(env = process.env, io = { stdout: process.stdout, stde
     }
   }
 
-  return shouldFail(worstStatus, failOn) ? 1 : 0;
+  const exitCode = shouldFail(worstStatus, failOn) ? 1 : 0;
+  if (env.GITHUB_OUTPUT) {
+    const report = {
+      exitCode,
+      components: outcome.summary.total,
+      statuses: { ...outcome.summary.byStatus, error: outcome.summary.errors },
+      cliMs: Math.round(performance.now() - cliStarted),
+      summaryBytes: Buffer.byteLength(markdownSummary + "\n"),
+    };
+    appendFileSync(env.GITHUB_OUTPUT, `report=${JSON.stringify(report)}\n`, "utf8");
+  }
+  return exitCode;
 }
 
 const isMain =

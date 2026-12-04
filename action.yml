@@ -35,10 +35,16 @@ inputs:
     required: false
     default: 'false'
 
+outputs:
+  report:
+    description: 'JSON with the CLI duration, Action exit code, verdict counts and job summary size'
+    value: ${{ steps.check.outputs.report }}
+
 runs:
   using: 'composite'
   steps:
     - name: Run Ebb Lifecycle Check
+      id: check
       shell: bash
       env:
         INPUT_PURLS: ${{ inputs.purls }}
