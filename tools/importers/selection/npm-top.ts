@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { pathToFileURL } from "node:url";
@@ -77,12 +77,29 @@ interface Download {
   end?: unknown;
 }
 
+export function npmDownloadWeek(row: { start?: unknown; end?: unknown }): NpmSelection["window"] {
+  const { start, end } = row;
+  if (
+    typeof start !== "string" ||
+    typeof end !== "string" ||
+    !isIsoDate(start) ||
+    !isIsoDate(end) ||
+    Date.parse(end) - Date.parse(start) !== 6 * 86_400_000
+  ) {
+    throw new Error("Expected an inclusive seven-day npm download window.");
+  }
+  return { start, end };
+}
+
 export function rankDownloads(batches: readonly { names: string[]; body: string }[], limit = NPM_LIMIT) {
   const counts = new Map<string, number>();
   let window: NpmSelection["window"] | undefined;
   for (const { names, body } of batches) {
     const response = JSON.parse(body) as Record<string, Download | null>;
     const rows = names.length === 1 && "package" in response ? { [names[0]!]: response as Download } : response;
+    if (Object.keys(rows).length !== names.length || names.some((name) => !Object.hasOwn(rows, name))) {
+      throw new Error("Incomplete npm download batch.");
+    }
     for (const [name, row] of Object.entries(rows)) {
       if (row === null) continue;
       if (
@@ -92,17 +109,13 @@ export function rankDownloads(batches: readonly { names: string[]; body: string 
         !names.includes(name.toLowerCase()) ||
         typeof row.downloads !== "number" ||
         !Number.isSafeInteger(row.downloads) ||
-        row.downloads < 0 ||
-        typeof row.start !== "string" ||
-        typeof row.end !== "string" ||
-        !isIsoDate(row.start) ||
-        !isIsoDate(row.end) ||
-        row.start > row.end
+        row.downloads < 0
       )
         throw new Error(`Invalid npm download entry for ${name}.`);
-      if (window && (window.start !== row.start || window.end !== row.end))
+      const week = npmDownloadWeek(row);
+      if (window && (window.start !== week.start || window.end !== week.end))
         throw new Error("The npm download window changed during the scan.");
-      window ??= { start: row.start, end: row.end };
+      window ??= week;
       const key = name.toLowerCase();
       if (counts.has(key)) throw new Error(`Repeated download entry for ${key}.`);
       counts.set(key, row.downloads);
@@ -118,11 +131,9 @@ export function rankDownloads(batches: readonly { names: string[]; body: string 
 }
 
 export function validateSelection(selection: NpmSelection): void {
+  npmDownloadWeek(selection.window);
   if (
     !isIsoDate(selection.requestedAt) ||
-    !isIsoDate(selection.window.start) ||
-    !isIsoDate(selection.window.end) ||
-    selection.window.start > selection.window.end ||
     selection.seedLists.length === 0 ||
     selection.seedLists.some(
       ({ url, sha256 }) => !/^https:\/\/raw\.githubusercontent\.com\//u.test(url) || !/^[\da-f]{64}$/u.test(sha256),
@@ -205,19 +216,29 @@ async function main(args: string[]): Promise<void> {
     });
     if (cached !== undefined) return { body: cached, status: 200, fetchedAt: requestedAt };
     const response = await readPublic(url, accept, allowMissing);
-    if (response.status === 200) await writeFile(file, response.body);
+    if (response.status === 200) {
+      const temporary = `${file}.${process.pid}.tmp`;
+      await writeFile(temporary, response.body);
+      await rename(temporary, file);
+    }
     return response;
   };
+  const downloads = "https://api.npmjs.org/downloads/point";
+  const window = npmDownloadWeek(JSON.parse((await read(`${downloads}/last-week`)).body));
+  const period = `${window.start}:${window.end}`;
   const lists = await Promise.all(SEEDS.map(([repo, file]) => seedSnapshot(read, repo, file)));
   const seeds = normalizeNames(lists.flatMap(({ names }) => names));
   const latest = await mapPublic(seeds, (name) => latestManifest(read, name));
   const names = selectionNames(seeds, latest);
   const batches = await mapPublic(downloadBatches(names), async (group) => {
     const path = group.map((name) => encodeURIComponent(name).replace(/%40/gu, "@").replace(/%2F/gu, "/")).join(",");
-    const response = await read(`https://api.npmjs.org/downloads/point/last-week/${path}`, undefined, true);
-    return { names: group, body: response.status === 404 ? "{}" : response.body };
+    const response = await read(`${downloads}/${period}/${path}`, undefined, group.length === 1);
+    return { names: group, body: response.status === 404 ? JSON.stringify({ [group[0]!]: null }) : response.body };
   });
   const result = rankDownloads(batches);
+  if (result.window.start !== window.start || result.window.end !== window.end) {
+    throw new Error("npm download counts did not match the pinned window.");
+  }
   const byName = new Map(seeds.map((name, index) => [name, latest[index]!]));
   const unseen = result.packages.filter(({ name }) => !byName.has(name));
   const additional = await mapPublic(unseen, ({ name }) => latestManifest(read, name));

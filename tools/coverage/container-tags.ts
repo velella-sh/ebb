@@ -1,7 +1,9 @@
 import { readFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
-import type { RegistryV2Rule } from "../../src/registry.js";
+import { deadlineForVersion, type RegistryV2Rule } from "../../src/registry.js";
 import { versContains } from "../../src/vers.js";
+import { historicalTagEvidence, readContainerTagHistory } from "../importers/container-tag-history.js";
+import { runImporter } from "../importers/run.js";
 import {
   checkMappings,
   endedImageLines,
@@ -37,7 +39,15 @@ export function containerTagsCoverage(
   const missing = lines.flatMap((entry) => {
     const existing = existingImageRules(entry, rules);
     const tags = entry.tags
-      .filter(({ tag }) => !existing.some((rule) => versContains(rule.vers, tag)))
+      .filter(
+        ({ tag }) =>
+          !existing.some(
+            (rule) =>
+              versContains(rule.vers, tag) &&
+              rule.event === entry.claim.event &&
+              deadlineForVersion(rule, tag) === entry.claim.deadline,
+          ),
+      )
       .map(({ tag }) => tag);
     return tags.length ? [{ image: entry.name, line: entry.line, productRule: entry.claim.id, tags }] : [];
   });
@@ -65,5 +75,26 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const snapshot = JSON.parse(
     await readFile(new URL("../../../tools/importers/selection/official-image-tags.json", import.meta.url), "utf8"),
   ) as ImageTagSnapshot;
-  process.stdout.write(`${JSON.stringify(containerTagsCoverage(selection, snapshot, mappings, rules), null, 2)}\n`);
+  const history = historicalTagEvidence(await readContainerTagHistory(), mappings, rules);
+  const output =
+    process.argv[2] === "--drafts"
+      ? await runImporter(
+          {
+            id: "container-tags",
+            ecosystem: "container",
+            description: "Historical tag declarations from verified Docker Official Images commits",
+            sources: [],
+            async import() {
+              return history.drafts;
+            },
+          },
+          {
+            now: new Date(`${snapshot.observedAt}T12:00:00Z`),
+            async fetchText() {
+              throw new Error("Historical container coverage is offline.");
+            },
+          },
+        )
+      : { ...containerTagsCoverage(selection, snapshot, mappings, rules), historicalTagLines: history.observations };
+  process.stdout.write(`${JSON.stringify(output, null, 2)}\n`);
 }

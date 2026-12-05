@@ -57,7 +57,7 @@ Do not remove a rule only because an importer stopped drafting it. A source can 
 
 [`importers.yml`](https://github.com/velella-sh/ebb/blob/main/.github/workflows/importers.yml) runs every importer that has a registry file each Tuesday (and on manual dispatch), except importers whose source rejects automated fetches (`android-1`) and importers whose drafts nothing can use yet (`kubernetes-2`, `rust-2`, and `terraform-2`); see their rows below. For each one it drafts rules, compares them with the registry, and, only when they differ, opens or updates one pull request on the branch `importers/<importer-id>`. The pull request adds `importer-drafts/<importer-id>.json` and the evidence table from `pr-body.js`; it never edits `registry/`. A maintainer reviews it as described above and changes the registry in a separate commit. Python has two importers, so it gets two pull requests.
 
-The drafting jobs have read-only permissions. Proposal jobs can push their draft branch and open a pull request. The candidate job can open issues and applies any requested labels that exist in the repository. It logs missing labels and keeps the candidate marker in the issue body for deduplication. The repository setting "Allow GitHub Actions to create and approve pull requests" must be on. Checks on pull requests opened with the default token start when a maintainer reopens the pull request or pushes to its branch. `runner-images` is not in the run because it has no registry file.
+The drafting jobs have read-only permissions. Proposal jobs can push their draft branch and open a pull request. The candidate job can open issues and applies any requested labels that exist in the repository. It logs missing labels and keeps the candidate marker in the issue body for deduplication. The repository setting "Allow GitHub Actions to create and approve pull requests" must be on. Checks on pull requests opened with the default token start when a maintainer reopens the pull request or pushes to its branch.
 
 ## The importers
 
@@ -68,7 +68,7 @@ The drafting jobs have read-only permissions. Proposal jobs can push their draft
 | `ci-images-1` | `ci-images` | The runner-images README and the announcement issues it links, filtered to Azure DevOps: Azure Pipelines hosted images that are scheduled for removal or have been retired. | none |
 | `cle` | `java` | The [Apache Maven release catalog CLE](https://release-catalog.apache.org/maven/cle.json), using the catalog software ID. Archive events draft removals scoped to the ASF’s primary download servers. See [CLE import and version details](https://velella.sh/ebb/cle/#importing). | none |
 | `container-official-images` | `container` | The vendors' own Node.js and Python schedules: one "and older" `end-of-life` rule per image. The Docker Official Images files are read only to note which end-of-life lines still have published tags; they carry no lifecycle data. PostgreSQL, MySQL, and Ruby image rules stay hand-written. | none |
-| `container-tags` | `container` | Joins version-bearing Docker Official Images aliases to dated PHP, Go, Ruby, Rust, PostgreSQL, and Eclipse Temurin product rules. Manual Tomcat 8.5 evidence comes from Apache. Git commit and blobs pin tag declarations. A tag declaration does not establish support. The weekly matrix entry is pending archive, confidence, and review requirements. | `tools/importers/selection/official-images-policy.json` |
+| `container-tags` | `container` | Joins version-bearing Docker Official Images aliases to dated PHP, Go, Ruby, Rust, PostgreSQL, and Eclipse Temurin product rules. Manual Tomcat 8.5 and 10.0 dates come from Apache. Git commit and blobs pin tag declarations. The weekly matrix can produce a draft on the default branch when `EBB_CONTAINER_TAGS` is enabled. | `tools/importers/selection/official-images-policy.json` |
 | `cpp-1` | `cpp` | The `cmake_minimum_required` "Changed in version" notes: CMake policy-floor removals and deprecations, with deadlines from the matching Kitware GitHub release. Overlapping floors collapse so a removal wins and a remaining deprecation becomes a band above it. | none |
 | `dart-1` | `dart` | The pub.dev package API: direct candidate packages whose publisher set `isDiscontinued`. A valid `replacedBy` package becomes replacement guidance. The package-wide flag produces `vers:semver/*`; scans remain offline and use only reviewed registry data. | `tools/importers/dart-1.ts` |
 | `database-1` | `database` | The PostgreSQL versioning policy table: one `end-of-life` rule per major version 10 or later that the page marks unsupported and whose final release date has passed. Majors still supported, or ending in the future, are noted, not drafted. The replacement is the oldest supported major with more than a year left. | none |
@@ -114,19 +114,45 @@ node dist/tools/importers/pypi-audit.js /tmp/pypi-observations.json /tmp/ebb-pyp
 node dist/tools/coverage/pypi-inactive.js /tmp/pypi-observations.json
 ```
 
+The audit checkpoints completed projects against the pinned ranking. Reuse the same observation file and cache directory to resume after a server cooldown. The observation date is the UTC day the scan started. Use `--partial` for a checkpoint or an explicitly sampled cohort. The [5,000-project observations](https://github.com/velella-sh/ebb/blob/main/metrics/coverage/pypi-inactive-observations.json) report 25 archived projects, 25 Inactive classifiers and one summary notice after index priority. The [coverage report](https://github.com/velella-sh/ebb/blob/main/metrics/coverage/pypi-inactive.json) matches five flags to current rules and lists 46 uncovered projects. It records `complete: false` because both endpoints returned HTTP 404 for one selected project.
+
+Review the [Inactive drafts](https://github.com/velella-sh/ebb/blob/main/importer-drafts/pypi-inactive-review-sample.json) and the [index-status drafts](https://github.com/velella-sh/ebb/blob/main/importer-drafts/pypi-status-review-sample.json) against the archived evidence. The archived project pages and JSON metadata confirm five Inactive classifiers. The index-status drafts still need matching archived Simple responses. Keep the existing Python runtime rules and assign the reviewer who verifies the cases and sources before promoting any pending rule. Re-run the coverage report against the reviewed registry. Check `rsa`, `bleach`, `opentracing`, and two promoted cases in a clean install of the staged tarball and again from npm after publication.
+
 Some registries have no list of what is deprecated (pub.dev, npm, and PyPI expose a flag per package), so those importers check a **candidate list**. To widen coverage, add a name to the list in a pull request: one line, in sorted order. A candidate that is not deprecated produces no rule, and the importer names it in its notes so it can be removed.
 
 Set the repository variable `EBB_PACKAGIST_RANKED` to `true` to enable the weekly Packagist draft and monthly selection proposal. A manual selection refresh produces a read-only artifact. Packagist orders the selection by weekly downloads. The stored count for the last package is the lifetime count returned on that row. The [coverage file](https://github.com/velella-sh/ebb/blob/main/metrics/coverage/packagist-abandoned.json) counts package-wide deprecation and exact structured successors from the committed snapshot.
 
+Prepare ranked Packagist drafts and look up their archive captures before registry review. The archive command only updates the pending draft file. Its progress file lets the lookup resume without repeating successful requests. The [first review sample](https://github.com/velella-sh/ebb/blob/main/importer-drafts/php-2-review-sample.json) records seven pairs of captures.
+
+```sh
+npm run build --silent
+node dist/tools/importers/run.js php-2 --out /tmp/ebb-packagist-drafts.json
+node dist/tools/archive-sources.js --backfill --draft /tmp/ebb-packagist-drafts.json \
+  --max-sources 50 --max-requests 50 --progress /tmp/ebb-packagist-archives.json \
+  --out /tmp/ebb-packagist-archive-report.json
+```
+
+Completed sources drop out of the next batch. Use `--offset` to skip sources the report lists as unresolved. Use `--submit` for missing captures and inspect the replayed package page and Composer metadata before recording an archive check as passing. Keep proposals in download rank order. Record the human reviewer and validated trail when promoting them. If a reviewed entry already exists, preserve its rule ID and stronger dated evidence.
+
+Run `node dist/tools/coverage/packagist-abandoned.js metrics/coverage/packagist-abandoned.json` after promotion to measure coverage from the registry. Test the candidate tarball and then the published release against Swiftmailer, Doctrine Annotations, Symfony Debug, and three newly promoted packages.
+
 The weekly Action retirement drafts and monthly selection refresh require the repository variable `EBB_ACTION_RETIREMENTS` to equal `true`. Enable them after the archive, confidence, and review requirements are in place and the initial rules are approved. The [Action selection workflow](https://github.com/velella-sh/ebb/actions/workflows/actions-top.yml) refreshes the 100-star threshold across GitHub's `github-actions`, `github-action`, and `actions` topics and opens a selection-only draft pull request. The runtime registry and inventory continue to supply reviewed Actions below the threshold. A repository archive maps to `end-of-life` for all versions without a deadline. Finish the archive capture and the review trail before accepting a draft. The [archive and runner coverage report](https://github.com/velella-sh/ebb/blob/main/metrics/coverage/actions-archived.json) counts only committed registry rules. A matching runner label or a source conflict is recorded even after GitHub removes the label from its live README. To regenerate it, run `node dist/tools/coverage/actions-archived.js` after building.
+
+The [archived Action sample](https://github.com/velella-sh/ebb/blob/main/importer-drafts/actions-archived-review-sample.json) includes 40 of the 48 archived Action repositories with a replayed repository-page capture. The API sources still need captures. The [runner sample](https://github.com/velella-sh/ebb/blob/main/importer-drafts/runner-images-review-sample.json) includes 13 labels with archived notices, including Ubuntu 18.04 on April 3, 2023 and macOS 11 on June 28, 2024. The importer can date all 18 tracked labels. Both samples have pending maintainer review and are excluded from registry coverage. For `macos-13`, GitHub Actions reported [deprecation earlier on December 8, 2025](https://github.com/WebGoat/WebGoat/actions/runs/20022484441) and [retirement later that day](https://github.com/FusionAuth/homebrew-fusionauth/actions/runs/20029743372). The date applies to the exact label in those runs. GitHub's notice also names the `-large` and `-xlarge` variants, whose actual retirement day is pending verification.
 
 - `github-actions-runtime` relies on a small table of retired Node.js runtimes in `tools/importers/github-actions.ts`. Each row is a dated fact with the GitHub post that states it. Add a row, with its source, when GitHub retires another runtime.
 
 The [NuGet search API](https://learn.microsoft.com/en-us/nuget/api/search-query-service-resource#search-for-packages)
 documents a maximum `skip` of 3,000 and `take` of 1,000. The five requested pages yielded 4,000 distinct IDs on
 2026-12-05, with an empty fifth page. The monthly workflow preserves the previous selection when a complete
-snapshot cannot be built. The checked-in report shows search flags for the latest version and registration
-evidence for the recorded sample. Full-selection coverage requires complete registration observations.
+snapshot cannot be built. The [coverage report](https://github.com/velella-sh/ebb/blob/main/metrics/coverage/nuget-deprecated.json)
+counts search flags for the latest version and checks the corresponding registration histories against reviewed rules.
+Packages whose latest release is unflagged may still have affected older versions. The report leaves full coverage
+unknown until all 5,000 package histories can be inspected.
+
+After building, run `node dist/tools/importers/nuget-audit.js metrics/coverage/nuget-deprecated-observations.json`
+to refresh the flagged sample from the registration API. Run `node dist/tools/coverage/nuget-deprecated.js` to
+rebuild the report offline from that sample and the reviewed registry. Drafts await source archive and maintainer review.
 
 ## Terraform provider schemas
 
@@ -215,9 +241,9 @@ Export the importer and add it to the list in [`tools/importers/index.ts`](https
 
 [Docker Official Images](https://github.com/docker-library/official-images/tree/4487920cec492d70ce10bf7e1a5cf8a6fd463014/library) records image definitions. Registry retention requires separate evidence. The pinned inventory covers 141 image definitions. It distinguishes vendor policies, product rules linked by stable ID, and files whose dated vendor policy could not be verified. Tag aliases qualify only when each declaring block resolves to the same explicit version. Distro, architecture, and unversioned aliases provide no lifecycle date. A grouped product rule must have a verified date for the selected release line.
 
-The current files omit `php:7.4-apache`, `tomcat:8.5`, and `golang:1.21`. Separate historical snapshots prove the spellings were once declared. They are used for offline fixtures only. PHP and Go dates come from their existing reviewed product rules. The Apache Tomcat project gives 31 March 2024 for the 8.5 branch. [PHP end-of-life table](https://www.php.net/eol.php) · [Go release history](https://go.dev/doc/devel/release) · [Apache Tomcat 8.5 notice](https://tomcat.apache.org/tomcat-85-eol.html)
+The current pin omits `php:7.4-apache`, `tomcat:8.5`, and `golang:1.21`. Historical Git revisions establish which versioned spellings Docker declared at the time. This review uses the `library/<name>` files without querying Docker Hub or pulling images. Historical aliases that can follow newer release lines, such as `php:8`, stay outside the drafts. Loose SemVer also treats `php:8.0-apache` and `php:8-apache` as equal, so the 8.0 sample uses versioned patch tags such as `php:8.0.30-apache`. PHP and Go dates come from reviewed product rules. Apache publishes the Tomcat 8.5 and 10.0 dates separately. The existing Go container rule has a different event and date and remains in the registry. [PHP end-of-life table](https://www.php.net/eol.php) · [Go release history](https://go.dev/doc/devel/release) · [Tomcat 8.5 notice](https://tomcat.apache.org/tomcat-85-eol.html) · [Tomcat 10.0 notice](https://tomcat.apache.org/tomcat-10.0-eol.html)
 
-Reproduce the offline report with `node dist/tools/coverage/container-tags.js`. The separate `container-tags-capture` command fetches each policy-bearing image definition at the recorded commit, checks the Git blob, and writes the snapshot for review. The inventory and coverage describe the exact checked-in snapshot, including policy pages whose support periods or version mapping still need review.
+Reproduce the offline report with `node dist/tools/coverage/container-tags.js` and the pending-review rules with `node dist/tools/coverage/container-tags.js --drafts`. The report records counts for the current pin and lists historical declarations and conflicts with their own commits. The separate `container-tags-capture` command reads each policy-bearing image definition at the recorded commit, checks the Git blob, and writes the current snapshot for review.
 
 ## What importers are not
 
@@ -261,7 +287,7 @@ against the vendored package before the duplicate rules are removed.
 
 The selection tool takes package names from the public sampling catalogs and expands only their latest manifest dependencies. It ranks the resulting sample by npm's official weekly download counts. The selection identifies both pinned input revisions, their SHA-256 digests, the request date and the shared download window. It does not claim to rank every package on npm.
 
-The larger catalog comes from npm search candidates. The second catalog covers popular names missed by the first. Neither catalog supplies lifecycle facts. The abbreviated npm registry packuments supply the publisher messages and their exact version flags. Source reads stay capped at eight new requests per second, honor Retry-After, and fail without writing a selection if a full set of observations cannot be gathered. The optional cache lets the selection command continue from same-day successful reads.
+The larger catalog comes from npm search candidates. The second catalog covers popular names missed by the first. Neither catalog supplies lifecycle facts. The abbreviated npm registry packuments supply the publisher messages and their exact version flags. The tool records npm’s last available week before the crawl and queries that exact date range throughout the run. Source reads stay capped at eight new requests per second and honor Retry-After. A missing row, mixed date window, or failed observation prevents the tool from writing a selection. The optional cache retains the pinned week and completed reads when a same-day retry is needed.
 
 ```sh
 npm run build --silent
@@ -273,9 +299,11 @@ node dist/tools/coverage/npm-deprecated.js --latest /tmp/ebb-npm-latest.json --v
 
 The version importer groups adjacent majors only when all their observed stable releases are flagged. It leaves out incomplete majors and gaps. If a latest flag leaves older releases unflagged, the package draft retains only the correctly flagged versions. Publisher text stays in the draft. The importer attaches a structured replacement only after checking that target's latest registry manifest.
 
+The [four-package evidence sample](../metrics/coverage/npm-deprecated-review-sample.json) records archive replays and offline coverage for inflight, glob, rimraf and acorn-import-assertions. These candidates were deliberately selected to exercise an existing rule, deprecated major ranges and a publisher-named successor. The sample does not count toward the full ranking or its 90% coverage target.
+
 Both rehearsal modes write drafts with pending reviewer provenance. Archive evidence and review belong to the maintainer acceptance step. The regular weekly importer continues to use its existing hand-reviewed candidate list until the ranked inventory and evidence requirements are complete.
 
-The [ranked npm workflow](https://github.com/velella-sh/ebb/actions/workflows/npm-ranked.yml) is disabled unless the repository explicitly sets `EBB_NPM_RANKED=true`. The monthly path can propose a PR for the selection file only. The weekly path requires that committed selection and uploads draft and coverage artifacts with read-only repository permissions.
+The [ranked npm workflow](https://github.com/velella-sh/ebb/actions/workflows/npm-ranked.yml) is disabled unless the repository explicitly sets `EBB_NPM_RANKED=true`. The monthly path can propose a PR for the selection file only. The weekly acquisition job requires the committed selection and uploads its drafts and coverage with read-only repository permissions. A separate default-branch job can propose those three artifacts in one draft PR for maintainer review. It does not update the canonical registry.
 
 ## Go module selection and retractions
 
@@ -292,9 +320,14 @@ A replacement must be named by the author and resolve to its own non-deprecated 
 The maintainer confirms each draft's archive and review evidence before applying it.
 
 The [coverage snapshot](https://github.com/velella-sh/ebb/blob/main/metrics/coverage/go-module-deprecated.json)
-separates the ranking size from the number of modules whose metadata was examined. This keeps incomplete
-metadata reads out of the verified coverage denominator.
+records the outcome for all 3,000 ranked modules in the December 5, 2026 capture. The Go proxy supplied
+matching metadata for 2,969 modules. The report lists 24 declared module-path mismatches and seven names
+without the namespace required by the [Go Package URL definition](https://github.com/package-url/purl-spec/blob/main/types/golang-definition.json).
+It records 46 deprecations, 22 with named replacements, and 151 modules with retractions. The bundled
+registry covers three deprecations. Every reported retraction still needs a reviewed rule.
 
 The [ranked Go workflow](https://github.com/velella-sh/ebb/actions/workflows/go-selection.yml)
-requires `EBB_GO_RANKED=true` on the default branch. The monthly run uploads a selection for review.
-The weekly run uses the committed selection and uploads drafts. Both jobs have read-only repository permissions.
+requires `EBB_GO_RANKED=true` on the default branch. The monthly run captures a refreshed ranking and the
+weekly run reads the committed ranking. Both producers upload artifacts with read-only permissions. A separate
+job opens a selection-only or draft-only review PR. The bundled registry requires maintainer review. The
+weekly `go-2` freshness target is 30 days.

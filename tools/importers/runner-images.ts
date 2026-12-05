@@ -77,6 +77,7 @@ interface ReviewedAnnouncement {
   bodySha256?: string;
   deadline?: string;
   reason?: string;
+  additionalSources?: DraftRule["sources"];
 }
 
 const reviewedAnnouncements: readonly ReviewedAnnouncement[] = [
@@ -91,7 +92,34 @@ const reviewedAnnouncements: readonly ReviewedAnnouncement[] = [
   {
     issue: 6002,
     labels: ["ubuntu-18.04"],
-    reason: "GitHub's issue headline and Target date disagree (April 3 and April 1, 2023).",
+    deadline: "2023-04-03",
+    bodySha256: "f55a9030cf8dbc0d3724229fbf4a19bc179fa042f794a4be77a088fe1315f60b",
+    additionalSources: [
+      {
+        title: "Runner Images maintainer confirmation of the Ubuntu 18.04 shutdown",
+        url: "https://github.com/actions/runner-images/issues/6002#issuecomment-1494311734",
+      },
+    ],
+  },
+  {
+    issue: 10097,
+    labels: ["macos-11"],
+    deadline: "2024-06-28",
+    bodySha256: "a5081462b4d9629fcbc9b368bf375a05685b8209fb541782aa30e4d739c7d7e8",
+    additionalSources: [
+      {
+        title: "GitHub Changelog: macOS 11 removal on June 28, 2024",
+        url: "https://github.blog/changelog/2024-05-20-actions-upcoming-changes-to-github-hosted-macos-runners/#macos-11-deprecation-and-removal",
+      },
+      {
+        title: "Runner Images maintainer confirms macOS 11 deprecation completed",
+        url: "https://github.com/actions/runner-images/issues/10097#issuecomment-2210754157",
+      },
+      {
+        title: "python-casacore reports the macos-11 runner stopped on June 28, 2024",
+        url: "https://github.com/casacore/python-casacore/pull/271",
+      },
+    ],
   },
   { issue: 10721, labels: ["macos-12"] },
   { issue: 11101, labels: ["ubuntu-20.04"] },
@@ -99,7 +127,9 @@ const reviewedAnnouncements: readonly ReviewedAnnouncement[] = [
   {
     issue: 13046,
     labels: ["macos-13"],
-    reason: "GitHub's issue body and Target date disagree (December 8 and December 4, 2025).",
+    // GitHub Actions was still issuing deprecation warnings on December 8, 2025 before reporting retirement that day.
+    deadline: "2025-12-08",
+    bodySha256: "bf0d9c630b17a3b286174a328fcd07659ccf3548c2938f0b6b31620d9a43f0f5",
   },
   { issue: 13518, labels: ["macos-14", "macos-14-large", "macos-14-xlarge"] },
   { issue: 14254, labels: ["ubuntu-22.04", "ubuntu-22.04-arm"] },
@@ -189,6 +219,9 @@ export async function collectRunnerAnnouncements(
       /GitHub Actions/.test(section(announcement.body, "Breaking changes"));
     const reason =
       entry.reason ??
+      (entry.bodySha256 && !deadline
+        ? "The reviewed announcement body changed. Verify the retirement date again."
+        : undefined) ??
       (!supportsGitHub
         ? "The announcement does not verify GitHub Actions as an affected platform."
         : !deadline
@@ -234,11 +267,13 @@ export function createRunnerImagesImporter(reviewed = reviewedAnnouncements): Im
           severity: retired ? "high" : "low",
           deadline,
           confidence: "likely",
+          confidenceNote: "The retirement date comes from one GitHub announcement for this exact runner label.",
           sources: [
             {
               title: responses.get(issue)!.title.slice(0, 200),
               url: `https://github.com/${REPO}/issues/${issue}`,
             },
+            ...(reviewed.find((entry) => entry.issue === issue)?.additionalSources ?? []),
           ],
           "x-github-runners": { labels: [label] },
         });

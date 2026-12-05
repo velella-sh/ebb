@@ -11,6 +11,16 @@
       "rules": ["swift.xcode.app-store-15-through-25"]
     },
     {
+      "purl": "pkg:generic/xcode",
+      "version": "16.4.0",
+      "rules": ["swift.xcode.app-store-15-through-25"]
+    },
+    {
+      "purl": "pkg:generic/xcode",
+      "version": "26.0.0",
+      "rules": []
+    },
+    {
       "purl": "pkg:generic/ios",
       "version": "1.0.0",
       "rules": ["swift.app-store.ios-below-13"]

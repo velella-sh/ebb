@@ -69,3 +69,66 @@ jobs:
           name: go-drafts
           path: ${{ runner.temp }}/go-drafts.json
           if-no-files-found: error
+
+  propose:
+    needs: [collect, review]
+    if: >-
+      always() && !cancelled() && vars.EBB_GO_RANKED == 'true' &&
+      github.ref == format('refs/heads/{0}', github.event.repository.default_branch) &&
+      (needs.collect.result == 'success' || needs.review.result == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: ${{ needs.collect.result == 'success' && 'go-selection' || 'go-drafts' }}
+          path: ${{ runner.temp }}/go-proposal
+      - name: Propose the exact ranking or drafts for review
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+          MODE: ${{ needs.collect.result == 'success' && 'selection' || 'review' }}
+        run: |
+          if [[ "$MODE" == selection ]]; then
+            incoming="$RUNNER_TEMP/go-proposal/go-top.json"
+            file=tools/importers/selection/go-top.json
+            title='data: refresh ranked Go module selection'
+            jq -e '.search.complete and (.modules | length == 3000)' "$incoming" > /dev/null
+            if cmp -s <(jq -S '.modules' "$file") <(jq -S '.modules' "$incoming"); then
+              exit 0
+            fi
+          else
+            incoming="$RUNNER_TEMP/go-proposal/go-drafts.json"
+            file=importer-drafts/go-ranked.json
+            title='data: review ranked Go module drafts'
+            jq -e '.importer == "go-2" and .ecosystem == "go" and
+              (.rules | length > 0 and all(.[]; .provenance.reviewer == "pending-review"))' "$incoming" > /dev/null
+            fields='.rules | map(del(.provenance, .sources[].accessedAt))'
+            if [[ -f "$file" ]] && cmp -s <(jq -S "$fields" "$file") <(jq -S "$fields" "$incoming"); then
+              exit 0
+            fi
+          fi
+          cp "$incoming" "$file"
+          git add -- "$file"
+          test "$(git diff --cached --name-only)" = "$file"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "$title"
+          gh auth setup-git
+          branch="automation/go-ranked-$MODE"
+          ref="refs/heads/$branch"
+          remote=$(git ls-remote --refs origin "$ref")
+          git push --force-with-lease="$ref:${remote%%$'\t'*}" origin "HEAD:$ref"
+          pr=$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$branch" --base "$BASE_BRANCH" \
+            --json number,isCrossRepository --jq '.[] | select(.isCrossRepository | not) | .number')
+          if [[ -z "$pr" ]]; then
+            gh pr create --draft --repo "$GITHUB_REPOSITORY" --head "$branch" --base "$BASE_BRANCH" --title "$title" \
+              --body "Review evidence from $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID."
+          fi
