@@ -5050,6 +5050,15 @@
       "title": "php official image release line 7.4 has ended",
       "summary": "The vendor marks the product release used by these tags as end-of-life on 2022-11-28. Docker Official Images declares the affected tags at the recorded commit.",
       "severity": "high",
+      "replacements": [
+        {
+          "purl": "pkg:docker/library/php",
+          "name": "PHP 8.5 official image",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=8.5.0|<8.6.0",
+          "note": "Use a maintained PHP line and choose the image variant matching your server or CLI workload."
+        }
+      ],
       "deadline": "2022-11-28",
       "sources": [
         {
@@ -5174,6 +5183,15 @@
       "title": "php official image release line 8.0 has ended",
       "summary": "The vendor marks the product release used by these tags as end-of-life on 2023-11-26. Docker Official Images declares the affected tags at the recorded commit.",
       "severity": "high",
+      "replacements": [
+        {
+          "purl": "pkg:docker/library/php",
+          "name": "PHP 8.5 official image",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=8.5.0|<8.6.0",
+          "note": "Use a maintained PHP line and choose the image variant matching your server or CLI workload."
+        }
+      ],
       "deadline": "2023-11-26",
       "sources": [
         {
@@ -5267,6 +5285,15 @@
       "title": "php official image release line 8.1 has ended",
       "summary": "The vendor marks the product release used by these tags as end-of-life on 2025-12-31. Docker Official Images declares the affected tags at the recorded commit.",
       "severity": "high",
+      "replacements": [
+        {
+          "purl": "pkg:docker/library/php",
+          "name": "PHP 8.5 official image",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=8.5.0|<8.6.0",
+          "note": "Use a maintained PHP line and choose the image variant matching your server or CLI workload."
+        }
+      ],
       "deadline": "2025-12-31",
       "sources": [
         {
@@ -5391,6 +5418,10 @@
       "title": "tomcat official image release line 10.0 has ended",
       "summary": "The vendor marks the product release used by these tags as end-of-life on 2022-10-31. Docker Official Images declares the affected tags at the recorded commit.",
       "severity": "high",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://tomcat.apache.org/tomcat-10.0-eol.html"
+      },
       "deadline": "2022-10-31",
       "sources": [
         {
@@ -5492,6 +5523,10 @@
       "title": "tomcat official image release line 8.5 has ended",
       "summary": "The vendor marks the product release used by these tags as end-of-life on 2024-03-31. Docker Official Images declares the affected tags at the recorded commit.",
       "severity": "high",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://tomcat.apache.org/tomcat-85-eol.html"
+      },
       "deadline": "2024-03-31",
       "sources": [
         {
