@@ -1,0 +1,108 @@
+{
+  "runtime": "elixir",
+  "purl": "pkg:generic/elixir",
+  "registry": "elixir.json",
+  "scheduleUrl": "https://hexdocs.pm/elixir/compatibility-and-deprecations.html",
+  "reviewedAt": "2026-12-05",
+  "sources": [
+    {
+      "title": "Elixir compatibility and deprecations",
+      "url": "https://hexdocs.pm/elixir/compatibility-and-deprecations.html",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Elixir v1.14.0 release",
+      "url": "https://github.com/elixir-lang/elixir/releases/tag/v1.14.0",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Elixir v1.15.0 release",
+      "url": "https://github.com/elixir-lang/elixir/releases/tag/v1.15.0",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Elixir v1.16.0 release",
+      "url": "https://github.com/elixir-lang/elixir/releases/tag/v1.16.0",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Elixir v1.17.0 release",
+      "url": "https://github.com/elixir-lang/elixir/releases/tag/v1.17.0",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Elixir v1.18.0 release",
+      "url": "https://github.com/elixir-lang/elixir/releases/tag/v1.18.0",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Elixir v1.19.0 release",
+      "url": "https://github.com/elixir-lang/elixir/releases/tag/v1.19.0",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Elixir v1.20.0 release",
+      "url": "https://github.com/elixir-lang/elixir/releases/tag/v1.20.0",
+      "accessedAt": "2026-12-05"
+    }
+  ],
+  "lines": [
+    {
+      "id": "1.14",
+      "sampleVersion": "1.14.0",
+      "firstReleased": "2022-09-01",
+      "status": "ended",
+      "lineVers": "vers:semver/>=1.14.0|<1.15.0",
+      "end": {
+        "date": "2025-10-16",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "1.15",
+      "sampleVersion": "1.15.0",
+      "firstReleased": "2023-06-19",
+      "status": "ended",
+      "lineVers": "vers:semver/>=1.15.0|<1.16.0",
+      "end": {
+        "date": "2026-06-03",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "1.16",
+      "sampleVersion": "1.16.0",
+      "firstReleased": "2023-12-22",
+      "status": "policy",
+      "lineVers": "vers:semver/>=1.16.0|<1.17.0"
+    },
+    {
+      "id": "1.17",
+      "sampleVersion": "1.17.0",
+      "firstReleased": "2024-06-12",
+      "status": "policy",
+      "lineVers": "vers:semver/>=1.17.0|<1.18.0"
+    },
+    {
+      "id": "1.18",
+      "sampleVersion": "1.18.0",
+      "firstReleased": "2024-12-19",
+      "status": "policy",
+      "lineVers": "vers:semver/>=1.18.0|<1.19.0"
+    },
+    {
+      "id": "1.19",
+      "sampleVersion": "1.19.0",
+      "firstReleased": "2025-10-16",
+      "status": "policy",
+      "lineVers": "vers:semver/>=1.19.0|<1.20.0"
+    },
+    {
+      "id": "1.20",
+      "sampleVersion": "1.20.0",
+      "firstReleased": "2026-06-03",
+      "status": "policy",
+      "lineVers": "vers:semver/>=1.20.0|<1.21.0"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "cases": [
+    { "purl": "pkg:generic/cmake", "version": "3.4.0", "rules": ["cpp.cmake.policy-below-3.5.removed"] },
+    { "purl": "pkg:generic/cmake", "version": "3.5.0", "rules": ["cpp.cmake.policy-below-3.10.deprecated"] },
+    { "purl": "pkg:generic/cmake", "version": "3.10.0", "rules": [] },
+    {
+      "purl": "pkg:generic/cmake-generator/visual-studio-12-2013",
+      "version": "3.31.0",
+      "rules": ["cpp.cmake.generator.visual-studio-12-2013.removed"]
+    },
+    { "purl": "pkg:generic/cmake-generator/visual-studio-17-2022", "version": "3.31.0", "rules": [] },
+    {
+      "purl": "pkg:generic/cmake-module/find-gdal",
+      "version": "4.0.0",
+      "rules": ["cpp.cmake.module.find-gdal.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/cmake-module/cmake-find-frameworks",
+      "version": "3.31.0",
+      "rules": ["cpp.cmake.module.cmake-find-frameworks.deprecated"]
+    },
+    { "purl": "pkg:generic/cmake-module/find-zlib", "version": "4.0.0", "rules": [] }
+  ]
+}

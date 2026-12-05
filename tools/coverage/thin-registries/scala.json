@@ -1,0 +1,160 @@
+{
+  "runtime": "scala",
+  "purl": "pkg:generic/scala",
+  "registry": "scala.json",
+  "scheduleUrl": "https://www.scala-lang.org/development/",
+  "reviewedAt": "2026-12-05",
+  "sources": [
+    {
+      "title": "Scala development guarantees",
+      "url": "https://www.scala-lang.org/development/",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Scala release archive",
+      "url": "https://www.scala-lang.org/download/all.html",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Scala 3.9 LTS announcement",
+      "url": "https://www.scala-lang.org/news/3.9/",
+      "accessedAt": "2026-12-05"
+    }
+  ],
+  "lines": [
+    {
+      "id": "2.11",
+      "sampleVersion": "2.11.0",
+      "firstReleased": "2014-04-17",
+      "status": "ended",
+      "lineVers": "vers:semver/>=2.11.0|<2.12.0"
+    },
+    {
+      "id": "2.12",
+      "sampleVersion": "2.12.0",
+      "firstReleased": "2016-11-03",
+      "status": "policy",
+      "lineVers": "vers:semver/>=2.12.0|<2.13.0"
+    },
+    {
+      "id": "2.13",
+      "sampleVersion": "2.13.0",
+      "firstReleased": "2019-06-07",
+      "status": "policy",
+      "lineVers": "vers:semver/>=2.13.0|<2.14.0"
+    },
+    {
+      "id": "3.0",
+      "sampleVersion": "3.0.0",
+      "firstReleased": "2021-05-13",
+      "status": "ended",
+      "lineVers": "vers:semver/>=3.0.0|<3.1.0",
+      "end": {
+        "date": "2021-10-18",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "3.1",
+      "sampleVersion": "3.1.0",
+      "firstReleased": "2021-10-18",
+      "status": "ended",
+      "lineVers": "vers:semver/>=3.1.0|<3.2.0",
+      "end": {
+        "date": "2022-09-01",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "3.2",
+      "sampleVersion": "3.2.0",
+      "firstReleased": "2022-09-01",
+      "status": "ended",
+      "lineVers": "vers:semver/>=3.2.0|<3.3.0",
+      "end": {
+        "date": "2023-05-30",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "3.3",
+      "sampleVersion": "3.3.0",
+      "firstReleased": "2023-05-30",
+      "status": "supported",
+      "lineVers": "vers:semver/>=3.3.0|<3.4.0",
+      "end": {
+        "date": "2027-09",
+        "precision": "month"
+      }
+    },
+    {
+      "id": "3.4",
+      "sampleVersion": "3.4.0",
+      "firstReleased": "2024-02-29",
+      "status": "ended",
+      "lineVers": "vers:semver/>=3.4.0|<3.5.0",
+      "end": {
+        "date": "2024-08-22",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "3.5",
+      "sampleVersion": "3.5.0",
+      "firstReleased": "2024-08-22",
+      "status": "ended",
+      "lineVers": "vers:semver/>=3.5.0|<3.6.0",
+      "end": {
+        "date": "2024-12-10",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "3.6",
+      "sampleVersion": "3.6.2",
+      "firstReleased": "2024-12-10",
+      "status": "ended",
+      "lineVers": "vers:semver/>=3.6.0|<3.7.0",
+      "end": {
+        "date": "2025-05-07",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "3.7",
+      "sampleVersion": "3.7.0",
+      "firstReleased": "2025-05-07",
+      "status": "ended",
+      "lineVers": "vers:semver/>=3.7.0|<3.8.0",
+      "end": {
+        "date": "2026-01-22",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "3.8",
+      "sampleVersion": "3.8.0",
+      "firstReleased": "2026-01-22",
+      "status": "ended",
+      "lineVers": "vers:semver/>=3.8.0|<3.9.0",
+      "end": {
+        "date": "2026-09-03",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "3.9",
+      "sampleVersion": "3.9.0",
+      "firstReleased": "2026-09-03",
+      "status": "policy",
+      "lineVers": "vers:semver/>=3.9.0|<3.10.0"
+    },
+    {
+      "id": "3.10",
+      "sampleVersion": "3.10.0",
+      "firstReleased": "2026-10-12",
+      "status": "policy",
+      "lineVers": "vers:semver/>=3.10.0|<3.11.0"
+    }
+  ]
+}
