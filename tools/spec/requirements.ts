@@ -1,5 +1,5 @@
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { join, relative, resolve } from "node:path";
+import { join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 type Role = "consumer" | "process" | "producer";
@@ -185,13 +185,13 @@ export function requirementMap(root = ".") {
       for (const requirementId of spec ?? []) {
         const requirement = byId.get(requirementId);
         if (!requirement) throw new Error(`${file}: ${id} cites unknown requirement ${requirementId}`);
-        requirement.vectors.push({ file: relative(root, file), id });
+        requirement.vectors.push({ file: relative(root, file).split(sep).join("/"), id });
       }
     }
   }
   for (const file of collectFiles(join(root, "tests"), ".test.ts")) {
     const ids = new Set(readFileSync(file, "utf8").match(/\bELF-[A-Z]+-\d{2}\b/gu));
-    for (const id of ids) byId.get(id)?.tests.push(relative(root, file));
+    for (const id of ids) byId.get(id)?.tests.push(relative(root, file).split(sep).join("/"));
   }
 
   requirements.sort((left, right) => left.id.localeCompare(right.id) || left.chapter.localeCompare(right.chapter));
