@@ -56,7 +56,7 @@
     },
     "data-update-failed": {
       "code": "data-update-failed",
-      "message": "Cannot roll back: active data is bundled (0.2.1), not a downloaded update.",
+      "message": "Cannot roll back: active data is bundled (0.2.2), not a downloaded update.",
       "fix": "Check the update source or signature and retry.",
       "docs": "https://velella.sh/ebb/errors/#data-update-failed"
     },
@@ -188,12 +188,12 @@
     },
     "data-update-failed": {
       "exit": 1,
-      "text": "Error: Cannot roll back: active data is bundled (0.2.1), not a downloaded update.\nFix: Check the update source or signature and retry.\nDocs: https://velella.sh/ebb/errors/#data-update-failed",
+      "text": "Error: Cannot roll back: active data is bundled (0.2.2), not a downloaded update.\nFix: Check the update source or signature and retry.\nDocs: https://velella.sh/ebb/errors/#data-update-failed",
       "json": {
         "ok": false,
-        "error": "Cannot roll back: active data is bundled (0.2.1), not a downloaded update.",
+        "error": "Cannot roll back: active data is bundled (0.2.2), not a downloaded update.",
         "code": "data-update-failed",
-        "message": "Cannot roll back: active data is bundled (0.2.1), not a downloaded update.",
+        "message": "Cannot roll back: active data is bundled (0.2.2), not a downloaded update.",
         "fix": "Check the update source or signature and retry.",
         "docs": "https://velella.sh/ebb/errors/#data-update-failed"
       }
