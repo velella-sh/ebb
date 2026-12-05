@@ -1,0 +1,81 @@
+name: Vendor drift
+
+on:
+  schedule:
+    - cron: "47 6 * * 3" # Wednesdays, after Monday's source check
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: vendor-drift-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+      - run: npm ci
+      - run: npm run build --silent
+      - name: Fetch prior fingerprints and read the watched documents
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          args=()
+          # A trusted default-branch run may reuse only its own previous successful state.
+          if [ "$GITHUB_REF" = "refs/heads/main" ]; then
+            prior=$(gh run list --workflow vendor-drift.yml --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')
+            if [ -n "$prior" ] && gh run download "$prior" --name ebb-vendor-drift-state --dir "$RUNNER_TEMP/vendor-state"; then
+              args+=(--state "$RUNNER_TEMP/vendor-state/state.json")
+            fi
+          fi
+          node dist/tools/vendor-drift/scan.js "${args[@]}" --out "$RUNNER_TEMP/plan.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ebb-vendor-drift-plan
+          path: ${{ runner.temp }}/plan.json
+          if-no-files-found: error
+
+  publish:
+    if: github.ref == 'refs/heads/main'
+    needs: scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write # Pushes only the per-document draft branches.
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+      - run: npm ci
+      - run: npm run build --silent
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ebb-vendor-drift-plan
+          path: ${{ runner.temp }}/vendor-plan
+      - name: Draft changes and report extraction errors
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh auth setup-git
+          node dist/tools/vendor-drift/publish.js --plan "$RUNNER_TEMP/vendor-plan/plan.json" --state "$RUNNER_TEMP/state.json" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ebb-vendor-drift-state
+          path: ${{ runner.temp }}/state.json
+          if-no-files-found: error

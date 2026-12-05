@@ -104,6 +104,20 @@
         }
       }
     },
+    "content-changed": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["url", "before", "after", "ruleIds"],
+        "additionalProperties": false,
+        "properties": {
+          "url": { "type": "string" },
+          "before": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "after": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "ruleIds": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
     "blocked": {
       "type": "array",
       "items": {

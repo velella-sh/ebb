@@ -1,0 +1,85 @@
+import { evaluateJsonPointer } from "../check-sources.js";
+import { type EvidenceDate, evidenceDates } from "../source-date.js";
+import { pageText } from "./content.js";
+import type { Locator, Target } from "./locator.js";
+
+export type Extraction = { target: Target; date: EvidenceDate } | { target: Target; error: string };
+
+interface Cell {
+  text: string;
+  index: number;
+}
+
+function tableRows(html: string): Cell[][][] {
+  return [...html.matchAll(/<table\b[^>]*>([^]*?)<\/table\s*>/gi)].map((table) =>
+    [...table[1]!.matchAll(/<tr\b[^>]*>([^]*?)(?:<\/tr\s*>|(?=<tr\b))/gi)].map((row) => {
+      let index = 0;
+      return [...row[1]!.matchAll(/<t([dh])\b([^>]*)>([^]*?)<\/t\1\s*>/gi)].map((cell) => {
+        const start = index;
+        const colspan = /\bcolspan\s*=\s*["']?(\d{1,2})\b/i.exec(cell[2]!)?.[1];
+        index += colspan === undefined ? 1 : Math.max(1, Number(colspan));
+        return { text: pageText(cell[3]!), index: start };
+      });
+    }),
+  );
+}
+
+export function extract(content: string, locator: Locator): Extraction[] {
+  let values: (line: string) => unknown[];
+  try {
+    switch (locator.kind) {
+      case "json-pointer": {
+        const json: unknown = JSON.parse(content);
+        values = (line) => {
+          const token = line.replaceAll("~", "~0").replaceAll("/", "~1");
+          return [evaluateJsonPointer(json, locator.pointer.replaceAll("{line}", token))];
+        };
+        break;
+      }
+      case "html-table": {
+        const columns = (header: Cell[], name: string) =>
+          header.flatMap((cell) => (cell.text.toLowerCase() === name.toLowerCase() ? [cell.index] : []));
+        const tables = tableRows(content)
+          .filter((rows) => rows.length > 1)
+          .flatMap(([header, ...rows]) => {
+            const line = columns(header!, locator.lineHeader);
+            const date = columns(header!, locator.dateHeader);
+            return line.length === 1 && date.length === 1 ? [{ rows, line: line[0]!, date: date[0]! }] : [];
+          });
+        if (tables.length === 0)
+          throw new Error(`Missing table headers “${locator.lineHeader}” and “${locator.dateHeader}”`);
+        values = (line) =>
+          tables.flatMap((table) =>
+            table.rows
+              .filter((row) => row.find((cell) => cell.index === table.line)?.text === line)
+              .map((row) => row.find((cell) => cell.index === table.date)?.text),
+          );
+        break;
+      }
+      case "text-near": {
+        const text = pageText(content);
+        values = (line) => {
+          const literal = line.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+          const pattern = new RegExp(
+            locator.pattern.replaceAll("{line}", () => literal),
+            "giu",
+          );
+          return [...text.matchAll(pattern)].map((match) => match[1] ?? match[0]);
+        };
+        break;
+      }
+    }
+  } catch (error) {
+    return locator.targets.map((target) => ({ target, error: (error as Error).message }));
+  }
+  return locator.targets.map((target) => {
+    const candidates = values(target.line);
+    if (candidates.length !== 1)
+      return { target, error: `Expected one matching line for “${target.line}”, found ${candidates.length}` };
+    const value = candidates[0];
+    const dates = typeof value === "string" || typeof value === "number" ? evidenceDates(String(value)) : [];
+    return dates.length === 1
+      ? { target, date: dates[0]! }
+      : { target, error: `Expected one date for “${target.line}”, found ${dates.length}` };
+  });
+}

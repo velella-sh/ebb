@@ -71,3 +71,51 @@ export function containsDate(text: string, isoDate: string): boolean {
 
   return false;
 }
+
+export interface EvidenceDate {
+  year: number;
+  month?: number;
+  day?: number;
+  precision: "year" | "month" | "day";
+  iso: string;
+  text: string;
+}
+
+function monthNumber(text: string): number {
+  return MONTHS.findIndex((month) => month.short.toLowerCase() === text.slice(0, 3).toLowerCase()) + 1;
+}
+
+const MONTH_NAMES = MONTHS.map(({ long, short }) => `(?:${long}|${short}\\.?)`).join("|");
+const MONTH_FIRST = `(?<monthFirst>${MONTH_NAMES}) +(?<daySecond>\\d{1,2})(?:st|nd|rd|th)?,? +(?<yearLast>\\d{4})`;
+const DAY_FIRST = `(?<dayFirst>\\d{1,2})(?:st|nd|rd|th)?(?: of)?[ -](?<monthSecond>${MONTH_NAMES}),?[ -](?<yearThird>\\d{4})`;
+const MONTH_YEAR = `(?<monthOnly>${MONTH_NAMES}),? +(?<yearAfter>\\d{4})`;
+const DAY_NUMERIC = "(?<numericDay>\\d{1,2})[-/.](?<numericMonth>\\d{1,2})[-/.](?<numericYear>\\d{4})";
+const ISO = "(?<isoYear>\\d{4})[-/.](?<isoMonth>\\d{2})(?:[-/.](?<isoDay>\\d{2}))?";
+const DATE_TOKEN = new RegExp(`\\b(?:${MONTH_FIRST}|${DAY_FIRST}|${MONTH_YEAR}|${DAY_NUMERIC}|${ISO})\\b`, "gi");
+
+/** Returns every valid date candidate. A bare year counts only when it is the entire value. */
+export function evidenceDates(value: string): EvidenceDate[] {
+  const text = value.replace(/\s+/gu, " ").trim();
+  if (/^\d{4}$/.test(text)) return [{ year: Number(text), precision: "year", iso: text, text }];
+  const dates: EvidenceDate[] = [];
+  for (const match of text.matchAll(DATE_TOKEN)) {
+    const groups = match.groups!;
+    const yearText = groups.yearLast ?? groups.yearThird ?? groups.yearAfter ?? groups.numericYear ?? groups.isoYear!;
+    const monthName = groups.monthFirst ?? groups.monthSecond ?? groups.monthOnly;
+    const month = monthName ? monthNumber(monthName) : Number(groups.numericMonth ?? groups.isoMonth);
+    const dayText = groups.daySecond ?? groups.dayFirst ?? groups.numericDay ?? groups.isoDay;
+    const year = Number(yearText);
+    if (year < 1 || month < 1 || month > 12) continue;
+    const monthIso = `${yearText}-${String(month).padStart(2, "0")}`;
+    if (!dayText) {
+      dates.push({ year, month, precision: "month", iso: monthIso, text: match[0] });
+      continue;
+    }
+    const day = Number(dayText);
+    const iso = `${monthIso}-${String(day).padStart(2, "0")}`;
+    const parsed = new Date(`${iso}T00:00:00Z`);
+    if (Number.isNaN(parsed.valueOf()) || parsed.toISOString().slice(0, 10) !== iso) continue;
+    dates.push({ year, month, day, precision: "day", iso, text: match[0] });
+  }
+  return dates;
+}
