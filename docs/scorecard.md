@@ -77,6 +77,10 @@ The scanner groups 76 advisory records into those 44 groups by their aliases. Th
 tools/scorecard/osv-findings.sh --output-file findings.json
 ```
 
+## Verify the December cutoff report signatures
+
+The signature audit checks published release assets against their workflow identities. The [December cutoff signing workflow](https://github.com/velella-sh/ebb/actions/workflows/sign-release-assets.yml) checks the three original asset IDs and SHA-256 digests on `cutoff-2026-12-04`, then verifies the report's checksum list. Its manual append option adds missing `.sigstore.json` files. A repeat verifies signatures already attached to the release.
+
 ## Record release metrics
 
 ```bash

@@ -156,8 +156,162 @@ function verifyRelease(repo: string, tag: string, cwd: string, listing: string[]
   console.log(`${tag}: verified ${plan.assets.length} signed assets`);
 }
 
-function main(): void {
+const cutoffRepo = "velella-sh/ebb";
+const legacyCutoffTag = "cutoff-2026-12-04";
+const releaseId = 469641479;
+const signer = `https://github.com/${cutoffRepo}/.github/workflows/sign-release-assets.yml@refs/heads/main`;
+
+const original = {
+  SHA256SUMS: [833704687, "f29ff0decf5a4d1243822b79c214e37462a5910feffbdf22b0f12853c49dde5a"],
+  "cutoff-questions.json": [833704691, "d51e386ff1c05e3d25d955e03951c01aed12773e1ce72ec1b156801359d054f9"],
+  "cutoff-raw-openai-gpt-4.1-mini-2025-04-14.json": [
+    833704688,
+    "e635387c20d910db530e4522316fbc627a4660b773407d568d0f0c24c435e30d",
+  ],
+} as const;
+const payloads = Object.keys(original) as (keyof typeof original)[];
+
+interface ReleaseAsset {
+  id: number;
+  name: string;
+  digest: string;
+}
+
+interface Release {
+  id: number;
+  tag_name: string;
+  draft: boolean;
+  prerelease: boolean;
+  assets: ReleaseAsset[];
+}
+
+export function cutoffPlan(release: Release) {
+  if (release.id !== releaseId || release.tag_name !== legacyCutoffTag || release.draft || release.prerelease) {
+    throw new Error("The published cutoff release identity changed");
+  }
+  const names = release.assets.map(({ name }) => name);
+  const assets = new Map(release.assets.map((asset) => [asset.name, asset]));
+  const allowed = new Set(payloads.flatMap((name) => [name, `${name}${suffix}`]));
+  if (assets.size !== names.length || names.some((name) => !allowed.has(name))) {
+    throw new Error("Unexpected or repeated cutoff release asset");
+  }
+  for (const name of payloads) {
+    const asset = assets.get(name);
+    const [id, digest] = original[name];
+    if (asset?.id !== id || asset.digest !== `sha256:${digest}`)
+      throw new Error(`Original release metadata changed for ${name}`);
+  }
+  const signed = payloads.filter((name) => assets.has(`${name}${suffix}`));
+  for (const name of signed) {
+    if (!/^sha256:[a-f0-9]{64}$/.test(assets.get(`${name}${suffix}`)?.digest ?? "")) {
+      throw new Error(`Missing GitHub digest for ${name}${suffix}`);
+    }
+  }
+  const pending = payloads.filter((name) => !signed.includes(name));
+  return { signed, pending };
+}
+
+function cutoffRelease(): Release {
+  return JSON.parse(command("gh", ["api", `repos/${cutoffRepo}/releases/tags/${legacyCutoffTag}`])) as Release;
+}
+
+export function verifyCutoffOriginals(cwd: string): void {
+  for (const name of payloads) {
+    const digest = createHash("sha256")
+      .update(readFileSync(join(cwd, name)))
+      .digest("hex");
+    if (digest !== original[name][1])
+      throw new Error(`Downloaded content differs from original GitHub digest for ${name}`);
+  }
+  const checksums = readAssetChecksums(readFileSync(join(cwd, "SHA256SUMS"), "utf8"));
+  const checked = payloads.filter((name) => name !== "SHA256SUMS");
+  if (checksums.size !== checked.length || checked.some((name) => checksums.get(name) !== original[name][1])) {
+    throw new Error("SHA256SUMS does not describe the original report assets");
+  }
+}
+
+function verifyCutoffSignature(cwd: string, name: string): void {
+  command(
+    "cosign",
+    [
+      "verify-blob",
+      "--bundle",
+      `${name}${suffix}`,
+      "--certificate-identity",
+      signer,
+      "--certificate-oidc-issuer",
+      issuer,
+      name,
+    ],
+    cwd,
+  );
+}
+
+async function uploadCutoffSignature(cwd: string, name: string, token: string): Promise<void> {
+  const asset = `${name}${suffix}`;
+  const url = new URL(`https://uploads.github.com/repos/${cutoffRepo}/releases/${releaseId}/assets`);
+  url.searchParams.set("name", asset);
+  const body = readFileSync(join(cwd, asset), "utf8");
+  const response = await fetch(url, {
+    method: "POST",
+    redirect: "error",
+    signal: AbortSignal.timeout(30_000),
+    headers: {
+      authorization: `Bearer ${token}`,
+      "content-type": "application/json",
+      "x-github-api-version": "2022-11-28",
+    },
+    body,
+  });
+  if (response.status !== 201) throw new Error(`GitHub did not append ${asset} (HTTP ${response.status})`);
+  const saved = (await response.json()) as ReleaseAsset;
+  if (saved.name !== asset || saved.digest !== `sha256:${createHash("sha256").update(body).digest("hex")}`) {
+    throw new Error(`GitHub did not confirm the expected bytes for ${asset}`);
+  }
+}
+
+async function signCutoff(mode: "check-cutoff" | "append-cutoff"): Promise<void> {
+  const cwd = mkdtempSync(join(tmpdir(), "ebb-cutoff-signatures-"));
+  try {
+    const plan = cutoffPlan(cutoffRelease());
+    download(cutoffRepo, legacyCutoffTag, cwd, [...payloads, ...plan.signed.map((name) => `${name}${suffix}`)]);
+    verifyCutoffOriginals(cwd);
+    for (const name of plan.signed) verifyCutoffSignature(cwd, name);
+    console.log(`Verified ${payloads.length} original assets and ${plan.signed.length} existing signatures.`);
+    if (mode === "check-cutoff" || !plan.pending.length) return;
+    if (
+      process.env.GITHUB_REPOSITORY !== cutoffRepo ||
+      process.env.GITHUB_REF !== "refs/heads/main" ||
+      process.env.GITHUB_EVENT_NAME !== "workflow_dispatch" ||
+      process.env.GITHUB_WORKFLOW_REF !== `${cutoffRepo}/.github/workflows/sign-release-assets.yml@refs/heads/main` ||
+      !process.env.GH_TOKEN
+    ) {
+      throw new Error("Appending is permitted only from the repository's exact manual main workflow");
+    }
+    for (const name of plan.pending) {
+      command("cosign", ["sign-blob", "--yes", "--bundle", `${name}${suffix}`, name], cwd);
+      verifyCutoffSignature(cwd, name);
+    }
+    for (const name of plan.pending) {
+      if (!cutoffPlan(cutoffRelease()).pending.includes(name))
+        throw new Error(`Release asset collision for ${name}${suffix}`);
+      await uploadCutoffSignature(cwd, name, process.env.GH_TOKEN);
+    }
+    if (cutoffPlan(cutoffRelease()).pending.length)
+      throw new Error("The cutoff release is still missing signature bundles");
+    console.log(`Appended ${plan.pending.length} verified signature bundles.`);
+  } finally {
+    rmSync(cwd, { recursive: true, force: true });
+  }
+}
+
+async function main(): Promise<void> {
   const [mode, repo, tag] = process.argv.slice(2);
+  if (mode === "check-cutoff" || mode === "append-cutoff") {
+    if (repo || tag) throw new Error("The legacy cutoff release is fixed");
+    await signCutoff(mode);
+    return;
+  }
   if (
     mode !== "verify" ||
     !repo ||
@@ -165,7 +319,7 @@ function main(): void {
     !tag ||
     ![dataTag, cutoffTag, scanTag, softwareTag].some((pattern) => pattern.test(tag))
   ) {
-    throw new Error("Usage: release-signatures.ts verify <owner/repo> <release tag>");
+    throw new Error("Usage: release-signatures.ts verify <owner/repo> <release tag> | check-cutoff | append-cutoff");
   }
   const scratch = mkdtempSync(join(tmpdir(), "ebb-release-signatures-"));
   try {
@@ -177,10 +331,8 @@ function main(): void {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  try {
-    main();
-  } catch (error) {
+  await main().catch((error: unknown) => {
     console.error(error instanceof Error ? error.message : String(error));
     process.exitCode = 1;
-  }
+  });
 }

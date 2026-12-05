@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { planRelease, readAssetChecksums } from "../../tools/scorecard/release-signatures.js";
+import { cutoffPlan, planRelease, readAssetChecksums } from "../../tools/scorecard/release-signatures.js";
 
 const snapshots = JSON.parse(readFileSync("tests/scorecard/fixtures/december-2026-releases.json", "utf8")) as {
   tag: string;
@@ -46,4 +46,34 @@ test("strict checksum rows reject path components and duplicates", () => {
   assert.deepEqual([...readAssetChecksums(row)], [["fixture.json", "a".repeat(64)]]);
   assert.throws(() => readAssetChecksums(`${row}\n${row}`), /invalid or repeated/);
   assert.throws(() => readAssetChecksums(row.replace("fixture", "../fixture")), /invalid or repeated/);
+});
+
+const original = JSON.parse(
+  readFileSync("tests/scorecard/fixtures/december-2026-cutoff-assets.json", "utf8"),
+) as Parameters<typeof cutoffPlan>[0];
+
+test("legacy cutoff signing appends only the three pinned originals and then has nothing to append", () => {
+  const plan = cutoffPlan(original);
+  assert.equal(plan.pending.length, 3);
+  assert.deepEqual(plan.signed, []);
+  const bundles = plan.pending.map((name, index) => ({
+    id: index + 10,
+    name: `${name}.sigstore.json`,
+    digest: `sha256:${"a".repeat(64)}`,
+  }));
+  assert.deepEqual(cutoffPlan({ ...original, assets: [...original.assets, ...bundles] }), {
+    signed: plan.pending,
+    pending: [],
+  });
+  assert.throws(() => cutoffPlan({ ...original, id: original.id + 1 }), /identity changed/);
+  const replaced = original.assets.map((asset) => ({ ...asset, id: asset.id + 1 }));
+  assert.throws(() => cutoffPlan({ ...original, assets: replaced }), /metadata changed/);
+  const tampered = original.assets.map((asset) => ({ ...asset, digest: `sha256:${"0".repeat(64)}` }));
+  assert.throws(() => cutoffPlan({ ...original, assets: tampered }), /metadata changed/);
+  assert.throws(() => cutoffPlan({ ...original, assets: [...original.assets, ...bundles, ...bundles] }), /repeated/);
+  assert.throws(
+    () =>
+      cutoffPlan({ ...original, assets: [...original.assets, ...bundles.map((asset) => ({ ...asset, digest: "" }))] }),
+    /Missing GitHub digest/,
+  );
 });
