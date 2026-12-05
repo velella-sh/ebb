@@ -51,16 +51,12 @@ jobs:
             exit 1
           fi
           grep 'vers-spec pass rate:' "$GITHUB_STEP_SUMMARY"
-      - run: npm run lint:rules
-      - name: Validate OpenMetrics with promtool
-        run: |
-          sudo apt-get update && sudo apt-get install -y prometheus
-          promtool check metrics < tests/fixtures/openmetrics/golden.prom || [ $? -eq 3 ]
-          promtool test rules examples/prometheus/alerts_test.yml
+      # Reuse the build from npm run check. Monitoring E2E validates OpenMetrics with promtool.
+      - run: node dist/tools/changed-rules.js --all
       - name: Check documentation links
-        run: npm run check:links
+        run: node dist/tools/markdown.js --check-internal
       - name: Check API report
-        run: npm run api:check
+        run: node_modules/.bin/api-extractor run --print-api-report-diff
       - name: Install the packed package and load it
         run: |
           npm run pack:release --silent
@@ -77,12 +73,12 @@ jobs:
             console.log(`${rules.length} rules load from the packed package`);
           '
       - name: Generate site data and validate against schema
-        run: npm run site-data -- --validate
+        run: node dist/tools/site-data/index.js --validate
       - name: Check package and site data sizes
         run: |
           report="$RUNNER_TEMP/ebb-size-report.txt"
           status=0
-          npm run size > "$report" 2>&1 || status=$?
+          node dist/tools/size.js > "$report" 2>&1 || status=$?
           cat "$report"
           {
             echo '### Package Size Report'
