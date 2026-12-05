@@ -5,7 +5,6 @@ import { normalizePurl, purlIdentity } from "@velella/ebb/purl";
 import { predictionForVersion } from "@velella/ebb/predict";
 import { lifecycleEventPrecedence, REGISTRY_V2_SCHEMA_VERSION } from "@velella/ebb/registry";
 import { VersError } from "@velella/ebb/vers";
-import { answerDistribution } from "./distribution-js.mjs";
 
 function answer({ rules, query, predictions, aliases, profiles }) {
   const identity = purlIdentity(normalizePurl(query.purl));
@@ -71,6 +70,8 @@ function answer({ rules, query, predictions, aliases, profiles }) {
 
 for await (const line of createInterface({ input: process.stdin, crlfDelay: Infinity })) {
   const request = JSON.parse(line);
-  const response = request.profiles?.includes("signed-distribution") ? answerDistribution(request) : answer(request);
+  const response = request.profiles?.includes("signed-distribution")
+    ? (await import("./distribution-js.mjs")).answerDistribution(request)
+    : answer(request);
   process.stdout.write(`${JSON.stringify(response)}\n`);
 }
