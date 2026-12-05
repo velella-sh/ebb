@@ -37,7 +37,7 @@ export function isOfficialSource(source: EvidenceSource | { url: string } | stri
 /**
  * Determines the confidence level of a rule.
  * 1. Uses explicit `rule.confidence` if set to a valid level.
- * 2. Otherwise derives it: manual review plus at least one official source yields "confirmed";
+ * 2. For third-party data without explicit confidence, derives it: manual review plus an official source yields "confirmed";
  *    importer-only or secondary-only sources yield "likely".
  * 3. Never derives "tentative" automatically (tentative must be explicitly declared).
  */

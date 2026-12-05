@@ -26,21 +26,46 @@ export interface ConfidenceCounts {
   [level: string]: number;
 }
 
-export function renderConfidenceCountsTable(counts: Record<string, number | undefined>): string {
-  const rows = [
-    "| Level | Count | Description |",
-    "|---|---|---|",
-    `| \`confirmed\` | ${counts.confirmed ?? 0} | Published directly by upstream with a stated date and reviewed by a maintainer |`,
-    `| \`likely\` | ${counts.likely ?? 0} | Sourced from official schedules/importers or inferred from release cadences |`,
-    `| \`tentative\` | ${counts.tentative ?? 0} | Inferred, incomplete source, or non-binding; verified note required |`,
-  ];
+interface ExplicitConfidenceCounts extends ConfidenceCounts {
+  missing: number;
+}
+
+const confidenceBaselinePath = "metrics/confidence/2026-12-05.json";
+
+function emptyConfidenceCounts(): ExplicitConfidenceCounts {
+  return { confirmed: 0, likely: 0, tentative: 0, missing: 0 };
+}
+
+export function renderConfidenceCountsTable(
+  before: Record<string, ExplicitConfidenceCounts>,
+  registries: RegistryV2[],
+): string {
+  const after = new Map<string, ExplicitConfidenceCounts>();
+  for (const registry of registries) {
+    const counts = emptyConfidenceCounts();
+    for (const rule of registry.rules) counts[rule.confidence ?? "missing"]++;
+    after.set(registry.ecosystem, counts);
+  }
+  const totalBefore = emptyConfidenceCounts();
+  const totalAfter = emptyConfidenceCounts();
+  const rows = ["| Registry | Confirmed | Likely | Tentative | Without explicit |", "|---|---:|---:|---:|---:|"];
+  function row(name: string, previous: ExplicitConfidenceCounts, current: ExplicitConfidenceCounts): string {
+    return `| ${name} | ${previous.confirmed} / ${current.confirmed} | ${previous.likely} / ${current.likely} | ${previous.tentative} / ${current.tentative} | ${current.missing} |`;
+  }
+  for (const ecosystem of [...new Set([...Object.keys(before), ...after.keys()])].sort()) {
+    const previous = before[ecosystem] ?? emptyConfidenceCounts();
+    const current = after.get(ecosystem) ?? emptyConfidenceCounts();
+    for (const level of ["confirmed", "likely", "tentative", "missing"] as const) {
+      totalBefore[level] += previous[level];
+      totalAfter[level] += current[level];
+    }
+    rows.push(row(ecosystem, previous, current));
+  }
+  rows.push(row("**Total**", totalBefore, totalAfter));
   return rows.join("\n");
 }
 
-export async function updateConfidenceDoc(
-  docPath: string,
-  counts: Record<string, number | undefined>,
-): Promise<boolean> {
+export async function updateConfidenceDoc(docPath: string, registries: RegistryV2[]): Promise<boolean> {
   try {
     const content = await readFile(docPath, "utf-8");
     const startIndex = content.indexOf(CONFIDENCE_COUNTS_START);
@@ -48,7 +73,10 @@ export async function updateConfidenceDoc(
     if (startIndex === -1 || endIndex === -1 || startIndex >= endIndex) {
       return false;
     }
-    const table = renderConfidenceCountsTable(counts);
+    const baseline = JSON.parse(await readFile(confidenceBaselinePath, "utf8")) as {
+      registries: Record<string, ExplicitConfidenceCounts>;
+    };
+    const table = renderConfidenceCountsTable(baseline.registries, registries);
     const updated = `${content.slice(0, startIndex + CONFIDENCE_COUNTS_START.length)}\n${table}\n${content.slice(endIndex)}`;
     await writeFile(docPath, updated, "utf-8");
     return true;
@@ -220,7 +248,7 @@ export async function generateDataBadges(
   await writeFile(join(outputDir, "sources-verified.json"), `${JSON.stringify(verifiedBadge, null, 2)}\n`);
 
   await updateFreshnessDoc(freshnessDocPath, statusCounts);
-  await updateConfidenceDoc(confidenceDocPath, confidenceCounts);
+  await updateConfidenceDoc(confidenceDocPath, registries);
 
   console.log(`Generated rules badge: ${totalRules} rules from ${files.length} files.`);
   console.log(

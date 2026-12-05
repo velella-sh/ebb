@@ -87,9 +87,8 @@ test("generateDataBadges counts rules by confidence and updates confidence doc",
     );
 
     const updated = await readFile(docPath, "utf8");
-    assert.ok(updated.includes("| `confirmed` |"));
-    assert.ok(updated.includes("| `likely` |"));
-    assert.ok(updated.includes("| `tentative` |"));
+    assert.ok(updated.includes("| Registry | Confirmed | Likely | Tentative | Without explicit |"));
+    assert.match(updated, /\| \*\*Total\*\* \| \d+ \/ \d+ \| \d+ \/ \d+ \| \d+ \/ \d+ \| \d+ \|/);
     assert.ok(!updated.includes("placeholder"));
   } finally {
     await rm(dir, { recursive: true, force: true });
@@ -101,7 +100,7 @@ test("updateConfidenceDoc returns false when markers are missing", async () => {
   try {
     const docPath = join(dir, "confidence.md");
     await writeFile(docPath, "No markers here", "utf8");
-    const ok = await updateConfidenceDoc(docPath, { confirmed: 1, likely: 2, tentative: 0 });
+    const ok = await updateConfidenceDoc(docPath, []);
     assert.equal(ok, false);
   } finally {
     await rm(dir, { recursive: true, force: true });

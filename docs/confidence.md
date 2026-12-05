@@ -13,80 +13,71 @@ Every match returned by `check()`, displayed by the CLI, answered by the MCP ser
 
 ---
 
-## The three levels
+## Review criteria
 
-1. **`confirmed`**
-   Published directly by the primary vendor or upstream maintainers with an explicit, stated date or lifecycle policy, and verified by an Ebb maintainer (`provenance.reviewedAt`).
+Use `confidence` to store a rule’s qualitative confidence level. The table lists the evidence fields used to evaluate a rule and the information a reviewer must write down.
 
-2. **`likely`**
-   Sourced from official vendor schedules, standard release cadences, or automated platform importers without individual hand-review of every date, or where dates follow strict upstream cycle rules.
+| Level | Required evidence | Written explanation |
+|---|---|---|
+| `confirmed` | `sources` cites an official publisher. The date appears on an official source, through a passing `provenance.checks` entry for `date-on-source` or a cited `sources[].pointer`, or a cited `noDeadline` records the lack of a date. `provenance.reviewers` names a human reviewer. There are two independent official documents or one cited document with `singleSource.reason` set to `sole-publisher` and an explanation. | Optional |
+| `likely` | `sources` cites an official publisher, with at least one confirmed condition missing. This includes inferred dates, imported rules without a recorded human reviewer, and single sources without a documented sole publisher. | `confidenceNote` names what is missing. |
+| `tentative` | The claim has a recorded evidence limitation. Without an official source this is the highest allowable level. | `confidenceNote` names the limitation. |
 
-3. **`tentative`**
-   Dates or migration paths that are community-estimated, inferred from ambiguous statements, or where the upstream vendor documentation is incomplete or contradictory. A `tentative` rule always requires a written `confidenceNote` explaining why, and automated tools advise verifying before taking action. Tentative is never derived automatically; it must be written by hand.
+Use the official publisher's URL. Different fragments, queries, and trailing slashes identify the same document. For independent evidence, check that each document establishes the event or date. A page that quotes or links to the original adds no independent support. The offline check can compare cited URLs and recorded outcomes. Reviewers establish what the cited documents say.
 
----
+Only an official source can carry a qualifying date pointer or support a `noDeadline` entry. If the latest date check failed, verify the source again before raising confidence. Record human review only after it happened.
 
-## Reviewer test: How to classify a rule
+| Example | Highest level |
+|---|---|
+| Official pointer and two documents | `confirmed` |
+| Passing date check | `confirmed` |
+| Sole publisher documented | `confirmed` |
+| No deadline documented | `confirmed` |
+| Inferred date | `likely` |
+| Importer without human review | `likely` |
+| Missing second document | `likely` |
+| Two links to the same official document | `likely` |
+| Most recent date check failed | `likely` |
+| Only a secondary tracker | `tentative` |
 
-When writing or reviewing a rule, two criteria determine the confidence level:
+After `npm run build`, run `node dist/tools/confidence-assign.js` for a proposal with the previous and proposed levels and the evidence behind every assignment. Pass `--write` to apply the proposal. Existing lower levels are preserved unless you also pass `--raise`. To verify that a set of registries has explicit, supported confidence, run the command with `--check`.
 
-1. **Who published the date?**
-   - *Primary vendor / upstream project*: The official team managing the software (e.g. Node.js Technical Steering Committee, Python Foundation, Microsoft, HashiCorp).
-   - *Secondary tracker or aggregator*: A third-party database or community tracker (e.g. endoflife.date, Repology, Wikipedia).
+When reading third-party registry data without an explicit level, Ebb continues to derive a level for compatibility.
 
-2. **Is the date stated or inferred?**
-   - *Stated*: The publisher explicitly names the calendar day or month in an official schedule or deprecation notice.
-   - *Inferred*: The date is calculated from a release cadence formula (e.g. "supported for 18 months following general availability"), or estimated based on precedent.
+## Rule coverage
 
-### Decision matrix
+In the first three columns each cell gives the previous reader's level on 2026-12-05, followed by the number of rules that now store that level explicitly. The last column counts rules without an explicit value. `npm run badges` regenerates the current counts from the registry.
 
-| Publisher | Date nature | Review status | Confidence level | `confidenceNote` required? |
-|---|---|---|---|---|
-| Primary upstream | Stated | Reviewed by maintainer | `confirmed` | Optional |
-| Primary upstream | Stated | Importer only (no review date) | `likely` | Optional |
-| Primary upstream | Inferred from cadence | Any | `likely` | Optional |
-| Secondary tracker | Stated or inferred | Any | `likely` | Optional |
-| Any | Incomplete or contradictory | Any | `tentative` | **Yes** (enforced by linter) |
-
----
-
-## Real-world examples
-
-### 1. `confirmed`: Node.js 20 Active LTS (`nodejs.runtime.eol-20`)
-
-The Node.js Release Working Group publishes an explicit schedule table with the exact end-of-life date (`2026-04-30`). The rule cites the official upstream repository and was reviewed by an Ebb maintainer.
-
-- **Publisher**: Primary upstream (Node.js Release Team)
-- **Date nature**: Stated explicitly
-- **Level**: `confirmed`
-
-### 2. `likely`: .NET 7.0 End of Support (`dotnet.sdk.end-of-support-7.0`)
-
-Generated from the official Microsoft .NET support policy via the `dotnet-1` importer. The policy establishes STS (Standard Term Support) duration, but individual patch branches are tracked via automated ingestion.
-
-- **Publisher**: Primary upstream (Microsoft)
-- **Date nature**: Derived from standard cadence / importer
-- **Level**: `likely`
-
-### 3. `tentative`: Redis 5.0 End of Life (`database.redis.end-of-life-5.0`)
-
-While Redis marks 5.0 as end-of-life, the documentation does not publish a verified, supported upgrade path from 5.0 to distant versions (7.x+). The rule requires manual data rehearsal and carries an explicit note.
-
-- **Publisher**: Primary upstream, but upgrade path documentation is incomplete
-- **Date nature**: Stated EOL, but incomplete migration guidance
-- **Level**: `tentative`
-- **`confidenceNote`**: *"The Redis documentation reviewed does not publish a supported upgrade path for jumping from 5.0 to a distant release; rehearsal on copied data is required."*
-
----
-
-## Live rule counts
-
-Live counts of registered rules across the three confidence levels are compiled at build time by `npm run badges`:
+The previous reader could derive `confirmed` from an official-source URL and a review date. The new criteria also require recorded date evidence, a human reviewer, and independent support or a documented sole publisher. A lower explicit confirmed count reflects that change of criteria.
 
 <!-- ebb-confidence-counts:start -->
-| Level | Count | Description |
-|---|---|---|
-| `confirmed` | 726 | Published directly by upstream with a stated date and reviewed by a maintainer |
-| `likely` | 190 | Sourced from official schedules/importers or inferred from release cadences |
-| `tentative` | 6 | Inferred, incomplete source, or non-binding; verified note required |
+| Registry | Confirmed | Likely | Tentative | Without explicit |
+|---|---:|---:|---:|---:|
+| android | 5 / 0 | 1 / 0 | 0 / 0 | 6 |
+| ci-images | 5 / 0 | 0 / 0 | 0 / 0 | 5 |
+| container | 28 / 0 | 25 / 0 | 4 / 4 | 53 |
+| cpp | 5 / 0 | 0 / 0 | 0 / 0 | 5 |
+| dart | 14 / 0 | 1 / 0 | 0 / 0 | 15 |
+| database | 16 / 0 | 33 / 0 | 2 / 2 | 49 |
+| deno | 8 / 0 | 0 / 0 | 0 / 0 | 8 |
+| dotnet | 14 / 0 | 9 / 0 | 0 / 0 | 23 |
+| elixir | 5 / 0 | 0 / 0 | 0 / 0 | 5 |
+| github-actions | 54 / 0 | 0 / 0 | 0 / 0 | 54 |
+| go | 14 / 0 | 0 / 0 | 0 / 0 | 14 |
+| infrastructure | 0 / 0 | 22 / 22 | 0 / 0 | 0 |
+| java | 27 / 0 | 3 / 0 | 0 / 0 | 30 |
+| kubernetes | 72 / 0 | 8 / 0 | 0 / 0 | 80 |
+| nodejs | 79 / 0 | 4 / 0 | 0 / 0 | 83 |
+| npm | 22 / 0 | 68 / 0 | 0 / 0 | 90 |
+| osv | 0 / 0 | 2 / 0 | 0 / 0 | 2 |
+| php | 25 / 0 | 0 / 0 | 0 / 0 | 25 |
+| python | 137 / 0 | 1 / 0 | 0 / 0 | 138 |
+| ruby | 19 / 0 | 0 / 0 | 0 / 0 | 19 |
+| rust | 5 / 0 | 1 / 0 | 0 / 0 | 6 |
+| scala | 3 / 0 | 0 / 0 | 0 / 0 | 3 |
+| serverless | 138 / 0 | 0 / 0 | 0 / 0 | 138 |
+| shell | 5 / 0 | 2 / 2 | 0 / 0 | 5 |
+| swift | 3 / 0 | 0 / 0 | 0 / 0 | 3 |
+| terraform | 23 / 0 | 10 / 10 | 0 / 0 | 23 |
+| **Total** | 726 / 0 | 190 / 34 | 6 / 6 | 882 |
 <!-- ebb-confidence-counts:end -->
