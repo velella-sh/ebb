@@ -4,6 +4,8 @@ import { test } from "node:test";
 import { REGISTRY_V2_SCHEMA_VERSION, registryV2Issues, type RegistryV2Rule } from "../../src/registry.js";
 import { parsePurl } from "../../src/purl.js";
 import { check, rulesFor } from "../../src/index.js";
+import { lookupProduct } from "../../src/lookup.js";
+import { fromLookupProduct } from "../../src/result-compat.js";
 import { importers } from "../../tools/importers/index.js";
 import { auditManagedDuplicates, managedCoverage, replayManagedVendor } from "../../tools/coverage/managed-versions.js";
 import { exactScheduleDay, readCalendars, readManagedSchedules } from "../../tools/importers/managed-calendars.js";
@@ -143,6 +145,11 @@ test("Managed Kubernetes identities are stored once and historical queries match
       direct.matches.map((match) => ({ ...match, matchedVia: "alias" })),
     );
     assert.deepEqual(check(legacy, "1.90.0", "2026-12-05").matches, []);
+    const legacyName = parsePurl(legacy).name.replaceAll("-", " ");
+    const legacyResult = await lookupProduct(legacyName, version);
+    assert.equal(legacyResult.product.purl, canonical);
+    assert.deepEqual(check(legacyName, version, "2026-12-05"), direct);
+    assert.deepEqual(fromLookupProduct(legacyResult, "2026-12-05"), direct);
   }
 });
 

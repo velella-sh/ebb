@@ -3,6 +3,7 @@
  * from registry rules, and the name → candidates ranking (prefer exact name, then widest).
  */
 
+import { genericRuleAlias } from "./purl-alias.js";
 import { parsePurl } from "./purl.js";
 import type { RegistryV2Rule } from "./registry.js";
 
@@ -72,7 +73,14 @@ export function productsFromRules(rules: readonly RegistryV2Rule[]): ProductReco
         aliases: new Set(),
         rules: [],
       };
-      for (const alias of [product.id, parsed.name, ...(parsed.namespace ? parsed.namespace.split("/") : [])]) {
+      const identityAlias = genericRuleAlias(rule.purl);
+      const legacyNames = identityAlias ? [productId(identityAlias), parsePurl(identityAlias).name] : [];
+      for (const alias of [
+        product.id,
+        parsed.name,
+        ...(parsed.namespace ? parsed.namespace.split("/") : []),
+        ...legacyNames,
+      ]) {
         const normalized = normalizeProductKey(alias);
         if (normalized !== "") product.aliases.add(normalized);
       }
