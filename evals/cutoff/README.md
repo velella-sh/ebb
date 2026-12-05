@@ -76,27 +76,16 @@ node dist/tools/cutoff-report.js --recorded recordings/cutoff-raw-*.json \
 
 The report lists each outcome's count and Wilson interval for overall and per-ecosystem paired-arm rates. Its headline and SVG show the first model in model-ID order. Both audit JSON files include the question-set digest. The preview records `synthetic-fixture` as its source and the recorded-answer audit uses `provider-api`. For the manual audit, `cutoff-audit.json` selects up to 20 replies without replacement by sorting the SHA-256 digest of `ebb-cutoff-audit-v1`, a NUL separator and the provider/model/question/arm ID. Compare each raw reply independently with the question and its signed answer key. Report the disagreement count over audited replies in [#743](https://github.com/velella-sh/ebb/issues/743), along with the seed and row IDs so the sample can be reproduced.
 
-## Plan for collecting and publishing real replies
+## Replaying the original pilot
 
-The proposed first run uses two pinned model snapshots, 150 questions and two arms, for 300 calls per model and 600 total. Use one independent user message per call, temperature 0, an output limit of 32 tokens, and omit tools and additional system instructions. Select model access and authorize the spend before running. Provide credentials through the trusted runner's environment (`OPENAI_API_KEY` and `ANTHROPIC_API_KEY`).
-
-| Provider | API and snapshot | Cutoff label | Text rates per million tokens |
-| --- | --- | --- | --- |
-| OpenAI | Chat Completions, `gpt-4.1-mini-2025-04-14`, `max_completion_tokens: 32` | 2024-06-01 knowledge cutoff | $0.40 input, $1.60 output. [OpenAI model documentation](https://developers.openai.com/api/docs/models/gpt-4.1-mini) |
-| Anthropic | Messages API `2023-06-01`, `claude-haiku-4-5-20251001`, `max_tokens: 32` | 2025-07 training data cutoff | $1 input, $5 output. [Anthropic model documentation](https://platform.claude.com/docs/en/models/haiku-4-5/overview) |
-
-At a planning allowance of 2,000 input tokens and 32 output tokens per call, the total is about $0.90 before taxes. This is a token-based estimate. Confirm snapshot availability and pricing before dispatch. OpenAI lists the proposed snapshot for shutdown on 14 January 2027. [OpenAI deprecation schedule](https://developers.openai.com/api/docs/deprecations)
-
-Record the OpenAI run with `OPENAI_API_KEY` exported in your own shell. The first command is a smoke run: it sends the first N questions in both arms, prints each raw reply and writes nothing. The second records all 300 calls. It sends one user message per call, makes no retries, stops at the first API error and refuses to overwrite an existing file.
+The December release preserves the existing OpenAI-only pilot. The dedicated
+monthly procedure below uses separate question sets and the pinned model list.
+The legacy local recorder command remains available to reproduce the original
+provider settings after a separate run authorization.
 
 ```bash
-node dist/evals/cutoff/record.js --limit 5
 node dist/evals/cutoff/record.js --out recordings/cutoff-raw-openai-gpt-4.1-mini-2025-04-14.json
 ```
-
-The manual **Cutoff report record** workflow does the same run on a GitHub runner. It needs the repository secret `OPENAI_API_KEY`, which a repository admin must add. It never runs on push. Give it a `cutoff-YYYY-MM-DD` tag. It records, scores, builds the report, card and audit sample, and uploads them as a candidate artifact. With `publish` set it also creates a draft release with the raw files and `SHA256SUMS`, and refuses to touch an existing release. A maintainer completes the audit before publishing the draft.
-
-After an authorized run, verify the question set and both arms and complete the manual scorer audit. A maintainer can then attach the checked `cutoff-raw-*.json` files and `cutoff-questions.json` (a copy of the exact source question set) to the approved release and publish the generated Markdown and SVG to `docs/cutoff-report.md` and `docs/assets/cutoff-card.svg`. Mizzen uses the report's headline rates to generate the PNG for link previews. Check the deployed page, SVG download and PNG link preview before closing [#822](https://github.com/velella-sh/ebb/issues/822). Live recording and release publication are tracked in [#698](https://github.com/velella-sh/ebb/issues/698) and [#807](https://github.com/velella-sh/ebb/issues/807).
 
 ## Audit of the 4 December 2026 run
 
@@ -147,3 +136,41 @@ output directory. It only reads local recordings and includes each raw
 file’s SHA-256 digest in the report. The synthetic preview workflow exercises
 the signer without recording replies, spending credits, or creating a
 release.
+
+## Monthly recording and public acceptance
+
+The monthly recorder uses all four pinned snapshots in `models.json`. Its standard
+API rates and provider-stated knowledge cutoffs link to the model pages.
+The Claude Sonnet 4.6 ID is a fixed snapshot under Anthropic's versioning policy.
+The two Claude snapshots support the frozen temperature through the 2023-06-01
+Messages API version. OpenAI snapshots explicitly request no reasoning tokens.
+A Claude refusal without text is recorded as `REFUSAL` and replayed as an unclear
+answer. A transport rejection permits one retry for Claude. A completed provider
+response never triggers a retry.
+
+Run the **Cutoff report record** workflow from `main` with `record=false` to
+authenticate the latest data release available by the first UTC day of the
+requested month, generate monthly questions, and print the estimated cost. The
+estimate counts every rendered prompt in both arms of the monthly and frozen
+control sets, the configured output limit, and the allowed transport retry.
+
+Paid recording requires a positive owner-approved `monthlySpendCapUsd` in
+`method.json` and repository variable `EBB_CUTOFF_MONTHLY=1`. The two provider
+keys belong in the `cutoff` environment for scheduled recording and in
+`cutoff-manual` for a manual recording with a required reviewer. The decision
+and the agreed USD cap need to be recorded before enabling the variable.
+
+After scoring every reply, the recording job signs every raw JSON asset and
+`SHA256SUMS`. The publish job verifies those signatures before opening the raw
+release and creates one draft report PR for the month. That PR carries the
+history, index, monthly page and card, ready for the site's normal review.
+
+After two consecutive scheduled reports have been published and deployed, use a
+site build from the merged report commit and run the public acceptance test.
+It verifies the deployed article and SVG bytes, the original scheduled run,
+every release signature, and the rates recomputed from the downloaded raw data.
+
+```bash
+EBB_CUTOFF_PUBLIC_MONTHS=2027-01,2027-02 EBB_SITE_BUILT_HTML=/path/to/site \
+  node --test dist/tests/cutoff/public.test.js
+```

@@ -23,6 +23,10 @@
       "sha256": "2d70ed5283488600a1fc899f1e89c8911752413b08119ae007c2494db4d55d53"
     },
     {
+      "url": "https://api.github.com/repos/actions/runner-images/issues/10097",
+      "sha256": "da40297d3dc13bfaa94eeed9720bfd17bb08290833a20ab3ea06709e384743cc"
+    },
+    {
       "url": "https://api.github.com/repos/actions/runner-images/issues/10721",
       "sha256": "af382da2fbeb38df3e53424a3bd1dd1c2e3c4630d782e31ab5322d29a52d1fcc"
     },
@@ -48,7 +52,7 @@
     },
     {
       "url": "https://api.github.com/repos/actions/runner-images/issues/15456",
-      "sha256": "2041b6ec28c679a13a3f67b5af69596b181183355b022dbd2f0645c14bf9d25d"
+      "sha256": "f22c5b9d1eb0be2f34c8290059400a3cf49351d892d510883802d2dac53cce16"
     }
   ],
   "rows": [
@@ -70,7 +74,12 @@
     {
       "issue": 6002,
       "label": "ubuntu-18.04",
-      "reason": "GitHub's issue headline and Target date disagree (April 3 and April 1, 2023)."
+      "deadline": "2023-04-03"
+    },
+    {
+      "issue": 10097,
+      "label": "macos-11",
+      "deadline": "2024-06-28"
     },
     {
       "issue": 10721,
@@ -90,7 +99,7 @@
     {
       "issue": 13046,
       "label": "macos-13",
-      "reason": "GitHub's issue body and Target date disagree (December 8 and December 4, 2025)."
+      "deadline": "2025-12-08"
     },
     {
       "issue": 13518,

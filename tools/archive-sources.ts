@@ -7,6 +7,7 @@ import type { RegistryV2, RegistryV2Rule } from "../src/registry.js";
 import { isRegistryFile } from "../src/rule-lint.js";
 import { hasArchiveReference } from "./archive-reference.js";
 import { createArchiveVerifier } from "./archive-verify.js";
+import { PENDING_REVIEWER, type DraftRegistry } from "./importers/types.js";
 
 export const ARCHIVE_REPORT_SCHEMA = "ebb.archive-report.v1" as const;
 export const WAYBACK_SAVE_BASE = "https://web.archive.org/save/";
@@ -72,7 +73,7 @@ export function calculateArchiveCoverage(
 }
 
 type ArchiveFields = { archiveUrl?: string; archivedAt?: string };
-type RegistryFile = { path: string; registry: RegistryV2 };
+type RegistryFile = { path: string; registry: RegistryV2; draft?: DraftRegistry };
 
 async function loadRegistries(root: string): Promise<RegistryFile[]> {
   const files = (await readdir(resolve(root, "registry"))).filter(isRegistryFile).sort();
@@ -86,12 +87,30 @@ async function loadRegistries(root: string): Promise<RegistryFile[]> {
   );
 }
 
+async function loadDraft(path: string): Promise<RegistryFile> {
+  const draft = JSON.parse(await readFile(path, "utf8")) as DraftRegistry;
+  const registry = validateRegistryV2({
+    schemaVersion: "ebb.registry.v2",
+    ecosystem: draft.ecosystem,
+    rules: draft.rules,
+  });
+  if (
+    !draft.importer ||
+    !Array.isArray(draft.notes) ||
+    registry.rules.some((rule) => rule.provenance.reviewer !== PENDING_REVIEWER)
+  ) {
+    throw new Error(`Expected an unreviewed importer draft at ${path}.`);
+  }
+  return { path, registry, draft };
+}
+
 function coverage(files: RegistryFile[]): ArchiveCoverage {
   return calculateArchiveCoverage(files.map(({ registry }) => ({ name: registry.ecosystem, rules: registry.rules })));
 }
 
 interface BackfillOptions {
   root?: string;
+  draftFile?: string;
   dryRun?: boolean;
   source?: string;
   offset?: number;
@@ -103,12 +122,14 @@ interface BackfillOptions {
   verify?: Awaited<ReturnType<typeof createArchiveVerifier>>;
 }
 
-/** Write only the archive fields of sources with a capture listed by the index. */
+/** Write only the archive fields of sources with an indexed capture that replays at the exact timestamp. */
 export async function backfillArchiveUrls(options: BackfillOptions = {}) {
   const root = options.root ?? process.cwd();
-  const files = await loadRegistries(root);
+  const files = options.draftFile ? [await loadDraft(resolve(root, options.draftFile))] : await loadRegistries(root);
   const lockPath = resolve(root, "registry/sources.lock.json");
-  const lock = JSON.parse(await readFile(lockPath, "utf8")) as { sources: Record<string, ArchiveFields> };
+  const lock = options.draftFile
+    ? { sources: {} }
+    : (JSON.parse(await readFile(lockPath, "utf8")) as { sources: Record<string, ArchiveFields> });
   const pending = new Map<string, Array<{ file: RegistryFile; source: RegistryV2Rule["sources"][number] }>>();
   for (const file of files) {
     for (const rule of file.registry.rules) {
@@ -170,7 +191,7 @@ export async function backfillArchiveUrls(options: BackfillOptions = {}) {
   if (!options.dryRun) {
     // Save the verified lock first so an interrupted run can reuse its captures on retry.
     if (updatedLock.size) await writeRegistryDocument(lockPath, lock);
-    for (const file of updated) await writeRegistryDocument(file.path, file.registry);
+    for (const file of updated) await writeRegistryDocument(file.path, file.draft ?? file.registry);
   }
   return {
     updatedRegistries: updated.size,
@@ -222,6 +243,7 @@ export async function main(args = process.argv.slice(2)): Promise<number> {
       coverage: { type: "boolean" },
       markdown: { type: "boolean" },
       backfill: { type: "boolean" },
+      draft: { type: "string" },
       submit: { type: "boolean" },
       "dry-run": { type: "boolean" },
       out: { type: "string" },
@@ -238,6 +260,10 @@ export async function main(args = process.argv.slice(2)): Promise<number> {
   const limit = integer(values["max-sources"], "max-sources", 1);
   const rate = integer(values["requests-per-minute"], "requests-per-minute", 1);
   const budget = integer(values["max-requests"], "max-requests", 1);
+  if (values.draft !== undefined) {
+    if (!values.backfill) throw new Error("--draft requires --backfill.");
+    backfillOptions.draftFile = values.draft;
+  }
   if (offset !== undefined) backfillOptions.offset = offset;
   if (limit !== undefined) backfillOptions.maxSources = limit;
   if (rate !== undefined) backfillOptions.requestsPerMinute = rate;
@@ -252,7 +278,9 @@ export async function main(args = process.argv.slice(2)): Promise<number> {
       `Archive coverage ${report.archivedSources}/${report.totalSources} source rows (${report.coveragePercentage}%).`,
     );
   if (result)
-    console.log(`Updated ${result.updatedRegistries} registries and ${result.updatedLockEntries} lock entries.`);
+    console.log(
+      `Updated ${result.updatedRegistries} ${values.draft ? "draft files" : "registries"} and ${result.updatedLockEntries} lock entries.`,
+    );
   if (values.out) await writeFile(values.out, `${JSON.stringify(result ?? report, null, 2)}\n`);
   return report.targetMet ? 0 : 1;
 }

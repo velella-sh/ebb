@@ -1,0 +1,512 @@
+{
+  "importer": "runner-images",
+  "ecosystem": "github-actions",
+  "observedAt": "2026-12-05",
+  "rules": [
+    {
+      "id": "github-actions.runner.macos-10-15",
+      "ecosystem": "github-actions",
+      "purl": "pkg:generic/github-runner/macos-10.15",
+      "vers": "vers:semver/*",
+      "event": "removed",
+      "title": "GitHub Actions runner macos-10.15 is retired",
+      "summary": "GitHub's announcement dates the retirement of the macos-10.15 hosted runner label to 2022-12-01.",
+      "severity": "high",
+      "deadline": "2022-12-01",
+      "sources": [
+        {
+          "title": "The macOS 10.15 Actions runner image will begin deprecation on 5/31/22 and will be fully unsupported by 12/1/22 for GitHub and ADO",
+          "url": "https://github.com/actions/runner-images/issues/5583",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261203023350/https://github.com/actions/runner-images/issues/5583",
+          "archivedAt": "2026-12-03"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "imported",
+        "importer": "runner-images"
+      },
+      "confidence": "likely",
+      "confidenceNote": "GitHub publishes the date for this exact runner label. Maintainer review is pending.",
+      "x-github-runners": {
+        "labels": [
+          "macos-10.15"
+        ]
+      }
+    },
+    {
+      "id": "github-actions.runner.macos-11",
+      "ecosystem": "github-actions",
+      "purl": "pkg:generic/github-runner/macos-11",
+      "vers": "vers:semver/*",
+      "event": "removed",
+      "title": "GitHub Actions runner macos-11 is retired",
+      "summary": "GitHub's announcement dates the retirement of the macos-11 hosted runner label to 2024-06-28.",
+      "severity": "high",
+      "deadline": "2024-06-28",
+      "sources": [
+        {
+          "title": "Missing deprecation date for macos-11",
+          "url": "https://github.com/actions/runner-images/issues/10097",
+          "accessedAt": "2026-12-05"
+        },
+        {
+          "title": "GitHub Changelog: macOS 11 removal on June 28, 2024",
+          "url": "https://github.blog/changelog/2024-05-20-actions-upcoming-changes-to-github-hosted-macos-runners/#macos-11-deprecation-and-removal",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260417161000/https://github.blog/changelog/2024-05-20-actions-upcoming-changes-to-github-hosted-macos-runners/",
+          "archivedAt": "2026-04-17"
+        },
+        {
+          "title": "Runner Images maintainer confirms macOS 11 deprecation completed",
+          "url": "https://github.com/actions/runner-images/issues/10097#issuecomment-2210754157",
+          "accessedAt": "2026-12-05"
+        },
+        {
+          "title": "python-casacore reports the macos-11 runner stopped on June 28, 2024",
+          "url": "https://github.com/casacore/python-casacore/pull/271",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "imported",
+        "importer": "runner-images"
+      },
+      "confidence": "likely",
+      "confidenceNote": "The exact GitHub retirement date is supported by the announcement and a dated follow-up.",
+      "x-github-runners": {
+        "labels": [
+          "macos-11"
+        ]
+      }
+    },
+    {
+      "id": "github-actions.runner.macos-12",
+      "ecosystem": "github-actions",
+      "purl": "pkg:generic/github-runner/macos-12",
+      "vers": "vers:semver/*",
+      "event": "removed",
+      "title": "GitHub Actions runner macos-12 is retired",
+      "summary": "GitHub's announcement dates the retirement of the macos-12 hosted runner label to 2024-12-03.",
+      "severity": "high",
+      "deadline": "2024-12-03",
+      "sources": [
+        {
+          "title": "[macOS] The `macOS 12` Actions runner image will begin deprecation on 10/7/24 and will be fully unsupported by 12/3/24 for GitHub and by 01/13/25 for ADO",
+          "url": "https://github.com/actions/runner-images/issues/10721",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261122024846/https://github.com/actions/runner-images/issues/10721",
+          "archivedAt": "2026-11-22"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "imported",
+        "importer": "runner-images"
+      },
+      "confidence": "likely",
+      "confidenceNote": "GitHub publishes the date for this exact runner label. Maintainer review is pending.",
+      "x-github-runners": {
+        "labels": [
+          "macos-12"
+        ]
+      }
+    },
+    {
+      "id": "github-actions.runner.macos-13",
+      "ecosystem": "github-actions",
+      "purl": "pkg:generic/github-runner/macos-13",
+      "vers": "vers:semver/*",
+      "event": "removed",
+      "title": "GitHub Actions runner macos-13 is retired",
+      "summary": "GitHub's announcement dates the retirement of the macos-13 hosted runner label to 2025-12-08.",
+      "severity": "high",
+      "deadline": "2025-12-08",
+      "sources": [
+        {
+          "title": "[macOS] The macOS 13 Ventura based runner images will begin deprecation on September 22nd and will be fully unsupported by December 4th for GitHub and ADO",
+          "url": "https://github.com/actions/runner-images/issues/13046",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261122024846/https://github.com/actions/runner-images/issues/13046",
+          "archivedAt": "2026-11-22"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "imported",
+        "importer": "runner-images"
+      },
+      "confidence": "likely",
+      "confidenceNote": "GitHub publishes the date for this exact runner label. Maintainer review is pending.",
+      "x-github-runners": {
+        "labels": [
+          "macos-13"
+        ]
+      }
+    },
+    {
+      "id": "github-actions.runner.macos-14",
+      "ecosystem": "github-actions",
+      "purl": "pkg:generic/github-runner/macos-14",
+      "vers": "vers:semver/*",
+      "event": "removed",
+      "title": "GitHub Actions runner macos-14 is retired",
+      "summary": "GitHub's announcement dates the retirement of the macos-14 hosted runner label to 2026-11-02.",
+      "severity": "high",
+      "deadline": "2026-11-02",
+      "sources": [
+        {
+          "title": "[macOS] macOS 14 Sonoma retirement: GitHub Actions and ADO arm64 on November 2; ADO Intel on November 23",
+          "url": "https://github.com/actions/runner-images/issues/13518",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261202140609/https://github.com/actions/runner-images/issues/13518",
+          "archivedAt": "2026-12-02"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "imported",
+        "importer": "runner-images"
+      },
+      "confidence": "likely",
+      "confidenceNote": "GitHub publishes the date for this exact runner label. Maintainer review is pending.",
+      "x-github-runners": {
+        "labels": [
+          "macos-14"
+        ]
+      }
+    },
+    {
+      "id": "github-actions.runner.macos-14-large",
+      "ecosystem": "github-actions",
+      "purl": "pkg:generic/github-runner/macos-14-large",
+      "vers": "vers:semver/*",
+      "event": "removed",
+      "title": "GitHub Actions runner macos-14-large is retired",
+      "summary": "GitHub's announcement dates the retirement of the macos-14-large hosted runner label to 2026-11-02.",
+      "severity": "high",
+      "deadline": "2026-11-02",
+      "sources": [
+        {
+          "title": "[macOS] macOS 14 Sonoma retirement: GitHub Actions and ADO arm64 on November 2; ADO Intel on November 23",
+          "url": "https://github.com/actions/runner-images/issues/13518",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261202140609/https://github.com/actions/runner-images/issues/13518",
+          "archivedAt": "2026-12-02"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "imported",
+        "importer": "runner-images"
+      },
+      "confidence": "likely",
+      "confidenceNote": "GitHub publishes the date for this exact runner label. Maintainer review is pending.",
+      "x-github-runners": {
+        "labels": [
+          "macos-14-large"
+        ]
+      }
+    },
+    {
+      "id": "github-actions.runner.macos-14-xlarge",
+      "ecosystem": "github-actions",
+      "purl": "pkg:generic/github-runner/macos-14-xlarge",
+      "vers": "vers:semver/*",
+      "event": "removed",
+      "title": "GitHub Actions runner macos-14-xlarge is retired",
+      "summary": "GitHub's announcement dates the retirement of the macos-14-xlarge hosted runner label to 2026-11-02.",
+      "severity": "high",
+      "deadline": "2026-11-02",
+      "sources": [
+        {
+          "title": "[macOS] macOS 14 Sonoma retirement: GitHub Actions and ADO arm64 on November 2; ADO Intel on November 23",
+          "url": "https://github.com/actions/runner-images/issues/13518",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261202140609/https://github.com/actions/runner-images/issues/13518",
+          "archivedAt": "2026-12-02"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "imported",
+        "importer": "runner-images"
+      },
+      "confidence": "likely",
+      "confidenceNote": "GitHub publishes the date for this exact runner label. Maintainer review is pending.",
+      "x-github-runners": {
+        "labels": [
+          "macos-14-xlarge"
+        ]
+      }
+    },
+    {
+      "id": "github-actions.runner.ubuntu-16-04",
+      "ecosystem": "github-actions",
+      "purl": "pkg:generic/github-runner/ubuntu-16.04",
+      "vers": "vers:semver/*",
+      "event": "removed",
+      "title": "GitHub Actions runner ubuntu-16.04 is retired",
+      "summary": "GitHub's announcement dates the retirement of the ubuntu-16.04 hosted runner label to 2021-09-20.",
+      "severity": "high",
+      "deadline": "2021-09-20",
+      "sources": [
+        {
+          "title": "Ubuntu 16.04 environment will be removed on September 20, 2021",
+          "url": "https://github.com/actions/runner-images/issues/3287",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261114192127/https://github.com/actions/runner-images/issues/3287",
+          "archivedAt": "2026-11-14"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "imported",
+        "importer": "runner-images"
+      },
+      "confidence": "likely",
+      "confidenceNote": "GitHub publishes the date for this exact runner label. Maintainer review is pending.",
+      "x-github-runners": {
+        "labels": [
+          "ubuntu-16.04"
+        ]
+      }
+    },
+    {
+      "id": "github-actions.runner.ubuntu-18-04",
+      "ecosystem": "github-actions",
+      "purl": "pkg:generic/github-runner/ubuntu-18.04",
+      "vers": "vers:semver/*",
+      "event": "removed",
+      "title": "GitHub Actions runner ubuntu-18.04 is retired",
+      "summary": "GitHub's announcement dates the retirement of the ubuntu-18.04 hosted runner label to 2023-04-03.",
+      "severity": "high",
+      "deadline": "2023-04-03",
+      "sources": [
+        {
+          "title": "The Ubuntu 18.04 Actions runner image will begin deprecation on 2022/08/08 and will be fully unsupported by 2023/04/03",
+          "url": "https://github.com/actions/runner-images/issues/6002",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260825094052/https://github.com/actions/runner-images/issues/6002",
+          "archivedAt": "2026-08-25"
+        },
+        {
+          "title": "Runner Images maintainer confirmation of the Ubuntu 18.04 shutdown",
+          "url": "https://github.com/actions/runner-images/issues/6002#issuecomment-1494311734",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "imported",
+        "importer": "runner-images"
+      },
+      "confidence": "likely",
+      "confidenceNote": "The exact GitHub retirement date is supported by the announcement and a dated follow-up.",
+      "x-github-runners": {
+        "labels": [
+          "ubuntu-18.04"
+        ]
+      }
+    },
+    {
+      "id": "github-actions.runner.ubuntu-20-04",
+      "ecosystem": "github-actions",
+      "purl": "pkg:generic/github-runner/ubuntu-20.04",
+      "vers": "vers:semver/*",
+      "event": "removed",
+      "title": "GitHub Actions runner ubuntu-20.04 is retired",
+      "summary": "GitHub's announcement dates the retirement of the ubuntu-20.04 hosted runner label to 2025-04-15.",
+      "severity": "high",
+      "deadline": "2025-04-15",
+      "sources": [
+        {
+          "title": "The Ubuntu 20.04 Actions runner image will begin deprecation on 2025-02-01 and will be fully unsupported by 2025-04-15",
+          "url": "https://github.com/actions/runner-images/issues/11101",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261122024846/https://github.com/actions/runner-images/issues/11101",
+          "archivedAt": "2026-11-22"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "imported",
+        "importer": "runner-images"
+      },
+      "confidence": "likely",
+      "confidenceNote": "GitHub publishes the date for this exact runner label. Maintainer review is pending.",
+      "x-github-runners": {
+        "labels": [
+          "ubuntu-20.04"
+        ]
+      }
+    },
+    {
+      "id": "github-actions.runner.ubuntu-22-04",
+      "ecosystem": "github-actions",
+      "purl": "pkg:generic/github-runner/ubuntu-22.04",
+      "vers": "vers:semver/*",
+      "event": "scheduled-end-of-life",
+      "title": "GitHub Actions runner ubuntu-22.04 is scheduled for removal",
+      "summary": "GitHub's announcement dates the retirement of the ubuntu-22.04 hosted runner label to 2027-04-17.",
+      "severity": "low",
+      "deadline": "2027-04-17",
+      "sources": [
+        {
+          "title": "[Ubuntu] The Ubuntu 22 based runner images will begin deprecation on September 17th and will be fully unsupported by April 17th for GitHub Actions and Azure DevOps",
+          "url": "https://github.com/actions/runner-images/issues/14254",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261122024846/https://github.com/actions/runner-images/issues/14254",
+          "archivedAt": "2026-11-22"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "imported",
+        "importer": "runner-images"
+      },
+      "confidence": "likely",
+      "confidenceNote": "GitHub publishes the date for this exact runner label. Maintainer review is pending.",
+      "x-github-runners": {
+        "labels": [
+          "ubuntu-22.04"
+        ]
+      }
+    },
+    {
+      "id": "github-actions.runner.ubuntu-22-04-arm",
+      "ecosystem": "github-actions",
+      "purl": "pkg:generic/github-runner/ubuntu-22.04-arm",
+      "vers": "vers:semver/*",
+      "event": "scheduled-end-of-life",
+      "title": "GitHub Actions runner ubuntu-22.04-arm is scheduled for removal",
+      "summary": "GitHub's announcement dates the retirement of the ubuntu-22.04-arm hosted runner label to 2027-04-17.",
+      "severity": "low",
+      "deadline": "2027-04-17",
+      "sources": [
+        {
+          "title": "[Ubuntu] The Ubuntu 22 based runner images will begin deprecation on September 17th and will be fully unsupported by April 17th for GitHub Actions and Azure DevOps",
+          "url": "https://github.com/actions/runner-images/issues/14254",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261122024846/https://github.com/actions/runner-images/issues/14254",
+          "archivedAt": "2026-11-22"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "imported",
+        "importer": "runner-images"
+      },
+      "confidence": "likely",
+      "confidenceNote": "GitHub publishes the date for this exact runner label. Maintainer review is pending.",
+      "x-github-runners": {
+        "labels": [
+          "ubuntu-22.04-arm"
+        ]
+      }
+    },
+    {
+      "id": "github-actions.runner.windows-2019",
+      "ecosystem": "github-actions",
+      "purl": "pkg:generic/github-runner/windows-2019",
+      "vers": "vers:semver/*",
+      "event": "removed",
+      "title": "GitHub Actions runner windows-2019 is retired",
+      "summary": "GitHub's announcement dates the retirement of the windows-2019 hosted runner label to 2025-06-30.",
+      "severity": "high",
+      "deadline": "2025-06-30",
+      "sources": [
+        {
+          "title": "The Windows 2019 Actions runner image will begin deprecation on 2025-06-01 and will be fully unsupported by 2025-06-30",
+          "url": "https://github.com/actions/runner-images/issues/12045",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261122024846/https://github.com/actions/runner-images/issues/12045",
+          "archivedAt": "2026-11-22"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "imported",
+        "importer": "runner-images"
+      },
+      "confidence": "likely",
+      "confidenceNote": "GitHub publishes the date for this exact runner label. Maintainer review is pending.",
+      "x-github-runners": {
+        "labels": [
+          "windows-2019"
+        ]
+      }
+    }
+  ],
+  "notes": [
+    "This sample includes archived notices with exact dates. Windows 2016 and the four macOS 15 labels still need a replayable archive.",
+    "Maintainer provenance and committed registry cases are pending."
+  ]
+}

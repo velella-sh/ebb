@@ -64,9 +64,13 @@ export function packRelease(
         const content = compactJson(readFileSync(source));
         writeFileSync(target, content);
         if (content.length < size) options.report?.(`${path}: ${size - content.length} bytes saved`);
-      } else if (path === "dist/src/cli.js") {
-        // Keep source and the regular build readable. Reduce whitespace only in the npm CLI copy.
-        const { code } = transformSync(readFileSync(source, "utf8"), {
+      } else if (/^dist\/src\/.+\.m?js$/u.test(path)) {
+        // Keep the regular build readable. Compact only the staged JavaScript.
+        const content = readFileSync(source, "utf8");
+        // JSR reuses the packed build and needs its declaration references.
+        const typesDirective = content.match(/^\/\* @ts-self-types="[^"]+" \*\//u)?.[0] ?? "";
+        const { code } = transformSync(content, {
+          banner: typesDirective,
           charset: "utf8",
           legalComments: "inline",
           minifyWhitespace: true,

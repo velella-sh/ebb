@@ -1,0 +1,270 @@
+{
+  "importer": "pypi-inactive",
+  "ecosystem": "python",
+  "observedAt": "2026-12-05",
+  "rules": [
+    {
+      "id": "python.package.bleach.deprecated",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/bleach",
+      "vers": "vers:pypi/*",
+      "event": "deprecated",
+      "title": "bleach is deprecated on PyPI",
+      "summary": "PyPI lists bleach 6.4.0 as Development Status :: 7 - Inactive.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "bleach on PyPI",
+          "url": "https://pypi.org/project/bleach/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261116092659id_/https://pypi.org/project/bleach/",
+          "archivedAt": "2026-11-16"
+        },
+        {
+          "title": "bleach latest release metadata",
+          "url": "https://pypi.org/pypi/bleach/json",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260619071054id_/https://pypi.org/pypi/bleach/json",
+          "archivedAt": "2026-06-19"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "imported",
+        "importer": "pypi-inactive"
+      },
+      "confidence": "likely",
+      "x-pypi": {
+        "evidence": {
+          "version": "6.4.0",
+          "uploadedAt": "2026-06-05",
+          "classifier": true
+        },
+        "statusUrl": "https://pypi.org/simple/bleach/"
+      },
+      "x-python": {
+        "kind": "package",
+        "package": "bleach"
+      },
+      "confidenceNote": "PyPI lists the Inactive release classifier without an effective date. The draft awaits review."
+    },
+    {
+      "id": "python.package.click-plugins.deprecated",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/click-plugins",
+      "vers": "vers:pypi/*",
+      "event": "deprecated",
+      "title": "click-plugins is deprecated on PyPI",
+      "summary": "PyPI lists click-plugins 1.1.1.2 as Development Status :: 7 - Inactive.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "click-plugins on PyPI",
+          "url": "https://pypi.org/project/click-plugins/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260720125845id_/https://pypi.org/project/click-plugins/",
+          "archivedAt": "2026-07-20"
+        },
+        {
+          "title": "click-plugins latest release metadata",
+          "url": "https://pypi.org/pypi/click-plugins/json",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260624185745id_/https://pypi.org/pypi/click-plugins/json",
+          "archivedAt": "2026-06-24"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "imported",
+        "importer": "pypi-inactive"
+      },
+      "confidence": "likely",
+      "x-pypi": {
+        "evidence": {
+          "version": "1.1.1.2",
+          "uploadedAt": "2025-06-25",
+          "classifier": true
+        },
+        "statusUrl": "https://pypi.org/simple/click-plugins/"
+      },
+      "x-python": {
+        "kind": "package",
+        "package": "click-plugins"
+      },
+      "confidenceNote": "PyPI lists the Inactive release classifier without an effective date. The draft awaits review."
+    },
+    {
+      "id": "python.package.google-generativeai.deprecated",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/google-generativeai",
+      "vers": "vers:pypi/*",
+      "event": "deprecated",
+      "title": "google-generativeai is deprecated on PyPI",
+      "summary": "PyPI lists google-generativeai 0.8.6 as Development Status :: 7 - Inactive.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "google-generativeai on PyPI",
+          "url": "https://pypi.org/project/google-generativeai/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261029212145id_/https://pypi.org/project/google-generativeai/",
+          "archivedAt": "2026-10-29"
+        },
+        {
+          "title": "google-generativeai latest release metadata",
+          "url": "https://pypi.org/pypi/google-generativeai/json",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260711104818id_/https://pypi.org/pypi/google-generativeai/json",
+          "archivedAt": "2026-07-11"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "imported",
+        "importer": "pypi-inactive"
+      },
+      "confidence": "likely",
+      "x-pypi": {
+        "evidence": {
+          "version": "0.8.6",
+          "uploadedAt": "2025-12-16",
+          "classifier": true
+        },
+        "statusUrl": "https://pypi.org/simple/google-generativeai/"
+      },
+      "x-python": {
+        "kind": "package",
+        "package": "google-generativeai"
+      },
+      "confidenceNote": "PyPI lists the Inactive release classifier without an effective date. The draft awaits review."
+    },
+    {
+      "id": "python.package.hijri-converter.deprecated",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/hijri-converter",
+      "vers": "vers:pypi/*",
+      "event": "deprecated",
+      "title": "hijri-converter is deprecated on PyPI",
+      "summary": "[DEPRECATED] Use 'hijridate' package instead",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "hijri-converter on PyPI",
+          "url": "https://pypi.org/project/hijri-converter/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260616160336id_/https://pypi.org/project/hijri-converter/",
+          "archivedAt": "2026-06-16"
+        },
+        {
+          "title": "hijri-converter latest release metadata",
+          "url": "https://pypi.org/pypi/hijri-converter/json",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260629045753id_/https://pypi.org/pypi/hijri-converter/json",
+          "archivedAt": "2026-06-29"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "imported",
+        "importer": "pypi-inactive"
+      },
+      "confidence": "likely",
+      "x-pypi": {
+        "evidence": {
+          "version": "2.3.2.post1",
+          "uploadedAt": "2025-07-27",
+          "classifier": true,
+          "notice": "[DEPRECATED] Use 'hijridate' package instead"
+        },
+        "statusUrl": "https://pypi.org/simple/hijri-converter/"
+      },
+      "x-python": {
+        "kind": "package",
+        "package": "hijri-converter"
+      },
+      "confidenceNote": "PyPI lists the Inactive release classifier without an effective date. The draft awaits review.",
+      "replacements": [
+        {
+          "purl": "pkg:pypi/hijridate",
+          "name": "hijridate",
+          "kind": "successor"
+        }
+      ]
+    },
+    {
+      "id": "python.package.jsonfield.deprecated",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/jsonfield",
+      "vers": "vers:pypi/*",
+      "event": "deprecated",
+      "title": "jsonfield is deprecated on PyPI",
+      "summary": "PyPI lists jsonfield 3.2.0 as Development Status :: 7 - Inactive.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "jsonfield on PyPI",
+          "url": "https://pypi.org/project/jsonfield/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260719185618id_/https://pypi.org/project/jsonfield/",
+          "archivedAt": "2026-07-19"
+        },
+        {
+          "title": "jsonfield latest release metadata",
+          "url": "https://pypi.org/pypi/jsonfield/json",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260625115500id_/https://pypi.org/pypi/jsonfield/json",
+          "archivedAt": "2026-06-25"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "imported",
+        "importer": "pypi-inactive"
+      },
+      "confidence": "likely",
+      "x-pypi": {
+        "evidence": {
+          "version": "3.2.0",
+          "uploadedAt": "2025-07-04",
+          "classifier": true
+        },
+        "statusUrl": "https://pypi.org/simple/jsonfield/"
+      },
+      "x-python": {
+        "kind": "package",
+        "package": "jsonfield"
+      },
+      "confidenceNote": "PyPI lists the Inactive release classifier without an effective date. The draft awaits review."
+    }
+  ],
+  "notes": [
+    "Skipped braintrust-langchain: PyPI Simple reported \"archived\"; use its project status first.",
+    "Skipped typed-ast: PyPI Simple reported \"archived\"; use its project status first.",
+    "Each attached project page and JSON capture reproduces the Inactive classifier. The upload day is recorded as evidence without a deadline."
+  ]
+}

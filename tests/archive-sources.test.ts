@@ -96,3 +96,42 @@ test("backfill rewrites only the archive fields and only after the index returns
     await rm(root, { recursive: true, force: true });
   }
 });
+
+test("backfills archive references on a pending draft without touching a registry", async () => {
+  const directory = await mkdtemp(join(tmpdir(), "ebb-archive-draft-"));
+  try {
+    const draftFile = "drafts.json";
+    const path = join(directory, draftFile);
+    const pending = { ...rule, provenance: { ...rule.provenance, reviewer: "pending-review" } };
+    const draft = {
+      importer: "php-2",
+      ecosystem: "npm",
+      observedAt: source.accessedAt,
+      rules: [pending],
+      notes: ["Keep this note."],
+    };
+    await writeFile(path, JSON.stringify(draft));
+    const result = await backfillArchiveUrls({
+      root: directory,
+      draftFile,
+      submit: true,
+      verify: async (url, day, previous, submit) => {
+        assert.equal(url, source.url);
+        assert.equal(day, source.accessedAt);
+        assert.equal(previous, undefined);
+        assert.equal(submit, true);
+        return { kind: "nearest", daysAway: 37, timestamp: "20261001130522", ...capture };
+      },
+    });
+    assert.equal(result.updatedRegistries, 1);
+    assert.equal(result.updatedLockEntries, 0);
+    assert.deepEqual(JSON.parse(await readFile(path, "utf8")), {
+      ...draft,
+      rules: [{ ...pending, sources: [{ ...source, ...capture }] }],
+    });
+    await writeFile(path, JSON.stringify({ ...draft, rules: [rule] }));
+    await assert.rejects(backfillArchiveUrls({ root: directory, draftFile }), /Expected an unreviewed importer draft/);
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+});

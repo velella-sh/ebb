@@ -1,0 +1,1406 @@
+[
+  {
+    "line": "7.4",
+    "committedAt": "2022-11-26",
+    "snapshot": {
+      "commit": "bbe1bb203650f5386cdeb78c0adbf403e1b90a15",
+      "observedAt": "2026-12-05",
+      "files": [
+        {
+          "name": "php",
+          "blob": "b53dff12d74d3efdbb02855269ca1f2fda0d7bdf",
+          "tags": [
+            {
+              "tag": "7.4",
+              "version": "7.4.33"
+            },
+            {
+              "tag": "7.4-alpine",
+              "version": "7.4.33"
+            },
+            {
+              "tag": "7.4-alpine3.15",
+              "version": "7.4.33"
+            },
+            {
+              "tag": "7.4-alpine3.16",
+              "version": "7.4.33"
+            },
+            {
+              "tag": "7.4-apache",
+              "version": "7.4.33"
+            },
+            {
+              "tag": "7.4-apache-bullseye",
+              "version": "7.4.33"
+            },
+            {
+              "tag": "7.4-apache-buster",
+              "version": "7.4.33"
+            },
+            {
+              "tag": "7.4-bullseye",
+              "version": "7.4.33"
+            },
+            {
+              "tag": "7.4-buster",
+              "version": "7.4.33"
+            },
+            {
+              "tag": "7.4-cli",
+              "version": "7.4.33"
+            },
+            {
+              "tag": "7.4-cli-alpine",
+              "version": "7.4.33"
+            },
+            {
+              "tag": "7.4-cli-alpine3.15",
+              "version": "7.4.33"
+            },
+            {
+              "tag": "7.4-cli-alpine3.16",
+              "version": "7.4.33"
+            },
+            {
+              "tag": "7.4-cli-bullseye",
+              "version": "7.4.33"
+            },
+            {
+              "tag": "7.4-cli-buster",
+              "version": "7.4.33"
+            },
+            {
+              "tag": "7.4-fpm",
+              "version": "7.4.33"
+            },
+            {
+              "tag": "7.4-fpm-alpine",
+              "version": "7.4.33"
+            },
+            {
+              "tag": "7.4-fpm-alpine3.15",
+              "version": "7.4.33"
+            },
+            {
+              "tag": "7.4-fpm-alpine3.16",
+              "version": "7.4.33"
+            },
+            {
+              "tag": "7.4-fpm-bullseye",
+              "version": "7.4.33"
+            },
+            {
+              "tag": "7.4-fpm-buster",
+              "version": "7.4.33"
+            },
+            {
+              "tag": "7.4-zts",
+              "version": "7.4.33"
+            },
+            {
+              "tag": "7.4-zts-alpine",
+              "version": "7.4.33"
+            },
+            {
+              "tag": "7.4-zts-alpine3.15",
+              "version": "7.4.33"
+            },
+            {
+              "tag": "7.4-zts-alpine3.16",
+              "version": "7.4.33"
+            },
+            {
+              "tag": "7.4-zts-bullseye",
+              "version": "7.4.33"
+            },
+            {
+              "tag": "7.4-zts-buster",
+              "version": "7.4.33"
+            },
+            {
+              "tag": "7.4.33",
+              "version": "7.4.33"
+            },
+            {
+              "tag": "7.4.33-alpine",
+              "version": "7.4.33"
+            },
+            {
+              "tag": "7.4.33-alpine3.15",
+              "version": "7.4.33"
+            },
+            {
+              "tag": "7.4.33-alpine3.16",
+              "version": "7.4.33"
+            },
+            {
+              "tag": "7.4.33-apache",
+              "version": "7.4.33"
+            },
+            {
+              "tag": "7.4.33-apache-bullseye",
+              "version": "7.4.33"
+            },
+            {
+              "tag": "7.4.33-apache-buster",
+              "version": "7.4.33"
+            },
+            {
+              "tag": "7.4.33-bullseye",
+              "version": "7.4.33"
+            },
+            {
+              "tag": "7.4.33-buster",
+              "version": "7.4.33"
+            },
+            {
+              "tag": "7.4.33-cli",
+              "version": "7.4.33"
+            },
+            {
+              "tag": "7.4.33-cli-alpine",
+              "version": "7.4.33"
+            },
+            {
+              "tag": "7.4.33-cli-alpine3.15",
+              "version": "7.4.33"
+            },
+            {
+              "tag": "7.4.33-cli-alpine3.16",
+              "version": "7.4.33"
+            },
+            {
+              "tag": "7.4.33-cli-bullseye",
+              "version": "7.4.33"
+            },
+            {
+              "tag": "7.4.33-cli-buster",
+              "version": "7.4.33"
+            },
+            {
+              "tag": "7.4.33-fpm",
+              "version": "7.4.33"
+            },
+            {
+              "tag": "7.4.33-fpm-alpine",
+              "version": "7.4.33"
+            },
+            {
+              "tag": "7.4.33-fpm-alpine3.15",
+              "version": "7.4.33"
+            },
+            {
+              "tag": "7.4.33-fpm-alpine3.16",
+              "version": "7.4.33"
+            },
+            {
+              "tag": "7.4.33-fpm-bullseye",
+              "version": "7.4.33"
+            },
+            {
+              "tag": "7.4.33-fpm-buster",
+              "version": "7.4.33"
+            },
+            {
+              "tag": "7.4.33-zts",
+              "version": "7.4.33"
+            },
+            {
+              "tag": "7.4.33-zts-alpine",
+              "version": "7.4.33"
+            },
+            {
+              "tag": "7.4.33-zts-alpine3.15",
+              "version": "7.4.33"
+            },
+            {
+              "tag": "7.4.33-zts-alpine3.16",
+              "version": "7.4.33"
+            },
+            {
+              "tag": "7.4.33-zts-bullseye",
+              "version": "7.4.33"
+            },
+            {
+              "tag": "7.4.33-zts-buster",
+              "version": "7.4.33"
+            }
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "vendorArchive": {
+      "url": "https://www.php.net/eol.php",
+      "archiveUrl": "https://web.archive.org/web/20261203151315/https://www.php.net/eol.php",
+      "archivedAt": "2026-12-03"
+    }
+  },
+  {
+    "line": "8.0",
+    "committedAt": "2023-11-27",
+    "snapshot": {
+      "commit": "fcd3fe4e6fb7448031c2de6582d5966a1003b54e",
+      "observedAt": "2026-12-05",
+      "files": [
+        {
+          "name": "php",
+          "blob": "5bb51c541c85bc73458850ad64c0a3ada2b21b17",
+          "tags": [
+            {
+              "tag": "8.0",
+              "version": "8.0.30"
+            },
+            {
+              "tag": "8.0-alpine",
+              "version": "8.0.30"
+            },
+            {
+              "tag": "8.0-alpine3.16",
+              "version": "8.0.30"
+            },
+            {
+              "tag": "8.0-apache",
+              "version": "8.0.30"
+            },
+            {
+              "tag": "8.0-apache-bullseye",
+              "version": "8.0.30"
+            },
+            {
+              "tag": "8.0-apache-buster",
+              "version": "8.0.30"
+            },
+            {
+              "tag": "8.0-bullseye",
+              "version": "8.0.30"
+            },
+            {
+              "tag": "8.0-buster",
+              "version": "8.0.30"
+            },
+            {
+              "tag": "8.0-cli",
+              "version": "8.0.30"
+            },
+            {
+              "tag": "8.0-cli-alpine",
+              "version": "8.0.30"
+            },
+            {
+              "tag": "8.0-cli-alpine3.16",
+              "version": "8.0.30"
+            },
+            {
+              "tag": "8.0-cli-bullseye",
+              "version": "8.0.30"
+            },
+            {
+              "tag": "8.0-cli-buster",
+              "version": "8.0.30"
+            },
+            {
+              "tag": "8.0-fpm",
+              "version": "8.0.30"
+            },
+            {
+              "tag": "8.0-fpm-alpine",
+              "version": "8.0.30"
+            },
+            {
+              "tag": "8.0-fpm-alpine3.16",
+              "version": "8.0.30"
+            },
+            {
+              "tag": "8.0-fpm-bullseye",
+              "version": "8.0.30"
+            },
+            {
+              "tag": "8.0-fpm-buster",
+              "version": "8.0.30"
+            },
+            {
+              "tag": "8.0-zts",
+              "version": "8.0.30"
+            },
+            {
+              "tag": "8.0-zts-alpine",
+              "version": "8.0.30"
+            },
+            {
+              "tag": "8.0-zts-alpine3.16",
+              "version": "8.0.30"
+            },
+            {
+              "tag": "8.0-zts-bullseye",
+              "version": "8.0.30"
+            },
+            {
+              "tag": "8.0-zts-buster",
+              "version": "8.0.30"
+            },
+            {
+              "tag": "8.0.30",
+              "version": "8.0.30"
+            },
+            {
+              "tag": "8.0.30-alpine",
+              "version": "8.0.30"
+            },
+            {
+              "tag": "8.0.30-alpine3.16",
+              "version": "8.0.30"
+            },
+            {
+              "tag": "8.0.30-apache",
+              "version": "8.0.30"
+            },
+            {
+              "tag": "8.0.30-apache-bullseye",
+              "version": "8.0.30"
+            },
+            {
+              "tag": "8.0.30-apache-buster",
+              "version": "8.0.30"
+            },
+            {
+              "tag": "8.0.30-bullseye",
+              "version": "8.0.30"
+            },
+            {
+              "tag": "8.0.30-buster",
+              "version": "8.0.30"
+            },
+            {
+              "tag": "8.0.30-cli",
+              "version": "8.0.30"
+            },
+            {
+              "tag": "8.0.30-cli-alpine",
+              "version": "8.0.30"
+            },
+            {
+              "tag": "8.0.30-cli-alpine3.16",
+              "version": "8.0.30"
+            },
+            {
+              "tag": "8.0.30-cli-bullseye",
+              "version": "8.0.30"
+            },
+            {
+              "tag": "8.0.30-cli-buster",
+              "version": "8.0.30"
+            },
+            {
+              "tag": "8.0.30-fpm",
+              "version": "8.0.30"
+            },
+            {
+              "tag": "8.0.30-fpm-alpine",
+              "version": "8.0.30"
+            },
+            {
+              "tag": "8.0.30-fpm-alpine3.16",
+              "version": "8.0.30"
+            },
+            {
+              "tag": "8.0.30-fpm-bullseye",
+              "version": "8.0.30"
+            },
+            {
+              "tag": "8.0.30-fpm-buster",
+              "version": "8.0.30"
+            },
+            {
+              "tag": "8.0.30-zts",
+              "version": "8.0.30"
+            },
+            {
+              "tag": "8.0.30-zts-alpine",
+              "version": "8.0.30"
+            },
+            {
+              "tag": "8.0.30-zts-alpine3.16",
+              "version": "8.0.30"
+            },
+            {
+              "tag": "8.0.30-zts-bullseye",
+              "version": "8.0.30"
+            },
+            {
+              "tag": "8.0.30-zts-buster",
+              "version": "8.0.30"
+            }
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "vendorArchive": {
+      "url": "https://www.php.net/eol.php",
+      "archiveUrl": "https://web.archive.org/web/20261203151315/https://www.php.net/eol.php",
+      "archivedAt": "2026-12-03"
+    }
+  },
+  {
+    "line": "8.1",
+    "committedAt": "2025-12-19",
+    "snapshot": {
+      "commit": "f9e6cd79fab8a5c8902dd675b80968c711138f77",
+      "observedAt": "2026-12-05",
+      "files": [
+        {
+          "name": "php",
+          "blob": "9f31e2ceddeb3e1eea33c5fc71f8264785798265",
+          "tags": [
+            {
+              "tag": "8.1",
+              "version": "8.1.34"
+            },
+            {
+              "tag": "8.1-alpine",
+              "version": "8.1.34"
+            },
+            {
+              "tag": "8.1-alpine3.21",
+              "version": "8.1.34"
+            },
+            {
+              "tag": "8.1-alpine3.22",
+              "version": "8.1.34"
+            },
+            {
+              "tag": "8.1-apache",
+              "version": "8.1.34"
+            },
+            {
+              "tag": "8.1-apache-bookworm",
+              "version": "8.1.34"
+            },
+            {
+              "tag": "8.1-apache-trixie",
+              "version": "8.1.34"
+            },
+            {
+              "tag": "8.1-bookworm",
+              "version": "8.1.34"
+            },
+            {
+              "tag": "8.1-cli",
+              "version": "8.1.34"
+            },
+            {
+              "tag": "8.1-cli-alpine",
+              "version": "8.1.34"
+            },
+            {
+              "tag": "8.1-cli-alpine3.21",
+              "version": "8.1.34"
+            },
+            {
+              "tag": "8.1-cli-alpine3.22",
+              "version": "8.1.34"
+            },
+            {
+              "tag": "8.1-cli-bookworm",
+              "version": "8.1.34"
+            },
+            {
+              "tag": "8.1-cli-trixie",
+              "version": "8.1.34"
+            },
+            {
+              "tag": "8.1-fpm",
+              "version": "8.1.34"
+            },
+            {
+              "tag": "8.1-fpm-alpine",
+              "version": "8.1.34"
+            },
+            {
+              "tag": "8.1-fpm-alpine3.21",
+              "version": "8.1.34"
+            },
+            {
+              "tag": "8.1-fpm-alpine3.22",
+              "version": "8.1.34"
+            },
+            {
+              "tag": "8.1-fpm-bookworm",
+              "version": "8.1.34"
+            },
+            {
+              "tag": "8.1-fpm-trixie",
+              "version": "8.1.34"
+            },
+            {
+              "tag": "8.1-trixie",
+              "version": "8.1.34"
+            },
+            {
+              "tag": "8.1-zts",
+              "version": "8.1.34"
+            },
+            {
+              "tag": "8.1-zts-alpine",
+              "version": "8.1.34"
+            },
+            {
+              "tag": "8.1-zts-alpine3.21",
+              "version": "8.1.34"
+            },
+            {
+              "tag": "8.1-zts-alpine3.22",
+              "version": "8.1.34"
+            },
+            {
+              "tag": "8.1-zts-bookworm",
+              "version": "8.1.34"
+            },
+            {
+              "tag": "8.1-zts-trixie",
+              "version": "8.1.34"
+            },
+            {
+              "tag": "8.1.34",
+              "version": "8.1.34"
+            },
+            {
+              "tag": "8.1.34-alpine",
+              "version": "8.1.34"
+            },
+            {
+              "tag": "8.1.34-alpine3.21",
+              "version": "8.1.34"
+            },
+            {
+              "tag": "8.1.34-alpine3.22",
+              "version": "8.1.34"
+            },
+            {
+              "tag": "8.1.34-apache",
+              "version": "8.1.34"
+            },
+            {
+              "tag": "8.1.34-apache-bookworm",
+              "version": "8.1.34"
+            },
+            {
+              "tag": "8.1.34-apache-trixie",
+              "version": "8.1.34"
+            },
+            {
+              "tag": "8.1.34-bookworm",
+              "version": "8.1.34"
+            },
+            {
+              "tag": "8.1.34-cli",
+              "version": "8.1.34"
+            },
+            {
+              "tag": "8.1.34-cli-alpine",
+              "version": "8.1.34"
+            },
+            {
+              "tag": "8.1.34-cli-alpine3.21",
+              "version": "8.1.34"
+            },
+            {
+              "tag": "8.1.34-cli-alpine3.22",
+              "version": "8.1.34"
+            },
+            {
+              "tag": "8.1.34-cli-bookworm",
+              "version": "8.1.34"
+            },
+            {
+              "tag": "8.1.34-cli-trixie",
+              "version": "8.1.34"
+            },
+            {
+              "tag": "8.1.34-fpm",
+              "version": "8.1.34"
+            },
+            {
+              "tag": "8.1.34-fpm-alpine",
+              "version": "8.1.34"
+            },
+            {
+              "tag": "8.1.34-fpm-alpine3.21",
+              "version": "8.1.34"
+            },
+            {
+              "tag": "8.1.34-fpm-alpine3.22",
+              "version": "8.1.34"
+            },
+            {
+              "tag": "8.1.34-fpm-bookworm",
+              "version": "8.1.34"
+            },
+            {
+              "tag": "8.1.34-fpm-trixie",
+              "version": "8.1.34"
+            },
+            {
+              "tag": "8.1.34-trixie",
+              "version": "8.1.34"
+            },
+            {
+              "tag": "8.1.34-zts",
+              "version": "8.1.34"
+            },
+            {
+              "tag": "8.1.34-zts-alpine",
+              "version": "8.1.34"
+            },
+            {
+              "tag": "8.1.34-zts-alpine3.21",
+              "version": "8.1.34"
+            },
+            {
+              "tag": "8.1.34-zts-alpine3.22",
+              "version": "8.1.34"
+            },
+            {
+              "tag": "8.1.34-zts-bookworm",
+              "version": "8.1.34"
+            },
+            {
+              "tag": "8.1.34-zts-trixie",
+              "version": "8.1.34"
+            }
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "vendorArchive": {
+      "url": "https://www.php.net/eol.php",
+      "archiveUrl": "https://web.archive.org/web/20261203151315/https://www.php.net/eol.php",
+      "archivedAt": "2026-12-03"
+    }
+  },
+  {
+    "line": "8.5",
+    "committedAt": "2024-03-25",
+    "snapshot": {
+      "commit": "538db143c18ccf293eeb7186eedd0a090b76ad94",
+      "observedAt": "2026-12-05",
+      "files": [
+        {
+          "name": "tomcat",
+          "blob": "9f98f1464744b8bdc0bcc60f6e4f5e62fed104f2",
+          "tags": [
+            {
+              "tag": "8.5",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5-jdk11",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5-jdk11-corretto",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5-jdk11-corretto-al2",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5-jdk11-temurin",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5-jdk11-temurin-focal",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5-jdk11-temurin-jammy",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5-jdk17",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5-jdk17-corretto",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5-jdk17-corretto-al2",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5-jdk17-temurin",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5-jdk17-temurin-focal",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5-jdk17-temurin-jammy",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5-jdk21",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5-jdk21-corretto",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5-jdk21-corretto-al2",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5-jdk21-temurin",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5-jdk21-temurin-jammy",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5-jdk8",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5-jdk8-corretto",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5-jdk8-corretto-al2",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5-jdk8-temurin",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5-jdk8-temurin-focal",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5-jdk8-temurin-jammy",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5-jre11",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5-jre11-temurin",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5-jre11-temurin-focal",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5-jre11-temurin-jammy",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5-jre17",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5-jre17-temurin",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5-jre17-temurin-focal",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5-jre17-temurin-jammy",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5-jre21",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5-jre21-temurin",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5-jre21-temurin-jammy",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5-jre8",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5-jre8-temurin",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5-jre8-temurin-focal",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5-jre8-temurin-jammy",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5.100",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5.100-jdk11",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5.100-jdk11-corretto",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5.100-jdk11-corretto-al2",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5.100-jdk11-temurin",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5.100-jdk11-temurin-focal",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5.100-jdk11-temurin-jammy",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5.100-jdk17",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5.100-jdk17-corretto",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5.100-jdk17-corretto-al2",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5.100-jdk17-temurin",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5.100-jdk17-temurin-focal",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5.100-jdk17-temurin-jammy",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5.100-jdk21",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5.100-jdk21-corretto",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5.100-jdk21-corretto-al2",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5.100-jdk21-temurin",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5.100-jdk21-temurin-jammy",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5.100-jdk8",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5.100-jdk8-corretto",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5.100-jdk8-corretto-al2",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5.100-jdk8-temurin",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5.100-jdk8-temurin-focal",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5.100-jdk8-temurin-jammy",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5.100-jre11",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5.100-jre11-temurin",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5.100-jre11-temurin-focal",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5.100-jre11-temurin-jammy",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5.100-jre17",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5.100-jre17-temurin",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5.100-jre17-temurin-focal",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5.100-jre17-temurin-jammy",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5.100-jre21",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5.100-jre21-temurin",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5.100-jre21-temurin-jammy",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5.100-jre8",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5.100-jre8-temurin",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5.100-jre8-temurin-focal",
+              "version": "8.5.100"
+            },
+            {
+              "tag": "8.5.100-jre8-temurin-jammy",
+              "version": "8.5.100"
+            }
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "vendorArchive": {
+      "url": "https://tomcat.apache.org/tomcat-85-eol.html",
+      "archiveUrl": "https://web.archive.org/web/20261005152316/https://tomcat.apache.org/tomcat-85-eol.html",
+      "archivedAt": "2026-10-05"
+    }
+  },
+  {
+    "line": "10.0",
+    "committedAt": "2022-10-11",
+    "snapshot": {
+      "commit": "788b05e25a7cc6e592ccf4307507c50846e967d1",
+      "observedAt": "2026-12-05",
+      "files": [
+        {
+          "name": "tomcat",
+          "blob": "5c3d4f0424a71d9d25d7ef6aa219592023fceebf",
+          "tags": [
+            {
+              "tag": "10.0",
+              "version": "10.0.27"
+            },
+            {
+              "tag": "10.0-jdk11",
+              "version": "10.0.27"
+            },
+            {
+              "tag": "10.0-jdk11-corretto",
+              "version": "10.0.27"
+            },
+            {
+              "tag": "10.0-jdk11-corretto-al2",
+              "version": "10.0.27"
+            },
+            {
+              "tag": "10.0-jdk11-temurin",
+              "version": "10.0.27"
+            },
+            {
+              "tag": "10.0-jdk11-temurin-focal",
+              "version": "10.0.27"
+            },
+            {
+              "tag": "10.0-jdk11-temurin-jammy",
+              "version": "10.0.27"
+            },
+            {
+              "tag": "10.0-jdk17",
+              "version": "10.0.27"
+            },
+            {
+              "tag": "10.0-jdk17-corretto",
+              "version": "10.0.27"
+            },
+            {
+              "tag": "10.0-jdk17-corretto-al2",
+              "version": "10.0.27"
+            },
+            {
+              "tag": "10.0-jdk17-temurin",
+              "version": "10.0.27"
+            },
+            {
+              "tag": "10.0-jdk17-temurin-focal",
+              "version": "10.0.27"
+            },
+            {
+              "tag": "10.0-jdk17-temurin-jammy",
+              "version": "10.0.27"
+            },
+            {
+              "tag": "10.0-jdk8",
+              "version": "10.0.27"
+            },
+            {
+              "tag": "10.0-jdk8-corretto",
+              "version": "10.0.27"
+            },
+            {
+              "tag": "10.0-jdk8-corretto-al2",
+              "version": "10.0.27"
+            },
+            {
+              "tag": "10.0-jdk8-temurin",
+              "version": "10.0.27"
+            },
+            {
+              "tag": "10.0-jdk8-temurin-focal",
+              "version": "10.0.27"
+            },
+            {
+              "tag": "10.0-jdk8-temurin-jammy",
+              "version": "10.0.27"
+            },
+            {
+              "tag": "10.0-jre11",
+              "version": "10.0.27"
+            },
+            {
+              "tag": "10.0-jre11-temurin",
+              "version": "10.0.27"
+            },
+            {
+              "tag": "10.0-jre11-temurin-focal",
+              "version": "10.0.27"
+            },
+            {
+              "tag": "10.0-jre11-temurin-jammy",
+              "version": "10.0.27"
+            },
+            {
+              "tag": "10.0-jre17",
+              "version": "10.0.27"
+            },
+            {
+              "tag": "10.0-jre17-temurin",
+              "version": "10.0.27"
+            },
+            {
+              "tag": "10.0-jre17-temurin-focal",
+              "version": "10.0.27"
+            },
+            {
+              "tag": "10.0-jre17-temurin-jammy",
+              "version": "10.0.27"
+            },
+            {
+              "tag": "10.0-jre8",
+              "version": "10.0.27"
+            },
+            {
+              "tag": "10.0-jre8-temurin",
+              "version": "10.0.27"
+            },
+            {
+              "tag": "10.0-jre8-temurin-focal",
+              "version": "10.0.27"
+            },
+            {
+              "tag": "10.0-jre8-temurin-jammy",
+              "version": "10.0.27"
+            },
+            {
+              "tag": "10.0.27",
+              "version": "10.0.27"
+            },
+            {
+              "tag": "10.0.27-jdk11",
+              "version": "10.0.27"
+            },
+            {
+              "tag": "10.0.27-jdk11-corretto",
+              "version": "10.0.27"
+            },
+            {
+              "tag": "10.0.27-jdk11-corretto-al2",
+              "version": "10.0.27"
+            },
+            {
+              "tag": "10.0.27-jdk11-temurin",
+              "version": "10.0.27"
+            },
+            {
+              "tag": "10.0.27-jdk11-temurin-focal",
+              "version": "10.0.27"
+            },
+            {
+              "tag": "10.0.27-jdk11-temurin-jammy",
+              "version": "10.0.27"
+            },
+            {
+              "tag": "10.0.27-jdk17",
+              "version": "10.0.27"
+            },
+            {
+              "tag": "10.0.27-jdk17-corretto",
+              "version": "10.0.27"
+            },
+            {
+              "tag": "10.0.27-jdk17-corretto-al2",
+              "version": "10.0.27"
+            },
+            {
+              "tag": "10.0.27-jdk17-temurin",
+              "version": "10.0.27"
+            },
+            {
+              "tag": "10.0.27-jdk17-temurin-focal",
+              "version": "10.0.27"
+            },
+            {
+              "tag": "10.0.27-jdk17-temurin-jammy",
+              "version": "10.0.27"
+            },
+            {
+              "tag": "10.0.27-jdk8",
+              "version": "10.0.27"
+            },
+            {
+              "tag": "10.0.27-jdk8-corretto",
+              "version": "10.0.27"
+            },
+            {
+              "tag": "10.0.27-jdk8-corretto-al2",
+              "version": "10.0.27"
+            },
+            {
+              "tag": "10.0.27-jdk8-temurin",
+              "version": "10.0.27"
+            },
+            {
+              "tag": "10.0.27-jdk8-temurin-focal",
+              "version": "10.0.27"
+            },
+            {
+              "tag": "10.0.27-jdk8-temurin-jammy",
+              "version": "10.0.27"
+            },
+            {
+              "tag": "10.0.27-jre11",
+              "version": "10.0.27"
+            },
+            {
+              "tag": "10.0.27-jre11-temurin",
+              "version": "10.0.27"
+            },
+            {
+              "tag": "10.0.27-jre11-temurin-focal",
+              "version": "10.0.27"
+            },
+            {
+              "tag": "10.0.27-jre11-temurin-jammy",
+              "version": "10.0.27"
+            },
+            {
+              "tag": "10.0.27-jre17",
+              "version": "10.0.27"
+            },
+            {
+              "tag": "10.0.27-jre17-temurin",
+              "version": "10.0.27"
+            },
+            {
+              "tag": "10.0.27-jre17-temurin-focal",
+              "version": "10.0.27"
+            },
+            {
+              "tag": "10.0.27-jre17-temurin-jammy",
+              "version": "10.0.27"
+            },
+            {
+              "tag": "10.0.27-jre8",
+              "version": "10.0.27"
+            },
+            {
+              "tag": "10.0.27-jre8-temurin",
+              "version": "10.0.27"
+            },
+            {
+              "tag": "10.0.27-jre8-temurin-focal",
+              "version": "10.0.27"
+            },
+            {
+              "tag": "10.0.27-jre8-temurin-jammy",
+              "version": "10.0.27"
+            }
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "vendorArchive": {
+      "url": "https://tomcat.apache.org/tomcat-10.0-eol.html",
+      "archiveUrl": "https://web.archive.org/web/20250513162845/https://tomcat.apache.org/tomcat-10.0-eol.html",
+      "archivedAt": "2025-05-13"
+    }
+  },
+  {
+    "line": "1.21",
+    "committedAt": "2024-01-09",
+    "snapshot": {
+      "commit": "7002e0d6e2918e0cdcda6a718ff69a5471619db7",
+      "observedAt": "2026-12-05",
+      "files": [
+        {
+          "name": "golang",
+          "blob": "84febfb7ac833c502e0a31c1cc076a7b060f25c4",
+          "tags": [
+            {
+              "tag": "1.21",
+              "version": "1.21.6"
+            },
+            {
+              "tag": "1.21-alpine",
+              "version": "1.21.6"
+            },
+            {
+              "tag": "1.21-alpine3.18",
+              "version": "1.21.6"
+            },
+            {
+              "tag": "1.21-alpine3.19",
+              "version": "1.21.6"
+            },
+            {
+              "tag": "1.21-bookworm",
+              "version": "1.21.6"
+            },
+            {
+              "tag": "1.21-bullseye",
+              "version": "1.21.6"
+            },
+            {
+              "tag": "1.21-nanoserver",
+              "version": "1.21.6"
+            },
+            {
+              "tag": "1.21-nanoserver-1809",
+              "version": "1.21.6"
+            },
+            {
+              "tag": "1.21-nanoserver-ltsc2022",
+              "version": "1.21.6"
+            },
+            {
+              "tag": "1.21-windowsservercore",
+              "version": "1.21.6"
+            },
+            {
+              "tag": "1.21-windowsservercore-1809",
+              "version": "1.21.6"
+            },
+            {
+              "tag": "1.21-windowsservercore-ltsc2022",
+              "version": "1.21.6"
+            },
+            {
+              "tag": "1.21.6",
+              "version": "1.21.6"
+            },
+            {
+              "tag": "1.21.6-alpine",
+              "version": "1.21.6"
+            },
+            {
+              "tag": "1.21.6-alpine3.18",
+              "version": "1.21.6"
+            },
+            {
+              "tag": "1.21.6-alpine3.19",
+              "version": "1.21.6"
+            },
+            {
+              "tag": "1.21.6-bookworm",
+              "version": "1.21.6"
+            },
+            {
+              "tag": "1.21.6-bullseye",
+              "version": "1.21.6"
+            },
+            {
+              "tag": "1.21.6-nanoserver",
+              "version": "1.21.6"
+            },
+            {
+              "tag": "1.21.6-nanoserver-1809",
+              "version": "1.21.6"
+            },
+            {
+              "tag": "1.21.6-nanoserver-ltsc2022",
+              "version": "1.21.6"
+            },
+            {
+              "tag": "1.21.6-windowsservercore",
+              "version": "1.21.6"
+            },
+            {
+              "tag": "1.21.6-windowsservercore-1809",
+              "version": "1.21.6"
+            },
+            {
+              "tag": "1.21.6-windowsservercore-ltsc2022",
+              "version": "1.21.6"
+            }
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "vendorArchive": {
+      "url": "https://go.dev/doc/devel/release",
+      "archiveUrl": "https://web.archive.org/web/20261130162406/https://go.dev/doc/devel/release",
+      "archivedAt": "2026-11-30"
+    }
+  }
+]

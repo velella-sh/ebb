@@ -628,6 +628,19 @@
       ]
     }
   ],
+  "https://developer.apple.com/news/?id=9s0rgdy9": [
+    {
+      "kind": "text-near",
+      "pattern": "Beginning ([A-Za-z]+ \\d{1,2}, \\d{4}), apps uploaded to App Store Connect must be built with {line} or later",
+      "targets": [
+        {
+          "ruleId": "swift.xcode.app-store-15-through-25",
+          "line": "Xcode 16",
+          "releaseLine": "15"
+        }
+      ]
+    }
+  ],
   "https://developer.apple.com/news/upcoming-requirements/?id=04282026a": [
     {
       "kind": "text-near",
@@ -645,7 +658,8 @@
       "targets": [
         {
           "ruleId": "swift.xcode.app-store-15-through-25",
-          "line": "SDK minimum requirements"
+          "line": "SDK minimum requirements",
+          "releaseLine": "16"
         }
       ]
     }
@@ -2091,6 +2105,21 @@
         {
           "ruleId": "shell.powershell.end-of-life-7.5",
           "line": "PowerShell 7.5"
+        },
+        {
+          "ruleId": "shell.powershell.end-of-life-6",
+          "line": "PowerShell 6.0",
+          "releaseLine": "6.0"
+        },
+        {
+          "ruleId": "shell.powershell.end-of-life-6",
+          "line": "PowerShell 6.1",
+          "releaseLine": "6.1"
+        },
+        {
+          "ruleId": "shell.powershell.end-of-life-6",
+          "line": "PowerShell 6.2",
+          "releaseLine": "6.2"
         }
       ]
     }
