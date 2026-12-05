@@ -47,4 +47,4 @@ Existing supported bundle formats and signer identities remain accepted. Older b
 
 ## Decision
 
-Proposed in the pull request for [#1481](https://github.com/velella-sh/ebb/issues/1481). Owner approval is pending.
+The repository owner approved this proposal in the coordinating conversation on 2026-12-05 UTC. The [implementation pull request](https://github.com/velella-sh/ebb/pull/1635) records that decision for [#1481](https://github.com/velella-sh/ebb/issues/1481).

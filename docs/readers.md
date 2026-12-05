@@ -36,3 +36,7 @@ print(result.status, result.event, result.deadline)
 ```
 
 The package passes 23 shared matching, event, prediction and alias vectors and 17 maintainer-declaration vectors. It skips the Maven version vector. [Ebb for Python](https://velella.sh/ebb/python/) covers installation, conformance and attestation checks.
+
+## Verify signed data
+
+Download the full Ebb data bundle and its detached Sigstore signature. Verify the signer and bundle integrity before replacing a cache. The verified-reader contract covers release discovery, preserving the last verified copy offline, and rollback handling. [Verification commands](verify.md#verify-the-published-snapshot-and-release-log) · [Reader contract](spec/distribution.md#elf-dist-04)

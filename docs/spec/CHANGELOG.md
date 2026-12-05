@@ -7,6 +7,10 @@ permalink: /spec/changelog/
 
 The Lifecycle Format has no version numbers. Each entry records a change by its UTC date.
 
+## 2026-12-05 · Verified reader distribution
+
+[ELF-DIST-02](https://velella.sh/ebb/spec/distribution/#elf-dist-02), [ELF-DIST-03](https://velella.sh/ebb/spec/distribution/#elf-dist-03) and [ELF-DIST-04](https://velella.sh/ebb/spec/distribution/#elf-dist-04) now define verified release discovery, bundle validation, signer identity, atomic cache replacement, offline age, and rollback. [Proposal 0009](https://velella.sh/ebb/spec/proposals/0009-reader-verification/) records the decision.
+
 ## 2026-12-05 · UTC day boundaries
 
 [ELF-EVENT-01](https://velella.sh/ebb/spec/events/#elf-event-01) and [ELF-MATCH-05](https://velella.sh/ebb/spec/matching/#elf-match-05) specify valid Gregorian UTC date inputs and include rules observed on the reference day. [ELF-EVENT-02](https://velella.sh/ebb/spec/events/#elf-event-02) explains that historical projections reach a scheduled deadline on its calendar day and fixed snapshots preserve the stored event. [Proposal 0008](https://velella.sh/ebb/spec/proposals/0008-calendar-days/)
