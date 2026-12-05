@@ -51,7 +51,7 @@ describe("Markdown Link Verification Suite (Issue #575)", () => {
     const files = [
       resolve(repoRoot, "README.md"),
       resolve(repoRoot, "docs/index.md"),
-      resolve(repoRoot, "docs/trust.md"),
+      resolve(repoRoot, "docs/verify.md"),
       resolve(repoRoot, "docs/compare.md"),
     ];
     const broken = checkInternalLinks(files, repoRoot);

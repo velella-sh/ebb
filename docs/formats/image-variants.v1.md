@@ -5,6 +5,8 @@ layout: doc
 permalink: /formats/image-variants-v1/
 ---
 
+See the [image variants specification](../spec/component-data.md#image-variants) for the normative requirements.
+
 An image variant table is a snapshot of Docker Official Images library definitions. Use a row's `baseOs.purl` and `baseOs.version` with Ebb's lifecycle checker to look up the base distribution. The release codename table relates upstream codenames to release lines. Lifecycle events and dates live in the rules.
 
 ## Image variants

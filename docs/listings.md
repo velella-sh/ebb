@@ -11,7 +11,7 @@ Evidence-backed lifecycle data for packages, runtimes, images and developer tool
 
 ## Project description
 
-Ebb helps developers and scanners check when software is deprecated, reaches end of support, or reaches end of life. Its TypeScript library and command-line tool read lifecycle rules that link to vendor announcements, official release schedules, or package registry notices. Ebb publishes signed data releases separately from the software so consumers can verify the snapshot they use. [Trust and verification](https://velella.sh/ebb/trust/)
+Ebb helps developers and scanners check when software is deprecated, reaches end of support, or reaches end of life. Its TypeScript library and command-line tool read lifecycle rules that link to vendor announcements, official release schedules, or package registry notices. Ebb publishes signed data releases separately from the software so consumers can verify the snapshot they use. [Trust and verification](https://velella.sh/ebb/verify/)
 
 ## Tags
 
@@ -42,7 +42,7 @@ Last checked 2026-12-03. Recheck each row at every software release. Record a su
 | Awesome Software Supply Chain Security | [Dependency intelligence](https://github.com/bureado/awesome-software-supply-chain-security#dependency-intelligence) | — | Submission deferred by the [maintainer decision](https://github.com/velella-sh/ebb/issues/581#issuecomment-7371829986). |
 | Awesome SBOM | [Tools](https://github.com/awesomeSBOM/awesome-sbom#tools-and-classification) | — | Submission deferred by the [maintainer decision](https://github.com/velella-sh/ebb/issues/581#issuecomment-7371829986). |
 | GitHub Marketplace | [Ebb GitHub Action](https://github.com/velella-sh/ebb/tree/main/action) | — | The Action has a name, description and branding. Marketplace publication requires a release and the Marketplace terms. |
-| JSR | [`@velella/ebb`](https://jsr.io/@velella/ebb) | 2026-11-14 | Version 0.2.0 is live. Use [the Deno guide](https://velella.sh/ebb/deno/) for the working browser entry point. Recheck the root entry point after the next release. |
+| JSR | [`@velella/ebb`](https://jsr.io/@velella/ebb) | 2026-11-14 | Version 0.2.0 is live. Use [the Deno guide](https://velella.sh/ebb/runtimes/#deno-and-jsr) for the working browser entry point. Recheck the root entry point after the next release. |
 | deps.dev | [npm package index](https://deps.dev/npm/@velella%2Febb) | — | Automatically indexed. The index reports the MIT license and GitHub source repository for npm 0.2.0. |
 | jsDelivr | [npm package index](https://www.jsdelivr.com/package/npm/@velella/ebb) | — | Automatically indexed. The mirrored npm 0.2.0 package records the MIT license and GitHub source repository. |
 | Libraries.io and Socket | [Libraries.io](https://libraries.io/npm/@velella%2Febb), [Socket](https://socket.dev/npm/package/@velella/ebb) | — | Package pages returned HTTP 403 during the check. Their listings remain unverified. |

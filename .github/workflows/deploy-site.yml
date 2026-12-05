@@ -111,6 +111,8 @@ jobs:
       - name: Build the site
         run: |
           "$RUNNER_TEMP/site-tools/node_modules/.bin/mizzen" build docs --theme "$RUNNER_TEMP/site-tools/node_modules/@velella/lateen" --out "$RUNNER_TEMP/site"
+      - name: Check old documentation addresses
+        run: EBB_SITE_BUILT_HTML="$RUNNER_TEMP/site" node --test dist/tests/docs-redirects.test.js
       - name: Check the Tide report archive
         run: EBB_SITE_BUILT_HTML="$RUNNER_TEMP/site" node --test dist/tests/tide-archive.test.js
       - name: Check the declaration directory fixture

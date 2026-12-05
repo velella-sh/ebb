@@ -14,7 +14,7 @@ record:
       kind: number
 ---
 
-::link-card{href="/deadlines/" title="All deadline months"}
+::link-card{href="/upcoming/#deadlines-by-month" title="All deadline months"}
 
 ## Deadlines
 

@@ -29,7 +29,7 @@ done
 
 Success requires `Verified OK` for both files. Replace the version when checking a newer data release. The identity and issuer limits come from the [data-release workflow](https://github.com/velella-sh/ebb/blob/main/.github/workflows/data-release.yml). The checksum checks transfer integrity. Cosign binds the bytes to Ebb's release workflow.
 
-After verifying both signatures, compare the bundle's SHA-256 to the signed log's `bundleSha256` for that version. Consumers can use Ebb's [offline verification and chained release log](https://velella.sh/ebb/data/) with a package version that supports the bundle's format.
+After verifying both signatures, compare the bundle's SHA-256 to the signed log's `bundleSha256` for that version. Consumers can use Ebb's [offline verification and chained release log](https://velella.sh/ebb/verify/#trust-model-and-verification) with a package version that supports the bundle's format.
 
 ## Verify an npm and GitHub package release
 
@@ -64,3 +64,226 @@ The [package release workflow](https://github.com/velella-sh/ebb/blob/main/.gith
 A pull request that changes the release workflow builds and measures a candidate tarball. Clean consumer tests install that exact tarball and exercise the public exports, CLI, MCP server and scanner bridge. The job summary records the source commit, tarball checksum and test counts. The workflow uploads the tarball and its checksum as the `npm-release` artifact after the tests pass without skips.
 
 A maintainer can run the Release workflow on `main` to repeat those checks. To also record candidate build provenance in GitHub's attestation store, explicitly set the `attest` input to true. That run verifies the candidate's workflow, branch and commit and supplies the signed bundle as the separate `npm-provenance` workflow artifact. A manual run builds artifacts without publishing a package or GitHub release.
+
+## How Ebb verifies lifecycle evidence
+
+### 1. Every Rule Has an Official Source
+
+A rule in Ebb is not a subjective opinion or community guess. Every rule requires an authoritative source: a vendor end-of-life announcement, an official release schedule, or a package registry deprecation notice.
+
+- **Schema enforcement**: The JSON Schema requires a non-empty `sources` array with valid URLs, titles, and access timestamps: [`schemas/registry.v2.schema.json`](https://github.com/velella-sh/ebb/blob/main/schemas/registry.v2.schema.json).
+- **Validation**: Enforced on every pull request by `npm run lint:rules` via [`tools/changed-rules.ts`](https://github.com/velella-sh/ebb/blob/main/tools/changed-rules.ts).
+- **Automated test**: Tested in [`tests/registry.test.ts`](https://github.com/velella-sh/ebb/blob/main/tests/registry.test.ts).
+
+### 2. Every Rule Has a Named Reviewer
+
+Every rule records an explicit maintainer audit trail under `provenance`:
+
+- `reviewer`: The GitHub handle of the maintainer who verified the evidence against upstream documentation.
+- `reviewedAt`: The date the rule was verified.
+- `observedAt`: The date the upstream event was published or observed.
+
+Unreviewed, anonymous, or placeholder reviewers are rejected by schema validation.
+
+- **Schema definition**: [`schemas/rule.schema.json`](https://github.com/velella-sh/ebb/blob/main/schemas/rule.schema.json).
+- **Linter test**: Verified by [`tests/rule-lint.test.ts`](https://github.com/velella-sh/ebb/blob/main/tests/rule-lint.test.ts).
+
+### 3. Weekly Machine Checks
+
+Evidence can drift: upstream links move, pages return 404s, or dates change. Ebb runs continuous automated health checks:
+
+- **Source link and content audit**: Every evidence URL is pinned in [`registry/sources.lock.json`](https://github.com/velella-sh/ebb/blob/main/registry/sources.lock.json) with its final redirect URL and page title.
+- **Continuous checking workflow**: [`.github/workflows/sources.yml`](https://github.com/velella-sh/ebb/blob/main/.github/workflows/sources.yml) runs [`tools/check-sources.ts`](https://github.com/velella-sh/ebb/blob/main/tools/check-sources.ts) weekly to flag moved, dead, or redirected sources.
+- **Stale rule audit**: [`.github/workflows/stale-rules.yml`](https://github.com/velella-sh/ebb/blob/main/.github/workflows/stale-rules.yml) detects any rule whose review date exceeds the registry's review age window (default: 365 days).
+- **Automated test**: Enforced in [`tests/stale.test.ts`](https://github.com/velella-sh/ebb/blob/main/tests/stale.test.ts).
+
+### 4. Confidence Levels
+
+Not all upstream claims have the same certainty. Ebb scores each rule with an explicit confidence level (`confirmed`, `likely`, or `estimated`) based on source authority and version precision:
+
+- `confirmed`: Explicit vendor statement with an exact deadline and specific VERS version range.
+- `likely`: Authoritative registry flag (e.g. npm deprecated flag) without a published schedule.
+- `estimated`: Derived from cadence patterns or upstream roadmaps with estimated precision.
+
+Evaluation logic and criteria are implemented in [`src/confidence.ts`](https://github.com/velella-sh/ebb/blob/main/src/confidence.ts), documented in [`docs/confidence.md`](confidence.md), and tested in [`tests/confidence.test.ts`](https://github.com/velella-sh/ebb/blob/main/tests/confidence.test.ts).
+
+### 5. Cryptographically Signed Data Releases
+
+Ebb publishes updated lifecycle data bundles independently of package releases. Every bundle is cryptographically signed using Sigstore Cosign. Follow the [steps above](#verify-the-published-snapshot-and-release-log) on a published data release or consult the [Scorecard result and plan](https://velella.sh/ebb/scorecard/).
+
+- **Keyless signing**: Signed in GitHub Actions using OpenID Connect identity tokens in [`.github/workflows/data-release.yml`](https://github.com/velella-sh/ebb/blob/main/.github/workflows/data-release.yml).
+- **Offline bundle verification**: Verification executes completely offline using the bundled Sigstore trusted root in [`data/`](https://github.com/velella-sh/ebb/blob/main/data/).
+- **Verification engine**: Implemented in [`src/verify.ts`](https://github.com/velella-sh/ebb/blob/main/src/verify.ts) and [`src/data-signature.ts`](https://github.com/velella-sh/ebb/blob/main/src/data-signature.ts).
+- **Automated test**: Tested in [`tests/verify.test.ts`](https://github.com/velella-sh/ebb/blob/main/tests/verify.test.ts) and [`tests/data-bundle.test.ts`](https://github.com/velella-sh/ebb/blob/main/tests/data-bundle.test.ts).
+
+### Maintainer Disclosure and Project Limits
+
+Ebb is currently maintained by a single primary maintainer ([@arminazimi](https://github.com/arminazimi)).
+
+We do not claim independent third-party audits or a secondary human review team that does not exist today. Instead, Ebb relies on:
+
+1. **Strict machine schemas**: Automated JSON Schema gates prevent malformed or unreferenced rules from entering the tree.
+2. **Deterministic tests**: Over 1,400 automated unit, conformance, and property tests run on every pull request.
+3. **Weekly automated source monitoring**: Continuous bots detect link rot and outdated evidence.
+4. **Transparent provenance**: Every single rule links directly to its primary source so consumers can inspect and verify claims independently.
+
+## Trust model and verification
+
+A bundle is signed with **Sigstore keyless signing**. There is no long-lived signing key to steal or lose: the release workflow proves who it is to Sigstore with a short-lived GitHub identity token, receives a certificate that lasts minutes, signs the bundle, and the signature is recorded in a public transparency log.
+
+Ebb accepts a bundle only if **all** of these hold, checked offline:
+
+1. The signature verifies against the exact bytes downloaded (certificate chain, validity period, transparency-log inclusion).
+2. The signer is this repository's release workflow: issuer `https://token.actions.githubusercontent.com` and an identity matching
+
+   ```text
+   ^https://github\.com/velella-sh/ebb/\.github/workflows/data-release\.yml@refs/(?:tags/data-v\d{4}\.\d{2}\.\d{2}(?:\.\d+)?|heads/main)$
+   ```
+
+   A valid signature from any other workflow, repository, or branch is refused.
+3. The format is one Ebb understands (v1 or v2) and its `minimumEbbVersion` is not newer than the installed package.
+4. The bundle is complete, and every file matches its digest and size, with nothing missing or extra.
+5. **Rollback guard**: A bundle with a sequence number, creation date, or version older than the currently active data is rejected to prevent rollback attacks.
+
+### Verification API
+
+Cryptographic bundle verification is exported from the `@velella/ebb/verify` subpath:
+
+<!-- example: illustrative takes a signed bundle and trusted-root JSON supplied by the caller -->
+```ts
+import { verify, refreshTrustedRoot } from "@velella/ebb/verify";
+
+// Verify offline with bundled Sigstore trusted root
+const { bundle, signer } = verify(bundleBytes, signatureJson);
+console.log(`Verified bundle ${bundle.manifest.version} signed by ${signer.identity}`);
+
+// Optionally refresh trusted root CA safely
+refreshTrustedRoot(customTrustedRootJson);
+```
+
+### CLI verification
+
+Verify any downloaded bundle or release artifact directly using the CLI:
+
+<!-- example: illustrative requires a locally downloaded signed bundle -->
+:::terminal
+$ ebb verify dist/data/bundle.json
+Verified: dist/data/bundle.json
+Status: valid
+Signer: https://github.com/velella-sh/ebb/.github/workflows/data-release.yml@refs/heads/main
+Issuer: https://token.actions.githubusercontent.com
+Version: 2026.10.16 (ebb.data-bundle.v2)
+Sequence: 1
+Digest: sha256:7f...
+Files: 26
+:::
+
+Or output machine-readable JSON:
+
+<!-- example: illustrative requires a locally downloaded signed bundle -->
+:::terminal
+$ ebb verify dist/data/bundle.json --signature dist/data/bundle.json.sigstore.json --json
+:::
+
+The certificates and log keys come from the Sigstore public-good trusted root, which ships in the package (`data/sigstore-trusted-root.json`) so that verification needs no network. That is also why consumers should keep Ebb reasonably current: if Sigstore rotates its keys and the root in the installed package is too old, signatures made after the rotation stop verifying. Ebb then falls back to its bundled data and says so; it does not skip the check.
+
+To check a release by hand with [cosign](https://docs.sigstore.dev/):
+
+:::terminal
+$ cosign verify-blob \
+  --bundle ebb-data-2026.10.16.json.sigstore.json \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+  --certificate-identity-regexp '^https://github\.com/velella-sh/ebb/\.github/workflows/data-release\.yml@refs/(?:tags/data-v\d{4}\.\d{2}\.\d{2}(?:\.\d+)?|heads/main)$' \
+  ebb-data-2026.10.16.json
+:::
+
+### What this does not protect against
+
+- A compromise of the repository's release workflow or of a maintainer with permission to push a `data-v…` tag: the workflow would sign whatever it was given. Rule changes are reviewed before they reach `main`, and the signature proves where a bundle came from, not that its contents are correct.
+- A compromised `@velella/ebb` package: the trusted root and the signer identity are part of the package you installed.
+- Wrong evidence. Signing says who published a rule, not that the claim is true; each rule cites its sources and review date for that reason.
+
+### Release log
+
+Every data release also publishes `release-log.jsonl`, a tamper-evident log of all data releases so far, with its own keyless signature (`release-log.jsonl.sigstore.json`). Each line is one release: version, `contentDigest`, the SHA-256 of the bundle file, the build time, the hash of the previous line, and its own hash. Because every entry commits to the one before it, changing, removing, or reordering a past release changes every later hash.
+
+You can follow data releases in four ways:
+1. **[Changelog page](/data-changelog/)**: Full release notes with links to rule definitions.
+2. **[Atom feed](/data-changelog.atom)**: Real-time syndication feed.
+3. **CLI [`ebb release-log`](/cli#ebb-release-log-options)**: Inspect local release history and digests.
+4. **Static API [`/releases.json`](/static-api)**: Machine-readable release listing with change counts.
+
+During `updateData()`, downloaded release logs are verified before being accepted into cache. Any alteration, removal, or reordering of prior releases fails the update and leaves local data intact.
+
+The release workflow downloads the previous release's log, refuses one that does not verify, appends the new bundle, and requires the result to extend the old log before signing it.
+
+Check a log, and optionally that it extends an older copy you kept:
+
+```bash
+gh release download data-vYYYY.MM.DD --repo velella-sh/ebb --pattern 'release-log.jsonl*'
+node dist/tools/data-release-log.js check release-log.jsonl --previous older-release-log.jsonl
+```
+
+## Publishing a bundle
+
+Ebb publishes lifecycle data bundles automatically on a weekly schedule and on demand. The release pipeline is orchestrated by [`.github/workflows/data-release.yml`](https://github.com/velella-sh/ebb/blob/main/.github/workflows/data-release.yml).
+
+### Weekly schedule and change detection
+
+- **Schedule**: The workflow runs automatically every Wednesday at 07:00 UTC (`0 7 * * 3`), after the Monday source-freshness check and Tuesday importers.
+- **Branch protection**: Scheduled runs execute exclusively against the `main` branch.
+- **Change detection**: Before building, the workflow checks `tools/data-release-needed.js` against the latest entry in `release-log.jsonl`. If the bundle content digest is unchanged, the workflow halts early without creating a release or noise.
+
+### Release quality gates
+
+Before building or signing any bundle, strict data quality gates must pass:
+1. `npm run check` and rule linting (`npm run lint:rules`) must pass with zero errors.
+2. The release downloads `source-report.json` from the latest completed source freshness run on `main` and validates it. The release stops if the report is unavailable, invalid, or contains any `date-changed` findings. The workflow records the reason in its step summary.
+
+### Naming conventions and same-day releases
+
+- **Standard name**: Dated by the release commit's UTC date as `YYYY.MM.DD` (for example, `2026.11.20`), corresponding to git tag `data-vYYYY.MM.DD`.
+- **Same-day releases**: If a second or subsequent release is required on the same day, `.N` is appended (for example, `2026.11.20.1`, `2026.11.20.2`).
+- **Ordering**: Version comparison treats unadorned dates as earlier than same-day revisions: `2026.11.20` < `2026.11.20.1` < `2026.11.20.2` < `2026.11.21`.
+
+### Triggering a release by hand
+
+You can trigger a data release manually in two ways:
+1. **Pushing a tag**: Push a tag matching `data-vYYYY.MM.DD` or `data-vYYYY.MM.DD.N`.
+2. **Workflow dispatch**: Run the workflow manually on `main` from the GitHub Actions tab or CLI:
+   ```bash
+   # Dry run (builds, signs, and uploads artifact out/ without publishing):
+   gh workflow run data-release.yml --ref main -f dry_run=true
+
+   # Live release:
+   gh workflow run data-release.yml --ref main -f dry_run=false
+   ```
+
+### Post-release verification on a clean runner
+
+After publishing a real release:
+1. A fresh verification job (`verify`) spins up on a clean `ubuntu-latest` runner with no access to build files.
+2. It uses the public npm CLI when it supports `update` and `verify`. Older public versions trigger a clean CLI build from the release commit.
+3. It downloads the exact newly published version into a fresh cache and verifies that cached bundle. Any update or cryptographic verification failure fails the job.
+
+### Shipping fresh data in the npm package
+
+After a data release, the workflow looks up the current public npm version of `@velella/ebb`. When it matches the version in the release checkout, the workflow bumps the patch version and opens `chore/data-${VERSION}` with the release notes and data diff. If the versions differ or npm cannot be reached, the workflow skips the patch PR and preserves the version in the checkout. The repository maintainer merges the patch PR and publishes the package.
+
+### When a release fails
+
+- **Automated issue tracking**: If a scheduled run fails at any step, the workflow creates an issue with label `area: release, priority: P0` citing the failing run and job status.
+- **Deduplication**: If a failure issue is already open, subsequent failing scheduled runs add a comment to that issue rather than opening duplicate issues.
+- **Automatic resolution**: When the next scheduled run succeeds, the open failure issue is closed automatically.
+- **Manual dry runs**: Dry runs never open failure issues; inspect the Action execution logs directly.
+
+### Correcting an errant release
+
+Published data bundles are cryptographically signed, immutable, and appended to the transparency log and hash chain. Never attempt to delete or unpublish a released bundle. To correct errors in a published release, fix the underlying registry rules on `main` and publish a new data release (`YYYY.MM.DD.N`), which supersedes the earlier release and propagates cleanly via `ebb update`.
+
+### npm distribution tags (`dist-tags`)
+
+The npm package `@velella/ebb` follows strict tag rules:
+- `latest` always points to the newest stable release.
+- `next` is reserved exclusively for prereleases (e.g. `0.1.0-rc.1`) and is cleared or pointed to stable when a stable version is released.
+- Release workflows never leave `next` pointing to an outdated prerelease when a newer stable version exists.

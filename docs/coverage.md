@@ -87,24 +87,24 @@ The [infrastructure API](https://velella.sh/ebb/api/v1/infrastructure.json) list
 | curl | The public project documents how it handles old versions and dates each release. Its public schedule gives no support-end dates. Commercial Rock-solid curl has a separate schedule. | [Old versions](https://curl.se/docs/bugs.html#bugs-in-old-versions), [release table](https://curl.se/docs/releases.html), [Rock-solid curl terms](https://rock-solid.curl.dev/details.html) |
 | MinIO | `pkg:generic/minio` records the Community Edition moving into maintenance mode on 2025-12-03. MinIO said it might consider critical security fixes case by case. The distinct `pkg:generic/minio-community-binary` records the end of updates for legacy precompiled binaries. MinIO gives no date for that cutoff. | [Maintenance announcement](https://github.com/minio/minio/commit/27742d469462e1561c776f88ca7a1f26816d69e2), [legacy binary policy](https://github.com/minio/minio/blob/master/README.md#legacy-binary-releases) |
 
-The [coverage inventories](/coverage-inventories/#openssh-and-curl-upstream-support) have the full OpenSSH and curl source review. The runtime coverage checker also validates the reviewed Helm, Linux LTS, Linux CIP, and Odoo Enterprise release lines listed in the table above.
+The [coverage inventories](#openssh-and-curl-upstream-support) have the full OpenSSH and curl source review. The runtime coverage checker also validates the reviewed Helm, Linux LTS, Linux CIP, and Odoo Enterprise release lines listed in the table above.
 
 ## Linux distribution coverage
 
-The first host batch covers the end of Alpine 3.21 main repository support and Debian 12 full support. Debian 12's limited Long Term Support has its own 2028 cutoff. The [OS distribution inventory](/coverage-inventories/#os-distributions) lists checked boundaries, support tiers, and remaining gaps for Alpine, Debian, Amazon Linux, Ubuntu, and RHEL.
+The first host batch covers the end of Alpine 3.21 main repository support and Debian 12 full support. Debian 12's limited Long Term Support has its own 2028 cutoff. The [OS distribution inventory](#os-distributions) lists checked boundaries, support tiers, and remaining gaps for Alpine, Debian, Amazon Linux, Ubuntu, and RHEL.
 
 ## Official base-image coverage
 
-The [official base-image inventory](/coverage-inventories/#official-base-images) links the 19 tracked Docker library entries to their release-level lineage and support evidence. For an image with known lineage, pass the base distribution PURL and release returned by `baseImageOf` to `check`. Alpine 3.22–3.24 have scheduled end dates for regular main repository support.
+The [official base-image inventory](#official-base-images) links the 19 tracked Docker library entries to their release-level lineage and support evidence. For an image with known lineage, pass the base distribution PURL and release returned by `baseImageOf` to `check`. Alpine 3.22–3.24 have scheduled end dates for regular main repository support.
 
 ## PyPI package coverage
 
-The first PyPI batch covers the end of support for urllib3 1.26 and the end of mainstream support for Django 6.0. The [PyPI coverage inventory](/coverage-inventories/#pypi-packages) records the source evidence, tested versions, and remaining gaps.
+The first PyPI batch covers the end of support for urllib3 1.26 and the end of mainstream support for Django 6.0. The [PyPI coverage inventory](#pypi-packages) records the source evidence, tested versions, and remaining gaps.
 
 
 ## Framework coverage
 
-The [framework inventory](/coverage-inventories/#frameworks) records runtime compatibility and framework support phases for five framework packages. The first batch adds Laravel 12's bug-fix cutoff and the scheduled security endpoints for Laravel 12 and 13.
+The [framework inventory](#frameworks) records runtime compatibility and framework support phases for five framework packages. The first batch adds Laravel 12's bug-fix cutoff and the scheduled security endpoints for Laravel 12 and 13.
 
 ## Official Actions
 
@@ -235,3 +235,46 @@ Seven rules cover six packages in this batch. Each rule has released matching an
 | [@types/bcryptjs](https://registry.npmjs.org/@types%2Fbcryptjs) | `pkg:npm/%40types/bcryptjs` | 7,943,601 | Added the 3.0.0 stub. 2.4.6 has no flag. |
 
 A candidate check installs the built npm tarball and validates representative matches through `check()` and the generated static API. The [0.2.4 release verification](https://github.com/velella-sh/ebb/issues/1023) tracks the same checks against the published package and deployed API.
+
+
+## Coverage inventories
+
+The [generated coverage report](coverage-report.md) carries the current tables, signed snapshot totals and recorded gaps. The [dated inventory evidence at 2156bf4](https://github.com/velella-sh/ebb/blob/2156bf4/docs/coverage-inventories.md) keeps the original per-product source notes, investigated dates, first-batch identifiers and before/after counts for reproducibility.
+
+Compare exact PURLs across all registries in an identified checkout and a pinned signed bundle. Count rules for each PURL, including a zero when no rule covers the product. Record evidence access day, release identifiers and checksums, and describe each known gap before proposing new ranges. Treat the archived counts as dated observations. Match and nonmatch examples come from published versions where available, with synthetic comparator boundaries labeled separately. Compare the installed tarball with signed site API examples.
+
+### Databases
+
+Keep the PostgreSQL community engine separate from provider and edition PURLs. Match the vendor's stated phase and precision. Compare major-line and minor-version schedules separately, and identify extended-support eligibility before recording a paid phase. See the [database inventory and first batch](https://github.com/velella-sh/ebb/blob/2156bf4/docs/coverage-inventories.md#databases).
+
+### OS distributions
+
+Use host PURLs and the container registry's version scheme for distribution release lines. Keep OS support separate from Docker image tags and preserve the vendor's support tier and scope. See the [OS distribution inventory](https://github.com/velella-sh/ebb/blob/2156bf4/docs/coverage-inventories.md#os-distributions).
+
+### Frameworks
+
+Cross-check runtime compatibility and framework support phases independently. Use the reviewed compatibility table, a package's exact identity, and documented upstream release scope. See the [framework inventory](https://github.com/velella-sh/ebb/blob/2156bf4/docs/coverage-inventories.md#frameworks) and [runtime support](runtime-support.md).
+
+### Official base images
+
+Pin the Docker Official Images library snapshot. Use exact tags and resolve the distribution and release through its lineage. Treat unresolved, conflicting and unsupported variants as coverage gaps. Apply the result's OS rule independently of the application's own support policy. See the [base-image inventory](https://github.com/velella-sh/ebb/blob/2156bf4/docs/coverage-inventories.md#official-base-images) and [image variants](image-variants.md).
+
+### PyPI packages
+
+Identify packages with exact PyPI PURLs. Keep usage signals separate from the maintainer's support statements and preserve whether the source gives a day, announces a phase, or leaves the date unknown. See the [PyPI evidence and first batch](https://github.com/velella-sh/ebb/blob/2156bf4/docs/coverage-inventories.md#pypi-packages).
+
+### Maven packages
+
+Use exact coordinates, keeping the generic JDK outside the counts. Use MvnRepository's rank and indexed dependents for prioritization and maintainer statements for lifecycle evidence. Treat Maven group changes and exceptional-fix policy separately. See the [Maven inventory](https://github.com/velella-sh/ebb/blob/2156bf4/docs/coverage-inventories.md#maven-packages).
+
+### NuGet packages
+
+Compare exact NuGet package identities and exclude the generic .NET runtime. Gallery totals span versions and help prioritize evidence checks. Keep EF Core and EF6 separate, and verify each package and support phase against maintainer policy. See the [NuGet inventory](https://github.com/velella-sh/ebb/blob/2156bf4/docs/coverage-inventories.md#nuget-packages).
+
+### npm inventory method
+
+Rank the same sampled packages using the pinned UTC npm downloads window and sort by download count descending, then name ascending. Count per-version registry flags, including prereleases, separately from dated lifecycle events. Read each notice and verify its version scope before writing a rule. The [original npm inventory](https://github.com/velella-sh/ebb/blob/2156bf4/docs/coverage-inventories.md#npm-packages) records the exact API requests, sample and dates.
+
+### OpenSSH and curl upstream support
+
+Keep fixed security incidents, distribution backports, and commercial offers separate from public upstream support schedules. The [OpenSSH and curl source review](https://github.com/velella-sh/ebb/blob/2156bf4/docs/coverage-inventories.md#openssh-and-curl-upstream-support) records why the checked documents did not establish lifecycle dates for public upstream release lines.

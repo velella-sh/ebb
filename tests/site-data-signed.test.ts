@@ -546,7 +546,7 @@ test("signed site data verifies the pinned bundle, builds deterministic records 
   }
 
   if (htmlDir) {
-    const schedule = await readFile(join(htmlDir, "deadlines", "index.html"), "utf8");
+    const schedule = await readFile(join(htmlDir, "upcoming", "index.html"), "utf8");
     assert.ok(schedule.includes(`href="/ebb/deadlines/${months[0]?.id}/"`));
     const timeline = await readFile(join(htmlDir, "products", "database-aws-rds-postgres", "index.html"), "utf8");
     assert.ok(timeline.includes('class="timeline"'));
