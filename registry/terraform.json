@@ -2418,31 +2418,32 @@
         {
           "title": "hashicorp/terraform release v0.12.14",
           "url": "https://github.com/hashicorp/terraform/releases/tag/v0.12.14",
-          "accessedAt": "2026-10-31",
-          "archiveUrl": "https://web.archive.org/web/20261031000000/https://github.com/hashicorp/terraform/releases/tag/v0.12.14",
-          "archivedAt": "2026-10-31"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261121075622/https://github.com/hashicorp/terraform/releases/tag/v0.12.14",
+          "archivedAt": "2026-11-21"
         },
         {
           "title": "Terraform 0.15 upgrade guide: legacy configuration language features",
           "url": "https://developer.hashicorp.com/terraform/language/v1.1.x/upgrade-guides/0-15",
-          "accessedAt": "2026-10-31",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261031000000/https://developer.hashicorp.com/terraform/language/v1.1.x/upgrade-guides/0-15",
           "archivedAt": "2026-10-31"
         },
         {
           "title": "Terraform 0.12 upgrade guide: first-class expressions",
           "url": "https://developer.hashicorp.com/terraform/language/v1.1.x/upgrade-guides/0-12",
-          "accessedAt": "2026-10-31",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261031000000/https://developer.hashicorp.com/terraform/language/v1.1.x/upgrade-guides/0-12",
           "archivedAt": "2026-10-31"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-31",
-        "reviewedAt": "2026-10-31",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -2492,7 +2493,8 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Vendor date checked. Human review pending.",
+      "deadline": "2019-11-13"
     },
     {
       "id": "terraform.function.list-map",

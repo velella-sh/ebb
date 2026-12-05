@@ -2,7 +2,7 @@
   "asOf": "2026-04-01",
   "within": "90d",
   "since": "2026-01-01",
-  "count": 21,
+  "count": 22,
   "items": [
     {
       "ruleId": "container.alpine.eol-3.20-and-older",
@@ -171,6 +171,35 @@
         }
       ],
       "reviewedAt": "2026-11-28"
+    },
+    {
+      "ruleId": "nodejs.symbol.module.register",
+      "purl": "pkg:generic/nodejs",
+      "ecosystem": "nodejs",
+      "event": "deprecated",
+      "title": "Module.register is deprecated",
+      "severity": "medium",
+      "deadline": "2026-03-31",
+      "daysAgo": 1,
+      "estimated": false,
+      "replacement": "module.registerHooks()",
+      "sources": [
+        {
+          "title": "Node.js deprecations: DEP0205",
+          "url": "https://nodejs.org/api/deprecations.html",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
+          "archivedAt": "2026-11-18"
+        },
+        {
+          "title": "Node.js release index",
+          "url": "https://nodejs.org/download/release/index.json",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261022225533/https://nodejs.org/download/release/index.json",
+          "archivedAt": "2026-10-22"
+        }
+      ],
+      "reviewedAt": "2026-12-05"
     },
     {
       "ruleId": "terraform.aks.end-of-support-1.32",

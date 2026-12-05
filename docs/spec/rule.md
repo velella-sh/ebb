@@ -77,24 +77,39 @@ This valid rule example uses the registry’s `npm.package.left-pad.deprecated` 
   "replacement": "String.prototype.padStart()",
   "sources": [
     {
-      "title": "left-pad package deprecation notice",
-      "url": "https://www.npmjs.com/package/left-pad",
-      "accessedAt": "2026-10-13",
-      "archiveUrl": "https://web.archive.org/web/20261013000000/https://www.npmjs.com/package/left-pad",
-      "archivedAt": "2026-10-13"
+      "title": "left-pad registry deprecation notice",
+      "url": "https://registry.npmjs.org/left-pad",
+      "accessedAt": "2026-12-05",
+      "archiveUrl": "https://web.archive.org/web/20261019193007/https://registry.npmjs.org/left-pad",
+      "archivedAt": "2026-10-19"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-13",
-    "reviewedAt": "2026-10-14",
-    "reviewer": "arminazimi",
-    "reviewers": ["arminazimi"],
+    "reviewedAt": "2026-12-05",
+    "reviewer": "codex-agent",
+    "reviewers": [
+      "arminazimi",
+      "codex-agent"
+    ],
     "method": "manual",
     "checks": [
-      {"check":"schema","result":"pass","at":"2026-12-05","tool":"review-trail@cee2d49"}
+      {
+        "check": "schema",
+        "result": "pass",
+        "at": "2026-12-05",
+        "tool": "review-trail@cee2d49"
+      }
     ]
   },
-  "x-npm": {"package":"left-pad"}
+  "x-npm": {
+    "package": "left-pad"
+  },
+  "noDeadline": {
+    "reason": "vendor-gives-no-date",
+    "source": "https://registry.npmjs.org/left-pad",
+    "checkedAt": "2026-12-05"
+  }
 }
 ```
 

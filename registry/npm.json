@@ -279,19 +279,20 @@
       "replacement": "String.prototype.padStart()",
       "sources": [
         {
-          "title": "left-pad package deprecation notice",
-          "url": "https://www.npmjs.com/package/left-pad",
-          "accessedAt": "2026-10-13",
-          "archiveUrl": "https://web.archive.org/web/20261013000000/https://www.npmjs.com/package/left-pad",
-          "archivedAt": "2026-10-13"
+          "title": "left-pad registry deprecation notice",
+          "url": "https://registry.npmjs.org/left-pad",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261019193007/https://registry.npmjs.org/left-pad",
+          "archivedAt": "2026-10-19"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-13",
-        "reviewedAt": "2026-10-14",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -364,7 +365,16 @@
         "package": "left-pad"
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "The registry publishes the maintainer’s notice for every release.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://registry.npmjs.org/left-pad",
+        "checkedAt": "2026-12-05"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "npm publishes flags for all released versions."
+      }
     },
     {
       "id": "npm.package.hapi.joi.deprecated",

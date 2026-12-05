@@ -1,4 +1,4 @@
-Recent deadlines within 90d (as of 2026-04-01, since 2026-01-01): 21 events
+Recent deadlines within 90d (as of 2026-04-01, since 2026-01-01): 22 events
 
 - 2026-04-01 (0d ago) [high] pkg:docker/library/alpine
     Rule: container.alpine.eol-3.20-and-older (end-of-life) - Alpine Linux image release lines 3.20 and older are end-of-life
@@ -21,6 +21,9 @@ Recent deadlines within 90d (as of 2026-04-01, since 2026-01-01): 21 events
 - 2026-03-31 (1d ago) [medium] pkg:generic/azure-aks
     Rule: kubernetes.azure-aks.1-32 (end-of-support) - AKS 1.32 cluster is past its 12-month support window
     Replacement: Azure Kubernetes Service 1.35 or later
+- 2026-03-31 (1d ago) [medium] pkg:generic/nodejs
+    Rule: nodejs.symbol.module.register (deprecated) - Module.register is deprecated
+    Replacement: module.registerHooks()
 - 2026-03-31 (1d ago) [medium] pkg:generic/azure-kubernetes-service
     Rule: terraform.aks.end-of-support-1.32 (end-of-support) - AKS 1.32 is past its 12-month support window
     Replacement: Azure Kubernetes Service 1.35 or later
