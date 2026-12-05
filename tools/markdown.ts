@@ -145,16 +145,16 @@ export function extractMarkdownLinks(content: string, filePath: string): Markdow
     if (inCodeBlock) continue;
 
     // Match [text](url) and <img src="url">
-    const linkRegex = /\[([^\]]*)\]\(([^)]+)\)/g;
+    const linkRegex = /\[([^\]]*)\]\((?:<([^>]+)>(?:\s+(?:"[^"]*"|'[^']*'))?|([^)]+))\)/g;
     let match: RegExpExecArray | null;
 
     while ((match = linkRegex.exec(line)) !== null) {
       const text = match[1] ?? "";
-      let url = match[2]?.trim() ?? "";
+      let url = match[2] ?? match[3]?.trim() ?? "";
 
       // Remove optional title attribute, e.g. [text](url "title")
       const spaceIdx = url.indexOf(" ");
-      if (spaceIdx > 0 && (url.endsWith('"') || url.endsWith("'"))) {
+      if (match[2] === undefined && spaceIdx > 0 && (url.endsWith('"') || url.endsWith("'"))) {
         url = url.slice(0, spaceIdx).trim();
       }
 
