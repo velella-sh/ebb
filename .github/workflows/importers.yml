@@ -317,8 +317,10 @@ jobs:
         run: |
           branch="importers/${IMPORTER}"
           pr_args=()
-          if [[ "$IMPORTER" == pypi-* && "$PYPI_RANKED" != false ]]; then
-            branch="$branch-ranked"
+          if [[ "$IMPORTER" == pypi-* ]]; then
+            if [[ "$PYPI_RANKED" != false ]]; then
+              branch="$branch-ranked"
+            fi
             pr_args+=(--draft)
           fi
           if [[ "$IMPORTER" == php-2 ]]; then
@@ -350,11 +352,7 @@ jobs:
             git push --force origin "$branch"
            fi
           title="chore: review lifecycle drafts from ${IMPORTER}"
-          if [[ "$IMPORTER" == container-tags ]]; then
-            open_pr=$(gh pr list --state open --head "$branch" --base "$DEFAULT_BRANCH" --json number --jq '.[0].number // empty')
-          else
-            open_pr=$(gh pr view "$branch" --json number --jq .number 2>/dev/null || true)
-          fi
+          open_pr=$(gh pr list --state open --head "$branch" --base "$DEFAULT_BRANCH" --json number --jq '.[0].number // empty')
           if [[ -n "$open_pr" ]]; then
             gh pr edit "$open_pr" --title "$title" --body-file body.md
           else
