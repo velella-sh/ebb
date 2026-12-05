@@ -85,6 +85,7 @@ test("PowerShell 6 is drafted only once every 6.x row has ended", async () => {
     result.rules.map((rule) => [rule.id, rule.deadline]),
     [["shell.powershell.end-of-life-6", "2020-09-04"]],
   );
+  assert.deepEqual(result.rules[0]?.["x-release-line-deadlines"], { "6.1": "2019-09-28", "6.2": "2020-09-04" });
   assert.deepEqual((await runImporter(powershellLifecycleImporter, page(six, "2020-09-03"))).rules, []);
 });
 
