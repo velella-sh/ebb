@@ -601,7 +601,7 @@ export async function runCli(
         const noDeadlineRuleIds = result.matches.some(({ date }) => !date)
           ? new Set(
               resolveCandidateRules(purl)
-                .filter((rule) => "noDeadline" in rule && rule.noDeadline !== undefined)
+                .filter(({ noDeadline }) => noDeadline !== undefined)
                 .map(({ id }) => id),
             )
           : undefined;

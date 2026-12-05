@@ -12,9 +12,7 @@ type DeadlineState =
   | "end-date-to-research"
   | "likely-no-vendor-date";
 
-type DeadlineRule = Pick<RegistryV2Rule, "id" | "event" | "purl" | "summary" | "sources" | "deadline"> & {
-  noDeadline?: { reason: "vendor-states-no-date" | "vendor-gives-no-date" };
-};
+type DeadlineRule = Pick<RegistryV2Rule, "id" | "event" | "purl" | "summary" | "sources" | "deadline" | "noDeadline">;
 
 const policy = "https://velella.sh/ebb/rules/";
 const workClassLinks = {

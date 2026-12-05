@@ -1,13 +1,6 @@
-// Matches the rule-check loader's change shape. No runtime dependency on the loader.
-export default function checkDeadline({
-  file,
-  rule,
-  before,
-}: {
-  file: string;
-  rule: Record<string, unknown> & { id: string };
-  before: unknown;
-}) {
+import type { RuleCheck } from "./index.js";
+
+const checkDeadline: RuleCheck = ({ file, rule, before }) => {
   if (before === rule || rule.deadline || rule.noDeadline) return {};
   const record = {
     file,
@@ -17,4 +10,6 @@ export default function checkDeadline({
     hint: "Record the vendor date, or cite the evidence for noDeadline.",
   };
   return before === undefined ? { issues: [record] } : { warnings: [record] };
-}
+};
+
+export default checkDeadline;
