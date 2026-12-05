@@ -214,6 +214,36 @@
       "purl": "pkg:npm/fstream",
       "version": "1.0.12",
       "rules": ["npm.package.fstream.eol"]
+    },
+    {
+      "purl": "pkg:npm/har-validator",
+      "version": "5.1.5",
+      "rules": ["npm.package.har-validator.deprecated"]
+    },
+    {
+      "purl": "pkg:npm/are-we-there-yet",
+      "version": "4.0.2",
+      "rules": ["npm.package.are-we-there-yet.eol"]
+    },
+    {
+      "purl": "pkg:npm/gulp-util",
+      "version": "3.0.8",
+      "rules": ["npm.package.gulp-util.deprecated"]
+    },
+    {
+      "purl": "pkg:npm/vinyl",
+      "version": "3.0.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/har-schema",
+      "version": "2.0.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/%40npmcli/arborist",
+      "version": "10.0.5",
+      "rules": []
     }
   ]
 }

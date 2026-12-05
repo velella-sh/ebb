@@ -559,7 +559,7 @@
         {
           "title": "cloud.google.com/go/pubsub v1.51.1 go.mod",
           "url": "https://proxy.golang.org/cloud.google.com/go/pubsub/@v/v1.51.1.mod",
-          "accessedAt": "2026-10-20",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261020000000/https://proxy.golang.org/cloud.google.com/go/pubsub/@v/v1.51.1.mod",
           "archivedAt": "2026-10-20"
         },
@@ -569,11 +569,18 @@
           "accessedAt": "2026-10-20",
           "archiveUrl": "https://web.archive.org/web/20261020000000/https://go.dev/ref/mod#go-mod-file-module-deprecation",
           "archivedAt": "2026-10-20"
+        },
+        {
+          "title": "googleapis/google-cloud-go module deprecation and migration target",
+          "url": "https://github.com/googleapis/google-cloud-go/blob/pubsub/v1.51.1/pubsub/go.mod",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/googleapis/google-cloud-go/f059575f4169f72cd07f5057ce11e7b8ea278e6f/pubsub/go.mod",
+          "archivedAt": "2026-08-20"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-20",
-        "reviewedAt": "2026-10-20",
+        "reviewedAt": "2026-12-05",
         "reviewer": "arminazimi",
         "reviewers": [
           "arminazimi"
@@ -619,7 +626,14 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
+      "replacements": [
+        {
+          "purl": "pkg:golang/cloud.google.com/go/pubsub/v2",
+          "name": "cloud.google.com/go/pubsub/v2",
+          "kind": "successor"
+        }
+      ]
     },
     {
       "id": "go.module.github.com.cncf.udpa.go.deprecated",
@@ -635,7 +649,7 @@
         {
           "title": "github.com/cncf/udpa/go v0.0.0-20220112060539-c52dc94e7fbe go.mod",
           "url": "https://proxy.golang.org/github.com/cncf/udpa/go/@v/v0.0.0-20220112060539-c52dc94e7fbe.mod",
-          "accessedAt": "2026-10-20",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261020000000/https://proxy.golang.org/github.com/cncf/udpa/go/@v/v0.0.0-20220112060539-c52dc94e7fbe.mod",
           "archivedAt": "2026-10-20"
         },
@@ -645,11 +659,18 @@
           "accessedAt": "2026-10-20",
           "archiveUrl": "https://web.archive.org/web/20261020000000/https://go.dev/ref/mod#go-mod-file-module-deprecation",
           "archivedAt": "2026-10-20"
+        },
+        {
+          "title": "cncf/udpa module deprecation and migration target",
+          "url": "https://github.com/cncf/udpa/blob/c52dc94e7fbe/go/go.mod",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/cncf/udpa/c52dc94e7fbe6449d8465faaeda22c76ca62d4ff/go/go.mod",
+          "archivedAt": "2022-01-12"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-20",
-        "reviewedAt": "2026-10-20",
+        "reviewedAt": "2026-12-05",
         "reviewer": "arminazimi",
         "reviewers": [
           "arminazimi"
@@ -695,7 +716,14 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
+      "replacements": [
+        {
+          "purl": "pkg:golang/github.com/cncf/xds/go",
+          "name": "github.com/cncf/xds/go",
+          "kind": "successor"
+        }
+      ]
     },
     {
       "id": "go.module.github.com.discord.lilliput.deprecated",
@@ -786,7 +814,7 @@
         {
           "title": "github.com/golang/protobuf v1.5.4 go.mod",
           "url": "https://proxy.golang.org/github.com/golang/protobuf/@v/v1.5.4.mod",
-          "accessedAt": "2026-10-20",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261020000000/https://proxy.golang.org/github.com/golang/protobuf/@v/v1.5.4.mod",
           "archivedAt": "2026-10-20"
         },
@@ -796,11 +824,18 @@
           "accessedAt": "2026-10-20",
           "archiveUrl": "https://web.archive.org/web/20261020000000/https://go.dev/ref/mod#go-mod-file-module-deprecation",
           "archivedAt": "2026-10-20"
+        },
+        {
+          "title": "golang/protobuf module deprecation and migration target",
+          "url": "https://github.com/golang/protobuf/blob/v1.5.4/go.mod",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/golang/protobuf/75de7c059e36b64f01d0dd234ff2fff404ec3374/go.mod",
+          "archivedAt": "2024-03-06"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-20",
-        "reviewedAt": "2026-10-20",
+        "reviewedAt": "2026-12-05",
         "reviewer": "arminazimi",
         "reviewers": [
           "arminazimi"
@@ -846,7 +881,14 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
+      "replacements": [
+        {
+          "purl": "pkg:golang/google.golang.org/protobuf",
+          "name": "google.golang.org/protobuf",
+          "kind": "successor"
+        }
+      ]
     },
     {
       "id": "go.module.github.com.streadway.amqp.deprecated",
@@ -862,7 +904,7 @@
         {
           "title": "github.com/streadway/amqp v1.1.0 go.mod",
           "url": "https://proxy.golang.org/github.com/streadway/amqp/@v/v1.1.0.mod",
-          "accessedAt": "2026-10-20",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261020000000/https://proxy.golang.org/github.com/streadway/amqp/@v/v1.1.0.mod",
           "archivedAt": "2026-10-20"
         },
@@ -872,11 +914,18 @@
           "accessedAt": "2026-10-20",
           "archiveUrl": "https://web.archive.org/web/20261020000000/https://go.dev/ref/mod#go-mod-file-module-deprecation",
           "archivedAt": "2026-10-20"
+        },
+        {
+          "title": "streadway/amqp module deprecation and migration target",
+          "url": "https://github.com/streadway/amqp/blob/v1.1.0/go.mod",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/streadway/amqp/9d1cbf77f32bc7d175ed91e6af0e74bf8606379e/go.mod",
+          "archivedAt": "2023-06-19"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-20",
-        "reviewedAt": "2026-10-20",
+        "reviewedAt": "2026-12-05",
         "reviewer": "arminazimi",
         "reviewers": [
           "arminazimi"
@@ -922,7 +971,14 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
+      "replacements": [
+        {
+          "purl": "pkg:golang/github.com/rabbitmq/amqp091-go",
+          "name": "github.com/rabbitmq/amqp091-go",
+          "kind": "successor"
+        }
+      ]
     },
     {
       "id": "go.module.go.opentelemetry.io.otel.exporters.zipkin.deprecated",

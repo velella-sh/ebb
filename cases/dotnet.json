@@ -158,6 +158,16 @@
       "version": "9.0.0",
       "rules": ["dotnet.api.binaryformatter.removed"],
       "scope": "source"
+    },
+    {
+      "purl": "pkg:nuget/Microsoft.Azure.ServiceBus",
+      "version": "5.2.0",
+      "rules": ["dotnet.package.microsoft-azure-servicebus.deprecated"]
+    },
+    {
+      "purl": "pkg:nuget/Azure.Messaging.ServiceBus",
+      "version": "7.20.1",
+      "rules": []
     }
   ]
 }

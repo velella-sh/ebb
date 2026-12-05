@@ -63,6 +63,46 @@
       "version": "1.27.0",
       "rules": ["go.api.io-ioutil.deprecated", "go.godebug.asynctimerchan.removed"],
       "scope": "source"
+    },
+    {
+      "purl": "pkg:golang/cloud.google.com/go/pubsub",
+      "version": "1.51.1",
+      "rules": ["go.module.cloud.google.com.go.pubsub.deprecated"]
+    },
+    {
+      "purl": "pkg:golang/cloud.google.com/go/pubsub/v2",
+      "version": "2.9.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/cncf/udpa/go",
+      "version": "0.0.0-20220112060539-c52dc94e7fbe",
+      "rules": ["go.module.github.com.cncf.udpa.go.deprecated"]
+    },
+    {
+      "purl": "pkg:golang/github.com/cncf/xds/go",
+      "version": "0.0.0-20260202195803-dba9d589def2",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/golang/protobuf",
+      "version": "1.5.4",
+      "rules": ["go.module.github.com.golang.protobuf.deprecated"]
+    },
+    {
+      "purl": "pkg:golang/google.golang.org/protobuf",
+      "version": "1.36.12",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/streadway/amqp",
+      "version": "1.1.0",
+      "rules": ["go.module.github.com.streadway.amqp.deprecated"]
+    },
+    {
+      "purl": "pkg:golang/github.com/rabbitmq/amqp091-go",
+      "version": "1.17.0",
+      "rules": []
     }
   ]
 }

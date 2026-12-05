@@ -2309,11 +2309,18 @@
           "accessedAt": "2026-10-20",
           "archiveUrl": "https://web.archive.org/web/20261020000000/https://repo.packagist.org/p2/sensiolabs/security-checker.json",
           "archivedAt": "2026-10-20"
+        },
+        {
+          "title": "SensioLabs retirement and Symfony CLI instructions",
+          "url": "https://github.com/sensiolabs/security-checker/blob/master/README.md",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/sensiolabs/security-checker/789ae9a586bef6ec8261cad09c771627e57d13c2/README.md",
+          "archivedAt": "2021-01-15"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-20",
-        "reviewedAt": "2026-10-20",
+        "reviewedAt": "2026-12-05",
         "reviewer": "arminazimi",
         "reviewers": [
           "arminazimi"
@@ -2353,7 +2360,15 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "replacements": [
+        {
+          "purl": "pkg:github/symfony-cli/symfony-cli",
+          "name": "Symfony CLI",
+          "kind": "alternative",
+          "note": "Use the CLI security:check command."
+        }
+      ]
     }
   ]
 }

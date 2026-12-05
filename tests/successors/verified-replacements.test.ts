@@ -82,3 +82,40 @@ test("Python removed-module targets and an explicit PEP 594 absence survive the 
   assert.deepEqual(msilib?.noSuccessor, { reason: "vendor-names-none", source: "https://peps.python.org/pep-0594/" });
   assert.ok(msilib?.sources.some(({ archiveUrl }) => archiveUrl?.endsWith("/peps/pep-0594.rst")));
 });
+
+test("package migration details preserve version and runtime boundaries", () => {
+  const [protobuf] = replacementsFor("pkg:golang/github.com/golang/protobuf", "1.5.4");
+  assert.equal(protobuf?.purl, "pkg:golang/google.golang.org/protobuf");
+  assert.deepEqual(check("pkg:golang/google.golang.org/protobuf", "1.36.12").matches, []);
+
+  const [bundled] = replacementsFor("pkg:npm/%40types/dompurify", "3.2.0");
+  assert.equal(bundled?.purl, "pkg:npm/dompurify");
+  assert.ok(versContains(bundled?.vers ?? "", "3.2.0"));
+  assert.ok(!versContains(bundled?.vers ?? "", "3.1.7"));
+  assert.deepEqual(replacementsFor("pkg:npm/%40types/dompurify", "3.0.5"), []);
+
+  const [esm, commonjs] = replacementsFor("pkg:npm/uuid", "10.0.0");
+  assert.ok(versContains(esm?.vers ?? "", "14.0.3"));
+  assert.ok(!versContains(esm?.vers ?? "", "11.1.0"));
+  assert.ok(versContains(commonjs?.vers ?? "", "11.1.0"));
+  assert.ok(!versContains(commonjs?.vers ?? "", "12.0.0-rc.1"));
+
+  const [eslint] = replacementsFor("pkg:npm/eslint", "9.39.5");
+  assert.ok(versContains(eslint?.vers ?? "", "10.16.0"));
+  assert.ok(!versContains(eslint?.vers ?? "", "11.0.0-rc.1"));
+  assert.match(eslint?.note ?? "", /22\.13\+/u);
+});
+
+test("npm's archived support withdrawals do not invent migration targets", () => {
+  for (const [name, version] of [
+    ["are-we-there-yet", "4.0.2"],
+    ["har-validator", "5.1.5"],
+  ] as const) {
+    const details = replacementFor(`pkg:npm/${name}`, version, { details: true });
+    assert.deepEqual(details.noSuccessor, {
+      reason: "vendor-names-none",
+      source: `https://www.npmjs.com/package/${name}`,
+    });
+    assert.deepEqual(details.replacements, []);
+  }
+});

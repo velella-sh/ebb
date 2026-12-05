@@ -102,6 +102,16 @@
       "purl": "pkg:composer/laravel/framework",
       "version": "13.0.0",
       "rules": ["php.package.laravel.framework-13.end-of-support"]
+    },
+    {
+      "purl": "pkg:composer/sensiolabs/security-checker",
+      "version": "6.0.3",
+      "rules": ["php.package.sensiolabs.security-checker.abandoned"]
+    },
+    {
+      "purl": "pkg:github/symfony-cli/symfony-cli",
+      "version": "5.23.0",
+      "rules": []
     }
   ]
 }
