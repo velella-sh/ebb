@@ -294,7 +294,7 @@ export async function writeSitePages(options: {
     }),
     writeFile(join(out, "explorer.json"), `${JSON.stringify(explorer)}\n`),
     writeFile(join(out, "rules.json"), `${JSON.stringify(uniqueLabels(rulePages), null, 2)}\n`),
-    writeFile(join(out, "comparisons.json"), `${JSON.stringify(uniqueLabels(comparisons), null, 2)}\n`),
+    writeFile(join(out, "comparisons.json"), `${JSON.stringify(uniqueLabels(comparisons))}\n`),
     writeFile(join(out, "data-releases.json"), `${JSON.stringify(releases, null, 2)}\n`),
     writeFile(join(out, "deadline-months.json"), `${JSON.stringify(months, null, 2)}\n`),
   ]);
