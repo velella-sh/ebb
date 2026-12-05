@@ -7,7 +7,8 @@ tool_dir=${2:?Use an absolute tool directory}
 day=${3:?Supply the scan date}
 output=${4:?Supply an output directory}
 fixture_dir=${5:-}
-lock=${EBB_REPO_SCAN_LOCK:-$(dirname "$0")/syft.lock.json}
+scan_dir=$(cd "$(dirname "$0")" && pwd -P)
+lock=${EBB_REPO_SCAN_LOCK:-$scan_dir/syft.lock.json}
 if [[ ! "$day" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
   echo "Use a YYYY-MM-DD scan day." >&2
   exit 2
@@ -39,8 +40,7 @@ ebb="$tool_dir/node_modules/.bin/ebb"
 scan=( "$ebb" )
 if [ -z "$fixture_dir" ]; then
   version=$(jq -er .dataVersion "$lock")
-  pin_module=$(cd "$(dirname "$0")" && pwd -P)/pin-data.mjs
-  scan=(env "EBB_SCAN_DATA_VERSION=$version" node --import "$pin_module" "$ebb")
+  scan=(env "EBB_SCAN_DATA_VERSION=$version" node --import "$scan_dir/pin-data.mjs" "$ebb")
   offline "${scan[@]}" data-status --json | \
     jq -e --arg version "$version" '.source == "pinned" and .version == $version' >/dev/null
 fi
@@ -50,7 +50,7 @@ if [ -e "$output/results.jsonl" ]; then
   exit 2
 fi
 
-docker_bases=$(cd "$(dirname "$0")/../.." && pwd -P)/.github/action-canary/docker-bases.mjs
+docker_bases=$(cd "$scan_dir/../.." && pwd -P)/.github/action-canary/docker-bases.mjs
 while IFS= read -r pin; do
   repo=$(jq -er .repository <<< "$pin")
   sha=$(jq -er .sha <<< "$pin")
@@ -80,12 +80,7 @@ sbom.components = [...(sbom.components ?? []), ...dockerBases(readFileSync(docke
 writeFileSync(sbomPath, JSON.stringify(sbom));
 JS
   fi
-  # The document serial, generation timestamp and root component reference vary with the run directory.
-  jq -S --arg root "$sha" '
-    .metadata.component["bom-ref"] as $original |
-    del(.serialNumber, .metadata.timestamp) |
-    if $original == null then . else walk(if . == $original then $root else . end) end
-  ' "$stage/original.json" > "$stage/sbom.json"
+  jq -S --arg root "$sha" -f "$scan_dir/normalize-cyclonedx.jq" "$stage/original.json" > "$stage/sbom.json"
   digest=$(shasum -a 256 "$stage/sbom.json" | cut -d' ' -f1)
   exit_code=0
   offline "${scan[@]}" check-all "$stage/sbom.json" --json --as-of "$day" > "$stage/ebb.json" || exit_code=$?
