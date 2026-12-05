@@ -30,6 +30,17 @@ test("review tool distinguishes an observed result from unavailable evidence", (
     evidenceChecks(rule, { today: at, observations }, tool).map(({ result }) => result),
     ["pass", "pass", "skipped"],
   );
+  const exact = `https://web.archive.org/web/20261001122633/${source.url}`;
+  source.archiveUrl = exact;
+  source.archivedAt = "2026-10-01";
+  observations.set(exact, { status: 200, finalUrl: exact, title: null });
+  assert.equal(evidenceChecks(rule, { today: at, observations }, tool)[2]?.result, "pass");
+  observations.set(exact, {
+    status: 200,
+    finalUrl: `https://web.archive.org/web/20261002122633/${source.url}`,
+    title: null,
+  });
+  assert.equal(evidenceChecks(rule, { today: at, observations }, tool)[2]?.result, "fail");
   assert.deepEqual(
     evidenceChecks(rule, { today: at }, tool).map(({ result }) => result),
     ["skipped", "skipped", "skipped"],
