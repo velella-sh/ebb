@@ -156,54 +156,21 @@ function verifyRelease(repo: string, tag: string, cwd: string, listing: string[]
   console.log(`${tag}: verified ${plan.assets.length} signed assets`);
 }
 
-function signExistingCutoff(repo: string, tag: string, cwd: string, listing: string[]): void {
-  if (!cutoffTag.test(tag)) throw new Error("Only cutoff-YYYY-MM-DD releases can be signed retroactively");
-  const plan = planRelease(tag, listing);
-  if (plan.assets.some((name) => !listing.includes(name)))
-    throw new Error("The existing release is missing a payload or checksum list");
-  download(repo, tag, cwd, plan.assets);
-  const hashes = readAssetChecksums(readFileSync(join(cwd, "SHA256SUMS"), "utf8"));
-  if (
-    plan.assets.length !== hashes.size + 1 ||
-    plan.assets.some((name) => name !== "SHA256SUMS" && !hashes.has(name))
-  ) {
-    throw new Error("Existing checksum list does not describe the release payloads");
-  }
-  for (const [name, digest] of hashes) checksum(cwd, name, digest);
-  const existing = plan.assets.filter((name) => listing.includes(`${name}${suffix}`));
-  if (existing.length)
-    download(
-      repo,
-      tag,
-      cwd,
-      existing.map((name) => `${name}${suffix}`),
-    );
-  for (const name of existing) verifyBlob(repo, tag, "cutoff", cwd, name);
-  const pending = plan.assets.filter((name) => !existing.includes(name));
-  for (const name of pending) {
-    command("cosign", ["sign-blob", "--yes", "--bundle", `${name}${suffix}`, name], cwd);
-    verifyBlob(repo, tag, "cutoff", cwd, name);
-  }
-  if (pending.length)
-    command("gh", ["release", "upload", tag, "--repo", repo, ...pending.map((name) => `${name}${suffix}`)], cwd);
-}
-
 function main(): void {
   const [mode, repo, tag] = process.argv.slice(2);
   if (
-    (mode !== "verify" && mode !== "sign-cutoff") ||
+    mode !== "verify" ||
     !repo ||
     !safeRepository.test(repo) ||
     !tag ||
     ![dataTag, cutoffTag, scanTag, softwareTag].some((pattern) => pattern.test(tag))
   ) {
-    throw new Error("Usage: release-signatures.ts verify | sign-cutoff <owner/repo> <release tag>");
+    throw new Error("Usage: release-signatures.ts verify <owner/repo> <release tag>");
   }
   const scratch = mkdtempSync(join(tmpdir(), "ebb-release-signatures-"));
   try {
     const listing = releaseAssets(repo, tag);
-    if (mode === "verify") verifyRelease(repo, tag, scratch, listing);
-    else signExistingCutoff(repo, tag, scratch, listing);
+    verifyRelease(repo, tag, scratch, listing);
   } finally {
     rmSync(scratch, { recursive: true, force: true });
   }
