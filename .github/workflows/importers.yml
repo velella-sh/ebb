@@ -37,7 +37,7 @@ jobs:
     name: draft (${{ matrix.importer }})
     runs-on: ubuntu-latest
     timeout-minutes: >-
-      ${{ ((startsWith(matrix.importer, 'pypi-') && vars.EBB_PYPI_RANKED == 'true')
+      ${{ ((startsWith(matrix.importer, 'pypi-') && vars.EBB_PYPI_RANKED != 'false')
       || (matrix.importer == 'dotnet-2' && vars.EBB_NUGET_RANKED == 'true')) && 55 || 20 }}
     permissions:
       contents: read
@@ -101,7 +101,7 @@ jobs:
       - run: npm run build --silent
         if: env.EBB_ACTION_RETIREMENTS_DISABLED != 'true'
       - name: Reuse the compact PyPI status cache
-        if: startsWith(matrix.importer, 'pypi-') && vars.EBB_PYPI_RANKED == 'true'
+        if: startsWith(matrix.importer, 'pypi-') && vars.EBB_PYPI_RANKED != 'false'
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .cache/pypi-status
@@ -136,7 +136,7 @@ jobs:
           if [[ "$IMPORTER" == kubernetes-gates ]]; then
             args+=(--gate-website .kubernetes-website)
           fi
-          if [[ "$IMPORTER" == pypi-* && "$PYPI_RANKED" == true ]]; then
+          if [[ "$IMPORTER" == pypi-* && "$PYPI_RANKED" != false ]]; then
             args+=(--pypi-selection tools/importers/selection/pypi-top.json --pypi-cache .cache/pypi-status)
           fi
           if [[ "$IMPORTER" == dotnet-2 && "$NUGET_RANKED" == true ]]; then
@@ -182,7 +182,7 @@ jobs:
           steps.generate.outcome == 'success'
           && matrix.importer != 'dotnet-2'
           && (!startsWith(matrix.importer, 'pypi-')
-          || (matrix.importer == 'pypi-status' && vars.EBB_PYPI_RANKED != 'true'))
+          || (matrix.importer == 'pypi-status' && vars.EBB_PYPI_RANKED == 'false'))
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: all-drafts-${{ matrix.importer }}
@@ -191,7 +191,7 @@ jobs:
       - name: Keep the drafts
         if: >-
           steps.diff.outputs.changed == 'true'
-          && (matrix.importer != 'pypi-inactive' || vars.EBB_PYPI_RANKED == 'true')
+          && (matrix.importer != 'pypi-inactive' || vars.EBB_PYPI_RANKED != 'false')
           && (matrix.importer != 'dotnet-2' || vars.EBB_NUGET_RANKED == 'true')
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
@@ -248,6 +248,7 @@ jobs:
   propose:
     name: propose (${{ matrix.importer }})
     needs: draft
+    if: ${{ !cancelled() && !inputs.coverage-only }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -300,14 +301,16 @@ jobs:
           - swift-1
           - terraform-1
     env:
+      # A successful PyPI draft can publish even if an unrelated matrix job failed.
+      EBB_SKIP_PROPOSAL: ${{ needs.draft.result != 'success' && !startsWith(matrix.importer, 'pypi-') }}
       EBB_ACTION_RETIREMENTS_DISABLED: ${{ contains(fromJSON('["actions-archived","runner-images"]'), matrix.importer) && vars.EBB_ACTION_RETIREMENTS != 'true' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        if: env.EBB_ACTION_RETIREMENTS_DISABLED != 'true'
+        if: env.EBB_SKIP_PROPOSAL != 'true' && env.EBB_ACTION_RETIREMENTS_DISABLED != 'true'
         # zizmor: ignore[artipacked] -- it pushes the importer branch with the checkout token
       - name: Fetch the drafts, if this importer found a difference
         id: fetch
-        if: env.EBB_ACTION_RETIREMENTS_DISABLED != 'true'
+        if: env.EBB_SKIP_PROPOSAL != 'true' && env.EBB_ACTION_RETIREMENTS_DISABLED != 'true'
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         continue-on-error: true
         with:
@@ -332,7 +335,7 @@ jobs:
         run: |
           branch="importers/${IMPORTER}"
           pr_args=()
-          if [[ "$IMPORTER" == pypi-* && "$PYPI_RANKED" == true ]]; then
+          if [[ "$IMPORTER" == pypi-* && "$PYPI_RANKED" != false ]]; then
             branch="$branch-ranked"
             pr_args+=(--draft)
           fi
@@ -432,7 +435,7 @@ jobs:
         if: >-
           steps.fetch.outcome == 'success'
           && matrix.importer != 'php-2'
-          && (matrix.importer != 'pypi-status' || vars.EBB_PYPI_RANKED != 'true')
+          && (matrix.importer != 'pypi-status' || vars.EBB_PYPI_RANKED == 'false')
           && matrix.importer != 'dotnet-2'
         env:
           GH_TOKEN: ${{ github.token }}

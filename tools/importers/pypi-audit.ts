@@ -13,10 +13,13 @@ import type { ImporterContext } from "./types.js";
 export interface PypiObservations {
   date: string;
   selectionSha256: string;
+  selection?: Pick<TopList, "sourceUrl" | "sourceDate" | "fetchedAt"> & { count: number };
   observations: PypiObservation[];
 }
 
 export async function capturePypiObservations(selection: TopList, context: ImporterContext, output: string) {
+  const { sourceUrl, sourceDate, fetchedAt, packages } = selection;
+  const ranking = { sourceUrl, sourceDate, fetchedAt, count: packages.length };
   const snapshot = await readFile(output, "utf8")
     .then((text) => JSON.parse(text) as PypiObservations)
     .catch((error: NodeJS.ErrnoException): PypiObservations => {
@@ -36,6 +39,8 @@ export async function capturePypiObservations(selection: TopList, context: Impor
   ) {
     throw new Error("PyPI audit checkpoint does not match the pinned ranking prefix.");
   }
+
+  snapshot.selection = ranking;
 
   async function saveCheckpoint() {
     const temporary = `${output}.${process.pid}.tmp`;

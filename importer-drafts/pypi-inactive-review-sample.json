@@ -4,6 +4,375 @@
   "observedAt": "2026-12-05",
   "rules": [
     {
+      "id": "python.package.apify-shared.deprecated",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/apify-shared",
+      "vers": "vers:pypi/*",
+      "event": "deprecated",
+      "title": "apify-shared is deprecated on PyPI",
+      "summary": "DEPRECATED - Tools and constants shared across Apify projects.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "apify-shared on PyPI",
+          "url": "https://pypi.org/project/apify-shared/",
+          "accessedAt": "2026-12-05"
+        },
+        {
+          "title": "apify-shared latest release metadata",
+          "url": "https://pypi.org/pypi/apify-shared/json",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "imported",
+        "importer": "pypi-inactive"
+      },
+      "confidence": "likely",
+      "confidenceNote": "PyPI lists the Inactive release classifier without an effective date. The draft awaits review.",
+      "x-pypi": {
+        "evidence": {
+          "version": "2.3.0",
+          "uploadedAt": "2026-08-03",
+          "classifier": true,
+          "notice": "DEPRECATED - Tools and constants shared across Apify projects."
+        },
+        "statusUrl": "https://pypi.org/simple/apify-shared/"
+      },
+      "x-python": {
+        "kind": "package",
+        "package": "apify-shared"
+      }
+    },
+    {
+      "id": "python.package.avro-python3.deprecated",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/avro-python3",
+      "vers": "vers:pypi/*",
+      "event": "deprecated",
+      "title": "avro-python3 is deprecated on PyPI",
+      "summary": "PyPI lists avro-python3 1.10.2 as Development Status :: 7 - Inactive.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "avro-python3 on PyPI",
+          "url": "https://pypi.org/project/avro-python3/",
+          "accessedAt": "2026-12-05"
+        },
+        {
+          "title": "avro-python3 latest release metadata",
+          "url": "https://pypi.org/pypi/avro-python3/json",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "imported",
+        "importer": "pypi-inactive"
+      },
+      "confidence": "likely",
+      "confidenceNote": "PyPI lists the Inactive release classifier without an effective date. The draft awaits review.",
+      "x-pypi": {
+        "evidence": {
+          "version": "1.10.2",
+          "uploadedAt": "2021-03-17",
+          "classifier": true
+        },
+        "statusUrl": "https://pypi.org/simple/avro-python3/"
+      },
+      "x-python": {
+        "kind": "package",
+        "package": "avro-python3"
+      }
+    },
+    {
+      "id": "python.package.azure-mgmt-batchai.deprecated",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/azure-mgmt-batchai",
+      "vers": "vers:pypi/*",
+      "event": "deprecated",
+      "title": "azure-mgmt-batchai is deprecated on PyPI",
+      "summary": "PyPI lists azure-mgmt-batchai 7.0.0 as Development Status :: 7 - Inactive.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "azure-mgmt-batchai on PyPI",
+          "url": "https://pypi.org/project/azure-mgmt-batchai/",
+          "accessedAt": "2026-12-05"
+        },
+        {
+          "title": "azure-mgmt-batchai latest release metadata",
+          "url": "https://pypi.org/pypi/azure-mgmt-batchai/json",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "imported",
+        "importer": "pypi-inactive"
+      },
+      "confidence": "likely",
+      "confidenceNote": "PyPI lists the Inactive release classifier without an effective date. The draft awaits review.",
+      "x-pypi": {
+        "evidence": {
+          "version": "7.0.0",
+          "uploadedAt": "2024-10-31",
+          "classifier": true
+        },
+        "statusUrl": "https://pypi.org/simple/azure-mgmt-batchai/"
+      },
+      "x-python": {
+        "kind": "package",
+        "package": "azure-mgmt-batchai"
+      }
+    },
+    {
+      "id": "python.package.azure-mgmt-media.deprecated",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/azure-mgmt-media",
+      "vers": "vers:pypi/*",
+      "event": "deprecated",
+      "title": "azure-mgmt-media is deprecated on PyPI",
+      "summary": "PyPI lists azure-mgmt-media 10.2.1 as Development Status :: 7 - Inactive.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "azure-mgmt-media on PyPI",
+          "url": "https://pypi.org/project/azure-mgmt-media/",
+          "accessedAt": "2026-12-05"
+        },
+        {
+          "title": "azure-mgmt-media latest release metadata",
+          "url": "https://pypi.org/pypi/azure-mgmt-media/json",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "imported",
+        "importer": "pypi-inactive"
+      },
+      "confidence": "likely",
+      "confidenceNote": "PyPI lists the Inactive release classifier without an effective date. The draft awaits review.",
+      "x-pypi": {
+        "evidence": {
+          "version": "10.2.1",
+          "uploadedAt": "2025-06-03",
+          "classifier": true
+        },
+        "statusUrl": "https://pypi.org/simple/azure-mgmt-media/"
+      },
+      "x-python": {
+        "kind": "package",
+        "package": "azure-mgmt-media"
+      }
+    },
+    {
+      "id": "python.package.azure-mgmt-scheduler.deprecated",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/azure-mgmt-scheduler",
+      "vers": "vers:pypi/*",
+      "event": "deprecated",
+      "title": "azure-mgmt-scheduler is deprecated on PyPI",
+      "summary": "PyPI lists azure-mgmt-scheduler 7.0.0 as Development Status :: 7 - Inactive.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "azure-mgmt-scheduler on PyPI",
+          "url": "https://pypi.org/project/azure-mgmt-scheduler/",
+          "accessedAt": "2026-12-05"
+        },
+        {
+          "title": "azure-mgmt-scheduler latest release metadata",
+          "url": "https://pypi.org/pypi/azure-mgmt-scheduler/json",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "imported",
+        "importer": "pypi-inactive"
+      },
+      "confidence": "likely",
+      "confidenceNote": "PyPI lists the Inactive release classifier without an effective date. The draft awaits review.",
+      "x-pypi": {
+        "evidence": {
+          "version": "7.0.0",
+          "uploadedAt": "2024-10-31",
+          "classifier": true
+        },
+        "statusUrl": "https://pypi.org/simple/azure-mgmt-scheduler/"
+      },
+      "x-python": {
+        "kind": "package",
+        "package": "azure-mgmt-scheduler"
+      }
+    },
+    {
+      "id": "python.package.azure-mgmt.deprecated",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/azure-mgmt",
+      "vers": "vers:pypi/*",
+      "event": "deprecated",
+      "title": "azure-mgmt is deprecated on PyPI",
+      "summary": "PyPI lists azure-mgmt 5.0.0 as Development Status :: 7 - Inactive.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "azure-mgmt on PyPI",
+          "url": "https://pypi.org/project/azure-mgmt/",
+          "accessedAt": "2026-12-05"
+        },
+        {
+          "title": "azure-mgmt latest release metadata",
+          "url": "https://pypi.org/pypi/azure-mgmt/json",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "imported",
+        "importer": "pypi-inactive"
+      },
+      "confidence": "likely",
+      "confidenceNote": "PyPI lists the Inactive release classifier without an effective date. The draft awaits review.",
+      "x-pypi": {
+        "evidence": {
+          "version": "5.0.0",
+          "uploadedAt": "2020-04-08",
+          "classifier": true
+        },
+        "statusUrl": "https://pypi.org/simple/azure-mgmt/"
+      },
+      "x-python": {
+        "kind": "package",
+        "package": "azure-mgmt"
+      }
+    },
+    {
+      "id": "python.package.azure-servicemanagement-legacy.deprecated",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/azure-servicemanagement-legacy",
+      "vers": "vers:pypi/*",
+      "event": "deprecated",
+      "title": "azure-servicemanagement-legacy is deprecated on PyPI",
+      "summary": "PyPI lists azure-servicemanagement-legacy 0.20.8 as Development Status :: 7 - Inactive.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "azure-servicemanagement-legacy on PyPI",
+          "url": "https://pypi.org/project/azure-servicemanagement-legacy/",
+          "accessedAt": "2026-12-05"
+        },
+        {
+          "title": "azure-servicemanagement-legacy latest release metadata",
+          "url": "https://pypi.org/pypi/azure-servicemanagement-legacy/json",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "imported",
+        "importer": "pypi-inactive"
+      },
+      "confidence": "likely",
+      "confidenceNote": "PyPI lists the Inactive release classifier without an effective date. The draft awaits review.",
+      "x-pypi": {
+        "evidence": {
+          "version": "0.20.8",
+          "uploadedAt": "2024-11-01",
+          "classifier": true
+        },
+        "statusUrl": "https://pypi.org/simple/azure-servicemanagement-legacy/"
+      },
+      "x-python": {
+        "kind": "package",
+        "package": "azure-servicemanagement-legacy"
+      }
+    },
+    {
+      "id": "python.package.azure.deprecated",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/azure",
+      "vers": "vers:pypi/*",
+      "event": "deprecated",
+      "title": "azure is deprecated on PyPI",
+      "summary": "PyPI lists azure 5.0.0 as Development Status :: 7 - Inactive.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "azure on PyPI",
+          "url": "https://pypi.org/project/azure/",
+          "accessedAt": "2026-12-05"
+        },
+        {
+          "title": "azure latest release metadata",
+          "url": "https://pypi.org/pypi/azure/json",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "imported",
+        "importer": "pypi-inactive"
+      },
+      "confidence": "likely",
+      "confidenceNote": "PyPI lists the Inactive release classifier without an effective date. The draft awaits review.",
+      "x-pypi": {
+        "evidence": {
+          "version": "5.0.0",
+          "uploadedAt": "2020-04-08",
+          "classifier": true
+        },
+        "statusUrl": "https://pypi.org/simple/azure/"
+      },
+      "x-python": {
+        "kind": "package",
+        "package": "azure"
+      }
+    },
+    {
       "id": "python.package.bleach.deprecated",
       "ecosystem": "python",
       "purl": "pkg:pypi/bleach",
@@ -39,6 +408,7 @@
         "importer": "pypi-inactive"
       },
       "confidence": "likely",
+      "confidenceNote": "PyPI lists the Inactive release classifier without an effective date. The draft awaits review.",
       "x-pypi": {
         "evidence": {
           "version": "6.4.0",
@@ -50,8 +420,53 @@
       "x-python": {
         "kind": "package",
         "package": "bleach"
+      }
+    },
+    {
+      "id": "python.package.bumpversion.deprecated",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/bumpversion",
+      "vers": "vers:pypi/*",
+      "event": "deprecated",
+      "title": "bumpversion is deprecated on PyPI",
+      "summary": "PyPI lists bumpversion 0.6.0 as Development Status :: 7 - Inactive.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "bumpversion on PyPI",
+          "url": "https://pypi.org/project/bumpversion/",
+          "accessedAt": "2026-12-05"
+        },
+        {
+          "title": "bumpversion latest release metadata",
+          "url": "https://pypi.org/pypi/bumpversion/json",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "imported",
+        "importer": "pypi-inactive"
       },
-      "confidenceNote": "PyPI lists the Inactive release classifier without an effective date. The draft awaits review."
+      "confidence": "likely",
+      "confidenceNote": "PyPI lists the Inactive release classifier without an effective date. The draft awaits review.",
+      "x-pypi": {
+        "evidence": {
+          "version": "0.6.0",
+          "uploadedAt": "2020-05-14",
+          "classifier": true
+        },
+        "statusUrl": "https://pypi.org/simple/bumpversion/"
+      },
+      "x-python": {
+        "kind": "package",
+        "package": "bumpversion"
+      }
     },
     {
       "id": "python.package.click-plugins.deprecated",
@@ -89,6 +504,7 @@
         "importer": "pypi-inactive"
       },
       "confidence": "likely",
+      "confidenceNote": "PyPI lists the Inactive release classifier without an effective date. The draft awaits review.",
       "x-pypi": {
         "evidence": {
           "version": "1.1.1.2",
@@ -100,8 +516,54 @@
       "x-python": {
         "kind": "package",
         "package": "click-plugins"
+      }
+    },
+    {
+      "id": "python.package.daytona-sdk.deprecated",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/daytona-sdk",
+      "vers": "vers:pypi/*",
+      "event": "deprecated",
+      "title": "daytona-sdk is deprecated on PyPI",
+      "summary": "Deprecated: please migrate to the 'daytona' package. This alias is being phased out.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "daytona-sdk on PyPI",
+          "url": "https://pypi.org/project/daytona-sdk/",
+          "accessedAt": "2026-12-05"
+        },
+        {
+          "title": "daytona-sdk latest release metadata",
+          "url": "https://pypi.org/pypi/daytona-sdk/json",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "imported",
+        "importer": "pypi-inactive"
       },
-      "confidenceNote": "PyPI lists the Inactive release classifier without an effective date. The draft awaits review."
+      "confidence": "likely",
+      "confidenceNote": "PyPI lists the Inactive release classifier without an effective date. The draft awaits review.",
+      "x-pypi": {
+        "evidence": {
+          "version": "0.238.0",
+          "uploadedAt": "2026-12-04",
+          "classifier": true,
+          "notice": "Deprecated: please migrate to the 'daytona' package. This alias is being phased out."
+        },
+        "statusUrl": "https://pypi.org/simple/daytona-sdk/"
+      },
+      "x-python": {
+        "kind": "package",
+        "package": "daytona-sdk"
+      }
     },
     {
       "id": "python.package.google-generativeai.deprecated",
@@ -139,6 +601,7 @@
         "importer": "pypi-inactive"
       },
       "confidence": "likely",
+      "confidenceNote": "PyPI lists the Inactive release classifier without an effective date. The draft awaits review.",
       "x-pypi": {
         "evidence": {
           "version": "0.8.6",
@@ -150,8 +613,7 @@
       "x-python": {
         "kind": "package",
         "package": "google-generativeai"
-      },
-      "confidenceNote": "PyPI lists the Inactive release classifier without an effective date. The draft awaits review."
+      }
     },
     {
       "id": "python.package.hijri-converter.deprecated",
@@ -189,6 +651,14 @@
         "importer": "pypi-inactive"
       },
       "confidence": "likely",
+      "confidenceNote": "PyPI lists the Inactive release classifier without an effective date. The draft awaits review.",
+      "replacements": [
+        {
+          "purl": "pkg:pypi/hijridate",
+          "name": "hijridate",
+          "kind": "successor"
+        }
+      ],
       "x-pypi": {
         "evidence": {
           "version": "2.3.2.post1",
@@ -201,15 +671,7 @@
       "x-python": {
         "kind": "package",
         "package": "hijri-converter"
-      },
-      "confidenceNote": "PyPI lists the Inactive release classifier without an effective date. The draft awaits review.",
-      "replacements": [
-        {
-          "purl": "pkg:pypi/hijridate",
-          "name": "hijridate",
-          "kind": "successor"
-        }
-      ]
+      }
     },
     {
       "id": "python.package.jsonfield.deprecated",
@@ -247,6 +709,7 @@
         "importer": "pypi-inactive"
       },
       "confidence": "likely",
+      "confidenceNote": "PyPI lists the Inactive release classifier without an effective date. The draft awaits review.",
       "x-pypi": {
         "evidence": {
           "version": "3.2.0",
@@ -258,13 +721,483 @@
       "x-python": {
         "kind": "package",
         "package": "jsonfield"
+      }
+    },
+    {
+      "id": "python.package.mkdocs-material.deprecated",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/mkdocs-material",
+      "vers": "vers:pypi/*",
+      "event": "deprecated",
+      "title": "mkdocs-material is deprecated on PyPI",
+      "summary": "PyPI lists mkdocs-material 9.8.2 as Development Status :: 7 - Inactive.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "mkdocs-material on PyPI",
+          "url": "https://pypi.org/project/mkdocs-material/",
+          "accessedAt": "2026-12-05"
+        },
+        {
+          "title": "mkdocs-material latest release metadata",
+          "url": "https://pypi.org/pypi/mkdocs-material/json",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "imported",
+        "importer": "pypi-inactive"
       },
-      "confidenceNote": "PyPI lists the Inactive release classifier without an effective date. The draft awaits review."
+      "confidence": "likely",
+      "confidenceNote": "PyPI lists the Inactive release classifier without an effective date. The draft awaits review.",
+      "x-pypi": {
+        "evidence": {
+          "version": "9.8.2",
+          "uploadedAt": "2026-11-19",
+          "classifier": true
+        },
+        "statusUrl": "https://pypi.org/simple/mkdocs-material/"
+      },
+      "x-python": {
+        "kind": "package",
+        "package": "mkdocs-material"
+      }
+    },
+    {
+      "id": "python.package.msrestazure.deprecated",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/msrestazure",
+      "vers": "vers:pypi/*",
+      "event": "deprecated",
+      "title": "msrestazure is deprecated on PyPI",
+      "summary": "PyPI lists msrestazure 0.6.4.post1 as Development Status :: 7 - Inactive.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "msrestazure on PyPI",
+          "url": "https://pypi.org/project/msrestazure/",
+          "accessedAt": "2026-12-05"
+        },
+        {
+          "title": "msrestazure latest release metadata",
+          "url": "https://pypi.org/pypi/msrestazure/json",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "imported",
+        "importer": "pypi-inactive"
+      },
+      "confidence": "likely",
+      "confidenceNote": "PyPI lists the Inactive release classifier without an effective date. The draft awaits review.",
+      "x-pypi": {
+        "evidence": {
+          "version": "0.6.4.post1",
+          "uploadedAt": "2024-04-10",
+          "classifier": true
+        },
+        "statusUrl": "https://pypi.org/simple/msrestazure/"
+      },
+      "x-python": {
+        "kind": "package",
+        "package": "msrestazure"
+      }
+    },
+    {
+      "id": "python.package.neptune-fetcher.deprecated",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/neptune-fetcher",
+      "vers": "vers:pypi/*",
+      "event": "deprecated",
+      "title": "neptune-fetcher is deprecated on PyPI",
+      "summary": "PyPI lists neptune-fetcher 0.23.0 as Development Status :: 7 - Inactive.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "neptune-fetcher on PyPI",
+          "url": "https://pypi.org/project/neptune-fetcher/",
+          "accessedAt": "2026-12-05"
+        },
+        {
+          "title": "neptune-fetcher latest release metadata",
+          "url": "https://pypi.org/pypi/neptune-fetcher/json",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "imported",
+        "importer": "pypi-inactive"
+      },
+      "confidence": "likely",
+      "confidenceNote": "PyPI lists the Inactive release classifier without an effective date. The draft awaits review.",
+      "x-pypi": {
+        "evidence": {
+          "version": "0.23.0",
+          "uploadedAt": "2025-09-18",
+          "classifier": true
+        },
+        "statusUrl": "https://pypi.org/simple/neptune-fetcher/"
+      },
+      "x-python": {
+        "kind": "package",
+        "package": "neptune-fetcher"
+      }
+    },
+    {
+      "id": "python.package.oauth2client.deprecated",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/oauth2client",
+      "vers": "vers:pypi/*",
+      "event": "deprecated",
+      "title": "oauth2client is deprecated on PyPI",
+      "summary": "PyPI lists oauth2client 4.1.3 as Development Status :: 7 - Inactive.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "oauth2client on PyPI",
+          "url": "https://pypi.org/project/oauth2client/",
+          "accessedAt": "2026-12-05"
+        },
+        {
+          "title": "oauth2client latest release metadata",
+          "url": "https://pypi.org/pypi/oauth2client/json",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "imported",
+        "importer": "pypi-inactive"
+      },
+      "confidence": "likely",
+      "confidenceNote": "PyPI lists the Inactive release classifier without an effective date. The draft awaits review.",
+      "x-pypi": {
+        "evidence": {
+          "version": "4.1.3",
+          "uploadedAt": "2018-09-07",
+          "classifier": true
+        },
+        "statusUrl": "https://pypi.org/simple/oauth2client/"
+      },
+      "x-python": {
+        "kind": "package",
+        "package": "oauth2client"
+      }
+    },
+    {
+      "id": "python.package.pynvml.deprecated",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/pynvml",
+      "vers": "vers:pypi/*",
+      "event": "deprecated",
+      "title": "pynvml is deprecated on PyPI",
+      "summary": "PyPI lists pynvml 13.0.1 as Development Status :: 7 - Inactive.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "pynvml on PyPI",
+          "url": "https://pypi.org/project/pynvml/",
+          "accessedAt": "2026-12-05"
+        },
+        {
+          "title": "pynvml latest release metadata",
+          "url": "https://pypi.org/pypi/pynvml/json",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "imported",
+        "importer": "pypi-inactive"
+      },
+      "confidence": "likely",
+      "confidenceNote": "PyPI lists the Inactive release classifier without an effective date. The draft awaits review.",
+      "x-pypi": {
+        "evidence": {
+          "version": "13.0.1",
+          "uploadedAt": "2025-09-05",
+          "classifier": true
+        },
+        "statusUrl": "https://pypi.org/simple/pynvml/"
+      },
+      "x-python": {
+        "kind": "package",
+        "package": "pynvml"
+      }
+    },
+    {
+      "id": "python.package.pytest-forked.deprecated",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/pytest-forked",
+      "vers": "vers:pypi/*",
+      "event": "deprecated",
+      "title": "pytest-forked is deprecated on PyPI",
+      "summary": "PyPI lists pytest-forked 1.7.5 as Development Status :: 7 - Inactive.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "pytest-forked on PyPI",
+          "url": "https://pypi.org/project/pytest-forked/",
+          "accessedAt": "2026-12-05"
+        },
+        {
+          "title": "pytest-forked latest release metadata",
+          "url": "https://pypi.org/pypi/pytest-forked/json",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "imported",
+        "importer": "pypi-inactive"
+      },
+      "confidence": "likely",
+      "confidenceNote": "PyPI lists the Inactive release classifier without an effective date. The draft awaits review.",
+      "x-pypi": {
+        "evidence": {
+          "version": "1.7.5",
+          "uploadedAt": "2026-08-08",
+          "classifier": true
+        },
+        "statusUrl": "https://pypi.org/simple/pytest-forked/"
+      },
+      "x-python": {
+        "kind": "package",
+        "package": "pytest-forked"
+      }
+    },
+    {
+      "id": "python.package.python-chess.deprecated",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/python-chess",
+      "vers": "vers:pypi/*",
+      "event": "deprecated",
+      "title": "python-chess is deprecated on PyPI",
+      "summary": "PyPI lists python-chess 1.999 as Development Status :: 7 - Inactive.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "python-chess on PyPI",
+          "url": "https://pypi.org/project/python-chess/",
+          "accessedAt": "2026-12-05"
+        },
+        {
+          "title": "python-chess latest release metadata",
+          "url": "https://pypi.org/pypi/python-chess/json",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "imported",
+        "importer": "pypi-inactive"
+      },
+      "confidence": "likely",
+      "confidenceNote": "PyPI lists the Inactive release classifier without an effective date. The draft awaits review.",
+      "x-pypi": {
+        "evidence": {
+          "version": "1.999",
+          "uploadedAt": "2020-10-26",
+          "classifier": true
+        },
+        "statusUrl": "https://pypi.org/simple/python-chess/"
+      },
+      "x-python": {
+        "kind": "package",
+        "package": "python-chess"
+      }
+    },
+    {
+      "id": "python.package.sqlglotrs.deprecated",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/sqlglotrs",
+      "vers": "vers:pypi/*",
+      "event": "deprecated",
+      "title": "sqlglotrs is deprecated on PyPI",
+      "summary": "Deprecated: use sqlglotc instead",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "sqlglotrs on PyPI",
+          "url": "https://pypi.org/project/sqlglotrs/",
+          "accessedAt": "2026-12-05"
+        },
+        {
+          "title": "sqlglotrs latest release metadata",
+          "url": "https://pypi.org/pypi/sqlglotrs/json",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "imported",
+        "importer": "pypi-inactive"
+      },
+      "confidence": "tentative",
+      "confidenceNote": "The package summary contains an explicit notice without an index marker or Inactive classifier.",
+      "replacements": [
+        {
+          "purl": "pkg:pypi/sqlglotc",
+          "name": "sqlglotc",
+          "kind": "successor"
+        }
+      ],
+      "x-pypi": {
+        "evidence": {
+          "version": "0.13.0",
+          "uploadedAt": "2026-02-23",
+          "classifier": false,
+          "notice": "Deprecated: use sqlglotc instead"
+        },
+        "statusUrl": "https://pypi.org/simple/sqlglotrs/"
+      },
+      "x-python": {
+        "kind": "package",
+        "package": "sqlglotrs"
+      }
+    },
+    {
+      "id": "python.package.supafunc.deprecated",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/supafunc",
+      "vers": "vers:pypi/*",
+      "event": "deprecated",
+      "title": "supafunc is deprecated on PyPI",
+      "summary": "PyPI lists supafunc 0.10.2 as Development Status :: 7 - Inactive.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "supafunc on PyPI",
+          "url": "https://pypi.org/project/supafunc/",
+          "accessedAt": "2026-12-05"
+        },
+        {
+          "title": "supafunc latest release metadata",
+          "url": "https://pypi.org/pypi/supafunc/json",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "imported",
+        "importer": "pypi-inactive"
+      },
+      "confidence": "likely",
+      "confidenceNote": "PyPI lists the Inactive release classifier without an effective date. The draft awaits review.",
+      "x-pypi": {
+        "evidence": {
+          "version": "0.10.2",
+          "uploadedAt": "2025-08-08",
+          "classifier": true
+        },
+        "statusUrl": "https://pypi.org/simple/supafunc/"
+      },
+      "x-python": {
+        "kind": "package",
+        "package": "supafunc"
+      }
+    },
+    {
+      "id": "python.package.svgwrite.deprecated",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/svgwrite",
+      "vers": "vers:pypi/*",
+      "event": "deprecated",
+      "title": "svgwrite is deprecated on PyPI",
+      "summary": "PyPI lists svgwrite 1.4.3 as Development Status :: 7 - Inactive.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "svgwrite on PyPI",
+          "url": "https://pypi.org/project/svgwrite/",
+          "accessedAt": "2026-12-05"
+        },
+        {
+          "title": "svgwrite latest release metadata",
+          "url": "https://pypi.org/pypi/svgwrite/json",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "imported",
+        "importer": "pypi-inactive"
+      },
+      "confidence": "likely",
+      "confidenceNote": "PyPI lists the Inactive release classifier without an effective date. The draft awaits review.",
+      "x-pypi": {
+        "evidence": {
+          "version": "1.4.3",
+          "uploadedAt": "2022-07-14",
+          "classifier": true
+        },
+        "statusUrl": "https://pypi.org/simple/svgwrite/"
+      },
+      "x-python": {
+        "kind": "package",
+        "package": "svgwrite"
+      }
     }
   ],
   "notes": [
+    "Skipped azure-applicationinsights: PyPI Simple reported \"archived\"; use its project status first.",
+    "Skipped azure-graphrbac: PyPI Simple reported \"archived\"; use its project status first.",
+    "Skipped azure-loganalytics: PyPI Simple reported \"archived\"; use its project status first.",
     "Skipped braintrust-langchain: PyPI Simple reported \"archived\"; use its project status first.",
-    "Skipped typed-ast: PyPI Simple reported \"archived\"; use its project status first.",
-    "Each attached project page and JSON capture reproduces the Inactive classifier. The upload day is recorded as evidence without a deadline."
+    "Skipped gotrue: PyPI Simple reported \"archived\"; use its project status first.",
+    "Skipped typed-ast: PyPI Simple reported \"archived\"; use its project status first."
   ]
 }

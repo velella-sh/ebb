@@ -2,9 +2,10 @@ import { readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import { isIsoDate, type RegistryV2 } from "../../src/registry.js";
+import type { PypiObservations } from "../importers/pypi-audit.js";
 import { pypiJsonUrl, type InactiveEvidence } from "../importers/pypi-inactive.js";
 import { type TopList } from "./top-lists.js";
-import { simpleUrl } from "../importers/pypi.js";
+import { PYPI_NAME, normalizeProject, simpleUrl } from "../importers/pypi.js";
 import { readPypiSelection } from "../importers/selection/pypi-top.js";
 import { coversPackage } from "./top-packages.js";
 
@@ -82,6 +83,33 @@ export function measurePypiInactive(
   };
 }
 
+/** Complete checkpoints preserve the rank order even after the monthly selection advances. */
+export async function selectionForPypiObservations(capture: PypiObservations): Promise<TopList> {
+  const { observations, selection, selectionSha256 } = capture;
+  if (selection?.count === observations.length) {
+    if (
+      !/^[0-9a-f]{64}$/u.test(selectionSha256) ||
+      !isIsoDate(selection.sourceDate) ||
+      !URL.canParse(selection.sourceUrl) ||
+      observations.some(({ name }) => !PYPI_NAME.test(name) || normalizeProject(name) !== name)
+    ) {
+      throw new Error("Invalid PyPI observation ranking.");
+    }
+    const { sourceUrl, sourceDate, fetchedAt } = selection;
+    return {
+      registry: "pypi",
+      sourceUrl,
+      sourceDate,
+      fetchedAt,
+      sha256: selectionSha256,
+      packages: observations.map(({ name }, index) => ({ name, rank: index + 1 })),
+    };
+  }
+  const current = await readPypiSelection();
+  if (selectionSha256 !== current.sha256) throw new Error("PyPI observations belong to a different ranking snapshot.");
+  return current;
+}
+
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
   const { positionals, values } = parseArgs({
     options: { partial: { type: "boolean" } },
@@ -90,17 +118,11 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
   const [observationsFile, output = "metrics/coverage/pypi-inactive.json"] = positionals;
   if (!observationsFile || positionals.length > 2)
     throw new Error("Usage: pypi-inactive <observations.json> [metrics.json] [--partial]");
-  const [{ date, selectionSha256, observations }, selection, registry] = await Promise.all([
-    readFile(observationsFile, "utf8").then(JSON.parse) as Promise<{
-      date: string;
-      selectionSha256: string;
-      observations: PypiObservation[];
-    }>,
-    readPypiSelection(),
+  const [capture, registry] = await Promise.all([
+    readFile(observationsFile, "utf8").then(JSON.parse) as Promise<PypiObservations>,
     readFile("registry/python.json", "utf8").then(JSON.parse) as Promise<RegistryV2>,
   ]);
-  if (selectionSha256 !== selection.sha256)
-    throw new Error("PyPI observations belong to a different ranking snapshot.");
-  const result = measurePypiInactive(selection, date, observations, registry, values.partial);
+  const selection = await selectionForPypiObservations(capture);
+  const result = measurePypiInactive(selection, capture.date, capture.observations, registry, values.partial);
   await writeFile(output, JSON.stringify(result, null, 2) + "\n");
 }

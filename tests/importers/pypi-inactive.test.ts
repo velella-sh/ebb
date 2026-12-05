@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 
 import { REGISTRY_V2_SCHEMA_VERSION } from "../../src/registry.js";
-import { measurePypiInactive } from "../../tools/coverage/pypi-inactive.js";
+import { measurePypiInactive, selectionForPypiObservations } from "../../tools/coverage/pypi-inactive.js";
 import { snapshot } from "../../tools/coverage/top-lists.js";
 import { capturePypiObservations } from "../../tools/importers/pypi-audit.js";
 import { pypiHttpContext } from "../../tools/importers/pypi-http.js";
@@ -229,8 +229,6 @@ test("resumes a paused audit from its last completed project without repeating r
   pause = false;
   await capturePypiObservations(list, context, file);
   assert.deepEqual(requested.slice(checkedBefore), [pypiJsonUrl("b"), simpleUrl("b")]);
-  assert.deepEqual(
-    JSON.parse(await readFile(file, "utf8")).observations.map((row: { name: string }) => row.name),
-    ["a", "b"],
-  );
+  const complete = JSON.parse(await readFile(file, "utf8"));
+  assert.deepEqual(await selectionForPypiObservations(complete), list);
 });
