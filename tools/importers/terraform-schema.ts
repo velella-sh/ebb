@@ -81,7 +81,12 @@ function trimBlocks(schemas: Record<string, { block: RawBlock }>): Record<string
   );
 }
 
-export function trimSchema(input: RawSchema, provider: TerraformProvider, version: string, sha256: string): ProviderSnapshot {
+export function trimSchema(
+  input: RawSchema,
+  provider: TerraformProvider,
+  version: string,
+  sha256: string,
+): ProviderSnapshot {
   const schema = input.provider_schemas?.[`registry.terraform.io/hashicorp/${provider}`];
   if (!input.format_version?.startsWith("1.") || !schema?.resource_schemas || !schema.data_source_schemas) {
     throw new Error(`Missing HashiCorp ${provider} resource/data source schemas or unsupported schema format`);
