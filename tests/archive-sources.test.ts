@@ -1,205 +1,98 @@
-import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { createServer } from "node:http";
-import type { AddressInfo } from "node:net";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { test } from "node:test";
+import type { RegistryV2, RegistryV2Rule } from "../src/registry.js";
 import {
+  archiveSource,
+  backfillArchiveUrls,
   calculateArchiveCoverage,
   formatArchiveCoverageMarkdown,
-  formatArchiveTodayUrl,
-  formatWaybackTimestamp,
-  formatWaybackUrl,
-  submitToWayback,
 } from "../tools/archive-sources.js";
-import { sourcesOf } from "../src/sources-of.js";
-import type { RegistryV2Rule } from "../src/registry.js";
 
-describe("archive-sources tool", () => {
-  it("formats wayback timestamp and snapshot URLs correctly", () => {
-    assert.equal(formatWaybackTimestamp("2026-11-07"), "20261107000000");
-    const formatted = formatWaybackUrl("https://example.com/docs", "2026-11-07");
-    assert.equal(formatted, "https://web.archive.org/web/20261107000000/https://example.com/docs");
+const source = { title: "Support policy", url: "https://example.com/policy", accessedAt: "2026-11-07" };
+const capture = { archiveUrl: `https://web.archive.org/web/20261001130522/${source.url}`, archivedAt: "2026-10-01" };
+const synthetic = { archiveUrl: capture.archiveUrl.replace("130522", "000000"), archivedAt: "2026-10-01" };
+const rule: RegistryV2Rule = {
+  id: "npm.package.example.deprecated",
+  ecosystem: "npm",
+  purl: "pkg:npm/example",
+  vers: "vers:npm/<1.0.0",
+  event: "deprecated",
+  title: "Deprecated example",
+  summary: "The maintainer deprecated the old releases.",
+  severity: "medium",
+  sources: [source],
+  provenance: { observedAt: "2026-11-07", reviewedAt: "2026-11-07", reviewer: "test", method: "manual" },
+};
 
-    const fallback = formatArchiveTodayUrl("https://example.com/docs");
-    assert.equal(fallback, "https://archive.today/newest/https://example.com/docs");
+test("coverage counts source rows and rejects absent, synthetic, or mismatched dates", () => {
+  const sources = [
+    source,
+    { ...source, ...synthetic },
+    { ...source, ...capture, archivedAt: "2026-10-02" },
+    { ...source, ...capture },
+  ];
+  const coverage = calculateArchiveCoverage([{ name: "npm", rules: [{ ...rule, sources }] }]);
+  assert.equal(coverage.totalSources, 4);
+  assert.equal(coverage.archivedSources, 1);
+  assert.equal(coverage.coveragePercentage, 25);
+  assert.equal(coverage.targetMet, false);
+  assert.deepEqual(coverage.unarchived, [source.url]);
+  assert.match(formatArchiveCoverageMarkdown(coverage), /1\/4 source rows \(25%\)/);
+  assert.equal(
+    calculateArchiveCoverage([{ name: "npm", rules: [{ ...rule, sources: [{ ...source, ...capture }] }] }]).targetMet,
+    true,
+  );
+});
+
+test("a save submission does not supply an archive URL", async () => {
+  const result = await archiveSource(`${source.url}#history`, async (input, options) => {
+    assert.equal(String(input), `https://web.archive.org/save/${source.url}`);
+    assert.equal(options?.redirect, "manual");
+    return new Response(null, { status: 302, headers: { Location: capture.archiveUrl } });
   });
+  assert.equal(result, undefined);
+  await assert.rejects(
+    archiveSource(source.url, async () => new Response(null, { status: 403 })),
+    /HTTP 403/,
+  );
+});
 
-  it("submits source to wayback machine with mock server success", async () => {
-    const server = createServer((req, res) => {
-      if (req.url?.includes("/save/")) {
-        res.writeHead(200, {
-          "Content-Type": "text/html",
-          "Content-Location": "/web/20261114120000/https://example.com/guide",
-        });
-        res.end("<html>Saved</html>");
-      } else {
-        res.writeHead(404);
-        res.end();
-      }
+test("backfill rewrites only the archive fields and only after the index returns a capture", async () => {
+  const root = await mkdtemp(join(tmpdir(), "ebb-archive-backfill-"));
+  try {
+    const registryDir = join(root, "registry");
+    await mkdir(registryDir);
+    const registry: RegistryV2 = { schemaVersion: "ebb.registry.v2", ecosystem: "npm", rules: [rule] };
+    const registryPath = join(registryDir, "npm.json");
+    const raw = JSON.stringify(registry);
+    await writeFile(registryPath, raw);
+    const lockPath = join(registryDir, "sources.lock.json");
+    const lockSource = { finalUrl: source.url, title: null, checkedAt: source.accessedAt, ...synthetic };
+    const lock = { schemaVersion: "ebb.source-lock.v1", sources: { [source.url]: lockSource } };
+    await writeFile(lockPath, JSON.stringify(lock));
+    const skipped = await backfillArchiveUrls({ root, verify: async () => ({ kind: "none" }) });
+    assert.equal(skipped.updatedRegistries, 0);
+    assert.equal(await readFile(registryPath, "utf8"), raw);
+    const result = await backfillArchiveUrls({
+      root,
+      verify: async () => ({ kind: "nearest", daysAway: 37, timestamp: "20261001130522", ...capture }),
     });
-
-    await new Promise<void>((resolve) => server.listen(0, resolve));
-    const port = (server.address() as AddressInfo).port;
-    const waybackBaseUrl = `http://127.0.0.1:${port}/save/`;
-
-    try {
-      const result = await submitToWayback("https://example.com/guide", {
-        waybackBaseUrl,
-        date: "2026-11-14",
-      });
-
-      assert.equal(result.status, "ok");
-      assert.equal(result.service, "wayback");
-      assert.equal(result.archiveUrl, "https://web.archive.org/web/20261114120000/https://example.com/guide");
-      assert.equal(result.archivedAt, "2026-11-14");
-    } finally {
-      await new Promise<void>((resolve) => server.close(() => resolve()));
-    }
-  });
-
-  it("retries with backoff on HTTP 429 and succeeds", async () => {
-    let attempts = 0;
-    const server = createServer((_req, res) => {
-      attempts++;
-      if (attempts === 1) {
-        res.writeHead(429, {
-          "Retry-After": "1",
-        });
-        res.end("Rate limited");
-      } else {
-        res.writeHead(200, {
-          Location: "https://web.archive.org/web/20261114150000/https://example.com/rate-limited",
-        });
-        res.end();
-      }
+    assert.equal(result.updatedRegistries, 1);
+    assert.equal(result.updatedLockEntries, 1);
+    assert.equal(result.coverage.targetMet, true);
+    assert.equal(result.capturesOver30Days[source.url], 37);
+    assert.deepEqual(JSON.parse(await readFile(registryPath, "utf8")), {
+      ...registry,
+      rules: [{ ...rule, sources: [{ ...source, ...capture }] }],
     });
-
-    await new Promise<void>((resolve) => server.listen(0, resolve));
-    const port = (server.address() as AddressInfo).port;
-    const waybackBaseUrl = `http://127.0.0.1:${port}/save/`;
-
-    try {
-      let slept = 0;
-      const result = await submitToWayback("https://example.com/rate-limited", {
-        waybackBaseUrl,
-        sleepFn: async (ms) => {
-          slept += ms;
-        },
-      });
-
-      assert.equal(attempts, 2);
-      assert.equal(result.status, "ok");
-      assert.equal(result.service, "wayback");
-      assert.equal(result.archiveUrl, "https://web.archive.org/web/20261114150000/https://example.com/rate-limited");
-      assert.ok(slept >= 1000);
-    } finally {
-      await new Promise<void>((resolve) => server.close(() => resolve()));
-    }
-  });
-
-  it("falls back to archive.today when Wayback Machine fails repeatedly", async () => {
-    const server = createServer((_req, res) => {
-      res.writeHead(503);
-      res.end("Service Unavailable");
+    assert.deepEqual(JSON.parse(await readFile(lockPath, "utf8")), {
+      ...lock,
+      sources: { [source.url]: { ...lockSource, ...capture } },
     });
-
-    await new Promise<void>((resolve) => server.listen(0, resolve));
-    const port = (server.address() as AddressInfo).port;
-    const waybackBaseUrl = `http://127.0.0.1:${port}/save/`;
-
-    try {
-      const result = await submitToWayback("https://example.com/failing", {
-        waybackBaseUrl,
-        maxRetries: 1,
-        sleepFn: async () => {},
-      });
-
-      assert.equal(result.status, "ok");
-      assert.equal(result.service, "archive.today");
-      assert.equal(result.archiveUrl, "https://archive.today/newest/https://example.com/failing");
-    } finally {
-      await new Promise<void>((resolve) => server.close(() => resolve()));
-    }
-  });
-
-  it("calculates archive coverage accurately across registries", () => {
-    const mockRules1: RegistryV2Rule[] = [
-      {
-        id: "npm.test.one",
-        ecosystem: "npm",
-        purl: "pkg:npm/test-one",
-        vers: "vers:npm/<1.0.0",
-        event: "deprecated",
-        title: "Test One",
-        summary: "Deprecated",
-        severity: "medium",
-        sources: [
-          {
-            title: "Source 1",
-            url: "https://example.com/s1",
-            accessedAt: "2026-11-01",
-            archiveUrl: "https://web.archive.org/web/20261101/https://example.com/s1",
-          },
-        ],
-        provenance: {
-          observedAt: "2026-11-01",
-          reviewedAt: "2026-11-01",
-          reviewer: "arminazimi",
-          method: "manual",
-        },
-      },
-      {
-        id: "npm.test.two",
-        ecosystem: "npm",
-        purl: "pkg:npm/test-two",
-        vers: "vers:npm/<2.0.0",
-        event: "deprecated",
-        title: "Test Two",
-        summary: "Deprecated",
-        severity: "low",
-        sources: [
-          {
-            title: "Source 2",
-            url: "https://example.com/s2",
-            accessedAt: "2026-11-01",
-          },
-        ],
-        provenance: {
-          observedAt: "2026-11-01",
-          reviewedAt: "2026-11-01",
-          reviewer: "arminazimi",
-          method: "manual",
-        },
-      },
-    ];
-
-    const coverage = calculateArchiveCoverage([{ name: "npm", rules: mockRules1 }]);
-    assert.equal(coverage.totalSources, 2);
-    assert.equal(coverage.archivedSources, 1);
-    assert.equal(coverage.coveragePercentage, 50);
-    assert.equal(coverage.targetMet, false);
-    assert.deepEqual(coverage.unarchived, ["https://example.com/s2"]);
-
-    // If lock provides the archiveUrl for s2
-    const coverageWithLock = calculateArchiveCoverage([{ name: "npm", rules: mockRules1 }], {
-      "https://example.com/s2": { archiveUrl: "https://web.archive.org/web/s2" },
-    });
-    assert.equal(coverageWithLock.archivedSources, 2);
-    assert.equal(coverageWithLock.coveragePercentage, 100);
-    assert.equal(coverageWithLock.targetMet, true);
-
-    const md = formatArchiveCoverageMarkdown(coverageWithLock);
-    assert.ok(md.includes("Evidence Source Archive Coverage Report"));
-    assert.ok(md.includes("Target met"));
-  });
-
-  it("sourcesOf exposes archiveUrl and archivedAt for registered rules", () => {
-    const res = sourcesOf("npm.package.request.deprecated");
-    assert.ok(res.sources.length > 0);
-    const firstSource = res.sources[0]!;
-    assert.ok(firstSource.archiveUrl, "Expected archiveUrl in sourcesOf output");
-    assert.ok(
-      firstSource.archiveUrl?.startsWith("https://web.archive.org/") ||
-        firstSource.archiveUrl?.startsWith("https://archive.today/"),
-    );
-  });
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
 });

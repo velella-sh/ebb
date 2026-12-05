@@ -44,7 +44,7 @@ export async function freshCapture(
   const fetchBounded: typeof fetch = (input, init) => fetch(input, { ...init, signal: AbortSignal.timeout(15_000) });
   let result = await findArchivedSnapshot(url.href, { fetchFn: fetchBounded });
   if (result.archivedAt !== today) {
-    await archiveSource(url.href, { fetchFn: fetchBounded, maxRetries: 0 });
+    await archiveSource(url.href, fetchBounded).catch(() => undefined);
     result = await findArchivedSnapshot(url.href, { fetchFn: fetchBounded });
   }
   if (result.archivedAt !== today || !result.archiveUrl) return null;

@@ -198,26 +198,15 @@ node dist/tools/check-sources.js --update-lock
 
 ## Wayback Machine Archival & Coverage
 
-To guarantee that lifecycle claims remain auditable even if an upstream vendor modifies or deletes their documentation, every source URL is archived in the **Wayback Machine** (`web.archive.org`) and **archive.today**.
+Archive references let reviewers revisit evidence after the vendor changes or removes it. `sourcesOf(ruleId)` and `ebb sources <rule-id>` show the snapshot URL and its capture date when verified archive metadata is available.
 
-### Archival Standards
+The archive tool counts an immutable reference for each source row. Synthetic Wayback timestamp URLs and archive links without a capture date do not count. New sources need a confirmed snapshot and its capture date in their rule.
 
-- **Target Coverage:** At least 95% of all evidence URLs have an immutable snapshot URL recorded in both `registry/sources.lock.json` and rule metadata.
-- **Automated Fallback:** When the Wayback Machine API throttles (HTTP 429) or experiences downtime, requests automatically fall back to `archive.today`.
-- **Reviewer Inspection:** Snapshot URLs and capture dates are exposed directly in `sourcesOf(ruleId)` and the `ebb sources <rule-id>` CLI output.
-
-### Archival Commands
-
-Measure archive coverage across all registries:
+After building Ebb, measure coverage or backfill existing Wayback captures:
 
 ```bash
 node dist/tools/archive-sources.js --report
+node dist/tools/archive-sources.js --backfill --progress /tmp/ebb-archive-progress.json
 ```
 
-Backfill missing archive URLs across all registry files and `sources.lock.json`:
-
-```bash
-node dist/tools/archive-sources.js --backfill
-```
-
-
+Add `--submit` to request new captures after the index reports none. The tool records a snapshot only once the capture index lists it. The [weekly archive workflow](https://github.com/velella-sh/ebb/blob/main/.github/workflows/archive-sources.yml) proposes changes in a pull request for review.
