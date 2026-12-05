@@ -182,3 +182,35 @@ Export the importer and add it to the list in [`tools/importers/index.ts`](https
 - They do not decide what is true. A source can be wrong or ambiguous; the reviewer decides.
 - They do not run on a schedule yet. Scheduling importers to open data pull requests is a separate step.
 - They do not touch scans. A repository scan uses only the bundled registry and never the network.
+
+## Managed Kubernetes and database calendars
+
+The [calendar inventory](https://github.com/velella-sh/ebb/blob/main/tools/importers/managed/calendars.json)
+maps 15 AWS, Google Cloud, and Azure products to one PURL and one target registry per product.
+The recordings preserve the vendor table cells and retrieval day. The coverage report uses
+only those recordings and checked-in registries.
+
+```sh
+npm run build
+node dist/tools/importers/managed.js aws kubernetes > /tmp/managed-aws-kubernetes.json
+node dist/tools/coverage/managed-versions.js
+```
+
+Pass `--live` after the registry to read the official tables instead of the recordings.
+The command writes pending-review drafts to stdout. Kubernetes and database outputs run
+separately because the draft validator and weekly diff target one registry at a time.
+The weekly workflow can publish these drafts once the archive, confidence, and review requirements
+are available and the existing IDs have been reconciled.
+
+A published month or quarter stays visible in coverage with no inferred day. An extended support start,
+deprecation, forced upgrade date, and end of paid support carry different meanings. Drafts require
+a day-level date for the selected event and an unambiguous product version range. Edition-specific
+SQL Server rows, conditional Oracle upgrade dates, vendor build suffixes outside the numeric VERS scheme,
+and Aurora's paid-support eligibility remain explicit in the report.
+
+The current recordings omit EKS 1.31 and GKE 1.30. AKS 1.29 shows the standard and LTS endpoints at month
+precision. Keep existing historical registry evidence for those lines and verify it independently before
+consolidating data. The Terraform registry currently repeats four EKS, five GKE, and six AKS rules.
+Its ranges and dates agree with the corresponding Kubernetes rules. The two legacy PURLs
+`pkg:generic/google-kubernetes-engine` and `pkg:generic/azure-kubernetes-service` will need aliases verified
+against the vendored package before the duplicate rules are removed.
