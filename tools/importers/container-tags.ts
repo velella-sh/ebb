@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { deadlineForVersion, isComponentRule, isIsoDate, type RegistryV2Rule } from "../../src/registry.js";
 import { normalizeVers, parseVers, versContains, versionScheme } from "../../src/vers.js";
+import { hasArchiveReference } from "../archive-reference.js";
 import { isoDate } from "./canonical.js";
 import { fingerprint } from "./diff.js";
 import { fieldList, parseFields } from "./image-variants.js";
@@ -364,7 +365,7 @@ export function draftEndedImageLines(
       severity: "high",
       confidence: "likely",
       confidenceNote:
-        "The vendor dates the release line and Docker maps the versioned tags. Maintainer review is pending.",
+        "The vendor dates the release line and Docker maps the versioned tags. Historical declarations do not establish registry retention.",
       sources: [
         source,
         { title: `Docker Official Images library/${name}`, url: officialImageUrl(name, snapshot.commit) },
@@ -421,6 +422,38 @@ export function containerTagReviewState(
   return `Container tag review state: ${createHash("sha256").update(JSON.stringify(state)).digest("hex")}`;
 }
 
+async function archiveLiveDrafts(
+  context: ImporterContext,
+  drafts: ReturnType<typeof draftEndedImageLines>,
+  productRules: readonly RegistryV2Rule[],
+  commitDay: string,
+) {
+  if (!isIsoDate(commitDay)) throw new Error("Expected a valid Docker Official Images commit date.");
+  const requested = new Set<string>();
+  for (const draft of drafts.rules) {
+    const [vendor, docker] = draft.sources;
+    Object.assign(docker!, {
+      archiveUrl: docker!.url.replace(`${repository}/blob`, raw),
+      archivedAt: commitDay,
+    });
+    const url = vendor!.url;
+    const archived = productRules
+      .flatMap(({ sources }) => sources)
+      .find((source) => source.url === url && hasArchiveReference(source.archiveUrl, source.archivedAt));
+    if (archived) {
+      Object.assign(vendor!, { archiveUrl: archived.archiveUrl, archivedAt: archived.archivedAt });
+    } else if (!requested.has(url)) {
+      requested.add(url);
+      try {
+        await context.fetchText(`https://web.archive.org/save/${new URL(url).href.split("#")[0]}`);
+        drafts.notes.push(`Requested an archive for ${url}; a verified replay is still needed.`);
+      } catch {
+        drafts.notes.push(`Could not request an archive for ${url}; a verified replay is still needed.`);
+      }
+    }
+  }
+}
+
 export const containerTagsImporter: Importer = {
   id: "container-tags",
   ecosystem: "container",
@@ -428,10 +461,15 @@ export const containerTagsImporter: Importer = {
   sources: [{ title: "Docker Official Images", url: repository }],
   async import(context) {
     const { selection, mappings, rules } = await readContainerTagInputs();
-    const { sha } = await fetchJson<{ sha: string }>(context, `${api}/commits/master`, { redirect: "same-origin" });
+    const { sha, commit } = await fetchJson<{ sha: string; commit: { committer: { date: string } } }>(
+      context,
+      `${api}/commits/master`,
+      { redirect: "same-origin" },
+    );
     const snapshot = await collectImageTags(context, selection, sha);
     const drafts = draftEndedImageLines(snapshot, endedImageLines(snapshot, mappings, rules), rules);
     for (const url of new Set(drafts.rules.map(({ sources }) => sources[0]!.url))) await context.fetchText(url);
+    await archiveLiveDrafts(context, drafts, rules, commit.committer.date.slice(0, 10));
     drafts.notes.unshift(
       containerTagReviewState(snapshot, mappings, rules),
       `Current tag declarations: ${repository}/tree/${snapshot.commit}/library`,

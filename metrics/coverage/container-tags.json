@@ -3,7 +3,7 @@
   "observedAt": "2026-12-05",
   "officialImages": 141,
   "withVendorPolicy": 27,
-  "withRules": 19,
+  "withRules": 21,
   "endedLinesWithDeclaredTags": 0,
   "endedLinesMissingRules": [],
   "policyImagesWithoutRules": [
@@ -48,10 +48,6 @@
       "reason": "The Oracle lifecycle document separates Premier and Extended Support and lists dates at month precision."
     },
     {
-      "image": "php",
-      "reason": "No declared tag met a linked product rule with a verified release-line end date."
-    },
-    {
       "image": "rabbitmq",
       "reason": "The vendor distinguishes community and commercial support deadlines; only explicitly mapped image versions are eligible."
     },
@@ -62,10 +58,6 @@
     {
       "image": "rust",
       "reason": "No declared tag met a linked product rule with a verified release-line end date."
-    },
-    {
-      "image": "tomcat",
-      "reason": "Apache records exact end dates for old branches. Current Docker library metadata has no 8.5 tags."
     }
   ],
   "historicalTagLines": [
