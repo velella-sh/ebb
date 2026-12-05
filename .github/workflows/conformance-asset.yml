@@ -56,4 +56,5 @@ jobs:
         run: |
           archive=("$RUNNER_TEMP"/conformance/*.tar.gz)
           cp "$BUNDLE" "${archive[0]}.sigstore.json"
-          gh release upload "$GITHUB_REF_NAME" "${archive[0]}" "${archive[0]}.sha256" "${archive[0]}.sigstore.json" --clobber
+          gh release upload "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --clobber \
+            "${archive[0]}" "${archive[0]}.sha256" "${archive[0]}.sigstore.json"
