@@ -28,7 +28,7 @@ function sourceUrl(source: unknown): URL | undefined {
   if (typeof value !== "string") return undefined;
   try {
     const url = new URL(value);
-    return url.protocol === "https:" || url.protocol === "http:" ? url : undefined;
+    return url.protocol === "https:" && !url.username && !url.password ? url : undefined;
   } catch {
     return undefined;
   }
@@ -88,6 +88,7 @@ export function singleSourceReason(value: unknown): Reason | undefined {
     value === null ||
     !("reason" in value) ||
     !("note" in value) ||
+    Object.keys(value).length !== 2 ||
     typeof value.note !== "string" ||
     !value.note.trim()
   ) {
@@ -115,7 +116,7 @@ export async function sourceIndependence(root: string, checkedAt: string) {
       if (independent === 1) counts.oneIndependent++;
       if (independent >= 2) counts.twoOrMoreIndependent++;
       if (citesAggregator) counts.citesAggregator++;
-      const reason = singleSourceReason("singleSource" in rule ? rule.singleSource : undefined);
+      const reason = singleSourceReason(rule.singleSource);
       if (reason) counts.singleSourceReasons[reason]++;
     }
     registries.push({ file: basename(file), ...counts });

@@ -1,16 +1,10 @@
-import type { RuleLintIssue } from "../../src/rule-lint.js";
 import { isDeepStrictEqual } from "node:util";
+import type { RuleLintIssue } from "../../src/rule-lint.js";
 import { evidenceCoverage, singleSourceReason } from "../source-independence.js";
+import type { RuleCheck } from "./index.js";
 
-interface RuleChange {
-  file: string;
-  rule: Record<string, unknown> & { id: string };
-  before: Record<string, unknown> | undefined;
-}
-
-// This default export is discovered by the rule-check runner.
-export default function checkSecondSource({ file, rule, before }: RuleChange) {
-  if (before && isDeepStrictEqual(rule, before)) return {};
+const checkSecondSource = (({ file, rule, before }) => {
+  if (before === rule || (before && isDeepStrictEqual(rule, before))) return {};
   const { independent } = evidenceCoverage(rule.sources);
   const reason = singleSourceReason(rule.singleSource);
   const finding: RuleLintIssue = {
@@ -35,4 +29,6 @@ export default function checkSecondSource({ file, rule, before }: RuleChange) {
   }
   if (reason) return {};
   return before ? { warnings: [finding] } : { issues: [finding] };
-}
+}) satisfies RuleCheck;
+
+export default checkSecondSource;

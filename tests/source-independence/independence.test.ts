@@ -42,6 +42,8 @@ test("distinct official documents count separately and aggregator subdomains nev
         "https://repology.org/project/example",
         "https://www.wikidata.org/wiki/Q1",
         "not a URL",
+        "http://vendor.example/insecure",
+        "https://user@vendor.example/credentialed",
       ),
     ),
     { independent: 2, citesAggregator: true },

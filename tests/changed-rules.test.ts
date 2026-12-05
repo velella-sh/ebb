@@ -185,6 +185,7 @@ test("a changed rule is linted, its cases are checked, and it is named in the su
     const summary = renderChangedRulesSummary(result);
     assert.match(summary, new RegExp(`\\| \`${RULE_ID.replaceAll(".", "\\.")}\` \\| pass \\|`));
     assert.match(summary, /checked 1 case\./);
+    assert.match(summary, /Rule needs two independent official sources or a singleSource reason/);
   } finally {
     await rm(root, { recursive: true, force: true });
   }
@@ -199,7 +200,9 @@ test("the rules workflow reports a changed rule's successor warning without fail
     const result = await runChangedRules({ base, root });
     assert.equal(result.passed, true);
     assert.deepEqual(
-      result.lint.warnings.map(({ ruleId }) => ruleId),
+      result.lint.warnings
+        .filter(({ message }) => message.includes("structured replacements"))
+        .map(({ ruleId }) => ruleId),
       [RULE_ID],
     );
     assert.match(renderChangedRulesSummary(result), /#### Lint warnings/);
@@ -353,6 +356,7 @@ test("the rules workflow runs on pushes to main and on pull requests for rule an
     "src/rule-lint.ts",
     "tools/changed-rules.ts",
     "tools/rule-checks/**",
+    "tools/source-independence.ts",
     "tools/archive-reference.ts",
     "tools/rule-cases.ts",
     ".github/workflows/rules.yml",
