@@ -123,6 +123,20 @@ function sameKindBranches(before: unknown[], after: unknown[]): boolean {
   );
 }
 
+function preservesPropertyAlternative(before: SchemaObject, after: SchemaObject): boolean {
+  const fields = object(before.properties);
+  return (
+    !!fields &&
+    Object.keys(before).length === 1 &&
+    Object.values(fields).every((field) => {
+      const validator = object(field);
+      return validator && Object.keys(validator).every((keyword) => keyword === "type" || keyword === "pattern");
+    }) &&
+    Object.keys(after).length === 1 &&
+    (list(after.anyOf)?.some((branch) => isDeepStrictEqual(branch, before)) ?? false)
+  );
+}
+
 export function compareCatalogs(before: Catalog, after: Catalog): Change[] {
   const changes: Change[] = [];
   const ids = new Map<string, string>();
@@ -167,6 +181,12 @@ export function compareCatalogs(before: Catalog, after: Catalog): Change[] {
         emit(pointer, "unknown", "Changes inside a nested schema resource need a scope review.");
         return;
       }
+      // A plain property constraint retained verbatim as an alternative accepts all its earlier instances.
+      if (preservesPropertyAlternative(a, b)) {
+        emit(pointer, "additive", "The earlier property constraint remains an unconditional alternative.");
+        return;
+      }
+
       const compareChild = (x: unknown, y: unknown, at: string) => compare(x, y, at, oldFile, newFile);
 
       for (const key of keys(a, b)) {
@@ -240,6 +260,8 @@ export function compareCatalogs(before: Catalog, after: Catalog): Change[] {
             emit(at, tighter ? "breaking" : "additive", `${key} changed.`);
           } else emit(at, "unknown", `Unsupported ${key} constraint.`);
         } else if (key === "additionalProperties" || key === "items") {
+          compareChild(x ?? true, y ?? true, at);
+        } else if ((key === "then" || key === "else") && a.if !== undefined && isDeepStrictEqual(a.if, b.if)) {
           compareChild(x ?? true, y ?? true, at);
         } else if (key === "properties" || key === "$defs" || key === "patternProperties") {
           const oldFields = object(x) ?? {};

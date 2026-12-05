@@ -84,6 +84,8 @@ function osForDirectory(
   const matches = codenames.filter((row) => row.family !== "nodejs-lts" && row.codename === codename);
   const match = matches[0];
   if (matches.length !== 1 || !match || match.family === "nodejs-lts") return undefined;
+  // The image-variants v1 format accepts only integer Debian release lines.
+  if (match.family === "debian" && match.version.includes(".")) return undefined;
   return { family: match.family, version: match.version, codename, purl: `pkg:generic/${match.family}` };
 }
 

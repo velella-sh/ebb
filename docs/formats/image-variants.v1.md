@@ -71,7 +71,7 @@ These three entries use the same pinned upstream snapshot. The bare tag `node:22
 
 ## Release codenames
 
-An `ebb.codenames.v1` document contains a `rows` array with one row for each pair of `family` and `codename`. The families are `debian`, `ubuntu`, and `nodejs-lts`. Codenames use lowercase upstream identifiers. Debian and Node.js lines use integers represented as strings. Ubuntu uses the `YY.MM` line with its leading month zero retained. `source.url` identifies the official source and `source.accessedAt` is the calendar day it was checked in UTC.
+An `ebb.codenames.v1` document contains a `rows` array with one row for each pair of `family` and `codename`. The families are `debian`, `ubuntu`, and `nodejs-lts`. Codenames use lowercase upstream identifiers. Node.js lines use integers represented as strings. Debian uses integer release lines for version 4 and later and the published dotted release lines for its named historic releases through 3.1. Ubuntu uses the `YY.MM` line with its leading month zero retained. `source.url` identifies the official source and `source.accessedAt` is the calendar day it was checked in UTC.
 
 <!-- example: output codenames.v1.schema.json -->
 ```json

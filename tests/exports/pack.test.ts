@@ -68,6 +68,7 @@ test("every exported entry point installs and loads cleanly from a packed tarbal
     assert.ok(subpaths.length >= 40, `expected >= 40 dist/src subpaths in tarball, found ${subpaths.length}`);
 
     const verifyScript = join(appDir, "verify.mjs");
+    const imageVectors = JSON.parse(await readFile(join(repoRoot, "conformance/vectors/image-variants.json"), "utf8"));
     const infrastructureCases = JSON.parse(await readFile(join(repoRoot, "cases/infrastructure.json"), "utf8")).cases;
     await writeFile(
       verifyScript,
@@ -172,7 +173,9 @@ assert.ok(!Object.hasOwn(update.rules, "github-actions-shas"));
 
 const images = await import("@velella/ebb/image-variants");
 assert.equal(images.baseImageOf("pkg:docker/library/node", "22").purl, "pkg:generic/debian");
-assert.equal(images.codename("ubuntu", "noble").version, "24.04");
+for (const { family, name, version } of ${JSON.stringify(imageVectors.codenames)}) {
+  assert.equal(images.codename(family, name)?.version ?? null, version, name);
+}
 
 const mcp = await import("@velella/ebb/mcp");
 assert.equal(typeof mcp.McpServer, "function");

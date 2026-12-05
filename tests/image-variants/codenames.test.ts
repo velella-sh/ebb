@@ -9,8 +9,10 @@ import type { CodenameRow } from "../../tools/importers/image-variants.js";
 test("the v1 codename table validates and contains the historic and named release lines", async () => {
   const schema = JSON.parse(await readFile("schemas/codenames.v1.schema.json", "utf8"));
   const data = JSON.parse(await readFile("registry/tables/codenames.json", "utf8")) as { rows: CodenameRow[] };
-  const validate = new Ajv2020({ allErrors: true, strict: true }).compile(schema);
-  assert.ok(validate(data), JSON.stringify(validate.errors));
+  const elfSchema = JSON.parse(await readFile("schemas/lifecycle/codenames.schema.json", "utf8"));
+  const ajv = new Ajv2020({ allErrors: true, strict: true });
+  const validators = [ajv.compile(schema), ajv.compile(elfSchema)];
+  for (const validate of validators) assert.ok(validate(data), JSON.stringify(validate.errors));
   const rows = new Map(data.rows.map((row) => [`${row.family}/${row.codename}`, row]));
   assert.equal(rows.size, data.rows.length, "family and codename must uniquely identify a row");
   for (const [key, version] of Object.entries({
@@ -28,8 +30,13 @@ test("the v1 codename table validates and contains the historic and named releas
   const docs = await readFile("docs/formats/image-variants.v1.md", "utf8");
   const examples = [...docs.matchAll(/```json\n([\s\S]+?)\n```/g)];
   const example = JSON.parse(examples[1]![1]!);
-  assert.ok(validate(example), JSON.stringify(validate.errors));
+
   assert.deepEqual(example, { schemaVersion: "ebb.codenames.v1", rows: [rows.get("debian/bookworm")] });
-  assert.ok(!validate({ ...data, rows: [{ ...rows.get("debian/bookworm"), endOfLife: "2028-01-01" }] }));
-  assert.ok(!validate({ ...data, rows: [{ ...rows.get("ubuntu/noble"), version: "24" }] }));
+  for (const validate of validators) {
+    assert.ok(validate(example), JSON.stringify(validate.errors));
+    assert.ok(!validate({ ...data, rows: [{ ...rows.get("debian/bookworm"), endOfLife: "2028-01-01" }] }));
+    assert.ok(!validate({ ...data, rows: [{ ...rows.get("ubuntu/noble"), version: "24" }] }));
+    assert.ok(!validate({ ...data, rows: [{ ...rows.get("nodejs-lts/argon"), version: "3.1" }] }));
+    assert.ok(!validate({ ...data, rows: [{ ...rows.get("debian/bookworm"), version: "12.5" }] }));
+  }
 });

@@ -91,3 +91,13 @@ test("an alias resolves only if every upstream stanza and architecture points to
     /official image name and full Git SHA/,
   );
 });
+
+test("historical Debian base lines outside the image-variants schema remain unmapped", async () => {
+  const data = await importImageVariants(
+    { fetchText: async () => "Maintainers: test\n\nTags: archived\nDirectory: sarge\n" },
+    "fixture",
+    commit,
+    codenames.rows,
+  );
+  assert.deepEqual(data.rows, []);
+});
