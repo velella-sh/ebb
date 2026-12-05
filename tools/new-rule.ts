@@ -170,8 +170,8 @@ export async function runNewRule(
     await ask(`Severity (${severityValues.join("/")})`, prior?.severity ?? "low"),
     severityValues,
   );
-  const reviewer = await ask("Your GitHub handle (after checking the evidence yourself)");
-  if (!/^[A-Za-z0-9][A-Za-z0-9-]{0,38}$/.test(reviewer)) throw new Error("Enter your GitHub handle.");
+  const reviewer = await ask("GitHub or automation handle that checked the evidence");
+  if (!/^[A-Za-z0-9][A-Za-z0-9-]{0,38}$/.test(reviewer)) throw new Error("Enter a valid GitHub or automation handle.");
   const match = await ask("A released version inside the range");
   const miss = await ask("A released version outside the range");
   const answer = await ask(`Write ${id} and cases for ${match} / ${miss}? Type yes to continue`);

@@ -131,7 +131,7 @@ export function createArchivedActionsImporter(readSelection: () => Promise<reado
         });
       }
       if (rules.length > 0)
-        notes.push("Verify archive captures and complete the maintainer review trail before accepting the drafts.");
+        notes.push("Verify archive captures and record the passing evidence checks before accepting the drafts.");
       return { rules, notes };
     },
   };

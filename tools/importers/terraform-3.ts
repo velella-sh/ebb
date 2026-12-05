@@ -186,7 +186,7 @@ export function terraformSchemaImporter(snapshots: readonly ProviderSnapshot[]):
           ],
           sources: sources.map((entry) => ({ ...entry, accessedAt: now.toISOString().slice(0, 10) })),
           confidence: "likely",
-          confidenceNote: "Release and schema evidence are available. Maintainer review is pending.",
+          confidenceNote: "Release and schema evidence are available. Verification of the affected bounds is pending.",
         });
       }
       return { rules, notes };

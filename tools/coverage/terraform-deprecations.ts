@@ -65,7 +65,7 @@ export function terraformDeprecationCoverage(
               ...(rule
                 ? { ruleId: rule.ruleId }
                 : draft
-                  ? { pendingRuleId: draft.id, reason: "Maintainer review pending." }
+                  ? { pendingRuleId: draft.id, reason: "Evidence verification pending." }
                   : { reason }),
             };
           }),

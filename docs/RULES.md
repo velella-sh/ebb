@@ -242,7 +242,7 @@ Every rule carries review metadata in `provenance`. Automated review is accepted
 | `reviewedAt` | yes | Day the rule was reviewed (`YYYY-MM-DD`). Cannot precede `observedAt`. |
 | `reviewer` | yes | Primary reviewer handle (e.g. `arminazimi` or `codex-agent`). |
 | `reviewers` | no | Array of reviewer handles (`["arminazimi"]`). |
-| `method` | yes | How the rule was produced: `manual` (authored/reviewed by human), `imported` (drafted by an importer tool), or `upstream` (direct official platform feed). |
+| `method` | yes | How the rule was produced: `manual` (curated directly), `imported` (drafted by an importer tool), or `upstream` (direct official platform feed). |
 | `importer` | no | Name of the importer tool when `method: "imported"` (e.g. `nodejs-schedule`, `endoflife-date`). |
 | `importerVersion` | no | Version string of the importer tool that drafted the rule. |
 | `checks` | no | Recorded `check`, `result`, UTC day `at` and versioned `tool` (`name@version` or `name@commit`) for each evidence check. |
@@ -391,8 +391,8 @@ Provenance makes a rule auditable.
 | Field | Meaning |
 |---|---|
 | `observedAt` | The date you last saw the claim at its source. |
-| `reviewedAt` | The date a maintainer last checked the rule against its sources. It must not be earlier than `observedAt`. |
-| `reviewer` | Who reviewed it. |
+| `reviewedAt` | The date the rule was last checked against its sources. It must not be earlier than `observedAt`. |
+| `reviewer` | The person or automation that verified the evidence. |
 | `importer` | The importer that drafted the rule, when one did. Omit it for hand-written rules. |
 
 Dates are real calendar dates written `YYYY-MM-DD`; timestamps are rejected.
@@ -449,7 +449,7 @@ versions and the event from the cited source before adding an absence marker.
 - Every rule needs an authoritative, versioned source: maintainer release notes, an official support or end-of-life policy, a registry deprecation flag, or platform documentation.
 - Never infer lifecycle status from popularity, download counts, or a newer version existing.
 - Dates, affected versions, and replacements must match the source. If the source is ambiguous, say so in the pull request.
-- Changes to `registry/` and `schemas/` are routed to their code owners. New rules must record passing schema, source reachability and archive verification checks. A dated rule also needs its date checked against the source.
+- New rules must record passing schema, source reachability and archive verification checks. A dated rule also needs its date checked against the source.
 
 ## Validation
 

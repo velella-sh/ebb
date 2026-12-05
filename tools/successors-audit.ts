@@ -1,4 +1,4 @@
-/** Inventory successor coverage for human review without changing any rules. */
+/** Inventory successor coverage for evidence verification without changing any rules. */
 import { readFile, readdir } from "node:fs/promises";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";

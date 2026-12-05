@@ -2,7 +2,7 @@ name: Lifecycle importers
 
 # Drafts lifecycle rules from the authoritative sources every week and opens one pull request per
 # importer when the drafts differ from the registry. It never edits registry/: the pull request adds the
-# draft file and an evidence table, and a maintainer reviews the facts and changes the registry by hand
+# draft file and an evidence table, and verified rules can be promoted to the registry in a separate change
 # (docs/IMPORTERS.md). It needs the network, so it is not part of pull-request CI.
 #
 # One pull request per importer: Python and PHP each have two sources, so each gets two.

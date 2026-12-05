@@ -4,7 +4,7 @@
 //                                          [--max-open 10] [--repo OWNER/REPO]
 //
 // Every importer reads one authoritative source. tools/importers/freshness.json sets, per importer, the
-// most days that may pass before a maintainer last reviewed a rule drafted from that source
+// most days that may pass since evidence last verified a rule drafted from that source
 // (`provenance.reviewedAt`, newest first). Past that, the source has missed its target: the dashboard
 // shows it, and this command opens one issue for it.
 //

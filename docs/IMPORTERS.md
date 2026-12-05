@@ -35,7 +35,7 @@ The diff classifies each draft as **added**, **changed** (split into dates, sour
 
 ### Disagreements between sources
 
-When two importers draft a rule for the same component and affected versions (same `purl` and `vers`) but differ in the event or the deadline, neither draft wins. The weekly workflow's `disagreements` job runs `node dist/tools/importers/disagreements.js all-drafts/*/drafts.json` over every importer's drafts and opens one issue per component with both claims and their sources, so a maintainer decides. Each issue holds a `ebb-source-disagreement` marker: a component with an open or closed issue is not filed again, and at most 10 are open at once. The command exits with 10 when it finds a disagreement; `--dry-run` prints without opening issues.
+When two importers draft a rule for the same component and affected versions (same `purl` and `vers`) but differ in the event or the deadline, neither draft wins. The weekly workflow's `disagreements` job runs `node dist/tools/importers/disagreements.js all-drafts/*/drafts.json` over every importer's drafts and opens one issue per component with both claims and their sources, for resolution against the cited evidence. Each issue holds a `ebb-source-disagreement` marker: a component with an open or closed issue is not filed again, and at most 10 are open at once. The command exits with 10 when it finds a disagreement; `--dry-run` prints without opening issues.
 
 ### Freshness targets
 
@@ -55,9 +55,9 @@ Do not remove a rule only because an importer stopped drafting it. A source can 
 
 ## The weekly run
 
-[`importers.yml`](https://github.com/velella-sh/ebb/blob/main/.github/workflows/importers.yml) runs every importer that has a registry file each Tuesday (and on manual dispatch), except importers whose source rejects automated fetches (`android-1`) and importers whose drafts nothing can use yet (`kubernetes-2` and `rust-2`), and the Terraform provider importers that run in the separate monthly schema workflow; see their rows below. For each one it drafts rules, compares them with the registry, and, only when they differ, opens or updates one pull request on the branch `importers/<importer-id>`. The pull request adds `importer-drafts/<importer-id>.json` and the evidence table from `pr-body.js`; it never edits `registry/`. Verify the evidence and record the reviewer when promoting a draft to the registry in a separate commit. Python has two importers, so it gets two pull requests.
+[`importers.yml`](https://github.com/velella-sh/ebb/blob/main/.github/workflows/importers.yml) runs every importer that has a registry file each Tuesday (and on manual dispatch), except importers whose source rejects automated fetches (`android-1`) and importers whose drafts nothing can use yet (`kubernetes-2` and `rust-2`), and the Terraform provider importers that run in the separate monthly schema workflow; see their rows below. For each one it drafts rules, compares them with the registry, and, only when they differ, opens or updates one pull request on the branch `importers/<importer-id>`. The pull request adds `importer-drafts/<importer-id>.json` and the evidence table from `pr-body.js`; it never edits `registry/`. A separate change can promote rules to the registry after the required evidence checks pass. Python has two importers, so it gets two pull requests.
 
-The drafting jobs have read-only permissions. Proposal jobs can push their draft branch and open a pull request. The candidate job can open issues and applies any requested labels that exist in the repository. It logs missing labels and keeps the candidate marker in the issue body for deduplication. The repository setting "Allow GitHub Actions to create and approve pull requests" must be on. Checks on pull requests opened with the default token start when a maintainer reopens the pull request or pushes to its branch.
+The drafting jobs have read-only permissions. Proposal jobs can push their draft branch and open a pull request. The candidate job can open issues and applies any requested labels that exist in the repository. It logs missing labels and keeps the candidate marker in the issue body for deduplication. The repository setting "Allow GitHub Actions to create and approve pull requests" must be on. Check the proposal’s workflow results before promoting its rules.
 
 ## The importers
 
@@ -111,7 +111,7 @@ The drafting jobs have read-only permissions. Proposal jobs can push their draft
 | `swift-1` | `swift` | Apple's App Store upcoming-requirements listing: one `end-of-support` rule per Xcode upload floor band (versions below each dated "built with Xcode N" minimum). iOS/iPadOS deployment-target, notary, and tvOS-only entries are noted and skipped. | none |
 | `terraform-1` | `terraform` | The `hashicorp/terraform` GitHub releases: one `end-of-support` rule per 1.x release line that is no longer one of the two most recent, with the date of the `.0` release two lines later as its deadline. Lines still inside that window are noted, not drafted. The window comes from the HashiCorp support policy, which the importer links but does not read. | none |
 | `terraform-2` | `terraform` | The major-version upgrade guides of the `aws` (6), `azurerm` (4.0), and `google` (6.0.0) providers. The guides describe resource and argument changes, not provider-version support, so this importer drafts no rule: it reports dated service or resource lifecycle statements and explicitly named replacements in the guide section. The monthly provider workflow records the resulting evidence. | `tools/importers/terraform-2.ts` |
-| `terraform-3` | `terraform` | Pinned provider schemas and release documentation. Drafts version-bounded resource, data source, and removed attribute rules with archived sources for maintainer review. | `tools/importers/terraform-3.ts` |
+| `terraform-3` | `terraform` | Pinned provider schemas and release documentation. Drafts version-bounded resource, data source, and removed attribute rules with archived sources. | `tools/importers/terraform-3.ts` |
 | `runner-images` | `github-actions` | GitHub-hosted runner retirement announcements. Each exact label has a `pkg:generic/github-runner/<label>` rule, scheduled until its announced day and removed beginning that day. | none |
 
 The monthly PyPI selection refresh pins the [30-day download export](https://github.com/hugovk/top-pypi-packages) and takes the first 5,000 distinct PEP 503 names. The publisher queries [ClickPy](https://github.com/ClickHouse/clickpy), whose documented input is PyPI's public BigQuery download data. The selection supplies names and order. The importers read lifecycle evidence directly from PyPI. Index markers take precedence over classifier and summary evidence. A release upload day describes the release, and the draft carries no deprecation deadline. The live importer reads serially, respects server cooldown, and can revalidate a compact Simple response with its ETag on the next run. Failed reads are listed in the draft notes. The `EBB_PYPI_RANKED` repository variable enables ranked weekly review pull requests and the monthly selection refresh after production validation. A maintainer can run either importer with `--pypi-selection tools/importers/selection/pypi-top.json`. Without it, the command uses the curated candidates.
@@ -141,13 +141,13 @@ node dist/tools/archive-sources.js --backfill --draft /tmp/ebb-packagist-drafts.
   --out /tmp/ebb-packagist-archive-report.json
 ```
 
-Completed sources drop out of the next batch. Use `--offset` to skip sources the report lists as unresolved. Use `--submit` for missing captures and inspect the replayed package page and Composer metadata before recording an archive check as passing. Keep proposals in download rank order. Record the reviewer and validated trail when promoting them. If a reviewed entry already exists, preserve its rule ID and stronger dated evidence.
+Completed sources drop out of the next batch. Use `--offset` to skip sources the report lists as unresolved. Use `--submit` for missing captures and inspect the replayed package page and Composer metadata before recording an archive check as passing. Keep proposals in download rank order. Record the verifier and passing evidence checks when promoting them. If a reviewed entry already exists, preserve its rule ID and stronger dated evidence.
 
 Run `node dist/tools/coverage/packagist-abandoned.js metrics/coverage/packagist-abandoned.json` after promotion to measure coverage from the registry. Test the candidate tarball and then the published release against Swiftmailer, Doctrine Annotations, Symfony Debug, and three newly promoted packages.
 
-The weekly Action retirement drafts and monthly selection refresh require the repository variable `EBB_ACTION_RETIREMENTS` to equal `true`. Enable them after the archive, confidence, and review requirements are in place and the initial rules are approved. The [Action selection workflow](https://github.com/velella-sh/ebb/actions/workflows/actions-top.yml) refreshes the 100-star threshold across GitHub's `github-actions`, `github-action`, and `actions` topics and opens a selection-only draft pull request. The runtime registry and inventory continue to supply reviewed Actions below the threshold. A repository archive maps to `end-of-life` for all versions without a deadline. Finish the archive capture and the review trail before accepting a draft. The [archive and runner coverage report](https://github.com/velella-sh/ebb/blob/main/metrics/coverage/actions-archived.json) counts only committed registry rules. A matching runner label or a source conflict is recorded even after GitHub removes the label from its live README. To regenerate it, run `node dist/tools/coverage/actions-archived.js` after building.
+The weekly Action retirement drafts and monthly selection refresh require the repository variable `EBB_ACTION_RETIREMENTS` to equal `true`. Enable them after the archive, confidence, and review requirements are in place and the initial rules pass the evidence checks. The [Action selection workflow](https://github.com/velella-sh/ebb/actions/workflows/actions-top.yml) refreshes the 100-star threshold across GitHub's `github-actions`, `github-action`, and `actions` topics and opens a selection-only draft pull request. The runtime registry and inventory continue to supply reviewed Actions below the threshold. A repository archive maps to `end-of-life` for all versions without a deadline. Finish the archive capture and the review trail before accepting a draft. The [archive and runner coverage report](https://github.com/velella-sh/ebb/blob/main/metrics/coverage/actions-archived.json) counts only committed registry rules. A matching runner label or a source conflict is recorded even after GitHub removes the label from its live README. To regenerate it, run `node dist/tools/coverage/actions-archived.js` after building.
 
-The [archived Action sample](https://github.com/velella-sh/ebb/blob/main/importer-drafts/actions-archived-review-sample.json) includes 40 of the 48 archived Action repositories with a replayed repository-page capture. The API sources still need captures. The [runner sample](https://github.com/velella-sh/ebb/blob/main/importer-drafts/runner-images-review-sample.json) includes 13 labels with archived notices, including Ubuntu 18.04 on April 3, 2023 and macOS 11 on June 28, 2024. The importer can date all 18 tracked labels. Both samples have pending maintainer review and are excluded from registry coverage. For `macos-13`, GitHub Actions reported [deprecation earlier on December 8, 2025](https://github.com/WebGoat/WebGoat/actions/runs/20022484441) and [retirement later that day](https://github.com/FusionAuth/homebrew-fusionauth/actions/runs/20029743372). The date applies to the exact label in those runs. GitHub's notice also names the `-large` and `-xlarge` variants, whose actual retirement day is pending verification.
+The [archived Action sample](https://github.com/velella-sh/ebb/blob/main/importer-drafts/actions-archived-review-sample.json) includes 40 of the 48 archived Action repositories with a replayed repository-page capture. The API sources still need captures. The [runner sample](https://github.com/velella-sh/ebb/blob/main/importer-drafts/runner-images-review-sample.json) includes 13 labels with archived notices, including Ubuntu 18.04 on April 3, 2023 and macOS 11 on June 28, 2024. The importer can date all 18 tracked labels. Both samples are drafts pending evidence verification and registry promotion. For `macos-13`, GitHub Actions reported [deprecation earlier on December 8, 2025](https://github.com/WebGoat/WebGoat/actions/runs/20022484441) and [retirement later that day](https://github.com/FusionAuth/homebrew-fusionauth/actions/runs/20029743372). The date applies to the exact label in those runs. GitHub's notice also names the `-large` and `-xlarge` variants, whose actual retirement day is pending verification.
 
 - `github-actions-runtime` relies on a small table of retired Node.js runtimes in `tools/importers/github-actions.ts`. Each row is a dated fact with the GitHub post that states it. Add a row, with its source, when GitHub retires another runtime.
 
@@ -161,7 +161,7 @@ unknown until all 5,000 package histories can be inspected.
 
 After building, run `node dist/tools/importers/nuget-audit.js metrics/coverage/nuget-deprecated-observations.json`
 to refresh the flagged sample from the registration API. Run `node dist/tools/coverage/nuget-deprecated.js` to
-rebuild the report offline from that sample and the reviewed registry. Drafts await source archive and maintainer review.
+rebuild the report offline from that sample and the reviewed registry. Drafts await verified source archives and registry promotion.
 
 ## Terraform provider schemas
 
@@ -177,7 +177,7 @@ For example, the pinned [AWS v4 guide](https://github.com/hashicorp/terraform-pr
 | Data source | `pkg:generic/hashicorp/terraform-provider-aws/data-source/aws_s3_bucket_object` |
 | Resource attribute | `pkg:generic/hashicorp/terraform-provider-aws/resource-attribute/aws_api_gateway_deployment.invoke_url` |
 
-The schema job produces pending-review rule drafts and per-provider coverage. It bounds each draft at the newest corroborating schema and keeps both reviewed and draft results visible. Registering these identities as public rule keys and enabling automated proposal PRs follow maintainer review in [#1286](https://github.com/velella-sh/ebb/issues/1286).
+The schema job produces pending-review rule drafts and per-provider coverage. It bounds each draft at the newest corroborating schema and keeps both reviewed and draft results visible. Registering these identities as public rule keys and enabling automated proposal PRs depend on evidence verification tracked in [#1286](https://github.com/velella-sh/ebb/issues/1286).
 
 ## Recorded Kubernetes gates and Helm charts
 
@@ -292,7 +292,7 @@ runner also accepts `managed-aws-database`, `managed-aws-kubernetes`, `managed-a
 `managed-azure-kubernetes`, `managed-google-database` and `managed-google-kubernetes`. Each has a
 30-day freshness target. The weekly matrix only prepares draft pull requests on the default branch
 when `EBB_MANAGED_CALENDARS` is enabled. Keep the opt-in disabled until the existing IDs, source archives
-and maintainer review are reconciled. A parser error fails the draft job, then opens or updates an issue for the affected calendar.
+and lifecycle evidence are reconciled. A parser error fails the draft job, then opens or updates an issue for the affected calendar.
 
 The [coverage report](https://github.com/velella-sh/ebb/blob/main/metrics/coverage/managed-versions.json)
 records 273 rows, 185 with at least one exact day. It compares exact phase, range and date and
@@ -334,9 +334,9 @@ The version importer groups adjacent majors only when all their observed stable 
 
 The [four-package evidence sample](../metrics/coverage/npm-deprecated-review-sample.json) records archive replays and offline coverage for inflight, glob, rimraf and acorn-import-assertions. These candidates were deliberately selected to exercise an existing rule, deprecated major ranges and a publisher-named successor. The sample does not count toward the full ranking or its 90% coverage target.
 
-Both rehearsal modes write drafts with pending reviewer provenance. Archive evidence and review belong to the maintainer acceptance step. The regular weekly importer continues to use its existing hand-reviewed candidate list until the ranked inventory and evidence requirements are complete.
+Both rehearsal modes write drafts with pending reviewer provenance. Verify the archives and record the passing evidence checks before registry promotion. The regular weekly importer continues to use its existing hand-reviewed candidate list until the ranked inventory and evidence requirements are complete.
 
-The [ranked npm workflow](https://github.com/velella-sh/ebb/actions/workflows/npm-ranked.yml) is disabled unless the repository explicitly sets `EBB_NPM_RANKED=true`. The monthly path can propose a PR for the selection file only. The weekly acquisition job requires the committed selection and uploads its drafts and coverage with read-only repository permissions. A separate default-branch job can propose those three artifacts in one draft PR for maintainer review. It does not update the canonical registry.
+The [ranked npm workflow](https://github.com/velella-sh/ebb/actions/workflows/npm-ranked.yml) is disabled unless the repository explicitly sets `EBB_NPM_RANKED=true`. The monthly path can propose a PR for the selection file only. The weekly acquisition job requires the committed selection and uploads its drafts and coverage with read-only repository permissions. A separate default-branch job can propose those three artifacts in one draft PR for evidence verification. It does not update the canonical registry.
 
 ## Go module selection and retractions
 
@@ -351,8 +351,7 @@ The default `go-2` run reads deprecations for the six reviewed modules. Passing 
 comes from the directive's comments. Neither a deprecation paragraph nor a retraction sets an Ebb deadline.
 A replacement must be named by the author and resolve to its own non-deprecated module on the Go proxy.
 Ranked drafts record explicit confidence and the source of the undated notice. The weekly workflow requests
-Wayback captures within a 12-request budget and uploads the archive report with the drafts. Maintainers can
-continue with `archive-sources --backfill --submit --draft` and confirm each draft's archive and review
+Wayback captures within a 12-request budget and uploads the archive report with the drafts. Continue with `archive-sources --backfill --submit --draft` and confirm each draft's archive and review
 evidence before applying it.
 
 The [coverage snapshot](https://github.com/velella-sh/ebb/blob/main/metrics/coverage/go-module-deprecated.json)
@@ -365,5 +364,5 @@ registry covers three deprecations. Every reported retraction still needs a revi
 The [ranked Go workflow](https://github.com/velella-sh/ebb/actions/workflows/go-selection.yml)
 requires `EBB_GO_RANKED=true` on the default branch. The monthly run captures a refreshed ranking and the
 weekly run reads the committed ranking. Both producers upload artifacts with read-only permissions. A separate
-job opens a selection-only or draft-only review PR. The bundled registry requires verified evidence and recorded provenance. The
+job opens a selection-only or draft-only review PR. Registry promotion requires passing evidence checks. The
 weekly `go-2` freshness target is 30 days.

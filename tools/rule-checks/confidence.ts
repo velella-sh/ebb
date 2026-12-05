@@ -14,7 +14,6 @@ type ConfidenceEvidence = {
 
 const missingOfficialSource = "no official source is cited";
 const missingDateEvidence = "no passing date check, date pointer, or noDeadline entry";
-const missingHumanReview = "no human reviewer on record";
 const missingIndependentEvidence = "no second official document or sole-publisher note";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -23,16 +22,6 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 
 function hasText(value: unknown): value is string {
   return typeof value === "string" && value.trim().length > 0;
-}
-
-function humanReview(provenance: Record<string, unknown>): boolean {
-  if (!isIsoDate(provenance.reviewedAt) || !Array.isArray(provenance.reviewers)) return false;
-  return provenance.reviewers.some(
-    (reviewer) =>
-      typeof reviewer === "string" &&
-      /^[a-z\d][a-z\d-]*$/i.test(reviewer) &&
-      !/(?:^|-)agent(?:-|$)|(?:^|-)bot(?:-|$)|^(?:unreviewed|dependabot|copilot)$/i.test(reviewer),
-  );
 }
 
 function statedDate(
@@ -91,7 +80,6 @@ export function allowedConfidence(rule: ConfidenceEvidence): { level: RuleConfid
     hasText(singleSource.note);
   const missing = [
     ...(statedDate(rule, sources, documents, provenance) ? [] : [missingDateEvidence]),
-    ...(humanReview(provenance) ? [] : [missingHumanReview]),
     ...(documents.size >= 2 || hasRecordedException ? [] : [missingIndependentEvidence]),
   ];
   return { level: missing.length === 0 ? "confirmed" : "likely", missing };

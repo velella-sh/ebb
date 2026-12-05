@@ -53,7 +53,7 @@ Confirm only after reviewing the two versions. Reuse an affected version already
 
 Review `git diff` and run `npm run lint:rules` and `npm run check`. For an actual new rule, use the file list the tool printed to stage and commit only the rule, cases and generated module. Push the branch and run `gh pr create`. In the PR body, link the source and describe how it supports the range, event and date.
 
-If maintainer review is pending, use `gh pr create --draft` and record the check results in the description. The maintainer verifies the evidence and the completed checks before merging the rule.
+If evidence verification is pending, use `gh pr create --draft`. Record the passing checks and evidence in the pull request before merging the rule.
 
 The evidence comment reports schema and lint results, matching cases, source reachability, whether the claimed date appeared in the source, and any archive request. A matching date is a pointer for review. The maintainer still verifies what the vendor actually says.
 

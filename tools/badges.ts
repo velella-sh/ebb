@@ -97,7 +97,7 @@ export function renderStatusCountsTable(counts: Record<string, number>): string 
     `| \`unreachable\` | ${counts.unreachable ?? 0} | HTTP error or connection timeout |`,
     `| \`blocked\` | ${counts.blocked ?? 0} | Anti-bot challenge or unverified response |`,
     `| \`unrecorded\` | ${counts.unrecorded ?? 0} | Cited in a rule but not yet locked |`,
-    `| \`stale\` | ${counts.stale ?? 0} | Past human review freshness window |`,
+    `| \`stale\` | ${counts.stale ?? 0} | Past evidence verification window |`,
   ];
   return rows.join("\n");
 }

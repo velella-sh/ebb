@@ -11,7 +11,7 @@ Status: accepted
 
 Lifecycle rules can be drafted by **importers**: small modules that read one authoritative, machine-readable source and return draft rules in the [v2 format](0004-registry-v2.md). Importers live in `tools/importers/` and implement one interface (`Importer` in `tools/importers/types.ts`): an id, the ecosystem they feed, the sources they read, and `import(context)`.
 
-- **Importers never write the registry.** They return drafts; a maintainer reviews them and changes `registry/` through a pull request. Review is required before any imported fact reaches a rule.
+- **Importers never write the registry.** They return drafts; a separate pull request can promote drafts to `registry/` after verifying their evidence.
 - **The runner owns provenance.** Importers return rules without a `provenance` field. The runner stamps each draft with the run date as `observedAt` and `reviewedAt`, the importer's id as `importer`, and the reviewer `pending-review`. An importer cannot present its output as reviewed, and a test fails if `pending-review` ever appears in a bundled registry.
 - **All input goes through the context.** An importer fetches only with `context.fetchText` and reads the time only from `context.now`. That lets tests replay recordings (no network in tests or in `npm run check`) and keeps output deterministic: drafts are sorted by id and key order is canonical.
 - **Importers run only in maintainer tooling and scheduled CI.** Scans never use importers, never use the network, and never read drafts.

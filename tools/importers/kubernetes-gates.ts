@@ -163,7 +163,7 @@ export function kubernetesGateImporter(snapshot?: GateSnapshot): Importer {
           severity: "high",
           confidence: "likely",
           confidenceNote:
-            "Pinned Kubernetes front matter and release publication establish the removal boundary. Human review is required for confirmed confidence.",
+            "Pinned Kubernetes front matter and release publication establish the removal boundary. Source archive verification is pending.",
           deadline: announcement.date,
           title: `${name} feature gate was removed`,
           summary: `Kubernetes ${release} no longer recognizes the ${name} feature gate. Passing it to a component's feature-gates option fails startup.${behavior}`,

@@ -3,7 +3,7 @@ import type { RegistryV2Rule } from "./registry.js";
 
 /**
  * Three confidence tiers indicating how far a rule and its deadline can be trusted.
- * - confirmed: primary vendor/upstream source, stated deadline, human verified.
+ * - confirmed: primary vendor/upstream source, recorded date evidence and corroboration.
  * - likely: official importer or derived from vendor cadence/secondary source.
  * - tentative: inferred date, incomplete vendor source, or community estimate.
  */

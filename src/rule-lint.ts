@@ -157,7 +157,7 @@ function hintFor(message: string): string {
     [/^ecosystem ".*" does not match/, "Set the rule ecosystem to the registry ecosystem."],
     [/^provenance\.method must be/, 'Set method to "manual", "imported", or "upstream".'],
     [/^provenance\.method is required/, 'Add "method": "manual", "imported", or "upstream" to provenance.'],
-    [/^provenance\.reviewers/, "List at least one maintainer or contributor handle in reviewers."],
+    [/^provenance\.reviewers/, "List at least one evidence verifier in reviewers."],
     [/^provenance\.importerVersion/, "Give the importer version as a non-empty string."],
     [/^provenance\./i, 'Record who reviewed the rule and when. See docs/RULES.md, "Provenance".'],
     [/^migration is not valid/, "Check migration constraints, steps, and verification commands against docs/RULES.md."],

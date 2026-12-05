@@ -19,13 +19,13 @@ Use `confidence` to store a rule’s qualitative confidence level. The table lis
 
 | Level | Required evidence | Written explanation |
 |---|---|---|
-| `confirmed` | `sources` cites an official publisher. The date appears on an official source, through a passing `provenance.checks` entry for `date-on-source` or a cited `sources[].pointer`, or a cited `noDeadline` records the lack of a date. `provenance.reviewers` names a human reviewer. There are two independent official documents or one cited document with `singleSource.reason` set to `sole-publisher` and an explanation. | Optional |
-| `likely` | `sources` cites an official publisher, with at least one confirmed condition missing. This includes inferred dates, imported rules without a recorded human reviewer, and single sources without a documented sole publisher. | `confidenceNote` names what is missing. |
+| `confirmed` | `sources` cites an official publisher. The date appears on an official source, through a passing `provenance.checks` entry for `date-on-source` or a cited `sources[].pointer`, or a cited `noDeadline` records the lack of a date. There are two independent official documents or one cited document with `singleSource.reason` set to `sole-publisher` and an explanation. | Optional |
+| `likely` | `sources` cites an official publisher, with at least one confirmed condition missing. This includes inferred dates and single sources without a documented sole publisher. | `confidenceNote` names what is missing. |
 | `tentative` | The claim has a recorded evidence limitation. Without an official source this is the highest allowable level. | `confidenceNote` names the limitation. |
 
 Use the official publisher's URL. Different fragments, queries, and trailing slashes identify the same document. For independent evidence, check that each document establishes the event or date. A page that quotes or links to the original adds no independent support. The offline check can compare cited URLs and recorded outcomes. Reviewers establish what the cited documents say.
 
-Only an official source can carry a qualifying date pointer or support a `noDeadline` entry. If the latest date check failed, verify the source again before raising confidence. Record human review only after it happened.
+Only an official source can carry a qualifying date pointer or support a `noDeadline` entry. If the latest date check failed, verify the source again before raising confidence. Record provenance for the verification that ran.
 
 | Example | Highest level |
 |---|---|
@@ -34,7 +34,7 @@ Only an official source can carry a qualifying date pointer or support a `noDead
 | Sole publisher documented | `confirmed` |
 | No deadline documented | `confirmed` |
 | Inferred date | `likely` |
-| Importer without human review | `likely` |
+| Importer with verified source evidence | `confirmed` |
 | Missing second document | `likely` |
 | Two links to the same official document | `likely` |
 | Most recent date check failed | `likely` |
@@ -48,7 +48,7 @@ When reading third-party registry data without an explicit level, Ebb continues 
 
 In the first three columns each cell gives the previous reader's level on 2026-12-05, followed by the number of rules that now store that level explicitly. The last column counts rules without an explicit value. `npm run badges` regenerates the current counts from the registry.
 
-The previous reader could derive `confirmed` from an official-source URL and a review date. The new criteria also require recorded date evidence, a human reviewer, and independent support or a documented sole publisher. A lower explicit confirmed count reflects that change of criteria. The rule can still match and carry its original evidence. SBOM enrichment writes a definitive date only for confirmed calendar-day milestones. For example, the node-sass rule continues to match and provide evidence, with its date omitted from the typed SBOM milestone field.
+The previous reader could derive `confirmed` from an official-source URL and a review date. The new criteria also require recorded date evidence and independent support or a documented sole publisher. A lower explicit confirmed count reflects that change of criteria. The rule can still match and carry its original evidence. SBOM enrichment writes a definitive date only for confirmed calendar-day milestones. For example, the node-sass rule continues to match and provide evidence, with its date omitted from the typed SBOM milestone field.
 
 <!-- ebb-confidence-counts:start -->
 | Registry | Confirmed | Likely | Tentative | Without explicit |

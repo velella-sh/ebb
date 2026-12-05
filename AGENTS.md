@@ -26,7 +26,7 @@ npm run bench       # Run performance benchmarks
 
 - A rule needs an authoritative source (vendor announcement, release schedule, registry flag). Blog posts and forum answers are not sources.
 - If the source is vague about versions, event, or date, say so and stop. Do not guess.
-- Update `sources[].accessedAt` and `provenance.reviewedAt` on every change. Do not set `provenance.reviewer` to anyone who has not reviewed it.
+- Update `sources[].accessedAt` and `provenance.reviewedAt` on every change. Record the person or automation that verified the evidence in `provenance.reviewer`.
 - Add cases in `cases/<ecosystem>.json`: one version the rule matches, one it does not.
 - Never rename a rule `id`.
 

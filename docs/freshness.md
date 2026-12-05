@@ -114,7 +114,7 @@ Ebb stores verified bundles in `~/.cache/ebb/data` (Linux) or `~/Library/Caches/
 
 ## Automated source health and verification
 
-The automated source check verifies that cited evidence URLs remain reachable and that documented dates continue to appear in upstream sources. It does not replace a human review: a passing check proves the citation is alive, but only a human maintainer can confirm that surrounding text or policy changes have not altered the underlying meaning.
+The automated source check verifies that cited evidence URLs remain reachable and that documented dates continue to appear in upstream sources. A passing check establishes reachability. Verify the scope and meaning of the evidence before refreshing the rule's review date.
 
 ### Source health statuses
 
@@ -128,7 +128,7 @@ Each cited source tracked by Ebb is evaluated against the following report statu
 - **`unreachable`**: The server returned an HTTP error (404, 500) or timed out, and no archive fallback is available.
 - **`blocked`**: The source returned an anti-bot challenge (such as Cloudflare or HTTP 403) and cannot be verified automatically.
 - **`unrecorded`**: The source is cited in a rule but not yet locked in `registry/sources.lock.json`.
-- **`stale`**: The rule has not undergone human review within its registry's configured review window (`maxReviewAgeDays`).
+- **`stale`**: The rule has not been verified against its evidence within its registry's configured review window (`maxReviewAgeDays`).
 
 ### Current source health counts
 
@@ -143,13 +143,13 @@ Each cited source tracked by Ebb is evaluated against the following report statu
 | `unreachable` | 0 | HTTP error or connection timeout |
 | `blocked` | 0 | Anti-bot challenge or unverified response |
 | `unrecorded` | 593 | Cited in a rule but not yet locked |
-| `stale` | 0 | Past human review freshness window |
+| `stale` | 0 | Past evidence verification window |
 <!-- ebb-source-status-counts:end -->
 
 
 ## Stale rule review
 
-`stale(options?)` lists lifecycle rules whose last maintainer review is older than the registry's freshness window, and rules that will cross that window soon. Scanning a repository never calls this — only maintainers, CI, and the weekly issue do.
+`stale(options?)` lists lifecycle rules whose last evidence verification is older than the registry's freshness window, and rules that will cross that window soon. Scanning a repository never calls this — only maintainers, CI, and the weekly issue do.
 
 ```ts
 import { stale } from "@velella/ebb";
@@ -163,7 +163,7 @@ import { stale } from "@velella/ebb";
 ### Review policy
 
 1. **Every rule has a review window.** Registries declare `freshness.maxReviewAgeDays` (default **365** when omitted). A rule is stale when `ageDays > maxReviewAgeDays`, matching `registry.staleRules`.
-2. **`provenance.reviewedAt` is the clock.** Update it only after a human re-checks the rule against its sources.
+2. **`provenance.reviewedAt` is the clock.** Update it after the person or automation checks the rule against its sources.
 3. **Reading data never marks rules stale.** Freshness is a maintainer signal, not part of `check()` results.
 4. **Target: zero stale rules on `main`.** The weekly workflow opens one issue when any rule is stale or will become stale within 30 days. Claim a checkbox, verify the source, bump `reviewedAt`, and open a small PR.
 5. **Do not bulk-bump dates.** A review without reading the source is not a review.

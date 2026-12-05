@@ -37,7 +37,7 @@ Stability tags on `CheckResult` and `CheckMatch` match the JSDoc annotations in 
 | `replacement` | `string \| null` | `@stable` | Suggested replacement from the rule, or `null` when none. |
 | `replacements` | `ReplacementItem[]` (optional) | `@experimental` | Structured replacement candidates from the rule, when specified. |
 | `sources` | `EvidenceSource[]` | `@stable` | Authoritative evidence pages the rule cites. |
-| `reviewedAt` | `string` | `@stable` | Date (`YYYY-MM-DD`) a maintainer last reviewed the rule against its sources. |
+| `reviewedAt` | `string` | `@stable` | Date (`YYYY-MM-DD`) the rule was last checked against its sources. |
 | `confidence` | `"confirmed" \| "likely" \| "tentative"` (optional) | `@stable` | Confidence level of the rule match. |
 
 ## Shared: `EvidenceSource`
@@ -263,7 +263,7 @@ Example:
 
 - **Stability:** `@stable`
 - **Type:** non-empty `string | null` (required)
-- **Meaning:** Maintainer-reviewed replacement guidance from the rule when present, or `null` when the rule does not specify a replacement.
+- **Meaning:** Verified replacement guidance from the rule when present, or `null` when the rule does not specify a replacement.
 
 Example:
 
@@ -314,7 +314,7 @@ Example:
 
 - **Stability:** `@stable`
 - **Type:** `YYYY-MM-DD` `string` (required)
-- **Meaning:** Date a maintainer last reviewed the matched rule against its cited sources (`rule.provenance.reviewedAt`). Carried directly on each match so callers can check evidence freshness without consulting separate files.
+- **Meaning:** Date the matched rule was last checked against its cited sources (`rule.provenance.reviewedAt`). Carried directly on each match so callers can check evidence freshness without consulting separate files.
 
 Example:
 

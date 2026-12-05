@@ -24,7 +24,7 @@ For example, this source on `nodejs.runtime.eol-20` cites the Node.js release sc
 
 ### ELF-EVIDENCE-02
 
-A producer MUST record `observedAt`, `reviewedAt`, `reviewer` and `method`. The observation day states when the evidence was recorded. The review day MUST be on or after the observation day. The reviewer identifies the maintainer responsible for the review. If provided, `reviewers` MUST contain at least one non-empty reviewer name and lists the reviewers. A single reviewer can satisfy the review requirement.
+A producer MUST record `observedAt`, `reviewedAt`, `reviewer` and `method`. The observation day states when the evidence was recorded. The review day MUST be on or after the observation day. The reviewer identifies the person or automation that verified the evidence. If provided, `reviewers` MUST contain at least one non-empty reviewer name and lists the reviewers. A single verifier can be recorded.
 
 | Method | Meaning |
 | --- | --- |

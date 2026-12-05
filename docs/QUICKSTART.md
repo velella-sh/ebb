@@ -241,7 +241,7 @@ Understanding what Ebb does *not* do helps position it correctly in your securit
 ## Frequently Asked Questions (FAQ)
 
 :::details{summary="Where do Ebb's lifecycle rules come from?"}
-Every rule in Ebb is backed by authoritative primary sources: official release schedules, vendor deprecation notices, package registry metadata, and foundation roadmaps. Every rule records the exact source URL, retrieval date, and maintainer review date.
+Every rule in Ebb is backed by authoritative primary sources: official release schedules, vendor deprecation notices, package registry metadata, and foundation roadmaps. Every rule records the exact source URL, retrieval date, and evidence verification date.
 :::
 
 :::details{summary="Does Ebb make network requests during check()?"}

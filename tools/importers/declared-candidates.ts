@@ -6,7 +6,7 @@ export interface DeclaredCandidate {
   readonly declarationPath?: string;
 }
 
-// Maintainers review submitted candidates before adding them here.
+// Verify the published declaration before adding a candidate.
 const reviewed: readonly DeclaredCandidate[] = [
   {
     ecosystem: "npm",

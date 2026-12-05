@@ -29,6 +29,6 @@ Keeping the hints during migration lets every registry move to v2 one file at a 
 ## Consequences
 
 - Scans stay offline and deterministic. Freshness is checked by maintainer tooling and scheduled CI, never by scans.
-- Changing evidence still requires maintainer review; importers draft rules and diffs but never write the registry.
+- Changing evidence requires source verification; importers draft rules and diffs but never write the registry.
 - v1 files remain loadable until every bundled registry is migrated; removing v1 support is a separate decision.
 - `x-<ecosystem>` hints are transitional for existing detectors. New detectors should not add hints that `purl` and `vers` can express.

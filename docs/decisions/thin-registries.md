@@ -38,7 +38,7 @@ The Elixir and OTP inventories start at 1.14 and OTP 23 respectively, where the 
 
 PowerShell uses Microsoft's PowerShell support guide dates, which match the existing 7.x rules. The Microsoft product lifecycle registry displays several retirement dates one day later; the inventory follows the same guide as Ebb's existing rules and preserves the vendor-specific date distinction for review. The 6.x rule now records the separate support dates for 6.0, 6.1 and 6.2. PowerShell 7.6 remains supported through November 14, 2028 in the support guide. Its recorded end enters the scheduled-rule window in November 2027. [Archived Microsoft support guide](https://raw.githubusercontent.com/MicrosoftDocs/PowerShell-Docs/0c1f3090b1f33a1bfb99510ffbfa2b724f4911d8/reference/docs-conceptual/install/PowerShell-Support-Lifecycle.md)
 
-## Scala candidates awaiting maintainer review
+## Scala candidates awaiting evidence verification
 
 The Scala project limits non-LTS patches to the next minor. These dates use the public stable successor release. The support policy announces the Scala 3.3 LTS deadline at month precision. [Pinned Scala development guarantees](https://raw.githubusercontent.com/scala/scala-lang/12b1d5422ab4c4719998f5cd26d9b31c3bb5fa4d/development/index.md)
 
@@ -55,7 +55,7 @@ The Scala 3.8.0 download page shows January 16. The project’s postmortem expla
 
 ## Proven boundaries for candidate rules
 
-The source replays below returned the documented boundary. New rules still need a maintainer’s review record before entering the registry.
+The source replays below returned the documented boundary. New rules need a record of the evidence verification before entering the registry.
 
 | Component | Affected boundary | Effective date | Source |
 | --- | --- | --- | --- |

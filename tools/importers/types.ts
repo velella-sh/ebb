@@ -44,7 +44,7 @@ export interface ImporterOutput {
   rules: DraftRule[];
   /** What the importer skipped or could not decide, in a stable order, for the reviewer. */
   notes: string[];
-  /** Validated declaration index entries still awaiting maintainer review. */
+  /** Validated declaration index entries awaiting promotion. */
   declarationEntries?: DeclaredIndexEntry[];
 }
 
@@ -91,7 +91,7 @@ export interface ImageVariantsImporter {
 
 export type RegisteredImporter = Importer | CompatibilityImporter | ImageVariantsImporter;
 
-/** What a run produces: drafts a maintainer reviews. Importers never write the registry. */
+/** What a run produces: drafts awaiting evidence verification. Importers never write the registry. */
 export interface DraftRegistry {
   importer: string;
   ecosystem: string;

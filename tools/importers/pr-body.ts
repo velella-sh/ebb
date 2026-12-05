@@ -97,7 +97,7 @@ export function renderPullRequestBody(diff: DraftDiff, drafts: DraftRegistry): s
   const head = [
     `Drafts from the \`${diff.importer}\` importer for \`${registry}\`, observed ${drafts.observedAt}.`,
     "",
-    "These are **drafts**. Each rule below comes from the source linked beside it and has not been reviewed. Nothing is merged until a maintainer has checked it.",
+    "These are **drafts**. Each rule links to its source. Verify the evidence before promoting rules to the registry.",
     "",
     "## Summary",
     "",
@@ -115,7 +115,7 @@ export function renderPullRequestBody(diff: DraftDiff, drafts: DraftRegistry): s
     "- [ ] Each source says what its rule says: the event, the affected versions, and the date.",
     "- [ ] Severity, title, and summary are right for users, and the replacement is real.",
     "- [ ] Removed rules really are gone upstream, not just missing from this run.",
-    `- [ ] On approval, set \`provenance.reviewer\` and \`provenance.reviewedAt\` on each rule you accept; \`pending-review\` must not be merged.`,
+    `- [ ] Record the verifier and verification date in \`provenance.reviewer\` and \`provenance.reviewedAt\` on each rule you accept; \`pending-review\` must not be merged.`,
     "",
     "## Reproduce",
     "",
