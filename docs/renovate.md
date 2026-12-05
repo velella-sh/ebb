@@ -101,3 +101,5 @@ Renovate's [enrichment proposal](https://github.com/renovatebot/renovate/issues/
 ## Verification
 
 The [Renovate E2E workflow](https://github.com/velella-sh/ebb/blob/main/.github/workflows/renovate-e2e.yml) uses the committed Renovate runner lockfile on pull requests. It serves the feeds from the checkout on loopback and compares the recorded lookups for `.nvmrc`, `.python-version`, Docker and a workflow Node runtime.
+
+The weekly compatibility job resolves the current Renovate release from npm, verifies its archive against the published SHA-512 integrity value, and replays the standalone example against the same Node fixture. If a scheduled replay fails, the workflow reports the tested version and the failure output in one Ebb issue.
