@@ -826,7 +826,7 @@
     "id": "tool-043",
     "category": "mcp-tool",
     "ecosystem": "mixed",
-    "prompt": "We're fact-checking lifecycle rule `npm.package.left-pad.deprecated` for an audit. What original primary URL is cited first?",
+    "prompt": "We're fact-checking lifecycle rule `npm.package.left-pad.deprecated` for an audit. What primary URL is cited first?",
     "expectTool": "sources_of",
     "toolInput": {
       "ruleId": "npm.package.left-pad.deprecated"
@@ -837,8 +837,8 @@
         0,
         "url"
       ],
-      "value": "https://www.npmjs.com/package/left-pad",
-      "answer": "https://www.npmjs.com/package/left-pad"
+      "value": "https://registry.npmjs.org/left-pad",
+      "answer": "https://registry.npmjs.org/left-pad"
     }
   },
   {
@@ -896,8 +896,8 @@
         0,
         "deadline"
       ],
-      "value": "2026-04-30",
-      "answer": "2026-04-30"
+      "value": "2026-03-31",
+      "answer": "2026-03-31"
     }
   },
   {

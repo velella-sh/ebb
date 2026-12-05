@@ -238,6 +238,16 @@
       "purl": "pkg:generic/amazon-eks",
       "version": "1.0.0",
       "rules": ["kubernetes.amazon-eks.1-30-and-older", "terraform.eks.end-of-life-1.30-and-older"]
+    },
+    {
+      "purl": "pkg:generic/terraform",
+      "version": "0.12.13",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/terraform",
+      "version": "0.12.14",
+      "rules": ["terraform.syntax.interpolation-only"]
     }
   ]
 }
