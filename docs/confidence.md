@@ -55,10 +55,10 @@ The previous reader could derive `confirmed` from an official-source URL and a r
 |---|---:|---:|---:|---:|
 | android | 5 / 0 | 1 / 6 | 0 / 0 | 0 |
 | ci-images | 5 / 0 | 0 / 5 | 0 / 0 | 0 |
-| container | 28 / 0 | 25 / 58 | 4 / 4 | 0 |
+| container | 28 / 0 | 25 / 90 | 4 / 4 | 0 |
 | cpp | 5 / 0 | 0 / 5 | 0 / 0 | 0 |
 | dart | 14 / 0 | 1 / 15 | 0 / 0 | 0 |
-| database | 16 / 0 | 33 / 49 | 2 / 2 | 0 |
+| database | 16 / 0 | 33 / 70 | 2 / 2 | 0 |
 | deno | 8 / 0 | 0 / 8 | 0 / 0 | 0 |
 | dotnet | 14 / 0 | 9 / 822 | 0 / 0 | 0 |
 | elixir | 5 / 0 | 0 / 5 | 0 / 0 | 0 |
@@ -79,5 +79,5 @@ The previous reader could derive `confirmed` from an official-source URL and a r
 | shell | 5 / 0 | 2 / 7 | 0 / 0 | 0 |
 | swift | 3 / 0 | 0 / 3 | 0 / 0 | 0 |
 | terraform | 23 / 0 | 10 / 18 | 0 / 0 | 0 |
-| **Total** | 726 / 5 | 190 / 2133 | 6 / 7 | 0 |
+| **Total** | 726 / 5 | 190 / 2186 | 6 / 7 | 0 |
 <!-- ebb-confidence-counts:end -->

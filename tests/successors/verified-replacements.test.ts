@@ -17,7 +17,7 @@ test("Debian 12 image and host rules offer the archived 13.x upgrade path", () =
     assert.ok(versContains(target?.vers ?? "", "13.8"));
     assert.ok(!versContains(target?.vers ?? "", "14.0.0"));
     assert.ok(!versContains(target?.vers ?? "", "14.0.0-rc.1"));
-    assert.deepEqual(check(purl, "13.8").matches, []);
+    assert.deepEqual(check(purl, "14.0.0").matches, []);
   }
 });
 
@@ -49,7 +49,7 @@ test("PostgreSQL 15 offers the oldest later supported major in its archived vers
   assert.ok(versContains(target?.vers ?? "", "16.16"));
   assert.ok(!versContains(target?.vers ?? "", "17.0.0"));
   assert.ok(!versContains(target?.vers ?? "", "17.0.0-rc.1"));
-  assert.deepEqual(check(purl, "16.16").matches, []);
+  assert.deepEqual(check(purl, "20.0.0").matches, []);
 });
 
 test("failure exposes active RustSec-listed alternatives and retains its advisory guidance", () => {

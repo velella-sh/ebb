@@ -5759,6 +5759,583 @@
           }
         ]
       }
+    },
+    {
+      "id": "database.mongodb.end-of-life-3.0",
+      "ecosystem": "database",
+      "purl": "pkg:generic/mongodb",
+      "vers": "vers:semver/>=3.0.0|<3.1.0",
+      "event": "end-of-life",
+      "title": "MongoDB 3.0 is end-of-life",
+      "summary": "The MongoDB Server lifecycle schedule lists 2018-02-28 as the end of life date for MongoDB 3.0.",
+      "severity": "high",
+      "deadline": "2018-02-28",
+      "sources": [
+        {
+          "title": "MongoDB Server lifecycle schedule",
+          "url": "https://www.mongodb.com/legal/support-policy/lifecycles",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "method": "manual"
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
+    },
+    {
+      "id": "database.mongodb.end-of-life-3.2",
+      "ecosystem": "database",
+      "purl": "pkg:generic/mongodb",
+      "vers": "vers:semver/>=3.2.0|<3.3.0",
+      "event": "end-of-life",
+      "title": "MongoDB 3.2 is end-of-life",
+      "summary": "The MongoDB Server lifecycle schedule lists 2018-09-30 as the end of life date for MongoDB 3.2.",
+      "severity": "high",
+      "deadline": "2018-09-30",
+      "sources": [
+        {
+          "title": "MongoDB Server lifecycle schedule",
+          "url": "https://www.mongodb.com/legal/support-policy/lifecycles",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "method": "manual"
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
+    },
+    {
+      "id": "database.mongodb.end-of-life-3.4",
+      "ecosystem": "database",
+      "purl": "pkg:generic/mongodb",
+      "vers": "vers:semver/>=3.4.0|<3.5.0",
+      "event": "end-of-life",
+      "title": "MongoDB 3.4 is end-of-life",
+      "summary": "The MongoDB Server lifecycle schedule lists 2020-01-31 as the end of life date for MongoDB 3.4.",
+      "severity": "high",
+      "deadline": "2020-01-31",
+      "sources": [
+        {
+          "title": "MongoDB Server lifecycle schedule",
+          "url": "https://www.mongodb.com/legal/support-policy/lifecycles",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "method": "manual"
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
+    },
+    {
+      "id": "database.mongodb.end-of-life-3.6",
+      "ecosystem": "database",
+      "purl": "pkg:generic/mongodb",
+      "vers": "vers:semver/>=3.6.0|<3.7.0",
+      "event": "end-of-life",
+      "title": "MongoDB 3.6 is end-of-life",
+      "summary": "The MongoDB Server lifecycle schedule lists 2021-04-30 as the end of life date for MongoDB 3.6.",
+      "severity": "high",
+      "deadline": "2021-04-30",
+      "sources": [
+        {
+          "title": "MongoDB Server lifecycle schedule",
+          "url": "https://www.mongodb.com/legal/support-policy/lifecycles",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "method": "manual"
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
+    },
+    {
+      "id": "database.mongodb.end-of-life-7.0",
+      "ecosystem": "database",
+      "purl": "pkg:generic/mongodb",
+      "vers": "vers:semver/>=7.0.0|<7.1.0",
+      "event": "scheduled-end-of-life",
+      "title": "MongoDB 7.0 reaches end of life on 2027-08-31",
+      "summary": "The MongoDB Server lifecycle schedule lists 2027-08-31 as the end of life date for MongoDB 7.0.",
+      "severity": "low",
+      "deadline": "2027-08-31",
+      "sources": [
+        {
+          "title": "MongoDB Server lifecycle schedule",
+          "url": "https://www.mongodb.com/legal/support-policy/lifecycles",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "method": "manual"
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
+    },
+    {
+      "id": "database.mongodb.end-of-life-8.0",
+      "ecosystem": "database",
+      "purl": "pkg:generic/mongodb",
+      "vers": "vers:semver/>=8.0.0|<8.1.0",
+      "event": "scheduled-end-of-life",
+      "title": "MongoDB 8.0 reaches end of life on 2029-10-31",
+      "summary": "The MongoDB Server lifecycle schedule lists 2029-10-31 as the end of life date for MongoDB 8.0.",
+      "severity": "low",
+      "deadline": "2029-10-31",
+      "sources": [
+        {
+          "title": "MongoDB Server lifecycle schedule",
+          "url": "https://www.mongodb.com/legal/support-policy/lifecycles",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "method": "manual"
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
+    },
+    {
+      "id": "database.mongodb.end-of-life-8.3",
+      "ecosystem": "database",
+      "purl": "pkg:generic/mongodb",
+      "vers": "vers:semver/>=8.3.0|<8.4.0",
+      "event": "scheduled-end-of-life",
+      "title": "MongoDB 8.3 reaches end of life on 2029-10-31",
+      "summary": "The MongoDB Server lifecycle schedule lists 2029-10-31 as the end of life date for MongoDB 8.3.",
+      "severity": "low",
+      "deadline": "2029-10-31",
+      "sources": [
+        {
+          "title": "MongoDB Server lifecycle schedule",
+          "url": "https://www.mongodb.com/legal/support-policy/lifecycles",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "method": "manual"
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
+    },
+    {
+      "id": "database.mongodb.end-of-life-9.0",
+      "ecosystem": "database",
+      "purl": "pkg:generic/mongodb",
+      "vers": "vers:semver/>=9.0.0|<9.1.0",
+      "event": "scheduled-end-of-life",
+      "title": "MongoDB 9.0 reaches end of life on 2031-10-31",
+      "summary": "The MongoDB Server lifecycle schedule lists 2031-10-31 as the end of life date for MongoDB 9.0.",
+      "severity": "low",
+      "deadline": "2031-10-31",
+      "sources": [
+        {
+          "title": "MongoDB Server lifecycle schedule",
+          "url": "https://www.mongodb.com/legal/support-policy/lifecycles",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "method": "manual"
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
+    },
+    {
+      "id": "database.postgresql.end-of-life-9.6-and-older",
+      "ecosystem": "database",
+      "purl": "pkg:generic/postgresql",
+      "vers": "vers:semver/>=6.3.0|<10.0.0",
+      "event": "end-of-life",
+      "title": "PostgreSQL 9.6 and older (6.3 to 9.6) is end-of-life",
+      "summary": "The PostgreSQL versioning policy lists a final release (EOL) date for each major version from 6.3 through 9.6; the latest of these is 2021-11-11 for 9.6. Each line's own date is in x-release-line-deadlines.",
+      "severity": "high",
+      "deadline": "2021-11-11",
+      "replacement": "A supported PostgreSQL major version",
+      "replacements": [
+        {
+          "purl": "pkg:generic/postgresql",
+          "name": "PostgreSQL 17",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=17.0.0|<18.0.0"
+        }
+      ],
+      "sources": [
+        {
+          "title": "PostgreSQL versioning policy",
+          "url": "https://www.postgresql.org/support/versioning/",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "method": "manual"
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "x-release-line-deadlines": {
+        "6.3": "2003-03-01",
+        "6.4": "2003-10-30",
+        "6.5": "2004-06-09",
+        "7.0": "2005-05-08",
+        "7.1": "2006-04-13",
+        "7.2": "2007-02-04",
+        "7.3": "2007-11-27",
+        "7.4": "2010-10-01",
+        "8.0": "2010-10-01",
+        "8.1": "2010-11-08",
+        "8.2": "2011-12-05",
+        "8.3": "2013-02-07",
+        "8.4": "2014-07-24",
+        "9.0": "2015-10-08",
+        "9.1": "2016-10-27",
+        "9.2": "2017-11-09",
+        "9.3": "2018-11-08",
+        "9.4": "2020-02-13",
+        "9.5": "2021-02-11",
+        "9.6": "2021-11-11"
+      }
+    },
+    {
+      "id": "database.postgresql.end-of-life-16",
+      "ecosystem": "database",
+      "purl": "pkg:generic/postgresql",
+      "vers": "vers:semver/>=16.0.0|<17.0.0",
+      "event": "scheduled-end-of-life",
+      "title": "PostgreSQL 16 reaches end of life on 2028-11-09",
+      "summary": "The PostgreSQL Global Development Group lists 2028-11-09 as the final release date for major version 16. Community bug and security fixes end after that release.",
+      "severity": "low",
+      "deadline": "2028-11-09",
+      "sources": [
+        {
+          "title": "PostgreSQL versioning policy",
+          "url": "https://www.postgresql.org/support/versioning/",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "method": "manual"
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
+    },
+    {
+      "id": "database.postgresql.end-of-life-17",
+      "ecosystem": "database",
+      "purl": "pkg:generic/postgresql",
+      "vers": "vers:semver/>=17.0.0|<18.0.0",
+      "event": "scheduled-end-of-life",
+      "title": "PostgreSQL 17 reaches end of life on 2029-11-08",
+      "summary": "The PostgreSQL Global Development Group lists 2029-11-08 as the final release date for major version 17. Community bug and security fixes end after that release.",
+      "severity": "low",
+      "deadline": "2029-11-08",
+      "sources": [
+        {
+          "title": "PostgreSQL versioning policy",
+          "url": "https://www.postgresql.org/support/versioning/",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "method": "manual"
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
+    },
+    {
+      "id": "database.postgresql.end-of-life-18",
+      "ecosystem": "database",
+      "purl": "pkg:generic/postgresql",
+      "vers": "vers:semver/>=18.0.0|<19.0.0",
+      "event": "scheduled-end-of-life",
+      "title": "PostgreSQL 18 reaches end of life on 2030-11-14",
+      "summary": "The PostgreSQL Global Development Group lists 2030-11-14 as the final release date for major version 18. Community bug and security fixes end after that release.",
+      "severity": "low",
+      "deadline": "2030-11-14",
+      "sources": [
+        {
+          "title": "PostgreSQL versioning policy",
+          "url": "https://www.postgresql.org/support/versioning/",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "method": "manual"
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
+    },
+    {
+      "id": "database.postgresql.end-of-life-19",
+      "ecosystem": "database",
+      "purl": "pkg:generic/postgresql",
+      "vers": "vers:semver/>=19.0.0|<20.0.0",
+      "event": "scheduled-end-of-life",
+      "title": "PostgreSQL 19 reaches end of life on 2031-11-19",
+      "summary": "The PostgreSQL Global Development Group lists 2031-11-19 as the final release date for major version 19. Community bug and security fixes end after that release.",
+      "severity": "low",
+      "deadline": "2031-11-19",
+      "sources": [
+        {
+          "title": "PostgreSQL versioning policy",
+          "url": "https://www.postgresql.org/support/versioning/",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "method": "manual"
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
+    },
+    {
+      "id": "database.redis.end-of-life-6.2",
+      "ecosystem": "database",
+      "purl": "pkg:generic/redis",
+      "vers": "vers:semver/>=6.2.0|<6.3.0",
+      "event": "scheduled-end-of-life",
+      "title": "Redis 6.2 reaches end of life on 2027-04-01",
+      "summary": "The Redis Open Source version management page lists April 1, 2027 as the EOL date for Redis 6.2.",
+      "severity": "low",
+      "deadline": "2027-04-01",
+      "sources": [
+        {
+          "title": "Redis Open Source supported versions",
+          "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "method": "manual"
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
+    },
+    {
+      "id": "database.redis.end-of-life-7.2",
+      "ecosystem": "database",
+      "purl": "pkg:generic/redis",
+      "vers": "vers:semver/>=7.2.0|<7.3.0",
+      "event": "scheduled-end-of-life",
+      "title": "Redis 7.2 reaches end of life on 2029-12-01",
+      "summary": "The Redis Open Source version management page lists December 1, 2029 as the EOL date for Redis 7.2.",
+      "severity": "low",
+      "deadline": "2029-12-01",
+      "sources": [
+        {
+          "title": "Redis Open Source supported versions",
+          "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "method": "manual"
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
+    },
+    {
+      "id": "database.redis.end-of-life-7.4",
+      "ecosystem": "database",
+      "purl": "pkg:generic/redis",
+      "vers": "vers:semver/>=7.4.0|<7.5.0",
+      "event": "scheduled-end-of-life",
+      "title": "Redis 7.4 reaches end of life on 2029-12-01",
+      "summary": "The Redis Open Source version management page lists December 1, 2029 as the EOL date for Redis 7.4.",
+      "severity": "low",
+      "deadline": "2029-12-01",
+      "sources": [
+        {
+          "title": "Redis Open Source supported versions",
+          "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "method": "manual"
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
+    },
+    {
+      "id": "database.redis.end-of-life-8.0",
+      "ecosystem": "database",
+      "purl": "pkg:generic/redis",
+      "vers": "vers:semver/>=8.0.0|<8.1.0",
+      "event": "end-of-life",
+      "title": "Redis 8.0 is end-of-life",
+      "summary": "The Redis Open Source version management page lists December 1, 2026 as the EOL date for Redis 8.0.",
+      "severity": "high",
+      "deadline": "2026-12-01",
+      "sources": [
+        {
+          "title": "Redis Open Source supported versions",
+          "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "method": "manual"
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
+    },
+    {
+      "id": "database.redis.end-of-life-8.2",
+      "ecosystem": "database",
+      "purl": "pkg:generic/redis",
+      "vers": "vers:semver/>=8.2.0|<8.3.0",
+      "event": "scheduled-end-of-life",
+      "title": "Redis 8.2 reaches end of life on 2030-09-01",
+      "summary": "The Redis Open Source version management page lists September 1, 2030 as the EOL date for Redis 8.2.",
+      "severity": "low",
+      "deadline": "2030-09-01",
+      "sources": [
+        {
+          "title": "Redis Open Source supported versions",
+          "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "method": "manual"
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
+    },
+    {
+      "id": "database.redis.end-of-life-8.4",
+      "ecosystem": "database",
+      "purl": "pkg:generic/redis",
+      "vers": "vers:semver/>=8.4.0|<8.5.0",
+      "event": "end-of-life",
+      "title": "Redis 8.4 is end-of-life",
+      "summary": "The Redis Open Source version management page lists August 10, 2026 as the EOL date for Redis 8.4.",
+      "severity": "high",
+      "deadline": "2026-08-10",
+      "sources": [
+        {
+          "title": "Redis Open Source supported versions",
+          "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "method": "manual"
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
+    },
+    {
+      "id": "database.redis.end-of-life-8.6",
+      "ecosystem": "database",
+      "purl": "pkg:generic/redis",
+      "vers": "vers:semver/>=8.6.0|<8.7.0",
+      "event": "end-of-life",
+      "title": "Redis 8.6 is end-of-life",
+      "summary": "The Redis Open Source version management page lists November 25, 2026 as the EOL date for Redis 8.6.",
+      "severity": "high",
+      "deadline": "2026-11-25",
+      "sources": [
+        {
+          "title": "Redis Open Source supported versions",
+          "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "method": "manual"
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
+    },
+    {
+      "id": "database.redis.end-of-life-8.8",
+      "ecosystem": "database",
+      "purl": "pkg:generic/redis",
+      "vers": "vers:semver/>=8.8.0|<8.9.0",
+      "event": "scheduled-end-of-life",
+      "title": "Redis 8.8 reaches end of life on 2027-01-29",
+      "summary": "The Redis Open Source version management page lists January 29, 2027 as the EOL date for Redis 8.8.",
+      "severity": "low",
+      "deadline": "2027-01-29",
+      "sources": [
+        {
+          "title": "Redis Open Source supported versions",
+          "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "method": "manual"
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
     }
   ]
 }

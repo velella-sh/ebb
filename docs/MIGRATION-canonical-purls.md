@@ -253,7 +253,15 @@ Canonical PURL `pkg:github/redis/redis`.
 
 - `database.redis.end-of-life-5.0`
 - `database.redis.end-of-life-6.0`
+- `database.redis.end-of-life-6.2`
 - `database.redis.end-of-life-7.0`
+- `database.redis.end-of-life-7.2`
+- `database.redis.end-of-life-7.4`
+- `database.redis.end-of-life-8.0`
+- `database.redis.end-of-life-8.2`
+- `database.redis.end-of-life-8.4`
+- `database.redis.end-of-life-8.6`
+- `database.redis.end-of-life-8.8`
 
 ### `pkg:generic/ruby`
 

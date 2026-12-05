@@ -796,7 +796,7 @@
   },
   {
     "purl": "pkg:generic/debian",
-    "rules": 5,
+    "rules": 7,
     "reasonClass": "operating-system-distribution",
     "reason": "The scope is a base distribution or build-file feature. Published Docker/OCI images and distribution packages have separate identities.",
     "references": [
@@ -3782,7 +3782,7 @@
   },
   {
     "purl": "pkg:generic/mongodb",
-    "rules": 16,
+    "rules": 24,
     "reasonClass": "rejected-repository-candidate",
     "reason": "The repository is for MongoDB Server, but its r-prefixed tags cannot be supplied directly to the semantic-version matcher.",
     "references": [
@@ -3835,7 +3835,7 @@
   },
   {
     "purl": "pkg:generic/postgresql",
-    "rules": 6,
+    "rules": 11,
     "reasonClass": "rejected-repository-candidate",
     "reason": "PostgreSQL hosts the official repository on its infrastructure and labels the GitHub repository a mirror. Its REL tags also differ from the rule versions.",
     "references": [
@@ -3846,7 +3846,7 @@
   },
   {
     "purl": "pkg:generic/rhel",
-    "rules": 2,
+    "rules": 8,
     "reasonClass": "operating-system-distribution",
     "reason": "The scope is a base distribution or build-file feature. Published Docker/OCI images and distribution packages have separate identities.",
     "references": [
@@ -3866,7 +3866,7 @@
   },
   {
     "purl": "pkg:generic/sles",
-    "rules": 1,
+    "rules": 4,
     "reasonClass": "operating-system-distribution",
     "reason": "The scope is a base distribution or build-file feature. Published Docker/OCI images and distribution packages have separate identities.",
     "references": [
@@ -3875,7 +3875,7 @@
   },
   {
     "purl": "pkg:generic/ubuntu",
-    "rules": 3,
+    "rules": 7,
     "reasonClass": "operating-system-distribution",
     "reason": "The scope is a base distribution or build-file feature. Published Docker/OCI images and distribution packages have separate identities.",
     "references": [

@@ -132,7 +132,7 @@ test("static API generation produces valid files matching JSON schema and size b
         "debian",
         "container.host-debian.end-of-active-support-12",
         "12.15",
-        "13.0.0",
+        "14.0.0",
         {
           "end-of-active-support": "2026-07-11",
           "scheduled-end-of-life": "2028-06-30",
