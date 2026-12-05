@@ -561,7 +561,7 @@
       "replacements": [
         {
           "purl": "pkg:generic/postgresql",
-          "vers": "vers:semver/>=16.0.0|<17.0.0",
+          "vers": "vers:semver/>=16.0.0|<17.0.0-0",
           "name": "PostgreSQL 16",
           "kind": "upgrade",
           "note": "Use pg_upgrade or dump and reload for the major upgrade."
