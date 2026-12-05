@@ -194,6 +194,14 @@ Export the importer and add it to the list in [`tools/importers/index.ts`](https
 
 `npm run check` already verifies that every committed recording is valid and named for its importer, that no bundled rule is still `pending-review`, and that `npm test` includes tests in subdirectories.
 
+## Official container image tag inventory
+
+[Docker Official Images](https://github.com/docker-library/official-images/tree/4487920cec492d70ce10bf7e1a5cf8a6fd463014/library) records image definitions. Registry retention requires separate evidence. The pinned inventory covers 141 image definitions. It distinguishes vendor policies, product rules linked by stable ID, and files whose dated vendor policy could not be verified. Tag aliases qualify only when each declaring block resolves to the same explicit version. Distro, architecture, and unversioned aliases provide no lifecycle date. A grouped product rule must have a verified date for the selected release line.
+
+The current files omit `php:7.4-apache`, `tomcat:8.5`, and `golang:1.21`. Separate historical snapshots prove the spellings were once declared. They are used for offline fixtures only. PHP and Go dates come from their existing reviewed product rules. The Apache Tomcat project gives 31 March 2024 for the 8.5 branch. [PHP end-of-life table](https://www.php.net/eol.php) · [Go release history](https://go.dev/doc/devel/release) · [Apache Tomcat 8.5 notice](https://tomcat.apache.org/tomcat-85-eol.html)
+
+Reproduce the offline report with `node dist/tools/coverage/container-tags.js`. The separate `container-tags-capture` command fetches each policy-bearing image definition at the recorded commit, checks the Git blob, and writes the snapshot for review. The inventory and coverage describe the exact checked-in snapshot, including policy pages whose support periods or version mapping still need review.
+
 ## What importers are not
 
 - They do not decide what is true. A source can be wrong or ambiguous; the reviewer decides.
@@ -273,11 +281,3 @@ metadata reads out of the verified coverage denominator.
 The [ranked Go workflow](https://github.com/velella-sh/ebb/actions/workflows/go-selection.yml)
 requires `EBB_GO_RANKED=true` on the default branch. The monthly run uploads a selection for review.
 The weekly run uses the committed selection and uploads drafts. Both jobs have read-only repository permissions.
-
-## Official container image tag inventory
-
-[Docker Official Images](https://github.com/docker-library/official-images/tree/4487920cec492d70ce10bf7e1a5cf8a6fd463014/library) records image definitions. Registry retention requires separate evidence. The pinned inventory covers 141 image definitions. It distinguishes vendor policies, product rules linked by stable ID, and files whose dated vendor policy could not be verified. Tag aliases qualify only when each declaring block resolves to the same explicit version. Distro, architecture, and unversioned aliases provide no lifecycle date. A grouped product rule must have a verified date for the selected release line.
-
-The current files omit `php:7.4-apache`, `tomcat:8.5`, and `golang:1.21`. Separate historical snapshots prove the spellings were once declared. They are used for offline fixtures only. PHP and Go dates come from their existing reviewed product rules. The Apache Tomcat project gives 31 March 2024 for the 8.5 branch. [PHP end-of-life table](https://www.php.net/eol.php) · [Go release history](https://go.dev/doc/devel/release) · [Apache Tomcat 8.5 notice](https://tomcat.apache.org/tomcat-85-eol.html)
-
-Reproduce the offline report with `node dist/tools/coverage/container-tags.js`. The separate `container-tags-capture` command fetches each policy-bearing image definition at the recorded commit, checks the Git blob, and writes the snapshot for review. The inventory and coverage describe the exact checked-in snapshot, including policy pages whose support periods or version mapping still need review.
