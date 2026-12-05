@@ -1,3 +1,4 @@
+import { archivedActionsImporter } from "./actions-archived.js";
 import { cleImporter } from "./cle.js";
 import { androidTargetSdkImporter } from "./android-1.js";
 import { ciImagesImporter } from "./ci-images-1.js";
@@ -69,6 +70,7 @@ export const importers: readonly RegisteredImporter[] = [
   pypiInactiveImporter,
   pypiStatusImporter,
   pythonReleaseCycleImporter,
+  archivedActionsImporter,
   runnerImagesImporter,
   rubyMaintenanceImporter,
   runtimeSupportImporter(),

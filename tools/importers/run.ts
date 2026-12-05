@@ -192,7 +192,9 @@ export async function execute(
     }
     return drafts;
   }
-  const githubToken = importer.id === "declared" ? (process.env.GH_TOKEN ?? process.env.GITHUB_TOKEN) : undefined;
+  const githubToken = ["declared", "actions-archived"].includes(importer.id)
+    ? (process.env.GH_TOKEN ?? process.env.GITHUB_TOKEN)
+    : undefined;
   let live = liveContext(now, undefined, githubToken);
   if (importer.id === "pypi-status" || importer.id === "pypi-inactive") {
     const { pypiHttpContext } = await import("./pypi-http.js");
