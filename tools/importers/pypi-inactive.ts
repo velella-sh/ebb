@@ -5,7 +5,7 @@ import { fetchJson, type DraftRule, type Importer, type ImporterContext } from "
 export const INACTIVE = "Development Status :: 7 - Inactive";
 const NOTICE = /^(?:DEPRECATED(?=[:!\s]|$)|\[DEPRECATED\]|Deprecated:|This project is no longer maintained\b)/u;
 const SUCCESSOR =
-  /\b(?:use\s+[`'"]?([a-z0-9](?:[a-z0-9._-]*[a-z0-9])?)[`'"]?\s+instead\b|(?:superseded by|replaced by|migrate to)\s+[`'"]?([a-z0-9](?:[a-z0-9._-]*[a-z0-9])?)(?=[`'"]?\s*(?:[.!;,)]|$)))/giu;
+  /\b(?:use\s+[`'"]?([a-z0-9](?:[a-z0-9._-]*[a-z0-9])?)[`'"]?(?:\s+package)?\s+instead\b|(?:superseded by|replaced by|migrate to)\s+[`'"]?([a-z0-9](?:[a-z0-9._-]*[a-z0-9])?)(?=[`'"]?\s*(?:[.!;,)]|$)))/giu;
 
 export const pypiJsonUrl = (name: string) => `https://pypi.org/pypi/${normalizeProject(name)}/json`;
 
@@ -105,10 +105,9 @@ export function pypiInactive(names: readonly string[] = PYPI_CANDIDATES): Import
             summary: evidence.notice ?? `PyPI lists ${slug} ${evidence.version} as Development Status :: 7 - Inactive.`,
             severity: "medium",
             confidence: evidence.classifier ? "likely" : "tentative",
-            ...(!evidence.classifier && {
-              confidenceNote:
-                "The package summary contains an explicit notice without an index marker or Inactive classifier.",
-            }),
+            confidenceNote: evidence.classifier
+              ? "PyPI lists the Inactive release classifier without an effective date. The draft awaits review."
+              : "The package summary contains an explicit notice without an index marker or Inactive classifier.",
             sources: [
               { title: `${slug} on PyPI`, url: `https://pypi.org/project/${slug}/` },
               { title: `${slug} latest release metadata`, url },

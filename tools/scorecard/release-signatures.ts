@@ -90,8 +90,11 @@ function escaped(value: string): string {
 function verifyBlob(repo: string, tag: string, kind: Kind, cwd: string, name: string): void {
   const prefix = `https://github.com/${repo}/.github/workflows/`;
   const mainOrTag = `refs/(?:heads/main|tags/${escaped(tag)})`;
-  const identity =
-    kind === "data"
+  // The first scan was signed before its publication workflow was merged.
+  const firstScan = repo === "velella-sh/ebb" && tag === "repo-scan-2026-12-05";
+  const identity = firstScan
+    ? escaped(prefix + "repo-scan.yml@refs/heads/codex/1278-full-report")
+    : kind === "data"
       ? `${escaped(prefix + "data-release.yml@")}(${mainOrTag})`
       : kind === "cutoff"
         ? `${escaped(prefix)}(?:cutoff-record|sign-release-assets)\\.yml@refs/heads/main`
@@ -106,6 +109,7 @@ function verifyBlob(repo: string, tag: string, kind: Kind, cwd: string, name: st
       `^${identity}$`,
       "--certificate-oidc-issuer",
       issuer,
+      ...(firstScan ? ["--certificate-github-workflow-sha", "a1b24aebc58f6215790d5082abae4034a96022fd"] : []),
       name,
     ],
     cwd,

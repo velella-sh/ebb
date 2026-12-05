@@ -1,0 +1,66 @@
+name: Track declaration outreach
+
+on:
+  schedule:
+    - cron: "28 9 * * 1"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: declare-outreach
+  cancel-in-progress: false
+
+jobs:
+  track:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+      - name: Read recorded GitHub requests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node --experimental-strip-types tools/declared/outreach-status.ts
+      - name: Request candidate review in Ebb
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ledger=metrics/declare-outreach.json
+          if ! jq -e 'any(.[]; .state == "merged")' "$ledger" >/dev/null; then exit 0; fi
+          titles=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues?state=all&per_page=100" --jq '.[] | select(.pull_request == null) | .title')
+          while IFS=$'\t' read -r project url; do
+            title="Review lifecycle declaration for $project"
+            if grep -Fqx -- "$title" <<< "$titles"; then continue; fi
+            printf 'The upstream declaration pull request merged. Verify it against the published package and record the reviewed candidate with its repository ID.\n\n[Upstream pull request](%s)\n\nRefs #1524.\n' "$url" > "$RUNNER_TEMP/declaration-review.md"
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body-file "$RUNNER_TEMP/declaration-review.md"
+          done < <(jq -r '.[] | select(.state == "merged") | [.project, .url] | @tsv' "$ledger")
+      - name: Open or update the draft ledger pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ledger=metrics/declare-outreach.json
+          if git diff --quiet -- "$ledger"; then exit 0; fi
+          branch=automation/declare-outreach
+          previous=$(git ls-remote origin "refs/heads/$branch" | cut -f1)
+          gh auth setup-git
+          git switch -c "$branch"
+          git add -- "$ledger"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m 'Refresh declaration outreach states'
+          git push --force-with-lease="refs/heads/$branch:$previous" origin "HEAD:refs/heads/$branch"
+          state=$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --head "$branch" --json number --jq '.[0].number // empty')
+          if [ -z "$state" ]; then
+            gh pr create --draft --repo "$GITHUB_REPOSITORY" --base main --head "$branch" \
+              --title 'Refresh declaration outreach states' \
+              --body 'Refreshes recorded requests from GitHub. Refs #1525.'
+          fi

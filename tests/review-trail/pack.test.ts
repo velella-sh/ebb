@@ -31,8 +31,11 @@ test("the installed library, CLI and MCP expose the same evidence trail", () => 
       const rule = registry.rules.find(({ id }) => id === ${JSON.stringify(id)});
       const source = sourcesOf(rule.id);
       const finding = stale({ asOf: "2029-01-01" }).stale.find(({ ruleId }) => ruleId === rule.id);
+      const due = new Date(rule.provenance.reviewedAt);
+      due.setUTCDate(due.getUTCDate() + (registry.freshness?.maxReviewAgeDays ?? 365));
       assert.ok(rule.provenance.checks.length > 0);
       assert.deepEqual(source.checks, rule.provenance.checks);
+      assert.equal(source.reviewDue, due.toISOString().slice(0, 10));
       assert.deepEqual(finding.checks, source.checks);
       assert.equal(finding.reviewDue, source.reviewDue);
       console.log(JSON.stringify({ checks: source.checks, reviewDue: source.reviewDue }));
@@ -45,6 +48,9 @@ test("the installed library, CLI and MCP expose the same evidence trail", () => 
     const text = cli(["sources", id]);
     assert.ok(text.includes(`Review due: ${expected.reviewDue}`));
     assert.ok(text.includes("Review checks:"));
+    for (const { check, result, at, tool } of expected.checks) {
+      assert.ok(text.includes(`${check}: ${result} (${at}, ${tool})`));
+    }
 
     const request = {
       jsonrpc: "2.0",

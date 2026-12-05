@@ -48,6 +48,7 @@ jobs:
           - { importer: ci-images-1, ecosystem: ci-images }
           - { importer: cle, ecosystem: java }
           - { importer: container-official-images, ecosystem: container }
+          - { importer: container-tags, ecosystem: container }
           - { importer: cpp-1, ecosystem: cpp }
           - { importer: dart-1, ecosystem: dart }
           - { importer: database-1, ecosystem: database }
@@ -87,7 +88,7 @@ jobs:
         if: env.EBB_ACTION_RETIREMENTS_DISABLED != 'true'
         with:
           persist-credentials: false
-      - uses: $/.github/actions/setup
+      - uses: ./.github/actions/setup
         if: env.EBB_ACTION_RETIREMENTS_DISABLED != 'true'
         with:
           cache: npm
@@ -115,6 +116,7 @@ jobs:
           env.EBB_ACTION_RETIREMENTS_DISABLED != 'true'
           && (!contains(fromJSON('["kubernetes-gates","helm-deprecated"]'), matrix.importer) || vars.EBB_K8S_HELM_REMOVALS == 'true')
           && (matrix.importer != 'php-2' || vars.EBB_PACKAGIST_RANKED == 'true')
+          && (matrix.importer != 'container-tags' || vars.EBB_CONTAINER_TAGS == 'true')
         env:
           IMPORTER: ${{ matrix.importer }}
           GH_TOKEN: ${{ matrix.importer == 'actions-archived' && github.token || '' }}
@@ -193,6 +195,7 @@ jobs:
           - ci-images-1
           - cle
           - container-official-images
+          - container-tags
           - cpp-1
           - dart-1
           - database-1
@@ -245,7 +248,7 @@ jobs:
           && (matrix.importer != 'dotnet-2' || vars.EBB_NUGET_RANKED == 'true')
           && (!contains(fromJSON('["kubernetes-gates","helm-deprecated"]'), matrix.importer)
           || (vars.EBB_K8S_HELM_REMOVALS == 'true' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)))
-          && ((!startsWith(matrix.importer, 'pypi-') && !contains(fromJSON('["actions-archived","runner-images","php-2","dotnet-2"]'), matrix.importer))
+          && ((!startsWith(matrix.importer, 'pypi-') && !contains(fromJSON('["actions-archived","runner-images","php-2","dotnet-2","container-tags"]'), matrix.importer))
           || github.ref == format('refs/heads/{0}', github.event.repository.default_branch))
         env:
           GH_TOKEN: ${{ github.token }}
@@ -263,7 +266,7 @@ jobs:
             branch="$branch-ranked"
             pr_args+=(--draft)
           fi
-          if [[ "$IMPORTER" == actions-archived || "$IMPORTER" == runner-images || "$IMPORTER" == kubernetes-gates || "$IMPORTER" == helm-deprecated ]]; then
+          if [[ "$IMPORTER" == actions-archived || "$IMPORTER" == runner-images || "$IMPORTER" == container-tags || "$IMPORTER" == kubernetes-gates || "$IMPORTER" == helm-deprecated ]]; then
             pr_args+=(--draft)
           fi
           mkdir -p importer-drafts
@@ -345,7 +348,7 @@ jobs:
         continue-on-error: true
         with:
           name: drafts-${{ matrix.importer }}
-      - uses: $/.github/actions/setup
+      - uses: ./.github/actions/setup
         if: steps.fetch.outcome == 'success'
         with:
           cache: npm
@@ -378,7 +381,7 @@ jobs:
         with:
           pattern: all-drafts-*
           path: all-drafts
-      - uses: $/.github/actions/setup
+      - uses: ./.github/actions/setup
         with:
           cache: npm
       - run: npm run build --silent
@@ -404,7 +407,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: $/.github/actions/setup
+      - uses: ./.github/actions/setup
         with:
           cache: npm
       - run: npm run build --silent
@@ -490,7 +493,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: $/.github/actions/setup
+      - uses: ./.github/actions/setup
         with:
           cache: npm
       - run: npm run build --silent
@@ -537,7 +540,7 @@ jobs:
         with:
           fetch-depth: 0
         # zizmor: ignore[artipacked] -- it pushes the inventory branch with the checkout token
-      - uses: $/.github/actions/setup
+      - uses: ./.github/actions/setup
         with:
           cache: npm
       - run: npm run build --silent
@@ -632,7 +635,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: $/.github/actions/setup
+      - uses: ./.github/actions/setup
         with:
           cache: npm
       - run: npm run build --silent

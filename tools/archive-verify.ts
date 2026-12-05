@@ -107,11 +107,16 @@ export async function createArchiveVerifier(options: ArchiveVerifierOptions = {}
         continue;
       const captured = URL.parse(original);
       if (!captured || !matchesCaptureSource(input, captured)) continue;
-      return {
-        timestamp,
-        archiveUrl: `https://web.archive.org/web/${timestamp}/${original}`,
-        archivedAt: captureDay(timestamp),
-      };
+      const archiveUrl = `https://web.archive.org/web/${timestamp}/${original}`;
+      const replay = await request(archiveUrl, { redirect: "manual" });
+      const memento = Date.parse(replay.headers.get("Memento-Datetime") ?? "");
+      const capturedAt = Date.parse(
+        `${captureDay(timestamp)}T${timestamp.slice(8, 10)}:${timestamp.slice(10, 12)}:${timestamp.slice(12, 14)}Z`,
+      );
+      await replay.body?.cancel();
+      if (replay.status === 429) throw new Error(`Wayback replay HTTP 429 for ${source}.`);
+      if (replay.status !== 200 || replay.url !== new URL(archiveUrl).href || memento !== capturedAt) continue;
+      return { timestamp, archiveUrl, archivedAt: captureDay(timestamp) };
     }
     throw new Error(`Wayback CDX returned rows without a verified capture for ${source}.`);
   }
@@ -121,7 +126,8 @@ export async function createArchiveVerifier(options: ArchiveVerifierOptions = {}
     const previous = replayTimestamp(previousArchive);
     const closest =
       previous !== undefined && validCaptureTimestamp(previous) ? previous : `${day.replaceAll("-", "")}120000`;
-    const key = JSON.stringify([source, closest]);
+    // Checkpoints written before replay validation hold index candidates only.
+    const key = JSON.stringify(["replay-v1", source, closest]);
     let cached = progress[key];
     if (cached !== undefined && cached !== null) {
       const prefix = `https://web.archive.org/web/${cached.timestamp}/`;
