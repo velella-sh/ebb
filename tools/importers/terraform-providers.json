@@ -1,0 +1,23 @@
+{
+  "terraform": {
+    "version": "1.14.6",
+    "linuxAmd64Sha256": "364c6ee08b0cb8fcbb28a115aacb2aa48e88abc56c149170bd65c2f75d98ea8d"
+  },
+  "providers": {
+    "aws": {
+      "5.100.0": "1589a2266af699cbd5d80737a0fe02e54ec9cf2ca54e7e00ac51c7359056f274",
+      "6.0.0": "4cd447b5c24f14553bd6e1a0e4fea3c7d7b218cbb2316a3d93f1c5cb562c181b",
+      "6.75.0": "6b59582cebdf72fbd59bb5d857c2e6c9e1621d3e6aac0ebd74ec86616de80c6a"
+    },
+    "azurerm": {
+      "4.81.0": "79a8d17fefe647040fcb9ee8821a4f09f395427c4fd49493489b9a93a9a1038e",
+      "5.0.0": "67194b475ad8aa74e162aba5103d634f1482d9c7341ac17d756e6212724d14fa",
+      "5.16.0": "2229ff9b141d69500bae5a90c04ba16b3a6571601c27656916f0b0781db28e2a"
+    },
+    "google": {
+      "7.46.2": "dbccf5baaf7c81483fe78342b31af29450ab0abbb54588e2add6002d2fd4026a",
+      "8.0.0": "04e344f58eff6123a76cf5c427e546f93a0f978967b39a671e006005e07583b8",
+      "8.12.0": "eddf30f53a99381388ff25702ed0c727586deb8c502cd5af395dc98afb217a49"
+    }
+  }
+}

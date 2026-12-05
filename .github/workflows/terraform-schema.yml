@@ -1,0 +1,87 @@
+name: Terraform provider schemas
+
+on:
+  schedule:
+    - cron: '21 6 2 * *'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/terraform-schema.yml'
+      - 'tools/importers/terraform-schema*.ts'
+      - 'tools/importers/terraform-providers.json'
+
+permissions:
+  contents: read
+
+jobs:
+  pins:
+    runs-on: ubuntu-latest
+    outputs:
+      providers: ${{ steps.pins.outputs.providers }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - id: pins
+        run: |
+          pins=tools/importers/terraform-providers.json
+          echo "providers=$(jq -c '[.providers | to_entries[] | .key as $provider | .value | to_entries[] | {provider: $provider, version: .key, sha: .value}]' "$pins")" >> "$GITHUB_OUTPUT"
+
+  schema:
+    name: ${{ matrix.provider }} ${{ matrix.version }}
+    needs: pins
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.pins.outputs.providers) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: '24'
+      - run: npm ci && npm run build --silent
+      - name: Capture the verified provider schema
+        shell: bash
+        env:
+          PROVIDER: ${{ matrix.provider }}
+          VERSION: ${{ matrix.version }}
+          EXPECTED_SHA: ${{ matrix.sha }}
+        run: |
+          set -euo pipefail
+          [[ "$PROVIDER" =~ ^(aws|azurerm|google)$ && "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ && "$EXPECTED_SHA" =~ ^[a-f0-9]{64}$ ]]
+          pins=tools/importers/terraform-providers.json
+          cli=$(jq -er .terraform.version "$pins")
+          cli_sha=$(jq -er .terraform.linuxAmd64Sha256 "$pins")
+          [[ "$cli" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ && "$cli_sha" =~ ^[a-f0-9]{64}$ ]]
+          work=$(mktemp -d)
+          trap 'rm -rf "$work"' EXIT
+          curl --fail --silent --show-error --retry 2 --max-time 180 \
+            "https://releases.hashicorp.com/terraform/$cli/terraform_\${cli}_linux_amd64.zip" -o "$work/terraform.zip"
+          printf '%s  %s\n' "$cli_sha" "$work/terraform.zip" | sha256sum --check
+          unzip -q "$work/terraform.zip" terraform -d "$work"
+          api="https://registry.terraform.io/v1/providers/hashicorp/$PROVIDER/$VERSION/download/linux/amd64"
+          curl --fail --silent --show-error --retry 2 --max-time 30 "$api" -o "$work/metadata.json"
+          test "$(jq -er .shasum "$work/metadata.json")" = "$EXPECTED_SHA"
+          url="https://releases.hashicorp.com/terraform-provider-$PROVIDER/$VERSION/terraform-provider-\${PROVIDER}_\${VERSION}_linux_amd64.zip"
+          test "$(jq -er .download_url "$work/metadata.json")" = "$url"
+          mirror="$work/mirror/registry.terraform.io/hashicorp/$PROVIDER/$VERSION/linux_amd64"
+          mkdir -p "$mirror" "$work/project" snapshots
+          curl --fail --silent --show-error --retry 2 --max-time 300 "$url" -o "$work/provider.zip"
+          printf '%s  %s\n' "$EXPECTED_SHA" "$work/provider.zip" | sha256sum --check
+          unzip -q "$work/provider.zip" "terraform-provider-\${PROVIDER}*" -d "$mirror"
+          printf 'provider_installation {\n  filesystem_mirror {\n    path = "%s"\n  }\n}\n' "$work/mirror" > "$work/project.tfrc"
+          jq -n --arg name "$PROVIDER" --arg version "$VERSION" \
+            '{terraform:{required_providers:{($name):{source:("hashicorp/"+$name),version:("="+$version)}}}}' > "$work/project/main.tf.json"
+          export TF_CLI_CONFIG_FILE="$work/project.tfrc" TF_IN_AUTOMATION=1 CHECKPOINT_DISABLE=1
+          "$work/terraform" -chdir="$work/project" init -backend=false -input=false
+          "$work/terraform" -chdir="$work/project" providers schema -json > "$work/schema.json"
+          node dist/tools/importers/terraform-schema.js "$PROVIDER" "$VERSION" "$EXPECTED_SHA" "$work/schema.json" "snapshots/$PROVIDER-$VERSION.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: terraform-schema-${{ matrix.provider }}-${{ matrix.version }}
+          path: snapshots/*.json
+          if-no-files-found: error
