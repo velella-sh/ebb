@@ -226,6 +226,23 @@
       "summary": "The failure crate is officially end-of-life: its former maintainer marked it deprecated and announced there will be no further updates or maintenance.",
       "severity": "medium",
       "replacement": "anyhow, eyre, fehler, or snafu",
+      "replacements": [
+        {
+          "purl": "pkg:cargo/anyhow",
+          "name": "anyhow",
+          "kind": "alternative"
+        },
+        {
+          "purl": "pkg:cargo/eyre",
+          "name": "eyre",
+          "kind": "alternative"
+        },
+        {
+          "purl": "pkg:cargo/snafu",
+          "name": "snafu",
+          "kind": "alternative"
+        }
+      ],
       "sources": [
         {
           "title": "RustSec advisory RUSTSEC-2020-0036",
@@ -315,6 +332,13 @@
       "summary": "The tempdir crate has been deprecated and its functionality merged into tempfile.",
       "severity": "medium",
       "replacement": "tempfile",
+      "replacements": [
+        {
+          "purl": "pkg:cargo/tempfile",
+          "name": "tempfile",
+          "kind": "successor"
+        }
+      ],
       "sources": [
         {
           "title": "RustSec advisory RUSTSEC-2018-0017",
@@ -401,6 +425,14 @@
       "summary": "The maintainer of atty has published an official notice that the crate is no longer under development and that users should rely on the standard library's IsTerminal trait.",
       "severity": "medium",
       "replacement": "std::io::IsTerminal (stable since Rust 1.70), or the is-terminal crate for older compilers",
+      "replacements": [
+        {
+          "purl": "pkg:cargo/is-terminal",
+          "name": "is-terminal",
+          "kind": "alternative",
+          "note": "For Rust older than 1.70. Prefer std::io::IsTerminal on newer compilers."
+        }
+      ],
       "sources": [
         {
           "title": "RustSec advisory RUSTSEC-2024-0375",

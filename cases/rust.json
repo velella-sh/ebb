@@ -64,6 +64,21 @@
       "purl": "pkg:cargo/tempfile",
       "version": "3.20.0",
       "rules": []
+    },
+    {
+      "purl": "pkg:cargo/atty",
+      "version": "0.2.13",
+      "rules": ["rust.crate.atty.unmaintained"]
+    },
+    {
+      "purl": "pkg:cargo/tempdir",
+      "version": "0.3.6",
+      "rules": ["rust.crate.tempdir.unmaintained"]
+    },
+    {
+      "purl": "pkg:cargo/failure",
+      "version": "0.1.7",
+      "rules": ["rust.crate.failure.unmaintained"]
     }
   ]
 }

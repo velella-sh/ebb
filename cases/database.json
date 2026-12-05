@@ -212,6 +212,16 @@
       "purl": "pkg:generic/aws-elasticache/redis",
       "version": "6",
       "rules": ["database.aws-elasticache-redis.scheduled-end-of-support-6"]
+    },
+    {
+      "purl": "pkg:generic/postgresql",
+      "version": "15.0.0",
+      "rules": ["database.postgresql.end-of-life-15"]
+    },
+    {
+      "purl": "pkg:generic/postgresql",
+      "version": "16.0.0",
+      "rules": []
     }
   ]
 }
