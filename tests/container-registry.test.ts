@@ -13,12 +13,12 @@ async function rules() {
   return validateRegistryV2(JSON.parse(await readFile(join(packageRoot, "registry/container.json"), "utf8"))).rules;
 }
 
-test("container registry has thirty-five image rules, two Dockerfile rules, and twenty host OS rules with vendor sources", async () => {
+test("container registry has forty image rules, two Dockerfile rules, and twenty host OS rules with vendor sources", async () => {
   const all = await rules();
   const images = all.filter((rule) => rule.purl.startsWith("pkg:docker/library/"));
   const dockerfile = all.filter((rule) => rule.purl === "pkg:generic/dockerfile");
   const hosts = all.filter((rule) => rule.purl.startsWith("pkg:generic/") && rule.purl !== "pkg:generic/dockerfile");
-  assert.equal(images.length, 35);
+  assert.equal(images.length, 40);
   assert.equal(dockerfile.length, 2);
   assert.equal(hosts.length, 20);
   assert.equal(all.length, images.length + dockerfile.length + hosts.length);
