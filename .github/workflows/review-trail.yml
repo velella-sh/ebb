@@ -78,8 +78,8 @@ jobs:
           existing=$(git ls-remote --heads origin "refs/heads/$branch")
           if [[ -n "$existing" ]]; then
             git fetch --no-tags origin "refs/heads/$branch"
-            if ! git diff --quiet FETCH_HEAD -- registry; then
-              echo "The existing review branch contains different registry changes."
+            if ! git diff --quiet FETCH_HEAD; then
+              echo "The existing review branch differs from the verified changes."
               exit 1
             fi
           else
