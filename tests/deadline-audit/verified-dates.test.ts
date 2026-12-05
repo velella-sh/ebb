@@ -78,6 +78,7 @@ const nodeDates = [
   ["require.extensions", "0.10.6", "2013-05-14"],
   ["repl.builtinmodules", "24.0.0", "2025-05-06"],
   ["repl.builtinlibs", "14.3.0", "2020-05-19"],
+  ["url.parse", "18.13.0", "2022-10-17"],
 ] as const;
 
 test("publishes the verified event dates at their exact Node.js symbol version boundaries", () => {
@@ -96,6 +97,17 @@ test("publishes the verified event dates at their exact Node.js symbol version b
       assert.ok(hasArchiveReference(source?.archiveUrl, source?.archivedAt), id);
     }
   }
+});
+
+test("the legacy Node.js group date tracks the last ended release line", () => {
+  const legacy = rulesFor("pkg:generic/nodejs").find(({ id }) => id === "nodejs.runtime.legacy");
+  assert.equal(legacy?.deadline, "2023-09-11");
+  assert.equal(versContains(legacy.vers, "17.9.1"), true);
+  assert.equal(versContains(legacy.vers, "18.0.0"), false);
+  const schedule = legacy.sources.find(
+    ({ url }) => url === "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json",
+  );
+  assert.ok(hasArchiveReference(schedule?.archiveUrl, schedule?.archivedAt));
 });
 
 const pythonSymbols = [
