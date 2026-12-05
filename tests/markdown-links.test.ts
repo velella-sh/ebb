@@ -57,4 +57,11 @@ describe("Markdown Link Verification Suite (Issue #575)", () => {
     const broken = checkInternalLinks(files, repoRoot);
     assert.deepEqual(broken, [], `Found broken links: ${JSON.stringify(broken, null, 2)}`);
   });
+
+  it("extracts an angle-bracket destination with parentheses and an optional title", () => {
+    const links = extractMarkdownLinks('[Source](<https://example.com/version(1)> "Details")', "report.md");
+    assert.deepEqual(links, [
+      { file: "report.md", line: 1, text: "Source", url: "https://example.com/version(1)", isInternal: false },
+    ]);
+  });
 });

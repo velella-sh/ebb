@@ -7,7 +7,8 @@ tool_dir=${2:?Use an absolute tool directory}
 day=${3:?Supply the scan date}
 output=${4:?Supply an output directory}
 fixture_dir=${5:-}
-lock=${EBB_REPO_SCAN_LOCK:-$(dirname "$0")/syft.lock.json}
+scan_dir=$(cd "$(dirname "$0")" && pwd -P)
+lock=${EBB_REPO_SCAN_LOCK:-$scan_dir/syft.lock.json}
 if [[ ! "$day" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
   echo "Use a YYYY-MM-DD scan day." >&2
   exit 2
@@ -31,14 +32,17 @@ offline() {
     SYFT_CHECK_FOR_APP_UPDATE=false SYFT_GOLANG_USE_PACKAGES_LIB=false SYFT_JAVA_USE_NETWORK=false \
     SYFT_JAVA_USE_MAVEN_LOCAL_REPOSITORY=false SYFT_GOLANG_SEARCH_LOCAL_MOD_CACHE_LICENSES=false \
     SYFT_GOLANG_SEARCH_REMOTE_LICENSES=false SYFT_JAVASCRIPT_SEARCH_REMOTE_LICENSES=false \
+    SYFT_JAVASCRIPT_INCLUDE_DEV_DEPENDENCIES=true \
     SYFT_PYTHON_SEARCH_REMOTE_LICENSES=false "$@"
 }
 offline true
 ebb="$tool_dir/node_modules/.bin/ebb"
+scan=( "$ebb" )
 if [ -z "$fixture_dir" ]; then
   version=$(jq -er .dataVersion "$lock")
-  offline "$ebb" data-status --json | \
-    jq -e --arg version "$version" '.source == "cache" and .version == $version' >/dev/null
+  scan=(env "EBB_SCAN_DATA_VERSION=$version" node --import "$scan_dir/pin-data.mjs" "$ebb")
+  offline "${scan[@]}" data-status --json | \
+    jq -e --arg version "$version" '.source == "pinned" and .version == $version' >/dev/null
 fi
 mkdir -p "$output"
 if [ -e "$output/results.jsonl" ]; then
@@ -46,11 +50,12 @@ if [ -e "$output/results.jsonl" ]; then
   exit 2
 fi
 
-docker_bases=$(cd "$(dirname "$0")/../.." && pwd -P)/.github/action-canary/docker-bases.mjs
+docker_bases=$(cd "$scan_dir/../.." && pwd -P)/.github/action-canary/docker-bases.mjs
 while IFS= read -r pin; do
   repo=$(jq -er .repository <<< "$pin")
   sha=$(jq -er .sha <<< "$pin")
   manifest=$(jq -er .manifestType <<< "$pin")
+  printf 'Scanning %s at %s\n' "$repo" "$sha" >&2
   if [ -n "$fixture_dir" ]; then
     source_path=$(cd "$fixture_dir/$repo" && pwd -P)
   else
@@ -75,15 +80,10 @@ sbom.components = [...(sbom.components ?? []), ...dockerBases(readFileSync(docke
 writeFileSync(sbomPath, JSON.stringify(sbom));
 JS
   fi
-  # The document serial, generation timestamp and root component reference vary with the run directory.
-  jq -S --arg root "$sha" '
-    .metadata.component["bom-ref"] as $original |
-    del(.serialNumber, .metadata.timestamp) |
-    if $original == null then . else walk(if . == $original then $root else . end) end
-  ' "$stage/original.json" > "$stage/sbom.json"
+  jq -S --arg root "$sha" -f "$scan_dir/normalize-cyclonedx.jq" "$stage/original.json" > "$stage/sbom.json"
   digest=$(shasum -a 256 "$stage/sbom.json" | cut -d' ' -f1)
   exit_code=0
-  offline "$ebb" check-all "$stage/sbom.json" --json --as-of "$day" > "$stage/ebb.json" || exit_code=$?
+  offline "${scan[@]}" check-all "$stage/sbom.json" --json --as-of "$day" > "$stage/ebb.json" || exit_code=$?
   jq -e 'has("results") and has("summary")' "$stage/ebb.json" >/dev/null
   jq -nSc --argjson pin "$pin" --arg digest "$digest" --argjson exit "$exit_code" \
     --slurpfile ebb "$stage/ebb.json" --slurpfile sbom "$stage/sbom.json" '

@@ -1,4 +1,4 @@
-name: Repository lifecycle scan fixtures
+name: Repository lifecycle scan
 
 on:
   pull_request:
@@ -8,15 +8,34 @@ on:
       - "tests/repo-scan/**"
       - "tools/repo-scan/**"
   workflow_dispatch:
+    inputs:
+      scan_day:
+        description: UTC day to scan (YYYY-MM-DD, defaults to today)
+        type: string
+      selection_run:
+        description: Prior quarterly run to reuse for its pinned selection
+        type: string
+      publish:
+        description: Sign and publish after the pinned sample reviews are committed
+        type: boolean
+        default: false
+  schedule:
+    - cron: "31 10 5 1,4,7,10 *"
 
-permissions:
-  contents: read
+permissions: {}
+
+concurrency:
+  group: repository-scan-${{ github.repository }}-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   fixtures:
+    if: github.event_name == 'pull_request'
     name: Repository scan fixtures
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -39,3 +58,188 @@ jobs:
           name: repository-scan-fixtures
           path: ${{ runner.temp }}/repo-scan-fixture-results.jsonl
           if-no-files-found: error
+
+  selection:
+    if: github.event_name != 'pull_request' && github.repository == 'velella-sh/ebb'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      day: ${{ steps.select.outputs.day }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+      - name: Record or replay the selected repositories
+        id: select
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SCAN_DAY: ${{ inputs.scan_day }}
+          SELECTION_RUN: ${{ inputs.selection_run }}
+        run: |
+          set -euo pipefail
+          day=${SCAN_DAY:-$(date -u +%F)}
+          [[ "$day" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ && $(date -u -d "$day" +%F) == "$day" ]]
+          mkdir "$RUNNER_TEMP/selection"
+          output="$RUNNER_TEMP/selection"
+          if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
+            node --experimental-strip-types tools/repo-scan/select.ts record "$output/search.json" "$output/repos.json"
+          elif [[ -n "$SELECTION_RUN" ]]; then
+            [[ "$SELECTION_RUN" =~ ^[1-9][0-9]*$ ]]
+            gh run view "$SELECTION_RUN" --json event,headBranch,workflowName \
+              --jq '.event == "schedule" and .headBranch == "main" and .workflowName == "Repository lifecycle scan"' | grep -Fxq true
+            gh run download "$SELECTION_RUN" --name repository-scan-selection --dir "$output"
+            jq -e --arg day "$day" '.selectedOn == $day' "$output/search.json" >/dev/null
+          else
+            cp tools/repo-scan/{search,repos}.json "$output/"
+          fi
+          node --experimental-strip-types tools/repo-scan/select.ts replay "$output/search.json" "$RUNNER_TEMP/replay.json"
+          cmp "$output/repos.json" "$RUNNER_TEMP/replay.json"
+          if [[ -z "$SELECTION_RUN" ]]; then cp tools/repo-scan/syft.lock.json "$output/"; fi
+          echo "day=$day" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: repository-scan-selection
+          path: ${{ runner.temp }}/selection/
+          if-no-files-found: error
+
+  scan:
+    needs: selection
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    strategy:
+      matrix:
+        copy: [first, replay]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: repository-scan-selection
+          path: ${{ runner.temp }}/selection
+      - name: Verify the pinned tools and signed lifecycle data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tools/repo-scan/prepare.sh "$RUNNER_TEMP/tools" "$RUNNER_TEMP/selection/syft.lock.json"
+      - name: Scan the pinned repositories and generate the review sample
+        env:
+          SCAN_DAY: ${{ needs.selection.outputs.day }}
+          EBB_REPO_SCAN_LOCK: ${{ runner.temp }}/selection/syft.lock.json
+        run: |
+          npm ci
+          npm run build --silent
+          bash tools/repo-scan/run.sh "$RUNNER_TEMP/selection/repos.json" "$RUNNER_TEMP/tools" \
+            "$SCAN_DAY" "$RUNNER_TEMP/scan"
+          node dist/tools/repo-scan/report.js "$RUNNER_TEMP/scan/results.jsonl" "$EBB_REPO_SCAN_LOCK" \
+            "$RUNNER_TEMP/scan" "$SCAN_DAY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: repository-scan-${{ matrix.copy }}
+          path: ${{ runner.temp }}/scan/
+          if-no-files-found: error
+
+  compare:
+    needs: scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: repository-scan-*
+          path: ${{ runner.temp }}/artifacts
+      - name: Require byte-identical scan results
+        run: |
+          artifacts="$RUNNER_TEMP/artifacts"
+          diff -qr "$artifacts/repository-scan-first" "$artifacts/repository-scan-replay"
+          jq -S 'sort_by(.manifestType, .repository)' "$artifacts/repository-scan-selection/repos.json" > "$RUNNER_TEMP/pins"
+          jq -sS '[.[].pin] | sort_by(.manifestType, .repository)' \
+            "$artifacts/repository-scan-first/results.jsonl" > "$RUNNER_TEMP/scanned"
+          cmp "$RUNNER_TEMP/pins" "$RUNNER_TEMP/scanned"
+          wc -l "$artifacts/repository-scan-first/results.jsonl"
+
+  publish:
+    needs: [selection, compare]
+    if: github.event_name == 'workflow_dispatch' && inputs.publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      id-token: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: repository-scan-*
+          path: ${{ runner.temp }}/artifacts
+      - name: Check both scans and build the reviewed report
+        env:
+          SCAN_DAY: ${{ needs.selection.outputs.day }}
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/artifacts/repository-scan"
+          mkdir "$RUNNER_TEMP/release"
+          raw="$RUNNER_TEMP/release"
+          cp "$base-first"/{results.jsonl,sample.json,summary.json} "$raw/"
+          cp "$base-selection"/{repos.json,search.json,syft.lock.json} "$raw/"
+          cp "tools/repo-scan/reviews/$SCAN_DAY.json" "$raw/reviews.json"
+          node --experimental-strip-types tools/repo-scan/report.ts "$raw/results.jsonl" "$raw/syft.lock.json" \
+            "$raw" "$SCAN_DAY" "$raw/reviews.json"
+          cmp "$base-first/summary.json" "$raw/summary.json"
+          cmp "$base-first/sample.json" "$raw/sample.json"
+      - name: Sign the raw release and open or update the report pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SCAN_DAY: ${{ needs.selection.outputs.day }}
+          WORKFLOW_REF: ${{ github.workflow_ref }}
+        run: bash tools/repo-scan/publish.sh "$RUNNER_TEMP/release" "$SCAN_DAY" "$WORKFLOW_REF"
+
+  report-failure:
+    needs: [selection, scan, compare, publish]
+    if: >-
+      always() && github.repository == 'velella-sh/ebb' &&
+      (github.event_name == 'schedule' || inputs.publish) && contains(needs.*.result, 'failure')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: Open or update the repository scan issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          SELECTION_RESULT: ${{ needs.selection.result }}
+          SCAN_RESULT: ${{ needs.scan.result }}
+          COMPARE_RESULT: ${{ needs.compare.result }}
+          PUBLISH_RESULT: ${{ needs.publish.result }}
+        run: |
+          title='Repository lifecycle scan needs attention'
+          body="$RUNNER_TEMP/repository-scan-issue.md"
+          printf 'Selection: %s\n\nScan: %s\n\nReplay comparison: %s\n\nPublication: %s\n\nRun: %s/%s/actions/runs/%s\n' \
+            "$SELECTION_RESULT" "$SCAN_RESULT" "$COMPARE_RESULT" "$PUBLISH_RESULT" \
+            "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" > "$body"
+          existing=$(gh issue list --state open --search "in:title $title" --json number,title \
+            | jq -r --arg title "$title" '[.[] | select(.title == $title)][0].number // empty')
+          if [[ -n "$existing" ]]; then
+            gh issue edit "$existing" --body-file "$body"
+          else
+            gh issue create --title "$title" --body-file "$body"
+          fi

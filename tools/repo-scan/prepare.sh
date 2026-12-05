@@ -64,9 +64,10 @@ gh release download "data-v$data_version" --repo velella-sh/ebb \
 
 export EBB_DATA_DIR="$tool_dir/cache"
 ebb="$tool_dir/node_modules/.bin/ebb"
-"$ebb" update --offline --from "$stage/$bundle" --json >/dev/null
-status=$("$ebb" data-status --json)
-if ! jq -e --arg version "$data_version" '.source == "cache" and .version == $version' <<< "$status" >/dev/null; then
+pin_module=$(cd "$(dirname "$0")" && pwd -P)/pin-data.mjs
+"$ebb" update --offline --from "$stage/$bundle" --data-version "$data_version" --json >/dev/null
+status=$(EBB_SCAN_DATA_VERSION="$data_version" node --import "$pin_module" "$ebb" data-status --offline --json)
+if ! jq -e --arg version "$data_version" '.source == "pinned" and .version == $version' <<< "$status" >/dev/null; then
   echo "The pinned Ebb CLI did not activate signed data $data_version. Stop before scanning." >&2
   exit 1
 fi
