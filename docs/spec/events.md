@@ -9,7 +9,7 @@ Each rule carries one `event`. The date, when present, is in `deadline` as a UTC
 
 ### ELF-EVENT-01
 
-A producer MUST use one of the seven events below. A supplied `deadline` MUST denote the boundary described by that event. A reader MUST preserve an absent date as unknown.
+A producer MUST use one of the seven events below. A supplied `deadline` MUST denote the boundary described by that event as a real Gregorian calendar day written `YYYY-MM-DD` and interpreted in UTC. A reader MUST preserve an absent date as unknown.
 
 | Event | Meaning of the event | Meaning of `deadline` |
 | --- | --- | --- |
@@ -24,6 +24,8 @@ A producer MUST use one of the seven events below. A supplied `deadline` MUST de
 ### ELF-EVENT-02
 
 A producer MUST supply the announced `deadline` for `scheduled-end-of-life` and `end-of-active-support`. A `scheduled-end-of-life` rule MUST carry `severity: "low"`. A reader MUST retain the stored event. Promotion to `end-of-life` is a producer's reviewed data change. A separately requested [historical projection](https://velella.sh/ebb/spec/matching/#elf-match-05) may derive a result for the specified day while preserving the stored rule. [Decision 0010](https://velella.sh/ebb/decisions/0010-scheduled-end-of-life/)
+
+When a historical projection determines that a scheduled event has reached its deadline, the boundary includes the deadline day. Fixed snapshots preserve the stored event on that day. [Proposal 0008](https://velella.sh/ebb/spec/proposals/0008-calendar-days/)
 
 ### ELF-EVENT-03
 

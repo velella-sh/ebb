@@ -636,7 +636,7 @@
           ]
         },
         {
-          "text": "A supplied `deadline` MUST denote the boundary described by that event.",
+          "text": "A supplied `deadline` MUST denote the boundary described by that event as a real Gregorian calendar day written `YYYY-MM-DD` and interpreted in UTC.",
           "keywords": [
             "MUST"
           ],
@@ -887,6 +887,14 @@
       ],
       "vectors": [
         {
+          "file": "conformance/vectors/producer.json",
+          "id": "producer-complete-registry"
+        },
+        {
+          "file": "conformance/vectors/producer.json",
+          "id": "producer-source-must-use-https"
+        },
+        {
           "file": "conformance/vectors/requirements.json",
           "id": "verdict-retains-source-and-tentative-note"
         }
@@ -1128,6 +1136,24 @@
           "roles": [
             "consumer"
           ]
+        },
+        {
+          "text": "An explicit reference day MUST be a real Gregorian calendar day written `YYYY-MM-DD`.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "consumer"
+          ]
+        },
+        {
+          "text": "The consumer MUST report invalid input for malformed or impossible reference days.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "consumer"
+          ]
         }
       ],
       "vectors": [
@@ -1171,6 +1197,38 @@
         {
           "file": "conformance/vectors/aliases.json",
           "id": "canonical-repository-alias-unaffected-version"
+        },
+        {
+          "file": "conformance/vectors/aliases.json",
+          "id": "canonical-repository-alias-helm"
+        },
+        {
+          "file": "conformance/vectors/aliases.json",
+          "id": "canonical-repository-alias-python"
+        },
+        {
+          "file": "conformance/vectors/aliases.json",
+          "id": "canonical-repository-alias-redis"
+        },
+        {
+          "file": "conformance/vectors/aliases.json",
+          "id": "eoldate-published-purl-exact"
+        },
+        {
+          "file": "conformance/vectors/aliases.json",
+          "id": "eoldate-published-purl-case"
+        },
+        {
+          "file": "conformance/vectors/aliases.json",
+          "id": "eoldate-published-purl-decoration"
+        },
+        {
+          "file": "conformance/vectors/aliases.json",
+          "id": "eoldate-ambiguous-purl-unmapped"
+        },
+        {
+          "file": "conformance/vectors/aliases.json",
+          "id": "eoldate-name-only-unmapped"
         }
       ],
       "tests": []
@@ -1821,7 +1879,7 @@
   ],
   "totals": {
     "ids": 49,
-    "keywords": 81,
+    "keywords": 83,
     "idsWithoutVectors": 8
   }
 }

@@ -10,6 +10,7 @@
       "ELF-RULE-04",
       "ELF-RULE-05",
       "ELF-EVIDENCE-01",
+      "ELF-EVIDENCE-03",
       "ELF-EVIDENCE-02",
       "ELF-EVIDENCE-04",
       "ELF-VERSION-04"
@@ -451,7 +452,8 @@
   {
     "id": "producer-source-must-use-https",
     "spec": [
-      "ELF-EVIDENCE-01"
+      "ELF-EVIDENCE-01",
+      "ELF-EVIDENCE-03"
     ],
     "document": {
       "schemaVersion": "ebb.registry.v2",

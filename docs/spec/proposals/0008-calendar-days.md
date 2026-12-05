@@ -45,4 +45,4 @@ Previously valid reference days and deadlines remain valid. Historical projectio
 
 ## Decision
 
-Proposed in the pull request for [#1488](https://github.com/velella-sh/ebb/issues/1488). Owner approval is pending.
+Accepted on 2026-12-05 UTC. The repository owner confirmed the proposal at commit `c23f5dc` directly in the milestone implementation task. The clarification preserves all previously valid reference days and deadlines and records the existing inclusive UTC boundaries. [Implementation pull request](https://github.com/velella-sh/ebb/pull/1618) · [Decision issue](https://github.com/velella-sh/ebb/issues/1488)

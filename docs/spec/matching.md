@@ -25,6 +25,8 @@ For package-level evaluation, a consumer MUST exclude a symbol-only rule from th
 
 A consumer that offers a historical projection MUST interpret `asOf` as a valid UTC calendar day and exclude rules whose `provenance.observedAt` falls after it. It MAY derive an effective historical event from an announced deadline and the requested day. It MUST preserve the event stored in the source rule and keep any [prediction](https://velella.sh/ebb/spec/predictions/) out of this calculation. A countdown for a fixed snapshot may also use an explicit reference day without creating a historical projection.
 
+An explicit reference day MUST be a real Gregorian calendar day written `YYYY-MM-DD`. A timestamp with a time, UTC designator, or numeric offset is invalid. The consumer MUST report invalid input for malformed or impossible reference days. A rule whose `provenance.observedAt` equals `asOf` is visible to the historical projection. [Proposal 0008](https://velella.sh/ebb/spec/proposals/0008-calendar-days/)
+
 For example, the Ebb historical projection for Node.js 22 retains `scheduled` on 29 April 2027 and returns a projected `end-of-life` on 30 April 2027. Both evaluate the unchanged `scheduled-end-of-life` source rule. A fixed-snapshot evaluation continues to show its stored scheduled event and uses its deadline for the countdown.
 
 ### ELF-MATCH-06

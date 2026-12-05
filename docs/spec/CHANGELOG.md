@@ -7,6 +7,10 @@ permalink: /spec/changelog/
 
 The Lifecycle Format has no version numbers. Each entry records a change by its UTC date.
 
+## 2026-12-05 · UTC day boundaries
+
+[ELF-EVENT-01](https://velella.sh/ebb/spec/events/#elf-event-01) and [ELF-MATCH-05](https://velella.sh/ebb/spec/matching/#elf-match-05) specify valid Gregorian UTC date inputs and include rules observed on the reference day. [ELF-EVENT-02](https://velella.sh/ebb/spec/events/#elf-event-02) explains that historical projections reach a scheduled deadline on its calendar day and fixed snapshots preserve the stored event. [Proposal 0008](https://velella.sh/ebb/spec/proposals/0008-calendar-days/)
+
 ## 2026-12-05 · Rule extensions and validation
 
 [ELF-RULE-05](https://velella.sh/ebb/spec/rule/#elf-rule-05) shows that the core verdict stays the same when a producer supplies an unrecognized extension. The [producer validation notes](https://velella.sh/ebb/spec/rule/#validation-and-coverage) identify which checks require two revisions.
