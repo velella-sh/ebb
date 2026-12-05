@@ -135,7 +135,7 @@ export function renderTopPackages(metrics: TopPackageMetrics): string[] {
   return [
     "## Coverage of flagged top packages",
     "",
-    `Package flags were checked on ${metrics.date} UTC against checkout \`${metrics.checkout}\` (data version ${markdownText(metrics.dataVersion)}).`,
+    `Package flags were checked on ${metrics.date} UTC against checkout \`${metrics.checkout}\` (site data pin ${markdownText(metrics.dataVersion)}).`,
     "",
     ...metrics.registries.map(
       (row) =>
@@ -193,7 +193,9 @@ async function main(args: string[]): Promise<void> {
   const write = (name: string, value: unknown) =>
     writeFile(join(directory, name), JSON.stringify(value, null, 2) + "\n");
   await Promise.all([
-    ...observed.map(({ list, observations }) => write(`${list.registry}-${date}.json`, { ...list, observations })),
+    ...observed.map(({ list, observations }) =>
+      write(`${list.registry}-${date}.json`, { ...list, packages: observations }),
+    ),
     write(`${date}.json`, metrics),
   ]);
   console.log(renderTopPackages(metrics).join("\n"));
