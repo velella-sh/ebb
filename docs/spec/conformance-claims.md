@@ -28,6 +28,17 @@ The suite was tested on 2026-12-02 UTC from [checkout c5c20ba](https://github.co
 
 The Go module moved to [velella-sh/ebb-go](https://github.com/velella-sh/ebb-go). Its v0.1.1 release was rerun on 2026-12-04 UTC against the suite built from [commit 96ee2af](https://github.com/velella-sh/ebb/tree/96ee2af85063b430471775f819eba48d2bb99a48) with the same result: 23 passed, 0 failed, 1 outside scope. To replay it, install the adapter with `go install github.com/velella-sh/ebb-go/cmd/ebb-conformance@v0.1.1` and use that binary. The [instructions](https://github.com/velella-sh/ebb-go#develop) describe running the shared suite.
 
+## 0.2.2 candidate reader results
+
+On 2026-12-05 UTC, the official reader jobs ran the 78 consumer vectors from [Ebb commit `4b206e9`](https://github.com/velella-sh/ebb/tree/4b206e9ea13b8259016e42aaffafd8ac701e04bd). Both jobs recorded the same conformance tree `e38832c3a1d2e0a8c161a686e5d63d6e75dffeb2` and packed asset SHA-256 `70fc1e26df66f411e89c85b59b24346d292150b6d2980da7e23b030a2d0f58d9`.
+
+| Reader | Tested schemes | Tested profiles | Results |
+| --- | --- | --- | --- |
+| Go [CI at `0285bec`](https://github.com/velella-sh/ebb-go/actions/runs/47485883759) | `semver`, `npm`, `golang`, `pep440`, `pypi` | Core, `ebb.prediction.v1`, `historical-projection`, `purl-aliases` | 66 passed, 3 failed, 9 outside scope |
+| Python [CI at `552a527`](https://github.com/velella-sh/ebb-python/actions/runs/47485888307) | `semver`, `npm`, `pep440`, `pypi` | Core, `ebb.prediction.v1`, `historical-projection`, `purl-aliases` | 63 passed, 4 failed, 11 outside scope |
+
+Both adapters exit without responding to the impossible calendar day, UTC timestamp and timestamp with an offset. Python also returns the stored alias rule in `alias-prefers-direct-rule`, where the canonical PURL has its own matching rule. Both runs skip Maven and the optional `replacements` profile. The Python run also skips Go.
+
 ## Report an incorrect claim
 
 Report an incorrect claim to the implementation's issue tracker with the claim URL, implementation and suite versions, relevant vector IDs, and reproduction steps. If the problem is in the Ebb specification or suite, [file an Ebb issue](https://github.com/velella-sh/ebb/issues/new/choose) and link the affected requirement and vector. Claims are statements by the implementation's maintainers, supported by their test results.
