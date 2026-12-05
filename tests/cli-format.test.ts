@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { runCli } from "../src/cli.js";
+import { check } from "../src/index.js";
+import { formatCheckText } from "../src/cli/format/text.js";
 import { isColorSupported, createColors } from "../src/cli/format/color.js";
 
 function createMockIo(stdinData?: string) {
@@ -85,6 +87,23 @@ describe("CLI output formatting and snapshots", () => {
     assert.ok(out.includes("npmjs.com/package/request"));
     // Offing hint is removed
     assert.equal(out.includes("Offing can fix this"), false);
+  });
+
+  it("shows explicit missing date evidence separately from an unreviewed date", () => {
+    const purl = "pkg:npm/left-pad";
+    const version = "1.3.0";
+    const result = check(purl, version);
+    assert.ok(result.matches.length);
+    assert.ok(result.matches.every(({ date }) => date === null));
+    const previous = formatCheckText(purl, version, result);
+    assert.doesNotMatch(previous, /no date announced by the vendor/);
+    const withMarker = formatCheckText(purl, version, result, {
+      noDeadlineRuleIds: new Set(result.matches.map(({ ruleId }) => ruleId)),
+    });
+    assert.equal(
+      withMarker,
+      previous.replace("  Event: deprecated\n", "  Event: deprecated\n  Deadline: no date announced by the vendor\n"),
+    );
   });
 
   it("shows days left for scheduled events in text output", async () => {

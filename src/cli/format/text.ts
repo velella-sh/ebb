@@ -14,6 +14,7 @@ export interface TextFormatOptions {
   noHint?: boolean | undefined;
   dataStatus?: DataStatus | undefined;
   asOf?: string | undefined;
+  noDeadlineRuleIds?: ReadonlySet<string> | undefined;
 }
 
 export function formatCheckText(
@@ -62,6 +63,9 @@ export function formatCheckText(
     const dateStr = match.date ? ` (${match.date})` : "";
     const daysStr = match.daysLeft !== null && match.daysLeft !== undefined ? ` [${match.daysLeft} days left]` : "";
     lines.push(`  Event: ${match.event}${dateStr}${daysStr}`);
+    if (!match.date && options?.noDeadlineRuleIds?.has(match.ruleId)) {
+      lines.push("  Deadline: no date announced by the vendor");
+    }
 
     if (match.replacement) {
       lines.push(`  Replacement: ${match.replacement}`);

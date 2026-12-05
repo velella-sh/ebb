@@ -7,7 +7,7 @@ import { defaultCacheDirectory } from "./cache-paths.js";
 import type { VerifiedSigner } from "./verify.js";
 import type { CheckResult } from "./check.js";
 import type { RegistryV2Rule } from "./registry.js";
-import { statusFromMatches } from "./check-core.js";
+import { resolveCandidateRules, statusFromMatches } from "./check-core.js";
 import type { CheckAllItem, CheckAllResult } from "./check-all.js";
 import { createColors, isColorSupported } from "./cli/format/color.js";
 import {
@@ -598,7 +598,16 @@ export async function runCli(
       } else if (format === "markdown") {
         io.stdout.write(formatCheckMarkdown(purl, version, result, { noHint, dataStatus: status }));
       } else {
-        io.stdout.write(formatCheckText(purl, version, result, { colors, noHint, dataStatus: status }));
+        const noDeadlineRuleIds = result.matches.some(({ date }) => !date)
+          ? new Set(
+              resolveCandidateRules(purl)
+                .filter((rule) => "noDeadline" in rule && rule.noDeadline !== undefined)
+                .map(({ id }) => id),
+            )
+          : undefined;
+        io.stdout.write(
+          formatCheckText(purl, version, result, { colors, noHint, dataStatus: status, noDeadlineRuleIds }),
+        );
       }
 
       return shouldFail(result.status, failOn) ? 1 : 0;
