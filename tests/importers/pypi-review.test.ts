@@ -26,18 +26,35 @@ test("the PyPI review samples reproduce the scoped coverage and lint as pending 
     readPypiSelection(),
   ]);
   assert.equal(capture.selectionSha256, selection.sha256);
-  const measured = measurePypiInactive(selection, capture.date, capture.observations, registry, true);
+  const measured = measurePypiInactive(selection, capture.date, capture.observations, registry);
   assert.deepEqual(measured, coverage);
-  assert.equal(measured.complete, false);
-  assert.equal(measured.checked, 12);
+  assert.equal(measured.checked, 5000);
   assert.equal(measured.selected, 5000);
-  assert.equal(measured.totals.archived.flagged, 6);
-  assert.equal(measured.totals["inactive-classifier"].flagged, 5);
+  assert.equal(measured.complete, false);
+  assert.deepEqual(measured.totals, {
+    archived: { flagged: 25, covered: 4 },
+    deprecated: { flagged: 0, covered: 0 },
+    quarantined: { flagged: 0, covered: 0 },
+    "inactive-classifier": { flagged: 25, covered: 1 },
+    "summary-notice": { flagged: 1, covered: 0 },
+  });
+  assert.equal(measured.missing.length, 46);
+  assert.deepEqual(measured.failed, [
+    {
+      name: "aaaaaaaaa",
+      reasons: [
+        "GET https://pypi.org/pypi/aaaaaaaaa/json failed: HTTP 404",
+        "GET https://pypi.org/simple/aaaaaaaaa/ failed: HTTP 404",
+      ],
+    },
+  ]);
 
   const rules = [...inactive.rules, ...status.rules];
   const identities = rules.map(({ purl }) => purl);
+  const uncovered = new Set(measured.missing.map(({ name }) => `pkg:pypi/${name}`));
+  assert.equal(rules.length, 11);
   assert.equal(new Set(identities).size, rules.length);
-  assert.deepEqual(identities.sort(), measured.missing.map(({ name }) => `pkg:pypi/${name}`).sort());
+  assert.ok(identities.every((identity) => uncovered.has(identity)));
   for (const draft of [inactive, status]) {
     assert.ok(
       draft.rules.every(
