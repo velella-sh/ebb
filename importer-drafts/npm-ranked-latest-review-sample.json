@@ -1,0 +1,101 @@
+{
+  "importer": "npm-deprecated",
+  "ecosystem": "npm",
+  "observedAt": "2026-12-05",
+  "rules": [
+    {
+      "id": "npm.package.acorn-import-assertions.deprecated",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/acorn-import-assertions",
+      "vers": "vers:npm/*",
+      "event": "deprecated",
+      "title": "acorn-import-assertions is deprecated",
+      "summary": "package has been renamed to acorn-import-attributes",
+      "severity": "medium",
+      "replacement": "acorn-import-attributes",
+      "sources": [
+        {
+          "title": "acorn-import-assertions on npm",
+          "url": "https://www.npmjs.com/package/acorn-import-assertions",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20250405165422id_/https://www.npmjs.com/package/acorn-import-assertions",
+          "archivedAt": "2025-04-05"
+        },
+        {
+          "title": "acorn-import-assertions registry metadata",
+          "url": "https://registry.npmjs.org/acorn-import-assertions",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260122204140id_/https://registry.npmjs.org/acorn-import-assertions",
+          "archivedAt": "2026-01-22"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "imported",
+        "importer": "npm-deprecated"
+      },
+      "confidence": "likely",
+      "replacements": [
+        {
+          "purl": "pkg:npm/acorn-import-attributes",
+          "name": "acorn-import-attributes",
+          "kind": "successor",
+          "note": "package has been renamed to acorn-import-attributes"
+        }
+      ],
+      "x-npm": {
+        "package": "acorn-import-assertions",
+        "latest": "1.9.0"
+      }
+    },
+    {
+      "id": "npm.package.inflight.deprecated",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/inflight",
+      "vers": "vers:npm/*",
+      "event": "deprecated",
+      "title": "inflight is deprecated",
+      "summary": "This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "inflight on npm",
+          "url": "https://www.npmjs.com/package/inflight",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20250627210531id_/https://www.npmjs.com/package/inflight",
+          "archivedAt": "2025-06-27"
+        },
+        {
+          "title": "inflight registry metadata",
+          "url": "https://registry.npmjs.org/inflight",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260823204150id_/https://registry.npmjs.org/inflight",
+          "archivedAt": "2026-08-23"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "imported",
+        "importer": "npm-deprecated"
+      },
+      "confidence": "likely",
+      "x-npm": {
+        "package": "inflight",
+        "latest": "1.0.6"
+      }
+    }
+  ],
+  "notes": [
+    "Deliberate four-package evidence sample; selection rank and maintainer review are pending."
+  ]
+}

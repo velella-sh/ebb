@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
   downloadBatches,
+  npmDownloadWeek,
   parseSeed,
   rankDownloads,
   selectionNames,
@@ -81,5 +82,29 @@ test("official 2026-12-05 downloads recorded the same window for scoped and bulk
   assert.deepEqual(
     result.packages.map(({ name }) => name),
     ["@types/node", "react", "vue"],
+  );
+});
+
+test("pins the official week and rejects partial, shortened, or mixed download responses", () => {
+  const window = npmDownloadWeek({ start: "2026-11-28", end: "2026-12-04" });
+  const alpha = { package: "alpha", downloads: 10, ...window };
+  assert.throws(() => npmDownloadWeek({ ...window, end: "2026-12-03" }), /seven-day/u);
+  assert.throws(
+    () => rankDownloads([{ names: ["alpha", "missing"], body: JSON.stringify({ alpha }) }], 1),
+    /Incomplete npm download batch/u,
+  );
+  assert.throws(
+    () =>
+      rankDownloads(
+        [
+          { names: ["alpha"], body: JSON.stringify(alpha) },
+          {
+            names: ["beta"],
+            body: JSON.stringify({ package: "beta", downloads: 20, start: "2026-11-29", end: "2026-12-05" }),
+          },
+        ],
+        2,
+      ),
+    /window changed/u,
   );
 });
