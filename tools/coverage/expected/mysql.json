@@ -1,0 +1,71 @@
+{
+  "runtime": "mysql",
+  "purl": "pkg:generic/mysql",
+  "registry": "database.json",
+  "scheduleUrl": "https://www.mysql.com/support/eol-notice.html",
+  "reviewedAt": "2026-12-05",
+  "sources": [
+    {
+      "title": "MySQL product support lifecycle notices",
+      "url": "https://www.mysql.com/support/eol-notice.html",
+      "accessedAt": "2026-12-05"
+    }
+  ],
+  "lines": [
+    {
+      "id": "5.1",
+      "sampleVersion": "5.1.0",
+      "lineVers": "vers:semver/>=5.1.0|<5.2.0",
+      "status": "ended",
+      "end": {
+        "date": "2013-12-31",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "5.5",
+      "sampleVersion": "5.5.0",
+      "lineVers": "vers:semver/>=5.5.0|<5.6.0",
+      "status": "ended",
+      "end": {
+        "date": "2018-12-31",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "5.6",
+      "sampleVersion": "5.6.0",
+      "lineVers": "vers:semver/>=5.6.0|<5.7.0",
+      "status": "ended",
+      "end": {
+        "date": "2021-02-01",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "5.7",
+      "sampleVersion": "5.7.0",
+      "lineVers": "vers:semver/>=5.7.0|<5.8.0",
+      "status": "ended",
+      "end": {
+        "date": "2023-10-25",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "8.0",
+      "sampleVersion": "8.0.0",
+      "lineVers": "vers:semver/>=8.0.0|<8.1.0",
+      "status": "ended",
+      "end": {
+        "date": "2026-04-21",
+        "precision": "day"
+      }
+    }
+  ],
+  "officialImage": {
+    "purl": "pkg:docker/library/mysql",
+    "registry": "container.json"
+  },
+  "scope": "database"
+}

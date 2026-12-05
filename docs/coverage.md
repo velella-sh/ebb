@@ -74,6 +74,14 @@ node dist/tools/coverage/runtimes.js
 
 The checker reads only local expected JSON and `registry/`. It does not fetch the network. Exit code `0` means complete, `1` means at least one in-scope runtime still has a gap (the docs table is still written with `--write-docs`), and `2` means a checker or write error.
 
+## Grouped release rules
+
+The release-line audit recorded six grouped rules with individual dates and 47 without on December 5, 2026. Run `node dist/tools/release-lines-audit.js` after building to list the grouped rules, misleading single-line titles, and coverage gaps. Official GitHub Actions have their own coverage inventory.
+
+The database and base operating-system snapshots under `tools/coverage/expected/` record support dates from project sources. If a database and its official image already have rules based on the same upstream engine policy, the report checks the two identities separately. Operating-system support and independent image policies have separate scopes. A month-only date remains month precision in the reviewed list, and a policy without a dated end stays undated.
+
+`ebb versions` lists a dated line from a grouped rule when that rule's range covers the whole line. The line uses the recorded date, while versions lacking individual evidence keep their existing undated result. The audit still lists the underlying grouped rule and its VERS range.
+
 ## Infrastructure lifecycle coverage
 
 The [infrastructure API](https://velella.sh/ebb/api/v1/infrastructure.json) lists the lifecycle rules for these products. Pass the PURL for the release or support scope you are checking to `check(purl, version)`. A product without a rule has no recorded lifecycle verdict.

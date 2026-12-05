@@ -1,0 +1,169 @@
+{
+  "runtime": "debian",
+  "purl": "pkg:generic/debian",
+  "registry": "container.json",
+  "scheduleUrl": "https://www.debian.org/releases/",
+  "reviewedAt": "2026-12-05",
+  "sources": [
+    {
+      "title": "Debian release lifecycle table",
+      "url": "https://www.debian.org/releases/",
+      "accessedAt": "2026-12-05"
+    }
+  ],
+  "lines": [
+    {
+      "id": "3.0",
+      "sampleVersion": "3.0.0",
+      "lineVers": "vers:semver/>=3.0.0|<3.1.0",
+      "status": "ended",
+      "end": {
+        "date": "2006-06-30",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "3.1",
+      "sampleVersion": "3.1.0",
+      "lineVers": "vers:semver/>=3.1.0|<3.2.0",
+      "status": "ended",
+      "end": {
+        "date": "2008-03-31",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "4",
+      "sampleVersion": "4.0.0",
+      "lineVers": "vers:semver/>=4.0.0|<5.0.0",
+      "status": "ended",
+      "end": {
+        "date": "2010-02-15",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "5",
+      "sampleVersion": "5.0.0",
+      "lineVers": "vers:semver/>=5.0.0|<6.0.0",
+      "status": "ended",
+      "end": {
+        "date": "2012-02-06",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "6",
+      "sampleVersion": "6.0.0",
+      "lineVers": "vers:semver/>=6.0.0|<7.0.0",
+      "status": "ended",
+      "end": {
+        "date": "2014-05-31",
+        "precision": "day"
+      },
+      "extendedEnd": {
+        "date": "2016-02-29",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "7",
+      "sampleVersion": "7.0.0",
+      "lineVers": "vers:semver/>=7.0.0|<8.0.0",
+      "status": "ended",
+      "end": {
+        "date": "2016-04-25",
+        "precision": "day"
+      },
+      "extendedEnd": {
+        "date": "2018-05-31",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "8",
+      "sampleVersion": "8.0.0",
+      "lineVers": "vers:semver/>=8.0.0|<9.0.0",
+      "status": "ended",
+      "end": {
+        "date": "2018-06-17",
+        "precision": "day"
+      },
+      "extendedEnd": {
+        "date": "2020-06-30",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "9",
+      "sampleVersion": "9.0.0",
+      "lineVers": "vers:semver/>=9.0.0|<10.0.0",
+      "status": "ended",
+      "end": {
+        "date": "2020-07-18",
+        "precision": "day"
+      },
+      "extendedEnd": {
+        "date": "2022-07-01",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "10",
+      "sampleVersion": "10.0.0",
+      "lineVers": "vers:semver/>=10.0.0|<11.0.0",
+      "status": "ended",
+      "end": {
+        "date": "2022-09-10",
+        "precision": "day"
+      },
+      "extendedEnd": {
+        "date": "2024-06-30",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "11",
+      "sampleVersion": "11.0.0",
+      "lineVers": "vers:semver/>=11.0.0|<12.0.0",
+      "status": "ended",
+      "end": {
+        "date": "2024-08-14",
+        "precision": "day"
+      },
+      "extendedEnd": {
+        "date": "2026-08-31",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "12",
+      "sampleVersion": "12.0.0",
+      "lineVers": "vers:semver/>=12.0.0|<13.0.0",
+      "status": "ended",
+      "end": {
+        "date": "2026-07-11",
+        "precision": "day"
+      },
+      "extendedEnd": {
+        "date": "2028-06-30",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "13",
+      "sampleVersion": "13.0.0",
+      "lineVers": "vers:semver/>=13.0.0|<14.0.0",
+      "status": "supported",
+      "end": {
+        "date": "2028-08-09",
+        "precision": "day"
+      },
+      "extendedEnd": {
+        "date": "2030-06-30",
+        "precision": "day"
+      }
+    }
+  ],
+  "scope": "base-os"
+}

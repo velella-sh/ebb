@@ -1,0 +1,157 @@
+{
+  "runtime": "mongodb",
+  "purl": "pkg:generic/mongodb",
+  "registry": "database.json",
+  "scheduleUrl": "https://www.mongodb.com/legal/support-policy/lifecycles",
+  "reviewedAt": "2026-12-05",
+  "sources": [
+    {
+      "title": "MongoDB Server lifecycle schedule",
+      "url": "https://www.mongodb.com/legal/support-policy/lifecycles",
+      "accessedAt": "2026-12-05"
+    }
+  ],
+  "lines": [
+    {
+      "id": "3.0",
+      "sampleVersion": "3.0.0",
+      "lineVers": "vers:semver/>=3.0.0|<3.1.0",
+      "status": "ended",
+      "end": {
+        "date": "2018-02-28",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "3.2",
+      "sampleVersion": "3.2.0",
+      "lineVers": "vers:semver/>=3.2.0|<3.3.0",
+      "status": "ended",
+      "end": {
+        "date": "2018-09-30",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "3.4",
+      "sampleVersion": "3.4.0",
+      "lineVers": "vers:semver/>=3.4.0|<3.5.0",
+      "status": "ended",
+      "end": {
+        "date": "2020-01-31",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "3.6",
+      "sampleVersion": "3.6.0",
+      "lineVers": "vers:semver/>=3.6.0|<3.7.0",
+      "status": "ended",
+      "end": {
+        "date": "2021-04-30",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "4.0",
+      "sampleVersion": "4.0.0",
+      "lineVers": "vers:semver/>=4.0.0|<4.1.0",
+      "status": "ended",
+      "end": {
+        "date": "2022-04-30",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "4.2",
+      "sampleVersion": "4.2.0",
+      "lineVers": "vers:semver/>=4.2.0|<4.3.0",
+      "status": "ended",
+      "end": {
+        "date": "2023-04-30",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "4.4",
+      "sampleVersion": "4.4.0",
+      "lineVers": "vers:semver/>=4.4.0|<4.5.0",
+      "status": "ended",
+      "end": {
+        "date": "2024-02-29",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "5.0",
+      "sampleVersion": "5.0.0",
+      "lineVers": "vers:semver/>=5.0.0|<5.1.0",
+      "status": "ended",
+      "end": {
+        "date": "2024-10-31",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "6.0",
+      "sampleVersion": "6.0.0",
+      "lineVers": "vers:semver/>=6.0.0|<6.1.0",
+      "status": "ended",
+      "end": {
+        "date": "2025-07-31",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "7.0",
+      "sampleVersion": "7.0.0",
+      "lineVers": "vers:semver/>=7.0.0|<7.1.0",
+      "status": "supported",
+      "end": {
+        "date": "2027-08-31",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "8.0",
+      "sampleVersion": "8.0.0",
+      "lineVers": "vers:semver/>=8.0.0|<8.1.0",
+      "status": "supported",
+      "end": {
+        "date": "2029-10-31",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "8.2",
+      "sampleVersion": "8.2.0",
+      "lineVers": "vers:semver/>=8.2.0|<8.3.0",
+      "status": "ended",
+      "end": {
+        "date": "2026-07-31",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "8.3",
+      "sampleVersion": "8.3.0",
+      "lineVers": "vers:semver/>=8.3.0|<8.4.0",
+      "status": "supported",
+      "end": {
+        "date": "2029-10-31",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "9.0",
+      "sampleVersion": "9.0.0",
+      "lineVers": "vers:semver/>=9.0.0|<9.1.0",
+      "status": "supported",
+      "end": {
+        "date": "2031-10-31",
+        "precision": "day"
+      }
+    }
+  ],
+  "scope": "database"
+}

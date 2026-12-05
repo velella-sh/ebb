@@ -1,0 +1,46 @@
+{
+  "runtime": "amazon-linux",
+  "purl": "pkg:generic/amzn",
+  "registry": "container.json",
+  "scheduleUrl": "https://aws.amazon.com/amazon-linux-2/faqs/",
+  "reviewedAt": "2026-12-05",
+  "sources": [
+    {
+      "title": "Amazon Linux 2 support FAQ",
+      "url": "https://aws.amazon.com/amazon-linux-2/faqs/",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Amazon Linux 2023 release cadence",
+      "url": "https://docs.aws.amazon.com/linux/al2023/ug/release-cadence.html",
+      "accessedAt": "2026-12-05"
+    }
+  ],
+  "lines": [
+    {
+      "id": "2",
+      "sampleVersion": "2.0.0",
+      "lineVers": "vers:semver/>=2.0.0|<3.0.0",
+      "status": "ended",
+      "end": {
+        "date": "2026-06-30",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "2023",
+      "sampleVersion": "2023.0.0",
+      "lineVers": "vers:semver/>=2023.0.0|<2024.0.0",
+      "status": "supported",
+      "end": {
+        "date": "2027-06-30",
+        "precision": "day"
+      },
+      "extendedEnd": {
+        "date": "2029-06-30",
+        "precision": "day"
+      }
+    }
+  ],
+  "scope": "base-os"
+}

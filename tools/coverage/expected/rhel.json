@@ -1,0 +1,307 @@
+{
+  "runtime": "rhel",
+  "purl": "pkg:generic/rhel",
+  "registry": "container.json",
+  "scheduleUrl": "https://www.redhat.com/en/technologies/linux-platforms/enterprise-linux/rhel-7-end-of-maintenance",
+  "reviewedAt": "2026-12-05",
+  "sources": [
+    {
+      "title": "Red Hat RHEL 7 maintenance and ELS notice",
+      "url": "https://www.redhat.com/en/technologies/linux-platforms/enterprise-linux/rhel-7-end-of-maintenance",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Red Hat Enterprise Linux life cycle",
+      "url": "https://access.redhat.com/support/policy/updates/errata",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Red Hat retired release and Extended Update Support dates",
+      "url": "https://access.redhat.com/kb/4038291",
+      "accessedAt": "2026-12-05"
+    }
+  ],
+  "lines": [
+    {
+      "id": "3",
+      "sampleVersion": "3.0.0",
+      "lineVers": "vers:semver/>=3.0.0|<4.0.0",
+      "status": "ended",
+      "end": {
+        "date": "2010-10-31",
+        "precision": "day"
+      },
+      "extendedEnd": {
+        "date": "2014-01-30",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "4",
+      "sampleVersion": "4.0.0",
+      "lineVers": "vers:semver/>=4.0.0|<5.0.0",
+      "status": "ended",
+      "end": {
+        "date": "2012-02-29",
+        "precision": "day"
+      },
+      "extendedEnd": {
+        "date": "2017-03-31",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "5",
+      "sampleVersion": "5.0.0",
+      "lineVers": "vers:semver/>=5.0.0|<6.0.0",
+      "status": "ended",
+      "end": {
+        "date": "2017-03-31",
+        "precision": "day"
+      },
+      "extendedEnd": {
+        "date": "2020-11-30",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "6",
+      "sampleVersion": "6.0.0",
+      "lineVers": "vers:semver/>=6.0.0|<7.0.0",
+      "status": "ended",
+      "end": {
+        "date": "2020-11-30",
+        "precision": "day"
+      },
+      "extendedEnd": {
+        "date": "2024-06-30",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "7",
+      "sampleVersion": "7.0.0",
+      "lineVers": "vers:semver/>=7.0.0|<8.0.0",
+      "status": "ended",
+      "end": {
+        "date": "2024-06-30",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "7.1",
+      "sampleVersion": "7.1.0",
+      "lineVers": "vers:semver/>=7.1.0|<7.2.0",
+      "status": "policy",
+      "extendedEnd": {
+        "date": "2017-03-31",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "7.2",
+      "sampleVersion": "7.2.0",
+      "lineVers": "vers:semver/>=7.2.0|<7.3.0",
+      "status": "policy",
+      "extendedEnd": {
+        "date": "2017-11-30",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "7.3",
+      "sampleVersion": "7.3.0",
+      "lineVers": "vers:semver/>=7.3.0|<7.4.0",
+      "status": "policy",
+      "extendedEnd": {
+        "date": "2018-11-30",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "7.4",
+      "sampleVersion": "7.4.0",
+      "lineVers": "vers:semver/>=7.4.0|<7.5.0",
+      "status": "policy",
+      "extendedEnd": {
+        "date": "2019-08-31",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "7.5",
+      "sampleVersion": "7.5.0",
+      "lineVers": "vers:semver/>=7.5.0|<7.6.0",
+      "status": "policy",
+      "extendedEnd": {
+        "date": "2020-04-30",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "7.6",
+      "sampleVersion": "7.6.0",
+      "lineVers": "vers:semver/>=7.6.0|<7.7.0",
+      "status": "policy",
+      "extendedEnd": {
+        "date": "2021-05-31",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "7.7",
+      "sampleVersion": "7.7.0",
+      "lineVers": "vers:semver/>=7.7.0|<7.8.0",
+      "status": "policy",
+      "extendedEnd": {
+        "date": "2021-08-30",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "7.8",
+      "sampleVersion": "7.8.0",
+      "lineVers": "vers:semver/>=7.8.0|<7.9.0",
+      "status": "ended",
+      "end": {
+        "date": "2020-09-30",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "7.9",
+      "sampleVersion": "7.9.0",
+      "lineVers": "vers:semver/>=7.9.0|<7.10.0",
+      "status": "ended",
+      "end": {
+        "date": "2024-06-30",
+        "precision": "day"
+      },
+      "extendedEnd": {
+        "date": "2029-05-31",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "8.1",
+      "sampleVersion": "8.1.0",
+      "lineVers": "vers:semver/>=8.1.0|<8.2.0",
+      "status": "policy",
+      "extendedEnd": {
+        "date": "2021-11-30",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "8.2",
+      "sampleVersion": "8.2.0",
+      "lineVers": "vers:semver/>=8.2.0|<8.3.0",
+      "status": "policy",
+      "extendedEnd": {
+        "date": "2022-04-30",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "8.3",
+      "sampleVersion": "8.3.0",
+      "lineVers": "vers:semver/>=8.3.0|<8.4.0",
+      "status": "ended",
+      "end": {
+        "date": "2021-05-31",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "8.4",
+      "sampleVersion": "8.4.0",
+      "lineVers": "vers:semver/>=8.4.0|<8.5.0",
+      "status": "policy",
+      "extendedEnd": {
+        "date": "2023-05-31",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "8.5",
+      "sampleVersion": "8.5.0",
+      "lineVers": "vers:semver/>=8.5.0|<8.6.0",
+      "status": "ended",
+      "end": {
+        "date": "2022-05-31",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "8.6",
+      "sampleVersion": "8.6.0",
+      "lineVers": "vers:semver/>=8.6.0|<8.7.0",
+      "status": "policy",
+      "extendedEnd": {
+        "date": "2024-05-31",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "8.7",
+      "sampleVersion": "8.7.0",
+      "lineVers": "vers:semver/>=8.7.0|<8.8.0",
+      "status": "ended",
+      "end": {
+        "date": "2023-05-31",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "8.8",
+      "sampleVersion": "8.8.0",
+      "lineVers": "vers:semver/>=8.8.0|<8.9.0",
+      "status": "policy",
+      "extendedEnd": {
+        "date": "2025-05-31",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "8.9",
+      "sampleVersion": "8.9.0",
+      "lineVers": "vers:semver/>=8.9.0|<8.10.0",
+      "status": "ended",
+      "end": {
+        "date": "2024-05-31",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "9.0",
+      "sampleVersion": "9.0.0",
+      "lineVers": "vers:semver/>=9.0.0|<9.1.0",
+      "status": "policy",
+      "extendedEnd": {
+        "date": "2024-05-31",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "9.1",
+      "sampleVersion": "9.1.0",
+      "lineVers": "vers:semver/>=9.1.0|<9.2.0",
+      "status": "ended",
+      "end": {
+        "date": "2023-05-31",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "9.3",
+      "sampleVersion": "9.3.0",
+      "lineVers": "vers:semver/>=9.3.0|<9.4.0",
+      "status": "ended",
+      "end": {
+        "date": "2024-04-30",
+        "precision": "day"
+      }
+    }
+  ],
+  "scope": "base-os"
+}

@@ -1,0 +1,157 @@
+{
+  "runtime": "sles",
+  "purl": "pkg:generic/sles",
+  "registry": "container.json",
+  "scheduleUrl": "https://www.suse.com/lifecycle/",
+  "reviewedAt": "2026-12-05",
+  "sources": [
+    {
+      "title": "SUSE Linux Enterprise Server product lifecycle",
+      "url": "https://www.suse.com/lifecycle/",
+      "accessedAt": "2026-12-05"
+    }
+  ],
+  "lines": [
+    {
+      "id": "15.0",
+      "sampleVersion": "15.0.0",
+      "lineVers": "vers:semver/>=15.0.0|<15.1.0",
+      "status": "ended",
+      "end": {
+        "date": "2019-12-31",
+        "precision": "day"
+      },
+      "extendedEnd": {
+        "date": "2022-12-31",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "15.1",
+      "sampleVersion": "15.1.0",
+      "lineVers": "vers:semver/>=15.1.0|<15.2.0",
+      "status": "ended",
+      "end": {
+        "date": "2021-01-31",
+        "precision": "day"
+      },
+      "extendedEnd": {
+        "date": "2024-01-31",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "15.2",
+      "sampleVersion": "15.2.0",
+      "lineVers": "vers:semver/>=15.2.0|<15.3.0",
+      "status": "ended",
+      "end": {
+        "date": "2021-12-31",
+        "precision": "day"
+      },
+      "extendedEnd": {
+        "date": "2024-12-31",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "15.3",
+      "sampleVersion": "15.3.0",
+      "lineVers": "vers:semver/>=15.3.0|<15.4.0",
+      "status": "ended",
+      "end": {
+        "date": "2022-12-31",
+        "precision": "day"
+      },
+      "extendedEnd": {
+        "date": "2025-12-31",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "15.4",
+      "sampleVersion": "15.4.0",
+      "lineVers": "vers:semver/>=15.4.0|<15.5.0",
+      "status": "ended",
+      "end": {
+        "date": "2023-12-31",
+        "precision": "day"
+      },
+      "extendedEnd": {
+        "date": "2026-12-31",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "15.5",
+      "sampleVersion": "15.5.0",
+      "lineVers": "vers:semver/>=15.5.0|<15.6.0",
+      "status": "ended",
+      "end": {
+        "date": "2024-12-31",
+        "precision": "day"
+      },
+      "extendedEnd": {
+        "date": "2027-12-31",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "15.6",
+      "sampleVersion": "15.6.0",
+      "lineVers": "vers:semver/>=15.6.0|<15.7.0",
+      "status": "ended",
+      "end": {
+        "date": "2025-12-31",
+        "precision": "day"
+      },
+      "extendedEnd": {
+        "date": "2028-12-31",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "15.7",
+      "sampleVersion": "15.7.0",
+      "lineVers": "vers:semver/>=15.7.0|<15.8.0",
+      "status": "supported",
+      "end": {
+        "date": "2031-07-31",
+        "precision": "day"
+      },
+      "extendedEnd": {
+        "date": "2034-07-31",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "16.0",
+      "sampleVersion": "16.0.0",
+      "lineVers": "vers:semver/>=16.0.0|<16.1.0",
+      "status": "supported",
+      "end": {
+        "date": "2027-11-30",
+        "precision": "day"
+      },
+      "extendedEnd": {
+        "date": "2030-11-30",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "16.1",
+      "sampleVersion": "16.1.0",
+      "lineVers": "vers:semver/>=16.1.0|<16.2.0",
+      "status": "supported",
+      "end": {
+        "date": "2028-11-30",
+        "precision": "day"
+      },
+      "extendedEnd": {
+        "date": "2031-11-30",
+        "precision": "day"
+      }
+    }
+  ],
+  "scope": "base-os"
+}

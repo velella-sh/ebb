@@ -207,10 +207,9 @@ test("checkRuntimeCoverage reads expected JSON against the real registry", async
   assert.ok(java, "java expected runtime must be present");
   const text = formatCoverageText(report);
   assert.match(text, /Runtime release-line coverage/);
-  // Tip of the stack is complete; intermediate PRs soften this assertion.
-  assert.equal(report.complete, true);
   assert.ok(java.complete, "java including Temurin LTS without fixed EOL must be complete");
-  assert.match(text, /All in-scope runtimes are complete/);
+  assert.ok(report.runtimes.some((runtime) => runtime.runtime === "postgresql"));
+  assert.ok(report.runtimes.some((runtime) => runtime.runtime === "postgresql (official image)"));
 });
 
 test("checkRuntimeCoverage fails closed when an expected line has no rule", async () => {

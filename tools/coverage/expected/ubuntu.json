@@ -1,0 +1,125 @@
+{
+  "runtime": "ubuntu",
+  "purl": "pkg:generic/ubuntu",
+  "registry": "container.json",
+  "scheduleUrl": "https://ubuntu.com/about/release-cycle",
+  "reviewedAt": "2026-12-05",
+  "sources": [
+    {
+      "title": "Canonical Ubuntu release cycle",
+      "url": "https://ubuntu.com/about/release-cycle",
+      "accessedAt": "2026-12-05"
+    }
+  ],
+  "lines": [
+    {
+      "id": "14.04",
+      "sampleVersion": "14.4.0",
+      "lineVers": "vers:semver/>=14.4.0|<14.5.0",
+      "status": "ended",
+      "end": {
+        "date": "2019-04",
+        "precision": "month"
+      },
+      "extendedEnd": {
+        "date": "2024-05",
+        "precision": "month"
+      }
+    },
+    {
+      "id": "16.04",
+      "sampleVersion": "16.4.0",
+      "lineVers": "vers:semver/>=16.4.0|<16.5.0",
+      "status": "ended",
+      "end": {
+        "date": "2021-04",
+        "precision": "month"
+      },
+      "extendedEnd": {
+        "date": "2026-05",
+        "precision": "month"
+      }
+    },
+    {
+      "id": "18.04",
+      "sampleVersion": "18.4.0",
+      "lineVers": "vers:semver/>=18.4.0|<18.5.0",
+      "status": "ended",
+      "end": {
+        "date": "2023-05",
+        "precision": "month"
+      },
+      "extendedEnd": {
+        "date": "2028-05",
+        "precision": "month"
+      }
+    },
+    {
+      "id": "20.04",
+      "sampleVersion": "20.4.0",
+      "lineVers": "vers:semver/>=20.4.0|<20.5.0",
+      "status": "ended",
+      "end": {
+        "date": "2025-05",
+        "precision": "month"
+      },
+      "extendedEnd": {
+        "date": "2030-05",
+        "precision": "month"
+      }
+    },
+    {
+      "id": "22.04",
+      "sampleVersion": "22.4.0",
+      "lineVers": "vers:semver/>=22.4.0|<22.5.0",
+      "status": "supported",
+      "end": {
+        "date": "2027-05",
+        "precision": "month"
+      },
+      "extendedEnd": {
+        "date": "2032-05",
+        "precision": "month"
+      }
+    },
+    {
+      "id": "24.04",
+      "sampleVersion": "24.4.0",
+      "lineVers": "vers:semver/>=24.4.0|<24.5.0",
+      "status": "supported",
+      "end": {
+        "date": "2029-05",
+        "precision": "month"
+      },
+      "extendedEnd": {
+        "date": "2034-05",
+        "precision": "month"
+      }
+    },
+    {
+      "id": "26.04",
+      "sampleVersion": "26.4.0",
+      "lineVers": "vers:semver/>=26.4.0|<26.5.0",
+      "status": "supported",
+      "end": {
+        "date": "2031-05",
+        "precision": "month"
+      },
+      "extendedEnd": {
+        "date": "2036-05",
+        "precision": "month"
+      }
+    },
+    {
+      "id": "26.10",
+      "sampleVersion": "26.10.0",
+      "lineVers": "vers:semver/>=26.10.0|<26.11.0",
+      "status": "supported",
+      "end": {
+        "date": "2027-07",
+        "precision": "month"
+      }
+    }
+  ],
+  "scope": "base-os"
+}

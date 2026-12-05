@@ -1,0 +1,87 @@
+{
+  "runtime": "alpine",
+  "purl": "pkg:generic/alpine",
+  "registry": "container.json",
+  "scheduleUrl": "https://alpinelinux.org/releases/",
+  "reviewedAt": "2026-12-05",
+  "sources": [
+    {
+      "title": "Alpine Linux release branches",
+      "url": "https://alpinelinux.org/releases/",
+      "accessedAt": "2026-12-05"
+    }
+  ],
+  "lines": [
+    {
+      "id": "3.16",
+      "sampleVersion": "3.16.0",
+      "lineVers": "vers:semver/>=3.16.0|<3.17.0",
+      "status": "ended",
+      "end": {
+        "date": "2024-05-23",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "3.17",
+      "sampleVersion": "3.17.0",
+      "lineVers": "vers:semver/>=3.17.0|<3.18.0",
+      "status": "ended",
+      "end": {
+        "date": "2024-11-22",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "3.18",
+      "sampleVersion": "3.18.0",
+      "lineVers": "vers:semver/>=3.18.0|<3.19.0",
+      "status": "ended",
+      "end": {
+        "date": "2025-05-09",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "3.19",
+      "sampleVersion": "3.19.0",
+      "lineVers": "vers:semver/>=3.19.0|<3.20.0",
+      "status": "ended",
+      "end": {
+        "date": "2025-11-01",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "3.20",
+      "sampleVersion": "3.20.0",
+      "lineVers": "vers:semver/>=3.20.0|<3.21.0",
+      "status": "ended",
+      "end": {
+        "date": "2026-04-01",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "3.21",
+      "sampleVersion": "3.21.0",
+      "lineVers": "vers:semver/>=3.21.0|<3.22.0",
+      "status": "ended",
+      "end": {
+        "date": "2026-11-01",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "3.22",
+      "sampleVersion": "3.22.0",
+      "lineVers": "vers:semver/>=3.22.0|<3.23.0",
+      "status": "supported",
+      "end": {
+        "date": "2027-05-01",
+        "precision": "day"
+      }
+    }
+  ],
+  "scope": "base-os"
+}
