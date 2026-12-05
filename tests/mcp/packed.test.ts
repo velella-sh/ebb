@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { execFileSync, spawn, type ChildProcessWithoutNullStreams } from "node:child_process";
+import { execFileSync, spawn, spawnSync, type ChildProcessWithoutNullStreams } from "node:child_process";
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, join, resolve } from "node:path";
@@ -281,12 +281,13 @@ describe("MCP packed tarball stdio", () => {
       );
       assert.deepEqual(installedAbsence, { replacement: null, replacements: [], noSuccessor });
       const expectedAbsence = { purl: retired, version: retiredVersion, ...installedAbsence };
-      assert.deepEqual(
-        JSON.parse(
-          execFileSync(binEbb, ["replacement", retired, retiredVersion, "--json"], { cwd: appDir, encoding: "utf8" }),
-        ),
-        expectedAbsence,
-      );
+      const cliAbsence = spawnSync(binEbb, ["replacement", retired, retiredVersion, "--json"], {
+        cwd: appDir,
+        encoding: "utf8",
+      });
+      assert.equal(cliAbsence.status, 1, cliAbsence.stderr);
+      assert.equal(cliAbsence.stderr, "");
+      assert.deepEqual(JSON.parse(cliAbsence.stdout), expectedAbsence);
       session.write({
         jsonrpc: "2.0",
         id: "vendor-absence",
