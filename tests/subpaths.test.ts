@@ -110,10 +110,15 @@ console.log(npmRules.length);
     write: false,
     // Measure the deployed whitespace-compacted bundle while retaining rule IDs for assertions.
     minifyWhitespace: true,
+    metafile: true,
     treeShaking: true,
   });
 
   const bundledCode = buildResult.outputFiles[0]!.text;
+  const registryInputs = Object.keys(buildResult.metafile!.inputs).filter((path) =>
+    /^registry\/[^/]+\.json$/u.test(path),
+  );
+  assert.deepEqual(registryInputs, ["registry/npm.json"]);
 
   // The bundle must contain npm identifiers
   assert.ok(
