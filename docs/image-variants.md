@@ -25,7 +25,7 @@ Use `codename("ubuntu", "noble")` for Ubuntu 24.04 and `codenamesOf("nodejs-lts"
 
 The initial table covers resolved tags for Alpine, Debian, Drupal, Go, MariaDB, Node.js, PostgreSQL, Python, Ruby, and Ubuntu. Its [pinned Official Images commit](https://github.com/docker-library/official-images/tree/c788a3606c4d0231711ae26d9e6de137e60d1002/library) identifies the library files used to build it.
 
-Caddy and Traefik list a generic Alpine directory with no release line, and their Windows variants fall outside the table's supported families. ClickHouse, Couchbase, CouchDB, MySQL, and ZooKeeper list application version directories. phpMyAdmin lists build profiles, and Redis lists family names without release lines. Tags lacking release-level evidence stay unknown.
+Caddy and Traefik list a generic Alpine directory with no release line, and their Windows variants fall outside the table's supported families. ClickHouse, Couchbase, CouchDB, MySQL, and ZooKeeper list application version directories. PHP records its release codename in a parent directory above the build profile. Tomcat uses Temurin base-image names with a distribution suffix. Both library files have snapshot hashes, and the importer leaves their tags unresolved. phpMyAdmin lists build profiles, and Redis lists family names without release lines. Tags lacking release-level evidence stay unknown.
 
 The [weekly importer](/importers/) checks the official library file hashes every Tuesday and opens a pull request with a table draft when they change. The source has a seven-day freshness target.
 
