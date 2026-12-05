@@ -5,8 +5,8 @@ raw=${1:?Supply the reviewed raw output directory}
 day=${2:?Supply the scan day}
 workflow_ref=${3:?Supply the workflow ref}
 [[ "$day" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]
-[[ "$workflow_ref" == "$GITHUB_REPOSITORY/.github/workflows/repo-scan.yml@refs/heads/"* ]]
 [[ "$GITHUB_REPOSITORY" == velella-sh/ebb && "$GITHUB_REF" == refs/heads/* ]]
+[[ "$workflow_ref" == "$GITHUB_REPOSITORY/.github/workflows/repo-scan.yml@$GITHUB_REF" ]]
 
 tag="repo-scan-$day"
 identity="https://github.com/$workflow_ref"
@@ -61,14 +61,17 @@ if "url: /repo-scan-report/" not in text:
 PY
 
 git add docs/repo-scan-report.md docs/_data/navigation.yml
-if git diff --cached --quiet; then exit 0; fi
 branch="$GITHUB_REF_NAME"
 if [[ "$branch" == main ]]; then branch="automation/$tag"; fi
-git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-  commit -m "docs: publish the $day repository lifecycle scan"
-gh auth setup-git
-git push origin "HEAD:refs/heads/$branch"
-number=$(gh pr list --head "$branch" --base main --state open --json number,isCrossRepository \
+if ! git diff --cached --quiet; then
+  git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+    commit -m "docs: publish the $day repository lifecycle scan"
+  gh auth setup-git
+  git push origin "HEAD:refs/heads/$branch"
+elif [[ "$GITHUB_REF_NAME" == main ]]; then
+  exit 0
+fi
+number=$(gh pr list --head "$branch" --base main --state all --json number,isCrossRepository \
   --jq '[.[] | select(.isCrossRepository | not)][0].number // empty')
 if [[ -z "$number" ]]; then
   printf 'Publish the report generated and verified in [this run](%s/%s/actions/runs/%s). The raw assets are available in the [signed release](%s/%s/releases/tag/%s).\n' \

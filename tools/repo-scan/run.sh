@@ -54,6 +54,7 @@ while IFS= read -r pin; do
   repo=$(jq -er .repository <<< "$pin")
   sha=$(jq -er .sha <<< "$pin")
   manifest=$(jq -er .manifestType <<< "$pin")
+  printf 'Scanning %s at %s\n' "$repo" "$sha" >&2
   if [ -n "$fixture_dir" ]; then
     source_path=$(cd "$fixture_dir/$repo" && pwd -P)
   else

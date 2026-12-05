@@ -16,3 +16,5 @@ A preparatory scan emits `summary.json` and `sample.json` for review. The SHA-25
 ## Sign and publish a reviewed report
 
 The quarterly workflow records a fresh selection and uploads it with two independent scan results. A manual run replays the checked-in pins or a quarterly run's selection artifact. To publish, dispatch the workflow with the reviewed UTC scan day and `publish=true`. Pass the quarterly run ID as `selection_run` when reusing its pins. The workflow compares the two scan outputs byte for byte, validates the 30 classifications, signs and verifies the raw release with the workflow identity, and opens or updates the report pull request.
+
+After deployment, download the run's `repository-scan-replay` artifact and run `dist/tests/repo-scan/public.test.js` with Node's test runner. Set `EBB_REPO_SCAN_PUBLIC_DAY` to the scan day, `EBB_REPO_SCAN_REPLAY` to the downloaded directory and `EBB_REPO_SCAN_WORKFLOW_REF` to the exact publishing workflow ref in GitHub Actions. The test verifies every raw release signature, regenerates and compares the sample and tables, and compares the published raw output with the replay byte for byte.

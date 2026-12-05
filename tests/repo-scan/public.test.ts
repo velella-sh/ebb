@@ -77,21 +77,19 @@ test("the public repository lifecycle report matches the signed release and inde
     assert.ok(response.ok, `Public report returned ${response.status}`);
     const html = await response.text();
     assert.ok(html.includes(`https://github.com/${repo}/releases/tag/${tag}`));
-    const tableRows = [...html.matchAll(/<tr>([\s\S]*?)<\/tr>/gu)].map(([, row]) =>
-      [...row!.matchAll(/<td(?:\s[^>]*)?>([\s\S]*?)<\/td>/gu)].map(([, cell]) => text(cell!)),
-    );
+    const category = /^(docker|go|jvm|npm|pypi)$/u;
+    const comparableCells = (cells: string[]) => cells.slice(0, /^\d+$/u.test(cells[1]!) ? 4 : 3);
+    const tableRows = [...html.matchAll(/<tr>([\s\S]*?)<\/tr>/gu)]
+      .map(([, row]) => [...row!.matchAll(/<td(?:\s[^>]*)?>([\s\S]*?)<\/td>/gu)].map(([, cell]) => text(cell!)))
+      .filter((cells) => cells[0] && category.test(cells[0]));
+    const expectedRows = markdown
+      .split("\n")
+      .filter((line) => line.startsWith("| "))
+      .map((line) => line.split("|").slice(1, -1))
+      .map((cells) => cells.map((cell) => cell.trim().replaceAll("`", "")))
+      .filter((cells) => cells[0] && category.test(cells[0]));
+    assert.deepEqual(tableRows.map(comparableCells), expectedRows.map(comparableCells));
     for (const line of markdown.split("\n").filter((line) => /^\| (docker|go|jvm|npm|pypi) \|/u.test(line))) {
-      const expected = line
-        .split("|")
-        .slice(1, -1)
-        .map((cell) => cell.trim().replaceAll("`", ""));
-      const numeric = /^\d+$/u.test(expected[1]!);
-      assert.ok(
-        tableRows.some(
-          (row) => row.slice(0, numeric ? 4 : 3).join("|") === expected.slice(0, numeric ? 4 : 3).join("|"),
-        ),
-        line,
-      );
       for (const [, url] of line.matchAll(/\(<([^>]+)>\)/gu)) {
         assert.ok(html.includes(`href="${url!.replaceAll("&", "&amp;")}"`), `Missing evidence link ${url}`);
       }
