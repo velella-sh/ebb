@@ -1,0 +1,331 @@
+{
+  "asOf": "2026-12-05",
+  "checkout": "3a48ff6b98fe7cf4e7cabfd64c49afc856347cf6",
+  "ranked": 50,
+  "rows": [
+    {
+      "kind": "inventory",
+      "key": "mariadb-community-10.6",
+      "component": "pkg:generic/mariadb",
+      "reason": "MariaDB 10.6 Community maintenance boundary; proposed identity and binary/source support scope need review",
+      "evidence": "https://mariadb.org/about/#maintenance-policy",
+      "batch": "gaps-to-rules-4",
+      "registry": "database.json",
+      "boundary": "2026-07-06",
+      "coveredBy": {
+        "event": "end-of-support",
+        "deadline": "2026-07-06",
+        "vers": "vers:semver/>=10.6.0|<10.7.0-0"
+      },
+      "daysToBoundary": -152,
+      "requestNumbers": [],
+      "score": 367
+    },
+    {
+      "kind": "stale-rule",
+      "key": "rust.crate.ansi-term.unmaintained",
+      "component": "pkg:cargo/ansi_term",
+      "ruleId": "rust.crate.ansi-term.unmaintained",
+      "reason": "Last reviewed 2026-10-17; 49 days old, above the 45-day review window.",
+      "evidence": "https://rustsec.org/advisories/RUSTSEC-2021-0139.html",
+      "registry": "rust.json",
+      "batch": "gaps-to-rules-7",
+      "daysToBoundary": null,
+      "requestNumbers": [],
+      "score": 367
+    },
+    {
+      "kind": "stale-rule",
+      "key": "rust.crate.atty.unmaintained",
+      "component": "pkg:cargo/atty",
+      "ruleId": "rust.crate.atty.unmaintained",
+      "reason": "Last reviewed 2026-10-17; 49 days old, above the 45-day review window.",
+      "evidence": "https://rustsec.org/advisories/RUSTSEC-2024-0375.html",
+      "registry": "rust.json",
+      "batch": "gaps-to-rules-7",
+      "daysToBoundary": null,
+      "requestNumbers": [],
+      "score": 367
+    },
+    {
+      "kind": "stale-rule",
+      "key": "rust.crate.failure.unmaintained",
+      "component": "pkg:cargo/failure",
+      "ruleId": "rust.crate.failure.unmaintained",
+      "reason": "Last reviewed 2026-10-17; 49 days old, above the 45-day review window.",
+      "evidence": "https://rustsec.org/advisories/RUSTSEC-2020-0036.html",
+      "registry": "rust.json",
+      "batch": "gaps-to-rules-7",
+      "daysToBoundary": null,
+      "requestNumbers": [],
+      "score": 367
+    },
+    {
+      "kind": "stale-rule",
+      "key": "rust.crate.tempdir.unmaintained",
+      "component": "pkg:cargo/tempdir",
+      "ruleId": "rust.crate.tempdir.unmaintained",
+      "reason": "Last reviewed 2026-10-17; 49 days old, above the 45-day review window.",
+      "evidence": "https://rustsec.org/advisories/RUSTSEC-2018-0017.html",
+      "registry": "rust.json",
+      "batch": "gaps-to-rules-7",
+      "daysToBoundary": null,
+      "requestNumbers": [],
+      "score": 367
+    },
+    {
+      "kind": "inventory",
+      "key": "azure-postgresql-14-standard",
+      "component": "pkg:generic/azure-database-postgresql",
+      "reason": "Azure Flexible Server 14 standard support end",
+      "evidence": "https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/concepts-version-policy#support-policy",
+      "boundary": "2027-01-31",
+      "batch": "gaps-to-rules-4",
+      "registry": "database.json",
+      "coveredBy": {
+        "event": "scheduled-end-of-life",
+        "deadline": "2027-01-31",
+        "vers": "vers:semver/>=14.0.0|<15.0.0"
+      },
+      "daysToBoundary": 57,
+      "requestNumbers": [],
+      "score": 310
+    },
+    {
+      "kind": "inventory",
+      "key": "cloud-sql-postgresql-14-extended-start",
+      "component": "pkg:generic/google-cloud-sql-postgresql",
+      "reason": "Cloud SQL 14 enters Extended Support",
+      "evidence": "https://docs.cloud.google.com/sql/docs/postgres/db-versions",
+      "boundary": "2027-02-01",
+      "batch": "gaps-to-rules-4",
+      "registry": "database.json",
+      "coveredBy": {
+        "event": "end-of-active-support",
+        "deadline": "2027-02-01",
+        "vers": "vers:semver/>=14.0.0|<15.0.0"
+      },
+      "daysToBoundary": 58,
+      "requestNumbers": [],
+      "score": 309
+    },
+    {
+      "kind": "inventory",
+      "key": "mariadb-community-10.11",
+      "component": "pkg:generic/mariadb",
+      "reason": "MariaDB 10.11 Community maintenance boundary; proposed identity and binary/source support scope need review",
+      "evidence": "https://mariadb.org/about/#maintenance-policy",
+      "batch": "gaps-to-rules-4",
+      "registry": "database.json",
+      "boundary": "2028-02-16",
+      "coveredBy": {
+        "event": "scheduled-end-of-life",
+        "deadline": "2028-02-16",
+        "vers": "vers:semver/>=10.11.0|<10.12.0-0"
+      },
+      "daysToBoundary": 438,
+      "requestNumbers": [],
+      "score": 2
+    },
+    {
+      "kind": "inventory",
+      "key": "aurora-15-standard",
+      "component": "pkg:generic/aws-aurora/postgresql",
+      "reason": "Aurora 15 standard support boundary",
+      "evidence": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
+      "boundary": "2028-02-29",
+      "batch": "gaps-to-rules-4",
+      "registry": "database.json",
+      "coveredBy": {
+        "event": "scheduled-end-of-life",
+        "deadline": "2028-02-29",
+        "vers": "vers:semver/>=15.2.0|<16.0.0"
+      },
+      "daysToBoundary": 451,
+      "requestNumbers": [],
+      "score": 2
+    },
+    {
+      "kind": "inventory",
+      "key": "mariadb-community-11.8",
+      "component": "pkg:generic/mariadb",
+      "reason": "MariaDB 11.8 Community maintenance boundary; proposed identity and binary/source support scope need review",
+      "evidence": "https://mariadb.org/about/#maintenance-policy",
+      "batch": "gaps-to-rules-4",
+      "registry": "database.json",
+      "boundary": "2028-06-04",
+      "coveredBy": {
+        "event": "scheduled-end-of-life",
+        "deadline": "2028-06-04",
+        "vers": "vers:semver/>=11.8.0|<11.9.0-0"
+      },
+      "daysToBoundary": 547,
+      "requestNumbers": [],
+      "score": 2
+    },
+    {
+      "kind": "inventory",
+      "key": "mariadb-community-11.4",
+      "component": "pkg:generic/mariadb",
+      "reason": "MariaDB 11.4 Community maintenance boundary; proposed identity and binary/source support scope need review",
+      "evidence": "https://mariadb.org/about/#maintenance-policy",
+      "batch": "gaps-to-rules-4",
+      "registry": "database.json",
+      "boundary": "2029-05-29",
+      "coveredBy": {
+        "event": "scheduled-end-of-life",
+        "deadline": "2029-05-29",
+        "vers": "vers:semver/>=11.4.0|<11.5.0-0"
+      },
+      "daysToBoundary": 906,
+      "requestNumbers": [],
+      "score": 2
+    },
+    {
+      "kind": "inventory",
+      "key": "mariadb-community-12.3",
+      "component": "pkg:generic/mariadb",
+      "reason": "MariaDB 12.3 Community maintenance boundary; proposed identity and binary/source support scope need review",
+      "evidence": "https://mariadb.org/about/#maintenance-policy",
+      "batch": "gaps-to-rules-4",
+      "registry": "database.json",
+      "boundary": "2029-06-12",
+      "coveredBy": {
+        "event": "scheduled-end-of-life",
+        "deadline": "2029-06-12",
+        "vers": "vers:semver/>=12.3.0|<12.4.0-0"
+      },
+      "daysToBoundary": 920,
+      "requestNumbers": [],
+      "score": 2
+    },
+    {
+      "kind": "inventory",
+      "key": "cloud-sql-postgresql-14-deprecation",
+      "component": "pkg:generic/google-cloud-sql-postgresql",
+      "reason": "Cloud SQL 14 vendor deprecation",
+      "evidence": "https://docs.cloud.google.com/sql/docs/postgres/db-versions",
+      "boundary": "2030-02-01",
+      "batch": "gaps-to-rules-4",
+      "registry": "database.json",
+      "coveredBy": {
+        "event": "deprecated",
+        "deadline": "2030-02-01",
+        "vers": "vers:semver/>=14.0.0|<15.0.0"
+      },
+      "daysToBoundary": 1154,
+      "requestNumbers": [],
+      "score": 2
+    },
+    {
+      "kind": "inventory",
+      "key": "aurora-15-extended",
+      "component": "pkg:generic/aws-aurora/postgresql",
+      "reason": "Aurora 15 paid Extended Support end for eligible minor releases only",
+      "evidence": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
+      "boundary": "2031-02-28",
+      "batch": "gaps-to-rules-4",
+      "registry": "database.json",
+      "coveredBy": {
+        "event": "end-of-extended-support",
+        "deadline": "2031-02-28",
+        "vers": "vers:semver/>=15.10.0|<15.11.0"
+      },
+      "daysToBoundary": 1546,
+      "requestNumbers": [],
+      "score": 2
+    },
+    {
+      "kind": "inventory",
+      "key": "azure-postgresql-14-extended",
+      "component": "pkg:generic/azure-database-postgresql",
+      "reason": "Azure Flexible Server 14 Extended Support end requires its own phase and confirmed date",
+      "evidence": "https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/extended-support",
+      "batch": "gaps-to-rules-4",
+      "registry": "database.json",
+      "daysToBoundary": null,
+      "requestNumbers": [],
+      "score": 1
+    },
+    {
+      "kind": "inventory",
+      "key": "ef6-6.0",
+      "component": "pkg:nuget/EntityFramework",
+      "reason": "EF6 6.0.x unsupported; the policy gives no cutoff day",
+      "evidence": "https://learn.microsoft.com/en-us/ef/efcore-and-ef6/support",
+      "batch": "gaps-to-rules-5",
+      "registry": "dotnet.json",
+      "coveredBy": {
+        "event": "end-of-support",
+        "vers": "vers:nuget/>=6.0.0|<6.1.0-0"
+      },
+      "daysToBoundary": null,
+      "requestNumbers": [],
+      "score": 1
+    },
+    {
+      "kind": "inventory",
+      "key": "ef6-6.1",
+      "component": "pkg:nuget/EntityFramework",
+      "reason": "EF6 6.1.x unsupported; the policy gives no cutoff day",
+      "evidence": "https://learn.microsoft.com/en-us/ef/efcore-and-ef6/support",
+      "batch": "gaps-to-rules-5",
+      "registry": "dotnet.json",
+      "coveredBy": {
+        "event": "end-of-support",
+        "vers": "vers:nuget/>=6.1.0|<6.2.0-0"
+      },
+      "daysToBoundary": null,
+      "requestNumbers": [],
+      "score": 1
+    },
+    {
+      "kind": "inventory",
+      "key": "ef6-6.2",
+      "component": "pkg:nuget/EntityFramework",
+      "reason": "EF6 6.2.x unsupported; the policy gives no cutoff day",
+      "evidence": "https://learn.microsoft.com/en-us/ef/efcore-and-ef6/support",
+      "batch": "gaps-to-rules-5",
+      "registry": "dotnet.json",
+      "coveredBy": {
+        "event": "end-of-support",
+        "vers": "vers:nuget/>=6.2.0|<6.3.0-0"
+      },
+      "daysToBoundary": null,
+      "requestNumbers": [],
+      "score": 1
+    },
+    {
+      "kind": "inventory",
+      "key": "ef6-6.3",
+      "component": "pkg:nuget/EntityFramework",
+      "reason": "EF6 6.3.x unsupported; the policy gives no cutoff day",
+      "evidence": "https://learn.microsoft.com/en-us/ef/efcore-and-ef6/support",
+      "batch": "gaps-to-rules-5",
+      "registry": "dotnet.json",
+      "coveredBy": {
+        "event": "end-of-support",
+        "vers": "vers:nuget/>=6.3.0|<6.4.0-0"
+      },
+      "daysToBoundary": null,
+      "requestNumbers": [],
+      "score": 1
+    },
+    {
+      "kind": "inventory",
+      "key": "ef6-6.4",
+      "component": "pkg:nuget/EntityFramework",
+      "reason": "EF6 6.4.x unsupported; the policy gives no cutoff day",
+      "evidence": "https://learn.microsoft.com/en-us/ef/efcore-and-ef6/support",
+      "batch": "gaps-to-rules-5",
+      "registry": "dotnet.json",
+      "coveredBy": {
+        "event": "end-of-support",
+        "vers": "vers:nuget/>=6.4.0|<6.5.0-0"
+      },
+      "daysToBoundary": null,
+      "requestNumbers": [],
+      "score": 1
+    }
+  ]
+}

@@ -1,0 +1,535 @@
+[
+  {
+    "key": "postgresql-14-community",
+    "component": "pkg:generic/postgresql",
+    "reason": "Community 14 end of life",
+    "evidence": "https://www.postgresql.org/support/versioning/",
+    "boundary": "2026-11-12",
+    "batch": "gaps-to-rules-4",
+    "registry": "database.json",
+    "coveredBy": {
+      "event": "end-of-life",
+      "deadline": "2026-11-12",
+      "vers": "vers:semver/>=14.0.0|<15.0.0"
+    }
+  },
+  {
+    "key": "postgresql-15-community",
+    "component": "pkg:generic/postgresql",
+    "reason": "Community 15 scheduled end of life",
+    "evidence": "https://www.postgresql.org/support/versioning/",
+    "boundary": "2027-11-11",
+    "batch": "gaps-to-rules-4",
+    "registry": "database.json",
+    "coveredBy": {
+      "event": "scheduled-end-of-life",
+      "deadline": "2027-11-11",
+      "vers": "vers:semver/>=15.0.0|<16.0.0"
+    }
+  },
+  {
+    "key": "aurora-15-standard",
+    "component": "pkg:generic/aws-aurora/postgresql",
+    "reason": "Aurora 15 standard support boundary",
+    "evidence": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
+    "boundary": "2028-02-29",
+    "batch": "gaps-to-rules-4",
+    "registry": "database.json",
+    "coveredBy": {
+      "event": "scheduled-end-of-life",
+      "deadline": "2028-02-29",
+      "vers": "vers:semver/>=15.2.0|<16.0.0"
+    }
+  },
+  {
+    "key": "aurora-15-extended",
+    "component": "pkg:generic/aws-aurora/postgresql",
+    "reason": "Aurora 15 paid Extended Support end for eligible minor releases only",
+    "evidence": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
+    "boundary": "2031-02-28",
+    "batch": "gaps-to-rules-4",
+    "registry": "database.json",
+    "coveredBy": {
+      "event": "end-of-extended-support",
+      "deadline": "2031-02-28",
+      "vers": "vers:semver/>=15.10.0|<15.11.0"
+    }
+  },
+  {
+    "key": "azure-postgresql-14-standard",
+    "component": "pkg:generic/azure-database-postgresql",
+    "reason": "Azure Flexible Server 14 standard support end",
+    "evidence": "https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/concepts-version-policy#support-policy",
+    "boundary": "2027-01-31",
+    "batch": "gaps-to-rules-4",
+    "registry": "database.json",
+    "coveredBy": {
+      "event": "scheduled-end-of-life",
+      "deadline": "2027-01-31",
+      "vers": "vers:semver/>=14.0.0|<15.0.0"
+    }
+  },
+  {
+    "key": "azure-postgresql-14-extended",
+    "component": "pkg:generic/azure-database-postgresql",
+    "reason": "Azure Flexible Server 14 Extended Support end requires its own phase and confirmed date",
+    "evidence": "https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/extended-support",
+    "batch": "gaps-to-rules-4",
+    "registry": "database.json"
+  },
+  {
+    "key": "cloud-sql-postgresql-14-extended-start",
+    "component": "pkg:generic/google-cloud-sql-postgresql",
+    "reason": "Cloud SQL 14 enters Extended Support",
+    "evidence": "https://docs.cloud.google.com/sql/docs/postgres/db-versions",
+    "boundary": "2027-02-01",
+    "batch": "gaps-to-rules-4",
+    "registry": "database.json",
+    "coveredBy": {
+      "event": "end-of-active-support",
+      "deadline": "2027-02-01",
+      "vers": "vers:semver/>=14.0.0|<15.0.0"
+    }
+  },
+  {
+    "key": "cloud-sql-postgresql-14-deprecation",
+    "component": "pkg:generic/google-cloud-sql-postgresql",
+    "reason": "Cloud SQL 14 vendor deprecation",
+    "evidence": "https://docs.cloud.google.com/sql/docs/postgres/db-versions",
+    "boundary": "2030-02-01",
+    "batch": "gaps-to-rules-4",
+    "registry": "database.json",
+    "coveredBy": {
+      "event": "deprecated",
+      "deadline": "2030-02-01",
+      "vers": "vers:semver/>=14.0.0|<15.0.0"
+    }
+  },
+  {
+    "key": "mysql-8.4-community",
+    "component": "pkg:generic/mysql",
+    "reason": "Confirm editions and each LTS phase before recording a Community 8.4 boundary",
+    "evidence": "https://dev.mysql.com/doc/refman/8.4/en/mysql-releases.html",
+    "batch": "gaps-to-rules-4",
+    "registry": "database.json"
+  },
+  {
+    "key": "mariadb-community-10.6",
+    "component": "pkg:generic/mariadb",
+    "reason": "MariaDB 10.6 Community maintenance boundary; proposed identity and binary/source support scope need review",
+    "evidence": "https://mariadb.org/about/#maintenance-policy",
+    "batch": "gaps-to-rules-4",
+    "registry": "database.json",
+    "boundary": "2026-07-06",
+    "coveredBy": {
+      "event": "end-of-support",
+      "deadline": "2026-07-06",
+      "vers": "vers:semver/>=10.6.0|<10.7.0-0"
+    }
+  },
+  {
+    "key": "mariadb-community-10.11",
+    "component": "pkg:generic/mariadb",
+    "reason": "MariaDB 10.11 Community maintenance boundary; proposed identity and binary/source support scope need review",
+    "evidence": "https://mariadb.org/about/#maintenance-policy",
+    "batch": "gaps-to-rules-4",
+    "registry": "database.json",
+    "boundary": "2028-02-16",
+    "coveredBy": {
+      "event": "scheduled-end-of-life",
+      "deadline": "2028-02-16",
+      "vers": "vers:semver/>=10.11.0|<10.12.0-0"
+    }
+  },
+  {
+    "key": "mariadb-community-11.4",
+    "component": "pkg:generic/mariadb",
+    "reason": "MariaDB 11.4 Community maintenance boundary; proposed identity and binary/source support scope need review",
+    "evidence": "https://mariadb.org/about/#maintenance-policy",
+    "batch": "gaps-to-rules-4",
+    "registry": "database.json",
+    "boundary": "2029-05-29",
+    "coveredBy": {
+      "event": "scheduled-end-of-life",
+      "deadline": "2029-05-29",
+      "vers": "vers:semver/>=11.4.0|<11.5.0-0"
+    }
+  },
+  {
+    "key": "mariadb-community-11.8",
+    "component": "pkg:generic/mariadb",
+    "reason": "MariaDB 11.8 Community maintenance boundary; proposed identity and binary/source support scope need review",
+    "evidence": "https://mariadb.org/about/#maintenance-policy",
+    "batch": "gaps-to-rules-4",
+    "registry": "database.json",
+    "boundary": "2028-06-04",
+    "coveredBy": {
+      "event": "scheduled-end-of-life",
+      "deadline": "2028-06-04",
+      "vers": "vers:semver/>=11.8.0|<11.9.0-0"
+    }
+  },
+  {
+    "key": "mariadb-community-12.3",
+    "component": "pkg:generic/mariadb",
+    "reason": "MariaDB 12.3 Community maintenance boundary; proposed identity and binary/source support scope need review",
+    "evidence": "https://mariadb.org/about/#maintenance-policy",
+    "batch": "gaps-to-rules-4",
+    "registry": "database.json",
+    "boundary": "2029-06-12",
+    "coveredBy": {
+      "event": "scheduled-end-of-life",
+      "deadline": "2029-06-12",
+      "vers": "vers:semver/>=12.3.0|<12.4.0-0"
+    }
+  },
+  {
+    "key": "ef6-6.0",
+    "component": "pkg:nuget/EntityFramework",
+    "reason": "EF6 6.0.x unsupported; the policy gives no cutoff day",
+    "evidence": "https://learn.microsoft.com/en-us/ef/efcore-and-ef6/support",
+    "batch": "gaps-to-rules-5",
+    "registry": "dotnet.json",
+    "coveredBy": {
+      "event": "end-of-support",
+      "vers": "vers:nuget/>=6.0.0|<6.1.0-0"
+    }
+  },
+  {
+    "key": "ef6-6.1",
+    "component": "pkg:nuget/EntityFramework",
+    "reason": "EF6 6.1.x unsupported; the policy gives no cutoff day",
+    "evidence": "https://learn.microsoft.com/en-us/ef/efcore-and-ef6/support",
+    "batch": "gaps-to-rules-5",
+    "registry": "dotnet.json",
+    "coveredBy": {
+      "event": "end-of-support",
+      "vers": "vers:nuget/>=6.1.0|<6.2.0-0"
+    }
+  },
+  {
+    "key": "ef6-6.2",
+    "component": "pkg:nuget/EntityFramework",
+    "reason": "EF6 6.2.x unsupported; the policy gives no cutoff day",
+    "evidence": "https://learn.microsoft.com/en-us/ef/efcore-and-ef6/support",
+    "batch": "gaps-to-rules-5",
+    "registry": "dotnet.json",
+    "coveredBy": {
+      "event": "end-of-support",
+      "vers": "vers:nuget/>=6.2.0|<6.3.0-0"
+    }
+  },
+  {
+    "key": "ef6-6.3",
+    "component": "pkg:nuget/EntityFramework",
+    "reason": "EF6 6.3.x unsupported; the policy gives no cutoff day",
+    "evidence": "https://learn.microsoft.com/en-us/ef/efcore-and-ef6/support",
+    "batch": "gaps-to-rules-5",
+    "registry": "dotnet.json",
+    "coveredBy": {
+      "event": "end-of-support",
+      "vers": "vers:nuget/>=6.3.0|<6.4.0-0"
+    }
+  },
+  {
+    "key": "ef6-6.4",
+    "component": "pkg:nuget/EntityFramework",
+    "reason": "EF6 6.4.x unsupported; the policy gives no cutoff day",
+    "evidence": "https://learn.microsoft.com/en-us/ef/efcore-and-ef6/support",
+    "batch": "gaps-to-rules-5",
+    "registry": "dotnet.json",
+    "coveredBy": {
+      "event": "end-of-support",
+      "vers": "vers:nuget/>=6.4.0|<6.5.0-0"
+    }
+  },
+  {
+    "key": "json-net",
+    "component": "pkg:nuget/Newtonsoft.Json",
+    "reason": "No end of support day was identified in releases",
+    "evidence": "https://github.com/JamesNK/Newtonsoft.Json/releases",
+    "batch": "gaps-to-rules-5",
+    "registry": "dotnet.json"
+  },
+  {
+    "key": "aspnet-mvc-4",
+    "component": "pkg:nuget/Microsoft.AspNet.Mvc",
+    "reason": "ASP.NET MVC 4 support end",
+    "evidence": "https://dotnet.microsoft.com/en-us/platform/support/policy/aspnet",
+    "boundary": "2019-07-01",
+    "batch": "gaps-to-rules-5",
+    "registry": "dotnet.json",
+    "coveredBy": {
+      "event": "end-of-support",
+      "deadline": "2019-07-01",
+      "vers": "vers:nuget/>=4.0.0|<5.0.0-0"
+    }
+  },
+  {
+    "key": "efcore-8",
+    "component": "pkg:nuget/Microsoft.EntityFrameworkCore",
+    "reason": "EF Core 8.0 support end",
+    "evidence": "https://learn.microsoft.com/en-us/ef/core/what-is-new/",
+    "boundary": "2026-11-10",
+    "batch": "gaps-to-rules-5",
+    "registry": "dotnet.json",
+    "coveredBy": {
+      "event": "end-of-support",
+      "deadline": "2026-11-10",
+      "vers": "vers:nuget/>=8.0.0|<8.1.0-0"
+    }
+  },
+  {
+    "key": "efcore-9",
+    "component": "pkg:nuget/Microsoft.EntityFrameworkCore",
+    "reason": "EF Core 9.0 support end",
+    "evidence": "https://learn.microsoft.com/en-us/ef/core/what-is-new/",
+    "boundary": "2026-11-10",
+    "batch": "gaps-to-rules-5",
+    "registry": "dotnet.json",
+    "coveredBy": {
+      "event": "end-of-support",
+      "deadline": "2026-11-10",
+      "vers": "vers:nuget/>=9.0.0|<9.1.0-0"
+    }
+  },
+  {
+    "key": "alpine-community",
+    "component": "pkg:generic/alpine",
+    "reason": "Community repository scope differs from main",
+    "evidence": "https://alpinelinux.org/releases/"
+  },
+  {
+    "key": "debian-12-lts",
+    "component": "pkg:generic/debian",
+    "reason": "Bookworm LTS architecture and package eligibility requires precise scope",
+    "evidence": "https://www.debian.org/releases/bookworm/",
+    "boundary": "2028-06-30"
+  },
+  {
+    "key": "debian-12-elts",
+    "component": "pkg:generic/debian",
+    "reason": "Bookworm commercial ELTS eligibility must stay separate",
+    "evidence": "https://wiki.debian.org/LTS/Extended"
+  },
+  {
+    "key": "debian-13",
+    "component": "pkg:generic/debian",
+    "reason": "Trixie full-support and LTS architecture scope remains to review",
+    "evidence": "https://www.debian.org/releases/trixie/"
+  },
+  {
+    "key": "debian-14",
+    "component": "pkg:generic/debian",
+    "reason": "Forky has no announced release or support-end date",
+    "evidence": "https://www.debian.org/releases/"
+  },
+  {
+    "key": "ubuntu-22.04-standard",
+    "component": "pkg:generic/ubuntu",
+    "reason": "Standard security maintenance ends at month precision",
+    "evidence": "https://ubuntu.com/about/release-cycle",
+    "boundary": "2027-05"
+  },
+  {
+    "key": "ubuntu-22.04-expanded",
+    "component": "pkg:generic/ubuntu",
+    "reason": "Expanded security maintenance uses subscription-specific scope",
+    "evidence": "https://ubuntu.com/about/release-cycle",
+    "boundary": "2032-05"
+  },
+  {
+    "key": "ubuntu-24.04",
+    "component": "pkg:generic/ubuntu",
+    "reason": "Standard and subscription end dates have different scope",
+    "evidence": "https://ubuntu.com/about/release-cycle"
+  },
+  {
+    "key": "ubuntu-26.04",
+    "component": "pkg:generic/ubuntu",
+    "reason": "Standard security maintenance ends at month precision",
+    "evidence": "https://documentation.ubuntu.com/release-notes/26.04/",
+    "boundary": "2031-04"
+  },
+  {
+    "key": "ubuntu-26.10",
+    "component": "pkg:generic/ubuntu",
+    "reason": "Support end given by month",
+    "evidence": "https://documentation.ubuntu.com/release-notes/26.10/",
+    "boundary": "2027-07"
+  },
+  {
+    "key": "rhel-8.10",
+    "component": "pkg:generic/rhel",
+    "reason": "Extended Life Cycle Premium begins for the entitled minor release",
+    "evidence": "https://access.redhat.com/support/policy/updates/errata",
+    "boundary": "2029-06-01"
+  },
+  {
+    "key": "laravel-13-bugfix",
+    "component": "pkg:composer/laravel/framework",
+    "reason": "Laravel 13 bug-fix endpoint only given by quarter",
+    "evidence": "https://laravel.com/docs/13.x/releases#support-policy"
+  },
+  {
+    "key": "angular-20",
+    "component": "pkg:npm/%40angular/core",
+    "reason": "Confirm announced transition against Angular’s published phase",
+    "evidence": "https://angular.dev/reference/releases#actively-supported-versions"
+  },
+  {
+    "key": "angular-21-22",
+    "component": "pkg:npm/%40angular/core",
+    "reason": "Angular publishes future LTS boundaries by month",
+    "evidence": "https://angular.dev/reference/releases#actively-supported-versions"
+  },
+  {
+    "key": "django-52-main",
+    "component": "pkg:pypi/django",
+    "reason": "Django 5.2 mainstream window was requested",
+    "evidence": "https://www.djangoproject.com/download/#supported-versions",
+    "requestNumbers": [1129],
+    "coveredBy": {
+      "event": "end-of-active-support",
+      "deadline": "2025-12-03",
+      "vers": "vers:pypi/>=5.2|<5.3.dev0"
+    }
+  },
+  {
+    "key": "django-extended",
+    "component": "pkg:pypi/django",
+    "reason": "Django 5.2 and 6.0 extended boundaries are given at month precision",
+    "evidence": "https://www.djangoproject.com/download/#supported-versions"
+  },
+  {
+    "key": "rails-8.0-end-of-life",
+    "component": "pkg:gem/rails",
+    "reason": "Rails 8.0 end-of-life boundary",
+    "evidence": "https://rubyonrails.org/2025/10/29/new-rails-releases-and-end-of-support-announcement",
+    "requestNumbers": [1137],
+    "boundary": "2026-11-07",
+    "coveredBy": {
+      "event": "end-of-life",
+      "deadline": "2026-11-07",
+      "vers": "vers:gem/>=8.0.0|<8.1.0"
+    }
+  },
+  {
+    "key": "rails-8.0-end-of-active-support",
+    "component": "pkg:gem/rails",
+    "reason": "Rails 8.0 end-of-active-support boundary",
+    "evidence": "https://rubyonrails.org/2025/10/29/new-rails-releases-and-end-of-support-announcement",
+    "requestNumbers": [1137],
+    "boundary": "2026-05-07",
+    "coveredBy": {
+      "event": "end-of-active-support",
+      "deadline": "2026-05-07",
+      "vers": "vers:gem/>=8.0.0|<8.1.0"
+    }
+  },
+  {
+    "key": "rails-8.1-end-of-active-support",
+    "component": "pkg:gem/rails",
+    "reason": "Rails 8.1 end-of-active-support boundary",
+    "evidence": "https://rubyonrails.org/2025/10/29/new-rails-releases-and-end-of-support-announcement",
+    "requestNumbers": [1137],
+    "boundary": "2026-10-10",
+    "coveredBy": {
+      "event": "end-of-active-support",
+      "deadline": "2026-10-10",
+      "vers": "vers:gem/>=8.1.0|<8.2.0"
+    }
+  },
+  {
+    "key": "rails-8.1-scheduled-end-of-life",
+    "component": "pkg:gem/rails",
+    "reason": "Rails 8.1 scheduled-end-of-life boundary",
+    "evidence": "https://rubyonrails.org/2025/10/29/new-rails-releases-and-end-of-support-announcement",
+    "requestNumbers": [1137],
+    "boundary": "2027-10-10",
+    "coveredBy": {
+      "event": "scheduled-end-of-life",
+      "deadline": "2027-10-10",
+      "vers": "vers:gem/>=8.1.0|<8.2.0"
+    }
+  },
+  {
+    "key": "symfony-73-74",
+    "component": "pkg:composer/symfony/symfony",
+    "reason": "Symfony publishes 7.3 and 7.4 support deadlines by month",
+    "evidence": "https://symfony.com/releases/7.4"
+  },
+  {
+    "key": "boto3",
+    "component": "pkg:pypi/boto3",
+    "reason": "SDK matrix does not name a Boto3 1.x retirement",
+    "evidence": "https://docs.aws.amazon.com/sdkref/latest/guide/version-support-matrix.html"
+  },
+  {
+    "key": "requests",
+    "component": "pkg:pypi/requests",
+    "reason": "Release process leaves retirement of specific lines unspecified",
+    "evidence": "https://requests.readthedocs.io/en/latest/community/release-process/"
+  },
+  {
+    "key": "pydantic",
+    "component": "pkg:pypi/pydantic",
+    "reason": "V1 maintenance transition has no date; continued fixes preclude general end of support",
+    "evidence": "https://pydantic.dev/docs/validation/latest/get-started/version-policy/#pydantic-v1"
+  },
+  {
+    "key": "numpy",
+    "component": "pkg:pypi/numpy",
+    "reason": "Downstream compatibility guidance does not establish a NumPy distribution cutoff",
+    "evidence": "https://numpy.org/neps/nep-0029-deprecation_policy.html"
+  },
+  {
+    "key": "botocore",
+    "component": "pkg:pypi/botocore",
+    "reason": "Runtime compatibility cutoff is separate from Botocore 1.x lifecycle",
+    "evidence": "https://docs.aws.amazon.com/sdkref/latest/guide/version-support-matrix.html"
+  },
+  {
+    "key": "junit-4",
+    "component": "pkg:maven/junit/junit",
+    "reason": "Maintenance mode has no end date",
+    "evidence": "https://junit.org/junit4/index.html"
+  },
+  {
+    "key": "junit-jupiter",
+    "component": "pkg:maven/org.junit.jupiter/junit-jupiter-api",
+    "reason": "Jupiter is distinct from the deprecated Vintage engine",
+    "evidence": "https://docs.junit.org/current/user-guide/"
+  },
+  {
+    "key": "log4j-core",
+    "component": "pkg:maven/org.apache.logging.log4j/log4j-core",
+    "reason": "Known 2.3 and 2.12 dates need scoped treatment of the exceptional-fix policy",
+    "evidence": "https://logging.apache.org/log4j/2.x/versioning.html",
+    "boundary": "2021-12-29"
+  },
+  {
+    "key": "jackson",
+    "component": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
+    "reason": "Major coordinate change does not establish the end of 2.x support",
+    "evidence": "https://github.com/FasterXML/jackson/blob/main/VERSIONING.md"
+  },
+  {
+    "key": "spring-boot",
+    "component": "pkg:maven/org.springframework.boot/spring-boot",
+    "reason": "Recheck support tier and scope before adding more release lines",
+    "evidence": "https://spring.io/projects/spring-boot#support"
+  },
+  {
+    "key": "openssh",
+    "component": "pkg:generic/openssh",
+    "reason": "Project advisory dates do not establish end of support per line",
+    "evidence": "https://www.openssh.com/security.html"
+  },
+  {
+    "key": "curl",
+    "component": "pkg:generic/curl",
+    "reason": "A vulnerability fix or commercial offer is not an upstream lifecycle deadline",
+    "evidence": "https://curl.se/docs/security.html"
+  }
+]
