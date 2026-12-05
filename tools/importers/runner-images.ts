@@ -77,6 +77,7 @@ interface ReviewedAnnouncement {
   bodySha256?: string;
   deadline?: string;
   reason?: string;
+  additionalSources?: DraftRule["sources"];
 }
 
 const reviewedAnnouncements: readonly ReviewedAnnouncement[] = [
@@ -91,12 +92,34 @@ const reviewedAnnouncements: readonly ReviewedAnnouncement[] = [
   {
     issue: 6002,
     labels: ["ubuntu-18.04"],
-    reason: "GitHub's issue headline and Target date disagree (April 3 and April 1, 2023).",
+    deadline: "2023-04-03",
+    bodySha256: "f55a9030cf8dbc0d3724229fbf4a19bc179fa042f794a4be77a088fe1315f60b",
+    additionalSources: [
+      {
+        title: "Runner Images maintainer confirmation of the Ubuntu 18.04 shutdown",
+        url: "https://github.com/actions/runner-images/issues/6002#issuecomment-1494311734",
+      },
+    ],
   },
   {
     issue: 10097,
     labels: ["macos-11"],
-    reason: "GitHub announced June 28, 2024, but the follow-up does not verify the actual retirement day.",
+    deadline: "2024-06-28",
+    bodySha256: "a5081462b4d9629fcbc9b368bf375a05685b8209fb541782aa30e4d739c7d7e8",
+    additionalSources: [
+      {
+        title: "GitHub Changelog: macOS 11 removal on June 28, 2024",
+        url: "https://github.blog/changelog/2024-05-20-actions-upcoming-changes-to-github-hosted-macos-runners/#macos-11-deprecation-and-removal",
+      },
+      {
+        title: "Runner Images maintainer confirms macOS 11 deprecation completed",
+        url: "https://github.com/actions/runner-images/issues/10097#issuecomment-2210754157",
+      },
+      {
+        title: "python-casacore reports the macos-11 runner stopped on June 28, 2024",
+        url: "https://github.com/casacore/python-casacore/pull/271",
+      },
+    ],
   },
   { issue: 10721, labels: ["macos-12"] },
   { issue: 11101, labels: ["ubuntu-20.04"] },
@@ -250,6 +273,7 @@ export function createRunnerImagesImporter(reviewed = reviewedAnnouncements): Im
               title: responses.get(issue)!.title.slice(0, 200),
               url: `https://github.com/${REPO}/issues/${issue}`,
             },
+            ...(reviewed.find((entry) => entry.issue === issue)?.additionalSources ?? []),
           ],
           "x-github-runners": { labels: [label] },
         });

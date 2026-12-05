@@ -41,6 +41,58 @@
       }
     },
     {
+      "id": "github-actions.runner.macos-11",
+      "ecosystem": "github-actions",
+      "purl": "pkg:generic/github-runner/macos-11",
+      "vers": "vers:semver/*",
+      "event": "removed",
+      "title": "GitHub Actions runner macos-11 is retired",
+      "summary": "GitHub's announcement dates the retirement of the macos-11 hosted runner label to 2024-06-28.",
+      "severity": "high",
+      "deadline": "2024-06-28",
+      "sources": [
+        {
+          "title": "Missing deprecation date for macos-11",
+          "url": "https://github.com/actions/runner-images/issues/10097",
+          "accessedAt": "2026-12-05"
+        },
+        {
+          "title": "GitHub Changelog: macOS 11 removal on June 28, 2024",
+          "url": "https://github.blog/changelog/2024-05-20-actions-upcoming-changes-to-github-hosted-macos-runners/#macos-11-deprecation-and-removal",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260417161000/https://github.blog/changelog/2024-05-20-actions-upcoming-changes-to-github-hosted-macos-runners/",
+          "archivedAt": "2026-04-17"
+        },
+        {
+          "title": "Runner Images maintainer confirms macOS 11 deprecation completed",
+          "url": "https://github.com/actions/runner-images/issues/10097#issuecomment-2210754157",
+          "accessedAt": "2026-12-05"
+        },
+        {
+          "title": "python-casacore reports the macos-11 runner stopped on June 28, 2024",
+          "url": "https://github.com/casacore/python-casacore/pull/271",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "imported",
+        "importer": "runner-images"
+      },
+      "confidence": "likely",
+      "confidenceNote": "The exact GitHub retirement date is supported by the announcement and a dated follow-up.",
+      "x-github-runners": {
+        "labels": [
+          "macos-11"
+        ]
+      }
+    },
+    {
       "id": "github-actions.runner.macos-12",
       "ecosystem": "github-actions",
       "purl": "pkg:generic/github-runner/macos-12",
@@ -263,6 +315,48 @@
       }
     },
     {
+      "id": "github-actions.runner.ubuntu-18-04",
+      "ecosystem": "github-actions",
+      "purl": "pkg:generic/github-runner/ubuntu-18.04",
+      "vers": "vers:semver/*",
+      "event": "removed",
+      "title": "GitHub Actions runner ubuntu-18.04 is retired",
+      "summary": "GitHub's announcement dates the retirement of the ubuntu-18.04 hosted runner label to 2023-04-03.",
+      "severity": "high",
+      "deadline": "2023-04-03",
+      "sources": [
+        {
+          "title": "The Ubuntu 18.04 Actions runner image will begin deprecation on 2022/08/08 and will be fully unsupported by 2023/04/03",
+          "url": "https://github.com/actions/runner-images/issues/6002",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260825094052/https://github.com/actions/runner-images/issues/6002",
+          "archivedAt": "2026-08-25"
+        },
+        {
+          "title": "Runner Images maintainer confirmation of the Ubuntu 18.04 shutdown",
+          "url": "https://github.com/actions/runner-images/issues/6002#issuecomment-1494311734",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "imported",
+        "importer": "runner-images"
+      },
+      "confidence": "likely",
+      "confidenceNote": "The exact GitHub retirement date is supported by the announcement and a dated follow-up.",
+      "x-github-runners": {
+        "labels": [
+          "ubuntu-18.04"
+        ]
+      }
+    },
+    {
       "id": "github-actions.runner.ubuntu-20-04",
       "ecosystem": "github-actions",
       "purl": "pkg:generic/github-runner/ubuntu-20.04",
@@ -412,9 +506,7 @@
     }
   ],
   "notes": [
-    "ubuntu-18.04 (#6002): GitHub's issue headline and Target date disagree (April 3 and April 1, 2023).",
-    "macos-11 (#10097): GitHub announced June 28, 2024, but the follow-up does not verify the actual retirement day.",
-    "This sample includes archived announcements with the exact dates. Windows 2016 and the four macOS 15 labels still need a replayable archive.",
+    "This sample includes archived notices with exact dates. Windows 2016 and the four macOS 15 labels still need a replayable archive.",
     "Maintainer provenance and committed registry cases are pending."
   ]
 }

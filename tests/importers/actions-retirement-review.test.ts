@@ -18,14 +18,27 @@ test("verified retirement samples remain pending while their evidence and exact 
     ecosystem: "github-actions",
     rules: drafts.flatMap(({ rules }) => rules),
   });
-  assert.equal(drafts[0]!.rules.length, 3);
-  assert.equal(drafts[1]!.rules.length, 11);
+  assert.equal(drafts[0]!.rules.length, 40);
+  assert.equal(drafts[1]!.rules.length, 13);
+  assert.equal(drafts[0]!.rules.filter(({ replacements }) => replacements?.length).length, 4);
+  const supportingRunnerSources = new Set([
+    "https://github.com/actions/runner-images/issues/6002#issuecomment-1494311734",
+    "https://github.com/actions/runner-images/issues/10097",
+    "https://github.com/actions/runner-images/issues/10097#issuecomment-2210754157",
+    "https://github.com/casacore/python-casacore/pull/271",
+  ]);
   for (const rule of registry.rules) {
     assert.equal(rule.provenance.reviewer, PENDING_REVIEWER);
     assert.ok(rule.sources.some(({ archiveUrl, archivedAt }) => hasArchiveReference(archiveUrl, archivedAt)));
     for (const { url, archiveUrl, archivedAt } of rule.sources) {
       if (!archiveUrl) {
-        assert.match(url, /^https:\/\/api\.github\.com\/repos\//);
+        const repository = rule.purl.replace(/^pkg:github\//u, "");
+        assert.ok(
+          url === `https://api.github.com/repos/${repository}` ||
+            (rule.replacements?.length && url === `https://github.com/${repository}#readme`) ||
+            supportingRunnerSources.has(url),
+          url,
+        );
         continue;
       }
       assert.ok(hasArchiveReference(archiveUrl, archivedAt), url);
@@ -35,7 +48,13 @@ test("verified retirement samples remain pending while their evidence and exact 
   }
 
   const client = createEbb({ ecosystems: [registry], asOf: "2026-12-05" });
-  assert.equal(client.check("pkg:github/actions-rs/toolchain", "1.0.0").status, "end-of-life");
+  for (const { purl } of drafts[0]!.rules) {
+    assert.equal(client.check(purl, "1.0.0").status, "end-of-life", purl);
+    assert.equal(client.rulesFor(purl)[0]?.noDeadline?.reason, "vendor-gives-no-date", purl);
+  }
+  assert.equal(client.check("pkg:github/actions/checkout", "6.0.0").status, "ok");
+  assert.equal(client.rulesFor("pkg:generic/github-runner/ubuntu-18.04")[0]?.deadline, "2023-04-03");
+  assert.equal(client.rulesFor("pkg:generic/github-runner/macos-11")[0]?.deadline, "2024-06-28");
   assert.equal(client.check("pkg:generic/github-runner/ubuntu-20.04", "1").status, "removed");
   assert.equal(client.check("pkg:generic/github-runner/ubuntu-22.04", "1").status, "scheduled");
   assert.equal(client.check("pkg:generic/github-runner/ubuntu-24.04", "1").status, "ok");
