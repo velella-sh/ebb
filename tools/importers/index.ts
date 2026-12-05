@@ -19,6 +19,8 @@ import { goReleasePolicyImporter } from "./go-1.js";
 import { javaJdkSupportImporter } from "./java-1.js";
 import { mavenRelocationImporter } from "./java-2.js";
 import { kubernetesDeprecationGuideImporter } from "./kubernetes-1.js";
+import { selectedHelmImporter } from "./helm-deprecated.js";
+import { kubernetesGateImporter } from "./kubernetes-gates.js";
 import { kubernetesReleasesImporter } from "./kubernetes-2.js";
 import { rustToolchainImporter } from "./rust-1.js";
 import { rustYankedImporter } from "./rust-2.js";
@@ -64,6 +66,8 @@ export const importers: readonly RegisteredImporter[] = [
   mavenRelocationImporter,
   kubernetesDeprecationGuideImporter,
   kubernetesReleasesImporter,
+  kubernetesGateImporter(),
+  selectedHelmImporter,
   nodejsScheduleImporter,
   npmDeprecatedImporter,
   osvImporter,

@@ -8,6 +8,8 @@
 //
 // This is maintainer tooling and scheduled CI. Scans never use importers or the network.
 
+import { execFileSync } from "node:child_process";
+import { join } from "node:path";
 import { readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 
@@ -289,6 +291,16 @@ export async function main(argv: string[]): Promise<number> {
       );
     }
   }
+  const gateWebsite = values.get("--gate-website");
+  if (gateWebsite) {
+    if (id !== "kubernetes-gates") throw new ImporterError("--gate-website is only supported by kubernetes-gates.");
+    if (values.has("--record") || values.has("--replay"))
+      throw new ImporterError("Use the Kubernetes gate recorder to capture or replay a website checkout.");
+    const { GATE_FOLDER, kubernetesGateImporter, readGateDirectory } = await import("./kubernetes-gates.js");
+    const commit = execFileSync("git", ["-C", gateWebsite, "rev-parse", "HEAD"], { encoding: "utf8" }).trim();
+    importer = kubernetesGateImporter(readGateDirectory(join(gateWebsite, GATE_FOLDER), commit));
+  }
+
   const drafts = await execute(importer, {
     ...(values.has("--pypi-cache") ? { pypiCache: values.get("--pypi-cache")! } : {}),
     ...(values.has("--record") ? { record: values.get("--record")! } : {}),
