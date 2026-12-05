@@ -295,7 +295,7 @@ ebb recent --ecosystem npm --within 6m --json
 
 ### `ebb stale`
 
-Lists lifecycle rules whose review window has expired, and rules that will expire soon. See [Stale rule review](stale.md).
+Lists lifecycle rules whose review window has expired, and rules that will expire soon. See [Stale rule review](freshness.md#stale-rule-review).
 
 ```bash
 # Per-registry freshness windows

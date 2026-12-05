@@ -23,7 +23,7 @@ A preview records its UTC reference day and signed data version. Empty sections 
 ## Follow Tide
 
 - Use **Watch → Custom → Discussions** on the [Ebb repository](https://github.com/velella-sh/ebb) to receive Discussion notifications. Public reports appear in [Announcements](https://github.com/velella-sh/ebb/discussions/categories/announcements).
-- Browse the [monthly deadlines](https://velella.sh/ebb/deadlines/) for the announced dates included in the site's signed snapshot.
+- Browse the [monthly deadlines](https://velella.sh/ebb/upcoming/#deadlines-by-month) for the announced dates included in the site's signed snapshot.
 - Subscribe to the [Atom data-release feed](https://velella.sh/ebb/atom.xml) for signed data updates.
 - Open a completed [Tide preview run](https://github.com/velella-sh/ebb/actions/workflows/tide-report.yml) and download its month-named artifact for the Markdown and PNG. Scheduled previews run on the first Monday in UTC. The workflow also accepts a requested month when run manually.
 

@@ -5,9 +5,17 @@ import { evidenceUrl } from "../new-rule-source.js";
 import { issueField } from "../new-product-triage.js";
 import { auditSuccessors, compareText, markdownText } from "../successors-audit.js";
 import { assessRuntime, type ExpectedRuntime } from "./runtimes.js";
+import { renderTopPackages, type TopPackageMetrics } from "./top-packages.js";
 
 export const productForm = "https://github.com/velella-sh/ebb/issues/new?template=new-product.yml";
-export const gapKinds = ["runtime-line", "text-successor", "stale-rule", "dead-source", "requested-product"] as const;
+export const gapKinds = [
+  "runtime-line",
+  "text-successor",
+  "stale-rule",
+  "dead-source",
+  "requested-product",
+  "flagged-top-package",
+] as const;
 type GapKind = (typeof gapKinds)[number];
 
 export interface ProductRequest {
@@ -36,6 +44,7 @@ interface Inputs {
   freshness: Readonly<Record<string, number>>;
   sources: ReadonlyMap<string, SourceHealth>;
   requests?: readonly ProductRequest[] | undefined;
+  topPackages?: TopPackageMetrics | undefined;
 }
 
 function https(input: string): string | undefined {
@@ -46,7 +55,7 @@ function https(input: string): string | undefined {
   }
 }
 
-export function buildGaps({ asOf, rules, runtimes, freshness, sources, requests }: Inputs) {
+export function buildGaps({ asOf, rules, runtimes, freshness, sources, requests, topPackages }: Inputs) {
   const gaps: Gap[] = [];
   const byId = new Map(rules.map((rule) => [rule.id, rule]));
   const components = new Set(rules.map(({ purl }) => purlIdentity(purl)));
@@ -130,6 +139,18 @@ export function buildGaps({ asOf, rules, runtimes, freshness, sources, requests 
     });
   }
 
+  for (const result of topPackages?.registries ?? []) {
+    for (const gap of result.missing) {
+      gaps.push({
+        kind: "flagged-top-package",
+        key: `${result.registry}/${String(gap.rank).padStart(4, "0")}`,
+        component: gap.purl,
+        reason: `Rank ${gap.rank} · ${gap.version ?? "No exposed release"} · ${gap.flag}`,
+        evidence: gap.url,
+      });
+    }
+  }
+
   return {
     entries: gaps.sort((a, b) => gapKinds.indexOf(a.kind) - gapKinds.indexOf(b.kind) || compareText(a.key, b.key)),
     requestsAvailable: requests !== undefined,
@@ -143,14 +164,25 @@ const kindLabels: Record<GapKind, string> = {
   "stale-rule": "Rules due for review",
   "dead-source": "Unreachable evidence",
   "requested-product": "Requested products without rules",
+  "flagged-top-package": "Flagged top packages without a matching rule",
 };
 const link = (label: string, url: string) =>
   `[${label}](${url.replace(/[<>()|]/gu, (char) => "%" + char.charCodeAt(0).toString(16).toUpperCase())})`;
 
-export function renderGaps(gaps: ReturnType<typeof buildGaps>, date: string, version: string): string {
-  const lines = [`Reference date ${date} UTC · Signed data ${version}`, ""];
+export function renderGaps(
+  gaps: ReturnType<typeof buildGaps>,
+  date: string,
+  version: string,
+  topPackages?: TopPackageMetrics,
+): string {
+  const lines = [
+    `Reference date ${date} UTC · Signed data ${version}`,
+    "",
+    ...(topPackages ? renderTopPackages(topPackages) : []),
+  ];
   for (const kind of gapKinds) {
     if (kind === "requested-product" && !gaps.requestsAvailable) continue;
+    if (kind === "flagged-top-package" && !topPackages) continue;
     const entries = gaps.entries.filter((entry) => entry.kind === kind);
     lines.push(`## ${kindLabels[kind]} (${entries.length})`, "");
     if (!entries.length) lines.push("No gaps were recorded in this category.", "");

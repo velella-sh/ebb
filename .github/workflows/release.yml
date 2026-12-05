@@ -39,6 +39,12 @@ jobs:
       - run: npm run build:llms
       - run: npm run size
 
+      - name: Verify the deployed top-package coverage and gaps
+        if: github.event_name != 'pull_request'
+        env:
+          EBB_TEST_TOP_PACKAGES_PUBLIC: "1"
+        run: node --test dist/tests/coverage-report/top-packages-public.test.js
+
       - name: Pack and checksum the exact release bytes
         id: pack
         run: |

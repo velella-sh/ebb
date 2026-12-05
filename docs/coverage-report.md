@@ -9,6 +9,14 @@ See the [coverage gaps](https://velella.sh/ebb/gaps/) for evidence-backed work a
 
 The [coverage inventories](https://velella.sh/ebb/coverage-inventories/) record primary evidence, support-policy gaps and proposed batches for the next review.
 
+## How top-package coverage is measured
+
+Each monthly measurement checks the first 1,000 distinct normalized names in each ranking. npm uses a pinned [public npm download ranking](https://github.com/ConorsCode/open-dependency-risk/blob/main/data/README.md). The source ranks a candidate pool from npm search and a curated seed list using npm’s weekly download counts. The reported coverage describes that sample. PyPI uses the pinned [30-day download export](https://github.com/hugovk/top-pypi-packages) documented in the [coverage inventories](https://velella.sh/ebb/coverage-inventories/). Each ranking snapshot records its source revision, fetch time and SHA-256. The two ranking dates can differ from the flag-check date.
+
+npm counts a package as flagged when its official `latest` manifest has a nonempty `deprecated` notice. PyPI counts projects marked `archived`, `deprecated` or `quarantined` by the official Simple API and uses the latest version exposed by PyPI for the range check. A flagged package is covered when an Ebb rule matches its PURL identity and version. A flagged project without an exposed release remains in the denominator without a demonstrated match. The report lists packages without a verified flag response separately. Download volume, release age and repository activity supply no lifecycle flags.
+
+The coverage percentage is the covered count divided by the flagged count. It is unavailable when the sample has no flags. The snapshots and observations are recorded in [the metrics directory](https://github.com/velella-sh/ebb/tree/main/metrics/top-packages).
+
 <!-- coverage:begin -->
 
 Week of 2026-11-30 · Reference date 2026-12-04 UTC · [Signed data 2026.11.11](https://github.com/velella-sh/ebb/releases/tag/data-v2026.11.11)

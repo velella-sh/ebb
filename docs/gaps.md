@@ -7,6 +7,8 @@ permalink: /gaps/
 
 Choose a row with a primary source and follow the [add a product guide](https://velella.sh/ebb/add-a-product/) or use the [new product request form](https://github.com/velella-sh/ebb/issues/new?template=new-product.yml). If a row already has a request, open it to see its status. A text successor remains a candidate for review until its target and lifecycle evidence are verified. See the [data coverage report](https://velella.sh/ebb/coverage-report/) for the measures and denominators.
 
+Flagged top-package rows carry the observed registry status and rank. The [coverage report](https://velella.sh/ebb/coverage-report/) documents how each monthly sample is measured.
+
 <!-- coverage:begin -->
 
 Reference date 2026-12-04 UTC · Signed data 2026.11.11

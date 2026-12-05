@@ -5,175 +5,75 @@ main:
         url: /
       - title: Quickstart
         url: /quickstart/
+      - title: Ebb runtimes
+        url: /runtimes/
       - title: Ebb readers
         url: /readers/
-      - title: Ebb for Go
-        url: /go/
-      - title: Ebb for Python
-        url: /python/
-      - title: Migrating to 0.2.0
-        url: /migration-0.2/
-  - title: Guides
-    children:
-      - title: Add a product
-        url: /add-a-product/
-      - title: Writing a rule
-        url: /rules/
-      - title: Command line (CLI)
-        url: /cli/
-      - title: Lifecycle Format conformance
-        url: /conformance/
-      - title: Which version to install
-        url: /pick-version/
-      - title: End-of-life predictions
-        url: /predict/
-      - title: Importers
-        url: /importers/
-      - title: Projects with lifecycle declarations
-        url: /declared/
-      - title: Trust and verification
-        url: /trust/
-      - title: Verify a data release
-        url: /verify/
-      - title: Scorecard
-        url: /scorecard/
-      - title: Comparing sources
-        url: /compare/
-      - title: Data bundles and trust
-        url: /data/
-      - title: Lifecycle dataset
-        url: /dataset/
-      - title: Data freshness
-        url: /freshness/
-      - title: Vendor drift
-        url: /vendor-drift/
-      - title: Data changelog
-        url: /data-changelog/
-      - title: Tide report
-        url: /tide-report/
-      - title: Lifecycle Explorer
-        url: /explorer/
-      - title: Products and release lines
-        url: /products/
-      - title: Framework runtime compatibility
-        url: /runtime-support/
-      - title: Build tool compatibility and removed APIs
-        url: /upgrade-rules/
-      - title: Runtime coverage
-        url: /coverage/
-      - title: Data coverage report
-        url: /coverage-report/
-      - title: Lifecycle date benchmark
-        url: /accuracy/
-      - title: Coverage gaps
-        url: /gaps/
-      - title: Official image base distributions
-        url: /image-variants/
-      - title: Static JSON API
-        url: /static-api/
-      - title: Common Lifecycle Enumeration
-        url: /cle/
-      - title: Experimental OpenEoX
-        url: /openeox/
-      - title: endoflife.date compatibility
-        url: /endoflife-compat/
-      - title: Calendar
-        url: /calendar/
-      - title: Lifecycle timeline cards
-        url: /cards/
-      - title: Monitoring
-        url: /monitoring/
-      - title: Offline operation
-        url: /offline/
-      - title: Pre-commit hook
-        url: /pre-commit/
-      - title: SBOM enrichment
-        url: /sbom/
-      - title: Scanners (Trivy & Grype)
-        url: /scanners/
-      - title: Extended support
-        url: /extended-support/
-      - title: Migrating from xeol
-        url: /from-xeol/
-      - title: Renovate feed
-        url: /renovate/
-  - title: Runtimes
-    children:
-      - title: Browser
-        url: /browser/
-      - title: Edge & Workers
-        url: /edge/
-      - title: Deno & JSR
-        url: /deno/
-      - title: Bun
-        url: /bun/
-  - title: Agents
-    children:
-      - title: Agent Skills
-        url: /skills/
-      - title: Cutoff evaluation methodology
-        url: /cutoff-report/
-      - title: MCP server
-        url: /mcp/
-  - title: Reference
-    children:
-      - title: Result model
-        url: /result-model/
-      - title: Prediction format
-        url: /formats/prediction.v1/
-      - title: Lifecycle Format specification
-        url: /spec/
-      - title: Declare project lifecycle
-        url: /lifecycle-file/
-      - title: Validate lifecycle files
-        url: /validate/
-      - title: Lifecycle declaration badges
-        url: /declared-badge/
-      - title: Compatibility table format
-        url: /formats/compat.v1/
-      - title: Image variant and codename formats
-        url: /formats/image-variants-v1/
-      - title: Schema evolution
-        url: /schema-evolution/
-      - title: Rules and replacements
-        url: /rules-for/
-      - title: Structured successors
-        url: /successors/
-      - title: Repairing broken evidence
-        url: /source-heal/
-      - title: Evidence sources
-        url: /sources/
-      - title: Confidence levels
-        url: /confidence/
-      - title: Stale rule review
-        url: /stale/
-      - title: Batch checking
-        url: /check-all/
-      - title: VERS version ranges
-        url: /vers/
-      - title: API stability
-        url: /api-stability/
-      - title: TypeScript types
-        url: /types/
       - title: Error handling
         url: /errors/
-      - title: Bundle size & limits
-        url: /size/
-      - title: Benchmarks
-        url: /benchmarks/
-      - title: Lifecycle labels
-        url: /labels/
-  - title: Decisions
+  - title: Check dependencies
     children:
-      - title: Registry v2
-        url: /decisions/0004-registry-v2/
-      - title: Lifecycle importers
-        url: /decisions/0005-lifecycle-importers/
-      - title: Data bundle
-        url: /decisions/0006-data-bundle/
-      - title: Scheduled end-of-life
-        url: /decisions/0010-scheduled-end-of-life/
-      - title: Incomplete purls
-        url: /decisions/0011-check-incomplete-purls/
+      - title: Command line
+        url: /cli/
+      - title: Library API
+        url: /api/
+      - title: Batch checking
+        url: /check-all/
+      - title: Dependency inventories and SBOMs
+        url: /sbom/
       - title: Which version to install
-        url: /decisions/pick-version/
+        url: /pick-version/
+      - title: Rules and replacements
+        url: /rules-for/
+      - title: Lifecycle Explorer
+        url: /explorer/
+      - title: Upcoming deadlines
+        url: /upcoming/
+  - title: Integrate
+    children:
+      - title: GitHub Action and CI
+        url: /quickstart/#5-github-action-quickstart
+      - title: MCP server
+        url: /mcp/
+      - title: Agent Skills
+        url: /skills/
+      - title: Offline operation
+        url: /offline/
+      - title: Renovate feed
+        url: /renovate/
+      - title: Static JSON API
+        url: /static-api/
+  - title: Use and verify data
+    children:
+      - title: Verify an Ebb release
+        url: /verify/
+      - title: Data bundles
+        url: /data/
+      - title: Data freshness
+        url: /freshness/
+      - title: Data coverage report
+        url: /coverage-report/
+      - title: Coverage methods
+        url: /coverage/
+      - title: Lifecycle date benchmark
+        url: /accuracy/
+      - title: Vendor drift
+        url: /vendor-drift/
+      - title: Lifecycle dataset
+        url: /dataset/
+  - title: Standard and contribute
+    children:
+      - title: Lifecycle Format specification
+        url: /spec/
+      - title: Lifecycle Format conformance
+        url: /conformance/
+      - title: Declare project lifecycle
+        url: /lifecycle-file/
+      - title: Projects with lifecycle declarations
+        url: /declared/
+      - title: Writing a rule
+        url: /rules/
+      - title: Add a product
+        url: /add-a-product/
+      - title: Documentation map
+        url: /decisions/0012-docs-structure/
