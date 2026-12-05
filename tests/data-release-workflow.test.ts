@@ -584,7 +584,7 @@ test("run 45668959310's first release that day produces valid GitHub outputs", {
   assert.equal(result.stderr, "");
   assert.equal(
     await readFile(join(cwd, "output.txt"), "utf8"),
-    "created_at=2026-11-21T07:03:01Z\nrevision=\ntag=data-v2026.11.21\npublish=true\n",
+    "created_at=2026-11-21T07:03:01Z\nrevision=\nsequence=2\ntag=data-v2026.11.21\npublish=true\n",
   );
 });
 
@@ -602,19 +602,19 @@ test("same-day scheduled and manual releases use the highest verified revision; 
   for (const [env, suffix] of [
     [
       { GITHUB_EVENT_NAME: "schedule", GITHUB_REF_TYPE: "branch" },
-      "revision=11\ntag=data-v2026.11.21.11\npublish=true\n",
+      "revision=11\nsequence=5\ntag=data-v2026.11.21.11\npublish=true\n",
     ],
     [
       { GITHUB_EVENT_NAME: "workflow_dispatch", GITHUB_REF_TYPE: "branch", DRY_RUN: "false" },
-      "revision=11\ntag=data-v2026.11.21.11\npublish=true\n",
+      "revision=11\nsequence=5\ntag=data-v2026.11.21.11\npublish=true\n",
     ],
     [
       { GITHUB_EVENT_NAME: "workflow_dispatch", GITHUB_REF_TYPE: "branch", DRY_RUN: "true" },
-      "revision=\ntag=data-dry-run\npublish=false\n",
+      "revision=\nsequence=5\ntag=data-dry-run\npublish=false\n",
     ],
     [
       { GITHUB_EVENT_NAME: "push", GITHUB_REF_TYPE: "tag", GITHUB_REF_NAME: "data-v2026.11.21.12" },
-      "revision=12\ntag=data-v2026.11.21.12\npublish=true\n",
+      "revision=12\nsequence=5\ntag=data-v2026.11.21.12\npublish=true\n",
     ],
   ] as const) {
     await writeFile(join(cwd, "output.txt"), "");
