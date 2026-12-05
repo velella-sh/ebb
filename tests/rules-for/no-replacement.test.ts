@@ -15,7 +15,7 @@ import {
 import { validateRegistryV2 } from "../../src/registry.js";
 import { replacementFor } from "../../src/replacement.js";
 import { rulesFor } from "../../src/rules-for.js";
-import { versContains } from "../../src/vers/index.js";
+import { parseVers, versContains } from "../../src/vers/index.js";
 import { VERSION } from "../../src/version.js";
 
 const roots: string[] = [];
@@ -61,8 +61,8 @@ function sampleMatchingVersion(vers: string): string {
   const candidates = ["0.1.0", "1.0.0", "2.0.0", "3.0.0", "4.0.0", "5.0.0", "6.0.0", "7.0.0"];
   const matched = candidates.find((candidate) => versContains(vers, candidate));
   if (matched) return matched;
-  for (const part of vers.split(/[^0-9.]+/)) {
-    if (part && versContains(vers, part)) return part;
+  for (const { version } of parseVers(vers).constraints) {
+    if (versContains(vers, version)) return version;
   }
   throw new Error(`Unable to synthesize a matching version for "${vers}"`);
 }

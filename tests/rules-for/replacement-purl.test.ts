@@ -113,7 +113,7 @@ test("replacementFor normalises and validates package replacements across ecosys
   assert.equal(replacementFor("node-sass", "9.0.0"), "pkg:npm/sass");
 });
 
-test("every package replacement across all 25 bundled ecosystems parses as a canonical normalised PURL", () => {
+test("every package replacement across the bundled ecosystems parses as a canonical normalised PURL", () => {
   const data = getActiveDataSync();
   let tested = 0;
 
@@ -158,7 +158,7 @@ test("every package replacement across all 25 bundled ecosystems parses as a can
     }
   }
 
-  assert.equal(tested, 88, `expected all 88 version-level package replacements verified, got ${tested}`);
+  assert.equal(tested, 121, `expected all 121 version-level package replacements verified, got ${tested}`);
 });
 
 test("replacementFor preserves non-package APIs, URLs, runtime ids, and prose guidance", () => {

@@ -49,4 +49,4 @@ Document why the increase is needed and the measured change. Update the affected
 
 The Kubernetes gate and Helm chart preview measured 4,665,768 unpacked npm bytes, 63,042 gzip API index bytes, and 8,910,823 site data bytes. The follow-up Helm import measured 4,815,268 unpacked bytes and 66,547 gzip API index bytes. The adjusted limits are 4,850,000 unpacked bytes, 66 KiB for the gzip API index, and 9 MiB for site data.
 
-The 194 verified Go rules brought the release tarball to 563,302 packed bytes and 5,151,464 unpacked bytes. The gzipped API index and combined API data reached 80,376 and 273,000 bytes. The API limits for these two files are 84 KiB and 275 KiB.
+The candidate with the full Helm import and 194 additional Go rules measured 565,629 packed bytes and 5,190,796 unpacked bytes. The gzipped API index and combined API data reached 80,376 and 273,000 bytes. The API limits for these two files are 84 KiB and 275 KiB.

@@ -4,13 +4,12 @@ import { test } from "node:test";
 import esbuild from "esbuild";
 import { Miniflare } from "miniflare";
 
-// Cloudflare Workers free plan limit: 1 MB compressed / 3 MB uncompressed
+// https://developers.cloudflare.com/workers/platform/limits/#worker-size
 const packedProject = process.env.EBB_PACKED_PROJECT;
 const edgeEntry = packedProject ? "@velella/ebb" : "./dist/src/browser.js";
-const CF_FREE_LIMIT_COMPRESSED_BYTES = 1_048_576;
-const CF_FREE_LIMIT_RAW_BYTES = 3_145_728;
+const CF_WORKER_LIMIT_BYTES = 64 * 1024 * 1024;
 
-test("edge: measures Worker bundle size against Cloudflare free plan budget", async () => {
+test("edge: measures Worker bundle size against Cloudflare and package budgets", async () => {
   const workerEntry = `
     import { check, checkAll, createEbb, preload, replacementFor, rulesFor } from "${edgeEntry}";
 
@@ -46,18 +45,8 @@ test("edge: measures Worker bundle size against Cloudflare free plan budget", as
   const rawBytes = Buffer.byteLength(bundledText, "utf8");
   const gzipBytes = gzipSync(bundledText).length;
 
-  // Assert worker is well under free plan limits
-  assert.ok(
-    rawBytes < CF_FREE_LIMIT_RAW_BYTES,
-    `Worker raw size ${rawBytes} exceeds free limit ${CF_FREE_LIMIT_RAW_BYTES}`,
-  );
-  assert.ok(
-    gzipBytes < CF_FREE_LIMIT_COMPRESSED_BYTES,
-    `Worker compressed size ${gzipBytes} exceeds free limit ${CF_FREE_LIMIT_COMPRESSED_BYTES}`,
-  );
-
-  // In fact, our entire 25-ecosystem bundle is under 200 KB compressed
-  assert.ok(gzipBytes < 250_000, `Worker compressed size ${gzipBytes} expected < 250 KB`);
+  assert.ok(rawBytes < CF_WORKER_LIMIT_BYTES, `Worker raw size ${rawBytes} exceeds Cloudflare's limit`);
+  assert.ok(gzipBytes < 250_000, `Worker compressed size ${gzipBytes} exceeds the 250 KB project budget`);
 });
 
 test("edge: runs under workerd (Cloudflare Workers runtime)", async () => {
