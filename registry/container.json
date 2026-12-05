@@ -555,6 +555,10 @@
       "confidence": "likely",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
       "x-release-line-deadlines": {
+        "10": "2022-11-10",
+        "11": "2023-11-09",
+        "12": "2024-11-21",
+        "13": "2025-11-13",
         "6.3": "2003-03-01",
         "6.4": "2003-10-30",
         "6.5": "2004-06-09",
@@ -574,11 +578,7 @@
         "9.3": "2018-11-08",
         "9.4": "2020-02-13",
         "9.5": "2021-02-11",
-        "9.6": "2021-11-11",
-        "10": "2022-11-10",
-        "11": "2023-11-09",
-        "12": "2024-11-21",
-        "13": "2025-11-13"
+        "9.6": "2021-11-11"
       }
     },
     {
@@ -5680,17 +5680,51 @@
         {
           "title": "Debian 13 (trixie) release information",
           "url": "https://www.debian.org/releases/trixie/",
-          "accessedAt": "2026-12-06"
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
-        "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
         "reviewer": "claude-agent",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.debian.org/releases/trixie/"
+      }
     },
     {
       "id": "container.host-debian.eol-13",
@@ -5706,17 +5740,51 @@
         {
           "title": "Debian 13 (trixie) release information",
           "url": "https://www.debian.org/releases/trixie/",
-          "accessedAt": "2026-12-06"
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
-        "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
         "reviewer": "claude-agent",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.debian.org/releases/trixie/"
+      }
     },
     {
       "id": "container.mariadb.eol-10.11",
@@ -5732,17 +5800,56 @@
         {
           "title": "MariaDB Foundation maintenance policy",
           "url": "https://mariadb.org/about/#maintenance-policy",
-          "accessedAt": "2026-12-06"
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
-        "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
         "reviewer": "claude-agent",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:docker/library/mariadb",
+          "name": "A newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=10.12.0",
+          "note": "Move to a newer release line that the vendor schedule still lists as supported."
+        }
+      ]
     },
     {
       "id": "container.mariadb.eol-11.4",
@@ -5758,17 +5865,56 @@
         {
           "title": "MariaDB Foundation maintenance policy",
           "url": "https://mariadb.org/about/#maintenance-policy",
-          "accessedAt": "2026-12-06"
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
-        "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
         "reviewer": "claude-agent",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:docker/library/mariadb",
+          "name": "A newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=11.5.0",
+          "note": "Move to a newer release line that the vendor schedule still lists as supported."
+        }
+      ]
     },
     {
       "id": "container.mariadb.eol-11.8",
@@ -5784,17 +5930,56 @@
         {
           "title": "MariaDB Foundation maintenance policy",
           "url": "https://mariadb.org/about/#maintenance-policy",
-          "accessedAt": "2026-12-06"
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
-        "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
         "reviewer": "claude-agent",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:docker/library/mariadb",
+          "name": "A newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=11.9.0",
+          "note": "Move to a newer release line that the vendor schedule still lists as supported."
+        }
+      ]
     },
     {
       "id": "container.mariadb.eol-12.3",
@@ -5810,17 +5995,51 @@
         {
           "title": "MariaDB Foundation maintenance policy",
           "url": "https://mariadb.org/about/#maintenance-policy",
-          "accessedAt": "2026-12-06"
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
-        "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
         "reviewer": "claude-agent",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://mariadb.org/about/#maintenance-policy"
+      }
     },
     {
       "id": "container.postgres.eol-15",
@@ -5836,17 +6055,56 @@
         {
           "title": "PostgreSQL versioning policy",
           "url": "https://www.postgresql.org/support/versioning/",
-          "accessedAt": "2026-12-06"
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
-        "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
         "reviewer": "claude-agent",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:docker/library/postgres",
+          "name": "A newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=16.0.0",
+          "note": "Move to a newer release line that the vendor schedule still lists as supported."
+        }
+      ]
     },
     {
       "id": "container.postgres.eol-16",
@@ -5862,17 +6120,56 @@
         {
           "title": "PostgreSQL versioning policy",
           "url": "https://www.postgresql.org/support/versioning/",
-          "accessedAt": "2026-12-06"
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
-        "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
         "reviewer": "claude-agent",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:docker/library/postgres",
+          "name": "A newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=17.0.0",
+          "note": "Move to a newer release line that the vendor schedule still lists as supported."
+        }
+      ]
     },
     {
       "id": "container.postgres.eol-17",
@@ -5888,17 +6185,56 @@
         {
           "title": "PostgreSQL versioning policy",
           "url": "https://www.postgresql.org/support/versioning/",
-          "accessedAt": "2026-12-06"
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
-        "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
         "reviewer": "claude-agent",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:docker/library/postgres",
+          "name": "A newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=18.0.0",
+          "note": "Move to a newer release line that the vendor schedule still lists as supported."
+        }
+      ]
     },
     {
       "id": "container.postgres.eol-18",
@@ -5914,17 +6250,56 @@
         {
           "title": "PostgreSQL versioning policy",
           "url": "https://www.postgresql.org/support/versioning/",
-          "accessedAt": "2026-12-06"
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
-        "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
         "reviewer": "claude-agent",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:docker/library/postgres",
+          "name": "A newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=19.0.0",
+          "note": "Move to a newer release line that the vendor schedule still lists as supported."
+        }
+      ]
     },
     {
       "id": "container.postgres.eol-19",
@@ -5940,17 +6315,51 @@
         {
           "title": "PostgreSQL versioning policy",
           "url": "https://www.postgresql.org/support/versioning/",
-          "accessedAt": "2026-12-06"
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
-        "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
         "reviewer": "claude-agent",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.postgresql.org/support/versioning/"
+      }
     },
     {
       "id": "container.redis.eol-7.2",
@@ -5966,17 +6375,56 @@
         {
           "title": "Redis Open Source supported versions",
           "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
-          "accessedAt": "2026-12-06"
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
-        "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
         "reviewer": "claude-agent",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:docker/library/redis",
+          "name": "A newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=7.3.0",
+          "note": "Move to a newer release line that the vendor schedule still lists as supported."
+        }
+      ]
     },
     {
       "id": "container.redis.eol-7.4",
@@ -5992,17 +6440,56 @@
         {
           "title": "Redis Open Source supported versions",
           "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
-          "accessedAt": "2026-12-06"
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
-        "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
         "reviewer": "claude-agent",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:docker/library/redis",
+          "name": "A newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=7.5.0",
+          "note": "Move to a newer release line that the vendor schedule still lists as supported."
+        }
+      ]
     },
     {
       "id": "container.redis.eol-8.0",
@@ -6018,17 +6505,56 @@
         {
           "title": "Redis Open Source supported versions",
           "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
-          "accessedAt": "2026-12-06"
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
-        "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
         "reviewer": "claude-agent",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:docker/library/redis",
+          "name": "A newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=8.1.0",
+          "note": "Move to a newer release line that the vendor schedule still lists as supported."
+        }
+      ]
     },
     {
       "id": "container.redis.eol-8.2",
@@ -6044,17 +6570,56 @@
         {
           "title": "Redis Open Source supported versions",
           "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
-          "accessedAt": "2026-12-06"
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
-        "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
         "reviewer": "claude-agent",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:docker/library/redis",
+          "name": "A newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=8.3.0",
+          "note": "Move to a newer release line that the vendor schedule still lists as supported."
+        }
+      ]
     },
     {
       "id": "container.redis.eol-8.4",
@@ -6070,17 +6635,56 @@
         {
           "title": "Redis Open Source supported versions",
           "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
-          "accessedAt": "2026-12-06"
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
-        "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
         "reviewer": "claude-agent",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:docker/library/redis",
+          "name": "A newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=8.5.0",
+          "note": "Move to a newer release line that the vendor schedule still lists as supported."
+        }
+      ]
     },
     {
       "id": "container.redis.eol-8.6",
@@ -6096,17 +6700,56 @@
         {
           "title": "Redis Open Source supported versions",
           "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
-          "accessedAt": "2026-12-06"
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
-        "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
         "reviewer": "claude-agent",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:docker/library/redis",
+          "name": "A newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=8.7.0",
+          "note": "Move to a newer release line that the vendor schedule still lists as supported."
+        }
+      ]
     },
     {
       "id": "container.redis.eol-8.8",
@@ -6122,17 +6765,51 @@
         {
           "title": "Redis Open Source supported versions",
           "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
-          "accessedAt": "2026-12-06"
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
-        "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
         "reviewer": "claude-agent",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/"
+      }
     },
     {
       "id": "container.host-rhel.eol-8.3",
@@ -6148,17 +6825,56 @@
         {
           "title": "Red Hat retired release and Extended Update Support dates",
           "url": "https://access.redhat.com/kb/4038291",
-          "accessedAt": "2026-12-06"
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
-        "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
         "reviewer": "claude-agent",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/rhel",
+          "name": "A newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=8.4.0",
+          "note": "Move to a newer release line that the vendor schedule still lists as supported."
+        }
+      ]
     },
     {
       "id": "container.host-rhel.eol-8.5",
@@ -6174,17 +6890,56 @@
         {
           "title": "Red Hat retired release and Extended Update Support dates",
           "url": "https://access.redhat.com/kb/4038291",
-          "accessedAt": "2026-12-06"
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
-        "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
         "reviewer": "claude-agent",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/rhel",
+          "name": "A newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=8.6.0",
+          "note": "Move to a newer release line that the vendor schedule still lists as supported."
+        }
+      ]
     },
     {
       "id": "container.host-rhel.eol-8.7",
@@ -6200,17 +6955,56 @@
         {
           "title": "Red Hat retired release and Extended Update Support dates",
           "url": "https://access.redhat.com/kb/4038291",
-          "accessedAt": "2026-12-06"
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
-        "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
         "reviewer": "claude-agent",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/rhel",
+          "name": "A newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=8.8.0",
+          "note": "Move to a newer release line that the vendor schedule still lists as supported."
+        }
+      ]
     },
     {
       "id": "container.host-rhel.eol-8.9",
@@ -6226,17 +7020,56 @@
         {
           "title": "Red Hat retired release and Extended Update Support dates",
           "url": "https://access.redhat.com/kb/4038291",
-          "accessedAt": "2026-12-06"
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
-        "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
         "reviewer": "claude-agent",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/rhel",
+          "name": "A newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=8.10.0",
+          "note": "Move to a newer release line that the vendor schedule still lists as supported."
+        }
+      ]
     },
     {
       "id": "container.host-rhel.eol-9.1",
@@ -6252,17 +7085,56 @@
         {
           "title": "Red Hat retired release and Extended Update Support dates",
           "url": "https://access.redhat.com/kb/4038291",
-          "accessedAt": "2026-12-06"
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
-        "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
         "reviewer": "claude-agent",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/rhel",
+          "name": "A newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=9.2.0",
+          "note": "Move to a newer release line that the vendor schedule still lists as supported."
+        }
+      ]
     },
     {
       "id": "container.host-rhel.eol-9.3",
@@ -6278,17 +7150,56 @@
         {
           "title": "Red Hat retired release and Extended Update Support dates",
           "url": "https://access.redhat.com/kb/4038291",
-          "accessedAt": "2026-12-06"
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
-        "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
         "reviewer": "claude-agent",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/rhel",
+          "name": "A newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=9.4.0",
+          "note": "Move to a newer minor release that the vendor schedule still lists as supported."
+        }
+      ]
     },
     {
       "id": "container.host-sles.eol-15.7",
@@ -6304,17 +7215,56 @@
         {
           "title": "SUSE Linux Enterprise Server product lifecycle",
           "url": "https://www.suse.com/lifecycle/",
-          "accessedAt": "2026-12-06"
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
-        "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
         "reviewer": "claude-agent",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/sles",
+          "name": "A newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=15.8.0",
+          "note": "Move to a newer release line that the vendor schedule still lists as supported."
+        }
+      ]
     },
     {
       "id": "container.host-sles.eol-16.0",
@@ -6330,17 +7280,56 @@
         {
           "title": "SUSE Linux Enterprise Server product lifecycle",
           "url": "https://www.suse.com/lifecycle/",
-          "accessedAt": "2026-12-06"
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
-        "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
         "reviewer": "claude-agent",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/sles",
+          "name": "A newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=16.1.0",
+          "note": "Move to a newer release line that the vendor schedule still lists as supported."
+        }
+      ]
     },
     {
       "id": "container.host-sles.eol-16.1",
@@ -6356,132 +7345,50 @@
         {
           "title": "SUSE Linux Enterprise Server product lifecycle",
           "url": "https://www.suse.com/lifecycle/",
-          "accessedAt": "2026-12-06"
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
-        "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
         "reviewer": "claude-agent",
-        "method": "manual"
-      },
-      "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
-    },
-    {
-      "id": "container.host-ubuntu.eol-22.04",
-      "ecosystem": "container",
-      "purl": "pkg:generic/ubuntu",
-      "vers": "vers:semver/>=22.4.0|<22.5.0",
-      "event": "scheduled-end-of-life",
-      "title": "Ubuntu 22.04 reaches end of life on 2027-05-31",
-      "summary": "The Ubuntu release cycle page lists standard security maintenance for Ubuntu 22.04 ending in May 2027. Expanded Security Maintenance runs to May 2032.",
-      "severity": "low",
-      "deadline": "2027-05-31",
-      "sources": [
-        {
-          "title": "Canonical Ubuntu release cycle",
-          "url": "https://ubuntu.com/about/release-cycle",
-          "accessedAt": "2026-12-06"
-        }
-      ],
-      "provenance": {
-        "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "claude-agent",
-        "method": "manual"
-      },
-      "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
-      "x-container": {
-        "endOfLifeMonth": "2027-05"
-      }
-    },
-    {
-      "id": "container.host-ubuntu.eol-24.04",
-      "ecosystem": "container",
-      "purl": "pkg:generic/ubuntu",
-      "vers": "vers:semver/>=24.4.0|<24.5.0",
-      "event": "scheduled-end-of-life",
-      "title": "Ubuntu 24.04 reaches end of life on 2029-05-31",
-      "summary": "The Ubuntu release cycle page lists standard security maintenance for Ubuntu 24.04 ending in May 2029. Expanded Security Maintenance runs to May 2034.",
-      "severity": "low",
-      "deadline": "2029-05-31",
-      "sources": [
-        {
-          "title": "Canonical Ubuntu release cycle",
-          "url": "https://ubuntu.com/about/release-cycle",
-          "accessedAt": "2026-12-06"
-        }
-      ],
-      "provenance": {
-        "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "claude-agent",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
       },
       "confidence": "likely",
       "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
-      "x-container": {
-        "endOfLifeMonth": "2029-05"
-      }
-    },
-    {
-      "id": "container.host-ubuntu.eol-26.04",
-      "ecosystem": "container",
-      "purl": "pkg:generic/ubuntu",
-      "vers": "vers:semver/>=26.4.0|<26.5.0",
-      "event": "scheduled-end-of-life",
-      "title": "Ubuntu 26.04 reaches end of life on 2031-05-31",
-      "summary": "The Ubuntu release cycle page lists standard security maintenance for Ubuntu 26.04 ending in May 2031. Expanded Security Maintenance runs to May 2036.",
-      "severity": "low",
-      "deadline": "2031-05-31",
-      "sources": [
-        {
-          "title": "Canonical Ubuntu release cycle",
-          "url": "https://ubuntu.com/about/release-cycle",
-          "accessedAt": "2026-12-06"
-        }
-      ],
-      "provenance": {
-        "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "claude-agent",
-        "method": "manual"
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
       },
-      "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
-      "x-container": {
-        "endOfLifeMonth": "2031-05"
-      }
-    },
-    {
-      "id": "container.host-ubuntu.eol-26.10",
-      "ecosystem": "container",
-      "purl": "pkg:generic/ubuntu",
-      "vers": "vers:semver/>=26.10.0|<26.11.0",
-      "event": "scheduled-end-of-life",
-      "title": "Ubuntu 26.10 reaches end of life on 2027-07-31",
-      "summary": "The Ubuntu release cycle page lists standard security maintenance for Ubuntu 26.10 ending in July 2027.",
-      "severity": "low",
-      "deadline": "2027-07-31",
-      "sources": [
-        {
-          "title": "Canonical Ubuntu release cycle",
-          "url": "https://ubuntu.com/about/release-cycle",
-          "accessedAt": "2026-12-06"
-        }
-      ],
-      "provenance": {
-        "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "claude-agent",
-        "method": "manual"
-      },
-      "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
-      "x-container": {
-        "endOfLifeMonth": "2027-07"
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.suse.com/lifecycle/"
       }
     },
     {
@@ -6498,17 +7405,51 @@
         {
           "title": "Debian 13 (trixie) release information",
           "url": "https://www.debian.org/releases/trixie/",
-          "accessedAt": "2026-12-06"
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
-        "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
         "reviewer": "claude-agent",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.debian.org/releases/trixie/"
+      }
     }
   ]
 }

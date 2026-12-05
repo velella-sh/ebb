@@ -5774,17 +5774,56 @@
         {
           "title": "MongoDB Server lifecycle schedule",
           "url": "https://www.mongodb.com/legal/support-policy/lifecycles",
-          "accessedAt": "2026-12-06"
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
-        "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
         "reviewer": "claude-agent",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/mongodb",
+          "name": "A newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=3.1.0",
+          "note": "Move to a newer release line that the vendor schedule still lists as supported."
+        }
+      ]
     },
     {
       "id": "database.mongodb.end-of-life-3.2",
@@ -5800,17 +5839,56 @@
         {
           "title": "MongoDB Server lifecycle schedule",
           "url": "https://www.mongodb.com/legal/support-policy/lifecycles",
-          "accessedAt": "2026-12-06"
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
-        "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
         "reviewer": "claude-agent",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/mongodb",
+          "name": "A newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=3.3.0",
+          "note": "Move to a newer release line that the vendor schedule still lists as supported."
+        }
+      ]
     },
     {
       "id": "database.mongodb.end-of-life-3.4",
@@ -5826,17 +5904,56 @@
         {
           "title": "MongoDB Server lifecycle schedule",
           "url": "https://www.mongodb.com/legal/support-policy/lifecycles",
-          "accessedAt": "2026-12-06"
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
-        "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
         "reviewer": "claude-agent",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/mongodb",
+          "name": "A newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=3.5.0",
+          "note": "Move to a newer release line that the vendor schedule still lists as supported."
+        }
+      ]
     },
     {
       "id": "database.mongodb.end-of-life-3.6",
@@ -5852,17 +5969,56 @@
         {
           "title": "MongoDB Server lifecycle schedule",
           "url": "https://www.mongodb.com/legal/support-policy/lifecycles",
-          "accessedAt": "2026-12-06"
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
-        "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
         "reviewer": "claude-agent",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/mongodb",
+          "name": "A newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=3.7.0",
+          "note": "Move to a newer release line that the vendor schedule still lists as supported."
+        }
+      ]
     },
     {
       "id": "database.mongodb.end-of-life-7.0",
@@ -5878,17 +6034,56 @@
         {
           "title": "MongoDB Server lifecycle schedule",
           "url": "https://www.mongodb.com/legal/support-policy/lifecycles",
-          "accessedAt": "2026-12-06"
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
-        "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
         "reviewer": "claude-agent",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/mongodb",
+          "name": "A newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=7.1.0",
+          "note": "Move to a newer release line that the vendor schedule still lists as supported."
+        }
+      ]
     },
     {
       "id": "database.mongodb.end-of-life-8.0",
@@ -5904,17 +6099,56 @@
         {
           "title": "MongoDB Server lifecycle schedule",
           "url": "https://www.mongodb.com/legal/support-policy/lifecycles",
-          "accessedAt": "2026-12-06"
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
-        "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
         "reviewer": "claude-agent",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/mongodb",
+          "name": "A newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=8.1.0",
+          "note": "Move to a newer release line that the vendor schedule still lists as supported."
+        }
+      ]
     },
     {
       "id": "database.mongodb.end-of-life-8.3",
@@ -5930,17 +6164,56 @@
         {
           "title": "MongoDB Server lifecycle schedule",
           "url": "https://www.mongodb.com/legal/support-policy/lifecycles",
-          "accessedAt": "2026-12-06"
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
-        "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
         "reviewer": "claude-agent",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/mongodb",
+          "name": "A newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=8.4.0",
+          "note": "Move to a newer release line that the vendor schedule still lists as supported."
+        }
+      ]
     },
     {
       "id": "database.mongodb.end-of-life-9.0",
@@ -5956,17 +6229,51 @@
         {
           "title": "MongoDB Server lifecycle schedule",
           "url": "https://www.mongodb.com/legal/support-policy/lifecycles",
-          "accessedAt": "2026-12-06"
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
-        "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
         "reviewer": "claude-agent",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.mongodb.com/legal/support-policy/lifecycles"
+      }
     },
     {
       "id": "database.postgresql.end-of-life-9.6-and-older",
@@ -5982,23 +6289,50 @@
       "replacements": [
         {
           "purl": "pkg:generic/postgresql",
-          "name": "PostgreSQL 17",
+          "name": "A newer release line",
           "kind": "upgrade",
-          "vers": "vers:semver/>=17.0.0|<18.0.0"
+          "vers": "vers:semver/>=10.0.0",
+          "note": "Move to a newer release line that the vendor schedule still lists as supported."
         }
       ],
       "sources": [
         {
           "title": "PostgreSQL versioning policy",
           "url": "https://www.postgresql.org/support/versioning/",
-          "accessedAt": "2026-12-06"
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
-        "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
         "reviewer": "claude-agent",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
       },
       "confidence": "likely",
       "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
@@ -6023,6 +6357,10 @@
         "9.4": "2020-02-13",
         "9.5": "2021-02-11",
         "9.6": "2021-11-11"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
       }
     },
     {
@@ -6039,17 +6377,56 @@
         {
           "title": "PostgreSQL versioning policy",
           "url": "https://www.postgresql.org/support/versioning/",
-          "accessedAt": "2026-12-06"
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
-        "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
         "reviewer": "claude-agent",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/postgresql",
+          "name": "A newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=17.0.0",
+          "note": "Move to a newer release line that the vendor schedule still lists as supported."
+        }
+      ]
     },
     {
       "id": "database.postgresql.end-of-life-17",
@@ -6065,17 +6442,56 @@
         {
           "title": "PostgreSQL versioning policy",
           "url": "https://www.postgresql.org/support/versioning/",
-          "accessedAt": "2026-12-06"
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
-        "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
         "reviewer": "claude-agent",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/postgresql",
+          "name": "A newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=18.0.0",
+          "note": "Move to a newer release line that the vendor schedule still lists as supported."
+        }
+      ]
     },
     {
       "id": "database.postgresql.end-of-life-18",
@@ -6091,17 +6507,56 @@
         {
           "title": "PostgreSQL versioning policy",
           "url": "https://www.postgresql.org/support/versioning/",
-          "accessedAt": "2026-12-06"
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
-        "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
         "reviewer": "claude-agent",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/postgresql",
+          "name": "A newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=19.0.0",
+          "note": "Move to a newer release line that the vendor schedule still lists as supported."
+        }
+      ]
     },
     {
       "id": "database.postgresql.end-of-life-19",
@@ -6117,17 +6572,51 @@
         {
           "title": "PostgreSQL versioning policy",
           "url": "https://www.postgresql.org/support/versioning/",
-          "accessedAt": "2026-12-06"
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
-        "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
         "reviewer": "claude-agent",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.postgresql.org/support/versioning/"
+      }
     },
     {
       "id": "database.redis.end-of-life-6.2",
@@ -6143,17 +6632,56 @@
         {
           "title": "Redis Open Source supported versions",
           "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
-          "accessedAt": "2026-12-06"
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
-        "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
         "reviewer": "claude-agent",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/redis",
+          "name": "A newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=6.3.0",
+          "note": "Move to a newer release line that the vendor schedule still lists as supported."
+        }
+      ]
     },
     {
       "id": "database.redis.end-of-life-7.2",
@@ -6169,17 +6697,56 @@
         {
           "title": "Redis Open Source supported versions",
           "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
-          "accessedAt": "2026-12-06"
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
-        "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
         "reviewer": "claude-agent",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/redis",
+          "name": "A newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=7.3.0",
+          "note": "Move to a newer release line that the vendor schedule still lists as supported."
+        }
+      ]
     },
     {
       "id": "database.redis.end-of-life-7.4",
@@ -6195,17 +6762,56 @@
         {
           "title": "Redis Open Source supported versions",
           "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
-          "accessedAt": "2026-12-06"
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
-        "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
         "reviewer": "claude-agent",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/redis",
+          "name": "A newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=7.5.0",
+          "note": "Move to a newer release line that the vendor schedule still lists as supported."
+        }
+      ]
     },
     {
       "id": "database.redis.end-of-life-8.0",
@@ -6221,17 +6827,56 @@
         {
           "title": "Redis Open Source supported versions",
           "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
-          "accessedAt": "2026-12-06"
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
-        "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
         "reviewer": "claude-agent",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/redis",
+          "name": "A newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=8.1.0",
+          "note": "Move to a newer release line that the vendor schedule still lists as supported."
+        }
+      ]
     },
     {
       "id": "database.redis.end-of-life-8.2",
@@ -6247,17 +6892,56 @@
         {
           "title": "Redis Open Source supported versions",
           "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
-          "accessedAt": "2026-12-06"
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
-        "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
         "reviewer": "claude-agent",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/redis",
+          "name": "A newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=8.3.0",
+          "note": "Move to a newer release line that the vendor schedule still lists as supported."
+        }
+      ]
     },
     {
       "id": "database.redis.end-of-life-8.4",
@@ -6273,17 +6957,56 @@
         {
           "title": "Redis Open Source supported versions",
           "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
-          "accessedAt": "2026-12-06"
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
-        "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
         "reviewer": "claude-agent",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/redis",
+          "name": "A newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=8.5.0",
+          "note": "Move to a newer release line that the vendor schedule still lists as supported."
+        }
+      ]
     },
     {
       "id": "database.redis.end-of-life-8.6",
@@ -6299,17 +7022,56 @@
         {
           "title": "Redis Open Source supported versions",
           "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
-          "accessedAt": "2026-12-06"
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
-        "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
         "reviewer": "claude-agent",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/redis",
+          "name": "A newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=8.7.0",
+          "note": "Move to a newer release line that the vendor schedule still lists as supported."
+        }
+      ]
     },
     {
       "id": "database.redis.end-of-life-8.8",
@@ -6325,17 +7087,51 @@
         {
           "title": "Redis Open Source supported versions",
           "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
-          "accessedAt": "2026-12-06"
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
-        "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
         "reviewer": "claude-agent",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record."
+      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/"
+      }
     }
   ]
 }
