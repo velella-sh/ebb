@@ -164,7 +164,7 @@ export function renderReport(
     "",
     "## Limits",
     "",
-    "A source inventory differs from the packages and versions in a deployed application. Some manifests declare optional or development-only packages. Unversioned packages and unresolved manifest entries can be missed.",
+    "A source inventory differs from the packages and versions in a deployed application. The JavaScript catalog includes both production and development dependencies. Unversioned packages and unresolved manifest entries can be missed.",
     `The audit sampled 30 findings using SHA-256 order with seed \`${summary.seed}\`. It found ${counts.correct} correct, ${counts["wrong-version"]} wrong-version, ${counts["dev-only"]} development-only, and ${counts.unused} unused findings. The share outside the confirmed production findings was ${rate}%.`,
     "The tables retain every original finding, including the ones audited in the sample.",
     "",

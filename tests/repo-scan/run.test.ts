@@ -7,6 +7,40 @@ import { test } from "node:test";
 
 const toolDirectory = process.env.EBB_REPO_SCAN_FIXTURE_TOOLS;
 
+test("the normalized SBOM preserves packages and edges when Syft changes their references", {
+  skip: !toolDirectory,
+}, () => {
+  const normalize = (root: string, a: string, b: string, reversed: boolean) => {
+    const components = [
+      { "bom-ref": a, name: "a", purl: "pkg:npm/a@1.0.0", version: "1.0.0" },
+      { "bom-ref": b, name: "b", purl: "pkg:npm/b@2.0.0", version: "2.0.0" },
+    ];
+    const dependencies = [
+      { ref: root, dependsOn: reversed ? [b, a] : [a, b] },
+      { ref: a, dependsOn: [b] },
+    ];
+    return execFileSync(
+      "jq",
+      ["-S", "--arg", "root", "pinned-commit", "-f", "tools/repo-scan/normalize-cyclonedx.jq"],
+      {
+        input: JSON.stringify({
+          serialNumber: root,
+          metadata: { component: { "bom-ref": root }, timestamp: root },
+          components: reversed ? components.reverse() : components,
+          dependencies: reversed ? dependencies.reverse() : dependencies,
+        }),
+        encoding: "utf8",
+      },
+    );
+  };
+  const first = normalize("source-1", "syft-a1", "syft-b1", false);
+  assert.equal(first, normalize("source-2", "syft-a2", "syft-b2", true));
+  assert.deepEqual(JSON.parse(first).dependencies, [
+    { ref: "component-1", dependsOn: ["component-2"] },
+    { ref: "pinned-commit", dependsOn: ["component-1", "component-2"] },
+  ]);
+});
+
 test("two network-denied scans reproduce the exact outputs for three sample repositories", {
   skip: !toolDirectory,
 }, () => {
@@ -34,6 +68,9 @@ test("two network-denied scans reproduce the exact outputs for three sample repo
         typeof entry.body === "string" ? entry.body : JSON.stringify(entry.body),
       );
     }
+    const npm = join(fixtures, "fixture", "npm");
+    writeFileSync(join(npm, "package.json"), JSON.stringify({ devDependencies: { "w3c-hr-time": "1.0.2" } }));
+    writeFileSync(join(npm, "yarn.lock"), '# yarn lockfile v1\n\nw3c-hr-time@1.0.2:\n  version "1.0.2"\n');
     const pins = cases.map((entry, index) => ({
       repository: `fixture/${entry.name}`,
       manifestType: entry.name,
@@ -67,6 +104,7 @@ test("two network-denied scans reproduce the exact outputs for three sample repo
       ["docker", "npm", "pypi"],
     );
     assert.ok(rows.every((row) => /^[a-f0-9]{64}$/u.test(row.sbomSha256) && row.ebb.summary.total > 0));
+    assert.ok(rows[1].components.some(({ purl }: { purl: string }) => purl === "pkg:npm/w3c-hr-time@1.0.2"));
     const fixtureOutput = process.env.EBB_REPO_SCAN_FIXTURE_OUTPUT;
     if (fixtureOutput) writeFileSync(fixtureOutput, result);
   } finally {
