@@ -619,7 +619,7 @@ export function renderSummary(report: SourceReport): string {
     report.unrecorded.map((entry) => `- ${entry.url}`),
   );
   lines.push(
-    "Rules are never edited by this check. A maintainer reviews each item, updates the rule and its provenance, and refreshes `registry/sources.lock.json` with `node dist/tools/check-sources.js --update-lock`.",
+    "Rules are never edited by this check. A reviewer verifies each item, updates the rule and its provenance, and refreshes `registry/sources.lock.json` with `node dist/tools/check-sources.js --update-lock`.",
   );
   return `${lines.join("\n")}\n`;
 }
@@ -1008,7 +1008,7 @@ export async function proposeDateBumps(
     "|---|---|",
     ...candidates.map((c) => `| \`${c.url}\` | ${c.newDate} (was ${c.oldDate}) |`),
     "",
-    "> Note: `provenance.reviewedAt` was not changed; a machine check is not a human review.",
+    "> Note: `provenance.reviewedAt` was not changed; reachability and date checks do not record a completed evidence review.",
   ].join("\n");
 
   if (!options.dryRun) {

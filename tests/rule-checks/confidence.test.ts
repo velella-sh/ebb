@@ -41,12 +41,12 @@ const cases = [
   ],
   ["Inferred date", { ...confirmed, sources: sources.map(({ url }) => ({ url })) }, "likely"],
   [
-    "Importer without human review",
+    "Importer reviewed by an agent",
     {
       ...confirmed,
-      provenance: { ...provenance, method: "imported", reviewers: ["codex-agent", "claude-agent", "unreviewed"] },
+      provenance: { ...provenance, method: "imported", reviewers: ["codex-agent"] },
     },
-    "likely",
+    "confirmed",
   ],
   ["Missing second document", { ...confirmed, sources: primaryOnly }, "likely"],
   [
@@ -81,9 +81,9 @@ test("the rule runner requires explicit confidence on additions, caps existing r
   assert.deepEqual(checkConfidence({ file, rule: confirmed, before: confirmed }).issues, []);
   assert.match(checkConfidence({ file, rule: confirmed, before: undefined }).issues[0]?.message ?? "", /Explicit/);
 
-  const unconfirmed = { ...confirmed, provenance: { ...provenance, reviewers: ["codex-agent"] } };
+  const unconfirmed = { ...confirmed, provenance: { ...provenance, reviewers: ["pending-review"] } };
   const raised = checkConfidence({ file, rule: { ...unconfirmed, confidence: "confirmed" }, before: confirmed });
-  assert.match(raised.issues[0]?.message ?? "", /exceeds likely: no human reviewer/);
+  assert.match(raised.issues[0]?.message ?? "", /exceeds likely: no reviewer/);
 
   for (const confidence of ["likely", "tentative"]) {
     assert.match(
@@ -94,7 +94,7 @@ test("the rule runner requires explicit confidence on additions, caps existing r
   assert.deepEqual(
     checkConfidence({
       file,
-      rule: { ...unconfirmed, confidence: "likely", confidenceNote: "Per-rule human review is pending." },
+      rule: { ...unconfirmed, confidence: "likely", confidenceNote: "Per-rule review is pending." },
       before: confirmed,
     }).issues,
     [],

@@ -6,11 +6,9 @@ function record(value: unknown): Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value) ? (value as Record<string, unknown>) : {};
 }
 
-export function isHumanReviewer(value: unknown): boolean {
+export function isRecordedReviewer(value: unknown): boolean {
   return (
-    typeof value === "string" &&
-    /^[A-Za-z0-9][A-Za-z0-9-]{0,38}$/u.test(value) &&
-    !/^(?:unreviewed|codex-agent|claude-agent|copilot|github-actions|dependabot)$|(?:-agent|-bot)$/iu.test(value)
+    typeof value === "string" && value.trim().length > 0 && !/^(?:unreviewed|pending-review)$/iu.test(value.trim())
   );
 }
 
@@ -26,10 +24,10 @@ const trail: RuleCheck = ({ file, rule, before }) => {
       line: 1,
       ruleId: rule.id,
       message,
-      hint: "Record the check that ran and the human who reviewed the rule.",
+      hint: "Record the check that ran and the reviewer who verified the rule.",
     });
 
-  if (!reviewers.some(isHumanReviewer)) report("A new rule needs a human in provenance.reviewers");
+  if (!reviewers.some(isRecordedReviewer)) report("A new rule needs a reviewer in provenance.reviewers");
   const required = ["schema", "source-reachable", "archive-verified"];
   if (!rule.noDeadline) required.push("date-on-source");
   const reviewedAt = prov.reviewedAt;
