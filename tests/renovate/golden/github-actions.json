@@ -1,0 +1,47 @@
+[
+  {
+    "manager": "github-actions",
+    "file": ".github/workflows/ci.yml",
+    "dependency": "actions/setup-node",
+    "currentValue": "v4",
+    "currentVersion": null,
+    "isDeprecated": null,
+    "proposed": [],
+    "skipReason": "github-token-required"
+  },
+  {
+    "manager": "github-actions",
+    "file": ".github/workflows/ci.yml",
+    "dependency": "ubuntu",
+    "currentValue": "latest",
+    "currentVersion": null,
+    "isDeprecated": null,
+    "proposed": [],
+    "skipReason": "invalid-version"
+  },
+  {
+    "manager": "github-actions",
+    "file": ".github/workflows/ci.yml",
+    "dependency": "node",
+    "currentValue": "18.x",
+    "currentVersion": null,
+    "isDeprecated": null,
+    "proposed": [],
+    "skipReason": "github-token-required"
+  },
+  {
+    "manager": "regex",
+    "file": ".github/workflows/ci.yml",
+    "dependency": "node",
+    "currentValue": "18.x",
+    "currentVersion": "18.x",
+    "isDeprecated": true,
+    "proposed": [
+      {
+        "newVersion": "27.x",
+        "updateType": "major"
+      }
+    ],
+    "skipReason": null
+  }
+]

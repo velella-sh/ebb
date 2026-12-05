@@ -26,50 +26,11 @@ That two-line addition configures Renovate's custom datasource against Ebb's sta
 
 ## What you will see
 
-When your repository depends on an end-of-life runtime version (such as Node.js 18 or Python 3.7):
+Renovate reads the Ebb feed for each dependency selected by the preset. The feed carries a deprecation flag for each named release line. In the locked lookup fixture, Renovate finds the `.nvmrc` value `18.x`, reads it as deprecated, and proposes `27.x` from the 2026-12-05 feed. The lookup proposes a change without opening a pull request.
 
-1. **Deprecation detection**: Renovate evaluates Ebb's feed for the component. Releases that have passed their end-of-life date carry `isDeprecated: true`.
-2. **Upgrade branch creation**: Renovate opens or updates an upgrade pull request proposing migration to the next active release line (for example, upgrading from Node.js `18.x` to `22.x`).
-3. **Deprecation warning**: If configured or on the Dependency Dashboard, the dependency is flagged as deprecated.
-4. **No regressions**: Active, supported release lines are never flagged as deprecated.
+The feed lists release lines rather than every package or image tag. The Docker fixture `FROM python:3.8` illustrates a gap. `check()` finds an open-ended end-of-life rule for that version, while the feed has no `3.8` row with a deprecation flag. Keep the existing datasource when you need exact package versions, published image tags, or digests.
 
-### Observed Renovate behaviour
-
-The behaviour below was recorded using Renovate version `42.99.0` running locally on a test fixture:
-
-```bash
-npx --package=renovate@42.99.0 renovate --platform=local --dry-run=lookup
-```
-
-#### Log extraction
-
-When Renovate processes the custom datasource with a deprecated release:
-
-```text
-DEBUG: Overriding datasource from node-version to custom.ebb for node (repository=local)
-DEBUG: Overriding datasource from docker to custom.ebb for node (repository=local)
-DEBUG: Package releases lookups complete (repository=local)
-DEBUG: 1 flattened updates found: node (repository=local)
-DEBUG: Branch is not pending, removing pending upgrades (repository=local, branch=renovate/node-22.x)
-       "depName": "node",
-       "datasource": "node-version",
-       "currentValue": "18.0.0",
-       "updates": [
-         {
-           "bucket": "major",
-           "newVersion": "22.x",
-           "updateType": "major",
-           "isBreaking": true,
-           "branchName": "renovate/node-22.x"
-         }
-       ]
-```
-
-When all releases are supported or when the feed contains zero releases, Renovate outputs:
-
-```text
-DEBUG: 0 flattened updates found:  (repository=local)
-```
+The [configuration example](https://github.com/velella-sh/ebb/blob/main/renovate/upstream/custom-datasource-example.md) gives the same Node lookup without the shareable preset. CI extracts its JSON, validates it with Renovate's strict validator, and compares its result with the preset's fixture byte for byte.
 
 ## How Ebb compares with `endoflife-date` datasource
 
@@ -127,11 +88,16 @@ Each feed served at `https://velella.sh/ebb/api/v1/renovate/<type>/<name>.json` 
 }
 ```
 
-## Current limits
+## Feed stability
 
-* **Datasource format**: Feeds use Renovate's existing `customDatasources` mechanism with `format: "json"` and `versioning: "loose"`.
-* **Enrichment module**: Renovate architectural issue [#40048](https://github.com/renovatebot/renovate/issues/40048) proposes a new pluggable "package data enrichment" pipeline. That module is currently an RFC and not yet merged into Renovate; the Ebb preset relies strictly on currently available custom datasources.
+- **Address.** `https://velella.sh/ebb/api/v1/renovate/<type>/<name>.json`. Scoped or namespaced components include the namespace in that path.
+- **Schema.** Use `format: "json"` under `customDatasources` in `https://docs.renovatebot.com/renovate-schema.json`. The feed uses Renovate's custom datasource JSON response format and has no separate Ebb `$id`.
+- **Build and cache.** GitHub Pages serves generated static JSON. The verified response advertised `Cache-Control: max-age=600` and an `ETag` on 2026-12-05. Flags use the build's UTC date and the evidence selected for each release line. The feed can mark elapsed support or removal as deprecated. When a broad EOL rule and a narrower extended support rule both match, the narrower line can still be active.
+- **Size.** In the 2026-12-05 verification build, the largest feed was [Spring Boot](https://velella.sh/ebb/api/v1/renovate/maven/org.springframework.boot/spring-boot.json) at 1,350 uncompressed bytes.
+- **Changes.** Ebb announces changes to the feed contract in the [change log](https://github.com/velella-sh/ebb/blob/main/CHANGELOG.md). The `/api/v1` path identifies the contract; rule updates and date changes can change feed contents.
+
+Renovate's [enrichment proposal](https://github.com/renovatebot/renovate/issues/40048) is a separate upstream effort. The Ebb example uses the released custom datasource mechanism.
 
 ## Verification
 
-The Renovate preset and custom datasource integration are verified end-to-end in CI on every push and pull request. View the workflow at [.github/workflows/renovate-e2e.yml](https://github.com/velella-sh/ebb/blob/main/.github/workflows/renovate-e2e.yml).
+The [Renovate E2E workflow](https://github.com/velella-sh/ebb/blob/main/.github/workflows/renovate-e2e.yml) uses the committed Renovate runner lockfile on pull requests. It serves the feeds from the checkout on loopback and compares the recorded lookups for `.nvmrc`, `.python-version`, Docker and a workflow Node runtime.
