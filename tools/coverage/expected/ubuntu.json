@@ -9,6 +9,21 @@
       "title": "Canonical Ubuntu release cycle",
       "url": "https://ubuntu.com/about/release-cycle",
       "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Ubuntu 14.04 basic support ended 25 April 2019",
+      "url": "https://lists.ubuntu.com/archives/ubuntu-announce/2019-May/000244.html",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Ubuntu 18.04 standard support ended 31 May 2023",
+      "url": "https://lists.ubuntu.com/archives/ubuntu-security-announce/2023-June/007463.html",
+      "accessedAt": "2026-12-05"
+    },
+    {
+      "title": "Ubuntu 20.04 standard support ended 29 May 2025",
+      "url": "https://lists.ubuntu.com/archives/ubuntu-announce/2025-May/000312.html",
+      "accessedAt": "2026-12-05"
     }
   ],
   "lines": [
@@ -18,8 +33,8 @@
       "lineVers": "vers:semver/>=14.4.0|<14.5.0",
       "status": "ended",
       "end": {
-        "date": "2019-04",
-        "precision": "month"
+        "date": "2019-04-25",
+        "precision": "day"
       },
       "extendedEnd": {
         "date": "2024-05",
@@ -46,8 +61,8 @@
       "lineVers": "vers:semver/>=18.4.0|<18.5.0",
       "status": "ended",
       "end": {
-        "date": "2023-05",
-        "precision": "month"
+        "date": "2023-05-31",
+        "precision": "day"
       },
       "extendedEnd": {
         "date": "2028-05",
@@ -60,8 +75,8 @@
       "lineVers": "vers:semver/>=20.4.0|<20.5.0",
       "status": "ended",
       "end": {
-        "date": "2025-05",
-        "precision": "month"
+        "date": "2025-05-29",
+        "precision": "day"
       },
       "extendedEnd": {
         "date": "2030-05",

@@ -32,9 +32,11 @@ export function checkReleaseLines({ file, rule, before }: RuleChange, expected: 
     const map = rule["x-release-line-deadlines"];
     const missing = covered.filter((line) => {
       const end = event === "end-of-extended-support" ? line.extendedEnd : line.end;
+      // Vendor labels such as Ubuntu 20.04 use leading zeroes; registry keys do not.
+      const key = line.id.replace(/\b0+(?=\d)/g, "");
       return (
         end?.precision === "day" &&
-        (map === null || typeof map !== "object" || !isIsoDate((map as Record<string, unknown>)[line.id]))
+        (map === null || typeof map !== "object" || !isIsoDate((map as Record<string, unknown>)[key]))
       );
     });
     if (missing.length === 0) return { issues, warnings };
