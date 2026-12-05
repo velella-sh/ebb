@@ -1,0 +1,95 @@
+{
+  "schemaVersion": "ebb.importer-recording.v1",
+  "importer": "go-retract",
+  "recordedAt": "2026-12-05",
+  "responses": [
+    {
+      "url": "https://proxy.golang.org/cloud.google.com/go/pubsub/v2/@latest",
+      "body": "{\"Version\":\"v2.9.0\",\"Time\":\"2026-11-10T23:12:04Z\",\"Origin\":{\"VCS\":\"git\",\"URL\":\"https://github.com/googleapis/google-cloud-go\",\"Subdir\":\"pubsub\",\"Hash\":\"786cb2d0e61cafd8ed189a27f3f9806bd9d40e24\",\"Ref\":\"refs/tags/pubsub/v2.9.0\"}}"
+    },
+    {
+      "url": "https://proxy.golang.org/cloud.google.com/go/pubsub/v2/@v/v2.9.0.mod",
+      "body": "module cloud.google.com/go/pubsub/v2\n\ngo 1.26.0\n\nrequire (\n\tcloud.google.com/go v0.123.0\n\tcloud.google.com/go/iam v1.14.0\n\tcloud.google.com/go/pubsub v1.51.0\n\tgithub.com/google/go-cmp v0.7.0\n\tgithub.com/google/uuid v1.6.0\n\tgithub.com/googleapis/gax-go/v2 v2.27.0\n\tgo.opencensus.io v0.24.0\n\tgo.opentelemetry.io/otel v1.47.0\n\tgo.opentelemetry.io/otel/sdk v1.47.0\n\tgo.opentelemetry.io/otel/trace v1.47.0\n\tgolang.org/x/sync v0.24.0\n\tgoogle.golang.org/api v0.304.0\n\tgoogle.golang.org/genproto/googleapis/api v0.0.0-20261012220534-4341edf3f941\n\tgoogle.golang.org/grpc v1.84.0\n\tgoogle.golang.org/protobuf v1.36.12\n)\n\nrequire (\n\tcloud.google.com/go/auth v0.24.1-0.20261001053825-dbc26066f70a // indirect\n\tcloud.google.com/go/auth/oauth2adapt v0.3.0 // indirect\n\tcloud.google.com/go/compute/metadata v0.10.0 // indirect\n\tgithub.com/cespare/xxhash/v2 v2.3.0 // indirect\n\tgithub.com/felixge/httpsnoop v1.1.0 // indirect\n\tgithub.com/go-logr/logr v1.4.4 // indirect\n\tgithub.com/go-logr/stdr v1.2.2 // indirect\n\tgithub.com/google/s2a-go v0.1.11 // indirect\n\tgithub.com/googleapis/enterprise-certificate-proxy v0.3.23 // indirect\n\tgo.opentelemetry.io/auto/sdk v1.2.1 // indirect\n\tgo.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc v0.67.0 // indirect\n\tgo.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.69.0 // indirect\n\tgo.opentelemetry.io/otel/log v1.47.0 // indirect\n\tgo.opentelemetry.io/otel/metric v1.47.0 // indirect\n\tgolang.org/x/crypto v0.58.0 // indirect\n\tgolang.org/x/net v0.61.0 // indirect\n\tgolang.org/x/oauth2 v0.37.0 // indirect\n\tgolang.org/x/sys v0.49.0 // indirect\n\tgolang.org/x/text v0.43.0 // indirect\n\tgolang.org/x/time v0.16.0 // indirect\n\tgoogle.golang.org/genproto v0.0.0-20261012220534-4341edf3f941 // indirect\n\tgoogle.golang.org/genproto/googleapis/rpc v0.0.0-20261012220534-4341edf3f941 // indirect\n)\n"
+    },
+    {
+      "url": "https://proxy.golang.org/github.com/cncf/xds/go/@latest",
+      "body": "{\"Version\":\"v0.0.0-20260202195803-dba9d589def2\",\"Time\":\"2026-02-02T19:58:03Z\",\"Origin\":{\"VCS\":\"git\",\"URL\":\"https://github.com/cncf/xds\",\"Subdir\":\"go\",\"Hash\":\"dba9d589def2cd10099a3a64887d859188c2f57a\"}}"
+    },
+    {
+      "url": "https://proxy.golang.org/github.com/cncf/xds/go/@v/v0.0.0-20260202195803-dba9d589def2.mod",
+      "body": "module github.com/cncf/xds/go\n\ngo 1.24.6\n\nrequire (\n\tcel.dev/expr v0.25.1\n\tgithub.com/envoyproxy/protoc-gen-validate v1.3.0\n\tgoogle.golang.org/genproto/googleapis/api v0.0.0-20250804133106-a7a43d27e69b\n\tgoogle.golang.org/grpc v1.76.0\n\tgoogle.golang.org/protobuf v1.36.10\n)\n\nrequire (\n\tgolang.org/x/net v0.42.0 // indirect\n\tgolang.org/x/sys v0.34.0 // indirect\n\tgolang.org/x/text v0.27.0 // indirect\n\tgoogle.golang.org/genproto/googleapis/rpc v0.0.0-20250804133106-a7a43d27e69b // indirect\n)\n"
+    },
+    {
+      "url": "https://proxy.golang.org/google.golang.org/protobuf/@latest",
+      "body": "{\"Version\":\"v1.36.12\",\"Time\":\"2026-08-10T13:29:45Z\",\"Origin\":{\"VCS\":\"git\",\"URL\":\"https://go.googlesource.com/protobuf\",\"Hash\":\"cdd4c5f7406e82462949c7a65defa9f3029c162d\",\"Ref\":\"refs/tags/v1.36.12\"}}"
+    },
+    {
+      "url": "https://proxy.golang.org/google.golang.org/protobuf/@v/v1.36.12.mod",
+      "body": "module google.golang.org/protobuf\n\ngo 1.23\n\nrequire (\n\tgithub.com/golang/protobuf v1.5.0\n\tgithub.com/google/go-cmp v0.7.0\n)\n"
+    },
+    {
+      "url": "https://proxy.golang.org/github.com/rabbitmq/amqp091-go/@latest",
+      "body": "{\"Version\":\"v1.17.0\",\"Time\":\"2026-11-17T06:21:08Z\",\"Origin\":{\"VCS\":\"git\",\"URL\":\"https://github.com/rabbitmq/amqp091-go\",\"Hash\":\"ddfa71e85e1c6d38936817c9261383586dcb18a9\",\"Ref\":\"refs/tags/v1.17.0\"}}"
+    },
+    {
+      "url": "https://proxy.golang.org/github.com/rabbitmq/amqp091-go/@v/v1.17.0.mod",
+      "body": "module github.com/rabbitmq/amqp091-go\n\ngo 1.20\n\nrequire go.uber.org/goleak v1.3.0\n"
+    },
+    {
+      "url": "https://proxy.golang.org/google.golang.org/grpc/@latest",
+      "body": "{\"Version\":\"v1.85.0\",\"Time\":\"2026-10-27T09:27:04Z\",\"Origin\":{\"VCS\":\"git\",\"URL\":\"https://github.com/grpc/grpc-go\",\"Hash\":\"c9ab42cdb0a2b3e7b9d5510ebbc999638ee41eb7\",\"Ref\":\"refs/tags/v1.85.0\"}}"
+    },
+    {
+      "url": "https://proxy.golang.org/google.golang.org/grpc/@v/v1.85.0.mod",
+      "body": "module google.golang.org/grpc\n\ngo 1.26.0\n\nrequire (\n\tgithub.com/cespare/xxhash/v2 v2.3.0\n\tgithub.com/cncf/xds/go v0.0.0-20260202195803-dba9d589def2\n\tgithub.com/envoyproxy/go-control-plane v0.14.0\n\tgithub.com/envoyproxy/go-control-plane/envoy v1.39.1-0.20260819172001-e6e3fd93e4be\n\tgithub.com/golang/glog v1.2.5\n\tgithub.com/golang/protobuf v1.5.4\n\tgithub.com/google/go-cmp v0.7.0\n\tgithub.com/google/uuid v1.6.0\n\tgithub.com/spiffe/go-spiffe/v2 v2.8.1\n\tgo.opentelemetry.io/contrib/detectors/gcp v1.45.0\n\tgo.opentelemetry.io/otel v1.45.0\n\tgo.opentelemetry.io/otel/metric v1.45.0\n\tgo.opentelemetry.io/otel/sdk v1.45.0\n\tgo.opentelemetry.io/otel/sdk/metric v1.45.0\n\tgo.opentelemetry.io/otel/trace v1.45.0\n\tgolang.org/x/net v0.60.0\n\tgolang.org/x/oauth2 v0.36.0\n\tgolang.org/x/sync v0.23.0\n\tgolang.org/x/sys v0.48.0\n\tgonum.org/v1/gonum v0.17.0\n\tgoogle.golang.org/genproto/googleapis/rpc v0.0.0-20260817212433-ac3dfec99bb1\n\tgoogle.golang.org/protobuf v1.36.12\n)\n\nrequire (\n\tcel.dev/expr v0.25.3 // indirect\n\tcloud.google.com/go/compute/metadata v0.9.0 // indirect\n\tgithub.com/GoogleCloudPlatform/opentelemetry-operations-go/detectors/gcp v1.35.0 // indirect\n\tgithub.com/envoyproxy/go-control-plane/ratelimit v0.1.0 // indirect\n\tgithub.com/envoyproxy/protoc-gen-validate v1.3.3 // indirect\n\tgithub.com/go-jose/go-jose/v4 v4.1.4 // indirect\n\tgithub.com/go-logr/logr v1.4.4 // indirect\n\tgithub.com/go-logr/stdr v1.2.2 // indirect\n\tgithub.com/planetscale/vtprotobuf v0.6.1-0.20240319094008-0393e58bdf10 // indirect\n\tgo.opentelemetry.io/auto/sdk v1.2.1 // indirect\n\tgolang.org/x/text v0.42.0 // indirect\n\tgoogle.golang.org/genproto/googleapis/api v0.0.0-20260817212433-ac3dfec99bb1 // indirect\n)\n\n// v1.74.0 was published prematurely with known issues.\nretract [v1.74.0, v1.74.1]\n"
+    },
+    {
+      "url": "https://proxy.golang.org/github.com/!i!b!m/sarama/@latest",
+      "body": "{\"Version\":\"v1.62.0\",\"Time\":\"2026-11-20T00:02:46Z\",\"Origin\":{\"VCS\":\"git\",\"URL\":\"https://github.com/IBM/sarama\",\"Hash\":\"3c1a067f90bbe4a33f891bb129f00aeb3ce099ca\",\"Ref\":\"refs/tags/v1.62.0\"}}"
+    },
+    {
+      "url": "https://proxy.golang.org/github.com/!i!b!m/sarama/@v/v1.62.0.mod",
+      "body": "module github.com/IBM/sarama\n\ngo 1.26.0\n\nrequire (\n\tgithub.com/davecgh/go-spew v1.1.1\n\tgithub.com/eapache/go-resiliency v1.7.0\n\tgithub.com/jcmturner/gofork v1.7.6\n\tgithub.com/jcmturner/gokrb5/v8 v8.4.4\n\tgithub.com/klauspost/compress v1.20.4\n\tgithub.com/pierrec/lz4/v4 v4.1.33\n\tgithub.com/rcrowley/go-metrics v0.0.0-20250401214520-65e299d6c5c9\n\tgithub.com/stretchr/testify v1.12.1\n\tgo.uber.org/goleak v1.3.0\n\tgolang.org/x/net v0.63.0\n\tgolang.org/x/sync v0.25.0\n\tgolang.org/x/sys v0.50.0\n)\n\nrequire (\n\tgithub.com/hashicorp/go-uuid v1.0.3 // indirect\n\tgithub.com/jcmturner/aescts/v2 v2.0.0 // indirect\n\tgithub.com/jcmturner/dnsutils/v2 v2.0.0 // indirect\n\tgithub.com/jcmturner/rpc/v2 v2.0.3 // indirect\n\tgo.yaml.in/yaml/v3 v3.0.5 // indirect\n\tgolang.org/x/crypto v0.59.0 // indirect\n)\n\nretract (\n\tv1.32.0 // producer hangs on retry https://github.com/IBM/sarama/issues/2150\n\t[v1.31.0, v1.31.1] // producer deadlock https://github.com/IBM/sarama/issues/2129\n\t[v1.26.0, v1.26.1] // consumer fetch session allocation https://github.com/IBM/sarama/pull/1644\n\t[v1.24.1, v1.25.0] // consumer group metadata reqs https://github.com/IBM/sarama/issues/1544\n)\n"
+    },
+    {
+      "url": "https://proxy.golang.org/github.com/mattn/go-sqlite3/@latest",
+      "body": "{\"Version\":\"v1.14.53\",\"Time\":\"2026-11-05T15:04:08Z\",\"Origin\":{\"VCS\":\"git\",\"URL\":\"https://github.com/mattn/go-sqlite3\",\"Hash\":\"93c7e0a2ec6762a38ab371755d49a2b3f4a12e67\",\"Ref\":\"refs/tags/v1.14.53\"}}"
+    },
+    {
+      "url": "https://proxy.golang.org/github.com/mattn/go-sqlite3/@v/v1.14.53.mod",
+      "body": "module github.com/mattn/go-sqlite3\n\ngo 1.21\n\nretract (\n [v2.0.0+incompatible, v2.0.7+incompatible] // Accidental; no major changes or features.\n)\n"
+    },
+    {
+      "url": "https://proxy.golang.org/github.com/charmbracelet/bubbletea/@latest",
+      "body": "{\"Version\":\"v1.3.11\",\"Time\":\"2026-11-30T07:51:57Z\",\"Origin\":{\"VCS\":\"git\",\"URL\":\"https://github.com/charmbracelet/bubbletea\",\"Hash\":\"7752d97582d00ed7b7cad7b928428c125f743528\",\"Ref\":\"refs/tags/v1.3.11\"}}"
+    },
+    {
+      "url": "https://proxy.golang.org/github.com/charmbracelet/bubbletea/@v/v1.3.11.mod",
+      "body": "// Deprecated: use charm.land/bubbletea/v2 instead.\nmodule github.com/charmbracelet/bubbletea\n\ngo 1.24.0\n\nrequire (\n\tgithub.com/charmbracelet/lipgloss v1.1.0\n\tgithub.com/charmbracelet/x/ansi v0.10.1\n\tgithub.com/charmbracelet/x/term v0.2.1\n\tgithub.com/erikgeiser/coninput v0.0.0-20211004153227-1c3628e74d0f\n\tgithub.com/mattn/go-localereader v0.0.1\n\tgithub.com/muesli/ansi v0.0.0-20230316100256-276c6243b2f6\n\tgithub.com/muesli/cancelreader v0.2.2\n\tgolang.org/x/sys v0.36.0\n)\n\nrequire (\n\tgithub.com/aymanbagabas/go-osc52/v2 v2.0.1 // indirect\n\tgithub.com/charmbracelet/colorprofile v0.2.3-0.20250311203215-f60798e515dc // indirect\n\tgithub.com/charmbracelet/x/cellbuf v0.0.13-0.20250311204145-2c3ea96c31dd // indirect\n\tgithub.com/lucasb-eyer/go-colorful v1.2.0 // indirect\n\tgithub.com/mattn/go-isatty v0.0.20 // indirect\n\tgithub.com/mattn/go-runewidth v0.0.16 // indirect\n\tgithub.com/muesli/termenv v0.16.0 // indirect\n\tgithub.com/rivo/uniseg v0.4.7 // indirect\n\tgithub.com/xo/terminfo v0.0.0-20220910002029-abceb7e1c41e // indirect\n\tgolang.org/x/text v0.3.8 // indirect\n)\n"
+    },
+    {
+      "url": "https://proxy.golang.org/charm.land/bubbletea/v2/@latest",
+      "body": "{\"Version\":\"v2.2.0\",\"Time\":\"2026-11-26T10:57:47Z\",\"Origin\":{\"VCS\":\"git\",\"URL\":\"https://github.com/charmbracelet/bubbletea\",\"Hash\":\"f510168f189558d57c36ea990c4509c7ba9778f1\",\"Ref\":\"refs/tags/v2.2.0\"}}"
+    },
+    {
+      "url": "https://proxy.golang.org/charm.land/bubbletea/v2/@v/v2.2.0.mod",
+      "body": "module charm.land/bubbletea/v2\n\nretract v2.0.0-beta1 // We add a \".\" after the \"beta\" in the version number.\n\ngo 1.26.0\n\nrequire (\n\tgithub.com/charmbracelet/colorprofile v0.4.3\n\tgithub.com/charmbracelet/ultraviolet v0.0.0-20261008173134-6b8d4baf91b4\n\tgithub.com/charmbracelet/x/ansi v0.12.0\n\tgithub.com/charmbracelet/x/exp/golden v0.0.0-20241212170349-ad4b7ae0f25f\n\tgithub.com/charmbracelet/x/term v0.2.2\n\tgithub.com/lucasb-eyer/go-colorful v1.4.1\n\tgithub.com/muesli/cancelreader v0.2.2\n\tgolang.org/x/sys v0.47.0\n)\n\nrequire (\n\tgithub.com/aymanbagabas/go-udiff v0.2.0 // indirect\n\tgithub.com/charmbracelet/x/termios v0.1.1 // indirect\n\tgithub.com/charmbracelet/x/windows v0.2.2 // indirect\n\tgithub.com/clipperhouse/displaywidth v0.11.0 // indirect\n\tgithub.com/clipperhouse/uax29/v2 v2.7.0 // indirect\n\tgithub.com/mattn/go-runewidth v0.0.30 // indirect\n\tgithub.com/rivo/uniseg v0.4.7 // indirect\n\tgithub.com/xo/terminfo v1.0.0 // indirect\n\tgolang.org/x/sync v0.22.0 // indirect\n)\n"
+    },
+    {
+      "url": "https://proxy.golang.org/github.com/exoscale/egoscale/@latest",
+      "body": "{\"Version\":\"v0.102.5\",\"Time\":\"2026-08-27T14:56:30Z\",\"Origin\":{\"VCS\":\"git\",\"URL\":\"https://github.com/exoscale/egoscale\",\"Hash\":\"6f883354bb8c8e9c929aedf5c638913f120c07c6\",\"Ref\":\"refs/tags/v0.102.5\"}}"
+    },
+    {
+      "url": "https://proxy.golang.org/github.com/exoscale/egoscale/@v/v0.102.5.mod",
+      "body": "// Deprecated: this version is no longer maintained, please use github.com/exoscale/egoscale/v3 instead\nmodule github.com/exoscale/egoscale\n\nrequire (\n\tgithub.com/deepmap/oapi-codegen v1.9.1\n\tgithub.com/gofrs/uuid v4.4.0+incompatible\n\tgithub.com/hashicorp/go-retryablehttp v0.7.7\n\tgithub.com/stretchr/testify v1.8.4\n)\n\nrequire gopkg.in/yaml.v3 v3.0.1 // indirect\n\nrequire (\n\tgithub.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc // indirect\n\tgithub.com/hashicorp/go-cleanhttp v0.5.2 // indirect\n\tgithub.com/kr/pretty v0.3.1 // indirect\n\tgithub.com/pmezard/go-difflib v1.0.1-0.20181226105442-5d4384ee4fb2 // indirect\n\tgithub.com/stretchr/objx v0.5.0 // indirect\n)\n\ngo 1.26\n\nretract (\n\tv1.19.1 // Retracts the previous version\n\tv1.19.0 // Published accidentally.\n)\n"
+    },
+    {
+      "url": "https://proxy.golang.org/github.com/exoscale/egoscale/v3/@latest",
+      "body": "{\"Version\":\"v3.1.68\",\"Time\":\"2026-12-04T16:09:05Z\",\"Origin\":{\"VCS\":\"git\",\"URL\":\"https://github.com/exoscale/egoscale\",\"Hash\":\"c7934254c3f52a5907939f447f7c56c012405633\",\"Ref\":\"refs/tags/v3.1.68\"}}"
+    },
+    {
+      "url": "https://proxy.golang.org/github.com/exoscale/egoscale/v3/@v/v3.1.68.mod",
+      "body": "module github.com/exoscale/egoscale/v3\n\ngo 1.25\n\nrequire (\n\tgithub.com/diskfs/go-diskfs v1.4.0\n\tgithub.com/go-playground/validator/v10 v10.9.0\n\tgithub.com/google/uuid v1.4.0\n\tgithub.com/hashicorp/go-retryablehttp v0.7.7\n)\n\nrequire github.com/hashicorp/go-cleanhttp v0.5.2 // indirect\n\nrequire (\n\tgithub.com/elliotwutingfeng/asciiset v0.0.0-20230602022725-51bbb787efab // indirect\n\tgithub.com/fsnotify/fsnotify v1.7.0 // indirect\n\tgithub.com/go-playground/locales v0.14.0 // indirect\n\tgithub.com/go-playground/universal-translator v0.18.0 // indirect\n\tgithub.com/hashicorp/hcl v1.0.0 // indirect\n\tgithub.com/leodido/go-urn v1.2.1 // indirect\n\tgithub.com/magiconair/properties v1.8.7 // indirect\n\tgithub.com/mitchellh/mapstructure v1.5.0 // indirect\n\tgithub.com/pelletier/go-toml/v2 v2.1.0 // indirect\n\tgithub.com/pierrec/lz4/v4 v4.1.17 // indirect\n\tgithub.com/pkg/xattr v0.4.9 // indirect\n\tgithub.com/sagikazarmark/locafero v0.4.0 // indirect\n\tgithub.com/sagikazarmark/slog-shim v0.1.0 // indirect\n\tgithub.com/sirupsen/logrus v1.9.1 // indirect\n\tgithub.com/sourcegraph/conc v0.3.0 // indirect\n\tgithub.com/spf13/afero v1.11.0 // indirect\n\tgithub.com/spf13/cast v1.6.0 // indirect\n\tgithub.com/spf13/pflag v1.0.5 // indirect\n\tgithub.com/spf13/viper v1.18.2\n\tgithub.com/stretchr/testify v1.9.0 // indirect\n\tgithub.com/subosito/gotenv v1.6.0 // indirect\n\tgithub.com/ulikunitz/xz v0.5.14 // indirect\n\tgo.uber.org/atomic v1.9.0 // indirect\n\tgo.uber.org/multierr v1.9.0 // indirect\n\tgolang.org/x/crypto v0.45.0 // indirect\n\tgolang.org/x/exp v0.0.0-20240213143201-ec583247a57a // indirect\n\tgolang.org/x/sys v0.38.0 // indirect\n\tgolang.org/x/text v0.31.0 // indirect\n\tgopkg.in/djherbis/times.v1 v1.3.0 // indirect\n\tgopkg.in/ini.v1 v1.67.0 // indirect\n\tgopkg.in/yaml.v3 v3.0.1 // indirect\n)\n"
+    }
+  ]
+}

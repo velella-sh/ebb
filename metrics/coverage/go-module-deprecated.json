@@ -1,0 +1,115 @@
+{
+  "selectionDate": "2026-12-05",
+  "observedAt": "2026-12-05",
+  "selectionSize": 3000,
+  "observedModules": 93,
+  "deprecatedModules": 4,
+  "deprecatedCovered": 3,
+  "deprecationsWithReplacement": 3,
+  "retractingModules": 9,
+  "retractionsCovered": 0,
+  "evidence": [
+    {
+      "module": "go.yaml.in/yaml/v3",
+      "kind": "retracted",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/go.yaml.in/yaml/v3/@v/v3.0.6.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "github.com/klauspost/compress",
+      "kind": "retracted",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/github.com/klauspost/compress/@v/v1.20.5.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "google.golang.org/grpc",
+      "kind": "retracted",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/google.golang.org/grpc/@v/v1.85.0.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "github.com/fsnotify/fsnotify",
+      "kind": "retracted",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/github.com/fsnotify/fsnotify/@v/v1.10.1.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "github.com/prometheus/common",
+      "kind": "retracted",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/github.com/prometheus/common/@v/v0.74.0.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "github.com/golang/protobuf",
+      "kind": "deprecated",
+      "covered": true,
+      "declaresReplacement": true,
+      "source": "https://proxy.golang.org/github.com/golang/protobuf/@v/v1.5.4.mod"
+    },
+    {
+      "module": "github.com/clipperhouse/uax29/v2",
+      "kind": "retracted",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/github.com/clipperhouse/uax29/v2/@v/v2.7.0.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "google.golang.org/api",
+      "kind": "retracted",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/google.golang.org/api/@v/v0.317.0.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "github.com/mattn/go-sqlite3",
+      "kind": "retracted",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/github.com/mattn/go-sqlite3/@v/v1.14.53.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "github.com/charmbracelet/bubbletea",
+      "kind": "deprecated",
+      "covered": false,
+      "declaresReplacement": true,
+      "source": "https://proxy.golang.org/github.com/charmbracelet/bubbletea/@v/v1.3.11.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "cloud.google.com/go/pubsub",
+      "kind": "deprecated",
+      "covered": true,
+      "declaresReplacement": true,
+      "source": "https://proxy.golang.org/cloud.google.com/go/pubsub/@v/v1.52.0.mod"
+    },
+    {
+      "module": "github.com/IBM/sarama",
+      "kind": "retracted",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/github.com/!i!b!m/sarama/@v/v1.62.0.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "go.opentelemetry.io/otel/exporters/zipkin",
+      "kind": "deprecated",
+      "covered": true,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/go.opentelemetry.io/otel/exporters/zipkin/@v/v1.48.0.mod"
+    }
+  ],
+  "skipped": []
+}
