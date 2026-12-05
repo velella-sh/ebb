@@ -7,7 +7,7 @@ import { requiredGoModules } from "../go-mod.js";
 export const GO_TOP_FILE = "tools/importers/selection/go-top.json";
 export const GO_RANK_LIMIT = 3_000;
 const SEARCH_LIMIT = 1_000;
-const SEARCH_QUERY = "language:go";
+const SEARCH_QUERY = "language:go is:public";
 
 interface GoRoot {
   repository: string;
@@ -58,7 +58,7 @@ export async function readGoSelection(path = GO_TOP_FILE): Promise<GoSelection> 
 
 interface SearchResult {
   incomplete_results: boolean;
-  items: { full_name: string; default_branch: string }[];
+  items: { full_name: string; default_branch: string; private: boolean }[];
 }
 
 export async function refreshGoSelection(
@@ -84,7 +84,11 @@ export async function refreshGoSelection(
     const pageData = (await response.json()) as SearchResult;
     if (pageData.incomplete_results || pageData.items.length !== 100)
       throw new Error(`Incomplete GitHub search page ${page}.`);
-    for (const { full_name, default_branch } of pageData.items) search.set(full_name, default_branch);
+    for (const candidate of pageData.items) {
+      if (candidate.private !== false)
+        throw new Error(`Go repository search page ${page} included a non-public result.`);
+      search.set(candidate.full_name, candidate.default_branch);
+    }
   }
   if (search.size !== SEARCH_LIMIT) throw new Error(`GitHub returned only ${search.size} unique Go repositories.`);
 
