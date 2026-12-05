@@ -11,7 +11,8 @@ export const NPM_NAME = /^(?:@[A-Za-z0-9~-][A-Za-z0-9._~-]*\/)?[A-Za-z0-9~-][A-Z
 
 const MAX_MESSAGE = 280;
 
-export const registryUrl = (name: string) => `${REGISTRY}/${encodePackageName(name)}/latest`;
+export const packageMetadataUrl = (name: string) => `${REGISTRY}/${encodePackageName(name)}`;
+export const registryUrl = (name: string) => `${packageMetadataUrl(name)}/latest`;
 
 /**
  * Percent-encode a package name for a URL path. `encodeURIComponent` handles backslashes and other
@@ -32,7 +33,7 @@ export function ruleSlug(name: string): string {
     .replace(/[-.]{2,}/g, "-");
 }
 
-function purlFor(name: string): string {
+export function purlFor(name: string): string {
   if (name.startsWith("@")) {
     const slash = name.indexOf("/");
     return formatPurl({ type: "npm", namespace: name.slice(0, slash), name: name.slice(slash + 1) });
@@ -86,7 +87,7 @@ export const npmDeprecatedImporter: Importer = {
         notDeprecated.push(name);
         continue;
       }
-      const metadataUrl = registryUrl(name).replace(/\/latest$/, "");
+      const metadataUrl = packageMetadataUrl(name);
       const metadata = await fetchJson<{ versions?: Record<string, LatestManifest> }>(context, metadataUrl);
       const versions = Object.entries(metadata.versions ?? {})
         .filter(

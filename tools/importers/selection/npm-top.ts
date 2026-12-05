@@ -1,0 +1,252 @@
+import { createHash } from "node:crypto";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import { setTimeout as delay } from "node:timers/promises";
+import { pathToFileURL } from "node:url";
+import { parseArgs } from "node:util";
+import { isIsoDate, type RegistryV2 } from "../../../src/registry.js";
+import { readPublic } from "../../coverage/top-flags.js";
+import { NPM_NAME, registryUrl } from "../npm.js";
+import { replacementMention } from "../npm-replacement.js";
+
+export const NPM_SELECTION = "tools/importers/selection/npm-top.json";
+export const NPM_LIMIT = 5000;
+const SEEDS = [
+  ["curran/npm-top-packages-dataset", "npm-top-10000.csv"],
+  ["ConorsCode/open-dependency-risk", "data/packages.json"],
+] as const;
+
+export interface RankedPackage {
+  name: string;
+  rank: number;
+  weeklyDownloads: number;
+}
+
+export interface NpmSelection {
+  seedLists: { url: string; sha256: string }[];
+  seedNames: number;
+  namesChecked: number;
+  downloadNames: number;
+  requestedAt: string;
+  window: { start: string; end: string };
+  packages: RankedPackage[];
+}
+
+interface Latest {
+  name?: unknown;
+  version?: unknown;
+  deprecated?: unknown;
+  dependencies?: Record<string, unknown>;
+}
+
+const sortNames = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
+
+function normalizeNames(names: readonly string[]): string[] {
+  return [...new Set(names.filter((name) => NPM_NAME.test(name)).map((name) => name.toLowerCase()))].sort(sortNames);
+}
+
+export function selectionNames(seeds: readonly string[], manifests: readonly Latest[]): string[] {
+  return normalizeNames([...seeds, ...manifests.flatMap(({ dependencies }) => Object.keys(dependencies ?? {}))]);
+}
+
+export function parseSeed(body: string, csv: boolean): string[] {
+  if (csv) {
+    // The pinned dataset strips newlines from text cells. Its first column holds the npm name.
+    const [header, ...lines] = body.replace(/^\uFEFF/u, "").split(/\r?\n/u);
+    if (!header || !/^"?name"?,/u.test(header)) throw new Error("Missing npm seed CSV name column.");
+    return normalizeNames(lines.map((line) => (line.split(",", 1)[0] ?? "").replace(/^"|"$/gu, "")));
+  }
+  const rows = JSON.parse(body) as { ecosystem?: unknown; name?: unknown }[];
+  if (!Array.isArray(rows)) throw new Error("Missing npm seed JSON rows.");
+  return normalizeNames(
+    rows.flatMap(({ ecosystem, name }) => (ecosystem === "npm" && typeof name === "string" ? [name] : [])),
+  );
+}
+
+export function downloadBatches(names: readonly string[]): string[][] {
+  const unscoped = names.filter((name) => !name.startsWith("@"));
+  const batches: string[][] = [];
+  for (let index = 0; index < unscoped.length; index += 100) batches.push(unscoped.slice(index, index + 100));
+  return [...batches, ...names.filter((name) => name.startsWith("@")).map((name) => [name])];
+}
+
+interface Download {
+  package?: unknown;
+  downloads?: unknown;
+  start?: unknown;
+  end?: unknown;
+}
+
+export function rankDownloads(batches: readonly { names: string[]; body: string }[], limit = NPM_LIMIT) {
+  const counts = new Map<string, number>();
+  let window: NpmSelection["window"] | undefined;
+  for (const { names, body } of batches) {
+    const response = JSON.parse(body) as Record<string, Download | null>;
+    const rows = names.length === 1 && "package" in response ? { [names[0]!]: response as Download } : response;
+    for (const [name, row] of Object.entries(rows)) {
+      if (row === null) continue;
+      if (
+        !row ||
+        typeof row.package !== "string" ||
+        row.package.toLowerCase() !== name.toLowerCase() ||
+        !names.includes(name.toLowerCase()) ||
+        typeof row.downloads !== "number" ||
+        !Number.isSafeInteger(row.downloads) ||
+        row.downloads < 0 ||
+        typeof row.start !== "string" ||
+        typeof row.end !== "string" ||
+        !isIsoDate(row.start) ||
+        !isIsoDate(row.end) ||
+        row.start > row.end
+      )
+        throw new Error(`Invalid npm download entry for ${name}.`);
+      if (window && (window.start !== row.start || window.end !== row.end))
+        throw new Error("The npm download window changed during the scan.");
+      window ??= { start: row.start, end: row.end };
+      const key = name.toLowerCase();
+      if (counts.has(key)) throw new Error(`Repeated download entry for ${key}.`);
+      counts.set(key, row.downloads);
+    }
+  }
+  if (!window || counts.size < limit)
+    throw new Error(`Only ${counts.size} packages had download figures; need ${limit}.`);
+  const packages = [...counts]
+    .sort(([a, first], [b, second]) => second - first || sortNames(a, b))
+    .slice(0, limit)
+    .map(([name, weeklyDownloads], index) => ({ name, rank: index + 1, weeklyDownloads }));
+  return { window, downloadNames: counts.size, packages };
+}
+
+export function validateSelection(selection: NpmSelection): void {
+  if (
+    !isIsoDate(selection.requestedAt) ||
+    !isIsoDate(selection.window.start) ||
+    !isIsoDate(selection.window.end) ||
+    selection.window.start > selection.window.end ||
+    selection.seedLists.length === 0 ||
+    selection.seedLists.some(
+      ({ url, sha256 }) => !/^https:\/\/raw\.githubusercontent\.com\//u.test(url) || !/^[\da-f]{64}$/u.test(sha256),
+    ) ||
+    !Number.isSafeInteger(selection.namesChecked) ||
+    !Number.isSafeInteger(selection.downloadNames) ||
+    !Number.isSafeInteger(selection.seedNames) ||
+    selection.seedNames < 1 ||
+    selection.seedNames > selection.namesChecked ||
+    selection.downloadNames < selection.packages.length ||
+    selection.downloadNames > selection.namesChecked
+  )
+    throw new Error("Invalid npm selection provenance.");
+  const { packages } = selection;
+  if (packages.length !== NPM_LIMIT || new Set(packages.map(({ name }) => name)).size !== packages.length)
+    throw new Error(`Expected exactly ${NPM_LIMIT} distinct npm packages.`);
+  for (const [index, entry] of packages.entries()) {
+    const previous = packages[index - 1];
+    if (
+      entry.rank !== index + 1 ||
+      !NPM_NAME.test(entry.name) ||
+      entry.name !== entry.name.toLowerCase() ||
+      !Number.isSafeInteger(entry.weeklyDownloads) ||
+      entry.weeklyDownloads < 0 ||
+      (previous &&
+        (previous.weeklyDownloads < entry.weeklyDownloads ||
+          (previous.weeklyDownloads === entry.weeklyDownloads && sortNames(previous.name, entry.name) >= 0)))
+    )
+      throw new Error(`Invalid npm selection row ${index + 1}.`);
+  }
+}
+
+// Eight new requests per second, with retry/backoff owned by readPublic.
+async function mapPublic<T, R>(items: readonly T[], read: (item: T) => Promise<R>): Promise<R[]> {
+  const results: R[] = [];
+  for (let index = 0; index < items.length; index += 4) {
+    const [batch] = await Promise.all([Promise.all(items.slice(index, index + 4).map(read)), delay(500)]);
+    results.push(...batch);
+  }
+  return results;
+}
+
+async function seedSnapshot(read: typeof readPublic, repo: string, file: string) {
+  const api = `https://api.github.com/repos/${repo}/commits?path=${file}&per_page=1`;
+  const [{ sha } = {}] = JSON.parse((await read(api)).body) as { sha?: string }[];
+  if (!sha || !/^[\da-f]{40}$/u.test(sha)) throw new Error(`Invalid seed revision at ${api}.`);
+  const url = `https://raw.githubusercontent.com/${repo}/${sha}/${file}`;
+  const { body } = await read(url);
+  return {
+    url,
+    sha256: createHash("sha256").update(body).digest("hex"),
+    names: parseSeed(body, file.endsWith(".csv")),
+  };
+}
+
+async function latestManifest(read: typeof readPublic, name: string): Promise<Latest> {
+  const url = registryUrl(name);
+  const response = await read(url, undefined, true);
+  if (response.status === 404) return {};
+  const latest = JSON.parse(response.body) as Latest;
+  if (typeof latest.name !== "string" || latest.name.toLowerCase() !== name || typeof latest.version !== "string")
+    throw new Error(`Unexpected latest manifest at ${url}.`);
+  return latest;
+}
+
+async function main(args: string[]): Promise<void> {
+  const { values } = parseArgs({
+    args,
+    options: { out: { type: "string" }, cache: { type: "string" } },
+  });
+  const requestedAt = new Date().toISOString().slice(0, 10);
+  const cacheDirectory = values.cache === undefined ? undefined : join(values.cache, requestedAt);
+  if (cacheDirectory) await mkdir(cacheDirectory, { recursive: true });
+  const read: typeof readPublic = async (url, accept, allowMissing) => {
+    if (!cacheDirectory) return readPublic(url, accept, allowMissing);
+    const file = join(cacheDirectory, createHash("sha256").update(url).digest("hex"));
+    const cached = await readFile(file, "utf8").catch((error: NodeJS.ErrnoException) => {
+      if (error.code !== "ENOENT") throw error;
+      return undefined;
+    });
+    if (cached !== undefined) return { body: cached, status: 200, fetchedAt: requestedAt };
+    const response = await readPublic(url, accept, allowMissing);
+    if (response.status === 200) await writeFile(file, response.body);
+    return response;
+  };
+  const lists = await Promise.all(SEEDS.map(([repo, file]) => seedSnapshot(read, repo, file)));
+  const seeds = normalizeNames(lists.flatMap(({ names }) => names));
+  const latest = await mapPublic(seeds, (name) => latestManifest(read, name));
+  const names = selectionNames(seeds, latest);
+  const batches = await mapPublic(downloadBatches(names), async (group) => {
+    const path = group.map((name) => encodeURIComponent(name).replace(/%40/gu, "@").replace(/%2F/gu, "/")).join(",");
+    const response = await read(`https://api.npmjs.org/downloads/point/last-week/${path}`, undefined, true);
+    return { names: group, body: response.status === 404 ? "{}" : response.body };
+  });
+  const result = rankDownloads(batches);
+  const byName = new Map(seeds.map((name, index) => [name, latest[index]!]));
+  const unseen = result.packages.filter(({ name }) => !byName.has(name));
+  const additional = await mapPublic(unseen, ({ name }) => latestManifest(read, name));
+  for (const [index, { name }] of unseen.entries()) byName.set(name, additional[index]!);
+  const flags = result.packages.filter(({ name }) => {
+    const message = byName.get(name)?.deprecated;
+    return typeof message === "string" && message.trim() !== "";
+  });
+  const existing = JSON.parse(await readFile("registry/npm.json", "utf8")) as RegistryV2;
+  const rules = new Set(
+    existing.rules.filter(({ event }) => event === "deprecated").map((rule) => rule["x-npm"]?.package),
+  );
+  const selection = {
+    seedLists: lists.map(({ url, sha256 }) => ({ url, sha256 })),
+    seedNames: seeds.length,
+    namesChecked: names.length,
+    requestedAt,
+    ...result,
+  };
+  validateSelection(selection);
+  await writeFile(values.out ?? NPM_SELECTION, JSON.stringify(selection, null, 2) + "\n");
+  console.log(
+    `Read ${names.length} candidate names; ${result.downloadNames} had download figures. ${flags.length} deprecated at latest; ${flags.filter(({ name }) => rules.has(name)).length} with existing npm rule; ${flags.filter(({ name }) => replacementMention(String(byName.get(name)?.deprecated), name)).length} messages name a candidate package.`,
+  );
+}
+
+if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
+  main(process.argv.slice(2)).catch((error: unknown) => {
+    console.error(error instanceof Error ? error.message : String(error));
+    process.exitCode = 1;
+  });
+}

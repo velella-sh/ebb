@@ -230,3 +230,20 @@ consolidating data. The Terraform registry currently repeats four EKS, five GKE,
 Its ranges and dates agree with the corresponding Kubernetes rules. The two legacy PURLs
 `pkg:generic/google-kubernetes-engine` and `pkg:generic/azure-kubernetes-service` will need aliases verified
 against the vendored package before the duplicate rules are removed.
+## Rehearse a ranked npm deprecation import
+
+The selection tool takes package names from the public sampling catalogs and expands only their latest manifest dependencies. It ranks the resulting sample by npm's official weekly download counts. The selection identifies both pinned input revisions, their SHA-256 digests, the request date and the shared download window. It does not claim to rank every package on npm.
+
+The larger catalog comes from npm search candidates. The second catalog covers popular names missed by the first. Neither catalog supplies lifecycle facts. The abbreviated npm registry packuments supply the publisher messages and their exact version flags. Source reads stay capped at eight new requests per second, honor Retry-After, and fail without writing a selection if a full set of observations cannot be gathered. The optional cache lets the selection command continue from same-day successful reads.
+
+```sh
+npm run build --silent
+node dist/tools/importers/selection/npm-top.js --cache /tmp/ebb-npm-selection
+node dist/tools/importers/npm-versions.js --mode latest --out /tmp/ebb-npm-latest.json
+node dist/tools/importers/npm-versions.js --mode versions --out /tmp/ebb-npm-versions.json
+node dist/tools/coverage/npm-deprecated.js --latest /tmp/ebb-npm-latest.json --versions /tmp/ebb-npm-versions.json
+```
+
+The version importer groups adjacent majors only when all their observed stable releases are flagged. It leaves out incomplete majors and gaps. If a latest flag leaves older releases unflagged, the package draft retains only the correctly flagged versions. Publisher text stays in the draft. The importer attaches a structured replacement only after checking that target's latest registry manifest.
+
+Both rehearsal modes write drafts with pending reviewer provenance. Archive evidence and review belong to the maintainer acceptance step. The regular weekly importer continues to use its existing hand-reviewed candidate list until the ranked inventory and evidence requirements are complete.
