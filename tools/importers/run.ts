@@ -272,6 +272,14 @@ export async function main(argv: string[]): Promise<number> {
     importer = await rankedGoImporter(goSelectionPath);
   }
 
+  const terraformSnapshots = values.get("--terraform-snapshots");
+  if (terraformSnapshots) {
+    if (id !== "terraform-3") throw new ImporterError("--terraform-snapshots is only supported by terraform-3.");
+    const { readProviderSnapshots } = await import("./terraform-schema.js");
+    const { terraformSchemaImporter } = await import("./terraform-3.js");
+    importer = terraformSchemaImporter(await readProviderSnapshots(terraformSnapshots));
+  }
+
   const nugetSelectionPath = values.get("--nuget-selection");
   if (nugetSelectionPath) {
     if (id !== "dotnet-2") throw new ImporterError("--nuget-selection is only supported by dotnet-2.");
@@ -288,13 +296,6 @@ export async function main(argv: string[]): Promise<number> {
         ],
       );
     }
-  }
-  const terraformSnapshots = values.get("--terraform-snapshots");
-  if (terraformSnapshots) {
-    if (id !== "terraform-3") throw new ImporterError("--terraform-snapshots is only supported by terraform-3.");
-    const { readProviderSnapshots } = await import("./terraform-schema.js");
-    const { terraformSchemaImporter } = await import("./terraform-3.js");
-    importer = terraformSchemaImporter(await readProviderSnapshots(terraformSnapshots));
   }
   const drafts = await execute(importer, {
     ...(values.has("--pypi-cache") ? { pypiCache: values.get("--pypi-cache")! } : {}),
