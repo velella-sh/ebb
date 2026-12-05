@@ -36,7 +36,7 @@ jobs:
     if: ${{ !inputs.coverage-only }}
     name: draft (${{ matrix.importer }})
     runs-on: ubuntu-latest
-    timeout-minutes: ${{ startsWith(matrix.importer, 'pypi-') && 55 || 20 }}
+    timeout-minutes: ${{ startsWith(matrix.importer, 'pypi-') && vars.EBB_PYPI_RANKED == 'true' && 55 || 20 }}
     permissions:
       contents: read
     strategy:
@@ -78,12 +78,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: ./.github/actions/setup
+      - uses: $/.github/actions/setup
         with:
           cache: npm
       - run: npm run build --silent
       - name: Reuse the compact PyPI status cache
-        if: startsWith(matrix.importer, 'pypi-')
+        if: startsWith(matrix.importer, 'pypi-') && vars.EBB_PYPI_RANKED == 'true'
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .cache/pypi-status
@@ -92,9 +92,12 @@ jobs:
       - name: Draft rules from the source
         env:
           IMPORTER: ${{ matrix.importer }}
+          PYPI_RANKED: ${{ vars.EBB_PYPI_RANKED }}
         run: |
           args=("$IMPORTER" --out drafts.json)
-          if [[ "$IMPORTER" == pypi-* ]]; then args+=(--pypi-cache .cache/pypi-status); fi
+          if [[ "$IMPORTER" == pypi-* && "$PYPI_RANKED" == true ]]; then
+            args+=(--pypi-selection tools/importers/selection/pypi-top.json --pypi-cache .cache/pypi-status)
+          fi
           node dist/tools/importers/run.js "${args[@]}"
       - name: Compare with the registry
         id: diff
@@ -118,13 +121,18 @@ jobs:
           ECOSYSTEM: ${{ matrix.ecosystem }}
         run: node dist/tools/importers/pr-body.js drafts.json "registry/$ECOSYSTEM.json" --out body.md
       - name: Keep every draft for the source comparison
+        if: >-
+          !startsWith(matrix.importer, 'pypi-')
+          || (matrix.importer == 'pypi-status' && vars.EBB_PYPI_RANKED != 'true')
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: all-drafts-${{ matrix.importer }}
           path: drafts.json
           if-no-files-found: error
       - name: Keep the drafts
-        if: steps.diff.outputs.changed == 'true'
+        if: >-
+          steps.diff.outputs.changed == 'true'
+          && (matrix.importer != 'pypi-inactive' || vars.EBB_PYPI_RANKED == 'true')
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: drafts-${{ matrix.importer }}
@@ -186,13 +194,22 @@ jobs:
         with:
           name: drafts-${{ matrix.importer }}
       - name: Open or update the pull request
-        if: steps.fetch.outcome == 'success'
+        if: >-
+          steps.fetch.outcome == 'success'
+          && (!startsWith(matrix.importer, 'pypi-')
+          || github.ref == format('refs/heads/{0}', github.event.repository.default_branch))
         env:
           GH_TOKEN: ${{ github.token }}
           IMPORTER: ${{ matrix.importer }}
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          PYPI_RANKED: ${{ vars.EBB_PYPI_RANKED }}
         run: |
           branch="importers/${IMPORTER}"
+          pr_args=()
+          if [[ "$IMPORTER" == pypi-* && "$PYPI_RANKED" == true ]]; then
+            branch="$branch-ranked"
+            pr_args+=(--draft)
+          fi
           mkdir -p importer-drafts
           cp drafts.json "importer-drafts/${IMPORTER}.json"
           git config user.name "github-actions[bot]"
@@ -204,12 +221,19 @@ jobs:
             exit 0
           fi
           git commit -m "chore: draft lifecycle rules from ${IMPORTER}"
-          git push --force origin "$branch"
+          if [[ ${#pr_args[@]} -gt 0 ]]; then
+            ref="refs/heads/$branch"
+            remote_head="$(git ls-remote --refs origin "$ref")"
+            expected="${remote_head%%$'	'*}"
+            git push --force-with-lease="$ref:$expected" origin "HEAD:$ref"
+          else
+            git push --force origin "$branch"
+          fi
           title="chore: review lifecycle drafts from ${IMPORTER}"
           if gh pr view "$branch" --json number >/dev/null 2>&1; then
             gh pr edit "$branch" --title "$title" --body-file body.md
           else
-            gh pr create --head "$branch" --base "$DEFAULT_BRANCH" --title "$title" --body-file body.md
+            gh pr create "${pr_args[@]}" --head "$branch" --base "$DEFAULT_BRANCH" --title "$title" --body-file body.md
           fi
 
   candidates:
@@ -265,14 +289,16 @@ jobs:
         continue-on-error: true
         with:
           name: drafts-${{ matrix.importer }}
-      - uses: ./.github/actions/setup
+      - uses: $/.github/actions/setup
         if: steps.fetch.outcome == 'success'
         with:
           cache: npm
       - if: steps.fetch.outcome == 'success'
         run: npm run build --silent
       - name: Open good first issues for unreviewed candidates
-        if: steps.fetch.outcome == 'success'
+        if: >-
+          steps.fetch.outcome == 'success'
+          && (matrix.importer != 'pypi-status' || vars.EBB_PYPI_RANKED != 'true')
         env:
           GH_TOKEN: ${{ github.token }}
         run: node dist/tools/importers/candidate-issues.js drafts.json --max-open 10
@@ -294,7 +320,7 @@ jobs:
         with:
           pattern: all-drafts-*
           path: all-drafts
-      - uses: ./.github/actions/setup
+      - uses: $/.github/actions/setup
         with:
           cache: npm
       - run: npm run build --silent
@@ -320,7 +346,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: ./.github/actions/setup
+      - uses: $/.github/actions/setup
         with:
           cache: npm
       - run: npm run build --silent
@@ -406,7 +432,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: ./.github/actions/setup
+      - uses: $/.github/actions/setup
         with:
           cache: npm
       - run: npm run build --silent
@@ -453,7 +479,7 @@ jobs:
         with:
           fetch-depth: 0
         # zizmor: ignore[artipacked] -- it pushes the inventory branch with the checkout token
-      - uses: ./.github/actions/setup
+      - uses: $/.github/actions/setup
         with:
           cache: npm
       - run: npm run build --silent
@@ -548,7 +574,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: ./.github/actions/setup
+      - uses: $/.github/actions/setup
         with:
           cache: npm
       - run: npm run build --silent

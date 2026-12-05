@@ -3,6 +3,7 @@
 //   node dist/tools/importers/run.js --list
 //   node dist/tools/importers/run.js <importer-id> [--out drafts.json] [--now YYYY-MM-DD]
 //                                    [--record responses.json | --replay responses.json]
+// PyPI importers also accept --pypi-selection FILE and --pypi-cache DIRECTORY.
 //
 // This is maintainer tooling and scheduled CI. Scans never use importers or the network.
 
@@ -250,7 +251,7 @@ export async function main(argv: string[]): Promise<number> {
       `Unknown importer "${id}". Known: ${importers.map((candidate) => candidate.id).join(", ") || "none"}.`,
     );
 
-  if ((id === "pypi-status" || id === "pypi-inactive") && (values.has("--pypi-selection") || !values.has("--replay"))) {
+  if ((id === "pypi-status" || id === "pypi-inactive") && values.has("--pypi-selection")) {
     const [{ readPypiSelection }, { PYPI_CANDIDATES }, { pypiStatus }, { pypiInactive }] = await Promise.all([
       import("./selection/pypi-top.js"),
       import("./pypi-candidates.js"),
