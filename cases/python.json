@@ -623,6 +623,61 @@
       "purl": "pkg:pypi/urllib3",
       "version": "2.8.0",
       "rules": []
+    },
+    {
+      "purl": "pkg:pypi/datacommons",
+      "version": "1.4.4",
+      "rules": ["python.package.datacommons.deprecated"]
+    },
+    {
+      "purl": "pkg:pypi/imagej",
+      "version": "0.3.2",
+      "rules": ["python.package.imagej.deprecated"]
+    },
+    {
+      "purl": "pkg:pypi/api-shield",
+      "version": "0.8.3",
+      "rules": ["python.package.api-shield.deprecated"]
+    },
+    {
+      "purl": "pkg:pypi/pep8",
+      "version": "1.7.1",
+      "rules": ["python.package.pep8.deprecated"]
+    },
+    {
+      "purl": "pkg:pypi/apisec-code-bolt",
+      "version": "0.1.12",
+      "rules": ["python.package.apisec-code-bolt.deprecated"]
+    },
+    {
+      "purl": "pkg:pypi/headroom-cli",
+      "version": "0.1.4",
+      "rules": ["python.package.headroom-cli.eol"]
+    },
+    {
+      "purl": "pkg:pypi/agentops-toolkit",
+      "version": "0.3.1",
+      "rules": ["python.package.agentops-toolkit.eol"]
+    },
+    {
+      "purl": "pkg:pypi/pycodestyle",
+      "version": "2.14.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:pypi/datacommons-client",
+      "version": "2.0.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:pypi/pyimagej",
+      "version": "1.8.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:pypi/agentops-accelerator",
+      "version": "0.3.1",
+      "rules": []
     }
   ]
 }

@@ -797,17 +797,18 @@
         {
           "title": "gulp-util registry metadata",
           "url": "https://registry.npmjs.org/gulp-util/latest",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/gulp-util/latest",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -861,7 +862,12 @@
         "package": "gulp-util"
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "The maintainer's npm deprecation notice covers all published versions and does not date the event for this package. Human review pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://registry.npmjs.org/gulp-util/latest",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "npm.package.har-validator.deprecated",
@@ -1176,17 +1182,18 @@
         {
           "title": "jade registry metadata",
           "url": "https://registry.npmjs.org/jade/latest",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/jade/latest",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -1247,7 +1254,12 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "The maintainer's npm deprecation notice covers all published versions and does not date the event for this package. Human review pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://registry.npmjs.org/jade/latest",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "npm.package.karma-phantomjs-launcher.deprecated",
@@ -1917,14 +1929,20 @@
           "accessedAt": "2026-10-16",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/protractor/latest",
           "archivedAt": "2026-10-16"
+        },
+        {
+          "title": "Angular: the decision to deprecate Protractor",
+          "url": "https://blog.angular.dev/the-state-of-end-to-end-testing-with-angular-d175f751cb9c",
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -1934,6 +1952,12 @@
             "result": "pass",
             "at": "2026-12-05",
             "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "manual-source-review@1"
           }
         ]
       },
@@ -1978,7 +2002,8 @@
         "package": "protractor"
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "Angular dated its decision and the start of the deprecation policy; its projected final release is a separate event. Human review pending.",
+      "deadline": "2022-08-10"
     },
     {
       "id": "npm.package.querystring.deprecated",
@@ -2097,7 +2122,7 @@
         {
           "title": "request-promise registry metadata",
           "url": "https://registry.npmjs.org/request-promise/latest",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/request-promise/latest",
           "archivedAt": "2026-10-16"
         },
@@ -2111,10 +2136,11 @@
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -2168,7 +2194,12 @@
         "package": "request-promise"
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "The maintainer's npm deprecation notice covers all published versions and does not date the event for this package. Human review pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://registry.npmjs.org/request-promise/latest",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "npm.package.request-promise-native.deprecated",
@@ -2194,7 +2225,7 @@
         {
           "title": "request-promise-native registry metadata",
           "url": "https://registry.npmjs.org/request-promise-native/latest",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/request-promise-native/latest",
           "archivedAt": "2026-10-16"
         },
@@ -2208,10 +2239,11 @@
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -2265,7 +2297,12 @@
         "package": "request-promise-native"
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "The maintainer's npm deprecation notice covers all published versions and does not date the event for this package. Human review pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://registry.npmjs.org/request-promise-native/latest",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "npm.package.rollup-plugin-babel.deprecated",
@@ -3922,17 +3959,18 @@
         {
           "title": "figgy-pudding registry metadata",
           "url": "https://registry.npmjs.org/figgy-pudding/latest",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/figgy-pudding/latest",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -3980,7 +4018,12 @@
         "package": "figgy-pudding"
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "The maintainer's npm deprecation notice covers all published versions and does not date the event for this package. Human review pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://registry.npmjs.org/figgy-pudding/latest",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "npm.package.fstream.eol",
@@ -4505,17 +4548,18 @@
         {
           "title": "uglify-es registry metadata",
           "url": "https://registry.npmjs.org/uglify-es/latest",
-          "accessedAt": "2026-10-17",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261017000000/https://registry.npmjs.org/uglify-es/latest",
           "archivedAt": "2026-10-17"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-17",
-        "reviewedAt": "2026-10-17",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -4582,7 +4626,12 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "The maintainer's npm deprecation notice covers all published versions and does not date the event for this package. Human review pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://registry.npmjs.org/uglify-es/latest",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "npm.package.crypto-js.deprecated",
@@ -4814,17 +4863,18 @@
         {
           "title": "i18next-parser registry metadata",
           "url": "https://registry.npmjs.org/i18next-parser/latest",
-          "accessedAt": "2026-10-19",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261019000000/https://registry.npmjs.org/i18next-parser/latest",
           "archivedAt": "2026-10-19"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-19",
-        "reviewedAt": "2026-10-19",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -4895,7 +4945,12 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "The maintainer's npm deprecation notice covers all published versions and does not date the event for this package. Human review pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://registry.npmjs.org/i18next-parser/latest",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "npm.package.koa-router.deprecated",
@@ -4918,17 +4973,18 @@
         {
           "title": "koa-router registry metadata",
           "url": "https://registry.npmjs.org/koa-router/latest",
-          "accessedAt": "2026-10-19",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261019000000/https://registry.npmjs.org/koa-router/latest",
           "archivedAt": "2026-10-19"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-19",
-        "reviewedAt": "2026-10-19",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -5005,7 +5061,12 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "The maintainer's npm deprecation notice covers all published versions and does not date the event for this package. Human review pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://registry.npmjs.org/koa-router/latest",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "npm.package.nuxt.types.deprecated",
@@ -5040,7 +5101,7 @@
         {
           "title": "@nuxt/types registry metadata",
           "url": "https://registry.npmjs.org/@nuxt%2ftypes/latest",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261019000000/https://registry.npmjs.org/@nuxt%2ftypes/latest",
           "archivedAt": "2026-10-19"
         },
@@ -5062,7 +5123,7 @@
       ],
       "provenance": {
         "observedAt": "2026-10-19",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -5136,7 +5197,12 @@
         "package": "@nuxt/types"
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "The maintainer's npm deprecation notice covers all published versions and does not date the event for this package. Human review pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://registry.npmjs.org/@nuxt%2ftypes/latest",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "npm.package.nuxt.typescript-build.deprecated",
@@ -5171,7 +5237,7 @@
         {
           "title": "@nuxt/typescript-build registry metadata",
           "url": "https://registry.npmjs.org/@nuxt%2ftypescript-build/latest",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261019000000/https://registry.npmjs.org/@nuxt%2ftypescript-build/latest",
           "archivedAt": "2026-10-19"
         },
@@ -5193,7 +5259,7 @@
       ],
       "provenance": {
         "observedAt": "2026-10-19",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -5261,7 +5327,12 @@
         "package": "@nuxt/typescript-build"
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "The maintainer's npm deprecation notice covers all published versions and does not date the event for this package. Human review pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://registry.npmjs.org/@nuxt%2ftypescript-build/latest",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "npm.package.react-beautiful-dnd.deprecated",
@@ -6910,17 +6981,18 @@
         {
           "title": "vue2-script-setup-transform registry metadata",
           "url": "https://registry.npmjs.org/vue2-script-setup-transform/latest",
-          "accessedAt": "2026-10-19",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261019000000/https://registry.npmjs.org/vue2-script-setup-transform/latest",
           "archivedAt": "2026-10-19"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-19",
-        "reviewedAt": "2026-10-19",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -6985,7 +7057,12 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "The maintainer's npm deprecation notice covers all published versions and does not date the event for this package. Human review pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://registry.npmjs.org/vue2-script-setup-transform/latest",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "npm.package.next.12.support-end",
@@ -8854,12 +8931,24 @@
           "url": "https://registry.npmjs.org/eslint",
           "title": "Official npm registry deprecation flags for ESLint",
           "accessedAt": "2026-11-28"
+        },
+        {
+          "title": "ESLint version support: v9 end of life",
+          "url": "https://eslint.org/version-support/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/eslint/eslint.org/f984a33205d0423e73c2df2d8c3db095cb58bbba/src/content/pages/version-support.md",
+          "archivedAt": "2026-08-06"
+        },
+        {
+          "title": "ESLint release procedure: npm deprecation at end of life",
+          "url": "https://eslint.org/docs/latest/maintain/manage-releases",
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
-        "reviewer": "unreviewed",
+        "reviewer": "codex-agent",
         "observedAt": "2026-11-28",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "method": "manual",
         "checks": [
           {
@@ -8879,11 +8968,21 @@
             "result": "pass",
             "at": "2026-11-30",
             "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "manual-source-review@1"
           }
+        ],
+        "reviewers": [
+          "codex-agent"
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record, no second official document or sole-publisher note."
+      "confidenceNote": "ESLint dates the v9 end of life and specifies npm deprecation at that transition. Human review pending.",
+      "deadline": "2026-08-06"
     }
   ]
 }

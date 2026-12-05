@@ -239,3 +239,38 @@ test("returns exact product support dates and archived undated npm notices", () 
   assert.equal(check("pkg:npm/npmlog", "7.0.1").status, "end-of-life");
   assert.equal(check("pkg:npm/express", "4.21.0").status, "ok");
 });
+
+test("uses publisher-dated package and tool events and per-release Java cutoffs", () => {
+  const dated = [
+    ["pkg:npm/protractor", "npm.package.protractor.deprecated", "2022-08-10"],
+    ["pkg:npm/eslint", "npm.package.eslint-9.deprecated", "2026-08-06"],
+    ["pkg:pypi/agentops-toolkit", "python.package.agentops-toolkit.eol", "2026-05-29"],
+    [
+      "pkg:golang/go.opentelemetry.io/otel/exporters/zipkin",
+      "go.module.go.opentelemetry.io.otel.exporters.zipkin.deprecated",
+      "2026-02-02",
+    ],
+    ["pkg:generic/dockerfile", "container.dockerfile.legacy-env-format", "2020-12-08"],
+    ["pkg:maven/mysql/mysql-connector-java", "java.maven.mysql.mysql-connector-java.relocated", "2022-10-11"],
+  ] as const;
+  for (const [purl, id, date] of dated) {
+    assert.equal(rulesFor(purl).find(({ id: candidate }) => candidate === id)?.deadline, date, id);
+  }
+  const javaCases = [
+    ["9.0.0", "2018-03-20"],
+    ["10.0.0", "2018-09-25"],
+  ] as const;
+  for (const [version, date] of javaCases) {
+    const checked = check("pkg:generic/java", version);
+    assert.equal(checked.matches.find(({ ruleId }) => ruleId === "java.jdk.end-of-support-9-10")?.date, date);
+  }
+  const notices = [
+    ["pkg:npm/gulp-util", "https://registry.npmjs.org/gulp-util/latest"],
+    ["pkg:pub/analysis_server_client", "https://pub.dev/api/packages/analysis_server_client"],
+  ] as const;
+  for (const [purl, source] of notices) {
+    const rule = rulesFor(purl).find((candidate) => candidate.noDeadline?.source === source);
+    assert.equal(rule?.deadline, undefined, purl);
+    assert.equal(rule?.noDeadline?.reason, "vendor-gives-no-date", purl);
+  }
+});

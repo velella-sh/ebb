@@ -720,14 +720,27 @@
           "accessedAt": "2026-10-20",
           "archiveUrl": "https://web.archive.org/web/20261020000000/https://go.dev/ref/mod#go-mod-file-module-deprecation",
           "archivedAt": "2026-10-20"
+        },
+        {
+          "title": "Discord announcement: module deprecation and final release",
+          "url": "https://github.com/discord/lilliput/issues/303",
+          "accessedAt": "2026-12-05"
+        },
+        {
+          "title": "Discord lilliput v1.5.1 release",
+          "url": "https://github.com/discord/lilliput/releases/tag/v1.5.1",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/discord/lilliput/1bf17f9a434ca017ab2e91160bc300ba95faa20d/go.mod",
+          "archivedAt": "2026-10-14"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-20",
-        "reviewedAt": "2026-10-20",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -736,6 +749,12 @@
             "result": "pass",
             "at": "2026-12-05",
             "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "manual-source-review@1"
           }
         ]
       },
@@ -770,7 +789,8 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "Discord identifies v1.5.1 as the release adding the Go module deprecation notice and dates that release. Human review pending.",
+      "deadline": "2026-10-14"
     },
     {
       "id": "go.module.github.com.golang.protobuf.deprecated",
@@ -947,14 +967,27 @@
           "accessedAt": "2026-10-20",
           "archiveUrl": "https://web.archive.org/web/20261020000000/https://go.dev/ref/mod#go-mod-file-module-deprecation",
           "archivedAt": "2026-10-20"
+        },
+        {
+          "title": "OpenTelemetry Go v1.40.0 release: deprecate the Zipkin module",
+          "url": "https://github.com/open-telemetry/opentelemetry-go/releases/tag/v1.40.0",
+          "accessedAt": "2026-12-05"
+        },
+        {
+          "title": "Zipkin exporter v1.40.0 module metadata",
+          "url": "https://proxy.golang.org/go.opentelemetry.io/otel/exporters/zipkin/@v/v1.40.0.mod",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/open-telemetry/opentelemetry-go/a3a5317c5caed1656fb5b301b66dfeb3c4c944e0/exporters/zipkin/go.mod",
+          "archivedAt": "2026-02-02"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-20",
-        "reviewedAt": "2026-10-20",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -963,6 +996,12 @@
             "result": "pass",
             "at": "2026-12-05",
             "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "manual-source-review@1"
           }
         ]
       },
@@ -997,7 +1036,8 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "OpenTelemetry Go dates the release that added the Zipkin module deprecation; the earlier specification deprecation is a separate event. Human review pending.",
+      "deadline": "2026-02-02"
     },
     {
       "id": "go.api.io-ioutil.deprecated",

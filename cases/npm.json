@@ -539,6 +539,81 @@
       "purl": "pkg:npm/tslint",
       "version": "5.20.1",
       "rules": []
+    },
+    {
+      "purl": "pkg:npm/gulp-util",
+      "version": "3.0.8",
+      "rules": ["npm.package.gulp-util.deprecated"]
+    },
+    {
+      "purl": "pkg:npm/jade",
+      "version": "1.11.0",
+      "rules": ["npm.package.jade.deprecated"]
+    },
+    {
+      "purl": "pkg:npm/request-promise",
+      "version": "4.2.6",
+      "rules": ["npm.package.request-promise.deprecated"]
+    },
+    {
+      "purl": "pkg:npm/request-promise-native",
+      "version": "1.0.9",
+      "rules": ["npm.package.request-promise-native.deprecated"]
+    },
+    {
+      "purl": "pkg:npm/figgy-pudding",
+      "version": "3.5.2",
+      "rules": ["npm.package.figgy-pudding.eol"]
+    },
+    {
+      "purl": "pkg:npm/uglify-es",
+      "version": "3.3.9",
+      "rules": ["npm.package.uglify-es.deprecated"]
+    },
+    {
+      "purl": "pkg:npm/i18next-parser",
+      "version": "9.4.0",
+      "rules": ["npm.package.i18next-parser.deprecated"]
+    },
+    {
+      "purl": "pkg:npm/koa-router",
+      "version": "14.0.0",
+      "rules": ["npm.package.koa-router.deprecated"]
+    },
+    {
+      "purl": "pkg:npm/%40nuxt/types",
+      "version": "2.18.1",
+      "rules": ["npm.package.nuxt.types.deprecated"]
+    },
+    {
+      "purl": "pkg:npm/%40nuxt/typescript-build",
+      "version": "3.0.2",
+      "rules": ["npm.package.nuxt.typescript-build.deprecated"]
+    },
+    {
+      "purl": "pkg:npm/vue2-script-setup-transform",
+      "version": "0.3.5",
+      "rules": ["npm.package.vue2-script-setup-transform.deprecated"]
+    },
+    {
+      "purl": "pkg:npm/protractor",
+      "version": "7.0.0",
+      "rules": ["npm.package.protractor.deprecated"]
+    },
+    {
+      "purl": "pkg:npm/pug",
+      "version": "3.0.3",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/uglify-js",
+      "version": "3.13.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/i18next-cli",
+      "version": "1.0.0",
+      "rules": []
     }
   ]
 }

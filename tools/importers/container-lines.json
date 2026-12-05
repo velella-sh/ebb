@@ -90,13 +90,7 @@
     "registry": "java",
     "purl": "pkg:generic/java",
     "precision": "major",
-    "ruleIds": [
-      "java.jdk.end-of-support-12-16",
-      "java.jdk.end-of-support-18-20",
-      "java.jdk.end-of-support-22-24",
-      "java.jdk.end-of-support-26",
-      "java.jdk.scheduled-end-of-support-27"
-    ],
+    "ruleIds": ["java.jdk.scheduled-end-of-support-27"],
     "sourceUrls": ["https://adoptium.net/support/"],
     "note": "Match numeric JDK majors only against rules citing Adoptium. Java 8 update-form tags and month-only support dates need separate evidence. Never use Oracle Premier Support dates for Temurin."
   }

@@ -4,7 +4,7 @@ import { resolve } from "node:path";
 import { test } from "node:test";
 
 import type { RegistryV2 } from "../../src/registry.js";
-import { diffDrafts } from "../../tools/importers/diff.js";
+import { diffDrafts, loadAcknowledged } from "../../tools/importers/diff.js";
 import { GO_MODULE_CANDIDATES, goModUrl, goModuleDeprecationImporter, latestUrl } from "../../tools/importers/go-2.js";
 import { execute, runImporter } from "../../tools/importers/run.js";
 import type { ImporterContext } from "../../tools/importers/types.js";
@@ -28,9 +28,13 @@ test("recorded drafts match the reviewed rules and never mutate the Go registry"
   const registry = JSON.parse(await readFile(resolve("registry/go.json"), "utf8")) as RegistryV2;
   const before = JSON.stringify(registry);
   const drafts = await execute(goModuleDeprecationImporter, { replay: recording });
-  const diff = diffDrafts(drafts, registry);
+  const diff = diffDrafts(drafts, registry, await loadAcknowledged());
   assert.equal(diff.added.length, 0);
-  assert.equal(diff.unchanged.length, GO_MODULE_CANDIDATES.length);
+  assert.equal(diff.unchanged.length + diff.acknowledged.length, GO_MODULE_CANDIDATES.length);
+  assert.deepEqual(diff.acknowledged, [
+    "go.module.github.com.discord.lilliput.deprecated",
+    "go.module.go.opentelemetry.io.otel.exporters.zipkin.deprecated",
+  ]);
   assert.deepEqual([diff.changed, diff.removed, diff.duplicates], [[], [], []]);
   assert.equal(JSON.stringify(registry), before);
 });

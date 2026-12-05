@@ -50,6 +50,14 @@
     "github-actions-runtime:github-actions.stale.node20": "98aa4b3e2fc2370e",
     "github-actions-runtime:github-actions.upload-artifact.node20": "e6e3967a7ca5c7a1",
     "go-2:go.module.cloud.google.com.go.pubsub.deprecated": "6200705bd75faf18",
+    "go-2:go.module.github.com.discord.lilliput.deprecated": "c9ad7b24a305894b",
+    "go-2:go.module.go.opentelemetry.io.otel.exporters.zipkin.deprecated": "ac0ca5d6c59a8954",
+    "java-1:java.jdk.end-of-support-12-16": "136edf098fc1bb6f",
+    "java-1:java.jdk.end-of-support-18-20": "2b448d2c0ab74ac9",
+    "java-1:java.jdk.end-of-support-22-24": "8bfc125936089fd3",
+    "java-1:java.jdk.end-of-support-26": "2dfbc9768674ef18",
+    "java-1:java.jdk.end-of-support-9-10": "87f0c383fa9d9e24",
+    "java-2:java.maven.mysql.mysql-connector-java.relocated": "31e7b8045350d961",
     "npm-deprecated:npm.package.babel-eslint.deprecated": "3ca5dd195e91ff28",
     "npm-deprecated:npm.package.babel-preset-es2015.deprecated": "a9061224f4705cf0",
     "npm-deprecated:npm.package.boom.deprecated": "470ded775834b4a3",
@@ -361,6 +369,14 @@
     "terraform-1:terraform.cli.end-of-support-1.13": "Existing 1.10 to 1.15 rules keep their reviewed sources and wording; the draft drops the endoflife.date source, moves severity to medium and bumps the replacement to 1.16. Reviewed 2026-11-10.",
     "terraform-1:terraform.cli.end-of-support-1.14": "Existing 1.10 to 1.15 rules keep their reviewed sources and wording; the draft drops the endoflife.date source, moves severity to medium and bumps the replacement to 1.16. Reviewed 2026-11-10.",
     "terraform-1:terraform.cli.end-of-support-1.15": "Existing 1.10 to 1.15 rules keep their reviewed sources and wording; the draft drops the endoflife.date source, moves severity to medium and bumps the replacement to 1.16. Reviewed 2026-11-10.",
-    "rust-1:rust.toolchain.end-of-support-1.99-and-older": "The registry covers Rust 1.99 separately and preserves the earlier support deadline for Rust 1.98 and older."
+    "rust-1:rust.toolchain.end-of-support-1.99-and-older": "The registry covers Rust 1.99 separately and preserves the earlier support deadline for Rust 1.98 and older.",
+    "java-1:java.jdk.end-of-support-12-16": "Keep the Oracle Premier Support policy and the dated OpenJDK GA milestones for each feature line.",
+    "java-1:java.jdk.end-of-support-18-20": "Keep the Oracle Premier Support policy and the dated OpenJDK GA milestones for each feature line.",
+    "java-1:java.jdk.end-of-support-22-24": "Keep the Oracle Premier Support policy and the dated OpenJDK GA milestones for each feature line.",
+    "java-1:java.jdk.end-of-support-26": "Keep the Oracle Premier Support policy and the dated OpenJDK GA milestones for each feature line.",
+    "java-1:java.jdk.end-of-support-9-10": "Keep the Oracle Premier Support policy and the dated OpenJDK GA milestones for each feature line.",
+    "java-2:java.maven.mysql.mysql-connector-java.relocated": "Keep Oracle's 8.0.31 release notes and the first relocated POM as the relocation date evidence.",
+    "go-2:go.module.github.com.discord.lilliput.deprecated": "Keep Discord's deprecation announcement and the publisher release that introduced the deprecation marker.",
+    "go-2:go.module.go.opentelemetry.io.otel.exporters.zipkin.deprecated": "Keep the OpenTelemetry Go release notes and the first module version with the deprecation marker."
   }
 }

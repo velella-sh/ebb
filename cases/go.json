@@ -63,6 +63,21 @@
       "version": "1.27.0",
       "rules": ["go.api.io-ioutil.deprecated", "go.godebug.asynctimerchan.removed"],
       "scope": "source"
+    },
+    {
+      "purl": "pkg:golang/github.com/discord/lilliput",
+      "version": "1.5.1",
+      "rules": ["go.module.github.com.discord.lilliput.deprecated"]
+    },
+    {
+      "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/zipkin",
+      "version": "1.40.0",
+      "rules": ["go.module.go.opentelemetry.io.otel.exporters.zipkin.deprecated"]
+    },
+    {
+      "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace",
+      "version": "1.40.0",
+      "rules": []
     }
   ]
 }

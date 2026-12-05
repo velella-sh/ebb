@@ -37,6 +37,7 @@ test("the tarball runs the CLI, MCP self-test, and all checkAll cases offline", 
         execFileSync(process.execPath, ["--import", "./deny-network.mjs", ...args], {
           cwd: app,
           encoding: "utf8",
+          maxBuffer: 8 * 1024 * 1024,
           env,
         });
       const check = JSON.parse(node(bin, "check", "pkg:npm/request@2.88.2", "--fail-on", "never", "--json"));

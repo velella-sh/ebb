@@ -248,6 +248,16 @@
       "purl": "pkg:generic/terraform",
       "version": "0.12.14",
       "rules": ["terraform.syntax.interpolation-only"]
+    },
+    {
+      "purl": "pkg:generic/terraform",
+      "version": "0.14.11",
+      "rules": ["terraform.syntax.interpolation-only"]
+    },
+    {
+      "purl": "pkg:generic/terraform",
+      "version": "0.15.0",
+      "rules": ["terraform.function.list-map", "terraform.syntax.interpolation-only"]
     }
   ]
 }

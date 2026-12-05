@@ -1,4 +1,4 @@
-Recent deadlines within 90d (as of 2026-04-01, since 2026-01-01): 23 events
+Recent deadlines within 90d (as of 2026-04-01, since 2026-01-01): 24 events
 
 - 2026-04-01 (0d ago) [high] pkg:docker/library/alpine
     Rule: container.alpine.eol-3.20-and-older (end-of-life) - Alpine Linux image release lines 3.20 and older are end-of-life
@@ -60,6 +60,8 @@ Recent deadlines within 90d (as of 2026-04-01, since 2026-01-01): 23 events
 - 2026-02-10 (50d ago) [high] pkg:generic/golang
     Rule: go.runtime.end-of-support-1.24 (end-of-support) - Go 1.24 is no longer supported
     Replacement: Go 1.26 or later
+- 2026-02-02 (58d ago) [medium] pkg:golang/go.opentelemetry.io/otel/exporters/zipkin
+    Rule: go.module.go.opentelemetry.io.otel.exporters.zipkin.deprecated (deprecated) - go.opentelemetry.io/otel/exporters/zipkin is deprecated
 - 2026-02-01 (59d ago) [high] pkg:generic/google-cloud-sql-postgresql
     Rule: database.google-cloud-sql-postgresql.extended-support-13 (end-of-support) - Cloud SQL for PostgreSQL 13 is in extended support
     Replacement: PostgreSQL 14 or later
