@@ -48,7 +48,7 @@ jobs:
           mkdir "$mizzen_source"
           curl -fsSL "https://codeload.github.com/velella-sh/mizzen/tar.gz/$MIZZEN_COMMIT" -o "$RUNNER_TEMP/mizzen-source.tar.gz"
           tar -xzf "$RUNNER_TEMP/mizzen-source.tar.gz" --strip-components=1 -C "$mizzen_source"
-          npm ci --no-audit --no-fund --prefix "$mizzen_source"
+          (cd "$mizzen_source" && npm ci --no-audit --no-fund)
           mizzen_pack=$(cd "$mizzen_source" && npm pack --silent --pack-destination "$RUNNER_TEMP")
           echo "EBB_SITE_TOOLS=$RUNNER_TEMP/site-tools/node_modules" >> "$GITHUB_ENV"
           mkdir "$RUNNER_TEMP/site-tools"
