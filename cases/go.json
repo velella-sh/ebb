@@ -63,6 +63,11 @@
       "version": "1.27.0",
       "rules": ["go.api.io-ioutil.deprecated", "go.godebug.asynctimerchan.removed"],
       "scope": "source"
+    },
+    {
+      "purl": "pkg:generic/golang",
+      "version": "1.19.13",
+      "rules": ["go.runtime.end-of-support-1.20-and-older"]
     }
   ]
 }

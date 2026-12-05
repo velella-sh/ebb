@@ -55,7 +55,11 @@ describe("release lines from VERS ranges", () => {
     const node = supportedVersions("node", { asOf: "2026-11-15" });
     assert.equal(node.purl, "pkg:generic/nodejs");
     const nodeIds = node.lines.map((line) => line.id);
-    assert.deepEqual(nodeIds, ["18.x", "19.x", "20.x", "21.x", "22.x", "23.x", "24.x", "25.x", "26.x"]);
+    assert.deepEqual(nodeIds.slice(0, 3), ["0.8", "0.10", "0.12"]);
+    assert.deepEqual(
+      nodeIds.slice(3),
+      Array.from({ length: 23 }, (_, offset) => `${offset + 4}.x`),
+    );
     const node20 = node.lines.find((line) => line.id === "20.x");
     assert.equal(node20?.status, "ended");
     assert.equal(node20?.endDate, "2026-04-30");

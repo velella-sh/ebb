@@ -180,7 +180,143 @@
         },
         {
           "ruleId": "container.host-alpine.eol-3.20-and-older",
-          "line": "v3.20"
+          "line": "v2.1",
+          "releaseLine": "2.1"
+        },
+        {
+          "ruleId": "container.host-alpine.eol-3.20-and-older",
+          "line": "v2.2",
+          "releaseLine": "2.2"
+        },
+        {
+          "ruleId": "container.host-alpine.eol-3.20-and-older",
+          "line": "v2.3",
+          "releaseLine": "2.3"
+        },
+        {
+          "ruleId": "container.host-alpine.eol-3.20-and-older",
+          "line": "v2.4",
+          "releaseLine": "2.4"
+        },
+        {
+          "ruleId": "container.host-alpine.eol-3.20-and-older",
+          "line": "v2.5",
+          "releaseLine": "2.5"
+        },
+        {
+          "ruleId": "container.host-alpine.eol-3.20-and-older",
+          "line": "v2.6",
+          "releaseLine": "2.6"
+        },
+        {
+          "ruleId": "container.host-alpine.eol-3.20-and-older",
+          "line": "v2.7",
+          "releaseLine": "2.7"
+        },
+        {
+          "ruleId": "container.host-alpine.eol-3.20-and-older",
+          "line": "v3.0",
+          "releaseLine": "3.0"
+        },
+        {
+          "ruleId": "container.host-alpine.eol-3.20-and-older",
+          "line": "v3.1",
+          "releaseLine": "3.1"
+        },
+        {
+          "ruleId": "container.host-alpine.eol-3.20-and-older",
+          "line": "v3.2",
+          "releaseLine": "3.2"
+        },
+        {
+          "ruleId": "container.host-alpine.eol-3.20-and-older",
+          "line": "v3.3",
+          "releaseLine": "3.3"
+        },
+        {
+          "ruleId": "container.host-alpine.eol-3.20-and-older",
+          "line": "v3.4",
+          "releaseLine": "3.4"
+        },
+        {
+          "ruleId": "container.host-alpine.eol-3.20-and-older",
+          "line": "v3.5",
+          "releaseLine": "3.5"
+        },
+        {
+          "ruleId": "container.host-alpine.eol-3.20-and-older",
+          "line": "v3.6",
+          "releaseLine": "3.6"
+        },
+        {
+          "ruleId": "container.host-alpine.eol-3.20-and-older",
+          "line": "v3.7",
+          "releaseLine": "3.7"
+        },
+        {
+          "ruleId": "container.host-alpine.eol-3.20-and-older",
+          "line": "v3.8",
+          "releaseLine": "3.8"
+        },
+        {
+          "ruleId": "container.host-alpine.eol-3.20-and-older",
+          "line": "v3.9",
+          "releaseLine": "3.9"
+        },
+        {
+          "ruleId": "container.host-alpine.eol-3.20-and-older",
+          "line": "v3.10",
+          "releaseLine": "3.10"
+        },
+        {
+          "ruleId": "container.host-alpine.eol-3.20-and-older",
+          "line": "v3.11",
+          "releaseLine": "3.11"
+        },
+        {
+          "ruleId": "container.host-alpine.eol-3.20-and-older",
+          "line": "v3.12",
+          "releaseLine": "3.12"
+        },
+        {
+          "ruleId": "container.host-alpine.eol-3.20-and-older",
+          "line": "v3.13",
+          "releaseLine": "3.13"
+        },
+        {
+          "ruleId": "container.host-alpine.eol-3.20-and-older",
+          "line": "v3.14",
+          "releaseLine": "3.14"
+        },
+        {
+          "ruleId": "container.host-alpine.eol-3.20-and-older",
+          "line": "v3.15",
+          "releaseLine": "3.15"
+        },
+        {
+          "ruleId": "container.host-alpine.eol-3.20-and-older",
+          "line": "v3.16",
+          "releaseLine": "3.16"
+        },
+        {
+          "ruleId": "container.host-alpine.eol-3.20-and-older",
+          "line": "v3.17",
+          "releaseLine": "3.17"
+        },
+        {
+          "ruleId": "container.host-alpine.eol-3.20-and-older",
+          "line": "v3.18",
+          "releaseLine": "3.18"
+        },
+        {
+          "ruleId": "container.host-alpine.eol-3.20-and-older",
+          "line": "v3.19",
+          "releaseLine": "3.19"
+        },
+        {
+          "ruleId": "container.host-alpine.eol-3.20-and-older",
+          "line": "v3.20",
+          "releaseLine": "3.20"
         }
       ]
     }
@@ -1336,7 +1472,7 @@
   "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/": [
     {
       "kind": "text-near",
-      "pattern": "Retired ([A-Za-z]+ \\d{1,2}, \\d{4}) \u2022 \\d+ minute read {line}",
+      "pattern": "Retired ([A-Za-z]+ \\d{1,2}, \\d{4}) • \\d+ minute read {line}",
       "targets": [
         {
           "ruleId": "github-actions.add-to-project.node20",
@@ -1633,7 +1769,83 @@
         },
         {
           "ruleId": "go.runtime.end-of-support-1.20-and-older",
-          "line": "go1.22.0"
+          "line": "go1.7",
+          "releaseLine": "1.5"
+        },
+        {
+          "ruleId": "go.runtime.end-of-support-1.20-and-older",
+          "line": "go1.8",
+          "releaseLine": "1.6"
+        },
+        {
+          "ruleId": "go.runtime.end-of-support-1.20-and-older",
+          "line": "go1.9",
+          "releaseLine": "1.7"
+        },
+        {
+          "ruleId": "go.runtime.end-of-support-1.20-and-older",
+          "line": "go1.10",
+          "releaseLine": "1.8"
+        },
+        {
+          "ruleId": "go.runtime.end-of-support-1.20-and-older",
+          "line": "go1.11",
+          "releaseLine": "1.9"
+        },
+        {
+          "ruleId": "go.runtime.end-of-support-1.20-and-older",
+          "line": "go1.12",
+          "releaseLine": "1.10"
+        },
+        {
+          "ruleId": "go.runtime.end-of-support-1.20-and-older",
+          "line": "go1.13",
+          "releaseLine": "1.11"
+        },
+        {
+          "ruleId": "go.runtime.end-of-support-1.20-and-older",
+          "line": "go1.14",
+          "releaseLine": "1.12"
+        },
+        {
+          "ruleId": "go.runtime.end-of-support-1.20-and-older",
+          "line": "go1.15",
+          "releaseLine": "1.13"
+        },
+        {
+          "ruleId": "go.runtime.end-of-support-1.20-and-older",
+          "line": "go1.16",
+          "releaseLine": "1.14"
+        },
+        {
+          "ruleId": "go.runtime.end-of-support-1.20-and-older",
+          "line": "go1.17",
+          "releaseLine": "1.15"
+        },
+        {
+          "ruleId": "go.runtime.end-of-support-1.20-and-older",
+          "line": "go1.18",
+          "releaseLine": "1.16"
+        },
+        {
+          "ruleId": "go.runtime.end-of-support-1.20-and-older",
+          "line": "go1.19",
+          "releaseLine": "1.17"
+        },
+        {
+          "ruleId": "go.runtime.end-of-support-1.20-and-older",
+          "line": "go1.20",
+          "releaseLine": "1.18"
+        },
+        {
+          "ruleId": "go.runtime.end-of-support-1.20-and-older",
+          "line": "go1.21.0",
+          "releaseLine": "1.19"
+        },
+        {
+          "ruleId": "go.runtime.end-of-support-1.20-and-older",
+          "line": "go1.22.0",
+          "releaseLine": "1.20"
         }
       ],
       "requiredText": "Each major Go release is supported until there are two newer major releases."
@@ -1658,7 +1870,7 @@
   "https://helm.sh/blog/helm-2-becomes-unsupported/": [
     {
       "kind": "text-near",
-      "pattern": "{line} ([A-Za-z]+ \\d{1,2}, \\d{4}) \u00b7 \\d+ min read",
+      "pattern": "{line} ([A-Za-z]+ \\d{1,2}, \\d{4}) · \\d+ min read",
       "targets": [
         {
           "ruleId": "infrastructure.helm.eol-2",
@@ -1940,6 +2152,141 @@
         {
           "ruleId": "kubernetes.release.end-of-life-1.29",
           "line": "1.29"
+        },
+        {
+          "ruleId": "kubernetes.release.1.28-and-older",
+          "line": "1.2",
+          "releaseLine": "1.2"
+        },
+        {
+          "ruleId": "kubernetes.release.1.28-and-older",
+          "line": "1.3",
+          "releaseLine": "1.3"
+        },
+        {
+          "ruleId": "kubernetes.release.1.28-and-older",
+          "line": "1.4",
+          "releaseLine": "1.4"
+        },
+        {
+          "ruleId": "kubernetes.release.1.28-and-older",
+          "line": "1.5",
+          "releaseLine": "1.5"
+        },
+        {
+          "ruleId": "kubernetes.release.1.28-and-older",
+          "line": "1.6",
+          "releaseLine": "1.6"
+        },
+        {
+          "ruleId": "kubernetes.release.1.28-and-older",
+          "line": "1.7",
+          "releaseLine": "1.7"
+        },
+        {
+          "ruleId": "kubernetes.release.1.28-and-older",
+          "line": "1.8",
+          "releaseLine": "1.8"
+        },
+        {
+          "ruleId": "kubernetes.release.1.28-and-older",
+          "line": "1.9",
+          "releaseLine": "1.9"
+        },
+        {
+          "ruleId": "kubernetes.release.1.28-and-older",
+          "line": "1.10",
+          "releaseLine": "1.10"
+        },
+        {
+          "ruleId": "kubernetes.release.1.28-and-older",
+          "line": "1.11",
+          "releaseLine": "1.11"
+        },
+        {
+          "ruleId": "kubernetes.release.1.28-and-older",
+          "line": "1.12",
+          "releaseLine": "1.12"
+        },
+        {
+          "ruleId": "kubernetes.release.1.28-and-older",
+          "line": "1.13",
+          "releaseLine": "1.13"
+        },
+        {
+          "ruleId": "kubernetes.release.1.28-and-older",
+          "line": "1.14",
+          "releaseLine": "1.14"
+        },
+        {
+          "ruleId": "kubernetes.release.1.28-and-older",
+          "line": "1.15",
+          "releaseLine": "1.15"
+        },
+        {
+          "ruleId": "kubernetes.release.1.28-and-older",
+          "line": "1.16",
+          "releaseLine": "1.16"
+        },
+        {
+          "ruleId": "kubernetes.release.1.28-and-older",
+          "line": "1.17",
+          "releaseLine": "1.17"
+        },
+        {
+          "ruleId": "kubernetes.release.1.28-and-older",
+          "line": "1.18",
+          "releaseLine": "1.18"
+        },
+        {
+          "ruleId": "kubernetes.release.1.28-and-older",
+          "line": "1.19",
+          "releaseLine": "1.19"
+        },
+        {
+          "ruleId": "kubernetes.release.1.28-and-older",
+          "line": "1.20",
+          "releaseLine": "1.20"
+        },
+        {
+          "ruleId": "kubernetes.release.1.28-and-older",
+          "line": "1.21",
+          "releaseLine": "1.21"
+        },
+        {
+          "ruleId": "kubernetes.release.1.28-and-older",
+          "line": "1.22",
+          "releaseLine": "1.22"
+        },
+        {
+          "ruleId": "kubernetes.release.1.28-and-older",
+          "line": "1.23",
+          "releaseLine": "1.23"
+        },
+        {
+          "ruleId": "kubernetes.release.1.28-and-older",
+          "line": "1.24",
+          "releaseLine": "1.24"
+        },
+        {
+          "ruleId": "kubernetes.release.1.28-and-older",
+          "line": "1.25",
+          "releaseLine": "1.25"
+        },
+        {
+          "ruleId": "kubernetes.release.1.28-and-older",
+          "line": "1.26",
+          "releaseLine": "1.26"
+        },
+        {
+          "ruleId": "kubernetes.release.1.28-and-older",
+          "line": "1.27",
+          "releaseLine": "1.27"
+        },
+        {
+          "ruleId": "kubernetes.release.1.28-and-older",
+          "line": "1.28",
+          "releaseLine": "1.28"
         }
       ]
     },
@@ -2264,6 +2611,91 @@
         {
           "ruleId": "nodejs.runtime.eol-22",
           "line": "v22"
+        },
+        {
+          "ruleId": "nodejs.runtime.legacy",
+          "line": "v0.8",
+          "releaseLine": "0.8"
+        },
+        {
+          "ruleId": "nodejs.runtime.legacy",
+          "line": "v0.10",
+          "releaseLine": "0.10"
+        },
+        {
+          "ruleId": "nodejs.runtime.legacy",
+          "line": "v0.12",
+          "releaseLine": "0.12"
+        },
+        {
+          "ruleId": "nodejs.runtime.legacy",
+          "line": "v4",
+          "releaseLine": "4"
+        },
+        {
+          "ruleId": "nodejs.runtime.legacy",
+          "line": "v5",
+          "releaseLine": "5"
+        },
+        {
+          "ruleId": "nodejs.runtime.legacy",
+          "line": "v6",
+          "releaseLine": "6"
+        },
+        {
+          "ruleId": "nodejs.runtime.legacy",
+          "line": "v7",
+          "releaseLine": "7"
+        },
+        {
+          "ruleId": "nodejs.runtime.legacy",
+          "line": "v8",
+          "releaseLine": "8"
+        },
+        {
+          "ruleId": "nodejs.runtime.legacy",
+          "line": "v9",
+          "releaseLine": "9"
+        },
+        {
+          "ruleId": "nodejs.runtime.legacy",
+          "line": "v10",
+          "releaseLine": "10"
+        },
+        {
+          "ruleId": "nodejs.runtime.legacy",
+          "line": "v11",
+          "releaseLine": "11"
+        },
+        {
+          "ruleId": "nodejs.runtime.legacy",
+          "line": "v12",
+          "releaseLine": "12"
+        },
+        {
+          "ruleId": "nodejs.runtime.legacy",
+          "line": "v13",
+          "releaseLine": "13"
+        },
+        {
+          "ruleId": "nodejs.runtime.legacy",
+          "line": "v14",
+          "releaseLine": "14"
+        },
+        {
+          "ruleId": "nodejs.runtime.legacy",
+          "line": "v15",
+          "releaseLine": "15"
+        },
+        {
+          "ruleId": "nodejs.runtime.legacy",
+          "line": "v16",
+          "releaseLine": "16"
+        },
+        {
+          "ruleId": "nodejs.runtime.legacy",
+          "line": "v17",
+          "releaseLine": "17"
         }
       ]
     }
@@ -2345,11 +2777,63 @@
       "targets": [
         {
           "ruleId": "container.debian.eol-11-and-older",
-          "line": "11"
+          "line": "6",
+          "releaseLine": "6"
+        },
+        {
+          "ruleId": "container.debian.eol-11-and-older",
+          "line": "7",
+          "releaseLine": "7"
+        },
+        {
+          "ruleId": "container.debian.eol-11-and-older",
+          "line": "8",
+          "releaseLine": "8"
+        },
+        {
+          "ruleId": "container.debian.eol-11-and-older",
+          "line": "9",
+          "releaseLine": "9"
+        },
+        {
+          "ruleId": "container.debian.eol-11-and-older",
+          "line": "10",
+          "releaseLine": "10"
+        },
+        {
+          "ruleId": "container.debian.eol-11-and-older",
+          "line": "11",
+          "releaseLine": "11"
         },
         {
           "ruleId": "container.host-debian.eol-11-and-older",
-          "line": "11"
+          "line": "6",
+          "releaseLine": "6"
+        },
+        {
+          "ruleId": "container.host-debian.eol-11-and-older",
+          "line": "7",
+          "releaseLine": "7"
+        },
+        {
+          "ruleId": "container.host-debian.eol-11-and-older",
+          "line": "8",
+          "releaseLine": "8"
+        },
+        {
+          "ruleId": "container.host-debian.eol-11-and-older",
+          "line": "9",
+          "releaseLine": "9"
+        },
+        {
+          "ruleId": "container.host-debian.eol-11-and-older",
+          "line": "10",
+          "releaseLine": "10"
+        },
+        {
+          "ruleId": "container.host-debian.eol-11-and-older",
+          "line": "11",
+          "releaseLine": "11"
         }
       ]
     },
@@ -2590,10 +3074,6 @@
       "dateHeader": "Final Release",
       "targets": [
         {
-          "ruleId": "container.postgres.eol-13-and-older",
-          "line": "13"
-        },
-        {
           "ruleId": "container.postgres.eol-14-and-older",
           "line": "14"
         },
@@ -2620,6 +3100,126 @@
         {
           "ruleId": "database.postgresql.end-of-life-15",
           "line": "15"
+        },
+        {
+          "ruleId": "container.postgres.eol-13-and-older",
+          "line": "6.3",
+          "releaseLine": "6.3"
+        },
+        {
+          "ruleId": "container.postgres.eol-13-and-older",
+          "line": "6.4",
+          "releaseLine": "6.4"
+        },
+        {
+          "ruleId": "container.postgres.eol-13-and-older",
+          "line": "6.5",
+          "releaseLine": "6.5"
+        },
+        {
+          "ruleId": "container.postgres.eol-13-and-older",
+          "line": "7.0",
+          "releaseLine": "7.0"
+        },
+        {
+          "ruleId": "container.postgres.eol-13-and-older",
+          "line": "7.1",
+          "releaseLine": "7.1"
+        },
+        {
+          "ruleId": "container.postgres.eol-13-and-older",
+          "line": "7.2",
+          "releaseLine": "7.2"
+        },
+        {
+          "ruleId": "container.postgres.eol-13-and-older",
+          "line": "7.3",
+          "releaseLine": "7.3"
+        },
+        {
+          "ruleId": "container.postgres.eol-13-and-older",
+          "line": "7.4",
+          "releaseLine": "7.4"
+        },
+        {
+          "ruleId": "container.postgres.eol-13-and-older",
+          "line": "8.0",
+          "releaseLine": "8.0"
+        },
+        {
+          "ruleId": "container.postgres.eol-13-and-older",
+          "line": "8.1",
+          "releaseLine": "8.1"
+        },
+        {
+          "ruleId": "container.postgres.eol-13-and-older",
+          "line": "8.2",
+          "releaseLine": "8.2"
+        },
+        {
+          "ruleId": "container.postgres.eol-13-and-older",
+          "line": "8.3",
+          "releaseLine": "8.3"
+        },
+        {
+          "ruleId": "container.postgres.eol-13-and-older",
+          "line": "8.4",
+          "releaseLine": "8.4"
+        },
+        {
+          "ruleId": "container.postgres.eol-13-and-older",
+          "line": "9.0",
+          "releaseLine": "9.0"
+        },
+        {
+          "ruleId": "container.postgres.eol-13-and-older",
+          "line": "9.1",
+          "releaseLine": "9.1"
+        },
+        {
+          "ruleId": "container.postgres.eol-13-and-older",
+          "line": "9.2",
+          "releaseLine": "9.2"
+        },
+        {
+          "ruleId": "container.postgres.eol-13-and-older",
+          "line": "9.3",
+          "releaseLine": "9.3"
+        },
+        {
+          "ruleId": "container.postgres.eol-13-and-older",
+          "line": "9.4",
+          "releaseLine": "9.4"
+        },
+        {
+          "ruleId": "container.postgres.eol-13-and-older",
+          "line": "9.5",
+          "releaseLine": "9.5"
+        },
+        {
+          "ruleId": "container.postgres.eol-13-and-older",
+          "line": "9.6",
+          "releaseLine": "9.6"
+        },
+        {
+          "ruleId": "container.postgres.eol-13-and-older",
+          "line": "10",
+          "releaseLine": "10"
+        },
+        {
+          "ruleId": "container.postgres.eol-13-and-older",
+          "line": "11",
+          "releaseLine": "11"
+        },
+        {
+          "ruleId": "container.postgres.eol-13-and-older",
+          "line": "12",
+          "releaseLine": "12"
+        },
+        {
+          "ruleId": "container.postgres.eol-13-and-older",
+          "line": "13",
+          "releaseLine": "13"
         }
       ]
     }
@@ -2672,6 +3272,61 @@
         {
           "ruleId": "ruby.runtime.eol-2.1",
           "line": "Ruby 2.1"
+        },
+        {
+          "ruleId": "container.ruby.eol-3.2-and-older",
+          "line": "Ruby 2.0.0",
+          "releaseLine": "2.0"
+        },
+        {
+          "ruleId": "container.ruby.eol-3.2-and-older",
+          "line": "Ruby 2.1",
+          "releaseLine": "2.1"
+        },
+        {
+          "ruleId": "container.ruby.eol-3.2-and-older",
+          "line": "Ruby 2.2",
+          "releaseLine": "2.2"
+        },
+        {
+          "ruleId": "container.ruby.eol-3.2-and-older",
+          "line": "Ruby 2.3",
+          "releaseLine": "2.3"
+        },
+        {
+          "ruleId": "container.ruby.eol-3.2-and-older",
+          "line": "Ruby 2.4",
+          "releaseLine": "2.4"
+        },
+        {
+          "ruleId": "container.ruby.eol-3.2-and-older",
+          "line": "Ruby 2.5",
+          "releaseLine": "2.5"
+        },
+        {
+          "ruleId": "container.ruby.eol-3.2-and-older",
+          "line": "Ruby 2.6",
+          "releaseLine": "2.6"
+        },
+        {
+          "ruleId": "container.ruby.eol-3.2-and-older",
+          "line": "Ruby 2.7",
+          "releaseLine": "2.7"
+        },
+        {
+          "ruleId": "container.ruby.eol-3.2-and-older",
+          "line": "Ruby 3.0",
+          "releaseLine": "3.0"
+        },
+        {
+          "ruleId": "container.ruby.eol-3.2-and-older",
+          "line": "Ruby 3.1",
+          "releaseLine": "3.1"
+        },
+        {
+          "ruleId": "container.ruby.eol-3.2-and-older",
+          "line": "Ruby 3.2",
+          "releaseLine": "3.2"
         }
       ]
     },
@@ -2694,6 +3349,130 @@
         {
           "ruleId": "container.ruby.eol-3.3-and-older",
           "line": "Ruby 3.3"
+        }
+      ]
+    }
+  ],
+  "https://web.archive.org/web/20250304065854/https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html": [
+    {
+      "kind": "html-table",
+      "lineHeader": "Kubernetes version",
+      "dateHeader": "End of extended support",
+      "targets": [
+        {
+          "ruleId": "kubernetes.amazon-eks.1-30-and-older",
+          "line": "1.24",
+          "releaseLine": "1.24"
+        },
+        {
+          "ruleId": "kubernetes.amazon-eks.1-30-and-older",
+          "line": "1.25",
+          "releaseLine": "1.25"
+        },
+        {
+          "ruleId": "kubernetes.amazon-eks.1-30-and-older",
+          "line": "1.26",
+          "releaseLine": "1.26"
+        },
+        {
+          "ruleId": "kubernetes.amazon-eks.1-30-and-older",
+          "line": "1.27",
+          "releaseLine": "1.27"
+        },
+        {
+          "ruleId": "kubernetes.amazon-eks.1-30-and-older",
+          "line": "1.28",
+          "releaseLine": "1.28"
+        },
+        {
+          "ruleId": "kubernetes.amazon-eks.1-30-and-older",
+          "line": "1.29",
+          "releaseLine": "1.29"
+        },
+        {
+          "ruleId": "kubernetes.amazon-eks.1-30-and-older",
+          "line": "1.30",
+          "releaseLine": "1.30"
+        },
+        {
+          "ruleId": "terraform.eks.end-of-life-1.30-and-older",
+          "line": "1.24",
+          "releaseLine": "1.24"
+        },
+        {
+          "ruleId": "terraform.eks.end-of-life-1.30-and-older",
+          "line": "1.25",
+          "releaseLine": "1.25"
+        },
+        {
+          "ruleId": "terraform.eks.end-of-life-1.30-and-older",
+          "line": "1.26",
+          "releaseLine": "1.26"
+        },
+        {
+          "ruleId": "terraform.eks.end-of-life-1.30-and-older",
+          "line": "1.27",
+          "releaseLine": "1.27"
+        },
+        {
+          "ruleId": "terraform.eks.end-of-life-1.30-and-older",
+          "line": "1.28",
+          "releaseLine": "1.28"
+        },
+        {
+          "ruleId": "terraform.eks.end-of-life-1.30-and-older",
+          "line": "1.29",
+          "releaseLine": "1.29"
+        },
+        {
+          "ruleId": "terraform.eks.end-of-life-1.30-and-older",
+          "line": "1.30",
+          "releaseLine": "1.30"
+        }
+      ]
+    },
+    {
+      "kind": "text-near",
+      "pattern": "Extended support for version {line} began on [^,]+, \\d{4} and ended on ([A-Z][a-z]+ \\d{1,2}, \\d{4})",
+      "targets": [
+        {
+          "ruleId": "kubernetes.amazon-eks.1-30-and-older",
+          "line": "1.23",
+          "releaseLine": "1.23"
+        },
+        {
+          "ruleId": "terraform.eks.end-of-life-1.30-and-older",
+          "line": "1.23",
+          "releaseLine": "1.23"
+        }
+      ]
+    }
+  ],
+  "https://web.archive.org/web/20260216193435/https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule": [
+    {
+      "kind": "html-table",
+      "lineHeader": "Minor version ( release date )",
+      "dateHeader": "End of extended support 3",
+      "targets": [
+        {
+          "ruleId": "kubernetes.google-gke.1.29-and-older",
+          "line": "1.28",
+          "releaseLine": "1.28"
+        },
+        {
+          "ruleId": "kubernetes.google-gke.1.29-and-older",
+          "line": "1.29",
+          "releaseLine": "1.29"
+        },
+        {
+          "ruleId": "terraform.gke.end-of-life-1.29-and-older",
+          "line": "1.28",
+          "releaseLine": "1.28"
+        },
+        {
+          "ruleId": "terraform.gke.end-of-life-1.29-and-older",
+          "line": "1.29",
+          "releaseLine": "1.29"
         }
       ]
     }

@@ -354,6 +354,46 @@
       "purl": "pkg:generic/centos",
       "version": "9.0.0",
       "rules": []
+    },
+    {
+      "purl": "pkg:docker/library/postgres",
+      "version": "12.5",
+      "rules": ["container.postgres.eol-13-and-older"]
+    },
+    {
+      "purl": "pkg:generic/alpine",
+      "version": "3.19.3",
+      "rules": ["container.host-alpine.eol-3.20-and-older"]
+    },
+    {
+      "purl": "pkg:docker/library/ruby",
+      "version": "3.1.4",
+      "rules": ["container.ruby.eol-3.2-and-older"]
+    },
+    {
+      "purl": "pkg:docker/library/debian",
+      "version": "10.13",
+      "rules": ["container.debian.eol-11-and-older", "container.debian.extended-support-10"]
+    },
+    {
+      "purl": "pkg:generic/debian",
+      "version": "10.13",
+      "rules": ["container.host-debian.eol-11-and-older", "container.host-debian.extended-support-10"]
+    },
+    {
+      "purl": "pkg:generic/sles",
+      "version": "15.5.0",
+      "rules": ["container.host-sles.eol-15-sp6-and-older"]
+    },
+    {
+      "purl": "pkg:docker/library/mariadb",
+      "version": "10.5.22",
+      "rules": ["container.mariadb.eol-10.10-and-older"]
+    },
+    {
+      "purl": "pkg:generic/centos",
+      "version": "6.10.0",
+      "rules": ["container.host-centos.eol-8-and-older"]
     }
   ]
 }

@@ -76,11 +76,13 @@ The checker reads only local expected JSON and `registry/`. It does not fetch th
 
 ## Grouped release rules
 
-The release-line audit recorded six grouped rules with individual dates and 47 without on December 5, 2026. Run `node dist/tools/release-lines-audit.js` after building to list the grouped rules, misleading single-line titles, and coverage gaps. Official GitHub Actions have their own coverage inventory.
+The December 5, 2026 baseline counted six grouped rules with individual dates and 47 without. After comparing archived vendor calendars, the audit counts 21 grouped rules with dates and 32 without. The update added 195 line dates across 15 grouped rules, counting each rule's recorded dates separately. Run `node dist/tools/release-lines-audit.js` after building to list the grouped rules and coverage gaps. Official GitHub Actions have their own coverage inventory.
 
-The database and base operating-system snapshots under `tools/coverage/expected/` record support dates from project sources. If a database and its official image already have rules based on the same upstream engine policy, the report checks the two identities separately. Operating-system support and independent image policies have separate scopes. A month-only date remains month precision in the reviewed list, and a policy without a dated end stays undated.
+The database and operating-system inventories record dates from project sources. If a database and its official image already have rules based on the same upstream engine policy, the report checks the two identities separately. Debian counts the end of Debian LTS for the grouped Debian rules. SUSE counts the end of General Support. CentOS Linux and CentOS Stream have separate lifecycles. Month-only dates retain month precision in the inventories.
 
-`ebb versions` lists a dated line from a grouped rule when that rule's range covers the whole line. The line uses the recorded date, while versions lacking individual evidence keep their existing undated result. The audit still lists the underlying grouped rule and its VERS range.
+`ebb versions` lists a dated line from a grouped rule when its range covers the whole line. `check()` uses the archived PostgreSQL date `2024-11-21` for `pkg:docker/library/postgres` version `12.5` and the upstream Kubernetes date `2024-07-16` for `pkg:generic/kubernetes` version `1.27.3`. Historical EKS and GKE rules use each provider's extended support dates. The archived AKS table gives months for the older LTS lines, so its grouped results remain undated.
+
+A rule can cover versions beyond the vendor's dated inventory. For example, the upstream Kubernetes end-of-life table starts at release line 1.2, and the Node.js schedule omits early lines such as 0.6. `check()` leaves those line dates empty.
 
 ## Infrastructure lifecycle coverage
 

@@ -27,5 +27,10 @@ test("reads only matching runtime rules with single-line or grouped line deadlin
   assert.ok(ebbDates(mapping, makeCycle("3.8"), "eol").some(({ date }) => date === "2024-10-07"));
   assert.deepEqual(ebbDates(mapping, makeCycle("3.20"), "eol"), []);
   assert.deepEqual(ebbDates(mapping, makeCycle("3.11"), "extendedSupport"), []);
-  assert.deepEqual(ebbDates({ ...mapping, purl: "pkg:generic/nodejs" }, makeCycle("15"), "eol"), []);
+  const nodeMapping = { ...mapping, purl: "pkg:generic/nodejs" };
+  assert.deepEqual(
+    ebbDates(nodeMapping, makeCycle("15"), "eol").map(({ date }) => date),
+    ["2021-06-01"],
+  );
+  assert.deepEqual(ebbDates(nodeMapping, makeCycle("0.6"), "eol"), []);
 });

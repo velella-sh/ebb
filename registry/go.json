@@ -479,14 +479,14 @@
         {
           "title": "Go release history and support policy",
           "url": "https://go.dev/doc/devel/release",
-          "accessedAt": "2026-11-28",
-          "archiveUrl": "https://web.archive.org/web/20261017000000/https://go.dev/doc/devel/release",
-          "archivedAt": "2026-10-17"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261016211450/https://go.dev/doc/devel/release",
+          "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-11-15",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -543,7 +543,25 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
+      "x-release-line-deadlines": {
+        "1.5": "2016-08-15",
+        "1.6": "2017-02-16",
+        "1.7": "2017-08-24",
+        "1.8": "2018-02-16",
+        "1.9": "2018-08-24",
+        "1.10": "2019-02-25",
+        "1.11": "2019-09-03",
+        "1.12": "2020-02-25",
+        "1.13": "2020-08-11",
+        "1.14": "2021-02-16",
+        "1.15": "2021-08-16",
+        "1.16": "2022-03-15",
+        "1.17": "2022-08-02",
+        "1.18": "2023-02-01",
+        "1.19": "2023-08-08",
+        "1.20": "2024-02-06"
+      }
     },
     {
       "id": "go.module.cloud.google.com.go.pubsub.deprecated",

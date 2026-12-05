@@ -24,7 +24,7 @@ test("mergeBridgeReport generates combined report with lifecycle section and cou
   assert.equal(osFinding.status, "end-of-life");
   assert.equal(osFinding.event, "end-of-life");
   assert.equal(osFinding.ruleId, "container.host-alpine.eol-3.20-and-older");
-  assert.equal(osFinding.deadline, "2026-04-01");
+  assert.equal(osFinding.deadline, "2023-05-01");
   assert.equal(osFinding.replacement, "Alpine Linux 3.21 or later");
 
   // Counts
@@ -44,7 +44,7 @@ test("mergeBridgeReport generates combined report with lifecycle section and cou
   assert.match(markdown, /\|\s+❌\s+\*\*end-of-life\*\*\s+\|\s+1\s+\|/);
   assert.match(
     markdown,
-    /\|\s+alpine:3.14\s+\|\s+os:alpine\s+\|\s+pkg:generic\/alpine@3.14.0\s+\|\s+❌ end-of-life\s+\|\s+2026-04-01\s+\|\s+Alpine Linux 3.21 or later\s+\|/,
+    /\|\s+alpine:3.14\s+\|\s+os:alpine\s+\|\s+pkg:generic\/alpine@3.14.0\s+\|\s+❌ end-of-life\s+\|\s+2023-05-01\s+\|\s+Alpine Linux 3.21 or later\s+\|/,
   );
 });
 

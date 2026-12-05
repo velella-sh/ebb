@@ -471,21 +471,21 @@
         {
           "title": "PostgreSQL versioning policy",
           "url": "https://www.postgresql.org/support/versioning/",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261129021120/https://www.postgresql.org/support/versioning/",
           "archivedAt": "2026-11-29"
         },
         {
           "title": "Docker Official Image tags for PostgreSQL",
           "url": "https://github.com/docker-library/official-images/blob/master/library/postgres",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261128124036/https://github.com/docker-library/official-images/blob/master/library/postgres",
           "archivedAt": "2026-11-28"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -538,7 +538,33 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "x-release-line-deadlines": {
+        "6.3": "2003-03-01",
+        "6.4": "2003-10-30",
+        "6.5": "2004-06-09",
+        "7.0": "2005-05-08",
+        "7.1": "2006-04-13",
+        "7.2": "2007-02-04",
+        "7.3": "2007-11-27",
+        "7.4": "2010-10-01",
+        "8.0": "2010-10-01",
+        "8.1": "2010-11-08",
+        "8.2": "2011-12-05",
+        "8.3": "2013-02-07",
+        "8.4": "2014-07-24",
+        "9.0": "2015-10-08",
+        "9.1": "2016-10-27",
+        "9.2": "2017-11-09",
+        "9.3": "2018-11-08",
+        "9.4": "2020-02-13",
+        "9.5": "2021-02-11",
+        "9.6": "2021-11-11",
+        "10": "2022-11-10",
+        "11": "2023-11-09",
+        "12": "2024-11-21",
+        "13": "2025-11-13"
+      }
     },
     {
       "id": "container.postgres.eol-14-and-older",
@@ -758,21 +784,21 @@
         {
           "title": "Ruby maintenance branches",
           "url": "https://www.ruby-lang.org/en/downloads/branches/",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261118045641/https://www.ruby-lang.org/en/downloads/branches/",
           "archivedAt": "2026-11-18"
         },
         {
           "title": "Docker Official Image tags for ruby",
           "url": "https://github.com/docker-library/official-images/blob/master/library/ruby",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261115230737/https://github.com/docker-library/official-images/blob/master/library/ruby",
           "archivedAt": "2026-11-15"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -825,7 +851,20 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "x-release-line-deadlines": {
+        "2.0": "2016-02-24",
+        "2.1": "2017-03-31",
+        "2.2": "2018-03-31",
+        "2.3": "2019-03-31",
+        "2.4": "2020-03-31",
+        "2.5": "2021-04-05",
+        "2.6": "2022-04-12",
+        "2.7": "2023-03-31",
+        "3.0": "2024-04-23",
+        "3.1": "2025-03-26",
+        "3.2": "2026-04-01"
+      }
     },
     {
       "id": "container.ruby.eol-3.3-and-older",
@@ -1175,21 +1214,21 @@
         {
           "title": "MariaDB release policy (vendor)",
           "url": "https://mariadb.org/about/#maintenance-policy",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261120001940/https://mariadb.org/about/",
           "archivedAt": "2026-11-20"
         },
         {
           "title": "Docker Official Image tags for mariadb",
           "url": "https://github.com/docker-library/official-images/blob/master/library/mariadb",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261021203004/https://github.com/docker-library/official-images/blob/master/library/mariadb",
           "archivedAt": "2026-10-21"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-20",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -1243,7 +1282,20 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "x-release-line-deadlines": {
+        "5.1": "2015-02-01",
+        "5.2": "2015-11-10",
+        "5.3": "2017-03-01",
+        "5.5": "2020-04-11",
+        "10.0": "2019-03-31",
+        "10.1": "2020-10-17",
+        "10.2": "2022-05-23",
+        "10.3": "2023-05-25",
+        "10.4": "2024-06-18",
+        "10.5": "2025-06-24",
+        "10.6": "2026-07-06"
+      }
     },
     {
       "id": "container.redis.eol-6.0-and-older",
@@ -2433,28 +2485,28 @@
         {
           "title": "Debian LTS",
           "url": "https://wiki.debian.org/LTS",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261128113331/https://wiki.debian.org/LTS",
           "archivedAt": "2026-11-28"
         },
         {
           "title": "Debian Releases",
           "url": "https://www.debian.org/releases/",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261202144300/https://www.debian.org/releases/",
           "archivedAt": "2026-12-02"
         },
         {
           "title": "Docker Official Image tags for debian",
           "url": "https://github.com/docker-library/official-images/blob/master/library/debian",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261201123248/https://github.com/docker-library/official-images/blob/master/library/debian",
           "archivedAt": "2026-12-01"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-26",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -2507,7 +2559,15 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "x-release-line-deadlines": {
+        "6": "2016-02-29",
+        "7": "2018-05-31",
+        "8": "2020-06-30",
+        "9": "2022-07-01",
+        "10": "2024-06-30",
+        "11": "2026-08-31"
+      }
     },
     {
       "id": "container.alpine.eol-3.20-and-older",
@@ -3073,28 +3133,28 @@
         {
           "title": "Debian releases",
           "url": "https://www.debian.org/releases/",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261202144300/https://www.debian.org/releases/",
           "archivedAt": "2026-12-02"
         },
         {
           "title": "Debian Long Term Support",
           "url": "https://wiki.debian.org/LTS",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261128113331/https://wiki.debian.org/LTS",
           "archivedAt": "2026-11-28"
         },
         {
           "title": "Debian 13 lifecycle and release notes",
           "url": "https://www.debian.org/releases/trixie/",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261128210722/https://www.debian.org/releases/trixie/",
           "archivedAt": "2026-11-28"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -3142,7 +3202,15 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "x-release-line-deadlines": {
+        "6": "2016-02-29",
+        "7": "2018-05-31",
+        "8": "2020-06-30",
+        "9": "2022-07-01",
+        "10": "2024-06-30",
+        "11": "2026-08-31"
+      }
     },
     {
       "id": "container.host-rhel.eol-7-and-older",
@@ -3276,21 +3344,35 @@
         {
           "title": "CentOS Linux",
           "url": "https://www.centos.org/centos-linux/",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261105093908/https://www.centos.org/centos-linux/",
           "archivedAt": "2026-11-05"
         },
         {
+          "title": "CentOS Linux and CentOS Stream lifecycle comparison",
+          "url": "https://www.centos.org/cl-vs-cs/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260830050655/https://www.centos.org/cl-vs-cs/",
+          "archivedAt": "2026-08-30"
+        },
+        {
           "title": "CentOS Stream releases",
           "url": "https://www.centos.org/centos-stream/",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261110075100/https://www.centos.org/centos-stream/",
           "archivedAt": "2026-11-10"
+        },
+        {
+          "title": "CentOS lifecycle FAQ",
+          "url": "https://wiki.centos.org/FAQ(2f)General.html",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261120065144/https://wiki.centos.org/FAQ(2f)General.html",
+          "archivedAt": "2026-11-20"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -3344,7 +3426,15 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "x-release-line-deadlines": {
+        "3": "2010-10-31",
+        "4": "2012-02-29",
+        "5": "2017-03-31",
+        "6": "2020-11-30",
+        "7": "2024-06-30",
+        "8": "2021-12-31"
+      }
     },
     {
       "id": "container.host-amazon-linux.eol-2-and-older",
@@ -3716,14 +3806,14 @@
         {
           "title": "Alpine Linux releases",
           "url": "https://alpinelinux.org/releases/",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261126103318/https://alpinelinux.org/releases/",
           "archivedAt": "2026-11-26"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -3771,7 +3861,37 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
+      "x-release-line-deadlines": {
+        "2.1": "2012-11-01",
+        "2.2": "2013-05-01",
+        "2.3": "2013-11-01",
+        "2.4": "2014-05-01",
+        "2.5": "2014-11-01",
+        "2.6": "2015-05-01",
+        "2.7": "2015-11-01",
+        "3.0": "2016-05-01",
+        "3.1": "2016-11-01",
+        "3.2": "2017-05-01",
+        "3.3": "2017-11-01",
+        "3.4": "2018-05-01",
+        "3.5": "2018-11-01",
+        "3.6": "2019-05-01",
+        "3.7": "2019-11-01",
+        "3.8": "2020-05-01",
+        "3.9": "2020-11-01",
+        "3.10": "2021-05-01",
+        "3.11": "2021-11-01",
+        "3.12": "2022-05-01",
+        "3.13": "2022-11-01",
+        "3.14": "2023-05-01",
+        "3.15": "2023-11-01",
+        "3.16": "2024-05-23",
+        "3.17": "2024-11-22",
+        "3.18": "2025-05-09",
+        "3.19": "2025-11-01",
+        "3.20": "2026-04-01"
+      }
     },
     {
       "id": "container.host-sles.eol-15-sp6-and-older",
@@ -3797,21 +3917,21 @@
         {
           "title": "SUSE product support lifecycle",
           "url": "https://www.suse.com/lifecycle/",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261128113329/https://www.suse.com/lifecycle/",
           "archivedAt": "2026-11-28"
         },
         {
           "title": "SLES 15 SP6 lifecycle and support",
           "url": "https://documentation.suse.com/sles/15-SP6/html/SLES-all/cha-upgrade-background.html",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20251106024403/https://documentation.suse.com/sles/15-SP6/html/SLES-all/cha-upgrade-background.html",
           "archivedAt": "2025-11-06"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -3865,7 +3985,32 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "x-release-line-deadlines": {
+        "10.0": "2007-12-31",
+        "10.1": "2008-11-30",
+        "10.2": "2010-04-11",
+        "10.3": "2011-10-11",
+        "10.4": "2013-07-31",
+        "11.0": "2010-12-31",
+        "11.1": "2012-08-31",
+        "11.2": "2014-01-31",
+        "11.3": "2016-01-31",
+        "11.4": "2019-03-31",
+        "12.0": "2016-06-30",
+        "12.1": "2017-05-31",
+        "12.2": "2018-03-31",
+        "12.3": "2019-06-30",
+        "12.4": "2020-06-30",
+        "12.5": "2024-10-31",
+        "15.0": "2019-12-31",
+        "15.1": "2021-01-31",
+        "15.2": "2021-12-31",
+        "15.3": "2022-12-31",
+        "15.4": "2023-12-31",
+        "15.5": "2024-12-31",
+        "15.6": "2025-12-31"
+      }
     },
     {
       "id": "container.ubuntu.extended-support-14.04",

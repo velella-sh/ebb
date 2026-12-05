@@ -84,6 +84,11 @@
       "purl": "pkg:generic/nodejs",
       "version": "21.0.0",
       "rules": ["nodejs.runtime.eol-21"]
+    },
+    {
+      "purl": "pkg:generic/nodejs",
+      "version": "0.12.18",
+      "rules": ["nodejs.runtime.legacy"]
     }
   ]
 }
