@@ -30,7 +30,7 @@ jobs:
           path: action-source
           ref: ${{ github.sha }}
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "22"
       - name: Build an exact-version tarball and install it in a clean project
@@ -78,7 +78,7 @@ jobs:
         with:
           path: project
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "22"
       - uses: velella-sh/ebb/validate@4ac7279ff938dd8f7e63526d1bc28da02f170fb2 # v0.2.1
