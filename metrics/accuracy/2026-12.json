@@ -6280,11 +6280,46 @@
       "product": "laravel",
       "cycle": "10",
       "field": "eol",
-      "ebb": [],
+      "ebb": [
+        {
+          "date": "2025-02-04",
+          "ruleId": "php.package.laravel.framework-10.end-of-support",
+          "sources": [
+            {
+              "title": "Laravel support policy",
+              "url": "https://laravel.com/docs/releases#support-policy",
+              "accessedAt": "2026-10-23",
+              "archiveUrl": "https://web.archive.org/web/20261023000000/https://laravel.com/docs/releases#support-policy",
+              "archivedAt": "2026-10-23"
+            },
+            {
+              "title": "Laravel 11 upgrade guide",
+              "url": "https://laravel.com/docs/11.x/upgrade",
+              "accessedAt": "2026-10-23",
+              "archiveUrl": "https://web.archive.org/web/20261023000000/https://laravel.com/docs/11.x/upgrade",
+              "archivedAt": "2026-10-23"
+            },
+            {
+              "title": "Laravel 12 upgrade guide",
+              "url": "https://laravel.com/docs/12.x/upgrade",
+              "accessedAt": "2026-10-23",
+              "archiveUrl": "https://web.archive.org/web/20261023000000/https://laravel.com/docs/12.x/upgrade",
+              "archivedAt": "2026-10-23"
+            },
+            {
+              "title": "Laravel 13 upgrade guide",
+              "url": "https://laravel.com/docs/13.x/upgrade",
+              "accessedAt": "2026-10-23",
+              "archiveUrl": "https://web.archive.org/web/20261023000000/https://laravel.com/docs/13.x/upgrade",
+              "archivedAt": "2026-10-23"
+            }
+          ]
+        }
+      ],
       "upstream": "2025-02-04",
-      "ebbPolicy": "https://laravel.com/framework/docs/releases#support-policy",
+      "ebbPolicy": "https://laravel.com/php/docs/13.x/releases#support-policy",
       "upstreamPolicy": "https://laravel.com/framework/docs/releases#support-policy",
-      "outcome": "missing in Ebb"
+      "outcome": "agree"
     },
     {
       "product": "laravel",
@@ -6292,7 +6327,7 @@
       "field": "support",
       "ebb": [],
       "upstream": "2024-08-06",
-      "ebbPolicy": "https://laravel.com/framework/docs/releases#support-policy",
+      "ebbPolicy": "https://laravel.com/php/docs/13.x/releases#support-policy",
       "upstreamPolicy": "https://laravel.com/framework/docs/releases#support-policy",
       "outcome": "missing in Ebb"
     },
@@ -6302,7 +6337,7 @@
       "field": "extendedSupport",
       "ebb": [],
       "upstream": null,
-      "ebbPolicy": "https://laravel.com/framework/docs/releases#support-policy",
+      "ebbPolicy": "https://laravel.com/php/docs/13.x/releases#support-policy",
       "upstreamPolicy": "https://laravel.com/framework/docs/releases#support-policy",
       "outcome": "not comparable"
     },
@@ -6310,11 +6345,39 @@
       "product": "laravel",
       "cycle": "11",
       "field": "eol",
-      "ebb": [],
+      "ebb": [
+        {
+          "date": "2026-03-12",
+          "ruleId": "php.package.laravel.framework-11.end-of-support",
+          "sources": [
+            {
+              "title": "Laravel support policy",
+              "url": "https://laravel.com/docs/releases#support-policy",
+              "accessedAt": "2026-10-23",
+              "archiveUrl": "https://web.archive.org/web/20261023000000/https://laravel.com/docs/releases#support-policy",
+              "archivedAt": "2026-10-23"
+            },
+            {
+              "title": "Laravel 12 upgrade guide",
+              "url": "https://laravel.com/docs/12.x/upgrade",
+              "accessedAt": "2026-10-23",
+              "archiveUrl": "https://web.archive.org/web/20261023000000/https://laravel.com/docs/12.x/upgrade",
+              "archivedAt": "2026-10-23"
+            },
+            {
+              "title": "Laravel 13 upgrade guide",
+              "url": "https://laravel.com/docs/13.x/upgrade",
+              "accessedAt": "2026-10-23",
+              "archiveUrl": "https://web.archive.org/web/20261023000000/https://laravel.com/docs/13.x/upgrade",
+              "archivedAt": "2026-10-23"
+            }
+          ]
+        }
+      ],
       "upstream": "2026-03-12",
-      "ebbPolicy": "https://laravel.com/framework/docs/releases#support-policy",
+      "ebbPolicy": "https://laravel.com/php/docs/13.x/releases#support-policy",
       "upstreamPolicy": "https://laravel.com/framework/docs/releases#support-policy",
-      "outcome": "missing in Ebb"
+      "outcome": "agree"
     },
     {
       "product": "laravel",
@@ -6322,7 +6385,7 @@
       "field": "support",
       "ebb": [],
       "upstream": "2025-09-03",
-      "ebbPolicy": "https://laravel.com/framework/docs/releases#support-policy",
+      "ebbPolicy": "https://laravel.com/php/docs/13.x/releases#support-policy",
       "upstreamPolicy": "https://laravel.com/framework/docs/releases#support-policy",
       "outcome": "missing in Ebb"
     },
@@ -6332,7 +6395,7 @@
       "field": "extendedSupport",
       "ebb": [],
       "upstream": null,
-      "ebbPolicy": "https://laravel.com/framework/docs/releases#support-policy",
+      "ebbPolicy": "https://laravel.com/php/docs/13.x/releases#support-policy",
       "upstreamPolicy": "https://laravel.com/framework/docs/releases#support-policy",
       "outcome": "not comparable"
     },
@@ -6342,7 +6405,7 @@
       "field": "eol",
       "ebb": [],
       "upstream": "2027-02-24",
-      "ebbPolicy": "https://laravel.com/framework/docs/releases#support-policy",
+      "ebbPolicy": "https://laravel.com/php/docs/13.x/releases#support-policy",
       "upstreamPolicy": "https://laravel.com/framework/docs/releases#support-policy",
       "outcome": "missing in Ebb"
     },
@@ -6352,7 +6415,7 @@
       "field": "support",
       "ebb": [],
       "upstream": "2026-08-13",
-      "ebbPolicy": "https://laravel.com/framework/docs/releases#support-policy",
+      "ebbPolicy": "https://laravel.com/php/docs/13.x/releases#support-policy",
       "upstreamPolicy": "https://laravel.com/framework/docs/releases#support-policy",
       "outcome": "missing in Ebb"
     },
@@ -6362,7 +6425,7 @@
       "field": "extendedSupport",
       "ebb": [],
       "upstream": null,
-      "ebbPolicy": "https://laravel.com/framework/docs/releases#support-policy",
+      "ebbPolicy": "https://laravel.com/php/docs/13.x/releases#support-policy",
       "upstreamPolicy": "https://laravel.com/framework/docs/releases#support-policy",
       "outcome": "not comparable"
     },
@@ -6372,7 +6435,7 @@
       "field": "eol",
       "ebb": [],
       "upstream": "2028-03-17",
-      "ebbPolicy": "https://laravel.com/framework/docs/releases#support-policy",
+      "ebbPolicy": "https://laravel.com/php/docs/13.x/releases#support-policy",
       "upstreamPolicy": "https://laravel.com/framework/docs/releases#support-policy",
       "outcome": "missing in Ebb"
     },
@@ -6382,7 +6445,7 @@
       "field": "support",
       "ebb": [],
       "upstream": "2027-09-30",
-      "ebbPolicy": "https://laravel.com/framework/docs/releases#support-policy",
+      "ebbPolicy": "https://laravel.com/php/docs/13.x/releases#support-policy",
       "upstreamPolicy": "https://laravel.com/framework/docs/releases#support-policy",
       "outcome": "missing in Ebb"
     },
@@ -6392,7 +6455,7 @@
       "field": "extendedSupport",
       "ebb": [],
       "upstream": null,
-      "ebbPolicy": "https://laravel.com/framework/docs/releases#support-policy",
+      "ebbPolicy": "https://laravel.com/php/docs/13.x/releases#support-policy",
       "upstreamPolicy": "https://laravel.com/framework/docs/releases#support-policy",
       "outcome": "not comparable"
     },
@@ -6402,7 +6465,7 @@
       "field": "eol",
       "ebb": [],
       "upstream": "2020-08-30",
-      "ebbPolicy": "https://laravel.com/framework/docs/releases#support-policy",
+      "ebbPolicy": "https://laravel.com/php/docs/13.x/releases#support-policy",
       "upstreamPolicy": "https://laravel.com/framework/docs/releases#support-policy",
       "outcome": "missing in Ebb"
     },
@@ -6412,7 +6475,7 @@
       "field": "support",
       "ebb": [],
       "upstream": "2019-08-30",
-      "ebbPolicy": "https://laravel.com/framework/docs/releases#support-policy",
+      "ebbPolicy": "https://laravel.com/php/docs/13.x/releases#support-policy",
       "upstreamPolicy": "https://laravel.com/framework/docs/releases#support-policy",
       "outcome": "missing in Ebb"
     },
@@ -6422,7 +6485,7 @@
       "field": "extendedSupport",
       "ebb": [],
       "upstream": null,
-      "ebbPolicy": "https://laravel.com/framework/docs/releases#support-policy",
+      "ebbPolicy": "https://laravel.com/php/docs/13.x/releases#support-policy",
       "upstreamPolicy": "https://laravel.com/framework/docs/releases#support-policy",
       "outcome": "not comparable"
     },
@@ -6432,7 +6495,7 @@
       "field": "eol",
       "ebb": [],
       "upstream": "2020-02-26",
-      "ebbPolicy": "https://laravel.com/framework/docs/releases#support-policy",
+      "ebbPolicy": "https://laravel.com/php/docs/13.x/releases#support-policy",
       "upstreamPolicy": "https://laravel.com/framework/docs/releases#support-policy",
       "outcome": "missing in Ebb"
     },
@@ -6442,7 +6505,7 @@
       "field": "support",
       "ebb": [],
       "upstream": "2019-08-26",
-      "ebbPolicy": "https://laravel.com/framework/docs/releases#support-policy",
+      "ebbPolicy": "https://laravel.com/php/docs/13.x/releases#support-policy",
       "upstreamPolicy": "https://laravel.com/framework/docs/releases#support-policy",
       "outcome": "missing in Ebb"
     },
@@ -6452,7 +6515,7 @@
       "field": "extendedSupport",
       "ebb": [],
       "upstream": null,
-      "ebbPolicy": "https://laravel.com/framework/docs/releases#support-policy",
+      "ebbPolicy": "https://laravel.com/php/docs/13.x/releases#support-policy",
       "upstreamPolicy": "https://laravel.com/framework/docs/releases#support-policy",
       "outcome": "not comparable"
     },
@@ -6462,7 +6525,7 @@
       "field": "eol",
       "ebb": [],
       "upstream": "2022-09-06",
-      "ebbPolicy": "https://laravel.com/framework/docs/releases#support-policy",
+      "ebbPolicy": "https://laravel.com/php/docs/13.x/releases#support-policy",
       "upstreamPolicy": "https://laravel.com/framework/docs/releases#support-policy",
       "outcome": "missing in Ebb"
     },
@@ -6472,7 +6535,7 @@
       "field": "support",
       "ebb": [],
       "upstream": "2022-01-25",
-      "ebbPolicy": "https://laravel.com/framework/docs/releases#support-policy",
+      "ebbPolicy": "https://laravel.com/php/docs/13.x/releases#support-policy",
       "upstreamPolicy": "https://laravel.com/framework/docs/releases#support-policy",
       "outcome": "missing in Ebb"
     },
@@ -6482,7 +6545,7 @@
       "field": "extendedSupport",
       "ebb": [],
       "upstream": null,
-      "ebbPolicy": "https://laravel.com/framework/docs/releases#support-policy",
+      "ebbPolicy": "https://laravel.com/php/docs/13.x/releases#support-policy",
       "upstreamPolicy": "https://laravel.com/framework/docs/releases#support-policy",
       "outcome": "not comparable"
     },
@@ -6492,7 +6555,7 @@
       "field": "eol",
       "ebb": [],
       "upstream": "2021-03-03",
-      "ebbPolicy": "https://laravel.com/framework/docs/releases#support-policy",
+      "ebbPolicy": "https://laravel.com/php/docs/13.x/releases#support-policy",
       "upstreamPolicy": "https://laravel.com/framework/docs/releases#support-policy",
       "outcome": "missing in Ebb"
     },
@@ -6502,7 +6565,7 @@
       "field": "support",
       "ebb": [],
       "upstream": "2020-10-06",
-      "ebbPolicy": "https://laravel.com/framework/docs/releases#support-policy",
+      "ebbPolicy": "https://laravel.com/php/docs/13.x/releases#support-policy",
       "upstreamPolicy": "https://laravel.com/framework/docs/releases#support-policy",
       "outcome": "missing in Ebb"
     },
@@ -6512,7 +6575,7 @@
       "field": "extendedSupport",
       "ebb": [],
       "upstream": null,
-      "ebbPolicy": "https://laravel.com/framework/docs/releases#support-policy",
+      "ebbPolicy": "https://laravel.com/php/docs/13.x/releases#support-policy",
       "upstreamPolicy": "https://laravel.com/framework/docs/releases#support-policy",
       "outcome": "not comparable"
     },
@@ -6522,7 +6585,7 @@
       "field": "eol",
       "ebb": [],
       "upstream": "2023-01-24",
-      "ebbPolicy": "https://laravel.com/framework/docs/releases#support-policy",
+      "ebbPolicy": "https://laravel.com/php/docs/13.x/releases#support-policy",
       "upstreamPolicy": "https://laravel.com/framework/docs/releases#support-policy",
       "outcome": "missing in Ebb"
     },
@@ -6532,7 +6595,7 @@
       "field": "support",
       "ebb": [],
       "upstream": "2022-07-26",
-      "ebbPolicy": "https://laravel.com/framework/docs/releases#support-policy",
+      "ebbPolicy": "https://laravel.com/php/docs/13.x/releases#support-policy",
       "upstreamPolicy": "https://laravel.com/framework/docs/releases#support-policy",
       "outcome": "missing in Ebb"
     },
@@ -6542,7 +6605,7 @@
       "field": "extendedSupport",
       "ebb": [],
       "upstream": null,
-      "ebbPolicy": "https://laravel.com/framework/docs/releases#support-policy",
+      "ebbPolicy": "https://laravel.com/php/docs/13.x/releases#support-policy",
       "upstreamPolicy": "https://laravel.com/framework/docs/releases#support-policy",
       "outcome": "not comparable"
     },
@@ -6552,7 +6615,7 @@
       "field": "eol",
       "ebb": [],
       "upstream": "2024-02-06",
-      "ebbPolicy": "https://laravel.com/framework/docs/releases#support-policy",
+      "ebbPolicy": "https://laravel.com/php/docs/13.x/releases#support-policy",
       "upstreamPolicy": "https://laravel.com/framework/docs/releases#support-policy",
       "outcome": "missing in Ebb"
     },
@@ -6562,7 +6625,7 @@
       "field": "support",
       "ebb": [],
       "upstream": "2023-08-08",
-      "ebbPolicy": "https://laravel.com/framework/docs/releases#support-policy",
+      "ebbPolicy": "https://laravel.com/php/docs/13.x/releases#support-policy",
       "upstreamPolicy": "https://laravel.com/framework/docs/releases#support-policy",
       "outcome": "missing in Ebb"
     },
@@ -6572,7 +6635,7 @@
       "field": "extendedSupport",
       "ebb": [],
       "upstream": null,
-      "ebbPolicy": "https://laravel.com/framework/docs/releases#support-policy",
+      "ebbPolicy": "https://laravel.com/php/docs/13.x/releases#support-policy",
       "upstreamPolicy": "https://laravel.com/framework/docs/releases#support-policy",
       "outcome": "not comparable"
     },

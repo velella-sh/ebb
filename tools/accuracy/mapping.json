@@ -91,9 +91,9 @@
   },
   "laravel": {
     "purl": "pkg:composer/laravel/framework",
-    "policy": "https://laravel.com/framework/docs/releases#support-policy",
+    "policy": "https://laravel.com/php/docs/13.x/releases#support-policy",
     "fields": {
-      "eol": ["end-of-life", "scheduled-end-of-life"],
+      "eol": ["end-of-life", "scheduled-end-of-life", "end-of-support"],
       "support": ["end-of-active-support"]
     },
     "reason": "Security-fix cutoff ends support; bug-fix cutoff ends active support."

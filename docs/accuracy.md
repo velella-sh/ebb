@@ -20,9 +20,9 @@ An endoflife.date value never becomes evidence for an Ebb rule. Each disagreemen
 
 Ebb bundled data 2026.12.04 · endoflife.date fetched 2026-12-05T00:06:21.327Z
 
-- Compared **85** of **1701** rows across **34** mapped products.
-- Exact-day agreement: **81.2%** (69/85).
-- Agreement including coarser dates: **87.1%** (74/85).
+- Compared **87** of **1701** rows across **34** mapped products.
+- Exact-day agreement was **81.6%** (71/87).
+- Agreement including coarser dates was **87.4%** (76/87).
 - [Download the raw benchmark JSON](https://raw.githubusercontent.com/velella-sh/ebb/main/metrics/accuracy/2026-12.json).
 
 - Reproduce this report with `node dist/tools/accuracy/compare.js metrics/accuracy/endoflife-2026-12.json metrics/accuracy/2026-12.json` and `node dist/tools/accuracy/page.js metrics/accuracy/2026-12.json`.
@@ -31,10 +31,10 @@ Ebb bundled data 2026.12.04 · endoflife.date fetched 2026-12-05T00:06:21.327Z
 
 | Outcome | Rows |
 | --- | ---: |
-| Agree | 69 |
+| Agree | 71 |
 | Agree at coarser precision | 5 |
 | Differ | 11 |
-| Missing in Ebb | 300 |
+| Missing in Ebb | 298 |
 | Missing in endoflife.date | 3 |
 | Not comparable | 1313 |
 
@@ -55,7 +55,7 @@ Ebb bundled data 2026.12.04 · endoflife.date fetched 2026-12-05T00:06:21.327Z
 | eslint | 0 | 0 | 0 | 18 | 0 | 12 |
 | go | 0 | 0 | 0 | 0 | 0 | 78 |
 | kubernetes | 8 | 0 | 0 | 34 | 0 | 24 |
-| laravel | 0 | 0 | 0 | 20 | 0 | 10 |
+| laravel | 2 | 0 | 0 | 18 | 0 | 10 |
 | log4j | 0 | 0 | 0 | 0 | 0 | 12 |
 | mariadb | 0 | 0 | 0 | 0 | 0 | 93 |
 | mysql | 0 | 0 | 0 | 0 | 0 | 69 |
