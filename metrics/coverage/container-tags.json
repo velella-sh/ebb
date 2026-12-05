@@ -1,0 +1,71 @@
+{
+  "officialImagesCommit": "4487920cec492d70ce10bf7e1a5cf8a6fd463014",
+  "observedAt": "2026-12-05",
+  "officialImages": 141,
+  "withVendorPolicy": 27,
+  "withRules": 19,
+  "endedLinesWithDeclaredTags": 0,
+  "endedLinesMissingRules": [],
+  "policyImagesWithoutRules": [
+    {
+      "image": "almalinux",
+      "reason": "AlmaLinux publishes major security end dates and retires a minor at the next minor release; individual image variants need mapping."
+    },
+    {
+      "image": "amazoncorretto",
+      "reason": "The vendor support window applies to Corretto majors; JDK image tags need a separate exact mapping."
+    },
+    {
+      "image": "amazonlinux",
+      "reason": "The documented 2023 end dates depend on standard versus maintenance phases and image generation."
+    },
+    {
+      "image": "eclipse-temurin",
+      "reason": "No declared tag met a linked product rule with a verified release-line end date."
+    },
+    {
+      "image": "fedora",
+      "reason": "Fedora publishes release end-of-life dates; map each image alias to the exact Fedora release first."
+    },
+    {
+      "image": "joomla",
+      "reason": "The roadmap dates the end of security support by major version; none of those dates are attached to a reviewed image rule here."
+    },
+    {
+      "image": "mongo",
+      "reason": "The vendor lifecycle distinguishes server, tools, services and individual support phases; the server image tags need their own mapping."
+    },
+    {
+      "image": "nextcloud",
+      "reason": "The project Wiki lists unsupported versions with month-only end dates; an exact day is unavailable on that page."
+    },
+    {
+      "image": "odoo",
+      "reason": "The supported-versions table gives month precision and distinguishes SaaS from major on-premise versions."
+    },
+    {
+      "image": "oraclelinux",
+      "reason": "The Oracle lifecycle document separates Premier and Extended Support and lists dates at month precision."
+    },
+    {
+      "image": "php",
+      "reason": "No declared tag met a linked product rule with a verified release-line end date."
+    },
+    {
+      "image": "rabbitmq",
+      "reason": "The vendor distinguishes community and commercial support deadlines; only explicitly mapped image versions are eligible."
+    },
+    {
+      "image": "rockylinux",
+      "reason": "The release notes distinguish minor-release retirement and end of life of the overall major version."
+    },
+    {
+      "image": "rust",
+      "reason": "No declared tag met a linked product rule with a verified release-line end date."
+    },
+    {
+      "image": "tomcat",
+      "reason": "Apache records exact end dates for old branches. Current Docker library metadata has no 8.5 tags."
+    }
+  ]
+}

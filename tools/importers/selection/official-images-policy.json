@@ -1,0 +1,873 @@
+{
+  "commit": "4487920cec492d70ce10bf7e1a5cf8a6fd463014",
+  "observedAt": "2026-12-05",
+  "images": [
+    {
+      "blob": "8d51508935de839cd911d312a96d18b17fc27b62",
+      "name": "adminer",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "93679d477892d23436eb1c97db5a06c8b2110f7e",
+      "name": "aerospike",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "44d87bfecb6afb0881c630ac92976c9f1b27ec01",
+      "name": "almalinux",
+      "status": "policy",
+      "url": "https://wiki.almalinux.org/release-notes/",
+      "reason": "AlmaLinux publishes major security end dates and retires a minor at the next minor release; individual image variants need mapping."
+    },
+    {
+      "blob": "0a5402417f014705797ea83dfc65db2e26219bd0",
+      "name": "alpine",
+      "status": "policy",
+      "url": "https://alpinelinux.org/releases/",
+      "reason": "Alpine documents dates by numeric release branch. Existing rules need reconciliation before drafting additions."
+    },
+    {
+      "blob": "89c3f90750a5e2bcd1755c33e856cc770d39b804",
+      "name": "alt",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "72934b669c25799eadb382aa56571530f2c7d6b7",
+      "name": "amazoncorretto",
+      "status": "policy",
+      "url": "https://aws.amazon.com/corretto/faqs/",
+      "reason": "The vendor support window applies to Corretto majors; JDK image tags need a separate exact mapping."
+    },
+    {
+      "blob": "762c228dbdb7563125f0e298a97fe4983b7ba467",
+      "name": "amazonlinux",
+      "status": "policy",
+      "url": "https://docs.aws.amazon.com/linux/al2023/ug/release-cadence.html",
+      "reason": "The documented 2023 end dates depend on standard versus maintenance phases and image generation."
+    },
+    {
+      "blob": "f84c64d413d75739d12f72374f2240cca633d114",
+      "name": "api-firewall",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "8a01cae16a7fe160750aa8c3910146692b163af0",
+      "name": "arangodb",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "896042c4c5942d9673dffe605e0d6d6e256309c3",
+      "name": "archlinux",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "1a5cd15157f17c84a1e35198aa6657afd109be52",
+      "name": "azul-zulu",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "a01a78a90a256110ba054a5381bce245b564b850",
+      "name": "backdrop",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "06c90bac0f4ce3e6ab69aba3239a9091c85de05b",
+      "name": "bash",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "e6fd7d829f46584a30bb96650e6f4ff30141680d",
+      "name": "bonita",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "a40c245d7f1f289a5e5ae605187164dd197e521b",
+      "name": "buildpack-deps",
+      "status": "none",
+      "reason": "Base-distribution tags follow the buildpack-deps image policy; no independent dated product release line was verified."
+    },
+    {
+      "blob": "552ef259e0c2c4d00b9c60c2c97d12a994c7623b",
+      "name": "busybox",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "0772a373983aac4ab8ebc43bac20623b44cac4d5",
+      "name": "caddy",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "08e6728446684b731f3f4893f16e18acd1105ee3",
+      "name": "cassandra",
+      "status": "none",
+      "reason": "The official documentation describes supported series and downloads without an exact end date for each image release line."
+    },
+    {
+      "blob": "ace36af25f118bd07d4aea765f5b1b61b47942e7",
+      "name": "chronograf",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "0cb407781291c2a0c8a8924086cac4f1e18013c0",
+      "name": "cirros",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "1fbdfa96a92b41ab76bb52dfa056aae0609adbd0",
+      "name": "clearlinux",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "a9a9e1b35721470294f3f343a901e531b9f03587",
+      "name": "clickhouse",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "c28e8cc226982e460431ee9fec96e267c117936c",
+      "name": "clojure",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "de1fa18272e869cb93222cea15973e94d1f620dc",
+      "name": "composer",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "8cf2c7ffc5911adf06f80a5432368afac10355ea",
+      "name": "convertigo",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "2a1cba44f083b7a000e58f901009cdfa7bd7e524",
+      "name": "couchbase",
+      "status": "policy",
+      "url": "https://www.couchbase.com/support-policy/EOL/",
+      "reason": "The vendor policy distinguishes Server editions and support lifecycle phases; confirm the official image edition before applying dates."
+    },
+    {
+      "blob": "02d73ba43ec781bfcdbe71b7ba460b3586218942",
+      "name": "couchdb",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "90d0dbb4b89bc2f82d576ed9d3f8cea10b77c896",
+      "name": "crate",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "60882206e4e147742916bb0732e614c80f3781c5",
+      "name": "dart",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "74476622e6110df40c67b5f75e17e75ebe6c1669",
+      "name": "debian",
+      "status": "policy",
+      "url": "https://wiki.debian.org/LTS",
+      "reason": "Debian names distribution codenames and separate standard, LTS and ELTS periods. Numeric tag-only matching cannot represent all of those facts."
+    },
+    {
+      "blob": "f1bf86fe101518e0f30b660eb1d93e6600092efb",
+      "name": "docker",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "6dc12038eabe87a1a53c97f13c0eb4bd4b9118c1",
+      "name": "drupal",
+      "status": "policy",
+      "url": "https://www.drupal.org/about/core/policies/core-release-cycles/schedule",
+      "reason": "Drupal\u2019s dated support schedule is for core releases; official image variants need matching against the reviewed rules."
+    },
+    {
+      "blob": "d3b4defa62de77cd34a0b6342ad44a60c35949f5",
+      "name": "eclipse-mosquitto",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "28a7894117625c3706a7006cf97a72fe0cde6a21",
+      "name": "eclipse-temurin",
+      "status": "linked",
+      "url": "https://adoptium.net/support/"
+    },
+    {
+      "blob": "26412c0643cc6c4559e3d31379d128d4b2dafbcd",
+      "name": "eggdrop",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "84e3100c5be660b7c6225406f425aa0ae27737fa",
+      "name": "elasticsearch",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "d6291269923f3bae0b97ba9158fdd8d193c1c675",
+      "name": "elixir",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "823b68cd63513f9b7263d221892f15c60896a53f",
+      "name": "emqx",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "a8c583118cb7dc9e1cea386121bba99524fa7cd0",
+      "name": "erlang",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "1a05d5c4c776fc617f5fc6c785fa17ebbc3c4deb",
+      "name": "espocrm",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "f1f88afa0c7abf340db2392d61b413d7cdcd2ad2",
+      "name": "fedora",
+      "status": "policy",
+      "url": "https://docs.fedoraproject.org/en-US/releases/eol/",
+      "reason": "Fedora publishes release end-of-life dates; map each image alias to the exact Fedora release first."
+    },
+    {
+      "blob": "65f6b17237b179312def10330ce9357bfd123d9c",
+      "name": "flink",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "3e8ebc56d7c2456ccff4cf2fda4719e75b56a411",
+      "name": "fluentd",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "2e329db1ce6c23dd4f32c9c217256b6456229558",
+      "name": "friendica",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "a65d712888a31337ccb7f42a7297adb146f8a91f",
+      "name": "gazebo",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "5b62ee47323dd534c87e2f8a5fad199d7c2765b9",
+      "name": "gcc",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "14931a05f39c7e65425a43f990a29b59d79b8d16",
+      "name": "geonetwork",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "e327d12d7d7b771707b0377fd8294f9befa961cd",
+      "name": "ghost",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "53d7e0c6f1838898908b183c557f1fafd29c54c2",
+      "name": "golang",
+      "status": "linked",
+      "url": "https://go.dev/doc/devel/release"
+    },
+    {
+      "blob": "457cadf4e4cc08c44c684539ad49549a46f09257",
+      "name": "gradle",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "4ecd6675f6076761d413fb1e1911903269a8b1e1",
+      "name": "groovy",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "5217d8aef2c6ee587c4cbea08fa63cb9bf00c74c",
+      "name": "haproxy",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "6a04dd831f1ab46b0f9d74b5d762b6d9406653f0",
+      "name": "haskell",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "841ba2d3b40c721e81a801c250ae4e8372d8bb09",
+      "name": "haxe",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "3c3c83d56ea5df8c387e50a53ada6d775b075f8e",
+      "name": "hello-world",
+      "status": "none",
+      "reason": "The example image has no versioned product lifecycle policy."
+    },
+    {
+      "blob": "6f4996d82d36e5829cec959c7cb9eb23d42e38f6",
+      "name": "hitch",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "a1052af996d3271b5efd87ceef33e98335d8a58e",
+      "name": "httpd",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "6a0f5e4c7c421091bdf2afdd12c6645c9704516e",
+      "name": "hylang",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "5ed8221c49bbcec8d14215001c9df4325faa3e6a",
+      "name": "ibm-semeru-runtimes",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "a754813383738251b8fc95eacc152cf64eb55349",
+      "name": "ibmjava",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "b8ba09f7da68e306967422ff3acd9113441eb3f2",
+      "name": "influxdb",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "b23f3d5c75bc0c6b15e75d50e758f090e90e3c2a",
+      "name": "irssi",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "323526adff69104994e8a3b10ea3e817bf4274fe",
+      "name": "jetty",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "533a075ee91913f73f460aecdfc122338f8a04a7",
+      "name": "joomla",
+      "status": "policy",
+      "url": "https://developer.joomla.org/roadmap.html",
+      "reason": "The roadmap dates the end of security support by major version; none of those dates are attached to a reviewed image rule here."
+    },
+    {
+      "blob": "c268259f3813eb4e8e76fbac9c94f1a7577b08cc",
+      "name": "jruby",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "b44e9cfe239c99aa508798a57b2d7f7e5614e95e",
+      "name": "julia",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "4814873476044f97b44b6dcac07008d2171614c6",
+      "name": "kapacitor",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "3c754a587a3bca5d1aaa7be908266817ce8a2acd",
+      "name": "kibana",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "875d36a4b0d9b30c17b7cd49de2e18300b16a249",
+      "name": "kong",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "79eb42ab95334a891649c2de6f7a1aab8f8a9205",
+      "name": "krakend",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "0681671dca3a3a7d20e0cb93aa6366e9711d1953",
+      "name": "lightstreamer",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "ebb46f4a7bc4561b72b24eed7571b7c072f4d2d1",
+      "name": "liquibase",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "079aaac4dc5ffe9ad6a8edce5e556001a922bc14",
+      "name": "logstash",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "57b7db1987727bc164a1983aafa1450edc3d8ee3",
+      "name": "mageia",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "d33cf0e66184bc5e31a3eab80dffff402eb60044",
+      "name": "mariadb",
+      "status": "policy",
+      "url": "https://mariadb.org/about/#maintenance-policy",
+      "reason": "MariaDB distinguishes upstream Community and paid support periods; the image-to-series mapping and existing rule dates require review."
+    },
+    {
+      "blob": "4931d64d6a9694f6d0b7d5cdb95268d871fb585b",
+      "name": "matomo",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "5b7661416b02d65e809f810581e0dbe94b8d65f0",
+      "name": "maven",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "40e9430d45a6657b89685fd8ac5e8b6d1ef98d0f",
+      "name": "mediawiki",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "6031646f8205792e7b8ba60055977e4773658ef3",
+      "name": "memcached",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "db58d2cf8b8417d587c88f06a1c674040cfe1fd4",
+      "name": "mongo",
+      "status": "policy",
+      "url": "https://www.mongodb.com/legal/support-policy/lifecycles",
+      "reason": "The vendor lifecycle distinguishes server, tools, services and individual support phases; the server image tags need their own mapping."
+    },
+    {
+      "blob": "7570adca601faecbe806be5fd3ed85ff224f9857",
+      "name": "mongo-express",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "0e48eaae98a4647fc87e28b4699e29fce6063ad9",
+      "name": "monica",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "0870b245f15c80e497f91c3da79ebc4ce347a5da",
+      "name": "mysql",
+      "status": "policy",
+      "url": "https://www.mysql.com/support/eol-notice.html",
+      "reason": "The policy documents distinct MySQL editions and support periods; verify the phase against existing image rules before changing them."
+    },
+    {
+      "blob": "c0530b63ac908eedb95beb535338092cb1240226",
+      "name": "nats",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "777f6dd135de6bc774e1ebe0d97c7c88b765c754",
+      "name": "neo4j",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "63fa9dd00eebbe6ad8a3e8d42de0ab358a4f2150",
+      "name": "neurodebian",
+      "status": "none",
+      "reason": "Image tags identify a base distribution and selected package archive; no independent dated image line was verified."
+    },
+    {
+      "blob": "420cef41242706a420080d71756061b0617fa9cc",
+      "name": "nextcloud",
+      "status": "policy",
+      "url": "https://github.com/nextcloud/server/wiki/Maintenance-and-Release-Schedule",
+      "reason": "The project Wiki lists unsupported versions with month-only end dates; an exact day is unavailable on that page."
+    },
+    {
+      "blob": "1d3535ff922be7cdd2c07ffa586f1eb742c00004",
+      "name": "nginx",
+      "status": "none",
+      "reason": "The vendor download page lists mainline, stable and legacy versions without dated ends per NGINX release line."
+    },
+    {
+      "blob": "f1eaf35e2a43c25ab66d83bd30a746dd9e3c2bed",
+      "name": "nim",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "b62d6361d10cc2922b5a3f3fbbe92ceef47949fc",
+      "name": "node",
+      "status": "policy",
+      "url": "https://nodejs.org/en/about/previous-releases",
+      "reason": "Existing Node.js official image rules are maintained by the Node schedule importer."
+    },
+    {
+      "blob": "bf7637e846bbc51abcfabfb53c391d3726d1d2ac",
+      "name": "odoo",
+      "status": "policy",
+      "url": "https://www.odoo.com/documentation/19.0/administration/supported_versions.html",
+      "reason": "The supported-versions table gives month precision and distinguishes SaaS from major on-premise versions."
+    },
+    {
+      "blob": "8efb284e761bf748fdf14b58136657675f8452ef",
+      "name": "open-liberty",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "0ccdb2dfa221e04bbb370b3fcbd4fe25ac33653c",
+      "name": "openjdk",
+      "status": "none",
+      "reason": "The Docker Official Image deprecation notice applies to the image as a whole; no dated end for each image release line was verified."
+    },
+    {
+      "blob": "9ac089986f14b64b55c60c269b0255f2ac3f3041",
+      "name": "oraclelinux",
+      "status": "policy",
+      "url": "https://www.oracle.com/us/support/library/elsp-lifetime-069338.pdf",
+      "reason": "The Oracle lifecycle document separates Premier and Extended Support and lists dates at month precision."
+    },
+    {
+      "blob": "2e5d971a02dd667fb9b5826c92b45c4eddfe945f",
+      "name": "orientdb",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "828c9b018bcb2b5804211bd492c1c20bca99b272",
+      "name": "percona",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "faf0b8adb0ea086c5d05fa10cd617c4a0efd4088",
+      "name": "perl",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "6bfb17e45e393a865442df67fbb0204657667375",
+      "name": "photon",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "7ad487f5ba54b4f3ba178af5d6adb16f7bc942b5",
+      "name": "php",
+      "status": "linked",
+      "url": "https://www.php.net/eol.php"
+    },
+    {
+      "blob": "ca6bb642f2b62e3d503de8b006147925c53e0007",
+      "name": "php-zendserver",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "0bc854df93fa5435b2afb23377a9c4dee99c553f",
+      "name": "phpmyadmin",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "63cdc449668141db7338352a0897505a34a3e837",
+      "name": "plone",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "d96f5740d37e4eeadb0b17d34e5d353134425b24",
+      "name": "postfixadmin",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "d93cec168adabe8f34b66e95d0d36799631fa9dd",
+      "name": "postgres",
+      "status": "linked",
+      "url": "https://www.postgresql.org/support/versioning/"
+    },
+    {
+      "blob": "1315d7c75be1fcbdec5d26cda32bcd2cf04d9453",
+      "name": "pypy",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "0db5e4b8faa59e26e1c7527371b6e9f88555c41b",
+      "name": "python",
+      "status": "policy",
+      "url": "https://devguide.python.org/versions/",
+      "reason": "Existing Python official image rules are maintained by the Python release-cycle importer."
+    },
+    {
+      "blob": "f115d86bea255c8aba0fbc4880897e6043f9abb6",
+      "name": "r-base",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "edec00d20a7a5f0e901cd58011cb0a10efa093c9",
+      "name": "rabbitmq",
+      "status": "policy",
+      "url": "https://www.rabbitmq.com/release-information",
+      "reason": "The vendor distinguishes community and commercial support deadlines; only explicitly mapped image versions are eligible."
+    },
+    {
+      "blob": "0a39e555a38ae654d5043af17484b667da452abf",
+      "name": "rakudo-star",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "93de4dc349bcd50f7be9e16e382a73ff6cacda8f",
+      "name": "redis",
+      "status": "none",
+      "reason": "The official documentation describes supported series and downloads without an exact end date for each image release line."
+    },
+    {
+      "blob": "26af6a8c70e04dde77d1b6ae716ebf902146c44b",
+      "name": "redmine",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "f0cf71a10a2e14c04cd55e9e02d7210a59996cc7",
+      "name": "registry",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "d344f6706230a7547a7e0e8a40bac8f9bcabf5bf",
+      "name": "rethinkdb",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "30db75ba778d6127344000f06016d36602da887d",
+      "name": "rocket.chat",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "71ffc55898ef289dcc69fe694f64d59f9ae4a919",
+      "name": "rockylinux",
+      "status": "policy",
+      "url": "https://wiki.rockylinux.org/rocky/version/",
+      "reason": "The release notes distinguish minor-release retirement and end of life of the overall major version."
+    },
+    {
+      "blob": "4a81d6fc16bd0be92752b33c4f6f1a4f9e9be173",
+      "name": "ros",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "ba43577b8223202f8e69c18406ce9301f0b00328",
+      "name": "ruby",
+      "status": "linked",
+      "url": "https://www.ruby-lang.org/en/downloads/branches/"
+    },
+    {
+      "blob": "3db05c1586c241962484eaab140e70edd2273756",
+      "name": "rust",
+      "status": "linked",
+      "url": "https://www.rust-lang.org/policies/security"
+    },
+    {
+      "blob": "37cc7d449183da063b12903ffcc2e04dbd10d3c9",
+      "name": "sapmachine",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "29e44c0a4f679913ec0bd210d1d07f57a4d0c2bf",
+      "name": "satosa",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "e9b49276705f0a0d8331d034e32655ac02e1031a",
+      "name": "silverpeas",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "ddd813f1038f23dc2d831666c794119ad8c85b32",
+      "name": "solr",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "59b9f1127bafeab0a3ed248bec52c9bc21407bdc",
+      "name": "sonarqube",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "098b7c4be57e4cb0d4808a6dd170c36ee59be660",
+      "name": "spark",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "c84f6ac7b5393b9e6cbf87ab06d70207f30615af",
+      "name": "spiped",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "ee9bd6ab7cafd50489581191340a78fcec632f3a",
+      "name": "storm",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "f14aa124a23f500449054cd4b9f5290f36781894",
+      "name": "swift",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "d012c61e41cbddbe82c0c7d7d417ee8a14aa35f3",
+      "name": "swipl",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "ba3bff33239ef5212b2b8398633b5dfd48edcac7",
+      "name": "teamspeak",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "cc96ab50a386e9c473d644ae87dfca4de70c1b54",
+      "name": "telegraf",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "4bb51d8caf912255b4cf2a4a8de83f985bf15e4d",
+      "name": "tomcat",
+      "status": "policy",
+      "url": "https://tomcat.apache.org/tomcat-85-eol.html",
+      "reason": "Apache records exact end dates for old branches. Current Docker library metadata has no 8.5 tags."
+    },
+    {
+      "blob": "fb5fb3877cd58675f10ae8e11aa325cd73edf91b",
+      "name": "tomee",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "8085d482346071cf4c8010ff84562453988e25d3",
+      "name": "traefik",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "507b6de33365ce5be83bfe0667b67bfc48402b46",
+      "name": "ubuntu",
+      "status": "policy",
+      "url": "https://ubuntu.com/about/release-cycle",
+      "reason": "Ubuntu uses calendar release versions and separate standard and extended maintenance. Codenames and all extended periods need explicit mapping."
+    },
+    {
+      "blob": "b0059306a3623939e23e746341656a665b93346e",
+      "name": "varnish",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "766e8c2b89fc2f39ef5997362d0377fa1a95e0eb",
+      "name": "websphere-liberty",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "9cb4b1af6c1ab03f1cefd1d4587eae8924a48640",
+      "name": "wordpress",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "f6af930c6aab1326d9fcb3f1e0024cfc82bca95f",
+      "name": "xwiki",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "2c69ddec3b87323b8014f17b33b9408fe24e62af",
+      "name": "yourls",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "1b1b0800a1bb8637d43035515ef7ba46fbd6d408",
+      "name": "znc",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    },
+    {
+      "blob": "bcc104b8114b6f92ea0d223314ebd4d9b12d38af",
+      "name": "zookeeper",
+      "status": "none",
+      "reason": "No dated, vendor-issued image release-line policy was verified for this inventory."
+    }
+  ]
+}

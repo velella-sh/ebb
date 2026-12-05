@@ -1,0 +1,8029 @@
+{
+  "commit": "4487920cec492d70ce10bf7e1a5cf8a6fd463014",
+  "observedAt": "2026-12-05",
+  "files": [
+    {
+      "name": "almalinux",
+      "blob": "44d87bfecb6afb0881c630ac92976c9f1b27ec01",
+      "tags": []
+    },
+    {
+      "name": "alpine",
+      "blob": "0a5402417f014705797ea83dfc65db2e26219bd0",
+      "tags": [
+        {
+          "tag": "3",
+          "version": "3.25.0"
+        },
+        {
+          "tag": "3.22",
+          "version": "3.22.8"
+        },
+        {
+          "tag": "3.22.8",
+          "version": "3.22.8"
+        },
+        {
+          "tag": "3.23",
+          "version": "3.23.8"
+        },
+        {
+          "tag": "3.23.8",
+          "version": "3.23.8"
+        },
+        {
+          "tag": "3.24",
+          "version": "3.24.4"
+        },
+        {
+          "tag": "3.24.4",
+          "version": "3.24.4"
+        },
+        {
+          "tag": "3.25",
+          "version": "3.25.0"
+        },
+        {
+          "tag": "3.25.0",
+          "version": "3.25.0"
+        }
+      ]
+    },
+    {
+      "name": "amazoncorretto",
+      "blob": "72934b669c25799eadb382aa56571530f2c7d6b7",
+      "tags": [
+        {
+          "tag": "11",
+          "version": "11.0.33"
+        },
+        {
+          "tag": "11-al2",
+          "version": "11.0.33"
+        },
+        {
+          "tag": "11-al2-full",
+          "version": "11.0.33"
+        },
+        {
+          "tag": "11-al2-generic",
+          "version": "11.0.33"
+        },
+        {
+          "tag": "11-al2-generic-jdk",
+          "version": "11.0.33"
+        },
+        {
+          "tag": "11-al2-jdk",
+          "version": "11.0.33"
+        },
+        {
+          "tag": "11-al2-native-headless",
+          "version": "11.0.33"
+        },
+        {
+          "tag": "11-al2-native-jdk",
+          "version": "11.0.33"
+        },
+        {
+          "tag": "11-al2023",
+          "version": "11.0.33"
+        },
+        {
+          "tag": "11-al2023-headful",
+          "version": "11.0.33"
+        },
+        {
+          "tag": "11-al2023-headless",
+          "version": "11.0.33"
+        },
+        {
+          "tag": "11-al2023-jdk",
+          "version": "11.0.33"
+        },
+        {
+          "tag": "11-al2027",
+          "version": "11.0.33"
+        },
+        {
+          "tag": "11-al2027-headful",
+          "version": "11.0.33"
+        },
+        {
+          "tag": "11-al2027-headless",
+          "version": "11.0.33"
+        },
+        {
+          "tag": "11-al2027-jdk",
+          "version": "11.0.33"
+        },
+        {
+          "tag": "11-alpine",
+          "version": "11.0.33"
+        },
+        {
+          "tag": "11-alpine-full",
+          "version": "11.0.33"
+        },
+        {
+          "tag": "11-alpine-jdk",
+          "version": "11.0.33"
+        },
+        {
+          "tag": "11-alpine3.21",
+          "version": "11.0.33"
+        },
+        {
+          "tag": "11-alpine3.21-full",
+          "version": "11.0.33"
+        },
+        {
+          "tag": "11-alpine3.21-jdk",
+          "version": "11.0.33"
+        },
+        {
+          "tag": "11-alpine3.22",
+          "version": "11.0.33"
+        },
+        {
+          "tag": "11-alpine3.22-full",
+          "version": "11.0.33"
+        },
+        {
+          "tag": "11-alpine3.22-jdk",
+          "version": "11.0.33"
+        },
+        {
+          "tag": "11-alpine3.23",
+          "version": "11.0.33"
+        },
+        {
+          "tag": "11-alpine3.23-full",
+          "version": "11.0.33"
+        },
+        {
+          "tag": "11-alpine3.23-jdk",
+          "version": "11.0.33"
+        },
+        {
+          "tag": "11-alpine3.24",
+          "version": "11.0.33"
+        },
+        {
+          "tag": "11-alpine3.24-full",
+          "version": "11.0.33"
+        },
+        {
+          "tag": "11-alpine3.24-jdk",
+          "version": "11.0.33"
+        },
+        {
+          "tag": "11-headful",
+          "version": "11.0.33"
+        },
+        {
+          "tag": "11-headless",
+          "version": "11.0.33"
+        },
+        {
+          "tag": "11-jdk",
+          "version": "11.0.33"
+        },
+        {
+          "tag": "11.0.33",
+          "version": "11.0.33"
+        },
+        {
+          "tag": "11.0.33-al2",
+          "version": "11.0.33"
+        },
+        {
+          "tag": "11.0.33-al2-generic",
+          "version": "11.0.33"
+        },
+        {
+          "tag": "11.0.33-al2-native-headless",
+          "version": "11.0.33"
+        },
+        {
+          "tag": "11.0.33-al2-native-jdk",
+          "version": "11.0.33"
+        },
+        {
+          "tag": "11.0.33-al2023",
+          "version": "11.0.33"
+        },
+        {
+          "tag": "11.0.33-al2023-headful",
+          "version": "11.0.33"
+        },
+        {
+          "tag": "11.0.33-al2023-headless",
+          "version": "11.0.33"
+        },
+        {
+          "tag": "11.0.33-al2027",
+          "version": "11.0.33"
+        },
+        {
+          "tag": "11.0.33-al2027-headful",
+          "version": "11.0.33"
+        },
+        {
+          "tag": "11.0.33-al2027-headless",
+          "version": "11.0.33"
+        },
+        {
+          "tag": "11.0.33-alpine",
+          "version": "11.0.33"
+        },
+        {
+          "tag": "11.0.33-alpine3.21",
+          "version": "11.0.33"
+        },
+        {
+          "tag": "11.0.33-alpine3.22",
+          "version": "11.0.33"
+        },
+        {
+          "tag": "11.0.33-alpine3.23",
+          "version": "11.0.33"
+        },
+        {
+          "tag": "11.0.33-alpine3.24",
+          "version": "11.0.33"
+        },
+        {
+          "tag": "17",
+          "version": "17.0.21"
+        },
+        {
+          "tag": "17-al2",
+          "version": "17.0.21"
+        },
+        {
+          "tag": "17-al2-full",
+          "version": "17.0.21"
+        },
+        {
+          "tag": "17-al2-generic",
+          "version": "17.0.21"
+        },
+        {
+          "tag": "17-al2-generic-jdk",
+          "version": "17.0.21"
+        },
+        {
+          "tag": "17-al2-jdk",
+          "version": "17.0.21"
+        },
+        {
+          "tag": "17-al2-native-headful",
+          "version": "17.0.21"
+        },
+        {
+          "tag": "17-al2-native-headless",
+          "version": "17.0.21"
+        },
+        {
+          "tag": "17-al2-native-jdk",
+          "version": "17.0.21"
+        },
+        {
+          "tag": "17-al2023",
+          "version": "17.0.21"
+        },
+        {
+          "tag": "17-al2023-headful",
+          "version": "17.0.21"
+        },
+        {
+          "tag": "17-al2023-headless",
+          "version": "17.0.21"
+        },
+        {
+          "tag": "17-al2023-jdk",
+          "version": "17.0.21"
+        },
+        {
+          "tag": "17-al2027",
+          "version": "17.0.21"
+        },
+        {
+          "tag": "17-al2027-headful",
+          "version": "17.0.21"
+        },
+        {
+          "tag": "17-al2027-headless",
+          "version": "17.0.21"
+        },
+        {
+          "tag": "17-al2027-jdk",
+          "version": "17.0.21"
+        },
+        {
+          "tag": "17-alpine",
+          "version": "17.0.21"
+        },
+        {
+          "tag": "17-alpine-full",
+          "version": "17.0.21"
+        },
+        {
+          "tag": "17-alpine-jdk",
+          "version": "17.0.21"
+        },
+        {
+          "tag": "17-alpine3.21",
+          "version": "17.0.21"
+        },
+        {
+          "tag": "17-alpine3.21-full",
+          "version": "17.0.21"
+        },
+        {
+          "tag": "17-alpine3.21-jdk",
+          "version": "17.0.21"
+        },
+        {
+          "tag": "17-alpine3.22",
+          "version": "17.0.21"
+        },
+        {
+          "tag": "17-alpine3.22-full",
+          "version": "17.0.21"
+        },
+        {
+          "tag": "17-alpine3.22-jdk",
+          "version": "17.0.21"
+        },
+        {
+          "tag": "17-alpine3.23",
+          "version": "17.0.21"
+        },
+        {
+          "tag": "17-alpine3.23-full",
+          "version": "17.0.21"
+        },
+        {
+          "tag": "17-alpine3.23-jdk",
+          "version": "17.0.21"
+        },
+        {
+          "tag": "17-alpine3.24",
+          "version": "17.0.21"
+        },
+        {
+          "tag": "17-alpine3.24-full",
+          "version": "17.0.21"
+        },
+        {
+          "tag": "17-alpine3.24-jdk",
+          "version": "17.0.21"
+        },
+        {
+          "tag": "17-headful",
+          "version": "17.0.21"
+        },
+        {
+          "tag": "17-headless",
+          "version": "17.0.21"
+        },
+        {
+          "tag": "17-jdk",
+          "version": "17.0.21"
+        },
+        {
+          "tag": "17.0.21",
+          "version": "17.0.21"
+        },
+        {
+          "tag": "17.0.21-al2",
+          "version": "17.0.21"
+        },
+        {
+          "tag": "17.0.21-al2-generic",
+          "version": "17.0.21"
+        },
+        {
+          "tag": "17.0.21-al2-native-headful",
+          "version": "17.0.21"
+        },
+        {
+          "tag": "17.0.21-al2-native-headless",
+          "version": "17.0.21"
+        },
+        {
+          "tag": "17.0.21-al2-native-jdk",
+          "version": "17.0.21"
+        },
+        {
+          "tag": "17.0.21-al2023",
+          "version": "17.0.21"
+        },
+        {
+          "tag": "17.0.21-al2023-headful",
+          "version": "17.0.21"
+        },
+        {
+          "tag": "17.0.21-al2023-headless",
+          "version": "17.0.21"
+        },
+        {
+          "tag": "17.0.21-al2027",
+          "version": "17.0.21"
+        },
+        {
+          "tag": "17.0.21-al2027-headful",
+          "version": "17.0.21"
+        },
+        {
+          "tag": "17.0.21-al2027-headless",
+          "version": "17.0.21"
+        },
+        {
+          "tag": "17.0.21-alpine",
+          "version": "17.0.21"
+        },
+        {
+          "tag": "17.0.21-alpine3.21",
+          "version": "17.0.21"
+        },
+        {
+          "tag": "17.0.21-alpine3.22",
+          "version": "17.0.21"
+        },
+        {
+          "tag": "17.0.21-alpine3.23",
+          "version": "17.0.21"
+        },
+        {
+          "tag": "17.0.21-alpine3.24",
+          "version": "17.0.21"
+        },
+        {
+          "tag": "21",
+          "version": "21.0.13"
+        },
+        {
+          "tag": "21-al2",
+          "version": "21.0.13"
+        },
+        {
+          "tag": "21-al2-full",
+          "version": "21.0.13"
+        },
+        {
+          "tag": "21-al2-generic",
+          "version": "21.0.13"
+        },
+        {
+          "tag": "21-al2-generic-jdk",
+          "version": "21.0.13"
+        },
+        {
+          "tag": "21-al2-jdk",
+          "version": "21.0.13"
+        },
+        {
+          "tag": "21-al2023",
+          "version": "21.0.13"
+        },
+        {
+          "tag": "21-al2023-headful",
+          "version": "21.0.13"
+        },
+        {
+          "tag": "21-al2023-headless",
+          "version": "21.0.13"
+        },
+        {
+          "tag": "21-al2023-jdk",
+          "version": "21.0.13"
+        },
+        {
+          "tag": "21-al2027",
+          "version": "21.0.13"
+        },
+        {
+          "tag": "21-al2027-headful",
+          "version": "21.0.13"
+        },
+        {
+          "tag": "21-al2027-headless",
+          "version": "21.0.13"
+        },
+        {
+          "tag": "21-al2027-jdk",
+          "version": "21.0.13"
+        },
+        {
+          "tag": "21-alpine",
+          "version": "21.0.13"
+        },
+        {
+          "tag": "21-alpine-full",
+          "version": "21.0.13"
+        },
+        {
+          "tag": "21-alpine-jdk",
+          "version": "21.0.13"
+        },
+        {
+          "tag": "21-alpine3.21",
+          "version": "21.0.13"
+        },
+        {
+          "tag": "21-alpine3.21-full",
+          "version": "21.0.13"
+        },
+        {
+          "tag": "21-alpine3.21-jdk",
+          "version": "21.0.13"
+        },
+        {
+          "tag": "21-alpine3.22",
+          "version": "21.0.13"
+        },
+        {
+          "tag": "21-alpine3.22-full",
+          "version": "21.0.13"
+        },
+        {
+          "tag": "21-alpine3.22-jdk",
+          "version": "21.0.13"
+        },
+        {
+          "tag": "21-alpine3.23",
+          "version": "21.0.13"
+        },
+        {
+          "tag": "21-alpine3.23-full",
+          "version": "21.0.13"
+        },
+        {
+          "tag": "21-alpine3.23-jdk",
+          "version": "21.0.13"
+        },
+        {
+          "tag": "21-alpine3.24",
+          "version": "21.0.13"
+        },
+        {
+          "tag": "21-alpine3.24-full",
+          "version": "21.0.13"
+        },
+        {
+          "tag": "21-alpine3.24-jdk",
+          "version": "21.0.13"
+        },
+        {
+          "tag": "21-headful",
+          "version": "21.0.13"
+        },
+        {
+          "tag": "21-headless",
+          "version": "21.0.13"
+        },
+        {
+          "tag": "21-jdk",
+          "version": "21.0.13"
+        },
+        {
+          "tag": "21.0.13",
+          "version": "21.0.13"
+        },
+        {
+          "tag": "21.0.13-al2",
+          "version": "21.0.13"
+        },
+        {
+          "tag": "21.0.13-al2-generic",
+          "version": "21.0.13"
+        },
+        {
+          "tag": "21.0.13-al2023",
+          "version": "21.0.13"
+        },
+        {
+          "tag": "21.0.13-al2023-headful",
+          "version": "21.0.13"
+        },
+        {
+          "tag": "21.0.13-al2023-headless",
+          "version": "21.0.13"
+        },
+        {
+          "tag": "21.0.13-al2027",
+          "version": "21.0.13"
+        },
+        {
+          "tag": "21.0.13-al2027-headful",
+          "version": "21.0.13"
+        },
+        {
+          "tag": "21.0.13-al2027-headless",
+          "version": "21.0.13"
+        },
+        {
+          "tag": "21.0.13-alpine",
+          "version": "21.0.13"
+        },
+        {
+          "tag": "21.0.13-alpine3.21",
+          "version": "21.0.13"
+        },
+        {
+          "tag": "21.0.13-alpine3.22",
+          "version": "21.0.13"
+        },
+        {
+          "tag": "21.0.13-alpine3.23",
+          "version": "21.0.13"
+        },
+        {
+          "tag": "21.0.13-alpine3.24",
+          "version": "21.0.13"
+        },
+        {
+          "tag": "25",
+          "version": "25.0.5"
+        },
+        {
+          "tag": "25-al2023",
+          "version": "25.0.5"
+        },
+        {
+          "tag": "25-al2023-headful",
+          "version": "25.0.5"
+        },
+        {
+          "tag": "25-al2023-headless",
+          "version": "25.0.5"
+        },
+        {
+          "tag": "25-al2023-jdk",
+          "version": "25.0.5"
+        },
+        {
+          "tag": "25-al2027",
+          "version": "25.0.5"
+        },
+        {
+          "tag": "25-al2027-headful",
+          "version": "25.0.5"
+        },
+        {
+          "tag": "25-al2027-headless",
+          "version": "25.0.5"
+        },
+        {
+          "tag": "25-al2027-jdk",
+          "version": "25.0.5"
+        },
+        {
+          "tag": "25-alpine",
+          "version": "25.0.5"
+        },
+        {
+          "tag": "25-alpine-full",
+          "version": "25.0.5"
+        },
+        {
+          "tag": "25-alpine-jdk",
+          "version": "25.0.5"
+        },
+        {
+          "tag": "25-alpine3.21",
+          "version": "25.0.5"
+        },
+        {
+          "tag": "25-alpine3.21-full",
+          "version": "25.0.5"
+        },
+        {
+          "tag": "25-alpine3.21-jdk",
+          "version": "25.0.5"
+        },
+        {
+          "tag": "25-alpine3.22",
+          "version": "25.0.5"
+        },
+        {
+          "tag": "25-alpine3.22-full",
+          "version": "25.0.5"
+        },
+        {
+          "tag": "25-alpine3.22-jdk",
+          "version": "25.0.5"
+        },
+        {
+          "tag": "25-alpine3.23",
+          "version": "25.0.5"
+        },
+        {
+          "tag": "25-alpine3.23-full",
+          "version": "25.0.5"
+        },
+        {
+          "tag": "25-alpine3.23-jdk",
+          "version": "25.0.5"
+        },
+        {
+          "tag": "25-alpine3.24",
+          "version": "25.0.5"
+        },
+        {
+          "tag": "25-alpine3.24-full",
+          "version": "25.0.5"
+        },
+        {
+          "tag": "25-alpine3.24-jdk",
+          "version": "25.0.5"
+        },
+        {
+          "tag": "25-headful",
+          "version": "25.0.5"
+        },
+        {
+          "tag": "25-headless",
+          "version": "25.0.5"
+        },
+        {
+          "tag": "25-jdk",
+          "version": "25.0.5"
+        },
+        {
+          "tag": "25.0.5",
+          "version": "25.0.5"
+        },
+        {
+          "tag": "25.0.5-al2023",
+          "version": "25.0.5"
+        },
+        {
+          "tag": "25.0.5-al2023-headful",
+          "version": "25.0.5"
+        },
+        {
+          "tag": "25.0.5-al2023-headless",
+          "version": "25.0.5"
+        },
+        {
+          "tag": "25.0.5-al2027",
+          "version": "25.0.5"
+        },
+        {
+          "tag": "25.0.5-al2027-headful",
+          "version": "25.0.5"
+        },
+        {
+          "tag": "25.0.5-al2027-headless",
+          "version": "25.0.5"
+        },
+        {
+          "tag": "25.0.5-alpine",
+          "version": "25.0.5"
+        },
+        {
+          "tag": "25.0.5-alpine3.21",
+          "version": "25.0.5"
+        },
+        {
+          "tag": "25.0.5-alpine3.22",
+          "version": "25.0.5"
+        },
+        {
+          "tag": "25.0.5-alpine3.23",
+          "version": "25.0.5"
+        },
+        {
+          "tag": "25.0.5-alpine3.24",
+          "version": "25.0.5"
+        },
+        {
+          "tag": "27",
+          "version": "27.0.1"
+        },
+        {
+          "tag": "27-al2023",
+          "version": "27.0.1"
+        },
+        {
+          "tag": "27-al2023-headful",
+          "version": "27.0.1"
+        },
+        {
+          "tag": "27-al2023-headless",
+          "version": "27.0.1"
+        },
+        {
+          "tag": "27-al2023-jdk",
+          "version": "27.0.1"
+        },
+        {
+          "tag": "27-al2027",
+          "version": "27.0.1"
+        },
+        {
+          "tag": "27-al2027-headful",
+          "version": "27.0.1"
+        },
+        {
+          "tag": "27-al2027-headless",
+          "version": "27.0.1"
+        },
+        {
+          "tag": "27-al2027-jdk",
+          "version": "27.0.1"
+        },
+        {
+          "tag": "27-alpine",
+          "version": "27.0.1"
+        },
+        {
+          "tag": "27-alpine-full",
+          "version": "27.0.1"
+        },
+        {
+          "tag": "27-alpine-jdk",
+          "version": "27.0.1"
+        },
+        {
+          "tag": "27-alpine3.21",
+          "version": "27.0.1"
+        },
+        {
+          "tag": "27-alpine3.21-full",
+          "version": "27.0.1"
+        },
+        {
+          "tag": "27-alpine3.21-jdk",
+          "version": "27.0.1"
+        },
+        {
+          "tag": "27-alpine3.22",
+          "version": "27.0.1"
+        },
+        {
+          "tag": "27-alpine3.22-full",
+          "version": "27.0.1"
+        },
+        {
+          "tag": "27-alpine3.22-jdk",
+          "version": "27.0.1"
+        },
+        {
+          "tag": "27-alpine3.23",
+          "version": "27.0.1"
+        },
+        {
+          "tag": "27-alpine3.23-full",
+          "version": "27.0.1"
+        },
+        {
+          "tag": "27-alpine3.23-jdk",
+          "version": "27.0.1"
+        },
+        {
+          "tag": "27-alpine3.24",
+          "version": "27.0.1"
+        },
+        {
+          "tag": "27-alpine3.24-full",
+          "version": "27.0.1"
+        },
+        {
+          "tag": "27-alpine3.24-jdk",
+          "version": "27.0.1"
+        },
+        {
+          "tag": "27-headful",
+          "version": "27.0.1"
+        },
+        {
+          "tag": "27-headless",
+          "version": "27.0.1"
+        },
+        {
+          "tag": "27-jdk",
+          "version": "27.0.1"
+        },
+        {
+          "tag": "27.0.1",
+          "version": "27.0.1"
+        },
+        {
+          "tag": "27.0.1-al2023",
+          "version": "27.0.1"
+        },
+        {
+          "tag": "27.0.1-al2023-headful",
+          "version": "27.0.1"
+        },
+        {
+          "tag": "27.0.1-al2023-headless",
+          "version": "27.0.1"
+        },
+        {
+          "tag": "27.0.1-al2027",
+          "version": "27.0.1"
+        },
+        {
+          "tag": "27.0.1-al2027-headful",
+          "version": "27.0.1"
+        },
+        {
+          "tag": "27.0.1-al2027-headless",
+          "version": "27.0.1"
+        },
+        {
+          "tag": "27.0.1-alpine",
+          "version": "27.0.1"
+        },
+        {
+          "tag": "27.0.1-alpine3.21",
+          "version": "27.0.1"
+        },
+        {
+          "tag": "27.0.1-alpine3.22",
+          "version": "27.0.1"
+        },
+        {
+          "tag": "27.0.1-alpine3.23",
+          "version": "27.0.1"
+        },
+        {
+          "tag": "27.0.1-alpine3.24",
+          "version": "27.0.1"
+        }
+      ]
+    },
+    {
+      "name": "amazonlinux",
+      "blob": "762c228dbdb7563125f0e298a97fe4983b7ba467",
+      "tags": []
+    },
+    {
+      "name": "couchbase",
+      "blob": "2a1cba44f083b7a000e58f901009cdfa7bd7e524",
+      "tags": [
+        {
+          "tag": "7.6.0",
+          "version": "7.6.0"
+        },
+        {
+          "tag": "7.6.1",
+          "version": "7.6.1"
+        },
+        {
+          "tag": "7.6.10",
+          "version": "7.6.10"
+        },
+        {
+          "tag": "7.6.11",
+          "version": "7.6.11"
+        },
+        {
+          "tag": "7.6.12",
+          "version": "7.6.12"
+        },
+        {
+          "tag": "7.6.2",
+          "version": "7.6.2"
+        },
+        {
+          "tag": "7.6.3",
+          "version": "7.6.3"
+        },
+        {
+          "tag": "7.6.4",
+          "version": "7.6.4"
+        },
+        {
+          "tag": "7.6.5",
+          "version": "7.6.5"
+        },
+        {
+          "tag": "7.6.6",
+          "version": "7.6.6"
+        },
+        {
+          "tag": "7.6.7",
+          "version": "7.6.7"
+        },
+        {
+          "tag": "7.6.8",
+          "version": "7.6.8"
+        },
+        {
+          "tag": "7.6.9",
+          "version": "7.6.9"
+        },
+        {
+          "tag": "8.0.0",
+          "version": "8.0.0"
+        },
+        {
+          "tag": "8.0.1",
+          "version": "8.0.1"
+        },
+        {
+          "tag": "8.0.2",
+          "version": "8.0.2"
+        },
+        {
+          "tag": "8.0.3",
+          "version": "8.0.3"
+        }
+      ]
+    },
+    {
+      "name": "debian",
+      "blob": "74476622e6110df40c67b5f75e17e75ebe6c1669",
+      "tags": []
+    },
+    {
+      "name": "drupal",
+      "blob": "6dc12038eabe87a1a53c97f13c0eb4bd4b9118c1",
+      "tags": [
+        {
+          "tag": "10",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10-apache",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10-apache-bookworm",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10-apache-trixie",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10-fpm",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10-fpm-alpine",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10-fpm-alpine3.23",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10-fpm-alpine3.24",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10-fpm-bookworm",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10-fpm-trixie",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10-php8.3",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10-php8.3-apache",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10-php8.3-apache-bookworm",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10-php8.3-apache-trixie",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10-php8.3-fpm",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10-php8.3-fpm-alpine",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10-php8.3-fpm-alpine3.23",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10-php8.3-fpm-alpine3.24",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10-php8.3-fpm-bookworm",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10-php8.3-fpm-trixie",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10-php8.4",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10-php8.4-apache",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10-php8.4-apache-bookworm",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10-php8.4-apache-trixie",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10-php8.4-fpm",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10-php8.4-fpm-alpine",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10-php8.4-fpm-alpine3.23",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10-php8.4-fpm-alpine3.24",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10-php8.4-fpm-bookworm",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10-php8.4-fpm-trixie",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10.6",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10.6-apache",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10.6-apache-bookworm",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10.6-apache-trixie",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10.6-fpm",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10.6-fpm-alpine",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10.6-fpm-alpine3.23",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10.6-fpm-alpine3.24",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10.6-fpm-bookworm",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10.6-fpm-trixie",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10.6-php8.3",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10.6-php8.3-apache",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10.6-php8.3-apache-bookworm",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10.6-php8.3-apache-trixie",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10.6-php8.3-fpm",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10.6-php8.3-fpm-alpine",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10.6-php8.3-fpm-alpine3.23",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10.6-php8.3-fpm-alpine3.24",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10.6-php8.3-fpm-bookworm",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10.6-php8.3-fpm-trixie",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10.6-php8.4",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10.6-php8.4-apache",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10.6-php8.4-apache-bookworm",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10.6-php8.4-apache-trixie",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10.6-php8.4-fpm",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10.6-php8.4-fpm-alpine",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10.6-php8.4-fpm-alpine3.23",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10.6-php8.4-fpm-alpine3.24",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10.6-php8.4-fpm-bookworm",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10.6-php8.4-fpm-trixie",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10.6.23",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10.6.23-apache",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10.6.23-apache-bookworm",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10.6.23-apache-trixie",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10.6.23-fpm",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10.6.23-fpm-alpine",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10.6.23-fpm-alpine3.23",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10.6.23-fpm-alpine3.24",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10.6.23-fpm-bookworm",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10.6.23-fpm-trixie",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10.6.23-php8.3",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10.6.23-php8.3-apache",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10.6.23-php8.3-apache-bookworm",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10.6.23-php8.3-apache-trixie",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10.6.23-php8.3-fpm",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10.6.23-php8.3-fpm-alpine",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10.6.23-php8.3-fpm-alpine3.23",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10.6.23-php8.3-fpm-alpine3.24",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10.6.23-php8.3-fpm-bookworm",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10.6.23-php8.3-fpm-trixie",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10.6.23-php8.4",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10.6.23-php8.4-apache",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10.6.23-php8.4-apache-bookworm",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10.6.23-php8.4-apache-trixie",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10.6.23-php8.4-fpm",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10.6.23-php8.4-fpm-alpine",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10.6.23-php8.4-fpm-alpine3.23",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10.6.23-php8.4-fpm-alpine3.24",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10.6.23-php8.4-fpm-bookworm",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "10.6.23-php8.4-fpm-trixie",
+          "version": "10.6.23"
+        },
+        {
+          "tag": "11",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11-apache",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11-apache-bookworm",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11-apache-trixie",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11-fpm",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11-fpm-alpine",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11-fpm-alpine3.23",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11-fpm-alpine3.24",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11-fpm-bookworm",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11-fpm-trixie",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11-php8.4",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11-php8.4-apache",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11-php8.4-apache-bookworm",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11-php8.4-apache-trixie",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11-php8.4-fpm",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11-php8.4-fpm-alpine",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11-php8.4-fpm-alpine3.23",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11-php8.4-fpm-alpine3.24",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11-php8.4-fpm-bookworm",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11-php8.4-fpm-trixie",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11-php8.5",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11-php8.5-apache",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11-php8.5-apache-bookworm",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11-php8.5-apache-trixie",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11-php8.5-fpm",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11-php8.5-fpm-alpine",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11-php8.5-fpm-alpine3.23",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11-php8.5-fpm-alpine3.24",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11-php8.5-fpm-bookworm",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11-php8.5-fpm-trixie",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.3",
+          "version": "11.3.23"
+        },
+        {
+          "tag": "11.3-apache",
+          "version": "11.3.23"
+        },
+        {
+          "tag": "11.3-apache-bookworm",
+          "version": "11.3.23"
+        },
+        {
+          "tag": "11.3-apache-trixie",
+          "version": "11.3.23"
+        },
+        {
+          "tag": "11.3-fpm",
+          "version": "11.3.23"
+        },
+        {
+          "tag": "11.3-fpm-alpine",
+          "version": "11.3.23"
+        },
+        {
+          "tag": "11.3-fpm-alpine3.23",
+          "version": "11.3.23"
+        },
+        {
+          "tag": "11.3-fpm-alpine3.24",
+          "version": "11.3.23"
+        },
+        {
+          "tag": "11.3-fpm-bookworm",
+          "version": "11.3.23"
+        },
+        {
+          "tag": "11.3-fpm-trixie",
+          "version": "11.3.23"
+        },
+        {
+          "tag": "11.3-php8.4",
+          "version": "11.3.23"
+        },
+        {
+          "tag": "11.3-php8.4-apache",
+          "version": "11.3.23"
+        },
+        {
+          "tag": "11.3-php8.4-apache-bookworm",
+          "version": "11.3.23"
+        },
+        {
+          "tag": "11.3-php8.4-apache-trixie",
+          "version": "11.3.23"
+        },
+        {
+          "tag": "11.3-php8.4-fpm",
+          "version": "11.3.23"
+        },
+        {
+          "tag": "11.3-php8.4-fpm-alpine",
+          "version": "11.3.23"
+        },
+        {
+          "tag": "11.3-php8.4-fpm-alpine3.23",
+          "version": "11.3.23"
+        },
+        {
+          "tag": "11.3-php8.4-fpm-alpine3.24",
+          "version": "11.3.23"
+        },
+        {
+          "tag": "11.3-php8.4-fpm-bookworm",
+          "version": "11.3.23"
+        },
+        {
+          "tag": "11.3-php8.4-fpm-trixie",
+          "version": "11.3.23"
+        },
+        {
+          "tag": "11.3-php8.5",
+          "version": "11.3.23"
+        },
+        {
+          "tag": "11.3-php8.5-apache",
+          "version": "11.3.23"
+        },
+        {
+          "tag": "11.3-php8.5-apache-bookworm",
+          "version": "11.3.23"
+        },
+        {
+          "tag": "11.3-php8.5-apache-trixie",
+          "version": "11.3.23"
+        },
+        {
+          "tag": "11.3-php8.5-fpm",
+          "version": "11.3.23"
+        },
+        {
+          "tag": "11.3-php8.5-fpm-alpine",
+          "version": "11.3.23"
+        },
+        {
+          "tag": "11.3-php8.5-fpm-alpine3.23",
+          "version": "11.3.23"
+        },
+        {
+          "tag": "11.3-php8.5-fpm-alpine3.24",
+          "version": "11.3.23"
+        },
+        {
+          "tag": "11.3-php8.5-fpm-bookworm",
+          "version": "11.3.23"
+        },
+        {
+          "tag": "11.3-php8.5-fpm-trixie",
+          "version": "11.3.23"
+        },
+        {
+          "tag": "11.3.23",
+          "version": "11.3.23"
+        },
+        {
+          "tag": "11.3.23-apache",
+          "version": "11.3.23"
+        },
+        {
+          "tag": "11.3.23-apache-bookworm",
+          "version": "11.3.23"
+        },
+        {
+          "tag": "11.3.23-apache-trixie",
+          "version": "11.3.23"
+        },
+        {
+          "tag": "11.3.23-fpm",
+          "version": "11.3.23"
+        },
+        {
+          "tag": "11.3.23-fpm-alpine",
+          "version": "11.3.23"
+        },
+        {
+          "tag": "11.3.23-fpm-alpine3.23",
+          "version": "11.3.23"
+        },
+        {
+          "tag": "11.3.23-fpm-alpine3.24",
+          "version": "11.3.23"
+        },
+        {
+          "tag": "11.3.23-fpm-bookworm",
+          "version": "11.3.23"
+        },
+        {
+          "tag": "11.3.23-fpm-trixie",
+          "version": "11.3.23"
+        },
+        {
+          "tag": "11.3.23-php8.4",
+          "version": "11.3.23"
+        },
+        {
+          "tag": "11.3.23-php8.4-apache",
+          "version": "11.3.23"
+        },
+        {
+          "tag": "11.3.23-php8.4-apache-bookworm",
+          "version": "11.3.23"
+        },
+        {
+          "tag": "11.3.23-php8.4-apache-trixie",
+          "version": "11.3.23"
+        },
+        {
+          "tag": "11.3.23-php8.4-fpm",
+          "version": "11.3.23"
+        },
+        {
+          "tag": "11.3.23-php8.4-fpm-alpine",
+          "version": "11.3.23"
+        },
+        {
+          "tag": "11.3.23-php8.4-fpm-alpine3.23",
+          "version": "11.3.23"
+        },
+        {
+          "tag": "11.3.23-php8.4-fpm-alpine3.24",
+          "version": "11.3.23"
+        },
+        {
+          "tag": "11.3.23-php8.4-fpm-bookworm",
+          "version": "11.3.23"
+        },
+        {
+          "tag": "11.3.23-php8.4-fpm-trixie",
+          "version": "11.3.23"
+        },
+        {
+          "tag": "11.3.23-php8.5",
+          "version": "11.3.23"
+        },
+        {
+          "tag": "11.3.23-php8.5-apache",
+          "version": "11.3.23"
+        },
+        {
+          "tag": "11.3.23-php8.5-apache-bookworm",
+          "version": "11.3.23"
+        },
+        {
+          "tag": "11.3.23-php8.5-apache-trixie",
+          "version": "11.3.23"
+        },
+        {
+          "tag": "11.3.23-php8.5-fpm",
+          "version": "11.3.23"
+        },
+        {
+          "tag": "11.3.23-php8.5-fpm-alpine",
+          "version": "11.3.23"
+        },
+        {
+          "tag": "11.3.23-php8.5-fpm-alpine3.23",
+          "version": "11.3.23"
+        },
+        {
+          "tag": "11.3.23-php8.5-fpm-alpine3.24",
+          "version": "11.3.23"
+        },
+        {
+          "tag": "11.3.23-php8.5-fpm-bookworm",
+          "version": "11.3.23"
+        },
+        {
+          "tag": "11.3.23-php8.5-fpm-trixie",
+          "version": "11.3.23"
+        },
+        {
+          "tag": "11.4",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.4-apache",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.4-apache-bookworm",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.4-apache-trixie",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.4-fpm",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.4-fpm-alpine",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.4-fpm-alpine3.23",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.4-fpm-alpine3.24",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.4-fpm-bookworm",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.4-fpm-trixie",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.4-php8.4",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.4-php8.4-apache",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.4-php8.4-apache-bookworm",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.4-php8.4-apache-trixie",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.4-php8.4-fpm",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.4-php8.4-fpm-alpine",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.4-php8.4-fpm-alpine3.23",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.4-php8.4-fpm-alpine3.24",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.4-php8.4-fpm-bookworm",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.4-php8.4-fpm-trixie",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.4-php8.5",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.4-php8.5-apache",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.4-php8.5-apache-bookworm",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.4-php8.5-apache-trixie",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.4-php8.5-fpm",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.4-php8.5-fpm-alpine",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.4-php8.5-fpm-alpine3.23",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.4-php8.5-fpm-alpine3.24",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.4-php8.5-fpm-bookworm",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.4-php8.5-fpm-trixie",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.4.14",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.4.14-apache",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.4.14-apache-bookworm",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.4.14-apache-trixie",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.4.14-fpm",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.4.14-fpm-alpine",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.4.14-fpm-alpine3.23",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.4.14-fpm-alpine3.24",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.4.14-fpm-bookworm",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.4.14-fpm-trixie",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.4.14-php8.4",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.4.14-php8.4-apache",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.4.14-php8.4-apache-bookworm",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.4.14-php8.4-apache-trixie",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.4.14-php8.4-fpm",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.4.14-php8.4-fpm-alpine",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.4.14-php8.4-fpm-alpine3.23",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.4.14-php8.4-fpm-alpine3.24",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.4.14-php8.4-fpm-bookworm",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.4.14-php8.4-fpm-trixie",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.4.14-php8.5",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.4.14-php8.5-apache",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.4.14-php8.5-apache-bookworm",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.4.14-php8.5-apache-trixie",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.4.14-php8.5-fpm",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.4.14-php8.5-fpm-alpine",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.4.14-php8.5-fpm-alpine3.23",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.4.14-php8.5-fpm-alpine3.24",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.4.14-php8.5-fpm-bookworm",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.4.14-php8.5-fpm-trixie",
+          "version": "11.4.14"
+        }
+      ]
+    },
+    {
+      "name": "eclipse-temurin",
+      "blob": "28a7894117625c3706a7006cf97a72fe0cde6a21",
+      "tags": []
+    },
+    {
+      "name": "fedora",
+      "blob": "f1f88afa0c7abf340db2392d61b413d7cdcd2ad2",
+      "tags": []
+    },
+    {
+      "name": "golang",
+      "blob": "53d7e0c6f1838898908b183c557f1fafd29c54c2",
+      "tags": [
+        {
+          "tag": "1",
+          "version": "1.27.4"
+        },
+        {
+          "tag": "1-alpine",
+          "version": "1.27.4"
+        },
+        {
+          "tag": "1-alpine3.23",
+          "version": "1.27.4"
+        },
+        {
+          "tag": "1-alpine3.24",
+          "version": "1.27.4"
+        },
+        {
+          "tag": "1-bookworm",
+          "version": "1.27.4"
+        },
+        {
+          "tag": "1-nanoserver",
+          "version": "1.27.4"
+        },
+        {
+          "tag": "1-nanoserver-ltsc2022",
+          "version": "1.27.4"
+        },
+        {
+          "tag": "1-nanoserver-ltsc2025",
+          "version": "1.27.4"
+        },
+        {
+          "tag": "1-trixie",
+          "version": "1.27.4"
+        },
+        {
+          "tag": "1-windowsservercore",
+          "version": "1.27.4"
+        },
+        {
+          "tag": "1-windowsservercore-ltsc2022",
+          "version": "1.27.4"
+        },
+        {
+          "tag": "1-windowsservercore-ltsc2025",
+          "version": "1.27.4"
+        },
+        {
+          "tag": "1.26",
+          "version": "1.26.11"
+        },
+        {
+          "tag": "1.26-alpine",
+          "version": "1.26.11"
+        },
+        {
+          "tag": "1.26-alpine3.23",
+          "version": "1.26.11"
+        },
+        {
+          "tag": "1.26-alpine3.24",
+          "version": "1.26.11"
+        },
+        {
+          "tag": "1.26-bookworm",
+          "version": "1.26.11"
+        },
+        {
+          "tag": "1.26-nanoserver",
+          "version": "1.26.11"
+        },
+        {
+          "tag": "1.26-nanoserver-ltsc2022",
+          "version": "1.26.11"
+        },
+        {
+          "tag": "1.26-nanoserver-ltsc2025",
+          "version": "1.26.11"
+        },
+        {
+          "tag": "1.26-trixie",
+          "version": "1.26.11"
+        },
+        {
+          "tag": "1.26-windowsservercore",
+          "version": "1.26.11"
+        },
+        {
+          "tag": "1.26-windowsservercore-ltsc2022",
+          "version": "1.26.11"
+        },
+        {
+          "tag": "1.26-windowsservercore-ltsc2025",
+          "version": "1.26.11"
+        },
+        {
+          "tag": "1.26.11",
+          "version": "1.26.11"
+        },
+        {
+          "tag": "1.26.11-alpine",
+          "version": "1.26.11"
+        },
+        {
+          "tag": "1.26.11-alpine3.23",
+          "version": "1.26.11"
+        },
+        {
+          "tag": "1.26.11-alpine3.24",
+          "version": "1.26.11"
+        },
+        {
+          "tag": "1.26.11-bookworm",
+          "version": "1.26.11"
+        },
+        {
+          "tag": "1.26.11-nanoserver",
+          "version": "1.26.11"
+        },
+        {
+          "tag": "1.26.11-nanoserver-ltsc2022",
+          "version": "1.26.11"
+        },
+        {
+          "tag": "1.26.11-nanoserver-ltsc2025",
+          "version": "1.26.11"
+        },
+        {
+          "tag": "1.26.11-trixie",
+          "version": "1.26.11"
+        },
+        {
+          "tag": "1.26.11-windowsservercore",
+          "version": "1.26.11"
+        },
+        {
+          "tag": "1.26.11-windowsservercore-ltsc2022",
+          "version": "1.26.11"
+        },
+        {
+          "tag": "1.26.11-windowsservercore-ltsc2025",
+          "version": "1.26.11"
+        },
+        {
+          "tag": "1.27",
+          "version": "1.27.4"
+        },
+        {
+          "tag": "1.27-alpine",
+          "version": "1.27.4"
+        },
+        {
+          "tag": "1.27-alpine3.23",
+          "version": "1.27.4"
+        },
+        {
+          "tag": "1.27-alpine3.24",
+          "version": "1.27.4"
+        },
+        {
+          "tag": "1.27-bookworm",
+          "version": "1.27.4"
+        },
+        {
+          "tag": "1.27-nanoserver",
+          "version": "1.27.4"
+        },
+        {
+          "tag": "1.27-nanoserver-ltsc2022",
+          "version": "1.27.4"
+        },
+        {
+          "tag": "1.27-nanoserver-ltsc2025",
+          "version": "1.27.4"
+        },
+        {
+          "tag": "1.27-trixie",
+          "version": "1.27.4"
+        },
+        {
+          "tag": "1.27-windowsservercore",
+          "version": "1.27.4"
+        },
+        {
+          "tag": "1.27-windowsservercore-ltsc2022",
+          "version": "1.27.4"
+        },
+        {
+          "tag": "1.27-windowsservercore-ltsc2025",
+          "version": "1.27.4"
+        },
+        {
+          "tag": "1.27.4",
+          "version": "1.27.4"
+        },
+        {
+          "tag": "1.27.4-alpine",
+          "version": "1.27.4"
+        },
+        {
+          "tag": "1.27.4-alpine3.23",
+          "version": "1.27.4"
+        },
+        {
+          "tag": "1.27.4-alpine3.24",
+          "version": "1.27.4"
+        },
+        {
+          "tag": "1.27.4-bookworm",
+          "version": "1.27.4"
+        },
+        {
+          "tag": "1.27.4-nanoserver",
+          "version": "1.27.4"
+        },
+        {
+          "tag": "1.27.4-nanoserver-ltsc2022",
+          "version": "1.27.4"
+        },
+        {
+          "tag": "1.27.4-nanoserver-ltsc2025",
+          "version": "1.27.4"
+        },
+        {
+          "tag": "1.27.4-trixie",
+          "version": "1.27.4"
+        },
+        {
+          "tag": "1.27.4-windowsservercore",
+          "version": "1.27.4"
+        },
+        {
+          "tag": "1.27.4-windowsservercore-ltsc2022",
+          "version": "1.27.4"
+        },
+        {
+          "tag": "1.27.4-windowsservercore-ltsc2025",
+          "version": "1.27.4"
+        }
+      ]
+    },
+    {
+      "name": "joomla",
+      "blob": "533a075ee91913f73f460aecdfc122338f8a04a7",
+      "tags": [
+        {
+          "tag": "5",
+          "version": "5.4.12"
+        },
+        {
+          "tag": "5-apache",
+          "version": "5.4.12"
+        },
+        {
+          "tag": "5-php8.2-apache",
+          "version": "5.4.12"
+        },
+        {
+          "tag": "5-php8.2-fpm",
+          "version": "5.4.12"
+        },
+        {
+          "tag": "5-php8.2-fpm-alpine",
+          "version": "5.4.12"
+        },
+        {
+          "tag": "5-php8.3",
+          "version": "5.4.12"
+        },
+        {
+          "tag": "5-php8.3-apache",
+          "version": "5.4.12"
+        },
+        {
+          "tag": "5-php8.3-fpm",
+          "version": "5.4.12"
+        },
+        {
+          "tag": "5-php8.3-fpm-alpine",
+          "version": "5.4.12"
+        },
+        {
+          "tag": "5.4",
+          "version": "5.4.12"
+        },
+        {
+          "tag": "5.4-apache",
+          "version": "5.4.12"
+        },
+        {
+          "tag": "5.4-php8.2-apache",
+          "version": "5.4.12"
+        },
+        {
+          "tag": "5.4-php8.2-fpm",
+          "version": "5.4.12"
+        },
+        {
+          "tag": "5.4-php8.2-fpm-alpine",
+          "version": "5.4.12"
+        },
+        {
+          "tag": "5.4-php8.3",
+          "version": "5.4.12"
+        },
+        {
+          "tag": "5.4-php8.3-apache",
+          "version": "5.4.12"
+        },
+        {
+          "tag": "5.4-php8.3-fpm",
+          "version": "5.4.12"
+        },
+        {
+          "tag": "5.4-php8.3-fpm-alpine",
+          "version": "5.4.12"
+        },
+        {
+          "tag": "5.4.12",
+          "version": "5.4.12"
+        },
+        {
+          "tag": "5.4.12-apache",
+          "version": "5.4.12"
+        },
+        {
+          "tag": "5.4.12-php8.2-apache",
+          "version": "5.4.12"
+        },
+        {
+          "tag": "5.4.12-php8.2-fpm",
+          "version": "5.4.12"
+        },
+        {
+          "tag": "5.4.12-php8.2-fpm-alpine",
+          "version": "5.4.12"
+        },
+        {
+          "tag": "5.4.12-php8.3",
+          "version": "5.4.12"
+        },
+        {
+          "tag": "5.4.12-php8.3-apache",
+          "version": "5.4.12"
+        },
+        {
+          "tag": "5.4.12-php8.3-fpm",
+          "version": "5.4.12"
+        },
+        {
+          "tag": "5.4.12-php8.3-fpm-alpine",
+          "version": "5.4.12"
+        },
+        {
+          "tag": "6",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6-apache",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6-apache-dev",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6-dev",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6-php8.3-apache",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6-php8.3-apache-dev",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6-php8.3-fpm",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6-php8.3-fpm-alpine",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6-php8.3-fpm-alpine-dev",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6-php8.3-fpm-dev",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6-php8.4",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6-php8.4-apache",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6-php8.4-apache-dev",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6-php8.4-dev",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6-php8.4-fpm",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6-php8.4-fpm-alpine",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6-php8.4-fpm-alpine-dev",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6-php8.4-fpm-dev",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6-php8.5-apache",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6-php8.5-apache-dev",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6-php8.5-fpm",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6-php8.5-fpm-alpine",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6-php8.5-fpm-alpine-dev",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6-php8.5-fpm-dev",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6.2",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6.2-apache",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6.2-apache-dev",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6.2-dev",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6.2-php8.3-apache",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6.2-php8.3-apache-dev",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6.2-php8.3-fpm",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6.2-php8.3-fpm-alpine",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6.2-php8.3-fpm-alpine-dev",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6.2-php8.3-fpm-dev",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6.2-php8.4",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6.2-php8.4-apache",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6.2-php8.4-apache-dev",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6.2-php8.4-dev",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6.2-php8.4-fpm",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6.2-php8.4-fpm-alpine",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6.2-php8.4-fpm-alpine-dev",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6.2-php8.4-fpm-dev",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6.2-php8.5-apache",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6.2-php8.5-apache-dev",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6.2-php8.5-fpm",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6.2-php8.5-fpm-alpine",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6.2-php8.5-fpm-alpine-dev",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6.2-php8.5-fpm-dev",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6.2.2",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6.2.2-apache",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6.2.2-apache-dev",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6.2.2-dev",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6.2.2-php8.3-apache",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6.2.2-php8.3-apache-dev",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6.2.2-php8.3-fpm",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6.2.2-php8.3-fpm-alpine",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6.2.2-php8.3-fpm-alpine-dev",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6.2.2-php8.3-fpm-dev",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6.2.2-php8.4",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6.2.2-php8.4-apache",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6.2.2-php8.4-apache-dev",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6.2.2-php8.4-dev",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6.2.2-php8.4-fpm",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6.2.2-php8.4-fpm-alpine",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6.2.2-php8.4-fpm-alpine-dev",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6.2.2-php8.4-fpm-dev",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6.2.2-php8.5-apache",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6.2.2-php8.5-apache-dev",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6.2.2-php8.5-fpm",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6.2.2-php8.5-fpm-alpine",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6.2.2-php8.5-fpm-alpine-dev",
+          "version": "6.2.2"
+        },
+        {
+          "tag": "6.2.2-php8.5-fpm-dev",
+          "version": "6.2.2"
+        }
+      ]
+    },
+    {
+      "name": "mariadb",
+      "blob": "d33cf0e66184bc5e31a3eab80dffff402eb60044",
+      "tags": [
+        {
+          "tag": "10",
+          "version": "10.11.20"
+        },
+        {
+          "tag": "10-jammy",
+          "version": "10.11.20"
+        },
+        {
+          "tag": "10-ubi",
+          "version": "10.11.20"
+        },
+        {
+          "tag": "10-ubi9",
+          "version": "10.11.20"
+        },
+        {
+          "tag": "10.11",
+          "version": "10.11.20"
+        },
+        {
+          "tag": "10.11-jammy",
+          "version": "10.11.20"
+        },
+        {
+          "tag": "10.11-noble",
+          "version": "10.11.20"
+        },
+        {
+          "tag": "10.11-ubi",
+          "version": "10.11.20"
+        },
+        {
+          "tag": "10.11-ubi9",
+          "version": "10.11.20"
+        },
+        {
+          "tag": "10.11.20",
+          "version": "10.11.20"
+        },
+        {
+          "tag": "10.11.20-jammy",
+          "version": "10.11.20"
+        },
+        {
+          "tag": "10.11.20-noble",
+          "version": "10.11.20"
+        },
+        {
+          "tag": "10.11.20-ubi",
+          "version": "10.11.20"
+        },
+        {
+          "tag": "10.11.20-ubi9",
+          "version": "10.11.20"
+        },
+        {
+          "tag": "11",
+          "version": "11.8.10"
+        },
+        {
+          "tag": "11-noble",
+          "version": "11.8.10"
+        },
+        {
+          "tag": "11-ubi",
+          "version": "11.8.10"
+        },
+        {
+          "tag": "11-ubi9",
+          "version": "11.8.10"
+        },
+        {
+          "tag": "11.4",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.4-noble",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.4-ubi",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.4-ubi9",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.4.14",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.4.14-noble",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.4.14-ubi",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.4.14-ubi9",
+          "version": "11.4.14"
+        },
+        {
+          "tag": "11.8",
+          "version": "11.8.10"
+        },
+        {
+          "tag": "11.8-noble",
+          "version": "11.8.10"
+        },
+        {
+          "tag": "11.8-ubi",
+          "version": "11.8.10"
+        },
+        {
+          "tag": "11.8-ubi9",
+          "version": "11.8.10"
+        },
+        {
+          "tag": "11.8.10",
+          "version": "11.8.10"
+        },
+        {
+          "tag": "11.8.10-noble",
+          "version": "11.8.10"
+        },
+        {
+          "tag": "11.8.10-ubi",
+          "version": "11.8.10"
+        },
+        {
+          "tag": "11.8.10-ubi9",
+          "version": "11.8.10"
+        },
+        {
+          "tag": "12",
+          "version": "12.3.4"
+        },
+        {
+          "tag": "12-noble",
+          "version": "12.3.4"
+        },
+        {
+          "tag": "12-ubi",
+          "version": "12.3.4"
+        },
+        {
+          "tag": "12-ubi10",
+          "version": "12.3.4"
+        },
+        {
+          "tag": "12.3",
+          "version": "12.3.4"
+        },
+        {
+          "tag": "12.3-noble",
+          "version": "12.3.4"
+        },
+        {
+          "tag": "12.3-ubi",
+          "version": "12.3.4"
+        },
+        {
+          "tag": "12.3-ubi10",
+          "version": "12.3.4"
+        },
+        {
+          "tag": "12.3.4",
+          "version": "12.3.4"
+        },
+        {
+          "tag": "12.3.4-noble",
+          "version": "12.3.4"
+        },
+        {
+          "tag": "12.3.4-ubi",
+          "version": "12.3.4"
+        },
+        {
+          "tag": "12.3.4-ubi10",
+          "version": "12.3.4"
+        },
+        {
+          "tag": "13",
+          "version": "13.1.2"
+        },
+        {
+          "tag": "13-resolute",
+          "version": "13.1.2"
+        },
+        {
+          "tag": "13-ubi",
+          "version": "13.1.2"
+        },
+        {
+          "tag": "13-ubi10",
+          "version": "13.1.2"
+        },
+        {
+          "tag": "13.1",
+          "version": "13.1.2"
+        },
+        {
+          "tag": "13.1-resolute",
+          "version": "13.1.2"
+        },
+        {
+          "tag": "13.1-ubi",
+          "version": "13.1.2"
+        },
+        {
+          "tag": "13.1-ubi10",
+          "version": "13.1.2"
+        },
+        {
+          "tag": "13.1.2",
+          "version": "13.1.2"
+        },
+        {
+          "tag": "13.1.2-resolute",
+          "version": "13.1.2"
+        },
+        {
+          "tag": "13.1.2-ubi",
+          "version": "13.1.2"
+        },
+        {
+          "tag": "13.1.2-ubi10",
+          "version": "13.1.2"
+        }
+      ]
+    },
+    {
+      "name": "mongo",
+      "blob": "db58d2cf8b8417d587c88f06a1c674040cfe1fd4",
+      "tags": [
+        {
+          "tag": "7",
+          "version": "7.0.48"
+        },
+        {
+          "tag": "7-jammy",
+          "version": "7.0.48"
+        },
+        {
+          "tag": "7-nanoserver",
+          "version": "7.0.48"
+        },
+        {
+          "tag": "7-nanoserver-ltsc2022",
+          "version": "7.0.48"
+        },
+        {
+          "tag": "7-windowsservercore",
+          "version": "7.0.48"
+        },
+        {
+          "tag": "7-windowsservercore-ltsc2022",
+          "version": "7.0.48"
+        },
+        {
+          "tag": "7-windowsservercore-ltsc2025",
+          "version": "7.0.48"
+        },
+        {
+          "tag": "7.0",
+          "version": "7.0.48"
+        },
+        {
+          "tag": "7.0-jammy",
+          "version": "7.0.48"
+        },
+        {
+          "tag": "7.0-nanoserver",
+          "version": "7.0.48"
+        },
+        {
+          "tag": "7.0-nanoserver-ltsc2022",
+          "version": "7.0.48"
+        },
+        {
+          "tag": "7.0-windowsservercore",
+          "version": "7.0.48"
+        },
+        {
+          "tag": "7.0-windowsservercore-ltsc2022",
+          "version": "7.0.48"
+        },
+        {
+          "tag": "7.0-windowsservercore-ltsc2025",
+          "version": "7.0.48"
+        },
+        {
+          "tag": "7.0.48",
+          "version": "7.0.48"
+        },
+        {
+          "tag": "7.0.48-jammy",
+          "version": "7.0.48"
+        },
+        {
+          "tag": "7.0.48-nanoserver",
+          "version": "7.0.48"
+        },
+        {
+          "tag": "7.0.48-nanoserver-ltsc2022",
+          "version": "7.0.48"
+        },
+        {
+          "tag": "7.0.48-windowsservercore",
+          "version": "7.0.48"
+        },
+        {
+          "tag": "7.0.48-windowsservercore-ltsc2022",
+          "version": "7.0.48"
+        },
+        {
+          "tag": "7.0.48-windowsservercore-ltsc2025",
+          "version": "7.0.48"
+        },
+        {
+          "tag": "8",
+          "version": "8.3.17"
+        },
+        {
+          "tag": "8-nanoserver",
+          "version": "8.3.17"
+        },
+        {
+          "tag": "8-nanoserver-ltsc2022",
+          "version": "8.3.17"
+        },
+        {
+          "tag": "8-noble",
+          "version": "8.3.17"
+        },
+        {
+          "tag": "8-windowsservercore",
+          "version": "8.3.17"
+        },
+        {
+          "tag": "8-windowsservercore-ltsc2022",
+          "version": "8.3.17"
+        },
+        {
+          "tag": "8-windowsservercore-ltsc2025",
+          "version": "8.3.17"
+        },
+        {
+          "tag": "8.0",
+          "version": "8.0.38"
+        },
+        {
+          "tag": "8.0-nanoserver",
+          "version": "8.0.38"
+        },
+        {
+          "tag": "8.0-nanoserver-ltsc2022",
+          "version": "8.0.38"
+        },
+        {
+          "tag": "8.0-noble",
+          "version": "8.0.38"
+        },
+        {
+          "tag": "8.0-windowsservercore",
+          "version": "8.0.38"
+        },
+        {
+          "tag": "8.0-windowsservercore-ltsc2022",
+          "version": "8.0.38"
+        },
+        {
+          "tag": "8.0-windowsservercore-ltsc2025",
+          "version": "8.0.38"
+        },
+        {
+          "tag": "8.0.38",
+          "version": "8.0.38"
+        },
+        {
+          "tag": "8.0.38-nanoserver",
+          "version": "8.0.38"
+        },
+        {
+          "tag": "8.0.38-nanoserver-ltsc2022",
+          "version": "8.0.38"
+        },
+        {
+          "tag": "8.0.38-noble",
+          "version": "8.0.38"
+        },
+        {
+          "tag": "8.0.38-windowsservercore",
+          "version": "8.0.38"
+        },
+        {
+          "tag": "8.0.38-windowsservercore-ltsc2022",
+          "version": "8.0.38"
+        },
+        {
+          "tag": "8.0.38-windowsservercore-ltsc2025",
+          "version": "8.0.38"
+        },
+        {
+          "tag": "8.3",
+          "version": "8.3.17"
+        },
+        {
+          "tag": "8.3-nanoserver",
+          "version": "8.3.17"
+        },
+        {
+          "tag": "8.3-nanoserver-ltsc2022",
+          "version": "8.3.17"
+        },
+        {
+          "tag": "8.3-noble",
+          "version": "8.3.17"
+        },
+        {
+          "tag": "8.3-windowsservercore",
+          "version": "8.3.17"
+        },
+        {
+          "tag": "8.3-windowsservercore-ltsc2022",
+          "version": "8.3.17"
+        },
+        {
+          "tag": "8.3-windowsservercore-ltsc2025",
+          "version": "8.3.17"
+        },
+        {
+          "tag": "8.3.17",
+          "version": "8.3.17"
+        },
+        {
+          "tag": "8.3.17-nanoserver",
+          "version": "8.3.17"
+        },
+        {
+          "tag": "8.3.17-nanoserver-ltsc2022",
+          "version": "8.3.17"
+        },
+        {
+          "tag": "8.3.17-noble",
+          "version": "8.3.17"
+        },
+        {
+          "tag": "8.3.17-windowsservercore",
+          "version": "8.3.17"
+        },
+        {
+          "tag": "8.3.17-windowsservercore-ltsc2022",
+          "version": "8.3.17"
+        },
+        {
+          "tag": "8.3.17-windowsservercore-ltsc2025",
+          "version": "8.3.17"
+        },
+        {
+          "tag": "9",
+          "version": "9.0.8"
+        },
+        {
+          "tag": "9-nanoserver",
+          "version": "9.0.8"
+        },
+        {
+          "tag": "9-nanoserver-ltsc2022",
+          "version": "9.0.8"
+        },
+        {
+          "tag": "9-resolute",
+          "version": "9.0.8"
+        },
+        {
+          "tag": "9-windowsservercore",
+          "version": "9.0.8"
+        },
+        {
+          "tag": "9-windowsservercore-ltsc2022",
+          "version": "9.0.8"
+        },
+        {
+          "tag": "9-windowsservercore-ltsc2025",
+          "version": "9.0.8"
+        },
+        {
+          "tag": "9.0",
+          "version": "9.0.8"
+        },
+        {
+          "tag": "9.0-nanoserver",
+          "version": "9.0.8"
+        },
+        {
+          "tag": "9.0-nanoserver-ltsc2022",
+          "version": "9.0.8"
+        },
+        {
+          "tag": "9.0-resolute",
+          "version": "9.0.8"
+        },
+        {
+          "tag": "9.0-windowsservercore",
+          "version": "9.0.8"
+        },
+        {
+          "tag": "9.0-windowsservercore-ltsc2022",
+          "version": "9.0.8"
+        },
+        {
+          "tag": "9.0-windowsservercore-ltsc2025",
+          "version": "9.0.8"
+        },
+        {
+          "tag": "9.0.8",
+          "version": "9.0.8"
+        },
+        {
+          "tag": "9.0.8-nanoserver",
+          "version": "9.0.8"
+        },
+        {
+          "tag": "9.0.8-nanoserver-ltsc2022",
+          "version": "9.0.8"
+        },
+        {
+          "tag": "9.0.8-resolute",
+          "version": "9.0.8"
+        },
+        {
+          "tag": "9.0.8-windowsservercore",
+          "version": "9.0.8"
+        },
+        {
+          "tag": "9.0.8-windowsservercore-ltsc2022",
+          "version": "9.0.8"
+        },
+        {
+          "tag": "9.0.8-windowsservercore-ltsc2025",
+          "version": "9.0.8"
+        }
+      ]
+    },
+    {
+      "name": "mysql",
+      "blob": "0870b245f15c80e497f91c3da79ebc4ce347a5da",
+      "tags": [
+        {
+          "tag": "26",
+          "version": "26.10.0"
+        },
+        {
+          "tag": "26-oracle",
+          "version": "26.10.0"
+        },
+        {
+          "tag": "26-oraclelinux9",
+          "version": "26.10.0"
+        },
+        {
+          "tag": "26.10",
+          "version": "26.10.0"
+        },
+        {
+          "tag": "26.10-oracle",
+          "version": "26.10.0"
+        },
+        {
+          "tag": "26.10-oraclelinux9",
+          "version": "26.10.0"
+        },
+        {
+          "tag": "26.10.0",
+          "version": "26.10.0"
+        },
+        {
+          "tag": "26.10.0-oracle",
+          "version": "26.10.0"
+        },
+        {
+          "tag": "26.10.0-oraclelinux9",
+          "version": "26.10.0"
+        },
+        {
+          "tag": "8",
+          "version": "8.4.13"
+        },
+        {
+          "tag": "8-oracle",
+          "version": "8.4.13"
+        },
+        {
+          "tag": "8-oraclelinux9",
+          "version": "8.4.13"
+        },
+        {
+          "tag": "8.4",
+          "version": "8.4.13"
+        },
+        {
+          "tag": "8.4-oracle",
+          "version": "8.4.13"
+        },
+        {
+          "tag": "8.4-oraclelinux9",
+          "version": "8.4.13"
+        },
+        {
+          "tag": "8.4.13",
+          "version": "8.4.13"
+        },
+        {
+          "tag": "8.4.13-oracle",
+          "version": "8.4.13"
+        },
+        {
+          "tag": "8.4.13-oraclelinux9",
+          "version": "8.4.13"
+        },
+        {
+          "tag": "9",
+          "version": "9.7.4"
+        },
+        {
+          "tag": "9-oracle",
+          "version": "9.7.4"
+        },
+        {
+          "tag": "9-oraclelinux9",
+          "version": "9.7.4"
+        },
+        {
+          "tag": "9.7",
+          "version": "9.7.4"
+        },
+        {
+          "tag": "9.7-oracle",
+          "version": "9.7.4"
+        },
+        {
+          "tag": "9.7-oraclelinux9",
+          "version": "9.7.4"
+        },
+        {
+          "tag": "9.7.4",
+          "version": "9.7.4"
+        },
+        {
+          "tag": "9.7.4-oracle",
+          "version": "9.7.4"
+        },
+        {
+          "tag": "9.7.4-oraclelinux9",
+          "version": "9.7.4"
+        }
+      ]
+    },
+    {
+      "name": "nextcloud",
+      "blob": "420cef41242706a420080d71756061b0617fa9cc",
+      "tags": [
+        {
+          "tag": "32",
+          "version": "32.0.15"
+        },
+        {
+          "tag": "32-apache",
+          "version": "32.0.15"
+        },
+        {
+          "tag": "32-fpm",
+          "version": "32.0.15"
+        },
+        {
+          "tag": "32-fpm-alpine",
+          "version": "32.0.15"
+        },
+        {
+          "tag": "32.0",
+          "version": "32.0.15"
+        },
+        {
+          "tag": "32.0-apache",
+          "version": "32.0.15"
+        },
+        {
+          "tag": "32.0-fpm",
+          "version": "32.0.15"
+        },
+        {
+          "tag": "32.0-fpm-alpine",
+          "version": "32.0.15"
+        },
+        {
+          "tag": "32.0.15",
+          "version": "32.0.15"
+        },
+        {
+          "tag": "32.0.15-apache",
+          "version": "32.0.15"
+        },
+        {
+          "tag": "32.0.15-fpm",
+          "version": "32.0.15"
+        },
+        {
+          "tag": "32.0.15-fpm-alpine",
+          "version": "32.0.15"
+        },
+        {
+          "tag": "33",
+          "version": "33.0.11"
+        },
+        {
+          "tag": "33-apache",
+          "version": "33.0.11"
+        },
+        {
+          "tag": "33-fpm",
+          "version": "33.0.11"
+        },
+        {
+          "tag": "33-fpm-alpine",
+          "version": "33.0.11"
+        },
+        {
+          "tag": "33.0",
+          "version": "33.0.11"
+        },
+        {
+          "tag": "33.0-apache",
+          "version": "33.0.11"
+        },
+        {
+          "tag": "33.0-fpm",
+          "version": "33.0.11"
+        },
+        {
+          "tag": "33.0-fpm-alpine",
+          "version": "33.0.11"
+        },
+        {
+          "tag": "33.0.11",
+          "version": "33.0.11"
+        },
+        {
+          "tag": "33.0.11-apache",
+          "version": "33.0.11"
+        },
+        {
+          "tag": "33.0.11-fpm",
+          "version": "33.0.11"
+        },
+        {
+          "tag": "33.0.11-fpm-alpine",
+          "version": "33.0.11"
+        },
+        {
+          "tag": "34",
+          "version": "34.0.6"
+        },
+        {
+          "tag": "34-apache",
+          "version": "34.0.6"
+        },
+        {
+          "tag": "34-fpm",
+          "version": "34.0.6"
+        },
+        {
+          "tag": "34-fpm-alpine",
+          "version": "34.0.6"
+        },
+        {
+          "tag": "34.0",
+          "version": "34.0.6"
+        },
+        {
+          "tag": "34.0-apache",
+          "version": "34.0.6"
+        },
+        {
+          "tag": "34.0-fpm",
+          "version": "34.0.6"
+        },
+        {
+          "tag": "34.0-fpm-alpine",
+          "version": "34.0.6"
+        },
+        {
+          "tag": "34.0.6",
+          "version": "34.0.6"
+        },
+        {
+          "tag": "34.0.6-apache",
+          "version": "34.0.6"
+        },
+        {
+          "tag": "34.0.6-fpm",
+          "version": "34.0.6"
+        },
+        {
+          "tag": "34.0.6-fpm-alpine",
+          "version": "34.0.6"
+        },
+        {
+          "tag": "35",
+          "version": "35.0.3"
+        },
+        {
+          "tag": "35-apache",
+          "version": "35.0.3"
+        },
+        {
+          "tag": "35-fpm",
+          "version": "35.0.3"
+        },
+        {
+          "tag": "35-fpm-alpine",
+          "version": "35.0.3"
+        },
+        {
+          "tag": "35.0",
+          "version": "35.0.3"
+        },
+        {
+          "tag": "35.0-apache",
+          "version": "35.0.3"
+        },
+        {
+          "tag": "35.0-fpm",
+          "version": "35.0.3"
+        },
+        {
+          "tag": "35.0-fpm-alpine",
+          "version": "35.0.3"
+        },
+        {
+          "tag": "35.0.3",
+          "version": "35.0.3"
+        },
+        {
+          "tag": "35.0.3-apache",
+          "version": "35.0.3"
+        },
+        {
+          "tag": "35.0.3-fpm",
+          "version": "35.0.3"
+        },
+        {
+          "tag": "35.0.3-fpm-alpine",
+          "version": "35.0.3"
+        }
+      ]
+    },
+    {
+      "name": "node",
+      "blob": "b62d6361d10cc2922b5a3f3fbbe92ceef47949fc",
+      "tags": [
+        {
+          "tag": "22",
+          "version": "22.23.5"
+        },
+        {
+          "tag": "22-alpine",
+          "version": "22.23.5"
+        },
+        {
+          "tag": "22-alpine3.24",
+          "version": "22.23.5"
+        },
+        {
+          "tag": "22-alpine3.25",
+          "version": "22.23.5"
+        },
+        {
+          "tag": "22-bookworm",
+          "version": "22.23.5"
+        },
+        {
+          "tag": "22-bookworm-slim",
+          "version": "22.23.5"
+        },
+        {
+          "tag": "22-slim",
+          "version": "22.23.5"
+        },
+        {
+          "tag": "22-trixie",
+          "version": "22.23.5"
+        },
+        {
+          "tag": "22-trixie-slim",
+          "version": "22.23.5"
+        },
+        {
+          "tag": "22.23",
+          "version": "22.23.5"
+        },
+        {
+          "tag": "22.23-alpine",
+          "version": "22.23.5"
+        },
+        {
+          "tag": "22.23-alpine3.24",
+          "version": "22.23.5"
+        },
+        {
+          "tag": "22.23-alpine3.25",
+          "version": "22.23.5"
+        },
+        {
+          "tag": "22.23-bookworm",
+          "version": "22.23.5"
+        },
+        {
+          "tag": "22.23-bookworm-slim",
+          "version": "22.23.5"
+        },
+        {
+          "tag": "22.23-slim",
+          "version": "22.23.5"
+        },
+        {
+          "tag": "22.23-trixie",
+          "version": "22.23.5"
+        },
+        {
+          "tag": "22.23-trixie-slim",
+          "version": "22.23.5"
+        },
+        {
+          "tag": "22.23.5",
+          "version": "22.23.5"
+        },
+        {
+          "tag": "22.23.5-alpine",
+          "version": "22.23.5"
+        },
+        {
+          "tag": "22.23.5-alpine3.24",
+          "version": "22.23.5"
+        },
+        {
+          "tag": "22.23.5-alpine3.25",
+          "version": "22.23.5"
+        },
+        {
+          "tag": "22.23.5-bookworm",
+          "version": "22.23.5"
+        },
+        {
+          "tag": "22.23.5-bookworm-slim",
+          "version": "22.23.5"
+        },
+        {
+          "tag": "22.23.5-slim",
+          "version": "22.23.5"
+        },
+        {
+          "tag": "22.23.5-trixie",
+          "version": "22.23.5"
+        },
+        {
+          "tag": "22.23.5-trixie-slim",
+          "version": "22.23.5"
+        },
+        {
+          "tag": "24",
+          "version": "24.23.0"
+        },
+        {
+          "tag": "24-alpine",
+          "version": "24.23.0"
+        },
+        {
+          "tag": "24-alpine3.24",
+          "version": "24.23.0"
+        },
+        {
+          "tag": "24-alpine3.25",
+          "version": "24.23.0"
+        },
+        {
+          "tag": "24-bookworm",
+          "version": "24.23.0"
+        },
+        {
+          "tag": "24-bookworm-slim",
+          "version": "24.23.0"
+        },
+        {
+          "tag": "24-slim",
+          "version": "24.23.0"
+        },
+        {
+          "tag": "24-trixie",
+          "version": "24.23.0"
+        },
+        {
+          "tag": "24-trixie-slim",
+          "version": "24.23.0"
+        },
+        {
+          "tag": "24.23",
+          "version": "24.23.0"
+        },
+        {
+          "tag": "24.23-alpine",
+          "version": "24.23.0"
+        },
+        {
+          "tag": "24.23-alpine3.24",
+          "version": "24.23.0"
+        },
+        {
+          "tag": "24.23-alpine3.25",
+          "version": "24.23.0"
+        },
+        {
+          "tag": "24.23-bookworm",
+          "version": "24.23.0"
+        },
+        {
+          "tag": "24.23-bookworm-slim",
+          "version": "24.23.0"
+        },
+        {
+          "tag": "24.23-slim",
+          "version": "24.23.0"
+        },
+        {
+          "tag": "24.23-trixie",
+          "version": "24.23.0"
+        },
+        {
+          "tag": "24.23-trixie-slim",
+          "version": "24.23.0"
+        },
+        {
+          "tag": "24.23.0",
+          "version": "24.23.0"
+        },
+        {
+          "tag": "24.23.0-alpine",
+          "version": "24.23.0"
+        },
+        {
+          "tag": "24.23.0-alpine3.24",
+          "version": "24.23.0"
+        },
+        {
+          "tag": "24.23.0-alpine3.25",
+          "version": "24.23.0"
+        },
+        {
+          "tag": "24.23.0-bookworm",
+          "version": "24.23.0"
+        },
+        {
+          "tag": "24.23.0-bookworm-slim",
+          "version": "24.23.0"
+        },
+        {
+          "tag": "24.23.0-slim",
+          "version": "24.23.0"
+        },
+        {
+          "tag": "24.23.0-trixie",
+          "version": "24.23.0"
+        },
+        {
+          "tag": "24.23.0-trixie-slim",
+          "version": "24.23.0"
+        },
+        {
+          "tag": "26",
+          "version": "26.14.0"
+        },
+        {
+          "tag": "26-alpine",
+          "version": "26.14.0"
+        },
+        {
+          "tag": "26-alpine3.24",
+          "version": "26.14.0"
+        },
+        {
+          "tag": "26-alpine3.25",
+          "version": "26.14.0"
+        },
+        {
+          "tag": "26-bookworm",
+          "version": "26.14.0"
+        },
+        {
+          "tag": "26-bookworm-slim",
+          "version": "26.14.0"
+        },
+        {
+          "tag": "26-slim",
+          "version": "26.14.0"
+        },
+        {
+          "tag": "26-trixie",
+          "version": "26.14.0"
+        },
+        {
+          "tag": "26-trixie-slim",
+          "version": "26.14.0"
+        },
+        {
+          "tag": "26.14",
+          "version": "26.14.0"
+        },
+        {
+          "tag": "26.14-alpine",
+          "version": "26.14.0"
+        },
+        {
+          "tag": "26.14-alpine3.24",
+          "version": "26.14.0"
+        },
+        {
+          "tag": "26.14-alpine3.25",
+          "version": "26.14.0"
+        },
+        {
+          "tag": "26.14-bookworm",
+          "version": "26.14.0"
+        },
+        {
+          "tag": "26.14-bookworm-slim",
+          "version": "26.14.0"
+        },
+        {
+          "tag": "26.14-slim",
+          "version": "26.14.0"
+        },
+        {
+          "tag": "26.14-trixie",
+          "version": "26.14.0"
+        },
+        {
+          "tag": "26.14-trixie-slim",
+          "version": "26.14.0"
+        },
+        {
+          "tag": "26.14.0",
+          "version": "26.14.0"
+        },
+        {
+          "tag": "26.14.0-alpine",
+          "version": "26.14.0"
+        },
+        {
+          "tag": "26.14.0-alpine3.24",
+          "version": "26.14.0"
+        },
+        {
+          "tag": "26.14.0-alpine3.25",
+          "version": "26.14.0"
+        },
+        {
+          "tag": "26.14.0-bookworm",
+          "version": "26.14.0"
+        },
+        {
+          "tag": "26.14.0-bookworm-slim",
+          "version": "26.14.0"
+        },
+        {
+          "tag": "26.14.0-slim",
+          "version": "26.14.0"
+        },
+        {
+          "tag": "26.14.0-trixie",
+          "version": "26.14.0"
+        },
+        {
+          "tag": "26.14.0-trixie-slim",
+          "version": "26.14.0"
+        }
+      ]
+    },
+    {
+      "name": "odoo",
+      "blob": "bf7637e846bbc51abcfabfb53c391d3726d1d2ac",
+      "tags": []
+    },
+    {
+      "name": "oraclelinux",
+      "blob": "9ac089986f14b64b55c60c269b0255f2ac3f3041",
+      "tags": []
+    },
+    {
+      "name": "php",
+      "blob": "7ad487f5ba54b4f3ba178af5d6adb16f7bc942b5",
+      "tags": [
+        {
+          "tag": "8",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8-alpine",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8-alpine3.23",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8-alpine3.24",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8-apache",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8-apache-bookworm",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8-apache-trixie",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8-bookworm",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8-cli",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8-cli-alpine",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8-cli-alpine3.23",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8-cli-alpine3.24",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8-cli-bookworm",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8-cli-trixie",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8-fpm",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8-fpm-alpine",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8-fpm-alpine3.23",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8-fpm-alpine3.24",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8-fpm-bookworm",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8-fpm-trixie",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8-nts",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8-nts-alpine",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8-nts-alpine3.23",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8-nts-alpine3.24",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8-nts-bookworm",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8-nts-trixie",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8-trixie",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8-zts",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8-zts-alpine",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8-zts-alpine3.23",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8-zts-alpine3.24",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8-zts-bookworm",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8-zts-trixie",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8.2",
+          "version": "8.2.36"
+        },
+        {
+          "tag": "8.2-alpine",
+          "version": "8.2.36"
+        },
+        {
+          "tag": "8.2-alpine3.23",
+          "version": "8.2.36"
+        },
+        {
+          "tag": "8.2-alpine3.24",
+          "version": "8.2.36"
+        },
+        {
+          "tag": "8.2-apache",
+          "version": "8.2.36"
+        },
+        {
+          "tag": "8.2-apache-bookworm",
+          "version": "8.2.36"
+        },
+        {
+          "tag": "8.2-apache-trixie",
+          "version": "8.2.36"
+        },
+        {
+          "tag": "8.2-bookworm",
+          "version": "8.2.36"
+        },
+        {
+          "tag": "8.2-cli",
+          "version": "8.2.36"
+        },
+        {
+          "tag": "8.2-cli-alpine",
+          "version": "8.2.36"
+        },
+        {
+          "tag": "8.2-cli-alpine3.23",
+          "version": "8.2.36"
+        },
+        {
+          "tag": "8.2-cli-alpine3.24",
+          "version": "8.2.36"
+        },
+        {
+          "tag": "8.2-cli-bookworm",
+          "version": "8.2.36"
+        },
+        {
+          "tag": "8.2-cli-trixie",
+          "version": "8.2.36"
+        },
+        {
+          "tag": "8.2-fpm",
+          "version": "8.2.36"
+        },
+        {
+          "tag": "8.2-fpm-alpine",
+          "version": "8.2.36"
+        },
+        {
+          "tag": "8.2-fpm-alpine3.23",
+          "version": "8.2.36"
+        },
+        {
+          "tag": "8.2-fpm-alpine3.24",
+          "version": "8.2.36"
+        },
+        {
+          "tag": "8.2-fpm-bookworm",
+          "version": "8.2.36"
+        },
+        {
+          "tag": "8.2-fpm-trixie",
+          "version": "8.2.36"
+        },
+        {
+          "tag": "8.2-trixie",
+          "version": "8.2.36"
+        },
+        {
+          "tag": "8.2-zts",
+          "version": "8.2.36"
+        },
+        {
+          "tag": "8.2-zts-alpine",
+          "version": "8.2.36"
+        },
+        {
+          "tag": "8.2-zts-alpine3.23",
+          "version": "8.2.36"
+        },
+        {
+          "tag": "8.2-zts-alpine3.24",
+          "version": "8.2.36"
+        },
+        {
+          "tag": "8.2-zts-bookworm",
+          "version": "8.2.36"
+        },
+        {
+          "tag": "8.2-zts-trixie",
+          "version": "8.2.36"
+        },
+        {
+          "tag": "8.2.36",
+          "version": "8.2.36"
+        },
+        {
+          "tag": "8.2.36-alpine",
+          "version": "8.2.36"
+        },
+        {
+          "tag": "8.2.36-alpine3.23",
+          "version": "8.2.36"
+        },
+        {
+          "tag": "8.2.36-alpine3.24",
+          "version": "8.2.36"
+        },
+        {
+          "tag": "8.2.36-apache",
+          "version": "8.2.36"
+        },
+        {
+          "tag": "8.2.36-apache-bookworm",
+          "version": "8.2.36"
+        },
+        {
+          "tag": "8.2.36-apache-trixie",
+          "version": "8.2.36"
+        },
+        {
+          "tag": "8.2.36-bookworm",
+          "version": "8.2.36"
+        },
+        {
+          "tag": "8.2.36-cli",
+          "version": "8.2.36"
+        },
+        {
+          "tag": "8.2.36-cli-alpine",
+          "version": "8.2.36"
+        },
+        {
+          "tag": "8.2.36-cli-alpine3.23",
+          "version": "8.2.36"
+        },
+        {
+          "tag": "8.2.36-cli-alpine3.24",
+          "version": "8.2.36"
+        },
+        {
+          "tag": "8.2.36-cli-bookworm",
+          "version": "8.2.36"
+        },
+        {
+          "tag": "8.2.36-cli-trixie",
+          "version": "8.2.36"
+        },
+        {
+          "tag": "8.2.36-fpm",
+          "version": "8.2.36"
+        },
+        {
+          "tag": "8.2.36-fpm-alpine",
+          "version": "8.2.36"
+        },
+        {
+          "tag": "8.2.36-fpm-alpine3.23",
+          "version": "8.2.36"
+        },
+        {
+          "tag": "8.2.36-fpm-alpine3.24",
+          "version": "8.2.36"
+        },
+        {
+          "tag": "8.2.36-fpm-bookworm",
+          "version": "8.2.36"
+        },
+        {
+          "tag": "8.2.36-fpm-trixie",
+          "version": "8.2.36"
+        },
+        {
+          "tag": "8.2.36-trixie",
+          "version": "8.2.36"
+        },
+        {
+          "tag": "8.2.36-zts",
+          "version": "8.2.36"
+        },
+        {
+          "tag": "8.2.36-zts-alpine",
+          "version": "8.2.36"
+        },
+        {
+          "tag": "8.2.36-zts-alpine3.23",
+          "version": "8.2.36"
+        },
+        {
+          "tag": "8.2.36-zts-alpine3.24",
+          "version": "8.2.36"
+        },
+        {
+          "tag": "8.2.36-zts-bookworm",
+          "version": "8.2.36"
+        },
+        {
+          "tag": "8.2.36-zts-trixie",
+          "version": "8.2.36"
+        },
+        {
+          "tag": "8.3",
+          "version": "8.3.37"
+        },
+        {
+          "tag": "8.3-alpine",
+          "version": "8.3.37"
+        },
+        {
+          "tag": "8.3-alpine3.23",
+          "version": "8.3.37"
+        },
+        {
+          "tag": "8.3-alpine3.24",
+          "version": "8.3.37"
+        },
+        {
+          "tag": "8.3-apache",
+          "version": "8.3.37"
+        },
+        {
+          "tag": "8.3-apache-bookworm",
+          "version": "8.3.37"
+        },
+        {
+          "tag": "8.3-apache-trixie",
+          "version": "8.3.37"
+        },
+        {
+          "tag": "8.3-bookworm",
+          "version": "8.3.37"
+        },
+        {
+          "tag": "8.3-cli",
+          "version": "8.3.37"
+        },
+        {
+          "tag": "8.3-cli-alpine",
+          "version": "8.3.37"
+        },
+        {
+          "tag": "8.3-cli-alpine3.23",
+          "version": "8.3.37"
+        },
+        {
+          "tag": "8.3-cli-alpine3.24",
+          "version": "8.3.37"
+        },
+        {
+          "tag": "8.3-cli-bookworm",
+          "version": "8.3.37"
+        },
+        {
+          "tag": "8.3-cli-trixie",
+          "version": "8.3.37"
+        },
+        {
+          "tag": "8.3-fpm",
+          "version": "8.3.37"
+        },
+        {
+          "tag": "8.3-fpm-alpine",
+          "version": "8.3.37"
+        },
+        {
+          "tag": "8.3-fpm-alpine3.23",
+          "version": "8.3.37"
+        },
+        {
+          "tag": "8.3-fpm-alpine3.24",
+          "version": "8.3.37"
+        },
+        {
+          "tag": "8.3-fpm-bookworm",
+          "version": "8.3.37"
+        },
+        {
+          "tag": "8.3-fpm-trixie",
+          "version": "8.3.37"
+        },
+        {
+          "tag": "8.3-trixie",
+          "version": "8.3.37"
+        },
+        {
+          "tag": "8.3-zts",
+          "version": "8.3.37"
+        },
+        {
+          "tag": "8.3-zts-alpine",
+          "version": "8.3.37"
+        },
+        {
+          "tag": "8.3-zts-alpine3.23",
+          "version": "8.3.37"
+        },
+        {
+          "tag": "8.3-zts-alpine3.24",
+          "version": "8.3.37"
+        },
+        {
+          "tag": "8.3-zts-bookworm",
+          "version": "8.3.37"
+        },
+        {
+          "tag": "8.3-zts-trixie",
+          "version": "8.3.37"
+        },
+        {
+          "tag": "8.3.37",
+          "version": "8.3.37"
+        },
+        {
+          "tag": "8.3.37-alpine",
+          "version": "8.3.37"
+        },
+        {
+          "tag": "8.3.37-alpine3.23",
+          "version": "8.3.37"
+        },
+        {
+          "tag": "8.3.37-alpine3.24",
+          "version": "8.3.37"
+        },
+        {
+          "tag": "8.3.37-apache",
+          "version": "8.3.37"
+        },
+        {
+          "tag": "8.3.37-apache-bookworm",
+          "version": "8.3.37"
+        },
+        {
+          "tag": "8.3.37-apache-trixie",
+          "version": "8.3.37"
+        },
+        {
+          "tag": "8.3.37-bookworm",
+          "version": "8.3.37"
+        },
+        {
+          "tag": "8.3.37-cli",
+          "version": "8.3.37"
+        },
+        {
+          "tag": "8.3.37-cli-alpine",
+          "version": "8.3.37"
+        },
+        {
+          "tag": "8.3.37-cli-alpine3.23",
+          "version": "8.3.37"
+        },
+        {
+          "tag": "8.3.37-cli-alpine3.24",
+          "version": "8.3.37"
+        },
+        {
+          "tag": "8.3.37-cli-bookworm",
+          "version": "8.3.37"
+        },
+        {
+          "tag": "8.3.37-cli-trixie",
+          "version": "8.3.37"
+        },
+        {
+          "tag": "8.3.37-fpm",
+          "version": "8.3.37"
+        },
+        {
+          "tag": "8.3.37-fpm-alpine",
+          "version": "8.3.37"
+        },
+        {
+          "tag": "8.3.37-fpm-alpine3.23",
+          "version": "8.3.37"
+        },
+        {
+          "tag": "8.3.37-fpm-alpine3.24",
+          "version": "8.3.37"
+        },
+        {
+          "tag": "8.3.37-fpm-bookworm",
+          "version": "8.3.37"
+        },
+        {
+          "tag": "8.3.37-fpm-trixie",
+          "version": "8.3.37"
+        },
+        {
+          "tag": "8.3.37-trixie",
+          "version": "8.3.37"
+        },
+        {
+          "tag": "8.3.37-zts",
+          "version": "8.3.37"
+        },
+        {
+          "tag": "8.3.37-zts-alpine",
+          "version": "8.3.37"
+        },
+        {
+          "tag": "8.3.37-zts-alpine3.23",
+          "version": "8.3.37"
+        },
+        {
+          "tag": "8.3.37-zts-alpine3.24",
+          "version": "8.3.37"
+        },
+        {
+          "tag": "8.3.37-zts-bookworm",
+          "version": "8.3.37"
+        },
+        {
+          "tag": "8.3.37-zts-trixie",
+          "version": "8.3.37"
+        },
+        {
+          "tag": "8.4",
+          "version": "8.4.28"
+        },
+        {
+          "tag": "8.4-alpine",
+          "version": "8.4.28"
+        },
+        {
+          "tag": "8.4-alpine3.23",
+          "version": "8.4.28"
+        },
+        {
+          "tag": "8.4-alpine3.24",
+          "version": "8.4.28"
+        },
+        {
+          "tag": "8.4-apache",
+          "version": "8.4.28"
+        },
+        {
+          "tag": "8.4-apache-bookworm",
+          "version": "8.4.28"
+        },
+        {
+          "tag": "8.4-apache-trixie",
+          "version": "8.4.28"
+        },
+        {
+          "tag": "8.4-bookworm",
+          "version": "8.4.28"
+        },
+        {
+          "tag": "8.4-cli",
+          "version": "8.4.28"
+        },
+        {
+          "tag": "8.4-cli-alpine",
+          "version": "8.4.28"
+        },
+        {
+          "tag": "8.4-cli-alpine3.23",
+          "version": "8.4.28"
+        },
+        {
+          "tag": "8.4-cli-alpine3.24",
+          "version": "8.4.28"
+        },
+        {
+          "tag": "8.4-cli-bookworm",
+          "version": "8.4.28"
+        },
+        {
+          "tag": "8.4-cli-trixie",
+          "version": "8.4.28"
+        },
+        {
+          "tag": "8.4-fpm",
+          "version": "8.4.28"
+        },
+        {
+          "tag": "8.4-fpm-alpine",
+          "version": "8.4.28"
+        },
+        {
+          "tag": "8.4-fpm-alpine3.23",
+          "version": "8.4.28"
+        },
+        {
+          "tag": "8.4-fpm-alpine3.24",
+          "version": "8.4.28"
+        },
+        {
+          "tag": "8.4-fpm-bookworm",
+          "version": "8.4.28"
+        },
+        {
+          "tag": "8.4-fpm-trixie",
+          "version": "8.4.28"
+        },
+        {
+          "tag": "8.4-trixie",
+          "version": "8.4.28"
+        },
+        {
+          "tag": "8.4-zts",
+          "version": "8.4.28"
+        },
+        {
+          "tag": "8.4-zts-alpine",
+          "version": "8.4.28"
+        },
+        {
+          "tag": "8.4-zts-alpine3.23",
+          "version": "8.4.28"
+        },
+        {
+          "tag": "8.4-zts-alpine3.24",
+          "version": "8.4.28"
+        },
+        {
+          "tag": "8.4-zts-bookworm",
+          "version": "8.4.28"
+        },
+        {
+          "tag": "8.4-zts-trixie",
+          "version": "8.4.28"
+        },
+        {
+          "tag": "8.4.28",
+          "version": "8.4.28"
+        },
+        {
+          "tag": "8.4.28-alpine",
+          "version": "8.4.28"
+        },
+        {
+          "tag": "8.4.28-alpine3.23",
+          "version": "8.4.28"
+        },
+        {
+          "tag": "8.4.28-alpine3.24",
+          "version": "8.4.28"
+        },
+        {
+          "tag": "8.4.28-apache",
+          "version": "8.4.28"
+        },
+        {
+          "tag": "8.4.28-apache-bookworm",
+          "version": "8.4.28"
+        },
+        {
+          "tag": "8.4.28-apache-trixie",
+          "version": "8.4.28"
+        },
+        {
+          "tag": "8.4.28-bookworm",
+          "version": "8.4.28"
+        },
+        {
+          "tag": "8.4.28-cli",
+          "version": "8.4.28"
+        },
+        {
+          "tag": "8.4.28-cli-alpine",
+          "version": "8.4.28"
+        },
+        {
+          "tag": "8.4.28-cli-alpine3.23",
+          "version": "8.4.28"
+        },
+        {
+          "tag": "8.4.28-cli-alpine3.24",
+          "version": "8.4.28"
+        },
+        {
+          "tag": "8.4.28-cli-bookworm",
+          "version": "8.4.28"
+        },
+        {
+          "tag": "8.4.28-cli-trixie",
+          "version": "8.4.28"
+        },
+        {
+          "tag": "8.4.28-fpm",
+          "version": "8.4.28"
+        },
+        {
+          "tag": "8.4.28-fpm-alpine",
+          "version": "8.4.28"
+        },
+        {
+          "tag": "8.4.28-fpm-alpine3.23",
+          "version": "8.4.28"
+        },
+        {
+          "tag": "8.4.28-fpm-alpine3.24",
+          "version": "8.4.28"
+        },
+        {
+          "tag": "8.4.28-fpm-bookworm",
+          "version": "8.4.28"
+        },
+        {
+          "tag": "8.4.28-fpm-trixie",
+          "version": "8.4.28"
+        },
+        {
+          "tag": "8.4.28-trixie",
+          "version": "8.4.28"
+        },
+        {
+          "tag": "8.4.28-zts",
+          "version": "8.4.28"
+        },
+        {
+          "tag": "8.4.28-zts-alpine",
+          "version": "8.4.28"
+        },
+        {
+          "tag": "8.4.28-zts-alpine3.23",
+          "version": "8.4.28"
+        },
+        {
+          "tag": "8.4.28-zts-alpine3.24",
+          "version": "8.4.28"
+        },
+        {
+          "tag": "8.4.28-zts-bookworm",
+          "version": "8.4.28"
+        },
+        {
+          "tag": "8.4.28-zts-trixie",
+          "version": "8.4.28"
+        },
+        {
+          "tag": "8.5",
+          "version": "8.5.13"
+        },
+        {
+          "tag": "8.5-alpine",
+          "version": "8.5.13"
+        },
+        {
+          "tag": "8.5-alpine3.23",
+          "version": "8.5.13"
+        },
+        {
+          "tag": "8.5-alpine3.24",
+          "version": "8.5.13"
+        },
+        {
+          "tag": "8.5-apache",
+          "version": "8.5.13"
+        },
+        {
+          "tag": "8.5-apache-bookworm",
+          "version": "8.5.13"
+        },
+        {
+          "tag": "8.5-apache-trixie",
+          "version": "8.5.13"
+        },
+        {
+          "tag": "8.5-bookworm",
+          "version": "8.5.13"
+        },
+        {
+          "tag": "8.5-cli",
+          "version": "8.5.13"
+        },
+        {
+          "tag": "8.5-cli-alpine",
+          "version": "8.5.13"
+        },
+        {
+          "tag": "8.5-cli-alpine3.23",
+          "version": "8.5.13"
+        },
+        {
+          "tag": "8.5-cli-alpine3.24",
+          "version": "8.5.13"
+        },
+        {
+          "tag": "8.5-cli-bookworm",
+          "version": "8.5.13"
+        },
+        {
+          "tag": "8.5-cli-trixie",
+          "version": "8.5.13"
+        },
+        {
+          "tag": "8.5-fpm",
+          "version": "8.5.13"
+        },
+        {
+          "tag": "8.5-fpm-alpine",
+          "version": "8.5.13"
+        },
+        {
+          "tag": "8.5-fpm-alpine3.23",
+          "version": "8.5.13"
+        },
+        {
+          "tag": "8.5-fpm-alpine3.24",
+          "version": "8.5.13"
+        },
+        {
+          "tag": "8.5-fpm-bookworm",
+          "version": "8.5.13"
+        },
+        {
+          "tag": "8.5-fpm-trixie",
+          "version": "8.5.13"
+        },
+        {
+          "tag": "8.5-trixie",
+          "version": "8.5.13"
+        },
+        {
+          "tag": "8.5-zts",
+          "version": "8.5.13"
+        },
+        {
+          "tag": "8.5-zts-alpine",
+          "version": "8.5.13"
+        },
+        {
+          "tag": "8.5-zts-alpine3.23",
+          "version": "8.5.13"
+        },
+        {
+          "tag": "8.5-zts-alpine3.24",
+          "version": "8.5.13"
+        },
+        {
+          "tag": "8.5-zts-bookworm",
+          "version": "8.5.13"
+        },
+        {
+          "tag": "8.5-zts-trixie",
+          "version": "8.5.13"
+        },
+        {
+          "tag": "8.5.13",
+          "version": "8.5.13"
+        },
+        {
+          "tag": "8.5.13-alpine",
+          "version": "8.5.13"
+        },
+        {
+          "tag": "8.5.13-alpine3.23",
+          "version": "8.5.13"
+        },
+        {
+          "tag": "8.5.13-alpine3.24",
+          "version": "8.5.13"
+        },
+        {
+          "tag": "8.5.13-apache",
+          "version": "8.5.13"
+        },
+        {
+          "tag": "8.5.13-apache-bookworm",
+          "version": "8.5.13"
+        },
+        {
+          "tag": "8.5.13-apache-trixie",
+          "version": "8.5.13"
+        },
+        {
+          "tag": "8.5.13-bookworm",
+          "version": "8.5.13"
+        },
+        {
+          "tag": "8.5.13-cli",
+          "version": "8.5.13"
+        },
+        {
+          "tag": "8.5.13-cli-alpine",
+          "version": "8.5.13"
+        },
+        {
+          "tag": "8.5.13-cli-alpine3.23",
+          "version": "8.5.13"
+        },
+        {
+          "tag": "8.5.13-cli-alpine3.24",
+          "version": "8.5.13"
+        },
+        {
+          "tag": "8.5.13-cli-bookworm",
+          "version": "8.5.13"
+        },
+        {
+          "tag": "8.5.13-cli-trixie",
+          "version": "8.5.13"
+        },
+        {
+          "tag": "8.5.13-fpm",
+          "version": "8.5.13"
+        },
+        {
+          "tag": "8.5.13-fpm-alpine",
+          "version": "8.5.13"
+        },
+        {
+          "tag": "8.5.13-fpm-alpine3.23",
+          "version": "8.5.13"
+        },
+        {
+          "tag": "8.5.13-fpm-alpine3.24",
+          "version": "8.5.13"
+        },
+        {
+          "tag": "8.5.13-fpm-bookworm",
+          "version": "8.5.13"
+        },
+        {
+          "tag": "8.5.13-fpm-trixie",
+          "version": "8.5.13"
+        },
+        {
+          "tag": "8.5.13-trixie",
+          "version": "8.5.13"
+        },
+        {
+          "tag": "8.5.13-zts",
+          "version": "8.5.13"
+        },
+        {
+          "tag": "8.5.13-zts-alpine",
+          "version": "8.5.13"
+        },
+        {
+          "tag": "8.5.13-zts-alpine3.23",
+          "version": "8.5.13"
+        },
+        {
+          "tag": "8.5.13-zts-alpine3.24",
+          "version": "8.5.13"
+        },
+        {
+          "tag": "8.5.13-zts-bookworm",
+          "version": "8.5.13"
+        },
+        {
+          "tag": "8.5.13-zts-trixie",
+          "version": "8.5.13"
+        },
+        {
+          "tag": "8.6",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8.6-alpine",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8.6-alpine3.23",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8.6-alpine3.24",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8.6-apache",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8.6-apache-bookworm",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8.6-apache-trixie",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8.6-bookworm",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8.6-cli",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8.6-cli-alpine",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8.6-cli-alpine3.23",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8.6-cli-alpine3.24",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8.6-cli-bookworm",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8.6-cli-trixie",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8.6-fpm",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8.6-fpm-alpine",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8.6-fpm-alpine3.23",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8.6-fpm-alpine3.24",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8.6-fpm-bookworm",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8.6-fpm-trixie",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8.6-nts",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8.6-nts-alpine",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8.6-nts-alpine3.23",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8.6-nts-alpine3.24",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8.6-nts-bookworm",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8.6-nts-trixie",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8.6-trixie",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8.6-zts",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8.6-zts-alpine",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8.6-zts-alpine3.23",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8.6-zts-alpine3.24",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8.6-zts-bookworm",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8.6-zts-trixie",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8.6.0",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8.6.0-alpine",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8.6.0-alpine3.23",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8.6.0-alpine3.24",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8.6.0-apache",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8.6.0-apache-bookworm",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8.6.0-apache-trixie",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8.6.0-bookworm",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8.6.0-cli",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8.6.0-cli-alpine",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8.6.0-cli-alpine3.23",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8.6.0-cli-alpine3.24",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8.6.0-cli-bookworm",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8.6.0-cli-trixie",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8.6.0-fpm",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8.6.0-fpm-alpine",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8.6.0-fpm-alpine3.23",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8.6.0-fpm-alpine3.24",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8.6.0-fpm-bookworm",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8.6.0-fpm-trixie",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8.6.0-nts",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8.6.0-nts-alpine",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8.6.0-nts-alpine3.23",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8.6.0-nts-alpine3.24",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8.6.0-nts-bookworm",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8.6.0-nts-trixie",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8.6.0-trixie",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8.6.0-zts",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8.6.0-zts-alpine",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8.6.0-zts-alpine3.23",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8.6.0-zts-alpine3.24",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8.6.0-zts-bookworm",
+          "version": "8.6.0"
+        },
+        {
+          "tag": "8.6.0-zts-trixie",
+          "version": "8.6.0"
+        }
+      ]
+    },
+    {
+      "name": "postgres",
+      "blob": "d93cec168adabe8f34b66e95d0d36799631fa9dd",
+      "tags": [
+        {
+          "tag": "15",
+          "version": "15.20.0"
+        },
+        {
+          "tag": "15-alpine",
+          "version": "15.20.0"
+        },
+        {
+          "tag": "15-alpine3.23",
+          "version": "15.20.0"
+        },
+        {
+          "tag": "15-alpine3.24",
+          "version": "15.20.0"
+        },
+        {
+          "tag": "15-bookworm",
+          "version": "15.20.0"
+        },
+        {
+          "tag": "15-trixie",
+          "version": "15.20.0"
+        },
+        {
+          "tag": "15.20",
+          "version": "15.20.0"
+        },
+        {
+          "tag": "15.20-alpine",
+          "version": "15.20.0"
+        },
+        {
+          "tag": "15.20-alpine3.23",
+          "version": "15.20.0"
+        },
+        {
+          "tag": "15.20-alpine3.24",
+          "version": "15.20.0"
+        },
+        {
+          "tag": "15.20-bookworm",
+          "version": "15.20.0"
+        },
+        {
+          "tag": "15.20-trixie",
+          "version": "15.20.0"
+        },
+        {
+          "tag": "16",
+          "version": "16.16.0"
+        },
+        {
+          "tag": "16-alpine",
+          "version": "16.16.0"
+        },
+        {
+          "tag": "16-alpine3.23",
+          "version": "16.16.0"
+        },
+        {
+          "tag": "16-alpine3.24",
+          "version": "16.16.0"
+        },
+        {
+          "tag": "16-bookworm",
+          "version": "16.16.0"
+        },
+        {
+          "tag": "16-trixie",
+          "version": "16.16.0"
+        },
+        {
+          "tag": "16.16",
+          "version": "16.16.0"
+        },
+        {
+          "tag": "16.16-alpine",
+          "version": "16.16.0"
+        },
+        {
+          "tag": "16.16-alpine3.23",
+          "version": "16.16.0"
+        },
+        {
+          "tag": "16.16-alpine3.24",
+          "version": "16.16.0"
+        },
+        {
+          "tag": "16.16-bookworm",
+          "version": "16.16.0"
+        },
+        {
+          "tag": "16.16-trixie",
+          "version": "16.16.0"
+        },
+        {
+          "tag": "17",
+          "version": "17.12.0"
+        },
+        {
+          "tag": "17-alpine",
+          "version": "17.12.0"
+        },
+        {
+          "tag": "17-alpine3.23",
+          "version": "17.12.0"
+        },
+        {
+          "tag": "17-alpine3.24",
+          "version": "17.12.0"
+        },
+        {
+          "tag": "17-bookworm",
+          "version": "17.12.0"
+        },
+        {
+          "tag": "17-trixie",
+          "version": "17.12.0"
+        },
+        {
+          "tag": "17.12",
+          "version": "17.12.0"
+        },
+        {
+          "tag": "17.12-alpine",
+          "version": "17.12.0"
+        },
+        {
+          "tag": "17.12-alpine3.23",
+          "version": "17.12.0"
+        },
+        {
+          "tag": "17.12-alpine3.24",
+          "version": "17.12.0"
+        },
+        {
+          "tag": "17.12-bookworm",
+          "version": "17.12.0"
+        },
+        {
+          "tag": "17.12-trixie",
+          "version": "17.12.0"
+        },
+        {
+          "tag": "18",
+          "version": "18.7.0"
+        },
+        {
+          "tag": "18-alpine",
+          "version": "18.7.0"
+        },
+        {
+          "tag": "18-alpine3.23",
+          "version": "18.7.0"
+        },
+        {
+          "tag": "18-alpine3.24",
+          "version": "18.7.0"
+        },
+        {
+          "tag": "18-bookworm",
+          "version": "18.7.0"
+        },
+        {
+          "tag": "18-trixie",
+          "version": "18.7.0"
+        },
+        {
+          "tag": "18.7",
+          "version": "18.7.0"
+        },
+        {
+          "tag": "18.7-alpine",
+          "version": "18.7.0"
+        },
+        {
+          "tag": "18.7-alpine3.23",
+          "version": "18.7.0"
+        },
+        {
+          "tag": "18.7-alpine3.24",
+          "version": "18.7.0"
+        },
+        {
+          "tag": "18.7-bookworm",
+          "version": "18.7.0"
+        },
+        {
+          "tag": "18.7-trixie",
+          "version": "18.7.0"
+        },
+        {
+          "tag": "19",
+          "version": "19.0.0"
+        },
+        {
+          "tag": "19-alpine",
+          "version": "19.0.0"
+        },
+        {
+          "tag": "19-alpine3.23",
+          "version": "19.0.0"
+        },
+        {
+          "tag": "19-alpine3.24",
+          "version": "19.0.0"
+        },
+        {
+          "tag": "19-bookworm",
+          "version": "19.0.0"
+        },
+        {
+          "tag": "19-trixie",
+          "version": "19.0.0"
+        },
+        {
+          "tag": "19.0",
+          "version": "19.0.0"
+        },
+        {
+          "tag": "19.0-alpine",
+          "version": "19.0.0"
+        },
+        {
+          "tag": "19.0-alpine3.23",
+          "version": "19.0.0"
+        },
+        {
+          "tag": "19.0-alpine3.24",
+          "version": "19.0.0"
+        },
+        {
+          "tag": "19.0-bookworm",
+          "version": "19.0.0"
+        },
+        {
+          "tag": "19.0-trixie",
+          "version": "19.0.0"
+        }
+      ]
+    },
+    {
+      "name": "python",
+      "blob": "0db5e4b8faa59e26e1c7527371b6e9f88555c41b",
+      "tags": [
+        {
+          "tag": "3",
+          "version": "3.15.2"
+        },
+        {
+          "tag": "3-alpine",
+          "version": "3.15.2"
+        },
+        {
+          "tag": "3-alpine3.23",
+          "version": "3.15.2"
+        },
+        {
+          "tag": "3-alpine3.24",
+          "version": "3.15.2"
+        },
+        {
+          "tag": "3-bookworm",
+          "version": "3.15.2"
+        },
+        {
+          "tag": "3-slim",
+          "version": "3.15.2"
+        },
+        {
+          "tag": "3-slim-bookworm",
+          "version": "3.15.2"
+        },
+        {
+          "tag": "3-slim-trixie",
+          "version": "3.15.2"
+        },
+        {
+          "tag": "3-trixie",
+          "version": "3.15.2"
+        },
+        {
+          "tag": "3-windowsservercore",
+          "version": "3.15.2"
+        },
+        {
+          "tag": "3-windowsservercore-ltsc2022",
+          "version": "3.15.2"
+        },
+        {
+          "tag": "3-windowsservercore-ltsc2025",
+          "version": "3.15.2"
+        },
+        {
+          "tag": "3.11",
+          "version": "3.11.18"
+        },
+        {
+          "tag": "3.11-alpine",
+          "version": "3.11.18"
+        },
+        {
+          "tag": "3.11-alpine3.23",
+          "version": "3.11.18"
+        },
+        {
+          "tag": "3.11-alpine3.24",
+          "version": "3.11.18"
+        },
+        {
+          "tag": "3.11-bookworm",
+          "version": "3.11.18"
+        },
+        {
+          "tag": "3.11-slim",
+          "version": "3.11.18"
+        },
+        {
+          "tag": "3.11-slim-bookworm",
+          "version": "3.11.18"
+        },
+        {
+          "tag": "3.11-slim-trixie",
+          "version": "3.11.18"
+        },
+        {
+          "tag": "3.11-trixie",
+          "version": "3.11.18"
+        },
+        {
+          "tag": "3.11.18",
+          "version": "3.11.18"
+        },
+        {
+          "tag": "3.11.18-alpine",
+          "version": "3.11.18"
+        },
+        {
+          "tag": "3.11.18-alpine3.23",
+          "version": "3.11.18"
+        },
+        {
+          "tag": "3.11.18-alpine3.24",
+          "version": "3.11.18"
+        },
+        {
+          "tag": "3.11.18-bookworm",
+          "version": "3.11.18"
+        },
+        {
+          "tag": "3.11.18-slim",
+          "version": "3.11.18"
+        },
+        {
+          "tag": "3.11.18-slim-bookworm",
+          "version": "3.11.18"
+        },
+        {
+          "tag": "3.11.18-slim-trixie",
+          "version": "3.11.18"
+        },
+        {
+          "tag": "3.11.18-trixie",
+          "version": "3.11.18"
+        },
+        {
+          "tag": "3.12",
+          "version": "3.12.16"
+        },
+        {
+          "tag": "3.12-alpine",
+          "version": "3.12.16"
+        },
+        {
+          "tag": "3.12-alpine3.23",
+          "version": "3.12.16"
+        },
+        {
+          "tag": "3.12-alpine3.24",
+          "version": "3.12.16"
+        },
+        {
+          "tag": "3.12-bookworm",
+          "version": "3.12.16"
+        },
+        {
+          "tag": "3.12-slim",
+          "version": "3.12.16"
+        },
+        {
+          "tag": "3.12-slim-bookworm",
+          "version": "3.12.16"
+        },
+        {
+          "tag": "3.12-slim-trixie",
+          "version": "3.12.16"
+        },
+        {
+          "tag": "3.12-trixie",
+          "version": "3.12.16"
+        },
+        {
+          "tag": "3.12.16",
+          "version": "3.12.16"
+        },
+        {
+          "tag": "3.12.16-alpine",
+          "version": "3.12.16"
+        },
+        {
+          "tag": "3.12.16-alpine3.23",
+          "version": "3.12.16"
+        },
+        {
+          "tag": "3.12.16-alpine3.24",
+          "version": "3.12.16"
+        },
+        {
+          "tag": "3.12.16-bookworm",
+          "version": "3.12.16"
+        },
+        {
+          "tag": "3.12.16-slim",
+          "version": "3.12.16"
+        },
+        {
+          "tag": "3.12.16-slim-bookworm",
+          "version": "3.12.16"
+        },
+        {
+          "tag": "3.12.16-slim-trixie",
+          "version": "3.12.16"
+        },
+        {
+          "tag": "3.12.16-trixie",
+          "version": "3.12.16"
+        },
+        {
+          "tag": "3.13",
+          "version": "3.13.18"
+        },
+        {
+          "tag": "3.13-alpine",
+          "version": "3.13.18"
+        },
+        {
+          "tag": "3.13-alpine3.23",
+          "version": "3.13.18"
+        },
+        {
+          "tag": "3.13-alpine3.24",
+          "version": "3.13.18"
+        },
+        {
+          "tag": "3.13-bookworm",
+          "version": "3.13.18"
+        },
+        {
+          "tag": "3.13-slim",
+          "version": "3.13.18"
+        },
+        {
+          "tag": "3.13-slim-bookworm",
+          "version": "3.13.18"
+        },
+        {
+          "tag": "3.13-slim-trixie",
+          "version": "3.13.18"
+        },
+        {
+          "tag": "3.13-trixie",
+          "version": "3.13.18"
+        },
+        {
+          "tag": "3.13.18",
+          "version": "3.13.18"
+        },
+        {
+          "tag": "3.13.18-alpine",
+          "version": "3.13.18"
+        },
+        {
+          "tag": "3.13.18-alpine3.23",
+          "version": "3.13.18"
+        },
+        {
+          "tag": "3.13.18-alpine3.24",
+          "version": "3.13.18"
+        },
+        {
+          "tag": "3.13.18-bookworm",
+          "version": "3.13.18"
+        },
+        {
+          "tag": "3.13.18-slim",
+          "version": "3.13.18"
+        },
+        {
+          "tag": "3.13.18-slim-bookworm",
+          "version": "3.13.18"
+        },
+        {
+          "tag": "3.13.18-slim-trixie",
+          "version": "3.13.18"
+        },
+        {
+          "tag": "3.13.18-trixie",
+          "version": "3.13.18"
+        },
+        {
+          "tag": "3.14",
+          "version": "3.14.10"
+        },
+        {
+          "tag": "3.14-alpine",
+          "version": "3.14.10"
+        },
+        {
+          "tag": "3.14-alpine3.23",
+          "version": "3.14.10"
+        },
+        {
+          "tag": "3.14-alpine3.24",
+          "version": "3.14.10"
+        },
+        {
+          "tag": "3.14-bookworm",
+          "version": "3.14.10"
+        },
+        {
+          "tag": "3.14-slim",
+          "version": "3.14.10"
+        },
+        {
+          "tag": "3.14-slim-bookworm",
+          "version": "3.14.10"
+        },
+        {
+          "tag": "3.14-slim-trixie",
+          "version": "3.14.10"
+        },
+        {
+          "tag": "3.14-trixie",
+          "version": "3.14.10"
+        },
+        {
+          "tag": "3.14-windowsservercore",
+          "version": "3.14.10"
+        },
+        {
+          "tag": "3.14-windowsservercore-ltsc2022",
+          "version": "3.14.10"
+        },
+        {
+          "tag": "3.14-windowsservercore-ltsc2025",
+          "version": "3.14.10"
+        },
+        {
+          "tag": "3.14.10",
+          "version": "3.14.10"
+        },
+        {
+          "tag": "3.14.10-alpine",
+          "version": "3.14.10"
+        },
+        {
+          "tag": "3.14.10-alpine3.23",
+          "version": "3.14.10"
+        },
+        {
+          "tag": "3.14.10-alpine3.24",
+          "version": "3.14.10"
+        },
+        {
+          "tag": "3.14.10-bookworm",
+          "version": "3.14.10"
+        },
+        {
+          "tag": "3.14.10-slim",
+          "version": "3.14.10"
+        },
+        {
+          "tag": "3.14.10-slim-bookworm",
+          "version": "3.14.10"
+        },
+        {
+          "tag": "3.14.10-slim-trixie",
+          "version": "3.14.10"
+        },
+        {
+          "tag": "3.14.10-trixie",
+          "version": "3.14.10"
+        },
+        {
+          "tag": "3.14.10-windowsservercore",
+          "version": "3.14.10"
+        },
+        {
+          "tag": "3.14.10-windowsservercore-ltsc2022",
+          "version": "3.14.10"
+        },
+        {
+          "tag": "3.14.10-windowsservercore-ltsc2025",
+          "version": "3.14.10"
+        },
+        {
+          "tag": "3.15",
+          "version": "3.15.2"
+        },
+        {
+          "tag": "3.15-alpine",
+          "version": "3.15.2"
+        },
+        {
+          "tag": "3.15-alpine3.23",
+          "version": "3.15.2"
+        },
+        {
+          "tag": "3.15-alpine3.24",
+          "version": "3.15.2"
+        },
+        {
+          "tag": "3.15-bookworm",
+          "version": "3.15.2"
+        },
+        {
+          "tag": "3.15-slim",
+          "version": "3.15.2"
+        },
+        {
+          "tag": "3.15-slim-bookworm",
+          "version": "3.15.2"
+        },
+        {
+          "tag": "3.15-slim-trixie",
+          "version": "3.15.2"
+        },
+        {
+          "tag": "3.15-trixie",
+          "version": "3.15.2"
+        },
+        {
+          "tag": "3.15-windowsservercore",
+          "version": "3.15.2"
+        },
+        {
+          "tag": "3.15-windowsservercore-ltsc2022",
+          "version": "3.15.2"
+        },
+        {
+          "tag": "3.15-windowsservercore-ltsc2025",
+          "version": "3.15.2"
+        },
+        {
+          "tag": "3.15.2",
+          "version": "3.15.2"
+        },
+        {
+          "tag": "3.15.2-alpine",
+          "version": "3.15.2"
+        },
+        {
+          "tag": "3.15.2-alpine3.23",
+          "version": "3.15.2"
+        },
+        {
+          "tag": "3.15.2-alpine3.24",
+          "version": "3.15.2"
+        },
+        {
+          "tag": "3.15.2-bookworm",
+          "version": "3.15.2"
+        },
+        {
+          "tag": "3.15.2-slim",
+          "version": "3.15.2"
+        },
+        {
+          "tag": "3.15.2-slim-bookworm",
+          "version": "3.15.2"
+        },
+        {
+          "tag": "3.15.2-slim-trixie",
+          "version": "3.15.2"
+        },
+        {
+          "tag": "3.15.2-trixie",
+          "version": "3.15.2"
+        },
+        {
+          "tag": "3.15.2-windowsservercore",
+          "version": "3.15.2"
+        },
+        {
+          "tag": "3.15.2-windowsservercore-ltsc2022",
+          "version": "3.15.2"
+        },
+        {
+          "tag": "3.15.2-windowsservercore-ltsc2025",
+          "version": "3.15.2"
+        }
+      ]
+    },
+    {
+      "name": "rabbitmq",
+      "blob": "edec00d20a7a5f0e901cd58011cb0a10efa093c9",
+      "tags": [
+        {
+          "tag": "4",
+          "version": "4.4.1"
+        },
+        {
+          "tag": "4-alpine",
+          "version": "4.4.1"
+        },
+        {
+          "tag": "4-management",
+          "version": "4.4.1"
+        },
+        {
+          "tag": "4-management-alpine",
+          "version": "4.4.1"
+        },
+        {
+          "tag": "4.0",
+          "version": "4.0.9"
+        },
+        {
+          "tag": "4.0-alpine",
+          "version": "4.0.9"
+        },
+        {
+          "tag": "4.0-management",
+          "version": "4.0.9"
+        },
+        {
+          "tag": "4.0-management-alpine",
+          "version": "4.0.9"
+        },
+        {
+          "tag": "4.0.9",
+          "version": "4.0.9"
+        },
+        {
+          "tag": "4.0.9-alpine",
+          "version": "4.0.9"
+        },
+        {
+          "tag": "4.0.9-management",
+          "version": "4.0.9"
+        },
+        {
+          "tag": "4.0.9-management-alpine",
+          "version": "4.0.9"
+        },
+        {
+          "tag": "4.1",
+          "version": "4.1.8"
+        },
+        {
+          "tag": "4.1-alpine",
+          "version": "4.1.8"
+        },
+        {
+          "tag": "4.1-management",
+          "version": "4.1.8"
+        },
+        {
+          "tag": "4.1-management-alpine",
+          "version": "4.1.8"
+        },
+        {
+          "tag": "4.1.8",
+          "version": "4.1.8"
+        },
+        {
+          "tag": "4.1.8-alpine",
+          "version": "4.1.8"
+        },
+        {
+          "tag": "4.1.8-management",
+          "version": "4.1.8"
+        },
+        {
+          "tag": "4.1.8-management-alpine",
+          "version": "4.1.8"
+        },
+        {
+          "tag": "4.2",
+          "version": "4.2.9"
+        },
+        {
+          "tag": "4.2-alpine",
+          "version": "4.2.9"
+        },
+        {
+          "tag": "4.2-management",
+          "version": "4.2.9"
+        },
+        {
+          "tag": "4.2-management-alpine",
+          "version": "4.2.9"
+        },
+        {
+          "tag": "4.2.9",
+          "version": "4.2.9"
+        },
+        {
+          "tag": "4.2.9-alpine",
+          "version": "4.2.9"
+        },
+        {
+          "tag": "4.2.9-management",
+          "version": "4.2.9"
+        },
+        {
+          "tag": "4.2.9-management-alpine",
+          "version": "4.2.9"
+        },
+        {
+          "tag": "4.3",
+          "version": "4.3.8"
+        },
+        {
+          "tag": "4.3-alpine",
+          "version": "4.3.8"
+        },
+        {
+          "tag": "4.3-management",
+          "version": "4.3.8"
+        },
+        {
+          "tag": "4.3-management-alpine",
+          "version": "4.3.8"
+        },
+        {
+          "tag": "4.3.8",
+          "version": "4.3.8"
+        },
+        {
+          "tag": "4.3.8-alpine",
+          "version": "4.3.8"
+        },
+        {
+          "tag": "4.3.8-management",
+          "version": "4.3.8"
+        },
+        {
+          "tag": "4.3.8-management-alpine",
+          "version": "4.3.8"
+        },
+        {
+          "tag": "4.4",
+          "version": "4.4.1"
+        },
+        {
+          "tag": "4.4-alpine",
+          "version": "4.4.1"
+        },
+        {
+          "tag": "4.4-management",
+          "version": "4.4.1"
+        },
+        {
+          "tag": "4.4-management-alpine",
+          "version": "4.4.1"
+        },
+        {
+          "tag": "4.4.1",
+          "version": "4.4.1"
+        },
+        {
+          "tag": "4.4.1-alpine",
+          "version": "4.4.1"
+        },
+        {
+          "tag": "4.4.1-management",
+          "version": "4.4.1"
+        },
+        {
+          "tag": "4.4.1-management-alpine",
+          "version": "4.4.1"
+        }
+      ]
+    },
+    {
+      "name": "rockylinux",
+      "blob": "71ffc55898ef289dcc69fe694f64d59f9ae4a919",
+      "tags": [
+        {
+          "tag": "10",
+          "version": "10.3.20261112"
+        },
+        {
+          "tag": "10-minimal",
+          "version": "10.3.20261112"
+        },
+        {
+          "tag": "10.3",
+          "version": "10.3.20261112"
+        },
+        {
+          "tag": "10.3-minimal",
+          "version": "10.3.20261112"
+        },
+        {
+          "tag": "10.3.20261112",
+          "version": "10.3.20261112"
+        },
+        {
+          "tag": "10.3.20261112-minimal",
+          "version": "10.3.20261112"
+        },
+        {
+          "tag": "8",
+          "version": "8.10.20240528"
+        },
+        {
+          "tag": "8-minimal",
+          "version": "8.10.20240528"
+        },
+        {
+          "tag": "8.10",
+          "version": "8.10.20240528"
+        },
+        {
+          "tag": "8.10-minimal",
+          "version": "8.10.20240528"
+        },
+        {
+          "tag": "8.10.20240528",
+          "version": "8.10.20240528"
+        },
+        {
+          "tag": "8.10.20240528-minimal",
+          "version": "8.10.20240528"
+        },
+        {
+          "tag": "9",
+          "version": "9.9.20261112"
+        },
+        {
+          "tag": "9-minimal",
+          "version": "9.9.20261112"
+        },
+        {
+          "tag": "9.9",
+          "version": "9.9.20261112"
+        },
+        {
+          "tag": "9.9-minimal",
+          "version": "9.9.20261112"
+        },
+        {
+          "tag": "9.9.20261112",
+          "version": "9.9.20261112"
+        },
+        {
+          "tag": "9.9.20261112-minimal",
+          "version": "9.9.20261112"
+        }
+      ]
+    },
+    {
+      "name": "ruby",
+      "blob": "ba43577b8223202f8e69c18406ce9301f0b00328",
+      "tags": [
+        {
+          "tag": "3",
+          "version": "3.4.13"
+        },
+        {
+          "tag": "3-alpine",
+          "version": "3.4.13"
+        },
+        {
+          "tag": "3-alpine3.23",
+          "version": "3.4.13"
+        },
+        {
+          "tag": "3-alpine3.24",
+          "version": "3.4.13"
+        },
+        {
+          "tag": "3-bookworm",
+          "version": "3.4.13"
+        },
+        {
+          "tag": "3-slim",
+          "version": "3.4.13"
+        },
+        {
+          "tag": "3-slim-bookworm",
+          "version": "3.4.13"
+        },
+        {
+          "tag": "3-slim-trixie",
+          "version": "3.4.13"
+        },
+        {
+          "tag": "3-trixie",
+          "version": "3.4.13"
+        },
+        {
+          "tag": "3.3",
+          "version": "3.3.14"
+        },
+        {
+          "tag": "3.3-alpine",
+          "version": "3.3.14"
+        },
+        {
+          "tag": "3.3-alpine3.23",
+          "version": "3.3.14"
+        },
+        {
+          "tag": "3.3-alpine3.24",
+          "version": "3.3.14"
+        },
+        {
+          "tag": "3.3-bookworm",
+          "version": "3.3.14"
+        },
+        {
+          "tag": "3.3-slim",
+          "version": "3.3.14"
+        },
+        {
+          "tag": "3.3-slim-bookworm",
+          "version": "3.3.14"
+        },
+        {
+          "tag": "3.3-slim-trixie",
+          "version": "3.3.14"
+        },
+        {
+          "tag": "3.3-trixie",
+          "version": "3.3.14"
+        },
+        {
+          "tag": "3.3.14",
+          "version": "3.3.14"
+        },
+        {
+          "tag": "3.3.14-alpine",
+          "version": "3.3.14"
+        },
+        {
+          "tag": "3.3.14-alpine3.23",
+          "version": "3.3.14"
+        },
+        {
+          "tag": "3.3.14-alpine3.24",
+          "version": "3.3.14"
+        },
+        {
+          "tag": "3.3.14-bookworm",
+          "version": "3.3.14"
+        },
+        {
+          "tag": "3.3.14-slim",
+          "version": "3.3.14"
+        },
+        {
+          "tag": "3.3.14-slim-bookworm",
+          "version": "3.3.14"
+        },
+        {
+          "tag": "3.3.14-slim-trixie",
+          "version": "3.3.14"
+        },
+        {
+          "tag": "3.3.14-trixie",
+          "version": "3.3.14"
+        },
+        {
+          "tag": "3.4",
+          "version": "3.4.13"
+        },
+        {
+          "tag": "3.4-alpine",
+          "version": "3.4.13"
+        },
+        {
+          "tag": "3.4-alpine3.23",
+          "version": "3.4.13"
+        },
+        {
+          "tag": "3.4-alpine3.24",
+          "version": "3.4.13"
+        },
+        {
+          "tag": "3.4-bookworm",
+          "version": "3.4.13"
+        },
+        {
+          "tag": "3.4-slim",
+          "version": "3.4.13"
+        },
+        {
+          "tag": "3.4-slim-bookworm",
+          "version": "3.4.13"
+        },
+        {
+          "tag": "3.4-slim-trixie",
+          "version": "3.4.13"
+        },
+        {
+          "tag": "3.4-trixie",
+          "version": "3.4.13"
+        },
+        {
+          "tag": "3.4.13",
+          "version": "3.4.13"
+        },
+        {
+          "tag": "3.4.13-alpine",
+          "version": "3.4.13"
+        },
+        {
+          "tag": "3.4.13-alpine3.23",
+          "version": "3.4.13"
+        },
+        {
+          "tag": "3.4.13-alpine3.24",
+          "version": "3.4.13"
+        },
+        {
+          "tag": "3.4.13-bookworm",
+          "version": "3.4.13"
+        },
+        {
+          "tag": "3.4.13-slim",
+          "version": "3.4.13"
+        },
+        {
+          "tag": "3.4.13-slim-bookworm",
+          "version": "3.4.13"
+        },
+        {
+          "tag": "3.4.13-slim-trixie",
+          "version": "3.4.13"
+        },
+        {
+          "tag": "3.4.13-trixie",
+          "version": "3.4.13"
+        },
+        {
+          "tag": "4",
+          "version": "4.0.10"
+        },
+        {
+          "tag": "4-alpine",
+          "version": "4.0.10"
+        },
+        {
+          "tag": "4-alpine3.23",
+          "version": "4.0.10"
+        },
+        {
+          "tag": "4-alpine3.24",
+          "version": "4.0.10"
+        },
+        {
+          "tag": "4-bookworm",
+          "version": "4.0.10"
+        },
+        {
+          "tag": "4-slim",
+          "version": "4.0.10"
+        },
+        {
+          "tag": "4-slim-bookworm",
+          "version": "4.0.10"
+        },
+        {
+          "tag": "4-slim-trixie",
+          "version": "4.0.10"
+        },
+        {
+          "tag": "4-trixie",
+          "version": "4.0.10"
+        },
+        {
+          "tag": "4.0",
+          "version": "4.0.10"
+        },
+        {
+          "tag": "4.0-alpine",
+          "version": "4.0.10"
+        },
+        {
+          "tag": "4.0-alpine3.23",
+          "version": "4.0.10"
+        },
+        {
+          "tag": "4.0-alpine3.24",
+          "version": "4.0.10"
+        },
+        {
+          "tag": "4.0-bookworm",
+          "version": "4.0.10"
+        },
+        {
+          "tag": "4.0-slim",
+          "version": "4.0.10"
+        },
+        {
+          "tag": "4.0-slim-bookworm",
+          "version": "4.0.10"
+        },
+        {
+          "tag": "4.0-slim-trixie",
+          "version": "4.0.10"
+        },
+        {
+          "tag": "4.0-trixie",
+          "version": "4.0.10"
+        },
+        {
+          "tag": "4.0.10",
+          "version": "4.0.10"
+        },
+        {
+          "tag": "4.0.10-alpine",
+          "version": "4.0.10"
+        },
+        {
+          "tag": "4.0.10-alpine3.23",
+          "version": "4.0.10"
+        },
+        {
+          "tag": "4.0.10-alpine3.24",
+          "version": "4.0.10"
+        },
+        {
+          "tag": "4.0.10-bookworm",
+          "version": "4.0.10"
+        },
+        {
+          "tag": "4.0.10-slim",
+          "version": "4.0.10"
+        },
+        {
+          "tag": "4.0.10-slim-bookworm",
+          "version": "4.0.10"
+        },
+        {
+          "tag": "4.0.10-slim-trixie",
+          "version": "4.0.10"
+        },
+        {
+          "tag": "4.0.10-trixie",
+          "version": "4.0.10"
+        }
+      ]
+    },
+    {
+      "name": "rust",
+      "blob": "3db05c1586c241962484eaab140e70edd2273756",
+      "tags": [
+        {
+          "tag": "1",
+          "version": "1.100.1"
+        },
+        {
+          "tag": "1-alpine",
+          "version": "1.100.1"
+        },
+        {
+          "tag": "1-alpine3.21",
+          "version": "1.100.1"
+        },
+        {
+          "tag": "1-alpine3.22",
+          "version": "1.100.1"
+        },
+        {
+          "tag": "1-alpine3.23",
+          "version": "1.100.1"
+        },
+        {
+          "tag": "1-alpine3.24",
+          "version": "1.100.1"
+        },
+        {
+          "tag": "1-bookworm",
+          "version": "1.100.1"
+        },
+        {
+          "tag": "1-slim",
+          "version": "1.100.1"
+        },
+        {
+          "tag": "1-slim-bookworm",
+          "version": "1.100.1"
+        },
+        {
+          "tag": "1-slim-trixie",
+          "version": "1.100.1"
+        },
+        {
+          "tag": "1-trixie",
+          "version": "1.100.1"
+        },
+        {
+          "tag": "1.100",
+          "version": "1.100.1"
+        },
+        {
+          "tag": "1.100-alpine",
+          "version": "1.100.1"
+        },
+        {
+          "tag": "1.100-alpine3.21",
+          "version": "1.100.1"
+        },
+        {
+          "tag": "1.100-alpine3.22",
+          "version": "1.100.1"
+        },
+        {
+          "tag": "1.100-alpine3.23",
+          "version": "1.100.1"
+        },
+        {
+          "tag": "1.100-alpine3.24",
+          "version": "1.100.1"
+        },
+        {
+          "tag": "1.100-bookworm",
+          "version": "1.100.1"
+        },
+        {
+          "tag": "1.100-slim",
+          "version": "1.100.1"
+        },
+        {
+          "tag": "1.100-slim-bookworm",
+          "version": "1.100.1"
+        },
+        {
+          "tag": "1.100-slim-trixie",
+          "version": "1.100.1"
+        },
+        {
+          "tag": "1.100-trixie",
+          "version": "1.100.1"
+        },
+        {
+          "tag": "1.100.1",
+          "version": "1.100.1"
+        },
+        {
+          "tag": "1.100.1-alpine",
+          "version": "1.100.1"
+        },
+        {
+          "tag": "1.100.1-alpine3.21",
+          "version": "1.100.1"
+        },
+        {
+          "tag": "1.100.1-alpine3.22",
+          "version": "1.100.1"
+        },
+        {
+          "tag": "1.100.1-alpine3.23",
+          "version": "1.100.1"
+        },
+        {
+          "tag": "1.100.1-alpine3.24",
+          "version": "1.100.1"
+        },
+        {
+          "tag": "1.100.1-bookworm",
+          "version": "1.100.1"
+        },
+        {
+          "tag": "1.100.1-slim",
+          "version": "1.100.1"
+        },
+        {
+          "tag": "1.100.1-slim-bookworm",
+          "version": "1.100.1"
+        },
+        {
+          "tag": "1.100.1-slim-trixie",
+          "version": "1.100.1"
+        },
+        {
+          "tag": "1.100.1-trixie",
+          "version": "1.100.1"
+        }
+      ]
+    },
+    {
+      "name": "tomcat",
+      "blob": "4bb51d8caf912255b4cf2a4a8de83f985bf15e4d",
+      "tags": [
+        {
+          "tag": "10",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10-jdk11",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10-jdk11-temurin",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10-jdk11-temurin-jammy",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10-jdk11-temurin-noble",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10-jdk11-temurin-resolute",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10-jdk17",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10-jdk17-temurin",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10-jdk17-temurin-jammy",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10-jdk17-temurin-noble",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10-jdk17-temurin-resolute",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10-jdk21",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10-jdk21-temurin",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10-jdk21-temurin-jammy",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10-jdk21-temurin-noble",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10-jdk21-temurin-resolute",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10-jdk25",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10-jdk25-temurin",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10-jdk25-temurin-jammy",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10-jdk25-temurin-noble",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10-jdk25-temurin-resolute",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10-jre11",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10-jre11-temurin",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10-jre11-temurin-jammy",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10-jre11-temurin-noble",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10-jre11-temurin-resolute",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10-jre17",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10-jre17-temurin",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10-jre17-temurin-jammy",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10-jre17-temurin-noble",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10-jre17-temurin-resolute",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10-jre21",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10-jre21-temurin",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10-jre21-temurin-jammy",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10-jre21-temurin-noble",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10-jre21-temurin-resolute",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10-jre25",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10-jre25-temurin",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10-jre25-temurin-jammy",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10-jre25-temurin-noble",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10-jre25-temurin-resolute",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1-jdk11",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1-jdk11-temurin",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1-jdk11-temurin-jammy",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1-jdk11-temurin-noble",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1-jdk11-temurin-resolute",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1-jdk17",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1-jdk17-temurin",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1-jdk17-temurin-jammy",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1-jdk17-temurin-noble",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1-jdk17-temurin-resolute",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1-jdk21",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1-jdk21-temurin",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1-jdk21-temurin-jammy",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1-jdk21-temurin-noble",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1-jdk21-temurin-resolute",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1-jdk25",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1-jdk25-temurin",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1-jdk25-temurin-jammy",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1-jdk25-temurin-noble",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1-jdk25-temurin-resolute",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1-jre11",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1-jre11-temurin",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1-jre11-temurin-jammy",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1-jre11-temurin-noble",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1-jre11-temurin-resolute",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1-jre17",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1-jre17-temurin",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1-jre17-temurin-jammy",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1-jre17-temurin-noble",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1-jre17-temurin-resolute",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1-jre21",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1-jre21-temurin",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1-jre21-temurin-jammy",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1-jre21-temurin-noble",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1-jre21-temurin-resolute",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1-jre25",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1-jre25-temurin",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1-jre25-temurin-jammy",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1-jre25-temurin-noble",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1-jre25-temurin-resolute",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1.62",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1.62-jdk11",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1.62-jdk11-temurin",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1.62-jdk11-temurin-jammy",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1.62-jdk11-temurin-noble",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1.62-jdk11-temurin-resolute",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1.62-jdk17",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1.62-jdk17-temurin",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1.62-jdk17-temurin-jammy",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1.62-jdk17-temurin-noble",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1.62-jdk17-temurin-resolute",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1.62-jdk21",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1.62-jdk21-temurin",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1.62-jdk21-temurin-jammy",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1.62-jdk21-temurin-noble",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1.62-jdk21-temurin-resolute",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1.62-jdk25",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1.62-jdk25-temurin",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1.62-jdk25-temurin-jammy",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1.62-jdk25-temurin-noble",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1.62-jdk25-temurin-resolute",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1.62-jre11",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1.62-jre11-temurin",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1.62-jre11-temurin-jammy",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1.62-jre11-temurin-noble",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1.62-jre11-temurin-resolute",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1.62-jre17",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1.62-jre17-temurin",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1.62-jre17-temurin-jammy",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1.62-jre17-temurin-noble",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1.62-jre17-temurin-resolute",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1.62-jre21",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1.62-jre21-temurin",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1.62-jre21-temurin-jammy",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1.62-jre21-temurin-noble",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1.62-jre21-temurin-resolute",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1.62-jre25",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1.62-jre25-temurin",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1.62-jre25-temurin-jammy",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1.62-jre25-temurin-noble",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "10.1.62-jre25-temurin-resolute",
+          "version": "10.1.62"
+        },
+        {
+          "tag": "11",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11-jdk17",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11-jdk17-temurin",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11-jdk17-temurin-jammy",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11-jdk17-temurin-noble",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11-jdk17-temurin-resolute",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11-jdk21",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11-jdk21-temurin",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11-jdk21-temurin-jammy",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11-jdk21-temurin-noble",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11-jdk21-temurin-resolute",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11-jdk25",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11-jdk25-temurin",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11-jdk25-temurin-jammy",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11-jdk25-temurin-noble",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11-jdk25-temurin-resolute",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11-jre17",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11-jre17-temurin",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11-jre17-temurin-jammy",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11-jre17-temurin-noble",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11-jre17-temurin-resolute",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11-jre21",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11-jre21-temurin",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11-jre21-temurin-jammy",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11-jre21-temurin-noble",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11-jre21-temurin-resolute",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11-jre25",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11-jre25-temurin",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11-jre25-temurin-jammy",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11-jre25-temurin-noble",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11-jre25-temurin-resolute",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11.0",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11.0-jdk17",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11.0-jdk17-temurin",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11.0-jdk17-temurin-jammy",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11.0-jdk17-temurin-noble",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11.0-jdk17-temurin-resolute",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11.0-jdk21",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11.0-jdk21-temurin",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11.0-jdk21-temurin-jammy",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11.0-jdk21-temurin-noble",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11.0-jdk21-temurin-resolute",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11.0-jdk25",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11.0-jdk25-temurin",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11.0-jdk25-temurin-jammy",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11.0-jdk25-temurin-noble",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11.0-jdk25-temurin-resolute",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11.0-jre17",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11.0-jre17-temurin",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11.0-jre17-temurin-jammy",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11.0-jre17-temurin-noble",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11.0-jre17-temurin-resolute",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11.0-jre21",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11.0-jre21-temurin",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11.0-jre21-temurin-jammy",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11.0-jre21-temurin-noble",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11.0-jre21-temurin-resolute",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11.0-jre25",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11.0-jre25-temurin",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11.0-jre25-temurin-jammy",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11.0-jre25-temurin-noble",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11.0-jre25-temurin-resolute",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11.0.29",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11.0.29-jdk17",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11.0.29-jdk17-temurin",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11.0.29-jdk17-temurin-jammy",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11.0.29-jdk17-temurin-noble",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11.0.29-jdk17-temurin-resolute",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11.0.29-jdk21",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11.0.29-jdk21-temurin",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11.0.29-jdk21-temurin-jammy",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11.0.29-jdk21-temurin-noble",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11.0.29-jdk21-temurin-resolute",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11.0.29-jdk25",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11.0.29-jdk25-temurin",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11.0.29-jdk25-temurin-jammy",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11.0.29-jdk25-temurin-noble",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11.0.29-jdk25-temurin-resolute",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11.0.29-jre17",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11.0.29-jre17-temurin",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11.0.29-jre17-temurin-jammy",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11.0.29-jre17-temurin-noble",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11.0.29-jre17-temurin-resolute",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11.0.29-jre21",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11.0.29-jre21-temurin",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11.0.29-jre21-temurin-jammy",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11.0.29-jre21-temurin-noble",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11.0.29-jre21-temurin-resolute",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11.0.29-jre25",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11.0.29-jre25-temurin",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11.0.29-jre25-temurin-jammy",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11.0.29-jre25-temurin-noble",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "11.0.29-jre25-temurin-resolute",
+          "version": "11.0.29"
+        },
+        {
+          "tag": "9",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9-jdk11",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9-jdk11-temurin",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9-jdk11-temurin-jammy",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9-jdk11-temurin-noble",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9-jdk11-temurin-resolute",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9-jdk17",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9-jdk17-temurin",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9-jdk17-temurin-jammy",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9-jdk17-temurin-noble",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9-jdk17-temurin-resolute",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9-jdk21",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9-jdk21-temurin",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9-jdk21-temurin-jammy",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9-jdk21-temurin-noble",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9-jdk21-temurin-resolute",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9-jdk25",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9-jdk25-temurin",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9-jdk25-temurin-jammy",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9-jdk25-temurin-noble",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9-jdk25-temurin-resolute",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9-jdk8",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9-jdk8-temurin",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9-jdk8-temurin-jammy",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9-jdk8-temurin-noble",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9-jdk8-temurin-resolute",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9-jre11",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9-jre11-temurin",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9-jre11-temurin-jammy",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9-jre11-temurin-noble",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9-jre11-temurin-resolute",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9-jre17",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9-jre17-temurin",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9-jre17-temurin-jammy",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9-jre17-temurin-noble",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9-jre17-temurin-resolute",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9-jre21",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9-jre21-temurin",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9-jre21-temurin-jammy",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9-jre21-temurin-noble",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9-jre21-temurin-resolute",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9-jre25",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9-jre25-temurin",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9-jre25-temurin-jammy",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9-jre25-temurin-noble",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9-jre25-temurin-resolute",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9-jre8",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9-jre8-temurin",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9-jre8-temurin-jammy",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9-jre8-temurin-noble",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9-jre8-temurin-resolute",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0-jdk11",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0-jdk11-temurin",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0-jdk11-temurin-jammy",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0-jdk11-temurin-noble",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0-jdk11-temurin-resolute",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0-jdk17",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0-jdk17-temurin",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0-jdk17-temurin-jammy",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0-jdk17-temurin-noble",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0-jdk17-temurin-resolute",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0-jdk21",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0-jdk21-temurin",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0-jdk21-temurin-jammy",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0-jdk21-temurin-noble",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0-jdk21-temurin-resolute",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0-jdk25",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0-jdk25-temurin",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0-jdk25-temurin-jammy",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0-jdk25-temurin-noble",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0-jdk25-temurin-resolute",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0-jdk8",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0-jdk8-temurin",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0-jdk8-temurin-jammy",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0-jdk8-temurin-noble",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0-jdk8-temurin-resolute",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0-jre11",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0-jre11-temurin",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0-jre11-temurin-jammy",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0-jre11-temurin-noble",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0-jre11-temurin-resolute",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0-jre17",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0-jre17-temurin",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0-jre17-temurin-jammy",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0-jre17-temurin-noble",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0-jre17-temurin-resolute",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0-jre21",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0-jre21-temurin",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0-jre21-temurin-jammy",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0-jre21-temurin-noble",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0-jre21-temurin-resolute",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0-jre25",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0-jre25-temurin",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0-jre25-temurin-jammy",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0-jre25-temurin-noble",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0-jre25-temurin-resolute",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0-jre8",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0-jre8-temurin",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0-jre8-temurin-jammy",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0-jre8-temurin-noble",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0-jre8-temurin-resolute",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0.124",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0.124-jdk11",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0.124-jdk11-temurin",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0.124-jdk11-temurin-jammy",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0.124-jdk11-temurin-noble",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0.124-jdk11-temurin-resolute",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0.124-jdk17",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0.124-jdk17-temurin",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0.124-jdk17-temurin-jammy",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0.124-jdk17-temurin-noble",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0.124-jdk17-temurin-resolute",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0.124-jdk21",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0.124-jdk21-temurin",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0.124-jdk21-temurin-jammy",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0.124-jdk21-temurin-noble",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0.124-jdk21-temurin-resolute",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0.124-jdk25",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0.124-jdk25-temurin",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0.124-jdk25-temurin-jammy",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0.124-jdk25-temurin-noble",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0.124-jdk25-temurin-resolute",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0.124-jdk8",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0.124-jdk8-temurin",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0.124-jdk8-temurin-jammy",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0.124-jdk8-temurin-noble",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0.124-jdk8-temurin-resolute",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0.124-jre11",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0.124-jre11-temurin",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0.124-jre11-temurin-jammy",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0.124-jre11-temurin-noble",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0.124-jre11-temurin-resolute",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0.124-jre17",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0.124-jre17-temurin",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0.124-jre17-temurin-jammy",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0.124-jre17-temurin-noble",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0.124-jre17-temurin-resolute",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0.124-jre21",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0.124-jre21-temurin",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0.124-jre21-temurin-jammy",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0.124-jre21-temurin-noble",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0.124-jre21-temurin-resolute",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0.124-jre25",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0.124-jre25-temurin",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0.124-jre25-temurin-jammy",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0.124-jre25-temurin-noble",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0.124-jre25-temurin-resolute",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0.124-jre8",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0.124-jre8-temurin",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0.124-jre8-temurin-jammy",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0.124-jre8-temurin-noble",
+          "version": "9.0.124"
+        },
+        {
+          "tag": "9.0.124-jre8-temurin-resolute",
+          "version": "9.0.124"
+        }
+      ]
+    },
+    {
+      "name": "ubuntu",
+      "blob": "507b6de33365ce5be83bfe0667b67bfc48402b46",
+      "tags": []
+    }
+  ],
+  "notes": []
+}

@@ -1,0 +1,103 @@
+{
+  "php": {
+    "registry": "php",
+    "purl": "pkg:generic/php",
+    "precision": "minor",
+    "ruleIds": [
+      "php.runtime.eol-8.2",
+      "php.runtime.eol-8.3",
+      "php.runtime.eol-8.4",
+      "php.runtime.eol-8.5",
+      "php.runtime.eol-8.1",
+      "php.runtime.eol-8.0",
+      "php.runtime.eol-7.4",
+      "php.runtime.eol-7.3",
+      "php.runtime.eol-7.2",
+      "php.runtime.eol-7.1",
+      "php.runtime.eol-7.0"
+    ],
+    "sourceUrls": [
+      "https://www.php.net/eol.php",
+      "https://www.php.net/releases/branches.php",
+      "https://www.php.net/supported-versions.php"
+    ],
+    "note": "Match numeric major.minor PHP releases from version-bearing aliases. Distro and SAPI suffixes do not supply a version.",
+    "nextLine": {
+      "7.4": "8.0.0"
+    }
+  },
+  "golang": {
+    "registry": "go",
+    "purl": "pkg:generic/golang",
+    "precision": "minor",
+    "ruleIds": [
+      "go.runtime.end-of-support-1.25",
+      "go.runtime.end-of-support-1.24",
+      "go.runtime.end-of-support-1.23",
+      "go.runtime.end-of-support-1.22",
+      "go.runtime.end-of-support-1.21",
+      "go.runtime.end-of-support-1.20-and-older"
+    ],
+    "sourceUrls": ["https://go.dev/doc/devel/release"],
+    "note": "Match major.minor Go lines. The older grouped rule requires per-line dates."
+  },
+  "ruby": {
+    "registry": "ruby",
+    "purl": "pkg:generic/ruby",
+    "precision": "minor",
+    "ruleIds": [
+      "ruby.runtime.eol-3.3",
+      "ruby.runtime.eol-3.2",
+      "ruby.runtime.eol-3.1",
+      "ruby.runtime.eol-3.0",
+      "ruby.runtime.eol-2.7",
+      "ruby.runtime.eol-2.6",
+      "ruby.runtime.eol-2.5",
+      "ruby.runtime.eol-2.4",
+      "ruby.runtime.eol-2.3",
+      "ruby.runtime.eol-2.2",
+      "ruby.runtime.eol-2.1",
+      "ruby.runtime.eol-2.0.0",
+      "ruby.runtime.eol-1.9.3"
+    ],
+    "sourceUrls": ["https://www.ruby-lang.org/en/downloads/branches/"],
+    "note": "Match numeric major.minor CRuby branches; distro suffixes do not alter the Ruby branch."
+  },
+  "rust": {
+    "registry": "rust",
+    "purl": "pkg:generic/rust",
+    "precision": "minor",
+    "ruleIds": ["rust.toolchain.end-of-support-1.98-and-older", "rust.toolchain.end-of-support-1.99-and-older"],
+    "sourceUrls": ["https://www.rust-lang.org/policies/security"],
+    "note": "Match numeric major.minor toolchain lines. Never assign a grouped headline deadline to other branches without an exact date."
+  },
+  "postgres": {
+    "registry": "database",
+    "purl": "pkg:generic/postgresql",
+    "precision": "major",
+    "ruleIds": [
+      "database.postgresql.end-of-life-10",
+      "database.postgresql.end-of-life-11",
+      "database.postgresql.end-of-life-12",
+      "database.postgresql.end-of-life-13",
+      "database.postgresql.end-of-life-14",
+      "database.postgresql.end-of-life-15"
+    ],
+    "sourceUrls": ["https://www.postgresql.org/support/versioning/"],
+    "note": "PostgreSQL 10 and later use major numbers. Pre-10 versions are outside this mapping."
+  },
+  "eclipse-temurin": {
+    "registry": "java",
+    "purl": "pkg:generic/java",
+    "precision": "major",
+    "ruleIds": [
+      "java.jdk.end-of-support-12-16",
+      "java.jdk.end-of-support-18-20",
+      "java.jdk.end-of-support-22-24",
+      "java.jdk.end-of-support-26",
+      "java.jdk.scheduled-end-of-support-27"
+    ],
+    "sourceUrls": ["https://adoptium.net/support/"],
+    "note": "Match numeric JDK majors only against rules citing Adoptium. Java 8 update-form tags and month-only support dates need separate evidence. Never use Oracle Premier Support dates for Temurin."
+  }
+}

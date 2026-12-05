@@ -20,7 +20,7 @@ interface Claim {
   sharedTags: string[];
 }
 
-function parseFields(text: string): Map<string, string>[] {
+export function parseFields(text: string): Map<string, string>[] {
   const entries: Map<string, string>[] = [];
   let entry = new Map<string, string>();
   let previousField = "";
@@ -47,7 +47,7 @@ function parseFields(text: string): Map<string, string>[] {
   return entries;
 }
 
-function fieldList(value: string | undefined, pattern: RegExp): string[] {
+export function fieldList(value: string | undefined, pattern: RegExp): string[] {
   if (value === undefined) return [];
   const items = value.split(",").map((item) => item.trim());
   if (items.some((item) => !pattern.test(item))) throw new Error(`Invalid Docker library list: ${value}`);

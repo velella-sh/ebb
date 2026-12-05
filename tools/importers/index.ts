@@ -3,6 +3,7 @@ import { cleImporter } from "./cle.js";
 import { androidTargetSdkImporter } from "./android-1.js";
 import { ciImagesImporter } from "./ci-images-1.js";
 import { containerOfficialImagesImporter } from "./container.js";
+import { containerTagsImporter } from "./container-tags.js";
 import { cmakePolicyImporter } from "./cpp-1.js";
 import { dartDiscontinuedImporter } from "./dart-1.js";
 import { postgresqlVersioningImporter } from "./database-1.js";
@@ -46,6 +47,7 @@ export const importers: readonly RegisteredImporter[] = [
   ciImagesImporter,
   cleImporter,
   containerOfficialImagesImporter,
+  containerTagsImporter,
   cmakePolicyImporter,
   dartDiscontinuedImporter,
   declaredImporter(),
