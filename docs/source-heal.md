@@ -110,4 +110,6 @@ Maintainers and contributors can review automated heal pull requests with the fo
 
 The December 5, 2026 baseline had 1,662 evidence source rows. Of those, 1,292 had synthetic Wayback URLs and 370 lacked an archive URL. The coverage report counts confirmed references in the rule data, including each rule that reuses a source. Run `node dist/tools/archive-sources.js --report` after building Ebb to see the current counts.
 
+The December 5, 2026 verification batch recorded 904 archives across 1,743 source rows (51.86%). The remaining 839 rows cite 492 distinct URLs. The coverage command exits unsuccessfully until every source row carries an archive reference. Full-coverage enforcement across the test suite depends on completing the backfill.
+
 The weekly archive workflow looks up existing captures and requests a new capture when the index reports none. Each run processes a bounded batch and proposes confirmed captures in one pull request. The workflow report lists URLs it could not verify and captures more than 30 days from the source's recorded access date.
