@@ -291,17 +291,25 @@ export function renderCutoffHistory(history: CutoffMonth[]) {
       : `With Ebb change from ${previous!.month}: ${delta >= 0 ? "+" : ""}${delta.toFixed(2)} pp`;
   const trend = [...methodDigests.keys()]
     .map((method) => {
-      const rows = sorted
-        .filter((record) => record.method.id === method)
-        .flatMap(({ month, models }) =>
-          models.map(({ model, provider, sets }) => {
-            const rates = [sets.monthly, sets.control].flatMap(({ rates }) =>
-              rates.map((arm) => percent(endOfLifeRate(arm))),
-            );
-            return `| [${month}](https://velella.sh/ebb/cutoff-report/${month}/) | ${provider}/${model} | ${rates.join(" | ")} |`;
-          }),
+      const byModel = new Map<string, string[]>();
+      for (const { month, models } of sorted.filter((record) => record.method.id === method)) {
+        for (const { model, provider, sets } of models) {
+          const key = `${provider}/${model}`;
+          const rows = byModel.get(key) ?? [];
+          const rates = [sets.monthly, sets.control].flatMap(({ rates }) =>
+            rates.map((arm) => percent(endOfLifeRate(arm))),
+          );
+          rows.push(`| [${month}](https://velella.sh/ebb/cutoff-report/${month}/) | ${rates.join(" | ")} |`);
+          byModel.set(key, rows);
+        }
+      }
+      const tables = [...byModel.keys()]
+        .sort()
+        .map(
+          (model) =>
+            `#### ${model}\n\n| Month | Monthly baseline | Monthly with Ebb | Control baseline | Control with Ebb |\n| --- | ---: | ---: | ---: | ---: |\n${byModel.get(model)!.join("\n")}`,
         );
-      return `### ${method}\n\n| Month | Model | Monthly baseline | Monthly with Ebb | Control baseline | Control with Ebb |\n| --- | --- | ---: | ---: | ---: | ---: |\n${rows.join("\n")}`;
+      return `### ${method}\n\n${tables.join("\n\n")}`;
     })
     .join("\n\n");
   const monthSections = latest.models.map(({ model, provider, sets }) => {
@@ -363,11 +371,16 @@ async function monthlyOutput(inputFile: string, rawUrl: string, out: string) {
   const rendered = renderCutoffHistory(history)!;
   await mkdir(out, { recursive: true });
   const published = await readFile("docs/cutoff-report.md", "utf8");
-  const marker = "\n<!-- monthly-cutoff -->\n";
-  const prior = published.split(marker)[0]!;
+  const start = "<!-- monthly-cutoff:start -->";
+  const end = "<!-- monthly-cutoff:end -->";
+  const archived = published.replace(/<!-- monthly-cutoff:start -->[\s\S]*?<!-- monthly-cutoff:end -->\n\n/u, "");
+  const frontmatterEnd = archived.indexOf("\n---\n", 4) + 5;
+  if (!archived.startsWith("---\n") || frontmatterEnd < 5) throw new Error("Missing cutoff report front matter.");
+  const header = archived.slice(0, frontmatterEnd);
+  const pilot = archived.slice(frontmatterEnd).trimStart();
   await Promise.all([
     writeFile(join(out, "history.json"), `${JSON.stringify(history, null, 2)}\n`),
-    writeFile(join(out, "cutoff-report.md"), `${prior.trimEnd()}\n${marker}\n${rendered.trendSection}`),
+    writeFile(join(out, "cutoff-report.md"), `${header}\n${start}\n\n${rendered.trendSection}\n${end}\n\n${pilot}`),
     writeFile(join(out, `${month.month}.md`), rendered.monthPage),
     writeFile(join(out, `${month.month}.svg`), rendered.svg),
   ]);

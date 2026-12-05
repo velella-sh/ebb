@@ -127,3 +127,23 @@ key and evidence at the new UTC reference day. Each choice still needs
 supporting evidence. If any choice lacks evidence, the whole question is
 omitted from that month. The report records the resulting denominator for
 each set and retains the frozen control questions for comparison.
+
+## Render a monthly report offline
+
+With the generated monthly questions, frozen control questions and local
+recording files, pass a JSON file with `monthly` and `control` entries.
+Each entry has a `questions` path and a `recordings` array of paths. The
+report requires the same model snapshots for both sets and the method ID
+and digest in every recording.
+
+```sh
+node dist/tools/cutoff-report.js --monthly-input paths.json \
+  --raw-url "https://github.com/velella-sh/ebb/releases/tag/$tag" \
+  --out cutoff-output
+```
+
+This writes the history JSON, updated index, monthly page and card to the
+output directory. It only reads local recordings and checks the raw file
+digests recorded in the report. The synthetic preview workflow exercises
+the signer without recording replies, spending credits, or creating a
+release.

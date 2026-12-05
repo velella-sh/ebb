@@ -142,6 +142,7 @@ test("three fixture months produce stable history, Wilson rates, month pages, an
   const rendered = renderCutoffHistory([second, first, third])!;
   assert.deepEqual(rendered, renderCutoffHistory([first, second, third]));
   assert.match(rendered.trendSection, /### ebb-cutoff-monthly-v1[\s\S]+### ebb-cutoff-monthly-v2/u);
+  assert.match(rendered.trendSection, /#### test-provider\/fixture-primary/u);
   assert.match(rendered.monthPage, /permalink: \/cutoff-report\/2027-01\//u);
   assert.match(rendered.monthPage, /Signed data 2026\.11\.11/u);
   assert.match(rendered.monthPage, /releases\/download\/cutoff-2026-11-12\/cutoff-raw-fixture\.json/u);
