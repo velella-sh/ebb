@@ -116,7 +116,7 @@ jobs:
       - name: Check the Tide report archive
         run: EBB_SITE_BUILT_HTML="$RUNNER_TEMP/site" node --test dist/tests/tide-archive.test.js
       - name: Check the declaration directory fixture
-        run: node --test dist/tests/declared-directory.test.js
+        run: node --test dist/tests/declared-directory.test.js dist/tests/declared/directory.test.js
       - name: Check the site policy and the built pages
         run: |
           tools="$RUNNER_TEMP/site-tools"

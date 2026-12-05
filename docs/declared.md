@@ -22,6 +22,8 @@ list:
 
 Ebb can review lifecycle declarations for npm and PyPI packages. The project maintainer owns the policy and dates. Ebb checks the declaration against the published package and reviews the evidence before it becomes part of the dataset.
 
+::include[_data/site-records/declarations-count.md]
+
 ## Submit a package
 
 Use the [maintainer declaration guide](https://velella.sh/ebb/lifecycle-file/) to write and validate the declaration. Commit it with the release it describes, then use the [Declared lifecycle issue form](https://github.com/velella-sh/ebb/issues/new?template=declared-lifecycle.yml) to provide the registry, package name, public GitHub repository, and repository-relative declaration path. Common paths are `lifecycle.json`, `package.json`, and `pyproject.toml`.
