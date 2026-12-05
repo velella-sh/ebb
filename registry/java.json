@@ -856,7 +856,7 @@
       "vers": "vers:maven/>=2.0.0|<3.0.0",
       "event": "end-of-support",
       "title": "Spring Boot 2.x is out of open-source support",
-      "summary": "Spring Boot 2.x no longer receives regular open-source releases. Spring Boot 2.7 had an extended commercial support period, which is distinct from community OSS support. Upgrade to a supported Spring Boot 4.x line and follow the 2.x-to-3.x and 3.x-to-4.x migration guidance.",
+      "summary": "Spring Boot 2.7.x reached the scheduled end of community OSS support on 2023-06-30. Spring issued 2.7.18 as a final open-source release in November, and commercial coverage is separate. Upgrade to a supported Spring Boot 4.x line and follow the 2.x-to-3.x and 3.x-to-4.x migration guidance.",
       "severity": "high",
       "replacement": "Spring Boot 4.1.x",
       "replacements": [
@@ -872,17 +872,24 @@
         {
           "title": "Spring Boot 2.7.18 and the end of open-source support for 2.x",
           "url": "https://spring.io/blog/2023/11/23/spring-boot-2-7-18-available-now/",
-          "accessedAt": "2026-12-04"
+          "accessedAt": "2026-12-05"
         },
         {
           "title": "Spring Boot 4.1 support dates",
           "url": "https://api.spring.io/projects/spring-boot/generations/4.1.x",
-          "accessedAt": "2026-12-04"
+          "accessedAt": "2026-12-05"
+        },
+        {
+          "title": "Spring enterprise and open-source support policy",
+          "url": "https://enterprise.spring.io/lts-releases/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260926185853/https://enterprise.spring.io/lts-releases/",
+          "archivedAt": "2026-09-26"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-25",
-        "reviewedAt": "2026-12-04",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "reviewers": [
           "codex-agent",
@@ -901,6 +908,12 @@
             "result": "pass",
             "at": "2026-12-05",
             "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "manual-source-review@1"
           }
         ]
       },
@@ -935,7 +948,8 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Vendor lifecycle evidence checked. Maintainer review of this update is pending.",
+      "deadline": "2023-06-30"
     },
     {
       "id": "java.maven.spring-boot.legacy-3x.end-of-support",
@@ -2034,22 +2048,29 @@
         {
           "title": "JEP 372: Remove the Nashorn JavaScript Engine",
           "url": "https://openjdk.org/jeps/372",
-          "accessedAt": "2026-12-04"
+          "accessedAt": "2026-12-05"
         },
         {
           "title": "OpenJDK Nashorn project README",
           "url": "https://github.com/openjdk/nashorn#readme",
-          "accessedAt": "2026-12-04"
+          "accessedAt": "2026-12-05"
         },
         {
           "title": "OpenJDK Nashorn changelog",
           "url": "https://github.com/openjdk/nashorn/blob/main/CHANGELOG.md",
-          "accessedAt": "2026-12-04"
+          "accessedAt": "2026-12-05"
+        },
+        {
+          "title": "OpenJDK 15 general availability schedule",
+          "url": "https://openjdk.org/projects/jdk/15/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260701051831/https://openjdk.org/projects/jdk/15/",
+          "archivedAt": "2026-07-01"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-02",
-        "reviewedAt": "2026-12-04",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "method": "manual",
         "checks": [
@@ -2064,7 +2085,16 @@
             "result": "pass",
             "at": "2026-12-05",
             "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "manual-source-review@1"
           }
+        ],
+        "reviewers": [
+          "codex-agent"
         ]
       },
       "usage": [
@@ -2083,7 +2113,8 @@
         "scope": "source"
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record."
+      "confidenceNote": "Vendor lifecycle evidence checked. Maintainer review of this update is pending.",
+      "deadline": "2020-09-15"
     }
   ]
 }

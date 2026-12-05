@@ -205,3 +205,27 @@ test("preserves release dates for Go and .NET and undated npm stub notices", () 
   assert.equal(check(stubPurl, "8.0.0").status, "deprecated");
   assert.equal(check(stubPurl, "7.0.2").status, "ok");
 });
+
+test("returns exact product support dates and archived undated npm notices", () => {
+  const dated = [
+    ["pkg:npm/%40angular/core", "npm.package.angular.core.v18-and-older.end-of-support", "2025-11-21"],
+    ["pkg:npm/%40angular/core", "npm.package.angular.core.v19.end-of-support", "2026-05-19"],
+    ["pkg:npm/node-sass", "npm.package.node-sass.deprecated", "2024-07-24"],
+    ["pkg:npm/react-beautiful-dnd", "npm.package.react-beautiful-dnd.deprecated", "2024-10-14"],
+    ["pkg:generic/github-actions/set-output", "github-actions.workflow-command.set-output", "2022-10-11"],
+    ["pkg:generic/github-actions/save-state", "github-actions.workflow-command.save-state", "2022-10-11"],
+    ["pkg:generic/aws-rds/postgres", "database.aws-rds-postgres.end-of-support-10", "2023-04-17"],
+    ["pkg:generic/java", "java.api.nashorn.removed", "2020-09-15"],
+    ["pkg:maven/org.springframework.boot/spring-boot", "java.maven.spring-boot.legacy-2x.end-of-support", "2023-06-30"],
+  ] as const;
+  for (const [purl, id, date] of dated) {
+    assert.equal(rulesFor(purl).find((rule) => rule.id === id)?.deadline, date, id);
+  }
+  const undated = rulesFor("pkg:npm/npmlog").find((rule) => rule.id === "npm.package.npmlog.eol");
+  assert.equal(undated?.deadline, undefined);
+  assert.equal(undated?.noDeadline?.reason, "vendor-gives-no-date");
+  const source = undated?.sources.find(({ url }) => url === undated.noDeadline?.source);
+  assert.ok(hasArchiveReference(source?.archiveUrl, source?.archivedAt));
+  assert.equal(check("pkg:npm/npmlog", "7.0.1").status, "end-of-life");
+  assert.equal(check("pkg:npm/express", "4.21.0").status, "ok");
+});

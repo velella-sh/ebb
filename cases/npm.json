@@ -319,6 +319,91 @@
       "purl": "pkg:npm/%40types/socket.io-client",
       "version": "1.4.36",
       "rules": []
+    },
+    {
+      "purl": "pkg:npm/karma-phantomjs-launcher",
+      "version": "1.0.4",
+      "rules": ["npm.package.karma-phantomjs-launcher.deprecated"]
+    },
+    {
+      "purl": "pkg:npm/nomnom",
+      "version": "1.8.1",
+      "rules": ["npm.package.nomnom.deprecated"]
+    },
+    {
+      "purl": "pkg:npm/sntp",
+      "version": "3.0.2",
+      "rules": ["npm.package.sntp.deprecated"]
+    },
+    {
+      "purl": "pkg:npm/stable",
+      "version": "0.1.8",
+      "rules": ["npm.package.stable.deprecated"]
+    },
+    {
+      "purl": "pkg:npm/domexception",
+      "version": "4.0.0",
+      "rules": ["npm.package.domexception.deprecated"]
+    },
+    {
+      "purl": "pkg:npm/w3c-hr-time",
+      "version": "1.0.2",
+      "rules": ["npm.package.w3c-hr-time.deprecated"]
+    },
+    {
+      "purl": "pkg:npm/sourcemap-codec",
+      "version": "1.4.8",
+      "rules": ["npm.package.sourcemap-codec.deprecated"]
+    },
+    {
+      "purl": "pkg:npm/%40humanwhocodes/config-array",
+      "version": "0.13.0",
+      "rules": ["npm.package.humanwhocodes-config-array.deprecated"]
+    },
+    {
+      "purl": "pkg:npm/%40humanwhocodes/object-schema",
+      "version": "2.0.3",
+      "rules": ["npm.package.humanwhocodes-object-schema.deprecated"]
+    },
+    {
+      "purl": "pkg:npm/npmlog",
+      "version": "7.0.1",
+      "rules": ["npm.package.npmlog.eol"]
+    },
+    {
+      "purl": "pkg:npm/gauge",
+      "version": "5.0.2",
+      "rules": ["npm.package.gauge.eol"]
+    },
+    {
+      "purl": "pkg:npm/osenv",
+      "version": "0.1.5",
+      "rules": ["npm.package.osenv.eol"]
+    },
+    {
+      "purl": "pkg:npm/%40npmcli/move-file",
+      "version": "3.0.0",
+      "rules": ["npm.package.npmcli-move-file.deprecated"]
+    },
+    {
+      "purl": "pkg:npm/fstream",
+      "version": "1.0.12",
+      "rules": ["npm.package.fstream.eol"]
+    },
+    {
+      "purl": "pkg:npm/source-map-url",
+      "version": "0.4.1",
+      "rules": ["npm.package.source-map-url.deprecated"]
+    },
+    {
+      "purl": "pkg:npm/resolve-url",
+      "version": "0.2.1",
+      "rules": ["npm.package.resolve-url.deprecated"]
+    },
+    {
+      "purl": "pkg:npm/crypto-js",
+      "version": "4.2.0",
+      "rules": ["npm.package.crypto-js.deprecated"]
     }
   ]
 }

@@ -1219,26 +1219,27 @@
       "replacement": "A maintained Karma browser launcher such as karma-chrome-launcher",
       "sources": [
         {
-          "title": "karma-phantomjs-launcher package deprecation notice",
+          "title": "karma-phantomjs-launcher registry deprecation notice",
           "url": "https://www.npmjs.com/package/karma-phantomjs-launcher",
-          "accessedAt": "2026-10-16",
-          "archiveUrl": "https://web.archive.org/web/20261016000000/https://www.npmjs.com/package/karma-phantomjs-launcher",
-          "archivedAt": "2026-10-16"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20251207040304/https://www.npmjs.com/package/karma-phantomjs-launcher",
+          "archivedAt": "2025-12-07"
         },
         {
           "title": "karma-phantomjs-launcher registry metadata",
           "url": "https://registry.npmjs.org/karma-phantomjs-launcher/latest",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/karma-phantomjs-launcher/latest",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -1299,7 +1300,12 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "Vendor lifecycle evidence checked. Maintainer review of this update is pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://www.npmjs.com/package/karma-phantomjs-launcher",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "npm.package.natives.deprecated",
@@ -1504,24 +1510,32 @@
         {
           "title": "node-sass package deprecation notice",
           "url": "https://www.npmjs.com/package/node-sass",
-          "accessedAt": "2026-10-30",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261030000000/https://www.npmjs.com/package/node-sass",
           "archivedAt": "2026-10-30"
         },
         {
           "title": "node-sass registry metadata",
           "url": "https://registry.npmjs.org/node-sass",
-          "accessedAt": "2026-10-30",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261030000000/https://registry.npmjs.org/node-sass",
           "archivedAt": "2026-10-30"
+        },
+        {
+          "title": "Sass announcement of Node Sass retirement and npm deprecation",
+          "url": "https://sass-lang.com/blog/node-sass-is-end-of-life/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/sass/sass-site/d3aabb9a8f54d644eca076c71efc4fe53ace1e34/source/blog/041-node-sass-is-end-of-life.md",
+          "archivedAt": "2024-07-24"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
-        "reviewedAt": "2026-10-30",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -1537,6 +1551,12 @@
             "result": "pass",
             "at": "2026-12-05",
             "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "manual-source-review@1"
           }
         ]
       },
@@ -1616,7 +1636,8 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "Vendor lifecycle evidence checked. Maintainer review of this update is pending.",
+      "deadline": "2024-07-24"
     },
     {
       "id": "npm.package.nomnom.deprecated",
@@ -1629,26 +1650,27 @@
       "severity": "medium",
       "sources": [
         {
-          "title": "nomnom package deprecation notice",
+          "title": "nomnom registry deprecation notice",
           "url": "https://www.npmjs.com/package/nomnom",
-          "accessedAt": "2026-10-16",
-          "archiveUrl": "https://web.archive.org/web/20261016000000/https://www.npmjs.com/package/nomnom",
-          "archivedAt": "2026-10-16"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20250803154515/https://www.npmjs.com/package/nomnom",
+          "archivedAt": "2025-08-03"
         },
         {
           "title": "nomnom registry metadata",
           "url": "https://registry.npmjs.org/nomnom/latest",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/nomnom/latest",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -1702,7 +1724,12 @@
         "package": "nomnom"
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "Vendor lifecycle evidence checked. Maintainer review of this update is pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://www.npmjs.com/package/nomnom",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "npm.package.popper.js.deprecated",
@@ -2271,26 +2298,27 @@
       "replacement": "@hapi/sntp",
       "sources": [
         {
-          "title": "sntp package deprecation notice",
+          "title": "sntp registry deprecation notice",
           "url": "https://www.npmjs.com/package/sntp",
-          "accessedAt": "2026-10-16",
-          "archiveUrl": "https://web.archive.org/web/20261016000000/https://www.npmjs.com/package/sntp",
-          "archivedAt": "2026-10-16"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20250426053436/https://www.npmjs.com/package/sntp",
+          "archivedAt": "2025-04-26"
         },
         {
           "title": "sntp registry metadata",
           "url": "https://registry.npmjs.org/sntp/latest",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/sntp/latest",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -2351,7 +2379,12 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "Vendor lifecycle evidence checked. Maintainer review of this update is pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://www.npmjs.com/package/sntp",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "npm.package.stable.deprecated",
@@ -2365,26 +2398,27 @@
       "replacement": "Array.prototype.sort",
       "sources": [
         {
-          "title": "stable package deprecation notice",
+          "title": "stable registry deprecation notice",
           "url": "https://www.npmjs.com/package/stable",
-          "accessedAt": "2026-10-16",
-          "archiveUrl": "https://web.archive.org/web/20261016000000/https://www.npmjs.com/package/stable",
-          "archivedAt": "2026-10-16"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20240717212025/https://www.npmjs.com/package/stable",
+          "archivedAt": "2024-07-17"
         },
         {
           "title": "stable registry metadata",
           "url": "https://registry.npmjs.org/stable/latest",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/stable/latest",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -2432,7 +2466,12 @@
         "package": "stable"
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "Vendor lifecycle evidence checked. Maintainer review of this update is pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://www.npmjs.com/package/stable",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "npm.package.abab.deprecated",
@@ -2527,26 +2566,27 @@
       "replacement": "Native DOMException",
       "sources": [
         {
-          "title": "domexception package deprecation notice",
+          "title": "domexception registry deprecation notice",
           "url": "https://www.npmjs.com/package/domexception",
-          "accessedAt": "2026-10-16",
-          "archiveUrl": "https://web.archive.org/web/20261016000000/https://www.npmjs.com/package/domexception",
-          "archivedAt": "2026-10-16"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20250419125351/https://www.npmjs.com/package/domexception",
+          "archivedAt": "2025-04-19"
         },
         {
           "title": "domexception registry metadata",
           "url": "https://registry.npmjs.org/domexception/latest",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/domexception/latest",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -2594,7 +2634,12 @@
         "package": "domexception"
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "Vendor lifecycle evidence checked. Maintainer review of this update is pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://www.npmjs.com/package/domexception",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "npm.package.w3c-hr-time.deprecated",
@@ -2608,26 +2653,27 @@
       "replacement": "Native performance.now() and performance.timeOrigin",
       "sources": [
         {
-          "title": "w3c-hr-time package deprecation notice",
+          "title": "w3c-hr-time registry deprecation notice",
           "url": "https://www.npmjs.com/package/w3c-hr-time",
-          "accessedAt": "2026-10-16",
-          "archiveUrl": "https://web.archive.org/web/20261016000000/https://www.npmjs.com/package/w3c-hr-time",
-          "archivedAt": "2026-10-16"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20250527001302/https://www.npmjs.com/package/w3c-hr-time",
+          "archivedAt": "2025-05-27"
         },
         {
           "title": "w3c-hr-time registry metadata",
           "url": "https://registry.npmjs.org/w3c-hr-time/latest",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/w3c-hr-time/latest",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -2675,7 +2721,12 @@
         "package": "w3c-hr-time"
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "Vendor lifecycle evidence checked. Maintainer review of this update is pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://www.npmjs.com/package/w3c-hr-time",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "npm.package.sourcemap-codec.deprecated",
@@ -2689,26 +2740,27 @@
       "replacement": "@jridgewell/sourcemap-codec",
       "sources": [
         {
-          "title": "sourcemap-codec package deprecation notice",
+          "title": "sourcemap-codec registry deprecation notice",
           "url": "https://www.npmjs.com/package/sourcemap-codec",
-          "accessedAt": "2026-10-16",
-          "archiveUrl": "https://web.archive.org/web/20261016000000/https://www.npmjs.com/package/sourcemap-codec",
-          "archivedAt": "2026-10-16"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20250713200341/https://www.npmjs.com/package/sourcemap-codec",
+          "archivedAt": "2025-07-13"
         },
         {
           "title": "sourcemap-codec registry metadata",
           "url": "https://registry.npmjs.org/sourcemap-codec/latest",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/sourcemap-codec/latest",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -2763,7 +2815,12 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "Vendor lifecycle evidence checked. Maintainer review of this update is pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://www.npmjs.com/package/sourcemap-codec",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "npm.package.humanwhocodes-config-array.deprecated",
@@ -2777,26 +2834,27 @@
       "replacement": "@eslint/config-array",
       "sources": [
         {
-          "title": "@humanwhocodes/config-array package deprecation notice",
+          "title": "humanwhocodes-config-array registry deprecation notice",
           "url": "https://www.npmjs.com/package/@humanwhocodes/config-array",
-          "accessedAt": "2026-10-16",
-          "archiveUrl": "https://web.archive.org/web/20261016000000/https://www.npmjs.com/package/@humanwhocodes/config-array",
-          "archivedAt": "2026-10-16"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20250323215147/https://www.npmjs.com/package/@humanwhocodes/config-array",
+          "archivedAt": "2025-03-23"
         },
         {
           "title": "@humanwhocodes/config-array registry metadata",
           "url": "https://registry.npmjs.org/@humanwhocodes%2Fconfig-array/latest",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/@humanwhocodes%2Fconfig-array/latest",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -2851,7 +2909,12 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "Vendor lifecycle evidence checked. Maintainer review of this update is pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://www.npmjs.com/package/@humanwhocodes/config-array",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "npm.package.humanwhocodes-object-schema.deprecated",
@@ -2865,26 +2928,27 @@
       "replacement": "@eslint/object-schema",
       "sources": [
         {
-          "title": "@humanwhocodes/object-schema package deprecation notice",
+          "title": "humanwhocodes-object-schema registry deprecation notice",
           "url": "https://www.npmjs.com/package/@humanwhocodes/object-schema",
-          "accessedAt": "2026-10-16",
-          "archiveUrl": "https://web.archive.org/web/20261016000000/https://www.npmjs.com/package/@humanwhocodes/object-schema",
-          "archivedAt": "2026-10-16"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20250428201127/https://www.npmjs.com/package/@humanwhocodes/object-schema",
+          "archivedAt": "2025-04-28"
         },
         {
           "title": "@humanwhocodes/object-schema registry metadata",
           "url": "https://registry.npmjs.org/@humanwhocodes%2Fobject-schema/latest",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/@humanwhocodes%2Fobject-schema/latest",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -2939,7 +3003,12 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "Vendor lifecycle evidence checked. Maintainer review of this update is pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://www.npmjs.com/package/@humanwhocodes/object-schema",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "npm.package.q.deprecated",
@@ -3207,26 +3276,27 @@
       "severity": "high",
       "sources": [
         {
-          "title": "npmlog package deprecation notice",
+          "title": "npmlog registry deprecation notice",
           "url": "https://www.npmjs.com/package/npmlog",
-          "accessedAt": "2026-10-16",
-          "archiveUrl": "https://web.archive.org/web/20261016000000/https://www.npmjs.com/package/npmlog",
-          "archivedAt": "2026-10-16"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20250808015524/https://www.npmjs.com/package/npmlog",
+          "archivedAt": "2025-08-08"
         },
         {
           "title": "npmlog registry metadata",
           "url": "https://registry.npmjs.org/npmlog/latest",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/npmlog/latest",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -3274,7 +3344,12 @@
         "package": "npmlog"
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "Vendor lifecycle evidence checked. Maintainer review of this update is pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://www.npmjs.com/package/npmlog",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "npm.package.are-we-there-yet.eol",
@@ -3367,26 +3442,27 @@
       "severity": "high",
       "sources": [
         {
-          "title": "gauge package deprecation notice",
+          "title": "gauge registry deprecation notice",
           "url": "https://www.npmjs.com/package/gauge",
-          "accessedAt": "2026-10-16",
-          "archiveUrl": "https://web.archive.org/web/20261016000000/https://www.npmjs.com/package/gauge",
-          "archivedAt": "2026-10-16"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20250714192823/https://www.npmjs.com/package/gauge",
+          "archivedAt": "2025-07-14"
         },
         {
           "title": "gauge registry metadata",
           "url": "https://registry.npmjs.org/gauge/latest",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/gauge/latest",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -3434,7 +3510,12 @@
         "package": "gauge"
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "Vendor lifecycle evidence checked. Maintainer review of this update is pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://www.npmjs.com/package/gauge",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "npm.package.osenv.eol",
@@ -3447,26 +3528,27 @@
       "severity": "high",
       "sources": [
         {
-          "title": "osenv package deprecation notice",
+          "title": "osenv registry deprecation notice",
           "url": "https://www.npmjs.com/package/osenv",
-          "accessedAt": "2026-10-16",
-          "archiveUrl": "https://web.archive.org/web/20261016000000/https://www.npmjs.com/package/osenv",
-          "archivedAt": "2026-10-16"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20250524204015/https://www.npmjs.com/package/osenv",
+          "archivedAt": "2025-05-24"
         },
         {
           "title": "osenv registry metadata",
           "url": "https://registry.npmjs.org/osenv/latest",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/osenv/latest",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -3514,7 +3596,12 @@
         "package": "osenv"
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "Vendor lifecycle evidence checked. Maintainer review of this update is pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://www.npmjs.com/package/osenv",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "npm.package.read-package-json.eol",
@@ -3616,26 +3703,27 @@
       "replacement": "@npmcli/fs",
       "sources": [
         {
-          "title": "@npmcli/move-file package deprecation notice",
+          "title": "npmcli-move-file registry deprecation notice",
           "url": "https://www.npmjs.com/package/@npmcli/move-file",
-          "accessedAt": "2026-10-16",
-          "archiveUrl": "https://web.archive.org/web/20261016000000/https://www.npmjs.com/package/@npmcli/move-file",
-          "archivedAt": "2026-10-16"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20240517223723/https://www.npmjs.com/package/@npmcli/move-file",
+          "archivedAt": "2024-05-17"
         },
         {
           "title": "@npmcli/move-file registry metadata",
           "url": "https://registry.npmjs.org/@npmcli%2Fmove-file/latest",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/@npmcli%2Fmove-file/latest",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -3690,7 +3778,12 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "Vendor lifecycle evidence checked. Maintainer review of this update is pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://www.npmjs.com/package/@npmcli/move-file",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "npm.package.figgy-pudding.eol",
@@ -3783,26 +3876,27 @@
       "severity": "high",
       "sources": [
         {
-          "title": "fstream package deprecation notice",
+          "title": "fstream registry deprecation notice",
           "url": "https://www.npmjs.com/package/fstream",
-          "accessedAt": "2026-10-16",
-          "archiveUrl": "https://web.archive.org/web/20261016000000/https://www.npmjs.com/package/fstream",
-          "archivedAt": "2026-10-16"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20250914050336/https://www.npmjs.com/package/fstream",
+          "archivedAt": "2025-09-14"
         },
         {
           "title": "fstream registry metadata",
           "url": "https://registry.npmjs.org/fstream/latest",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/fstream/latest",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -3850,7 +3944,12 @@
         "package": "fstream"
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "Vendor lifecycle evidence checked. Maintainer review of this update is pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://www.npmjs.com/package/fstream",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "npm.package.source-map-url.deprecated",
@@ -3866,24 +3965,32 @@
         {
           "title": "source-map-url maintainer deprecation notice",
           "url": "https://github.com/lydell/source-map-url#deprecated",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://github.com/lydell/source-map-url#deprecated",
           "archivedAt": "2026-10-16"
         },
         {
           "title": "source-map-url registry metadata",
           "url": "https://registry.npmjs.org/source-map-url/latest",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/source-map-url/latest",
           "archivedAt": "2026-10-16"
+        },
+        {
+          "title": "source-map-url registry deprecation notice",
+          "url": "https://www.npmjs.com/package/source-map-url",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20250715074425/https://www.npmjs.com/package/source-map-url",
+          "archivedAt": "2025-07-15"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -3938,7 +4045,12 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Vendor lifecycle evidence checked. Maintainer review of this update is pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://www.npmjs.com/package/source-map-url",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "npm.package.resolve-url.deprecated",
@@ -3954,24 +4066,32 @@
         {
           "title": "resolve-url maintainer deprecation notice",
           "url": "https://github.com/lydell/resolve-url#deprecated",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://github.com/lydell/resolve-url#deprecated",
           "archivedAt": "2026-10-16"
         },
         {
           "title": "resolve-url registry metadata",
           "url": "https://registry.npmjs.org/resolve-url/latest",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/resolve-url/latest",
           "archivedAt": "2026-10-16"
+        },
+        {
+          "title": "resolve-url registry deprecation notice",
+          "url": "https://www.npmjs.com/package/resolve-url",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20250911214551/https://www.npmjs.com/package/resolve-url",
+          "archivedAt": "2025-09-11"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -4019,7 +4139,12 @@
         "package": "resolve-url"
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Vendor lifecycle evidence checked. Maintainer review of this update is pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://www.npmjs.com/package/resolve-url",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "npm.package.babel-eslint.deprecated",
@@ -4333,26 +4458,27 @@
       "replacement": "Web Crypto API (globalThis.crypto.subtle) or a maintained cryptography library",
       "sources": [
         {
-          "title": "crypto-js on npm",
+          "title": "crypto-js registry deprecation notice",
           "url": "https://www.npmjs.com/package/crypto-js",
-          "accessedAt": "2026-10-19",
-          "archiveUrl": "https://web.archive.org/web/20261019000000/https://www.npmjs.com/package/crypto-js",
-          "archivedAt": "2026-10-19"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20251215040146/https://www.npmjs.com/package/crypto-js",
+          "archivedAt": "2025-12-15"
         },
         {
           "title": "crypto-js registry metadata",
           "url": "https://registry.npmjs.org/crypto-js/latest",
-          "accessedAt": "2026-10-19",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261019000000/https://registry.npmjs.org/crypto-js/latest",
           "archivedAt": "2026-10-19"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-19",
-        "reviewedAt": "2026-10-19",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -4416,7 +4542,12 @@
         "package": "crypto-js"
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "Vendor lifecycle evidence checked. Maintainer review of this update is pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://www.npmjs.com/package/crypto-js",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "npm.package.eslint-plugin-nuxt.deprecated",
@@ -5016,28 +5147,28 @@
         {
           "title": "react-beautiful-dnd on npm",
           "url": "https://www.npmjs.com/package/react-beautiful-dnd",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261019000000/https://www.npmjs.com/package/react-beautiful-dnd",
           "archivedAt": "2026-10-19"
         },
         {
           "title": "react-beautiful-dnd version metadata",
           "url": "https://registry.npmjs.org/react-beautiful-dnd",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261019000000/https://registry.npmjs.org/react-beautiful-dnd",
           "archivedAt": "2026-10-19"
         },
         {
-          "title": "react-beautiful-dnd deprecation announcement",
+          "title": "Maintainer announcement of the npm deprecation",
           "url": "https://github.com/atlassian/react-beautiful-dnd/issues/2672",
-          "accessedAt": "2026-11-28",
-          "archiveUrl": "https://web.archive.org/web/20261019000000/https://github.com/atlassian/react-beautiful-dnd/issues/2672",
-          "archivedAt": "2026-10-19"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261105065407/https://github.com/atlassian/react-beautiful-dnd/issues/2672",
+          "archivedAt": "2026-11-05"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-19",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -5057,6 +5188,12 @@
             "result": "pass",
             "at": "2026-12-05",
             "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "manual-source-review@1"
           }
         ]
       },
@@ -5101,7 +5238,8 @@
         "package": "react-beautiful-dnd"
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Vendor lifecycle evidence checked. Maintainer review of this update is pending.",
+      "deadline": "2024-10-14"
     },
     {
       "id": "npm.package.rollup-plugin-terser.deprecated",
@@ -7885,28 +8023,28 @@
       },
       "sources": [
         {
-          "title": "Angular release and support schedule",
+          "title": "Angular release schedule for v19",
           "url": "https://angular.dev/reference/releases",
-          "accessedAt": "2026-11-28",
-          "archiveUrl": "https://web.archive.org/web/20261021000000/https://angular.dev/reference/releases",
-          "archivedAt": "2026-10-21"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/angular/angular/8a7f955f0fd7484cfc23e6e3fe91453973908f1f/adev/src/content/reference/releases.md",
+          "archivedAt": "2026-05-05"
         },
         {
           "title": "Angular Update Guide",
           "url": "https://angular.dev/update-guide",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261021000000/https://angular.dev/update-guide",
           "archivedAt": "2026-10-21"
         },
         {
           "title": "Angular supported Node.js versions",
           "url": "https://angular.dev/reference/versions",
-          "accessedAt": "2026-11-28"
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -7925,6 +8063,12 @@
             "result": "pass",
             "at": "2026-12-05",
             "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "manual-source-review@1"
           }
         ]
       },
@@ -7984,7 +8128,8 @@
         "package": "@angular/core"
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Vendor lifecycle evidence checked. Maintainer review of this update is pending.",
+      "deadline": "2026-05-19"
     },
     {
       "id": "npm.package.angular.core.v18-and-older.end-of-support",
@@ -7993,7 +8138,7 @@
       "vers": "vers:npm/<19.0.0-0",
       "event": "end-of-support",
       "title": "@angular/core v18 and older are no longer supported",
-      "summary": "Angular's release schedule states that Angular versions v2 to v19 are no longer supported. Versions before v19 receive no fixes, including security fixes.",
+      "summary": "Angular scheduled the end of long-term support for v18 on 2025-11-21. Earlier major releases were already outside support.",
       "severity": "high",
       "replacement": "@angular/core@22",
       "replacements": [
@@ -8009,28 +8154,28 @@
       },
       "sources": [
         {
-          "title": "Angular release and support schedule",
+          "title": "Angular release schedule for v18",
           "url": "https://angular.dev/reference/releases",
-          "accessedAt": "2026-11-28",
-          "archiveUrl": "https://web.archive.org/web/20261021000000/https://angular.dev/reference/releases",
-          "archivedAt": "2026-10-21"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/angular/angular/26fed34e0e340166b70702d6177ad639bbfa94aa/adev/src/content/reference/releases.md",
+          "archivedAt": "2025-11-06"
         },
         {
           "title": "Angular Update Guide",
           "url": "https://angular.dev/update-guide",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261021000000/https://angular.dev/update-guide",
           "archivedAt": "2026-10-21"
         },
         {
           "title": "Angular supported Node.js versions",
           "url": "https://angular.dev/reference/versions",
-          "accessedAt": "2026-11-28"
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -8049,6 +8194,12 @@
             "result": "pass",
             "at": "2026-12-05",
             "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "manual-source-review@1"
           }
         ]
       },
@@ -8102,7 +8253,8 @@
         "package": "@angular/core"
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Vendor lifecycle evidence checked. Maintainer review of this update is pending.",
+      "deadline": "2025-11-21"
     },
     {
       "id": "npm.package.uuid.deprecated-through-10",
