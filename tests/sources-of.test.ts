@@ -26,6 +26,22 @@ describe("sourcesOf", () => {
     assert.equal(firstSource.status, firstSource.health);
   });
 
+  it("shows a verified second document and a reason for a sole-publisher schedule", () => {
+    const corroborated = sourcesOf("nodejs.runtime.eol-24");
+    assert.ok(corroborated.sources.some(({ url }) => url.endsWith("/schedule.json")));
+    assert.ok(
+      corroborated.sources.some(
+        ({ url, archiveUrl }) =>
+          url === "https://nodejs.org/en/blog/release/v24.11.0" &&
+          archiveUrl?.includes("19b8d5fd0e565740846e906f3eb5fd75ed421ecd"),
+      ),
+    );
+    assert.equal(corroborated.singleSource, undefined);
+    const sole = sourcesOf("nodejs.runtime.eol-23");
+    assert.equal(sole.singleSource?.reason, "sole-publisher");
+    assert.match(sole.singleSource?.note ?? "", /Node\.js 23 end day/);
+  });
+
   it("handles rules with many sources (e.g. Next.js 12 with 5 sources)", () => {
     const result = sourcesOf("npm.package.next.12.support-end");
 
