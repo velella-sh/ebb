@@ -55,3 +55,13 @@ export function classifySuccessor(purl: string, replacement: string): SuccessorK
     return "product";
   return "needs-review";
 }
+
+export function hasUnstructuredNamedSuccessor(rule: Record<string, unknown>): boolean {
+  return (
+    (rule.event === "deprecated" || rule.event === "end-of-support" || rule.event === "end-of-life") &&
+    typeof rule.purl === "string" &&
+    typeof rule.replacement === "string" &&
+    (!Array.isArray(rule.replacements) || rule.replacements.length === 0) &&
+    ["installable-package", "same-component-line"].includes(classifySuccessor(rule.purl, rule.replacement.trim()))
+  );
+}

@@ -1,4 +1,5 @@
 import { lifecycleEvents, type LifecycleEvent } from "../../src/registry.js";
+import { hasUnstructuredNamedSuccessor } from "../../src/successor-text.js";
 import type { RuleCheck } from "./index.js";
 
 export function needsSuccessor(event: unknown, replacements: unknown, noSuccessor: unknown): boolean {
@@ -11,6 +12,7 @@ export function needsSuccessor(event: unknown, replacements: unknown, noSuccesso
 
 const checkSuccessor: RuleCheck = ({ file, rule, before }) => {
   if (before === rule || !needsSuccessor(rule.event, rule.replacements, rule.noSuccessor)) return {};
+  if (before && hasUnstructuredNamedSuccessor(rule)) return {};
   const issue = {
     file,
     line: 1,

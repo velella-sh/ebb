@@ -9,7 +9,7 @@ import { readdir, readFile } from "node:fs/promises";
 import { join, relative, resolve } from "node:path";
 
 import { registryV2Issues } from "./registry.js";
-import { classifySuccessor } from "./successor-text.js";
+import { hasUnstructuredNamedSuccessor } from "./successor-text.js";
 import { required } from "./required.js";
 import { parsePurl, purlIdentity } from "./purl.js";
 import { parseVers } from "./vers/index.js";
@@ -329,15 +329,7 @@ async function lintFile(file: string): Promise<FileResult> {
     }
     parsedRules.push({ rule: candidate, line });
 
-    if (
-      (candidate.event === "deprecated" || candidate.event === "end-of-support" || candidate.event === "end-of-life") &&
-      typeof candidate.purl === "string" &&
-      typeof candidate.replacement === "string" &&
-      (!Array.isArray(candidate.replacements) || candidate.replacements.length === 0) &&
-      ["installable-package", "same-component-line"].includes(
-        classifySuccessor(candidate.purl, candidate.replacement.trim()),
-      )
-    ) {
+    if (hasUnstructuredNamedSuccessor(candidate)) {
       warnings.push({
         file: shown,
         line: lineFor(text, starts, required(spans[index], "the span"), "replacement"),

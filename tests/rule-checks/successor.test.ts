@@ -12,6 +12,9 @@ test("requires explicit successor evidence on added rules and warns on changed r
   assert.equal(check({ event: "end-of-extended-support", replacements: [] }).issues?.length, 1);
   assert.equal(check({}, rule).warnings?.[0]?.ruleId, rule.id);
   assert.deepEqual(checkSuccessor({ file, rule, before: rule }), {});
+  const named = { event: "deprecated", purl: "pkg:npm/demo", replacement: "npm install supported" };
+  assert.deepEqual(check(named, rule), {});
+  assert.equal(check(named).issues?.length, 1);
   assert.deepEqual(check({ replacements: [{ purl: "pkg:npm/demo", name: "Demo", kind: "successor" }] }), {});
   assert.deepEqual(check({ noSuccessor: { reason: "vendor-names-none", source: "https://example.com/policy" } }), {});
   assert.deepEqual(check({ event: "not-a-lifecycle-event" }), {});
