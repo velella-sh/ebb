@@ -79,7 +79,18 @@ jobs:
       - name: Generate site data and validate against schema
         run: npm run site-data -- --validate
       - name: Check package and site data sizes
-        run: npm run size
+        run: |
+          report="$RUNNER_TEMP/ebb-size-report.txt"
+          status=0
+          npm run size > "$report" 2>&1 || status=$?
+          cat "$report"
+          {
+            echo '### Package Size Report'
+            echo '```'
+            cat "$report"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
 
   offline:
     # This job also provides full test coverage on Node 22.
