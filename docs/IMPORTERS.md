@@ -114,6 +114,10 @@ node dist/tools/importers/pypi-audit.js /tmp/pypi-observations.json /tmp/ebb-pyp
 node dist/tools/coverage/pypi-inactive.js /tmp/pypi-observations.json
 ```
 
+The audit checkpoints completed projects against the pinned ranking. Reuse the same observation file and cache directory to resume after a server cooldown. The observation date is the UTC day the scan started. Use `--partial` for a checkpoint or an explicitly sampled cohort. The [5,000-project observations](https://github.com/velella-sh/ebb/blob/main/metrics/coverage/pypi-inactive-observations.json) report 25 archived projects, 25 Inactive classifiers and one summary notice after index priority. The [coverage report](https://github.com/velella-sh/ebb/blob/main/metrics/coverage/pypi-inactive.json) matches five flags to current rules and lists 46 uncovered projects. It records `complete: false` because both endpoints returned HTTP 404 for one selected project.
+
+Review the [Inactive drafts](https://github.com/velella-sh/ebb/blob/main/importer-drafts/pypi-inactive-review-sample.json) and the [index-status drafts](https://github.com/velella-sh/ebb/blob/main/importer-drafts/pypi-status-review-sample.json) against the archived evidence. The archived project pages and JSON metadata confirm five Inactive classifiers. The index-status drafts still need matching archived Simple responses. Keep the existing Python runtime rules and assign the reviewer who verifies the cases and sources before promoting any pending rule. Re-run the coverage report against the reviewed registry. Check `rsa`, `bleach`, `opentracing`, and two promoted cases in a clean install of the staged tarball and again from npm after publication.
+
 Some registries have no list of what is deprecated (pub.dev, npm, and PyPI expose a flag per package), so those importers check a **candidate list**. To widen coverage, add a name to the list in a pull request: one line, in sorted order. A candidate that is not deprecated produces no rule, and the importer names it in its notes so it can be removed.
 
 Set the repository variable `EBB_PACKAGIST_RANKED` to `true` to enable the weekly Packagist draft and monthly selection proposal. A manual selection refresh produces a read-only artifact. Packagist orders the selection by weekly downloads. The stored count for the last package is the lifetime count returned on that row. The [coverage file](https://github.com/velella-sh/ebb/blob/main/metrics/coverage/packagist-abandoned.json) counts package-wide deprecation and exact structured successors from the committed snapshot.
@@ -125,8 +129,14 @@ The weekly Action retirement drafts and monthly selection refresh require the re
 The [NuGet search API](https://learn.microsoft.com/en-us/nuget/api/search-query-service-resource#search-for-packages)
 documents a maximum `skip` of 3,000 and `take` of 1,000. The five requested pages yielded 4,000 distinct IDs on
 2026-12-05, with an empty fifth page. The monthly workflow preserves the previous selection when a complete
-snapshot cannot be built. The checked-in report shows search flags for the latest version and registration
-evidence for the recorded sample. Full-selection coverage requires complete registration observations.
+snapshot cannot be built. The [coverage report](https://github.com/velella-sh/ebb/blob/main/metrics/coverage/nuget-deprecated.json)
+counts search flags for the latest version and checks the corresponding registration histories against reviewed rules.
+Packages whose latest release is unflagged may still have affected older versions. The report leaves full coverage
+unknown until all 5,000 package histories can be inspected.
+
+After building, run `node dist/tools/importers/nuget-audit.js metrics/coverage/nuget-deprecated-observations.json`
+to refresh the flagged sample from the registration API. Run `node dist/tools/coverage/nuget-deprecated.js` to
+rebuild the report offline from that sample and the reviewed registry. Drafts await source archive and maintainer review.
 
 ## Terraform provider schemas
 

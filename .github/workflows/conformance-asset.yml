@@ -29,6 +29,15 @@ jobs:
           jq -e '.[0] | .id and .query and .rules' conformance/vectors/matching.json
           test -f conformance/adapters/README.md
           test -f schemas/lifecycle/document.schema.json
+          jq -e 'length > 0 and all(.[]; .operation and .input and .expected)' conformance/vectors/distribution.json
+          test -f conformance/distribution-vector.schema.json
+          test -f conformance/adapters/distribution-js.mjs
+          cd conformance/fixtures/distribution
+          jq -er '
+            (.files | to_entries[] | "\(.value.sha256)  \(.key)"),
+            (.tampered | "\(.sha256)  \(.file)")
+          ' capture.json > checksums.txt
+          sha256sum --strict --check checksums.txt
   publish:
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
@@ -37,10 +46,13 @@ jobs:
       id-token: write
       attestations: write
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          persist-credentials: false
-      - run: python3 tools/conformance-asset.py "$RUNNER_TEMP/conformance"
+          name: conformance-release
+          path: ${{ runner.temp }}/conformance
+      - name: Verify the tested archive before attesting
+        working-directory: ${{ runner.temp }}/conformance
+        run: sha256sum --check ./*.sha256
       - name: Attest the archived suite
         id: attest
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
@@ -53,4 +65,5 @@ jobs:
         run: |
           archive=("$RUNNER_TEMP"/conformance/*.tar.gz)
           cp "$BUNDLE" "${archive[0]}.sigstore.json"
-          gh release upload "$GITHUB_REF_NAME" "${archive[0]}" "${archive[0]}.sha256" "${archive[0]}.sigstore.json" --clobber
+          gh release upload "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --clobber \
+            "${archive[0]}" "${archive[0]}.sha256" "${archive[0]}.sigstore.json"

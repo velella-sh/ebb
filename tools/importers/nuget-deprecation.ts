@@ -27,6 +27,16 @@ export interface DeprecatedRange extends Deprecation {
   vers: string;
 }
 
+export interface NuGetObservation {
+  id: string;
+  ranges: Pick<DeprecatedRange, "versions" | "reasons" | "alternatePackage">[];
+}
+
+export interface NuGetObservationSample {
+  selectionDate: string;
+  observations: NuGetObservation[];
+}
+
 interface RegistrationItem {
   catalogEntry?: { version?: unknown; listed?: unknown; deprecation?: unknown };
 }

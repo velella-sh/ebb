@@ -103,7 +103,7 @@ interface BackfillOptions {
   verify?: Awaited<ReturnType<typeof createArchiveVerifier>>;
 }
 
-/** Write only the archive fields of sources with a capture listed by the index. */
+/** Write only the archive fields of sources with an indexed capture that replays at the exact timestamp. */
 export async function backfillArchiveUrls(options: BackfillOptions = {}) {
   const root = options.root ?? process.cwd();
   const files = await loadRegistries(root);
