@@ -11,7 +11,7 @@ cmp tools/repo-scan/repos.json /tmp/ebb-pins.json
 
 The version lock records the released Syft archive SHA-256, Ebb npm SHA-512 and signed registry version and SHA-256. Preparation verifies both the bundle and its release log against the GitHub Actions identity. During scanning, network access is denied and the pinned source is read as files without running its code. The resulting raw artifact records the CycloneDX digest and the Ebb output and exit status for each repository. The digest removes Syft's random document serial and generation timestamp and normalizes its path-dependent root component reference.
 
-A preparatory scan emits `summary.json` and `sample.json` for review. The SHA-256 sort seed is `ebb-repo-scan-YYYY-MM-DD`. Place one JSON entry for each sampled finding in `tools/repo-scan/reviews/YYYY-MM-DD.json`, with the returned ID, a classification of `correct`, `wrong-version`, `dev-only`, or `unused`, and the URL of the lockfile or manifest at the exact pinned commit. The publication job requires that review and signs both the raw archive and its checksum list before opening a PR with the generated page.
+A preparatory scan emits `summary.json` and `sample.json` for review. The SHA-256 sort seed is `ebb-repo-scan-YYYY-MM-DD`. Place one JSON entry for each sampled finding in `tools/repo-scan/reviews/YYYY-MM-DD.json`, with the returned ID, a classification of `correct`, `wrong-version`, `dev-only`, or `unused`, and the URL of the lockfile or manifest at the exact pinned commit. The public report will require matching reviews and a signed raw archive. The current workflow uploads synthetic fixture output for verification.
 
 ## First report status
 

@@ -2,8 +2,13 @@
 # Install and verify the report's pinned inputs in a dedicated directory.
 set -euo pipefail
 
-tool_dir=${1:?Usage: prepare.sh <absolute tool directory>}
+tool_dir=${1:?Usage: prepare.sh <absolute tool directory> [lock file | --fixture-tools-only]}
 lock=${2:-$(dirname "$0")/syft.lock.json}
+fixtures=false
+if [ "$lock" = "--fixture-tools-only" ]; then
+  fixtures=true
+  lock=$(dirname "$0")/syft.lock.json
+fi
 case "$tool_dir" in /*) ;; *) echo "Use an absolute tool directory." >&2; exit 2 ;; esac
 mkdir -p "$tool_dir"
 if [ "$(uname -s)" = Darwin ]; then
@@ -22,7 +27,8 @@ bundle="ebb-data-$data_version.json"
 stage=$(mktemp -d)
 trap 'rm -rf "$stage"' EXIT
 
-gh release download "v$syft_version" --repo anchore/syft --pattern "$archive" --dir "$stage"
+curl --fail --silent --show-error --location --retry 2 \
+  "https://github.com/anchore/syft/releases/download/v$syft_version/$archive" --output "$stage/$archive"
 printf '%s  %s\n' "$syft_check" "$stage/$archive" | shasum -a 256 --check
 tar -xzf "$stage/$archive" -C "$tool_dir" syft
 
@@ -35,6 +41,10 @@ const actual = "sha512-" + createHash("sha512").update(readFileSync(file)).diges
 if (actual !== expected) throw new Error("Pinned Ebb package SHA-512 does not match");
 JS
 npm install --prefix "$tool_dir" --no-save --ignore-scripts --no-audit "$stage/$tgz"
+if "$fixtures"; then
+  echo "Prepared tools for fixture-only scans with bundled Ebb data."
+  exit 0
+fi
 
 gh release download "data-v$data_version" --repo velella-sh/ebb \
   --pattern "$bundle*" --pattern 'release-log.jsonl*' --pattern SHA256SUMS --dir "$stage"

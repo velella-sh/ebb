@@ -1,209 +1,41 @@
-name: Repository lifecycle scan
+name: Repository lifecycle scan fixtures
 
 on:
+  pull_request:
+    paths:
+      - ".github/workflows/repo-scan.yml"
+      - ".github/action-canary/docker-bases.mjs"
+      - "tests/repo-scan/**"
+      - "tools/repo-scan/**"
   workflow_dispatch:
-    inputs:
-      as_of:
-        description: "UTC scan date (YYYY-MM-DD)"
-        required: true
-        type: string
-      publish:
-        description: "Publish a new signed raw release and open the reviewed report PR"
-        default: false
-        type: boolean
-  schedule:
-    - cron: "41 5 10 1,4,7,10 *"
-
-concurrency:
-  group: repo-scan-${{ github.ref }}
-  cancel-in-progress: false
 
 permissions:
   contents: read
 
 jobs:
-  scan:
-    if: github.repository == 'velella-sh/ebb' && github.ref == 'refs/heads/main'
+  fixtures:
+    name: Repository scan fixtures
     runs-on: ubuntu-latest
-    timeout-minutes: 90
-    env:
-      GH_TOKEN: ${{ github.token }}
-      EVENT: ${{ github.event_name }}
-      AS_OF: ${{ inputs.as_of }}
-    outputs:
-      as_of: ${{ steps.date.outputs.as_of }}
-      reviewed: ${{ steps.report.outputs.reviewed }}
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: "22"
           package-manager-cache: false
-      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
-      - name: Choose the report date
-        id: date
+      - name: Install checksum-verified fixture tools
+        run: bash tools/repo-scan/prepare.sh "$RUNNER_TEMP/repo-scan-tools" --fixture-tools-only
+      - name: Replay pins and scan three synthetic fixtures without networking
         run: |
-          day="${AS_OF:-$(date -u +%F)}"
-          [[ "$day" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]
-          test "$(date -u -d "$day" +%F)" = "$day"
-          echo "as_of=$day" >> "$GITHUB_OUTPUT"
-      - name: Prepare the pins
-        run: |
-          mkdir -p "$RUNNER_TEMP/repo-scan/raw"
-          if [[ "$EVENT" == schedule ]]; then
-            node --experimental-strip-types tools/repo-scan/select.ts record \
-              "$RUNNER_TEMP/repo-scan/raw/search.json" "$RUNNER_TEMP/repo-scan/raw/repos.json"
-          else
-            node --experimental-strip-types tools/repo-scan/select.ts replay \
-              tools/repo-scan/search.json "$RUNNER_TEMP/repo-scan/raw/repos.json"
-            cp tools/repo-scan/search.json "$RUNNER_TEMP/repo-scan/raw/"
-          fi
-          cp tools/repo-scan/syft.lock.json "$RUNNER_TEMP/repo-scan/raw/"
-      - name: Verify the exact Syft, Ebb and signed data pins
-        run: bash tools/repo-scan/prepare.sh "$RUNNER_TEMP/repo-scan-tools"
-      - name: Scan the pinned source with networking disabled
-        env:
-          DAY: ${{ steps.date.outputs.as_of }}
-        run: |
-          bash tools/repo-scan/run.sh "$RUNNER_TEMP/repo-scan/raw/repos.json" "$RUNNER_TEMP/repo-scan-tools" \
-            "$DAY" "$RUNNER_TEMP/repo-scan/raw"
-      - name: Generate tables and the review sample
-        id: report
-        env:
-          DAY: ${{ steps.date.outputs.as_of }}
-        run: |
-          cd "$RUNNER_TEMP/repo-scan"
-          reviews="$GITHUB_WORKSPACE/tools/repo-scan/reviews/$DAY.json"
-          args=()
-          if [[ -f "$reviews" ]]; then
-            args+=("$reviews")
-            cp "$reviews" raw/reviews.json
-          fi
-          node --experimental-strip-types "$GITHUB_WORKSPACE/tools/repo-scan/report.ts" \
-            raw/results.jsonl raw/syft.lock.json raw "$DAY" "${args[@]}"
-          if [[ -f raw/repo-scan-report.md ]]; then
-            mv raw/repo-scan-report.md .
-            echo 'reviewed=true' >> "$GITHUB_OUTPUT"
-          fi
-          tar --sort=name --mtime='@0' --owner=0 --group=0 --numeric-owner -cf - raw | gzip -n > repo-scan.tar.gz
-          sha256sum repo-scan.tar.gz > SHA256SUMS
+          npm ci
+          npm run build --silent
+          export EBB_REPO_SCAN_FIXTURE_TOOLS="$RUNNER_TEMP/repo-scan-tools"
+          export EBB_REPO_SCAN_FIXTURE_OUTPUT="$RUNNER_TEMP/repo-scan-fixture-results.jsonl"
+          node --test 'dist/tests/repo-scan/*.test.js'
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: repository-scan
-          path: |
-            ${{ runner.temp }}/repo-scan/repo-scan.tar.gz
-            ${{ runner.temp }}/repo-scan/SHA256SUMS
-            ${{ runner.temp }}/repo-scan/repo-scan-report.md
+          name: repository-scan-fixtures
+          path: ${{ runner.temp }}/repo-scan-fixture-results.jsonl
           if-no-files-found: error
-
-  publish:
-    needs: scan
-    if: (inputs.publish || github.event_name == 'schedule') && needs.scan.outputs.reviewed == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    permissions:
-      contents: write
-      id-token: write
-    env:
-      DAY: ${{ needs.scan.outputs.as_of }}
-      GH_TOKEN: ${{ github.token }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
-      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
-        with:
-          name: repository-scan
-          path: ${{ runner.temp }}/repo-scan
-      - name: Sign, verify and publish the exact inventory
-        run: |
-          cd "$RUNNER_TEMP/repo-scan"
-          tag="repo-scan-$DAY"
-          remote_tag=$(git ls-remote --tags "https://github.com/$GITHUB_REPOSITORY.git" "refs/tags/$tag")
-          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || [[ -n "$remote_tag" ]]; then
-            echo "Refusing to overwrite an existing report release or tag." >&2
-            exit 1
-          fi
-          sha256sum --check SHA256SUMS
-          for asset in repo-scan.tar.gz SHA256SUMS; do
-            cosign sign-blob --yes --bundle "$asset.sigstore.json" "$asset"
-            cosign verify-blob --bundle "$asset.sigstore.json" \
-              --certificate-oidc-issuer https://token.actions.githubusercontent.com \
-              --certificate-identity "https://github.com/$GITHUB_REPOSITORY/.github/workflows/repo-scan.yml@$GITHUB_REF" \
-              "$asset"
-          done
-          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-            --title "Repository lifecycle scan $DAY" --notes "Signed raw repository scan, inputs and audit." \
-            repo-scan.tar.gz repo-scan.tar.gz.sigstore.json SHA256SUMS SHA256SUMS.sigstore.json
-  report-pr:
-    needs: [scan, publish]
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: write
-      pull-requests: write
-    env:
-      DAY: ${{ needs.scan.outputs.as_of }}
-      GH_TOKEN: ${{ github.token }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
-        with:
-          name: repository-scan
-          path: ${{ runner.temp }}/repo-scan
-      - name: Open a pull request for the generated report
-        run: |
-          branch="repo-scan/$DAY"
-          cp "$RUNNER_TEMP/repo-scan/repo-scan-report.md" docs/repo-scan-report.md
-          if ! grep -Fq 'url: /repo-scan-report/' docs/_data/navigation.yml; then
-            sed -i '/^      - title: Lifecycle dataset$/i\      - title: Repository lifecycle scan\n        url: /repo-scan-report/' docs/_data/navigation.yml
-          fi
-          git switch -c "$branch"
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add docs/repo-scan-report.md docs/_data/navigation.yml
-          git commit -m "Publish repository lifecycle report for $DAY"
-          gh auth setup-git
-          if [[ -n "$(git ls-remote --heads origin "refs/heads/$branch")" ]]; then
-            git fetch --no-tags origin "$branch"
-            git diff --exit-code FETCH_HEAD HEAD -- docs/repo-scan-report.md docs/_data/navigation.yml
-          else
-            git push origin "$branch"
-          fi
-          existing=$(gh pr list --state open --head "$branch" --json number --jq '.[0].number // empty')
-          if [[ -n "$existing" ]]; then exit 0; fi
-          printf '%s\n' "Signed raw data: https://github.com/$GITHUB_REPOSITORY/releases/tag/repo-scan-$DAY" \
-            > "$RUNNER_TEMP/repo-scan-pr.md"
-          gh pr create --base main --head "$branch" --title "Publish repository lifecycle report for $DAY" \
-            --body-file "$RUNNER_TEMP/repo-scan-pr.md"
-
-  report-failure:
-    if: always() && (needs.scan.result == 'failure' || needs.publish.result == 'failure' || needs.report-pr.result == 'failure')
-    needs: [scan, publish, report-pr]
-    runs-on: ubuntu-latest
-    permissions:
-      issues: write
-    env:
-      GH_TOKEN: ${{ github.token }}
-      FAILED_SCAN: ${{ needs.scan.result }}
-      FAILED_PUBLISH: ${{ needs.publish.result }}
-      FAILED_PR: ${{ needs.report-pr.result }}
-    steps:
-      - name: Update one issue with the failure
-        run: |
-          title='Repository lifecycle scan workflow failed'
-          issue=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "$title in:title" \
-            --json number,title --jq 'map(select(.title == "Repository lifecycle scan workflow failed")) | first | .number // empty')
-          printf 'Scan: %s\nPublish: %s\nReport PR: %s\nRun: %s/%s/actions/runs/%s\n' \
-            "$FAILED_SCAN" "$FAILED_PUBLISH" "$FAILED_PR" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" \
-            > "$RUNNER_TEMP/repo-scan-failure.md"
-          if [[ -n "$issue" ]]; then
-            gh issue edit "$issue" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/repo-scan-failure.md"
-          else
-            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body-file "$RUNNER_TEMP/repo-scan-failure.md"
-          fi

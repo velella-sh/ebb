@@ -67,6 +67,8 @@ test("two network-denied scans reproduce the exact outputs for three sample repo
       ["docker", "npm", "pypi"],
     );
     assert.ok(rows.every((row) => /^[a-f0-9]{64}$/u.test(row.sbomSha256) && row.ebb.summary.total > 0));
+    const fixtureOutput = process.env.EBB_REPO_SCAN_FIXTURE_OUTPUT;
+    if (fixtureOutput) writeFileSync(fixtureOutput, result);
   } finally {
     rmSync(root, { force: true, recursive: true });
   }
