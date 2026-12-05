@@ -38,6 +38,20 @@ export const sourcesTool: McpTool = {
         sources: { type: "array" },
         reviewer: { type: ["string", "null"] },
         reviewedAt: { type: ["string", "null"] },
+        reviewDue: { type: "string" },
+        checks: {
+          type: "array",
+          items: {
+            type: "object",
+            properties: {
+              check: { type: "string" },
+              result: { type: "string" },
+              at: { type: "string" },
+              tool: { type: "string" },
+            },
+            required: ["check", "result", "at", "tool"],
+          },
+        },
       },
       required: ["ruleId", "sources"],
     },

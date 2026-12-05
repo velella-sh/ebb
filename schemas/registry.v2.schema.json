@@ -99,6 +99,34 @@
           }
         },
         "deadline": { "$ref": "#/$defs/date" },
+        "singleSource": {
+          "type": "object",
+          "required": ["reason", "note"],
+          "additionalProperties": false,
+          "properties": {
+            "reason": { "enum": ["sole-publisher", "second-source-unavailable"] },
+            "note": { "$ref": "#/$defs/nonEmpty" }
+          }
+        },
+        "noDeadline": {
+          "type": "object",
+          "required": ["reason", "source", "checkedAt"],
+          "additionalProperties": false,
+          "properties": {
+            "reason": { "enum": ["vendor-states-no-date", "vendor-gives-no-date"] },
+            "source": { "type": "string", "pattern": "^https://" },
+            "checkedAt": { "$ref": "#/$defs/date" }
+          }
+        },
+        "noSuccessor": {
+          "type": "object",
+          "required": ["reason", "source"],
+          "additionalProperties": false,
+          "properties": {
+            "reason": { "enum": ["vendor-names-none", "removed-without-replacement"] },
+            "source": { "type": "string", "pattern": "^https://" }
+          }
+        },
         "sourceCheckedAt": {
           "description": "Day the evidence sources were checked by automated source verification (YYYY-MM-DD).",
           "$ref": "#/$defs/date"
@@ -161,7 +189,23 @@
             },
             "method": { "enum": ["manual", "imported", "upstream"] },
             "importer": { "$ref": "#/$defs/nonEmpty" },
-            "importerVersion": { "$ref": "#/$defs/nonEmpty" }
+            "importerVersion": { "$ref": "#/$defs/nonEmpty" },
+            "checks": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["check", "result", "at", "tool"],
+                "additionalProperties": false,
+                "properties": {
+                  "check": {
+                    "enum": ["schema", "rule-cases", "source-reachable", "date-on-source", "archive-verified", "second-source", "vendor-drift"]
+                  },
+                  "result": { "enum": ["pass", "fail", "skipped"] },
+                  "at": { "$ref": "#/$defs/date" },
+                  "tool": { "type": "string", "pattern": "^[^@\\s]+@(?:v?[0-9]+(?:[.][0-9]+)*(?:[-+][A-Za-z0-9.-]+)*|[0-9a-fA-F]{7,64})$" }
+                }
+              }
+            }
           }
         },
         "migration": { "$ref": "#/$defs/migration" },

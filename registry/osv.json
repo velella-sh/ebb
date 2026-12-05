@@ -28,7 +28,21 @@
           "arminazimi"
         ],
         "method": "imported",
-        "importer": "osv"
+        "importer": "osv",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "x-osv": {
         "ids": [
@@ -77,7 +91,15 @@
           "arminazimi"
         ],
         "method": "imported",
-        "importer": "osv"
+        "importer": "osv",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "x-osv": {
         "ids": [

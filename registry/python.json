@@ -60,7 +60,21 @@
           "arminazimi",
           "codex-agent"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -127,7 +141,21 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -233,7 +261,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -334,7 +370,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -428,7 +472,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -504,7 +556,21 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -573,7 +639,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -659,7 +733,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -740,7 +822,21 @@
           "arminazimi",
           "codex-agent"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -798,7 +894,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -884,7 +988,27 @@
           "arminazimi",
           "codex-agent"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -949,7 +1073,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -1021,7 +1153,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -1093,7 +1233,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -1165,7 +1313,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -1231,7 +1387,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -1307,7 +1471,21 @@
           "arminazimi",
           "codex-agent"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -1365,7 +1543,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -1417,7 +1603,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -1498,7 +1692,21 @@
           "arminazimi",
           "codex-agent"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -1550,7 +1758,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -1616,7 +1832,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -1682,7 +1906,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -1748,7 +1980,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -1807,7 +2047,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -1873,7 +2121,21 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -1939,7 +2201,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -2014,7 +2284,21 @@
           "arminazimi",
           "codex-agent"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -2072,7 +2356,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -2141,7 +2433,21 @@
           "arminazimi",
           "codex-agent"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -2200,7 +2506,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -2266,7 +2580,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -2325,7 +2647,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -2391,7 +2721,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -2499,7 +2837,21 @@
           "codex-agent"
         ],
         "method": "imported",
-        "importer": "python-release-cycle"
+        "importer": "python-release-cycle",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -2584,6 +2936,26 @@
         "method": "manual",
         "reviewers": [
           "codex-agent"
+        ],
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "fail",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          }
         ]
       },
       "migration": {
@@ -2671,6 +3043,26 @@
         "method": "manual",
         "reviewers": [
           "codex-agent"
+        ],
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "fail",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          }
         ]
       },
       "migration": {
@@ -2758,6 +3150,26 @@
         "method": "manual",
         "reviewers": [
           "codex-agent"
+        ],
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "fail",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          }
         ]
       },
       "migration": {
@@ -2845,6 +3257,26 @@
         "method": "manual",
         "reviewers": [
           "codex-agent"
+        ],
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "fail",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          }
         ]
       },
       "migration": {
@@ -2920,7 +3352,27 @@
         "observedAt": "2026-11-15",
         "reviewedAt": "2026-11-15",
         "reviewer": "unreviewed",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "fail",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -2995,7 +3447,27 @@
         "observedAt": "2026-11-27",
         "reviewedAt": "2026-11-27",
         "reviewer": "arminazimi",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "fail",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -3077,7 +3549,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "x-python": {
         "kind": "package",
@@ -3146,7 +3626,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "x-python": {
         "kind": "package",
@@ -3215,7 +3703,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "x-python": {
         "kind": "package",
@@ -3284,7 +3780,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "x-python": {
         "kind": "package",
@@ -3353,7 +3857,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "x-python": {
         "kind": "package",
@@ -3422,7 +3934,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "x-python": {
         "kind": "package",
@@ -3503,7 +4023,27 @@
           "arminazimi",
           "codex-agent"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "fail",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -3603,7 +4143,27 @@
           "arminazimi",
           "codex-agent"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "fail",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -3703,7 +4263,27 @@
           "arminazimi",
           "codex-agent"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "fail",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -3803,7 +4383,27 @@
           "arminazimi",
           "codex-agent"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "fail",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -3903,7 +4503,27 @@
           "arminazimi",
           "codex-agent"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "fail",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -4010,7 +4630,27 @@
           "arminazimi",
           "codex-agent"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "fail",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -4117,7 +4757,27 @@
           "arminazimi",
           "codex-agent"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "fail",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -4224,7 +4884,27 @@
           "arminazimi",
           "codex-agent"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "fail",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -4331,7 +5011,27 @@
           "arminazimi",
           "codex-agent"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "fail",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -4438,7 +5138,27 @@
           "arminazimi",
           "codex-agent"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "fail",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -4545,7 +5265,27 @@
           "arminazimi",
           "codex-agent"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "fail",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -4652,7 +5392,27 @@
           "arminazimi",
           "codex-agent"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "fail",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -4759,7 +5519,27 @@
           "arminazimi",
           "codex-agent"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "fail",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -4866,7 +5646,27 @@
           "arminazimi",
           "codex-agent"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "fail",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -4973,7 +5773,27 @@
           "arminazimi",
           "codex-agent"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "fail",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -5080,7 +5900,27 @@
           "arminazimi",
           "codex-agent"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "fail",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -5187,7 +6027,27 @@
           "arminazimi",
           "codex-agent"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "fail",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -5294,7 +6154,27 @@
           "arminazimi",
           "codex-agent"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "fail",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -5401,7 +6281,27 @@
           "arminazimi",
           "codex-agent"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "fail",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -5508,7 +6408,27 @@
           "arminazimi",
           "codex-agent"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "fail",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -5578,7 +6498,21 @@
         "observedAt": "2026-12-02",
         "reviewedAt": "2026-12-02",
         "reviewer": "codex-agent",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       }
     },
     {
@@ -5602,7 +6536,21 @@
         "observedAt": "2026-12-02",
         "reviewedAt": "2026-12-02",
         "reviewer": "codex-agent",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       }
     },
     {
@@ -5625,7 +6573,21 @@
         "observedAt": "2026-12-02",
         "reviewedAt": "2026-12-02",
         "reviewer": "codex-agent",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       }
     },
     {
@@ -5661,7 +6623,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -5725,7 +6695,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -5782,7 +6760,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -5846,7 +6832,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -5917,7 +6911,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -5988,7 +6990,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -6052,7 +7062,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -6111,7 +7129,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -6168,7 +7194,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -6260,7 +7294,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -6331,7 +7373,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -6388,7 +7438,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -6445,7 +7503,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -6502,7 +7568,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -6559,7 +7633,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -6616,7 +7698,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -6673,7 +7763,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -6730,7 +7828,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -6787,7 +7893,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -6844,7 +7958,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -6900,7 +8022,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -6956,7 +8086,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -7012,7 +8150,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -7069,7 +8215,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -7126,7 +8280,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -7182,7 +8344,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -7239,7 +8409,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -7296,7 +8474,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -7353,7 +8539,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -7410,7 +8604,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -7467,7 +8669,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -7524,7 +8734,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -7581,7 +8799,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -7638,7 +8864,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -7712,7 +8946,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -7775,7 +9017,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -7838,7 +9088,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -7895,7 +9153,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -7965,7 +9231,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -8029,7 +9303,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -8092,7 +9374,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -8149,7 +9439,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [
@@ -8213,7 +9511,21 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "usage": [
         {
@@ -8275,7 +9587,21 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "usage": [
         {
@@ -8337,7 +9663,21 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "usage": [
         {
@@ -8399,7 +9739,21 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "usage": [
         {
@@ -8461,7 +9815,21 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "usage": [
         {
@@ -8523,7 +9891,21 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "usage": [
         {
@@ -8585,7 +9967,21 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "usage": [
         {
@@ -8647,7 +10043,21 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "usage": [
         {
@@ -8709,7 +10119,21 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "usage": [
         {
@@ -8771,7 +10195,21 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "usage": [
         {
@@ -8833,7 +10271,21 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "usage": [
         {
@@ -8895,7 +10347,21 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "usage": [
         {
@@ -8957,7 +10423,21 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "usage": [
         {
@@ -9018,7 +10498,21 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "usage": [
         {
@@ -9079,7 +10573,21 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "usage": [
         {
@@ -9140,7 +10648,21 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "usage": [
         {
@@ -9201,7 +10723,21 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "usage": [
         {
@@ -9263,7 +10799,21 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "usage": [
         {
@@ -9325,7 +10875,21 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "usage": [
         {
@@ -9386,7 +10950,21 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "usage": [
         {
@@ -9448,7 +11026,21 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "usage": [
         {
@@ -9510,7 +11102,21 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "usage": [
         {
@@ -9572,7 +11178,21 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "usage": [
         {
@@ -9634,7 +11254,21 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "usage": [
         {
@@ -9696,7 +11330,21 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "usage": [
         {
@@ -9751,7 +11399,15 @@
         "reviewers": [
           "arminazimi"
         ],
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "migration": {
         "constraints": [

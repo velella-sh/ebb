@@ -140,6 +140,21 @@
           }
         },
         "reviewDate": { "type": "string" },
+        "reviewDue": { "type": "string" },
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["check", "result", "at", "tool"],
+            "properties": {
+              "check": { "type": "string" },
+              "result": { "type": "string" },
+              "at": { "type": "string" },
+              "tool": { "type": "string" }
+            },
+            "additionalProperties": false
+          }
+        },
         "links": {
           "type": "object",
           "required": ["component", "apiUrl", "sourcePath"],

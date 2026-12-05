@@ -240,6 +240,8 @@ export async function writeSitePages(options: {
       announced: record.dates.announced,
       observedAt: provenance.observedAt,
       reviewedAt: provenance.reviewedAt,
+      reviewDue: record.reviewDue,
+      checks: record.checks?.map(({ check, result, at, tool }) => `${check}: ${result} (${at}, ${tool})`),
       reviewers: provenance.reviewers?.length ? provenance.reviewers : [provenance.reviewer],
       method: provenance.method,
       importer: provenance.importer,

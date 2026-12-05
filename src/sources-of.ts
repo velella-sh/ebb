@@ -7,6 +7,7 @@ import { getDataLoader } from "./data/load.js";
 import { BUNDLED_ECOSYSTEMS } from "./data/ecosystems.js";
 import { EbbError } from "./errors.js";
 import {
+  DEFAULT_MAX_REVIEW_AGE_DAYS,
   isIsoDate,
   type LifecycleEvent,
   type Provenance,
@@ -18,6 +19,7 @@ import {
 import type { Severity } from "./domain.js";
 import { findPackageFileSync } from "./package-files.js";
 import { readFileSync } from "node:fs";
+import { addDays } from "./upcoming.js";
 
 /** Last recorded health classification of an evidence URL. */
 export type SourceHealthStatus = "ok" | "unreachable" | "changed" | "blocked" | "unrecorded" | "unknown";
@@ -76,6 +78,10 @@ export interface SourcesOfResult {
   readonly sources: readonly SourceEntry[];
   /** Announced deadline as a UTC calendar day, when known. */
   readonly deadline?: string | undefined;
+  /** UTC calendar day by which the current review should be renewed. */
+  readonly reviewDue?: string | undefined;
+  /** Recorded outcomes of evidence checks. */
+  readonly checks?: Readonly<NonNullable<Provenance["checks"]>> | undefined;
   /** Suggested replacement, when available. */
   readonly replacement?: string | undefined;
   /** Full provenance metadata if present. */
@@ -312,6 +318,9 @@ export function sourcesOf(ruleId: string, options: SourcesOfOptions = {}): Sourc
   });
 
   const prov = foundRule.provenance;
+  const registry = options.registries?.find((item) => item.ecosystem === foundRule.ecosystem);
+  const reviewDays =
+    (registry ?? bundledRegistry(foundRule.ecosystem))?.freshness?.maxReviewAgeDays ?? DEFAULT_MAX_REVIEW_AGE_DAYS;
   return {
     ruleId: foundRule.id,
     ecosystem: foundRule.ecosystem,
@@ -327,6 +336,8 @@ export function sourcesOf(ruleId: string, options: SourcesOfOptions = {}): Sourc
     ...(foundRule.deadline ? { deadline: foundRule.deadline } : {}),
     ...(foundRule.replacement ? { replacement: foundRule.replacement } : {}),
     ...(prov ? { provenance: prov } : {}),
+    ...(isIsoDate(prov?.reviewedAt) ? { reviewDue: addDays(prov.reviewedAt, reviewDays) } : {}),
+    ...(prov?.checks ? { checks: prov.checks } : {}),
     ...(prov?.method ? { method: prov.method } : {}),
     ...(prov?.reviewers ? { reviewers: prov.reviewers } : prov?.reviewer ? { reviewers: [prov.reviewer] } : {}),
     ...(prov?.importer ? { importer: prov.importer } : {}),

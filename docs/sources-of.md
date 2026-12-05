@@ -30,6 +30,10 @@ const ruleSources = sourcesOf("npm.package.request.deprecated");
 console.log(`Rule: ${ruleSources.ruleId}`);
 console.log(`Title: ${ruleSources.title}`);
 console.log(`Reviewed by ${ruleSources.reviewer} on ${ruleSources.reviewedAt}`);
+console.log(`Review due: ${ruleSources.reviewDue ?? "unknown"}`);
+for (const check of ruleSources.checks ?? []) {
+  console.log(`${check.check}: ${check.result} (${check.at}, ${check.tool})`);
+}
 
 for (const source of ruleSources.sources) {
   console.log(`- [${source.health}] ${source.title}`);
@@ -69,6 +73,10 @@ export interface SourcesOfResult {
   readonly replacement?: string | undefined;
 }
 ```
+
+`reviewDue` adds the registry's review window to the rule's last review day.
+When the rule records a check trail, `checks` returns the check name, result,
+UTC day and versioned tool. The CLI and the `sources_of` MCP tool expose the same fields.
 
 Each source in `sources` contains:
 

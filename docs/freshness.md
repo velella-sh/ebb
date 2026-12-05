@@ -182,8 +182,13 @@ const report = stale({ asOf: "2026-11-14" });
 console.log(`${report.counts.stale} stale, ${report.counts.staleSoon} soon`);
 for (const entry of report.stale) {
   console.log(`- ${entry.ruleId} reviewed ${entry.reviewedAt} (${entry.ageDays}d / ${entry.maxReviewAgeDays}d)`);
+  console.log(`  Review due: ${entry.reviewDue}; recorded checks: ${entry.checks?.length ?? 0}`);
 }
 ```
+
+Each finding includes `reviewDue`, the last day in the review window.
+The rule becomes stale on the following UTC day. When an evidence trail is
+recorded, the finding also returns the original `checks` entries.
 
 #### Options
 

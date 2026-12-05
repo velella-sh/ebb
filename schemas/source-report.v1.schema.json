@@ -26,6 +26,21 @@
     "rules": { "type": "integer", "minimum": 0 },
     "sources": { "type": "integer", "minimum": 0 },
     "ok": { "type": "integer", "minimum": 0 },
+    "reachableSources": { "type": "array", "items": { "type": "string" } },
+    "matchedDates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["url", "ruleId", "deadline"],
+        "additionalProperties": false,
+        "properties": {
+          "url": { "type": "string" },
+          "ruleId": { "type": "string" },
+          "deadline": { "type": "string" },
+          "pointer": { "type": "string" }
+        }
+      }
+    },
     "stale": {
       "type": "array",
       "items": {

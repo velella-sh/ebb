@@ -1,5 +1,6 @@
 import type { EvidenceSource, MigrationGuidance } from "../../src/domain.js";
-import type { RegistryV2Rule } from "../../src/registry.js";
+import { DEFAULT_MAX_REVIEW_AGE_DAYS, isIsoDate, type Provenance, type RegistryV2Rule } from "../../src/registry.js";
+import { addDays } from "../../src/upcoming.js";
 import { deriveRuleSlug, type SlugTracker } from "./slug.js";
 import { buildRuleText } from "./text.js";
 
@@ -34,6 +35,8 @@ export interface RuleRecord {
   confidence?: string | undefined;
   sources: EvidenceSource[];
   reviewDate: string;
+  reviewDue?: string;
+  checks?: NonNullable<Provenance["checks"]>;
   links: RuleLinks;
 }
 
@@ -65,6 +68,7 @@ export function migrationToMarkdown(guidance: MigrationGuidance): string {
 export function generateRuleRecords(
   rules: readonly RegistryV2Rule[],
   slugTracker: SlugTracker,
+  reviewDays: ReadonlyMap<string, number> = new Map(),
 ): Map<string, RuleRecord> {
   const records = new Map<string, RuleRecord>();
 
@@ -108,6 +112,12 @@ export function generateRuleRecords(
       ...(rule.confidence ? { confidence: rule.confidence } : {}),
       sources: rule.sources ?? [],
       reviewDate,
+      ...(isIsoDate(dates.reviewedAt)
+        ? {
+            reviewDue: addDays(dates.reviewedAt, reviewDays.get(rule.ecosystem) ?? DEFAULT_MAX_REVIEW_AGE_DAYS),
+          }
+        : {}),
+      ...(rule.provenance?.checks ? { checks: rule.provenance.checks } : {}),
       links: {
         component: "",
         apiUrl: "",

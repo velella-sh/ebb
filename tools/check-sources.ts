@@ -71,6 +71,8 @@ export interface SourceReport {
   rules: number;
   sources: number;
   ok: number;
+  reachableSources?: string[];
+  matchedDates?: { url: string; ruleId: string; deadline: string; pointer?: string }[];
   stale: (StaleRule & { registry: string })[];
   /** Scheduled end-of-life rules whose announced date has passed: a reviewer turns each into its end-of-support or end-of-life rule (decision 0010). */
   duePromotion: { registry: string; ruleId: string; deadline: string }[];
@@ -275,6 +277,8 @@ export async function checkSources(
   const dateChanged: NonNullable<SourceReport["date-changed"]> = [];
   const archivedOnly: NonNullable<SourceReport["archived-only"]> = [];
 
+  const reachableSources: string[] = [];
+  const matchedDates: NonNullable<SourceReport["matchedDates"]> = [];
   const report: SourceReport = {
     schemaVersion: SOURCE_CHECK_SCHEMA,
     checkedAt: input.now.toISOString(),
@@ -282,6 +286,8 @@ export async function checkSources(
     rules: ruleCount,
     sources: urls.length,
     ok: 0,
+    reachableSources,
+    matchedDates,
     stale: stale.sort((a, b) => a.registry.localeCompare(b.registry) || a.ruleId.localeCompare(b.ruleId)),
     duePromotion: duePromotion.sort((a, b) => a.deadline.localeCompare(b.deadline) || a.ruleId.localeCompare(b.ruleId)),
     unreachable: [],
@@ -374,6 +380,7 @@ export async function checkSources(
       continue;
     }
 
+    reachableSources.push(url);
     const recorded = input.lock.sources[url];
     if (!recorded) {
       report.unrecorded.push({ url, ruleIds: ids(url) });
@@ -450,6 +457,8 @@ export async function checkSources(
             actual: String(val).trim(),
             pointer: src.pointer,
           });
+        } else if (rule.deadline !== undefined) {
+          matchedDates.push({ url, ruleId: rule.id, deadline: rule.deadline, pointer: src.pointer });
         }
       } else if (rule.deadline !== undefined && !containsDate(content, rule.deadline)) {
         dateFailed = true;
@@ -458,6 +467,8 @@ export async function checkSources(
           ruleIds: [rule.id],
           deadline: rule.deadline,
         });
+      } else if (rule.deadline !== undefined) {
+        matchedDates.push({ url, ruleId: rule.id, deadline: rule.deadline });
       }
     }
 

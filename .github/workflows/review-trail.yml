@@ -1,0 +1,92 @@
+name: Refresh evidence checks
+
+on:
+  workflow_run:
+    workflows: ["Source freshness"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      source_run:
+        description: Run ID of the Source freshness workflow with a source-report artifact
+        required: true
+        type: string
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: review-trail
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.event == 'schedule' && github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+        with:
+          cache: npm
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Download the source freshness report
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_RUN: ${{ github.event.workflow_run.id || inputs.source_run }}
+        run: |
+          [[ "$SOURCE_RUN" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN" \
+            --jq '[.path, .head_branch, .head_repository.full_name] | @tsv' |
+            grep -Fx "$(printf '.github/workflows/sources.yml\tmain\t%s' "$GITHUB_REPOSITORY")"
+          gh run download "$SOURCE_RUN" --name source-report --dir "$RUNNER_TEMP/review-trail"
+      - name: Refresh the reviewed check outcomes
+        run: |
+          npm run build --silent
+          node dist/tools/review-trail.js --report "$RUNNER_TEMP/review-trail/source-report.json" \
+            --revision "$(git rev-parse --short HEAD)" --refresh --write > "$RUNNER_TEMP/review-trail/result.json"
+      - name: Record the results and open one pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_RUN: ${{ github.event.workflow_run.id || inputs.source_run }}
+        run: |
+          summary="$RUNNER_TEMP/review-trail/summary.md"
+          {
+            echo "Source freshness run: https://github.com/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN"
+            echo
+            echo '| Registry | Pass | Fail | Skipped |'
+            echo '| --- | ---: | ---: | ---: |'
+            jq -r '.summary | to_entries[] | "| \(.key) | \(.value.pass) | \(.value.fail) | \(.value.skipped) |"' \
+              "$RUNNER_TEMP/review-trail/result.json"
+          } > "$summary"
+          cat "$summary" >> "$GITHUB_STEP_SUMMARY"
+          git diff --quiet && exit 0
+          branch="chore/review-trail-$SOURCE_RUN"
+          if gh pr list --state all --head "$branch" --json number --jq '.[0].number' | grep -Eq '^[0-9]+$'; then
+            exit 0
+          fi
+          gh auth setup-git
+          existing=$(git ls-remote --heads origin "refs/heads/$branch")
+          if [[ -n "$existing" ]]; then
+            git fetch --no-tags origin "refs/heads/$branch"
+            if ! git diff --quiet FETCH_HEAD; then
+              echo "The existing review branch differs from the verified changes."
+              exit 1
+            fi
+          else
+            git switch -c "$branch"
+            git add -- registry
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m 'chore(data): refresh evidence checks'
+            git push origin "$branch"
+          fi
+          gh pr create --base main --head "$branch" --title 'Refresh evidence checks' --body-file "$summary"

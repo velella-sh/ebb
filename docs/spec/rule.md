@@ -25,6 +25,9 @@ A producer MUST supply every field marked required. Each field MUST have the typ
 | `replacements` | Optional array of objects | Machine-readable replacement targets. | `[{"purl":"pkg:npm/sass","name":"sass","kind":"successor"}]` from `npm.package.node-sass.eol` |
 | `requires` | Optional non-empty object | Minimum runtime versions for the proposed replacement. Keys are `node` and `python`, with up to three numeric version parts. | `{"node":"18.0.0"}` from `npm.package.request-promise.deprecated` |
 | `deadline` | Calendar date string, required for scheduled end of life and end of active support | Effective date of the [described event](https://velella.sh/ebb/spec/events/#elf-event-01). | `2027-04-30` from `nodejs.runtime.eol-22` |
+| `singleSource` | Optional object | Reason and note for relying on a sole publisher or an unavailable second source. | `{"reason":"sole-publisher","note":"Only the project publishes its support policy."}` |
+| `noDeadline` | Optional object | Reason, cited source URL and day when the vendor's statement was checked. Appears on rules without a deadline. | `{"reason":"vendor-gives-no-date","source":"https://example.org/policy","checkedAt":"2026-12-05"}` |
+| `noSuccessor` | Optional object | Reason and cited source URL for a rule with no structured replacement. | `{"reason":"vendor-names-none","source":"https://example.org/policy"}` |
 | `confidence` | Optional string enum | Strength of the evidence claim, described in [evidence](https://velella.sh/ebb/spec/evidence/#elf-evidence-04). | `likely` |
 | `confidenceNote` | Non-empty string when present, required for tentative claims | Explanation of the confidence level. | `The vendor confirms the line ended but provides no exact day.` |
 | `sources` | Required non-empty array | Evidence supporting the claim. | The source in the complete rule below |
@@ -86,7 +89,10 @@ This valid rule example uses the registry’s `npm.package.left-pad.deprecated` 
     "reviewedAt": "2026-10-14",
     "reviewer": "arminazimi",
     "reviewers": ["arminazimi"],
-    "method": "manual"
+    "method": "manual",
+    "checks": [
+      {"check":"schema","result":"pass","at":"2026-12-05","tool":"review-trail@cee2d49"}
+    ]
   },
   "x-npm": {"package":"left-pad"}
 }

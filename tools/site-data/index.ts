@@ -8,7 +8,7 @@ import { readDeclarationIndex } from "../importers/declared-index.js";
 import { writeDeclarationDirectory } from "./declarations.js";
 import { generateSiteData } from "./generate.js";
 import { writeSitePages } from "./pages.js";
-import { readSiteRelease } from "./release.js";
+import { readSiteRegistries } from "./release.js";
 import { readSiteReleaseLog } from "./releases.js";
 import { publicRuleRoutesSource } from "./routes.js";
 import { validateSiteDataDir } from "./validate.js";
@@ -44,7 +44,8 @@ export async function main(argv: string[]): Promise<void> {
     bundlePath && signaturePath && sha256 && dataVersion
       ? { bundlePath, signaturePath, version: dataVersion, sha256, historicalVerifier }
       : undefined;
-  const rules = releaseInput ? await readSiteRelease(releaseInput) : undefined;
+  const registries = releaseInput ? await readSiteRegistries(releaseInput) : undefined;
+  const rules = registries?.flatMap((registry) => registry.rules);
   const releaseLog = mizzenOut && releaseInput ? await readSiteReleaseLog(releaseInput) : undefined;
 
   const result = await generateSiteData({
@@ -54,6 +55,7 @@ export async function main(argv: string[]): Promise<void> {
     dataVersion,
     updateLock,
     rules,
+    registries,
   });
 
   process.stderr.write(

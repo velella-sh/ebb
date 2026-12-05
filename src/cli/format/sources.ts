@@ -31,6 +31,13 @@ export function formatSourcesText(result: SourcesOfResult, options: FormatSource
     const impVer = result.importerVersion ? ` (${result.importerVersion})` : "";
     lines.push(`${c.bold("Importer:")} ${result.importer}${impVer}`);
   }
+  if (result.reviewDue) lines.push(`${c.bold("Review due:")} ${result.reviewDue}`);
+  if (result.checks?.length) {
+    lines.push(c.bold("Review checks:"));
+    for (const { check, result: outcome, at, tool } of result.checks) {
+      lines.push(`  ${check}: ${outcome} (${at}, ${tool})`);
+    }
+  }
   lines.push("");
 
   const count = result.sources.length;
@@ -83,6 +90,13 @@ export function formatSourcesMarkdown(result: SourcesOfResult): string {
   if (result.importer) {
     const impVer = result.importerVersion ? ` (\`${result.importerVersion}\`)` : "";
     lines.push(`- **Importer:** \`${result.importer}\`${impVer}`);
+  }
+  if (result.reviewDue) lines.push(`- **Review due:** ${result.reviewDue}`);
+  if (result.checks?.length) {
+    lines.push("", "## Review checks", "");
+    for (const { check, result: outcome, at, tool } of result.checks) {
+      lines.push(`- ${check}: ${outcome} (${at}, ${tool})`);
+    }
   }
   lines.push("");
 

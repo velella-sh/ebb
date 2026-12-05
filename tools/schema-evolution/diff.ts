@@ -77,7 +77,7 @@ function resolveRef(catalog: Catalog, from: string, reference: unknown): Referen
   return target === undefined ? undefined : { file, pointer, value: target };
 }
 
-function unambiguousProperties(old: SchemaObject, current: SchemaObject, key: string): boolean {
+function unambiguousProperties(old: SchemaObject, current: SchemaObject, key: string, addition: boolean): boolean {
   const uncertain = [
     "propertyNames",
     "if",
@@ -89,7 +89,12 @@ function unambiguousProperties(old: SchemaObject, current: SchemaObject, key: st
     "dependentSchemas",
     "dependentRequired",
   ];
-  if (uncertain.some((keyword) => Object.hasOwn(old, keyword) || Object.hasOwn(current, keyword))) return false;
+  // An unmatched name is already forbidden by a closed object. Adding a schema
+  // for that absent property cannot tighten any previously valid instance.
+  const closedAddition = addition && old.additionalProperties === false && current.additionalProperties === false;
+  if (!closedAddition && uncertain.some((keyword) => Object.hasOwn(old, keyword) || Object.hasOwn(current, keyword))) {
+    return false;
+  }
   return [old, current].every((node) =>
     Object.keys(object(node.patternProperties) ?? {}).every((pattern) => {
       try {
@@ -250,7 +255,7 @@ export function compareCatalogs(before: Catalog, after: Catalog): Change[] {
                 next === undefined ? "unknown" : "additive",
                 next === undefined ? "Definition removed; check its consumers." : "Local definition added.",
               );
-            } else if (key === "patternProperties" || !unambiguousProperties(a, b, name)) {
+            } else if (key === "patternProperties" || !unambiguousProperties(a, b, name, next !== undefined)) {
               emit(field, "unknown", "Property name coverage changed; check overlapping constraints.");
             } else if (next === undefined) {
               emit(field, b.additionalProperties === false ? "breaking" : "unknown", "Declared property removed.");

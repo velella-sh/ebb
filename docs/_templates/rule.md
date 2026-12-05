@@ -32,6 +32,13 @@ record:
     - field: reviewedAt
       label: Reviewed on
       group: Provenance
+    - field: reviewDue
+      label: Review due
+      group: Provenance
+    - field: checks
+      label: Review checks
+      kind: list
+      group: Provenance
     - field: reviewers
       label: Reviewers
       kind: list

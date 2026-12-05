@@ -160,6 +160,12 @@ export function preload(ecosystems?: readonly string[]): Promise<void>;
 
 // @public
 export interface Provenance {
+    checks?: {
+        check: (typeof provenanceCheckNames)[number];
+        result: (typeof provenanceCheckResults)[number];
+        at: string;
+        tool: string;
+    }[];
     importer?: string;
     importerVersion?: string;
     method: ProvenanceMethod;
@@ -223,6 +229,15 @@ export interface RegistryV2Rule {
     id: string;
     // Warning: (ae-forgotten-export) The symbol "MigrationGuidance" needs to be exported by the entry point index.d.ts
     migration?: MigrationGuidance;
+    noDeadline?: {
+        reason: "vendor-states-no-date" | "vendor-gives-no-date";
+        source: string;
+        checkedAt: string;
+    };
+    noSuccessor?: {
+        reason: "vendor-names-none" | "removed-without-replacement";
+        source: string;
+    };
     provenance: Provenance;
     purl: string;
     renamedFrom?: string;
@@ -231,6 +246,10 @@ export interface RegistryV2Rule {
     // Warning: (ae-forgotten-export) The symbol "ReplacementRequirements" needs to be exported by the entry point index.d.ts
     requires?: ReplacementRequirements;
     severity: Severity;
+    singleSource?: {
+        reason: "sole-publisher" | "second-source-unavailable";
+        note: string;
+    };
     sourceCheckedAt?: string;
     sources: EvidenceSource[];
     sourceStatus?: string;
@@ -353,6 +372,7 @@ export interface SourcesOfOptions {
 
 // @public
 export interface SourcesOfResult {
+    readonly checks?: Readonly<NonNullable<Provenance["checks"]>> | undefined;
     readonly deadline?: string | undefined;
     readonly ecosystem: string;
     readonly event: LifecycleEvent;
@@ -363,6 +383,7 @@ export interface SourcesOfResult {
     readonly provenance?: Provenance | undefined;
     readonly purl: string;
     readonly replacement?: string | undefined;
+    readonly reviewDue?: string | undefined;
     readonly reviewedAt: string;
     readonly reviewer: string;
     readonly reviewers?: readonly string[] | undefined;
@@ -379,10 +400,12 @@ export function stale(options?: StaleOptions): StaleResult;
 // @public
 export interface StaleFinding {
     readonly ageDays: number;
+    readonly checks?: Readonly<NonNullable<Provenance["checks"]>> | undefined;
     readonly daysUntilStale: number;
     readonly ecosystem: string;
     readonly maxReviewAgeDays: number;
     readonly purl: string;
+    readonly reviewDue?: string | undefined;
     readonly reviewedAt: string;
     readonly reviewer: string;
     readonly ruleId: string;
@@ -495,6 +518,11 @@ export interface VersionRecommendation {
     readonly lineId: string;
     readonly reason: string;
 }
+
+// Warnings were encountered during analysis:
+//
+// dist/src/registry.d.ts:39:9 - (ae-forgotten-export) The symbol "provenanceCheckNames" needs to be exported by the entry point index.d.ts
+// dist/src/registry.d.ts:41:9 - (ae-forgotten-export) The symbol "provenanceCheckResults" needs to be exported by the entry point index.d.ts
 
 // (No @packageDocumentation comment for this package)
 

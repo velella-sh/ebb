@@ -144,6 +144,79 @@
       "$ref": "#/$defs/date",
       "description": "ELF-EVENT-02. Announced calendar day. Planning estimates use ELF-PREDICT-01's separate profile."
     },
+    "singleSource": {
+      "type": "object",
+      "required": [
+        "reason",
+        "note"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "reason": {
+          "enum": [
+            "sole-publisher",
+            "second-source-unavailable"
+          ],
+          "description": "ELF-EVIDENCE-02. Why the rule relies on one source."
+        },
+        "note": {
+          "$ref": "#/$defs/nonEmpty",
+          "description": "ELF-EVIDENCE-02. Context for that conclusion."
+        }
+      },
+      "description": "ELF-EVIDENCE-02. Recorded policy or evidence supporting an explicit absence."
+    },
+    "noDeadline": {
+      "type": "object",
+      "required": [
+        "reason",
+        "source",
+        "checkedAt"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "reason": {
+          "enum": [
+            "vendor-states-no-date",
+            "vendor-gives-no-date"
+          ],
+          "description": "ELF-EVIDENCE-02. Reason that no deadline is known."
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^https://",
+          "description": "ELF-EVIDENCE-02. Evidence URL already cited by this rule."
+        },
+        "checkedAt": {
+          "$ref": "#/$defs/date",
+          "description": "ELF-EVIDENCE-02. UTC day when the producer checked for a published date."
+        }
+      },
+      "description": "ELF-EVIDENCE-02. Recorded policy or evidence supporting an explicit absence."
+    },
+    "noSuccessor": {
+      "type": "object",
+      "required": [
+        "reason",
+        "source"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "reason": {
+          "enum": [
+            "vendor-names-none",
+            "removed-without-replacement"
+          ],
+          "description": "ELF-EVIDENCE-02. Reason that no successor is known."
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^https://",
+          "description": "ELF-EVIDENCE-02. Evidence URL already cited by this rule."
+        }
+      },
+      "description": "ELF-EVIDENCE-02. Recorded policy or evidence supporting an explicit absence."
+    },
     "sourceCheckedAt": {
       "description": "ELF-RULE-01. Day the evidence sources were checked by automated source verification (YYYY-MM-DD).",
       "$ref": "#/$defs/date"
@@ -262,6 +335,51 @@
         "importerVersion": {
           "$ref": "#/$defs/nonEmpty",
           "description": "ELF-EVIDENCE-02. Version of the importer."
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "check",
+              "result",
+              "at",
+              "tool"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "check": {
+                "enum": [
+                  "schema",
+                  "rule-cases",
+                  "source-reachable",
+                  "date-on-source",
+                  "archive-verified",
+                  "second-source",
+                  "vendor-drift"
+                ],
+                "description": "ELF-EVIDENCE-02. Evidence check identifier."
+              },
+              "result": {
+                "enum": [
+                  "pass",
+                  "fail",
+                  "skipped"
+                ],
+                "description": "ELF-EVIDENCE-02. Result of running the check or deciding to skip it."
+              },
+              "at": {
+                "$ref": "#/$defs/date",
+                "description": "ELF-EVIDENCE-02. UTC day associated with the outcome."
+              },
+              "tool": {
+                "type": "string",
+                "pattern": "^[^@\\s]+@(?:v?[0-9]+(?:[.][0-9]+)*(?:[-+][A-Za-z0-9.-]+)*|[0-9a-fA-F]{7,64})$",
+                "description": "ELF-EVIDENCE-02. Name and version or commit of the check tool."
+              }
+            }
+          },
+          "description": "ELF-EVIDENCE-02. Versioned outcomes of evidence checks."
         }
       },
       "description": "ELF-EVIDENCE-02. Review and observation metadata."

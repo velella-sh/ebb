@@ -22,6 +22,7 @@ export interface GenerateSiteDataOptions {
   slugLockPath?: string | undefined;
   updateLock?: boolean | undefined;
   rules?: readonly RegistryV2Rule[] | undefined;
+  registries?: readonly RegistryV2[] | undefined;
 }
 
 export interface GenerateSiteDataResult {
@@ -59,6 +60,11 @@ export async function generateSiteData(options: GenerateSiteDataOptions = {}): P
 
   // 1. Read all rules directly from registry/ files unless explicitly passed
   let allRules: RegistryV2Rule[] = [];
+  const reviewDays = new Map(
+    options.registries?.flatMap((registry) =>
+      registry.freshness ? [[registry.ecosystem, registry.freshness.maxReviewAgeDays] as const] : [],
+    ),
+  );
   const ruleEcosystemMap = new Map<string, string>();
   const componentsByPurl = new Map<string, { purl: string; ecosystem: string; rules: RegistryV2Rule[] }>();
 
@@ -83,6 +89,7 @@ export async function generateSiteData(options: GenerateSiteDataOptions = {}): P
       const raw = await readFile(join(registryDir, file), "utf8");
       const reg = JSON.parse(raw) as RegistryV2;
       const ecosystem = reg.ecosystem ?? file.replace(".json", "");
+      if (reg.freshness) reviewDays.set(ecosystem, reg.freshness.maxReviewAgeDays);
 
       for (const rule of reg.rules) {
         allRules.push(rule);
@@ -114,7 +121,7 @@ export async function generateSiteData(options: GenerateSiteDataOptions = {}): P
   const slugTracker = SlugTracker.fromFile(slugLockPath);
 
   // 4. Generate Rule Records
-  const ruleRecordsMap = generateRuleRecords(allRules, slugTracker);
+  const ruleRecordsMap = generateRuleRecords(allRules, slugTracker, reviewDays);
 
   // 5. Generate Component Records
   const componentRecordsMap = new Map<string, ComponentRecord>();

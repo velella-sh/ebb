@@ -315,3 +315,32 @@ test("schema validates structured replacements", async () => {
   regEmptyNote.rules[0].replacements = [{ purl: "pkg:npm/sass", name: "sass", kind: "successor", note: "" }];
   assert.equal(validate(regEmptyNote), false, "rejects empty note");
 });
+
+test("the optional review trail and cited evidence absences validate", async () => {
+  const { example, validate } = await exampleAndValidator();
+  const rule = example.rules[0];
+  const source = rule.sources[0].url;
+  delete rule.deadline;
+  delete rule.replacements;
+  rule.singleSource = { reason: "sole-publisher", note: "The official publisher records the change." };
+  rule.noDeadline = { reason: "vendor-gives-no-date", source, checkedAt: "2026-12-05" };
+  rule.noSuccessor = { reason: "vendor-names-none", source };
+  rule.provenance.checks = [{ check: "schema", result: "pass", at: "2026-12-05", tool: "ebb-review-trail@0.2.2" }];
+  const changed = structuredClone(example);
+  assert.ok(validate(example), JSON.stringify(validate.errors));
+  assert.deepEqual(registryV2Issues(example), []);
+  changed.rules[0].deadline = "2027-01-01";
+  changed.rules[0].replacements = [];
+  changed.rules[0].noDeadline.source = "https://example.test/other";
+  changed.rules[0].noSuccessor.source = "https://example.test/other";
+  assert.match(registryV2Issues(changed).join("\n"), /noDeadline cannot appear with deadline/);
+  assert.match(registryV2Issues(changed).join("\n"), /noSuccessor cannot appear with replacements/);
+  assert.match(registryV2Issues(changed).join("\n"), /noDeadline must contain.*cited source/);
+  assert.match(registryV2Issues(changed).join("\n"), /noSuccessor must contain.*cited source/);
+  rule.provenance.checks[0].tool = "unversioned";
+  assert.equal(validate(example), false);
+  assert.match(registryV2Issues(example).join("\n"), /provenance.checks.*versioned tool/);
+  rule.provenance.checks[0].tool = "ebb-review-trail@a123456";
+  rule.provenance.checks[0].at = "2026-02-29";
+  assert.match(registryV2Issues(example).join("\n"), /provenance.checks.*valid result, day/);
+});

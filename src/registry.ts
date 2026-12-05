@@ -49,6 +49,18 @@ export const provenanceMethods = ["manual", "imported", "upstream"] as const;
 /** Method used to establish a registry rule’s evidence. */
 export type ProvenanceMethod = (typeof provenanceMethods)[number];
 
+const provenanceCheckNames = [
+  "schema",
+  "rule-cases",
+  "source-reachable",
+  "date-on-source",
+  "archive-verified",
+  "second-source",
+  "vendor-drift",
+] as const;
+const provenanceCheckResults = ["pass", "fail", "skipped"] as const;
+const checkTool = /^[^@\s]+@(?:v?[0-9]+(?:[.][0-9]+)*(?:[-+][A-Za-z0-9.-]+)*|[0-9a-fA-F]{7,64})$/;
+
 /** Review and observation metadata for a registry rule. */
 export interface Provenance {
   /** Date the evidence was last seen at its source (YYYY-MM-DD). */
@@ -65,6 +77,17 @@ export interface Provenance {
   importer?: string;
   /** Version of the importer tool that drafted the rule. */
   importerVersion?: string;
+  /** Recorded outcomes of evidence checks. */
+  checks?: {
+    /** Check that was performed or skipped. */
+    check: (typeof provenanceCheckNames)[number];
+    /** Outcome of the check. */
+    result: (typeof provenanceCheckResults)[number];
+    /** UTC calendar day associated with the outcome. */
+    at: string;
+    /** Name and version or commit of the check tool, separated by an at sign. */
+    tool: string;
+  }[];
 }
 
 /** iCalendar SEQUENCE is a nonnegative signed 32-bit integer. */
@@ -100,6 +123,12 @@ export interface RegistryV2Rule {
   requires?: ReplacementRequirements;
   /** Announced deadline as a UTC calendar day, when known. */
   deadline?: string;
+  /** Explanation for relying on a single authoritative source. */
+  singleSource?: { reason: "sole-publisher" | "second-source-unavailable"; note: string };
+  /** Evidence that the vendor has not specified a deadline. */
+  noDeadline?: { reason: "vendor-states-no-date" | "vendor-gives-no-date"; source: string; checkedAt: string };
+  /** Evidence that the vendor has not specified a successor. */
+  noSuccessor?: { reason: "vendor-names-none" | "removed-without-replacement"; source: string };
   /** How far this rule can be trusted. */
   confidence?: RuleConfidence;
   /** Written explanation for the confidence level (required when tentative). */
@@ -168,6 +197,9 @@ const RULE_FIELDS = new Set([
   "replacements",
   "requires",
   "deadline",
+  "singleSource",
+  "noDeadline",
+  "noSuccessor",
   "confidence",
   "confidenceNote",
   "sources",
@@ -379,7 +411,7 @@ function provenanceIssues(rule: UnknownRecord, problem: Problem): void {
     problem("provenance is required");
     return;
   }
-  const { observedAt, reviewedAt, reviewer, method, reviewers, importer, importerVersion } = rule.provenance;
+  const { observedAt, reviewedAt, reviewer, method, reviewers, importer, importerVersion, checks } = rule.provenance;
   if (observedAt === undefined) problem("provenance.observedAt is required");
   else if (!isIsoDate(observedAt)) problem("provenance.observedAt must be a valid date (YYYY-MM-DD)");
   if (reviewedAt === undefined) problem("provenance.reviewedAt is required");
@@ -402,6 +434,65 @@ function provenanceIssues(rule: UnknownRecord, problem: Problem): void {
   if (importerVersion !== undefined && !isNonEmptyString(importerVersion)) {
     problem("provenance.importerVersion must be a non-empty string");
   }
+  if (checks !== undefined && (!Array.isArray(checks) || !checks.every(validCheck))) {
+    problem("provenance.checks must be a list of supported checks with a valid result, day and versioned tool");
+  }
+}
+
+function validCheck(value: unknown): boolean {
+  return (
+    isRecord(value) &&
+    (provenanceCheckNames as readonly unknown[]).includes(value.check) &&
+    (provenanceCheckResults as readonly unknown[]).includes(value.result) &&
+    isIsoDate(value.at) &&
+    typeof value.tool === "string" &&
+    checkTool.test(value.tool) &&
+    Object.keys(value).length === 4
+  );
+}
+
+function evidenceAbsenceIssues(rule: UnknownRecord, problem: Problem): void {
+  const { singleSource, noDeadline, noSuccessor } = rule;
+  if (
+    singleSource !== undefined &&
+    (!isRecord(singleSource) ||
+      !["sole-publisher", "second-source-unavailable"].includes(singleSource.reason as string) ||
+      !isNonEmptyString(singleSource.note) ||
+      Object.keys(singleSource).length !== 2)
+  ) {
+    problem("singleSource must contain a supported reason and a non-empty note");
+  }
+  if (noDeadline !== undefined) {
+    if (
+      !isRecord(noDeadline) ||
+      !["vendor-states-no-date", "vendor-gives-no-date"].includes(noDeadline.reason as string) ||
+      !isIsoDate(noDeadline.checkedAt) ||
+      Object.keys(noDeadline).length !== 3 ||
+      !citesSource(rule, noDeadline.source)
+    ) {
+      problem("noDeadline must contain a supported reason, a cited source URL and a valid checkedAt day");
+    }
+    if (rule.deadline !== undefined) problem("noDeadline cannot appear with deadline");
+  }
+  if (noSuccessor !== undefined) {
+    if (
+      !isRecord(noSuccessor) ||
+      !["vendor-names-none", "removed-without-replacement"].includes(noSuccessor.reason as string) ||
+      Object.keys(noSuccessor).length !== 2 ||
+      !citesSource(rule, noSuccessor.source)
+    ) {
+      problem("noSuccessor must contain a supported reason and a cited source URL");
+    }
+    if (rule.replacements !== undefined) problem("noSuccessor cannot appear with replacements");
+  }
+}
+
+function citesSource(rule: UnknownRecord, url: unknown): boolean {
+  return (
+    typeof url === "string" &&
+    Array.isArray(rule.sources) &&
+    rule.sources.some((source: unknown) => isRecord(source) && source.url === url)
+  );
 }
 
 function confidenceIssues(rule: UnknownRecord, problem: Problem): void {
@@ -488,6 +579,7 @@ function ruleIssues(rule: unknown, index: number, ecosystem: string | undefined)
   versIssues(rule, problem, purlIssues(rule, problem));
   sourcesIssues(rule, problem);
   provenanceIssues(rule, problem);
+  evidenceAbsenceIssues(rule, problem);
   confidenceIssues(rule, problem);
   replacementsIssues(rule, problem);
 

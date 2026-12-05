@@ -12,6 +12,7 @@ import { EbbError } from "./errors.js";
 import {
   DEFAULT_MAX_REVIEW_AGE_DAYS,
   isIsoDate,
+  type Provenance,
   type RegistryV2,
   type RegistryV2Rule,
   validateRegistryV2,
@@ -66,6 +67,10 @@ export interface StaleFinding {
   readonly title: string;
   /** UTC calendar day the rule was last reviewed. */
   readonly reviewedAt: string;
+  /** UTC calendar day by which the current review should be renewed. */
+  readonly reviewDue?: string | undefined;
+  /** Recorded outcomes of evidence checks. */
+  readonly checks?: Readonly<NonNullable<Provenance["checks"]>> | undefined;
   /** Reviewer named in the rule provenance. */
   readonly reviewer: string;
   /** Whole UTC days since the rule was reviewed. */
@@ -301,6 +306,8 @@ function toFinding(rule: RegistryV2Rule, asOf: string, maxReviewAgeDays: number)
     ecosystem: rule.ecosystem,
     title: rule.title,
     reviewedAt,
+    reviewDue: addDays(reviewedAt, maxReviewAgeDays),
+    ...(rule.provenance.checks ? { checks: rule.provenance.checks } : {}),
     reviewer: rule.provenance.reviewer,
     ageDays,
     maxReviewAgeDays,

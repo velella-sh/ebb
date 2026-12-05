@@ -132,3 +132,28 @@ test("classifies changes inside oneOf branches with stable, disjoint kinds", () 
   assert.ok(!ajv.compile(overlap)({ kind: "import", language: "java" }));
   assert.equal(compareCatalogs(catalog(initial), catalog(overlap))[0]?.class, "unknown");
 });
+
+test("classifies new optional fields in a closed conditional schema without relaxing overlap checks", () => {
+  const prior: Schema = {
+    type: "object",
+    required: ["event"],
+    properties: { event: { enum: ["scheduled", "deprecated"] }, date: { type: "string" } },
+    patternProperties: { "^x-": { type: "object" } },
+    additionalProperties: false,
+    allOf: [{ if: { properties: { event: { const: "scheduled" } } }, then: { required: ["date"] } }],
+  };
+  if (typeof prior !== "object") throw new Error("Expected an object schema.");
+  const properties = prior.properties as Record<string, Schema>;
+  const optional = { ...prior, properties: { ...properties, note: { type: "string" } } };
+  const overlapping = { ...prior, properties: { ...properties, "x-note": { type: "string" } } };
+  const ajv = new Ajv2020({ strict: false });
+  const old = ajv.compile(prior);
+  const updated = ajv.compile(optional);
+  assert.ok(old({ event: "deprecated" }));
+  assert.ok(updated({ event: "deprecated" }));
+  assert.ok(updated({ event: "scheduled", date: "2027-01-03", note: "Vendor policy" }));
+  assert.equal(old({ event: "scheduled", date: "2027-01-03", note: "Vendor policy" }), false);
+  assert.equal(updated({ event: "scheduled" }), false);
+  assert.equal(compareCatalogs(catalog(prior), catalog(optional))[0]?.class, "additive");
+  assert.equal(compareCatalogs(catalog(prior), catalog(overlapping))[0]?.class, "unknown");
+});

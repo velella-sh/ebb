@@ -187,6 +187,9 @@ A second, smaller example lives in [`examples/registry.v2.example.json`](https:/
 | `replacements` | no | Machine-readable replacement candidates (purl, version range, name, kind, note). See [Structured replacements](#structured-replacements). |
 | `requires` | no | The lowest runtime versions the replacement works on, such as `{ "node": "18.0.0" }`. Only `node` and `python` are known. A consumer can warn when a project pins an older runtime. |
 | `deadline` | no | The date from the source, as `YYYY-MM-DD`. Omit it when the source gives none. |
+| `singleSource` | no | A `reason` (`sole-publisher` or `second-source-unavailable`) and a `note` explaining dependence on a single source. |
+| `noDeadline` | no | A `reason` (`vendor-states-no-date` or `vendor-gives-no-date`), cited `source` URL and UTC `checkedAt` day. Omit `deadline` when present. |
+| `noSuccessor` | no | A `reason` (`vendor-names-none` or `removed-without-replacement`) and cited `source` URL. Omit `replacements` when present. |
 | `x-release-line-deadlines` | no | Vendor dates keyed by major or major.minor line for a grouped rule. Version-specific results use the matched line's date and omit it when there is no evidence for that line. A rule-level `deadline` gives the date by which the whole group has reached the event. |
 | `sources` | yes | At least one authoritative source, each with a `title`, an `https` `url`, and the `accessedAt` day you read it (`YYYY-MM-DD`). The date travels with the rule to every consumer. |
 | `provenance` | yes | Review metadata and audit trail. See [Provenance](#provenance). |
@@ -242,6 +245,9 @@ Every rule carries maintainer review metadata in `provenance`:
 | `method` | yes | How the rule was produced: `manual` (authored/reviewed by human), `imported` (drafted by an importer tool), or `upstream` (direct official platform feed). |
 | `importer` | no | Name of the importer tool when `method: "imported"` (e.g. `nodejs-schedule`, `endoflife-date`). |
 | `importerVersion` | no | Version string of the importer tool that drafted the rule. |
+| `checks` | no | Recorded `check`, `result`, UTC day `at` and versioned `tool` (`name@version` or `name@commit`) for each evidence check. |
+
+Checks can be `schema`, `rule-cases`, `source-reachable`, `date-on-source`, `archive-verified`, `second-source` or `vendor-drift`. The result is `pass`, `fail` or `skipped`. Record a pass only when the check ran successfully. The backfill counts skipped checks in its report and omits those outcomes from stored trails.
 
 ### Source-scoped rules
 
