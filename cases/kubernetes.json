@@ -571,6 +571,16 @@
       "rules": ["kubernetes.azure-aks.1-28-and-older"]
     },
     {
+      "purl": "pkg:generic/azure-aks",
+      "version": "1.27.3",
+      "rules": ["kubernetes.azure-aks.1-28-and-older"]
+    },
+    {
+      "purl": "pkg:generic/azure-aks",
+      "version": "1.28.4",
+      "rules": ["kubernetes.azure-aks.1-28-and-older"]
+    },
+    {
       "purl": "pkg:generic/amazon-eks",
       "version": "1.33.0",
       "rules": ["kubernetes.amazon-eks.1-33", "terraform.eks.end-of-support-1.33"]

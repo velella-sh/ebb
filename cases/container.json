@@ -382,6 +382,11 @@
     },
     {
       "purl": "pkg:docker/library/couchdb",
+      "version": "3.3.3",
+      "rules": ["container.couchdb.eol-3.3-and-older"]
+    },
+    {
+      "purl": "pkg:docker/library/couchdb",
       "version": "3.4.0",
       "rules": []
     },

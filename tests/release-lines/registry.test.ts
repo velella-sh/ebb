@@ -15,7 +15,11 @@ for (const [purl, version, line, endDate] of [
   ["pkg:docker/library/zookeeper", "3.6.1", "3.6", "2022-12-30"],
   ["pkg:docker/library/zookeeper", "3.7.2", "3.7", "2024-02-02"],
   ["pkg:docker/library/traefik", "2.11.4", "2.11", "2026-09-07"],
+  ["pkg:docker/library/couchdb", "3.3.3", "3.3", "2025-05-06"],
   ["pkg:generic/azure-app-service/java", "7.0.0", "7.x", "2022-07-29"],
+  ["pkg:generic/azure-app-service/dotnet", "3.0.3", "3.0", "2020-03-03"],
+  ["pkg:generic/azure-app-service/dotnet", "3.1.32", "3.1", "2022-12-13"],
+  ["pkg:generic/azure-app-service/dotnet", "5.0.17", "5.0", "2022-05-10"],
   ["pkg:generic/azure-app-service/python", "3.8.1", "3.8", "2024-10-01"],
   ["pkg:generic/azure-app-service/python", "3.9.1", "3.9", "2025-10-01"],
 ] as const) {
@@ -26,6 +30,14 @@ for (const [purl, version, line, endDate] of [
     assert.equal(supportedVersions(purl, { asOf }).lines.find(({ id }) => id === line)?.endDate, endDate);
   });
 }
+
+test("both AKS identities use Microsoft's archived LTS dates", () => {
+  for (const purl of ["pkg:generic/azure-aks", "pkg:generic/azure-kubernetes-service"]) {
+    assert.equal(check(purl, "1.27.3", { asOf }).matches[0]?.date, "2025-07-31");
+    assert.equal(check(purl, "1.28.4", { asOf }).matches[0]?.date, "2026-02-28");
+    assert.equal(check(purl, "1.26.0", { asOf }).matches[0]?.date, null);
+  }
+});
 
 test("Kubernetes release history leaves an unlisted line undated", () => {
   const matches = check("pkg:generic/kubernetes", "1.1.0", { asOf }).matches;
