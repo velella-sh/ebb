@@ -45,14 +45,22 @@ bytes, so regenerate any signature that covers those bytes.
 
 ## Use a caller-owned dataset
 
-`enrichSbom` is available from `@velella/ebb/sbom`. Pass an offline `createEbb` instance based on the verified registries you want to use, including any historical formats your reader has already adapted in memory. Load the ecosystems needed by the SBOM. The instance supplies all matching rules and evidence for this call.
+`enrichSbom` is available from `@velella/ebb/sbom`. Pass an offline `createEbb` instance based on the verified registries you want to use, including any historical formats your reader has already adapted in memory. Load the ecosystems needed by the SBOM. The instance supplies all matching rules and evidence for this call. This example scopes enrichment to the packaged Node.js registry.
 
 ```ts
 import { createEbb } from "@velella/ebb/create";
+import { data as nodejsRegistry } from "@velella/ebb/data/nodejs";
 import { enrichSbom } from "@velella/ebb/sbom";
 
-const ebb = createEbb({ ecosystems: verifiedRegistries });
-const { document, summary } = enrichSbom(input, undefined, undefined, { ebb });
+const input = {
+  bomFormat: "CycloneDX",
+  specVersion: "1.6",
+  version: 1,
+  components: [{ type: "application", name: "Node.js", purl: "pkg:generic/nodejs@20.0.0" }],
+};
+const ebb = createEbb({ ecosystems: [nodejsRegistry] });
+const { summary } = enrichSbom(input, "cyclonedx", undefined, { ebb });
+console.log(summary);
 ```
 
 The CLI and calls without this option use Ebb's active dataset.
