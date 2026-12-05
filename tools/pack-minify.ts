@@ -1,8 +1,9 @@
 import { execFileSync } from "node:child_process";
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { transformSync } from "esbuild";
 
 const npm = process.platform === "win32" ? "npm.cmd" : "npm";
 
@@ -63,6 +64,14 @@ export function packRelease(
         const content = compactJson(readFileSync(source));
         writeFileSync(target, content);
         if (content.length < size) options.report?.(`${path}: ${size - content.length} bytes saved`);
+      } else if (path === "dist/src/cli.js") {
+        // Keep source and the regular build readable. Reduce whitespace only in the npm CLI copy.
+        const { code } = transformSync(readFileSync(source, "utf8"), {
+          charset: "utf8",
+          legalComments: "inline",
+          minifyWhitespace: true,
+        });
+        writeFileSync(target, code, { mode: statSync(source).mode & 0o777 });
       } else {
         copyFileSync(source, target);
       }

@@ -157,6 +157,17 @@ export function purlToEcosystems(purlOrName: string): readonly string[] {
   }
 }
 
+/** @internal Resolve Node package routing while leaving application-owned loader behavior intact. */
+export function ruleEcosystems(identity: string, alias?: string): readonly string[] {
+  const loader = getDataLoader();
+  const hinted = purlToEcosystems(identity);
+  if (!loader.registryOwners) return hinted;
+  const direct = loader.registryOwners(identity) ?? hinted;
+  if (!alias || direct === BUNDLED_ECOSYSTEMS) return direct;
+  const indirect = loader.registryOwners(alias) ?? purlToEcosystems(alias);
+  return BUNDLED_ECOSYSTEMS.filter((ecosystem) => direct.includes(ecosystem) || indirect.includes(ecosystem));
+}
+
 /**
  * Checks whether an ecosystem's rules are currently loaded in memory.
  */

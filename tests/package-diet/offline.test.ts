@@ -23,7 +23,7 @@ test("the tarball runs the CLI, MCP self-test, and all checkAll cases offline", 
   const root = mkdtempSync(join(tmpdir(), "ebb-package-offline-"));
   const baseline = process.env.EBB_PACKAGE_BASELINE;
   try {
-    function run(tarball: string, app: string): string {
+    function run(tarball: string, app: string, compareCli = false): string {
       writeFileSync(join(app, "package.json"), '{"private":true,"type":"module"}');
       writeFileSync(join(app, "deny-network.mjs"), denyNetwork);
       writeFileSync(join(app, "cases.json"), JSON.stringify(items));
@@ -41,6 +41,12 @@ test("the tarball runs the CLI, MCP self-test, and all checkAll cases offline", 
         });
       const check = JSON.parse(node(bin, "check", "pkg:npm/request@2.88.2", "--fail-on", "never", "--json"));
       assert.equal(check.status, "deprecated");
+      if (compareCli) {
+        const argv = ["check", "pkg:npm/request@2.88.2", "--fail-on", "never", "--as-of", "2026-12-05", "--no-color"];
+        const text = node(bin, ...argv);
+        assert.equal(text, node(resolve("dist/src/bin.js"), ...argv));
+        assert.match(text, /https:\/\/velella\.sh\/ebb\/rules\/npm-package-request-deprecated\//u);
+      }
       assert.match(node(bin, "mcp", "--self-test"), /ebb mcp self-test ok/);
       return node(
         "--input-type=module",
@@ -49,7 +55,7 @@ test("the tarball runs the CLI, MCP self-test, and all checkAll cases offline", 
       );
     }
     const tarball = packageTarball(process.cwd(), root);
-    const actual = JSON.parse(run(tarball, mkdtempSync(join(root, "candidate-"))));
+    const actual = JSON.parse(run(tarball, mkdtempSync(join(root, "candidate-")), true));
     assert.deepEqual(actual, checkAll(items));
     if (baseline) assert.deepEqual(actual, JSON.parse(run(resolve(baseline), mkdtempSync(join(root, "baseline-")))));
   } finally {

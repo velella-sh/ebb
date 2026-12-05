@@ -17,7 +17,7 @@ Consumers can import `@velella/ebb/data/<ecosystem>` to bundle a single ecosyste
 $ npm run size
 :::
 
-The command measures the same staged package prepared for release by `npm run pack:release`. It reports packed bytes, unpacked bytes, file count, unpacked bytes by group, and the ten largest files. It also checks the existing static API and site data budgets. GitHub Actions runs the command on every pull request.
+The command measures the same staged package prepared for release by `npm run pack:release`. It reports packed bytes, unpacked bytes, file count, unpacked bytes by group, and the ten largest files. It also checks the existing static API and site data budgets. GitHub Actions runs the command on every pull request. The staged npm CLI copy removes JavaScript whitespace. The regular build stays readable.
 
 The [package diet decision](/decisions/package-diet-budget/) records the baseline and savings. Earlier decisions cover [infrastructure](/decisions/infrastructure-size-budget/), [compatibility](/decisions/compatibility-size-budget/), [conformance](/decisions/conformance-size-budget/), [PURL aliases](/decisions/purl-alias-size-budget/), [successors](/decisions/successor-data-budget/), and the [lifecycle badge](/decisions/lifecycle-badge-size-budget/).
 

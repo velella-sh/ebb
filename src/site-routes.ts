@@ -1,5 +1,5 @@
 import { EbbError } from "./errors.js";
-import { createHash } from "node:crypto";
+import { hasLoadedBundledRule, readPackedRoutes, routeIdsDigest } from "./data-source.js";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { BUNDLED_ECOSYSTEMS } from "./data/ecosystems.js";
@@ -17,6 +17,9 @@ export interface PackedRoutes {
   excluded: string[];
   additional: string[];
   overrides: Record<string, string>;
+  reviewedThrough?: string;
+  registryOwners?: Record<string, string[]>;
+  registryDigests?: string;
 }
 
 /** Use the installed registry, never an active cache or an external loader, as the compression dictionary. */
@@ -29,7 +32,7 @@ export function bundledRouteIds(directory: string): string[] {
   return [...ids].sort();
 }
 
-export const routeIdsDigest = (ids: readonly string[]) => createHash("sha256").update(ids.join("\n")).digest("hex");
+export { routeIdsDigest };
 
 export function unpackRuleRoutes(packed: PackedRoutes, baseline: readonly string[]): Map<string, string> {
   if (routeIdsDigest(baseline) !== packed.baseline)
@@ -47,12 +50,12 @@ let slugs: Map<string, string> | undefined;
 
 /** A public evidence page for IDs present in the signed site snapshot. */
 export function canonicalRuleUrl(ruleId: string): string | undefined {
-  if (!slugs) {
-    const packed = JSON.parse(
-      readFileSync(new URL("./public-rule-routes.json", import.meta.url), "utf8"),
-    ) as PackedRoutes;
-    slugs = unpackRuleRoutes(packed, bundledRouteIds(findPackageFileSync("registry", import.meta.url)));
+  const packed = readPackedRoutes();
+  if (!slugs && hasLoadedBundledRule(ruleId)) {
+    if (packed.excluded.includes(ruleId)) return undefined;
+    return `https://velella.sh/ebb/rules/${packed.overrides[ruleId] ?? deriveRuleSlug(ruleId)}/`;
   }
+  slugs ??= unpackRuleRoutes(packed, bundledRouteIds(findPackageFileSync("registry", import.meta.url)));
   const slug = slugs.get(ruleId);
   return slug === undefined ? undefined : `https://velella.sh/ebb/rules/${slug}/`;
 }

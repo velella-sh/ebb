@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { gunzipSync } from "node:zlib";
@@ -18,7 +19,10 @@ import { clearRegistryCache } from "./registry.js";
 import { compareStrictSemver } from "./vers/semver.js";
 import { VERSION } from "./version.js";
 import { EbbError } from "./errors.js";
-import { clearLoadedEcosystems, setNodeLoaderProvider } from "./data/load.js";
+import { BUNDLED_ECOSYSTEMS, clearLoadedEcosystems, setNodeLoaderProvider } from "./data/load.js";
+
+import type { DataLoader } from "./data/loader.js";
+import type { PackedRoutes } from "./site-routes.js";
 
 // Connect active data resolver to the data loader subsystem in Node
 setNodeLoaderProvider(getActiveDataSync);
@@ -46,7 +50,7 @@ export interface DataSourceInfo {
   warnings: string[];
 }
 
-export interface ActiveData {
+export interface ActiveData extends DataLoader {
   info: DataSourceInfo;
   /** Sequence of the verified bundle used by the cache updater. */
   readonly sequence?: number;
@@ -54,6 +58,8 @@ export interface ActiveData {
   read(path: string): Promise<unknown>;
   /** Synchronous form of {@link read}; same bytes, no I/O beyond what resolving already did. */
   readSync(path: string): unknown;
+  /** @internal Confirm route membership in an already-read bundled registry. */
+  hasBundledRule?(id: string): boolean;
 }
 
 /** Options for selecting the local lifecycle dataset. */
@@ -106,7 +112,7 @@ const isObject = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
 
 /** The latest `provenance.reviewedAt` among the rules of the given registries. */
-function reviewedThrough(registries: Array<Record<string, unknown>>): string {
+export function reviewedThrough(registries: Array<Record<string, unknown>>): string {
   let latest = "";
   for (const registry of registries) {
     for (const rule of Array.isArray(registry.rules) ? registry.rules : []) {
@@ -204,9 +210,32 @@ function readBundledSync(path: string): unknown {
   return JSON.parse(readFileSync(findPackageFileSync(path, import.meta.url), "utf8")) as unknown;
 }
 
+let packedRoutes: PackedRoutes | undefined;
+
+/** @internal Shared manifest for the installed package's route catalogue and registry index. */
+export function readPackedRoutes(): PackedRoutes {
+  return (packedRoutes ??= JSON.parse(
+    readFileSync(new URL("./public-rule-routes.json", import.meta.url), "utf8"),
+  ) as PackedRoutes);
+}
+
+/** @internal A source checkout or older build can still derive the metadata by reading its registry. */
+function packagedMetadata(): PackedRoutes | undefined {
+  if (!import.meta.url.startsWith("file:")) return undefined;
+  try {
+    return readPackedRoutes();
+  } catch {
+    return undefined;
+  }
+}
+
+export const routeIdsDigest = (ids: readonly string[]) => createHash("sha256").update(ids.join("\n")).digest("hex");
+export const REGISTRY_DIGEST_WIDTH = 43;
+
 function bundledData(warnings: string[], ebbVersion: string): ActiveData {
   let cachedReviewedThrough: string | undefined;
   const cache = new Map<string, unknown>();
+  const verifiedIds = new Map<string, Set<string>>();
   const readSync = (path: string): unknown => {
     if (!cache.has(path)) cache.set(path, readBundledSync(path));
     return cache.get(path);
@@ -218,6 +247,7 @@ function bundledData(warnings: string[], ebbVersion: string): ActiveData {
       createdAt: null,
       contentDigest: null,
       get reviewedThrough(): string {
+        cachedReviewedThrough ??= packagedMetadata()?.reviewedThrough;
         if (cachedReviewedThrough === undefined) {
           const registries = REQUIRED_BUNDLE_PATHS.filter((path) => !path.endsWith("-shas.json")).map(readSync);
           cachedReviewedThrough = reviewedThrough(registries as Array<Record<string, unknown>>);
@@ -228,6 +258,28 @@ function bundledData(warnings: string[], ebbVersion: string): ActiveData {
       warnings,
     },
     readSync,
+    registryOwners(identity) {
+      return packagedMetadata()?.registryOwners?.[identity];
+    },
+    hasBundledRule(id) {
+      const digests = packagedMetadata()?.registryDigests;
+      if (!digests) return false;
+      for (const [path, content] of cache) {
+        const index = BUNDLED_ECOSYSTEMS.findIndex((ecosystem) => path === `registry/${ecosystem}.json`);
+        if (index < 0) continue;
+        const offset = index * REGISTRY_DIGEST_WIDTH;
+        let ids = verifiedIds.get(path);
+        if (!ids) {
+          const sorted = (content as { rules: { id: string }[] }).rules.map((rule) => rule.id).sort();
+          const digest = Buffer.from(routeIdsDigest(sorted), "hex").toString("base64url");
+          if (digests.slice(offset, offset + REGISTRY_DIGEST_WIDTH) !== digest) continue;
+          ids = new Set(sorted);
+          verifiedIds.set(path, ids);
+        }
+        if (ids.has(id)) return true;
+      }
+      return false;
+    },
     async read(path) {
       return readSync(path);
     },
@@ -386,6 +438,11 @@ export function resolveActiveDataSync(options: DataSourceOptions = {}): ActiveDa
 /** Async wrapper around {@link resolveActiveDataSync}; kept for callers that already await. */
 export async function resolveActiveData(options: DataSourceOptions = {}): Promise<ActiveData> {
   return resolveActiveDataSync(options);
+}
+
+/** @internal Route formatting only consults bundled data that the current check read. */
+export function hasLoadedBundledRule(id: string): boolean {
+  return activeSync?.hasBundledRule?.(id) ?? false;
 }
 
 let activeSync: ActiveData | undefined;

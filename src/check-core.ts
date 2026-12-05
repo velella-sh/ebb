@@ -4,7 +4,7 @@
  */
 
 import { BUNDLED_ECOSYSTEMS } from "./data/ecosystems.js";
-import { getDataLoaderVersion, loadEcosystemSync, purlToEcosystems } from "./data/load.js";
+import { getDataLoaderVersion, loadEcosystemSync, ruleEcosystems } from "./data/load.js";
 import { productsFromRules, productVersionScopeCount, rankProductsForName } from "./product-name.js";
 import type { ProductRecord } from "./product-name.js";
 import { registeredRuleAlias } from "./purl-alias.js";
@@ -154,8 +154,9 @@ export function rulesIndex(): Map<string, RegistryV2Rule[]> {
  * @internal Shared with `rulesFor`.
  */
 export function resolveAllRulesForIdentity(identity: string): readonly RegistryV2Rule[] {
-  ensureEcosystemsLoaded(purlToEcosystems(identity));
-  return allRulesByIdentity?.get(identity) ?? allRulesByIdentity?.get(registeredRuleAlias(identity) ?? identity) ?? [];
+  const alias = registeredRuleAlias(identity);
+  ensureEcosystemsLoaded(ruleEcosystems(identity, alias));
+  return allRulesByIdentity?.get(identity) ?? allRulesByIdentity?.get(alias ?? identity) ?? [];
 }
 
 /**
@@ -190,10 +191,10 @@ export function checkCandidates(purlOrName: string): { rules: readonly RegistryV
   if (purlOrName.toLowerCase().startsWith("pkg:")) {
     // User-typed PURLs may need recommended remediation (e.g. mixed-case qualifier keys).
     const identity = purlIdentity(parsePurl(normalizePurl(purlOrName)));
-    ensureEcosystemsLoaded(purlToEcosystems(purlOrName));
+    const alias = registeredRuleAlias(identity);
+    ensureEcosystemsLoaded(ruleEcosystems(identity, alias));
     const direct = rulesByIdentity?.get(identity);
     if (direct) return { rules: direct };
-    const alias = registeredRuleAlias(identity);
     return alias && !allRulesByIdentity?.has(identity)
       ? { rules: rulesByIdentity?.get(alias) ?? [], matchedVia: "alias" }
       : { rules: [] };

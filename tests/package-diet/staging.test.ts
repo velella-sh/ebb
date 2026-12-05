@@ -6,10 +6,15 @@ import { test } from "node:test";
 import { packRelease } from "../../tools/pack-minify.js";
 import { packageTarball } from "../package-tarball.js";
 
-test("shipped JSON keeps its value and the signed prediction table keeps its bytes", () => {
+test("packing preserves JSON values, the signed prediction bytes, and the CLI shebang", () => {
   const directory = mkdtempSync(`${tmpdir()}/ebb-staging-test-`);
   try {
+    const cliBeforePack = readFileSync("dist/src/cli.js", "utf8");
     const tarball = packageTarball(process.cwd(), directory);
+    const shippedCli = execFileSync("tar", ["-xOzf", tarball, "package/dist/src/cli.js"], { encoding: "utf8" });
+    assert.ok(Buffer.byteLength(shippedCli) < Buffer.byteLength(cliBeforePack));
+    assert.match(shippedCli, /^#!\/usr\/bin\/env node\n/u);
+    assert.equal(readFileSync("dist/src/cli.js", "utf8"), cliBeforePack);
     const files = execFileSync("tar", ["-tzf", tarball], { encoding: "utf8" }).trim().split("\n");
     const registries = files.filter((path) => /^package\/registry\/(?:tables\/)?[^/]+\.json$/u.test(path));
     assert.ok(registries.length >= 30);
