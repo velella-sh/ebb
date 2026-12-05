@@ -78,6 +78,6 @@ The previous reader could derive `confirmed` from an official-source URL and a r
 | serverless | 138 / 0 | 0 / 138 | 0 / 0 | 0 |
 | shell | 5 / 0 | 2 / 7 | 0 / 0 | 0 |
 | swift | 3 / 0 | 0 / 3 | 0 / 0 | 0 |
-| terraform | 23 / 0 | 10 / 33 | 0 / 0 | 0 |
-| **Total** | 726 / 1 | 190 / 915 | 6 / 6 | 0 |
+| terraform | 23 / 0 | 10 / 18 | 0 / 0 | 0 |
+| **Total** | 726 / 1 | 190 / 900 | 6 / 6 | 0 |
 <!-- ebb-confidence-counts:end -->

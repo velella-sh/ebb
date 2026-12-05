@@ -42,10 +42,12 @@ export function draftManagedRules(results: readonly CalendarResult[], now: Date)
               : "end-of-support";
         const replacement = phase === "standard" ? nextSupportedLine(rows, row, today, afterYear) : undefined;
         const id = `${calendar.registry}.managed.${calendar.purl.replace("pkg:generic/", "").replaceAll("/", ".")}.${minimum}.${phase}`;
+        const source = { title: `${calendar.product} calendar, ${row.version}: ${label}`, url: row.url };
         const earlier = rules.get(id);
         if (earlier) {
           if (earlier.deadline !== deadline)
             throw new ImporterError(`${prefix}: conflicting ${label} dates (${earlier.deadline}, ${deadline}).`);
+          if (!earlier.sources.some(({ url }) => url === source.url)) earlier.sources.push(source);
           continue;
         }
         rules.set(id, {
@@ -58,7 +60,9 @@ export function draftManagedRules(results: readonly CalendarResult[], now: Date)
           summary: `${calendar.product} lists ${deadline} as the ${label} boundary for ${row.version}.`,
           severity: deadline > today || phase === "extended" ? "low" : "high",
           deadline,
-          sources: [{ title: `${calendar.product} calendar, ${row.version}: ${label}`, url: row.url }],
+          sources: [source],
+          confidence: "likely",
+          confidenceNote: "The provider calendar supplies this date. Maintainer review is pending.",
           ...(replacement && { replacement: `Plan an upgrade to ${calendar.product} ${replacement.version}.` }),
         });
       }

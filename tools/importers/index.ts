@@ -17,6 +17,8 @@ import { githubActionsRuntimeImporter } from "./github-actions.js";
 import { goModuleDeprecationImporter } from "./go-2.js";
 import { goReleasePolicyImporter } from "./go-1.js";
 import { javaJdkSupportImporter } from "./java-1.js";
+import { readCalendars } from "./managed-calendars.js";
+import { managedImporter } from "./managed-draft.js";
 import { mavenRelocationImporter } from "./java-2.js";
 import { kubernetesDeprecationGuideImporter } from "./kubernetes-1.js";
 import { kubernetesReleasesImporter } from "./kubernetes-2.js";
@@ -42,7 +44,11 @@ import { imageVariantsImporter } from "./image-variants.js";
 import type { RegisteredImporter } from "./types.js";
 
 /** Every importer the command line can run. Each importer adds itself here when it lands. */
+const managedCalendars = await readCalendars();
 export const importers: readonly RegisteredImporter[] = [
+  ...(["aws", "google", "azure"] as const).flatMap((vendor) =>
+    (["kubernetes", "database"] as const).map((registry) => managedImporter(vendor, registry, managedCalendars)),
+  ),
   androidTargetSdkImporter,
   ciImagesImporter,
   cleImporter,

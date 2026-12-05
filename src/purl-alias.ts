@@ -11,3 +11,10 @@ export function registeredRuleAlias(identity: string): string | undefined {
   }
   return aliases.get(identity);
 }
+
+/** Resolves former generic service identities without broadening lookup's registered-type PURL matching. @internal */
+export function genericRuleAlias(identity: string): string | undefined {
+  if (!identity.startsWith("pkg:generic/")) return undefined;
+  const alias = registeredRuleAlias(identity);
+  return alias?.startsWith("pkg:generic/") ? alias : undefined;
+}

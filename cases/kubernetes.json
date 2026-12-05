@@ -573,22 +573,22 @@
     {
       "purl": "pkg:generic/amazon-eks",
       "version": "1.33.0",
-      "rules": ["kubernetes.amazon-eks.1-33", "terraform.eks.end-of-support-1.33"]
+      "rules": ["kubernetes.amazon-eks.1-33"]
     },
     {
       "purl": "pkg:generic/amazon-eks",
       "version": "1.32.0",
-      "rules": ["kubernetes.amazon-eks.1-32", "terraform.eks.end-of-support-1.32"]
+      "rules": ["kubernetes.amazon-eks.1-32"]
     },
     {
       "purl": "pkg:generic/amazon-eks",
       "version": "1.31.0",
-      "rules": ["kubernetes.amazon-eks.1-31", "terraform.eks.end-of-support-1.31"]
+      "rules": ["kubernetes.amazon-eks.1-31"]
     },
     {
       "purl": "pkg:generic/amazon-eks",
       "version": "1.0.0",
-      "rules": ["kubernetes.amazon-eks.1-30-and-older", "terraform.eks.end-of-life-1.30-and-older"]
+      "rules": ["kubernetes.amazon-eks.1-30-and-older"]
     }
   ]
 }

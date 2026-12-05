@@ -7,7 +7,11 @@ import { formatPurl, parsePurl, purlIdentity } from "../src/purl.js";
 import { REGISTRY_V2_SCHEMA_VERSION, validateRegistryV2, type RegistryV2Rule } from "../src/registry.js";
 
 export function canonicalByLegacy(): Map<string, string> {
-  return new Map(Array.from(createCanonicalAliases(), ([canonical, legacy]) => [legacy, canonical]));
+  return new Map(
+    Array.from(createCanonicalAliases()).flatMap(([canonical, legacy]) =>
+      parsePurl(canonical).type === "generic" ? [] : [[legacy, canonical] as const],
+    ),
+  );
 }
 
 export function rewritePurl(purl: string, aliases: ReadonlyMap<string, string>): string {

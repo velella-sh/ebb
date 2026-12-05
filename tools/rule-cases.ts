@@ -9,6 +9,7 @@
 import { readFile, readdir } from "node:fs/promises";
 import { join } from "node:path";
 
+import { registeredRuleAlias } from "../src/purl-alias.js";
 import { purlIdentity } from "../src/purl.js";
 import { isSourceUsageRule, registryV2Issues, validateRegistryV2 } from "../src/registry.js";
 import type { RegistryV2Rule } from "../src/registry.js";
@@ -57,7 +58,10 @@ export function matchingRules(
   version: string,
   scope?: "source",
 ): string[] {
-  const identity = purlIdentity(purl);
+  const requested = purlIdentity(purl);
+  const identity = rules.some((rule) => purlIdentity(rule.purl) === requested)
+    ? requested
+    : (registeredRuleAlias(requested) ?? requested);
   return rules
     .filter((rule) => {
       const sourceRule = isSourceUsageRule(rule);

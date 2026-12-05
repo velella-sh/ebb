@@ -2,6 +2,7 @@ import type { EvidenceSource, Severity } from "./domain.js";
 import { BUNDLED_ECOSYSTEMS } from "./data-bundle.js";
 import { loadDataFile } from "./data-source.js";
 import { buildProductPurlIndex, buildPurlIndex, type PurlProductMap, type PurlRuleMap } from "./index-build.js";
+import { genericRuleAlias } from "./purl-alias.js";
 import { normalizePurl, parsePurl, purlIdentity } from "./purl.js";
 import { normalizeProductKey, productNameQuery, productsFromRules, rankProductsForName } from "./product-name.js";
 import type { ProductRecord } from "./product-name.js";
@@ -110,7 +111,7 @@ function resolvePurl(name: string, productsByIdentity: PurlProductMap): ProductR
   } catch {
     throw new LookupError(`Invalid package URL "${name}".`);
   }
-  const match = productsByIdentity.get(identity);
+  const match = productsByIdentity.get(identity) ?? productsByIdentity.get(genericRuleAlias(identity) ?? identity);
   if (!match) throw new LookupError(`Unknown product "${name}". Ebb has no lifecycle rules for this package URL.`);
   return match;
 }

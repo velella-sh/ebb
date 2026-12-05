@@ -5,7 +5,7 @@ layout: doc
 permalink: /deadline-coverage/
 ---
 
-The December 5, 2026 registry baseline contains 922 rules. The audit classifies each rule once.
+The December 5, 2026 snapshot below predates the consolidation of the managed Kubernetes rules. The audit classifies each rule once.
 
 | Deadline evidence | Baseline | After source review |
 | --- | ---: | ---: |

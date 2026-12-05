@@ -9,6 +9,8 @@ import { type ActiveData, getActiveDataSync } from "./data-source.js";
 import type { ReplacementItem } from "./domain.js";
 import { EbbError } from "./errors.js";
 import type { LookupFinding, LookupResult } from "./lookup.js";
+import { genericRuleAlias } from "./purl-alias.js";
+import { normalizePurl, purlIdentity, PurlError } from "./purl.js";
 import { type LifecycleEvent, validateRegistryV2 } from "./registry.js";
 import {
   daysLeft as daysUntil,
@@ -88,6 +90,16 @@ function toResultMatch(finding: LookupFinding, meta: ActiveRuleMeta, asOf: strin
   return match;
 }
 
+function matchesGenericAlias(query: string, product: string): boolean {
+  if (!query.toLowerCase().startsWith("pkg:generic/")) return false;
+  try {
+    return genericRuleAlias(purlIdentity(normalizePurl(query))) === product;
+  } catch (error) {
+    if (error instanceof PurlError) return false;
+    throw error;
+  }
+}
+
 function statusFromOrderedMatches(matches: readonly ResultMatch[]): ResultStatus {
   const primary = matches[0];
   return primary === undefined ? "ok" : primary.event;
@@ -126,7 +138,13 @@ export function fromLookupProduct(old: LookupResult, asOf?: string): Result {
   // Restore registry order on equal (event, date) groups because lookupProduct breaks ties alphabetically.
   entries.sort((left, right) => left.meta.order - right.meta.order || left.index - right.index);
 
-  const matches = orderMatches(entries.map(({ finding, meta }) => toResultMatch(finding, meta, asOf)));
+  const aliased = matchesGenericAlias(old.query.name, old.product.purl);
+  const matches = orderMatches(
+    entries.map(({ finding, meta }) => ({
+      ...toResultMatch(finding, meta, asOf),
+      ...(aliased && { matchedVia: "alias" as const }),
+    })),
+  );
   const extFinding = old.findings.find((f) => f.event === "end-of-extended-support");
   const extendedSupportUntil = extFinding?.deadline;
   let status = statusFromOrderedMatches(matches);

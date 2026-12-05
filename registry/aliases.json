@@ -169,6 +169,13 @@
       "checkedAt": "2026-12-02"
     },
     {
+      "purl": "pkg:generic/azure-aks",
+      "canonical": "pkg:generic/azure-kubernetes-service",
+      "cpe": [],
+      "source": "https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions",
+      "checkedAt": "2026-12-05"
+    },
+    {
       "purl": "pkg:generic/bun",
       "canonical": "pkg:github/oven-sh/bun",
       "source": "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/types/github-definition.json",
@@ -204,6 +211,13 @@
       "source": "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/types/github-definition.json",
       "cpe": [],
       "checkedAt": "2026-12-02"
+    },
+    {
+      "purl": "pkg:generic/google-gke",
+      "canonical": "pkg:generic/google-kubernetes-engine",
+      "cpe": [],
+      "source": "https://cloud.google.com/kubernetes-engine/docs/release-schedule",
+      "checkedAt": "2026-12-05"
     },
     {
       "purl": "pkg:generic/helm",

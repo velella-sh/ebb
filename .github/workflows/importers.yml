@@ -63,6 +63,12 @@ jobs:
           - { importer: java-1, ecosystem: java }
           - { importer: java-2, ecosystem: java }
           - { importer: kubernetes-1, ecosystem: kubernetes }
+          - { importer: managed-aws-database, ecosystem: database }
+          - { importer: managed-aws-kubernetes, ecosystem: kubernetes }
+          - { importer: managed-azure-database, ecosystem: database }
+          - { importer: managed-azure-kubernetes, ecosystem: kubernetes }
+          - { importer: managed-google-database, ecosystem: database }
+          - { importer: managed-google-kubernetes, ecosystem: kubernetes }
           - { importer: nodejs-schedule, ecosystem: nodejs }
           - { importer: npm-deprecated, ecosystem: npm }
           - { importer: osv, ecosystem: osv }
@@ -103,6 +109,9 @@ jobs:
         if: >-
           env.EBB_ACTION_RETIREMENTS_DISABLED != 'true'
           && (matrix.importer != 'php-2' || vars.EBB_PACKAGIST_RANKED == 'true')
+          && (!startsWith(matrix.importer, 'managed-')
+          || (vars.EBB_MANAGED_CALENDARS == 'true'
+          && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)))
         env:
           IMPORTER: ${{ matrix.importer }}
           GH_TOKEN: ${{ matrix.importer == 'actions-archived' && github.token || '' }}
@@ -193,6 +202,12 @@ jobs:
           - java-1
           - java-2
           - kubernetes-1
+          - managed-aws-database
+          - managed-aws-kubernetes
+          - managed-azure-database
+          - managed-azure-kubernetes
+          - managed-google-database
+          - managed-google-kubernetes
           - nodejs-schedule
           - npm-deprecated
           - osv
@@ -225,6 +240,9 @@ jobs:
         if: >-
           steps.fetch.outcome == 'success'
           && (matrix.importer != 'php-2' || vars.EBB_PACKAGIST_RANKED == 'true')
+          && (!startsWith(matrix.importer, 'managed-')
+          || (vars.EBB_MANAGED_CALENDARS == 'true'
+          && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)))
           && (matrix.importer != 'dotnet-2' || vars.EBB_NUGET_RANKED == 'true')
           && ((!startsWith(matrix.importer, 'pypi-') && !contains(fromJSON('["actions-archived","runner-images","php-2","dotnet-2"]'), matrix.importer))
           || github.ref == format('refs/heads/{0}', github.event.repository.default_branch))
@@ -244,7 +262,7 @@ jobs:
             branch="$branch-ranked"
             pr_args+=(--draft)
           fi
-          if [[ "$IMPORTER" == actions-archived || "$IMPORTER" == runner-images ]]; then
+          if [[ "$IMPORTER" == actions-archived || "$IMPORTER" == runner-images || "$IMPORTER" == managed-* ]]; then
             pr_args+=(--draft)
           fi
           mkdir -p importer-drafts

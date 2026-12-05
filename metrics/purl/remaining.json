@@ -10,7 +10,7 @@
   },
   {
     "purl": "pkg:generic/amazon-eks",
-    "rules": 11,
+    "rules": 7,
     "reasonClass": "managed-service",
     "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
     "references": [
@@ -699,16 +699,6 @@
   {
     "purl": "pkg:generic/azure-functions",
     "rules": 2,
-    "reasonClass": "managed-service",
-    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
-    "references": [
-      "https://github.com/package-url/purl-spec/discussions/878",
-      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
-    ]
-  },
-  {
-    "purl": "pkg:generic/azure-kubernetes-service",
-    "rules": 6,
     "reasonClass": "managed-service",
     "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
     "references": [
@@ -1582,16 +1572,6 @@
   },
   {
     "purl": "pkg:generic/google-gke",
-    "rules": 5,
-    "reasonClass": "managed-service",
-    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
-    "references": [
-      "https://github.com/package-url/purl-spec/discussions/878",
-      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
-    ]
-  },
-  {
-    "purl": "pkg:generic/google-kubernetes-engine",
     "rules": 5,
     "reasonClass": "managed-service",
     "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",

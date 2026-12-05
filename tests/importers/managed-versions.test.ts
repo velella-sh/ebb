@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
+import { REGISTRY_V2_SCHEMA_VERSION, registryV2Issues, type RegistryV2Rule } from "../../src/registry.js";
 import { parsePurl } from "../../src/purl.js";
+import { check, rulesFor } from "../../src/index.js";
+import { importers } from "../../tools/importers/index.js";
 import { auditManagedDuplicates, managedCoverage, replayManagedVendor } from "../../tools/coverage/managed-versions.js";
 import { exactScheduleDay, readCalendars, readManagedSchedules } from "../../tools/importers/managed-calendars.js";
 import { draftManagedRules, managedImporter } from "../../tools/importers/managed-draft.js";
@@ -52,24 +55,27 @@ for (const vendor of ["aws", "google", "azure"] as const) {
 
   test(`${vendor}: changed required header fails the complete read`, async () => {
     const calendars = await readCalendars();
-    const first = calendars.find((calendar) => calendar.vendor === vendor)!.tables[0]!;
+    const urls = new Set(
+      calendars.filter((calendar) => calendar.vendor === vendor).flatMap(({ tables }) => tables.map(({ url }) => url)),
+    );
     const recording = await readRecording(`tests/importers/recordings/managed-${vendor}.json`);
     const context = replayContext(recording);
-    await assert.rejects(
-      readManagedSchedules(
-        vendor,
-        {
-          now: new Date("2026-12-05T00:00:00Z"),
-          async fetchText(url, options) {
-            return url === first.url
-              ? "<table><tr><th>Changed heading</th></tr></table>"
-              : context.fetchText(url, options);
+    for (const changedUrl of urls)
+      await assert.rejects(
+        readManagedSchedules(
+          vendor,
+          {
+            now: new Date("2026-12-05T00:00:00Z"),
+            async fetchText(url, options) {
+              return url === changedUrl
+                ? "<table><tr><th>Changed heading</th></tr></table>"
+                : context.fetchText(url, options);
+            },
           },
-        },
-        calendars,
-      ),
-      /expected calendar table or product rows missing/,
-    );
+          calendars,
+        ),
+        /expected calendar table or product rows missing/,
+      );
   });
 }
 
@@ -115,13 +121,80 @@ test("coverage compares frozen days and exact registry rules without a network r
   assert.equal(coverage.sources[0]?.readAt, "2026-12-05");
 });
 
-test("Terraform duplicates have 15 exact corresponding Kubernetes rule IDs", async () => {
+test("Managed Kubernetes identities are stored once and historical queries match via aliases", async () => {
   const [kubernetes, terraform] = await Promise.all(
     ["kubernetes", "terraform"].map(async (registry) =>
       JSON.parse(await readFile(`registry/${registry}.json`, "utf8")),
     ),
   );
   const matches = auditManagedDuplicates(kubernetes!.rules, terraform!.rules);
-  assert.equal(matches.length, 15);
-  assert.ok(matches.every(({ canonicalRule }) => canonicalRule !== null));
+  assert.deepEqual(matches, []);
+  for (const [legacy, canonical, version] of [
+    ["pkg:generic/google-kubernetes-engine", "pkg:generic/google-gke", "1.30.0"],
+    ["pkg:generic/azure-kubernetes-service", "pkg:generic/azure-aks", "1.29.0"],
+  ] as const) {
+    assert.ok(rulesFor(canonical).length > 0);
+    assert.deepEqual(rulesFor(legacy), rulesFor(canonical));
+    const direct = check(canonical, version, "2026-12-05");
+    const { matches } = check(legacy, version, "2026-12-05");
+    assert.ok(matches.length > 0);
+    assert.deepEqual(
+      matches,
+      direct.matches.map((match) => ({ ...match, matchedVia: "alias" })),
+    );
+    assert.deepEqual(check(legacy, "1.90.0", "2026-12-05").matches, []);
+  }
+});
+
+test("registered importers replay every provider in both target registries", async () => {
+  for (const vendor of ["aws", "google", "azure"] as const) {
+    const { results } = await replayManagedVendor(vendor);
+    const context = replayContext(await readRecording(`tests/importers/recordings/managed-${vendor}.json`));
+    for (const registry of ["kubernetes", "database"] as const) {
+      const importer = importers.find(({ id }) => id === `managed-${vendor}-${registry}`)!;
+      assert.ok(importer && !("format" in importer));
+      const draft = await runImporter(importer, context);
+      const expected = draftManagedRules(
+        results.filter(({ calendar }) => calendar.registry === registry),
+        context.now,
+      );
+      assert.deepEqual(
+        draft.rules.map(({ id }) => id),
+        expected.rules.map(({ id }) => id).sort((a, b) => a.localeCompare(b)),
+      );
+      assert.ok(
+        draft.rules.every(
+          ({ provenance, confidence }) => provenance.reviewer === PENDING_REVIEWER && confidence === "likely",
+        ),
+      );
+    }
+  }
+});
+
+test("verified archived sample stays pending and preserves the exact event dates", async () => {
+  const samples = JSON.parse(await readFile("importer-drafts/managed-versions-archive-sample.json", "utf8")) as {
+    row: string;
+    standard: string;
+    extended: string;
+    rule: RegistryV2Rule;
+  }[];
+  assert.deepEqual(
+    samples.map(({ rule }) => rule.deadline),
+    ["2026-11-26", "2025-09-30", "2029-02-28", "2027-11-13"],
+  );
+  for (const { row, standard, extended, rule } of samples) {
+    assert.ok(row);
+    assert.equal(rule.deadline, rule.event === "end-of-extended-support" ? extended : standard);
+    assert.equal(rule.provenance.reviewer, PENDING_REVIEWER);
+    assert.equal(rule.confidence, "likely");
+    assert.ok(
+      rule.sources.every(
+        ({ archiveUrl, archivedAt }) => archiveUrl?.startsWith("https://web.archive.org/web/") && archivedAt,
+      ),
+    );
+    assert.deepEqual(
+      registryV2Issues({ schemaVersion: REGISTRY_V2_SCHEMA_VERSION, ecosystem: rule.ecosystem, rules: [rule] }),
+      [],
+    );
+  }
 });

@@ -1,0 +1,158 @@
+[
+  {
+    "calendar": "Amazon EKS",
+    "version": "1.31",
+    "row": "1.31 | August 13, 2024 | September 26, 2024 | November 26, 2025 | November 26, 2026",
+    "standard": "2025-11-26",
+    "extended": "2026-11-26",
+    "rule": {
+      "id": "kubernetes.managed.amazon-eks.1.31.0.extended",
+      "ecosystem": "kubernetes",
+      "purl": "pkg:generic/amazon-eks",
+      "vers": "vers:semver/>=1.31.0|<1.32.0",
+      "event": "end-of-extended-support",
+      "title": "Amazon EKS 1.31 reaches the end of extended support",
+      "summary": "Amazon EKS lists 2026-11-26 as the extended support boundary for 1.31.",
+      "severity": "low",
+      "deadline": "2026-11-26",
+      "sources": [
+        {
+          "title": "Amazon EKS calendar, 1.31: extended support",
+          "url": "https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html",
+          "archiveUrl": "https://web.archive.org/web/20250304065854id_/https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html",
+          "archivedAt": "2025-03-04",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "upstream",
+        "importer": "managed-aws-kubernetes"
+      },
+      "confidence": "likely",
+      "confidenceNote": "The provider calendar supplies this date. Maintainer review is pending."
+    }
+  },
+  {
+    "calendar": "Google Kubernetes Engine",
+    "version": "1.30",
+    "row": "1.30 | 2024-04-29 | 2024-07-30 | 2024-07-30 | 2024-09-17 | 2024-08-13 | 2024-09-24 | 2024-07-30 | 2025-Q4 | 2025-09-30 | 2026-07-30",
+    "standard": "2025-09-30",
+    "extended": "2026-07-30",
+    "rule": {
+      "id": "kubernetes.managed.google-gke.1.30.0.standard",
+      "ecosystem": "kubernetes",
+      "purl": "pkg:generic/google-gke",
+      "vers": "vers:semver/>=1.30.0|<1.31.0",
+      "event": "end-of-support",
+      "title": "Google Kubernetes Engine 1.30 reaches the end of standard support",
+      "summary": "Google Kubernetes Engine lists 2025-09-30 as the standard support boundary for 1.30.",
+      "severity": "high",
+      "deadline": "2025-09-30",
+      "sources": [
+        {
+          "title": "Google Kubernetes Engine calendar, 1.30: standard support",
+          "url": "https://cloud.google.com/kubernetes-engine/docs/release-schedule",
+          "archiveUrl": "https://web.archive.org/web/20250714090300id_/https://cloud.google.com/kubernetes-engine/docs/release-schedule",
+          "archivedAt": "2025-07-14",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "upstream",
+        "importer": "managed-google-kubernetes"
+      },
+      "confidence": "likely",
+      "confidenceNote": "The provider calendar supplies this date. Maintainer review is pending."
+    }
+  },
+  {
+    "calendar": "Amazon RDS for PostgreSQL",
+    "version": "13",
+    "row": "PostgreSQL 13 | 24 September 2020 | 24 February 2021 | November 2025 | 28 February 2026 | 1 March 2026 | 1 March 2028 | 28 February 2029",
+    "standard": "2026-02-28",
+    "extended": "2029-02-28",
+    "rule": {
+      "id": "database.managed.aws-rds.postgres.13.extended",
+      "ecosystem": "database",
+      "purl": "pkg:generic/aws-rds/postgres",
+      "vers": "vers:intdot/>=13|<14",
+      "event": "end-of-extended-support",
+      "title": "Amazon RDS for PostgreSQL 13 reaches the end of extended support",
+      "summary": "Amazon RDS for PostgreSQL lists 2029-02-28 as the extended support boundary for 13.",
+      "severity": "low",
+      "deadline": "2029-02-28",
+      "sources": [
+        {
+          "title": "Amazon RDS for PostgreSQL calendar, 13: extended support",
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
+          "archiveUrl": "https://web.archive.org/web/20261202215258id_/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
+          "archivedAt": "2026-12-02",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "upstream",
+        "importer": "managed-aws-database"
+      },
+      "confidence": "likely",
+      "confidenceNote": "The provider calendar supplies this date. Maintainer review is pending."
+    }
+  },
+  {
+    "calendar": "Azure Database for PostgreSQL flexible server",
+    "version": "12",
+    "row": "12 | September 22, 2020 | November 14, 2024 | July 31, 2026 | August 1, 2026 | November 13, 2027",
+    "standard": "2026-07-31",
+    "extended": "2027-11-13",
+    "rule": {
+      "id": "database.managed.azure-database-postgresql.12.0.0.extended",
+      "ecosystem": "database",
+      "purl": "pkg:generic/azure-database-postgresql",
+      "vers": "vers:semver/>=12.0.0|<13.0.0",
+      "event": "end-of-extended-support",
+      "title": "Azure Database for PostgreSQL flexible server 12 reaches the end of extended support",
+      "summary": "Azure Database for PostgreSQL flexible server lists 2027-11-13 as the extended support boundary for 12.",
+      "severity": "low",
+      "deadline": "2027-11-13",
+      "sources": [
+        {
+          "title": "Azure Database for PostgreSQL flexible server calendar, 12: extended support",
+          "url": "https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/extended-support",
+          "archiveUrl": "https://web.archive.org/web/20260731141722id_/https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/extended-support",
+          "archivedAt": "2026-07-31",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "upstream",
+        "importer": "managed-azure-database"
+      },
+      "confidence": "likely",
+      "confidenceNote": "The provider calendar supplies this date. Maintainer review is pending."
+    }
+  }
+]

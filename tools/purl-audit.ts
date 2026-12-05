@@ -93,6 +93,25 @@ export function canonicalRepositories(reviews: readonly RepositoryReview[] = [])
       },
     ]),
   );
+  for (const [stored, legacy, source] of [
+    [
+      "pkg:generic/azure-aks",
+      "pkg:generic/azure-kubernetes-service",
+      "https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions",
+    ],
+    [
+      "pkg:generic/google-gke",
+      "pkg:generic/google-kubernetes-engine",
+      "https://cloud.google.com/kubernetes-engine/docs/release-schedule",
+    ],
+  ] as const) {
+    repositories.set(stored, {
+      canonical: legacy,
+      source,
+      references: [source],
+      reason: "Historical Terraform identity for the same managed Kubernetes service.",
+    });
+  }
   for (const review of reviews) {
     if (!review.canonical) continue;
     repositories.set(review.purl, {
@@ -121,7 +140,7 @@ function classify(
 ): Classification {
   const component = purl.slice("pkg:generic/".length);
   const repository = repositories.get(purl);
-  if (repository) {
+  if (repository && registeredTypes.has(parsePurl(repository.canonical).type)) {
     return {
       class: "registered-type",
       candidate: repository.canonical,

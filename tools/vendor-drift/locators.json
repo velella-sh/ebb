@@ -493,14 +493,6 @@
         {
           "ruleId": "kubernetes.google-gke.1.32",
           "line": "1.32"
-        },
-        {
-          "ruleId": "terraform.gke.end-of-support-1.33",
-          "line": "1.33"
-        },
-        {
-          "ruleId": "terraform.gke.end-of-support-1.32",
-          "line": "1.32"
         }
       ]
     },
@@ -511,10 +503,6 @@
       "targets": [
         {
           "ruleId": "kubernetes.google-gke.1.31",
-          "line": "1.31"
-        },
-        {
-          "ruleId": "terraform.gke.end-of-life-1.31",
           "line": "1.31"
         }
       ]
@@ -972,14 +960,6 @@
         {
           "ruleId": "kubernetes.amazon-eks.1-32",
           "line": "1.32"
-        },
-        {
-          "ruleId": "terraform.eks.end-of-support-1.33",
-          "line": "1.33"
-        },
-        {
-          "ruleId": "terraform.eks.end-of-support-1.32",
-          "line": "1.32"
         }
       ]
     }
@@ -1336,7 +1316,7 @@
   "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/": [
     {
       "kind": "text-near",
-      "pattern": "Retired ([A-Za-z]+ \\d{1,2}, \\d{4}) \u2022 \\d+ minute read {line}",
+      "pattern": "Retired ([A-Za-z]+ \\d{1,2}, \\d{4}) • \\d+ minute read {line}",
       "targets": [
         {
           "ruleId": "github-actions.add-to-project.node20",
@@ -1658,7 +1638,7 @@
   "https://helm.sh/blog/helm-2-becomes-unsupported/": [
     {
       "kind": "text-near",
-      "pattern": "{line} ([A-Za-z]+ \\d{1,2}, \\d{4}) \u00b7 \\d+ min read",
+      "pattern": "{line} ([A-Za-z]+ \\d{1,2}, \\d{4}) · \\d+ min read",
       "targets": [
         {
           "ruleId": "infrastructure.helm.eol-2",
@@ -2034,10 +2014,6 @@
         {
           "ruleId": "kubernetes.azure-aks.1-31",
           "line": "1.31"
-        },
-        {
-          "ruleId": "terraform.aks.end-of-support-1.31",
-          "line": "1.31"
         }
       ]
     },
@@ -2052,14 +2028,6 @@
         },
         {
           "ruleId": "kubernetes.azure-aks.1-29",
-          "line": "1.29"
-        },
-        {
-          "ruleId": "terraform.aks.end-of-life-1.30",
-          "line": "1.30"
-        },
-        {
-          "ruleId": "terraform.aks.end-of-life-1.29",
           "line": "1.29"
         }
       ]
