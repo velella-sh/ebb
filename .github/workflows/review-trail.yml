@@ -74,10 +74,19 @@ jobs:
           if gh pr list --state all --head "$branch" --json number --jq '.[0].number' | grep -Eq '^[0-9]+$'; then
             exit 0
           fi
-          git switch -c "$branch"
-          git add -- registry
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-            commit -m 'chore(data): refresh evidence checks'
           gh auth setup-git
-          git push origin "$branch"
+          existing=$(git ls-remote --heads origin "refs/heads/$branch")
+          if [[ -n "$existing" ]]; then
+            git fetch --no-tags origin "refs/heads/$branch"
+            if ! git diff --quiet FETCH_HEAD -- registry; then
+              echo "The existing review branch contains different registry changes."
+              exit 1
+            fi
+          else
+            git switch -c "$branch"
+            git add -- registry
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m 'chore(data): refresh evidence checks'
+            git push origin "$branch"
+          fi
           gh pr create --base main --head "$branch" --title 'Refresh evidence checks' --body-file "$summary"
