@@ -15,7 +15,7 @@ For example, this source on `nodejs.runtime.eol-20` cites the Node.js release sc
 {
   "title": "Node.js Release Working Group schedule",
   "url": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json",
-  "accessedAt": "2026-11-26",
+  "accessedAt": "2026-12-05",
   "archiveUrl": "https://web.archive.org/web/20261031163015/https://raw.githubusercontent.com/nodejs/Release/main/schedule.json",
   "archivedAt": "2026-10-31",
   "pointer": "/v20/end"

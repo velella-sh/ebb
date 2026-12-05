@@ -70,13 +70,28 @@ export const ACKNOWLEDGED_FILE = "tools/importers/acknowledged.json";
 /** Draft rules a reviewer has accepted as different from the registry, keyed `<importer>:<rule id>`. */
 export type Acknowledged = Record<string, string>;
 
-/** A stable digest of what a draft says: every field except provenance, in registry order. */
-export function fingerprint(rule: RegistryV2Rule): string {
-  const { provenance: _provenance, ...rest } = rule;
+function hashFields(fields: object): string {
   return createHash("sha256")
-    .update(JSON.stringify(canonicalRule(rest)))
+    .update(JSON.stringify(canonicalRule(fields)))
     .digest("hex")
     .slice(0, 16);
+}
+
+/** A stable digest of the draft's claims and sources, excluding review and retrieval metadata. */
+export function fingerprint(rule: RegistryV2Rule): string {
+  const { provenance: _provenance, sources, ...rest } = rule;
+  return hashFields({
+    ...rest,
+    sources: sources.map(({ accessedAt: _accessedAt, ...source }) => source),
+  });
+}
+
+function agreesWithAcknowledgement(rule: RegistryV2Rule, acknowledged: string | undefined): boolean {
+  if (acknowledged === undefined) return false;
+  if (acknowledged === fingerprint(rule)) return true;
+  // Continue accepting the original hashes for existing acknowledgements.
+  const { provenance: _provenance, ...rest } = rule;
+  return acknowledged === hashFields(rest);
 }
 
 export async function loadAcknowledged(path = ACKNOWLEDGED_FILE): Promise<Acknowledged> {
@@ -150,7 +165,7 @@ export function diffDrafts(drafts: DraftRegistry, registry: RegistryV2, acknowle
 
   for (const draft of [...drafts.rules].sort((a, b) => a.id.localeCompare(b.id))) {
     const current = existing.get(draft.id);
-    const reviewed = acknowledged[`${drafts.importer}:${draft.id}`] === fingerprint(draft);
+    const reviewed = agreesWithAcknowledgement(draft, acknowledged[`${drafts.importer}:${draft.id}`]);
     if (!current) {
       if (reviewed) {
         diff.acknowledged.push(draft.id);

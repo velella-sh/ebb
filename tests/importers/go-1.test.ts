@@ -4,7 +4,7 @@ import { resolve } from "node:path";
 import { test } from "node:test";
 
 import type { RegistryV2 } from "../../src/registry.js";
-import { diffDrafts } from "../../tools/importers/diff.js";
+import { diffDrafts, loadAcknowledged } from "../../tools/importers/diff.js";
 import { GO_RELEASE_HISTORY_URL, goReleasePolicyImporter } from "../../tools/importers/go-1.js";
 import { execute, runImporter } from "../../tools/importers/run.js";
 
@@ -35,11 +35,18 @@ test("drafts the five newest unsupported Go release lines from the real recordin
   ]);
 });
 
-test("recorded drafts match the reviewed Go registry", async () => {
+test("recorded drafts preserve the corroborating Go release announcements", async () => {
   const registry = JSON.parse(await readFile(resolve("registry/go.json"), "utf8")) as RegistryV2;
   const drafts = await execute(goReleasePolicyImporter, { replay: recording });
-  const diff = diffDrafts(drafts, registry);
+  const diff = diffDrafts(drafts, registry, await loadAcknowledged());
   assert.deepEqual([diff.added, diff.changed, diff.removed], [[], [], []]);
+  assert.deepEqual(diff.acknowledged, [
+    "go.runtime.end-of-support-1.21",
+    "go.runtime.end-of-support-1.22",
+    "go.runtime.end-of-support-1.23",
+    "go.runtime.end-of-support-1.24",
+    "go.runtime.end-of-support-1.25",
+  ]);
 });
 
 test("a release line inside a script block is ignored, even when its closing tag has whitespace", async () => {
