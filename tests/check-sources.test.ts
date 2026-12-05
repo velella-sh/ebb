@@ -62,7 +62,7 @@ const page = (url: string, title: string | null = "Page", status = 200): SourceO
   finalUrl: url,
   title,
 });
-const lockOf = (entries: Record<string, { finalUrl: string; title: string | null }>): SourceLock => ({
+const lockOf = (entries: Record<string, Omit<SourceLock["sources"][string], "checkedAt">>): SourceLock => ({
   schemaVersion: "ebb.source-lock.v1",
   sources: Object.fromEntries(
     Object.entries(entries).map(([url, entry]) => [url, { ...entry, checkedAt: "2026-10-01" }]),
@@ -276,8 +276,9 @@ test("accepting an observation records reachable pages and keeps earlier entries
   const ok = "https://example.com/ok";
   const down = "https://example.com/down";
   const removed = "https://example.com/removed";
+  const archive = { archiveUrl: `https://web.archive.org/web/20261001130522/${ok}`, archivedAt: "2026-10-01" };
   const lock = lockOf({
-    [ok]: { finalUrl: ok, title: "Old" },
+    [ok]: { finalUrl: ok, title: "Old", ...archive },
     [down]: { finalUrl: down, title: "Kept" },
     [removed]: { finalUrl: removed, title: "No longer cited" },
   });
@@ -291,7 +292,7 @@ test("accepting an observation records reachable pages and keeps earlier entries
   );
   assert.deepEqual(next.sources, {
     [down]: lock.sources[down],
-    [ok]: { finalUrl: "https://example.com/ok-new", title: "New", checkedAt: "2026-10-15" },
+    [ok]: { finalUrl: "https://example.com/ok-new", title: "New", checkedAt: "2026-10-15", ...archive },
   });
 });
 
