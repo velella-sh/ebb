@@ -58,6 +58,8 @@ describe("MCP packed tarball stdio", () => {
       assert.equal(installedPkg.name, rootPkg.name);
       assert.ok(readFileSync(join(installedRoot, "dist", "src", "cli.js"), "utf8").length > 0);
       assert.ok(readFileSync(join(installedRoot, "dist", "src", "mcp", "index.js"), "utf8").length > 0);
+      assert.throws(() => readFileSync(join(installedRoot, "conformance", "requirements.json")), { code: "ENOENT" });
+      assert.ok(readFileSync(join(installedRoot, "conformance", "vector.schema.json"), "utf8").length > 0);
 
       const binEbb = join(appDir, "node_modules", ".bin", "ebb");
       const purl = "pkg:npm/request@2.88.2";
