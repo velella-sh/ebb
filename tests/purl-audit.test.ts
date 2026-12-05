@@ -54,7 +54,7 @@ test("keeps a registered project candidate distinct from a feature or hosted run
 
 test("uses source reviews for candidates and counts only published registered aliases as reachable", () => {
   const reviews = readRepositoryReviews(process.cwd());
-  assert.equal(reviews.length, 15);
+  assert.equal(reviews.length, 16);
   assert.equal(new Set(reviews.map(({ purl }) => purl)).size, reviews.length);
   const published = new Set(["pkg:generic/python"]);
   const report = auditGenericPurls(

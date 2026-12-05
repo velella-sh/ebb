@@ -48,7 +48,7 @@
   },
   {
     "purl": "pkg:generic/aws-aurora/postgresql",
-    "rules": 4,
+    "rules": 6,
     "reasonClass": "managed-service",
     "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
     "references": [
@@ -688,7 +688,7 @@
   },
   {
     "purl": "pkg:generic/azure-database-postgresql",
-    "rules": 1,
+    "rules": 3,
     "reasonClass": "managed-service",
     "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
     "references": [
@@ -1562,7 +1562,7 @@
   },
   {
     "purl": "pkg:generic/google-cloud-sql-postgresql",
-    "rules": 2,
+    "rules": 4,
     "reasonClass": "managed-service",
     "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
     "references": [
@@ -3758,6 +3758,17 @@
     "reason": "The inventory identifies an upstream product scope; a matching package or repository identity has not been established.",
     "references": [
       "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/mariadb",
+    "rules": 4,
+    "reasonClass": "rejected-repository-candidate",
+    "reason": "The repository is for MariaDB Server, but its tags include a mariadb- prefix the semantic-version matcher cannot compare.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json",
+      "https://github.com/MariaDB/server",
+      "https://github.com/MariaDB/server/tags"
     ]
   },
   {

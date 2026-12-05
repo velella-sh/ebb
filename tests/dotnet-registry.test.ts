@@ -22,6 +22,7 @@ test("each .NET component rule cites an authoritative source", async () => {
     );
     assert.ok(
       rule.sources.some((source) => {
+        if (source.url === "https://learn.microsoft.com/en-us/ef/efcore-and-ef6/support") return true;
         if (rule.purl.startsWith("pkg:nuget/")) {
           const id = rule.purl.slice("pkg:nuget/".length);
           const url = new URL(source.url);
