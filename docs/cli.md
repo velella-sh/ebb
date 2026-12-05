@@ -299,7 +299,7 @@ Lists lifecycle rules whose review window has expired, and rules that will expir
 
 ```bash
 # Per-registry freshness windows
-ebb stale # exit 1
+ebb stale
 
 # Fixed reference day
 ebb stale --as-of 2026-11-14
