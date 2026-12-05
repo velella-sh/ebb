@@ -1,0 +1,5087 @@
+{
+  "websiteCommit": "b31b96ff7baaf847b827e27b617647d30478bcec",
+  "selectionDate": "2026-12-05",
+  "gates": {
+    "inspected": 490,
+    "releases": {
+      "1.9": {
+        "removed": 1,
+        "covered": 0
+      },
+      "1.10": {
+        "removed": 1,
+        "covered": 0
+      },
+      "1.11": {
+        "removed": 3,
+        "covered": 0
+      },
+      "1.12": {
+        "removed": 1,
+        "covered": 0
+      },
+      "1.13": {
+        "removed": 1,
+        "covered": 0
+      },
+      "1.15": {
+        "removed": 2,
+        "covered": 0
+      },
+      "1.17": {
+        "removed": 9,
+        "covered": 0
+      },
+      "1.18": {
+        "removed": 3,
+        "covered": 0
+      },
+      "1.19": {
+        "removed": 10,
+        "covered": 0
+      },
+      "1.20": {
+        "removed": 3,
+        "covered": 0
+      },
+      "1.21": {
+        "removed": 5,
+        "covered": 0
+      },
+      "1.22": {
+        "removed": 14,
+        "covered": 0
+      },
+      "1.23": {
+        "removed": 15,
+        "covered": 0
+      },
+      "1.24": {
+        "removed": 9,
+        "covered": 0
+      },
+      "1.25": {
+        "removed": 19,
+        "covered": 0
+      },
+      "1.26": {
+        "removed": 17,
+        "covered": 0
+      },
+      "1.27": {
+        "removed": 14,
+        "covered": 0
+      },
+      "1.28": {
+        "removed": 16,
+        "covered": 0
+      },
+      "1.29": {
+        "removed": 14,
+        "covered": 0
+      },
+      "1.30": {
+        "removed": 12,
+        "covered": 0
+      },
+      "1.31": {
+        "removed": 17,
+        "covered": 0
+      },
+      "1.32": {
+        "removed": 15,
+        "covered": 0
+      },
+      "1.33": {
+        "removed": 16,
+        "covered": 0
+      },
+      "1.34": {
+        "removed": 2,
+        "covered": 0
+      },
+      "1.35": {
+        "removed": 5,
+        "covered": 0
+      },
+      "1.36": {
+        "removed": 4,
+        "covered": 0
+      },
+      "1.37": {
+        "removed": 3,
+        "covered": 0
+      }
+    },
+    "gaps": [
+      {
+        "name": "APIListChunking",
+        "release": "1.33",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "APIPriorityAndFairness",
+        "release": "1.31",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "APISelfSubjectReview",
+        "release": "1.30",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "Accelerators",
+        "release": "1.12",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "AdmissionWebhookMatchConditions",
+        "release": "1.33",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "AdvancedAuditing",
+        "release": "1.28",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "AffinityInAnnotations",
+        "release": "1.9",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "AggregatedDiscoveryEndpoint",
+        "release": "1.33",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "AllowExtTrafficLocalEndpoints",
+        "release": "1.10",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "AllowInsecureBackendProxy",
+        "release": "1.26",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "AllowServiceLBStatusOnNonLB",
+        "release": "1.35",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "AppArmor",
+        "release": "1.33",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "AppArmorFields",
+        "release": "1.33",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "AttachVolumeLimit",
+        "release": "1.22",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "BalanceAttachedNodeVolumes",
+        "release": "1.23",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "BlockVolume",
+        "release": "1.22",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "BoundServiceAccountTokenVolume",
+        "release": "1.24",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "CPUManager",
+        "release": "1.33",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "CRIContainerLogRotation",
+        "release": "1.23",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "CSIBlockVolume",
+        "release": "1.22",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "CSIDriverRegistry",
+        "release": "1.22",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "CSIInlineVolume",
+        "release": "1.27",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "CSIMigration",
+        "release": "1.27",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "CSIMigrationAWS",
+        "release": "1.27",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "CSIMigrationAWSComplete",
+        "release": "1.22",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "CSIMigrationAzureDisk",
+        "release": "1.27",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "CSIMigrationAzureDiskComplete",
+        "release": "1.22",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "CSIMigrationAzureFile",
+        "release": "1.30",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "CSIMigrationAzureFileComplete",
+        "release": "1.22",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "CSIMigrationGCE",
+        "release": "1.28",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "CSIMigrationGCEComplete",
+        "release": "1.22",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "CSIMigrationOpenStack",
+        "release": "1.26",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "CSIMigrationOpenStackComplete",
+        "release": "1.22",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "CSIMigrationPortworx",
+        "release": "1.36",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "CSIMigrationRBD",
+        "release": "1.31",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "CSIMigrationvSphere",
+        "release": "1.29",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "CSIMigrationvSphereComplete",
+        "release": "1.23",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "CSINodeExpandSecret",
+        "release": "1.31",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "CSINodeInfo",
+        "release": "1.23",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "CSIPersistentVolume",
+        "release": "1.17",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "CSIServiceAccountToken",
+        "release": "1.25",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "CSIStorageCapacity",
+        "release": "1.28",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "CSIVolumeFSGroupPolicy",
+        "release": "1.26",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "CSRDuration",
+        "release": "1.26",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "CloudDualStackNodeIPs",
+        "release": "1.32",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "ComponentSLIs",
+        "release": "1.35",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "ConfigurableFSGroupPolicy",
+        "release": "1.26",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "ConsistentHTTPGetHandlers",
+        "release": "1.31",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "ControllerManagerLeaderMigration",
+        "release": "1.27",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "CronJobControllerV2",
+        "release": "1.24",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "CronJobTimeZone",
+        "release": "1.29",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "CustomPodDNS",
+        "release": "1.17",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "CustomResourceDefaulting",
+        "release": "1.19",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "CustomResourcePublishOpenAPI",
+        "release": "1.19",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "CustomResourceSubresources",
+        "release": "1.19",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "CustomResourceValidation",
+        "release": "1.19",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "CustomResourceValidationExpressions",
+        "release": "1.31",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "CustomResourceWebhookConversion",
+        "release": "1.19",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "DRAControlPlaneController",
+        "release": "1.32",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "DaemonSetUpdateSurge",
+        "release": "1.27",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "DefaultHostNetworkHostPortsInPodTemplates",
+        "release": "1.31",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "DefaultPodTopologySpread",
+        "release": "1.26",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "DelegateFSGroupToCSIDriver",
+        "release": "1.28",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "DevicePluginCDIDevices",
+        "release": "1.34",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "DevicePlugins",
+        "release": "1.28",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "DisableAcceleratorUsageMetrics",
+        "release": "1.28",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "DisableCloudProviders",
+        "release": "1.33",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "DisableKubeletCloudCredentialProviders",
+        "release": "1.33",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "DownwardAPIHugePages",
+        "release": "1.29",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "DryRun",
+        "release": "1.28",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "DynamicAuditing",
+        "release": "1.20",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "DynamicKubeletConfig",
+        "release": "1.26",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "DynamicProvisioningScheduling",
+        "reason": "No final Kubernetes minor in the source"
+      },
+      {
+        "name": "DynamicVolumeProvisioning",
+        "release": "1.13",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "EfficientWatchResumption",
+        "release": "1.33",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "EnableAggregatedDiscoveryTimeout",
+        "release": "1.18",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "EnableEquivalenceClassCache",
+        "release": "1.24",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "EndpointSlice",
+        "release": "1.25",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "EndpointSliceNodeName",
+        "release": "1.25",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "EndpointSliceProxying",
+        "release": "1.25",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "EndpointSliceTerminatingCondition",
+        "release": "1.28",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "EphemeralContainers",
+        "release": "1.27",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "EvenPodsSpread",
+        "release": "1.22",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "ExpandCSIVolumes",
+        "release": "1.27",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "ExpandInUsePersistentVolumes",
+        "release": "1.27",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "ExpandPersistentVolumes",
+        "release": "1.27",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "ExpandedDNSConfig",
+        "release": "1.30",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "ExperimentalCriticalPodAnnotation",
+        "release": "1.17",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "ExperimentalHostUserNamespaceDefaulting",
+        "release": "1.30",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "ExternalPolicyForExternalIP",
+        "release": "1.23",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "GCERegionalPersistentDisk",
+        "release": "1.17",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "GRPCContainerProbe",
+        "release": "1.29",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "GangScheduling",
+        "release": "1.37",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "GenericEphemeralVolume",
+        "release": "1.25",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "HPAContainerMetrics",
+        "release": "1.32",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "HonorPVReclaimPolicy",
+        "release": "1.36",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "HugePageStorageMediumSize",
+        "release": "1.25",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "HugePages",
+        "release": "1.17",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "HyperVContainer",
+        "release": "1.21",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "IPTablesOwnershipCleanup",
+        "release": "1.30",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "IPv6DualStack",
+        "release": "1.25",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "IdentifyPodOS",
+        "release": "1.27",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "ImmutableEphemeralVolumes",
+        "release": "1.25",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "InTreePluginAWSUnregister",
+        "release": "1.31",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "InTreePluginAzureDiskUnregister",
+        "release": "1.31",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "InTreePluginAzureFileUnregister",
+        "release": "1.31",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "InTreePluginGCEUnregister",
+        "release": "1.31",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "InTreePluginOpenStackUnregister",
+        "release": "1.31",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "InTreePluginPortworxUnregister",
+        "release": "1.36",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "InTreePluginRBDUnregister",
+        "release": "1.31",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "InTreePluginvSphereUnregister",
+        "release": "1.31",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "IndexedJob",
+        "release": "1.26",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "IngressClassNamespacedParams",
+        "release": "1.25",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "Initializers",
+        "release": "1.15",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "JobMutableNodeSchedulingDirectives",
+        "release": "1.29",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "JobPodFailurePolicy",
+        "release": "1.33",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "JobReadyPods",
+        "release": "1.31",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "JobTrackingWithFinalizers",
+        "release": "1.29",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "KMSv2",
+        "release": "1.32",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "KMSv2KDF",
+        "release": "1.32",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "KubeProxyDrainingTerminatingNodes",
+        "release": "1.33",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "KubeletConfigFile",
+        "release": "1.11",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "KubeletCredentialProviders",
+        "release": "1.29",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "KubeletPluginsWatcher",
+        "release": "1.17",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "KubeletPodResources",
+        "release": "1.30",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "KubeletPodResourcesGetAllocatable",
+        "release": "1.30",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "LegacyNodeRoleBehavior",
+        "release": "1.23",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "LegacyServiceAccountTokenCleanUp",
+        "release": "1.32",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "LegacyServiceAccountTokenNoAutoGeneration",
+        "release": "1.29",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "LegacyServiceAccountTokenTracking",
+        "release": "1.30",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "LoadBalancerIPMode",
+        "release": "1.35",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "LocalStorageCapacityIsolation",
+        "release": "1.27",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "MinDomainsInPodTopologySpread",
+        "release": "1.32",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "MinimizeIPTablesRestore",
+        "release": "1.30",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "MixedProtocolLBService",
+        "release": "1.28",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "MountContainers",
+        "release": "1.18",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "MountPropagation",
+        "release": "1.15",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "MultiCIDRRangeAllocator",
+        "release": "1.29",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "NamespaceDefaultLabelName",
+        "release": "1.24",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "NetworkPolicyEndPort",
+        "release": "1.27",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "NetworkPolicyStatus",
+        "release": "1.28",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "NewVolumeManagerReconstruction",
+        "release": "1.32",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "NodeDisruptionExclusion",
+        "release": "1.23",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "NodeLease",
+        "release": "1.24",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "NodeOutOfServiceVolumeDetach",
+        "release": "1.32",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "NonPreemptingPriority",
+        "release": "1.26",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "OpenAPIV3",
+        "release": "1.29",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "PDBUnhealthyPodEvictionPolicy",
+        "release": "1.33",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "PVCProtection",
+        "release": "1.11",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "PersistentLocalVolumes",
+        "release": "1.17",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "PersistentVolumeLastPhaseTransitionTime",
+        "release": "1.33",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "PodAffinityNamespaceSelector",
+        "release": "1.26",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "PodDisruptionBudget",
+        "release": "1.26",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "PodDisruptionConditions",
+        "release": "1.34",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "PodHasNetworkCondition",
+        "release": "1.28",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "PodHostIPs",
+        "release": "1.32",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "PodOverhead",
+        "release": "1.26",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "PodPriority",
+        "release": "1.19",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "PodReadinessGates",
+        "release": "1.17",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "PodSecurity",
+        "release": "1.28",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "PodShareProcessNamespace",
+        "release": "1.20",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "PreferNominatedNode",
+        "release": "1.26",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "ProbeTerminationGracePeriod",
+        "release": "1.29",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "ProxyTerminatingEndpoints",
+        "release": "1.30",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "ReadOnlyAPIDataVolumes",
+        "release": "1.11",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "ReadWriteOncePod",
+        "release": "1.31",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "RelaxedDNSSearchValidation",
+        "release": "1.37",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "RemainingItemCount",
+        "release": "1.33",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "RemoveSelfLink",
+        "release": "1.30",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "RequestManagement",
+        "release": "1.18",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "ResourceLimitsPriorityFunction",
+        "release": "1.20",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "ResourceQuotaScopeSelectors",
+        "release": "1.19",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "RetroactiveDefaultStorageClass",
+        "release": "1.29",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "RootCAConfigMap",
+        "release": "1.23",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "RotateKubeletClientCertificate",
+        "release": "1.22",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "RunAsGroup",
+        "release": "1.23",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "RuntimeClass",
+        "release": "1.25",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "SCTPSupport",
+        "release": "1.23",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "ScheduleDaemonSetPods",
+        "release": "1.19",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "SeccompDefault",
+        "release": "1.29",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "SecurityContextDeny",
+        "release": "1.30",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "SelectorIndex",
+        "release": "1.26",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "ServerSideApply",
+        "release": "1.32",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "ServerSideFieldValidation",
+        "release": "1.32",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "ServiceAccountIssuerDiscovery",
+        "release": "1.24",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "ServiceAppProtocol",
+        "release": "1.23",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "ServiceIPStaticSubrange",
+        "release": "1.28",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "ServiceInternalTrafficPolicy",
+        "release": "1.28",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "ServiceLBNodePortControl",
+        "release": "1.26",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "ServiceLoadBalancerClass",
+        "release": "1.26",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "ServiceLoadBalancerFinalizer",
+        "release": "1.21",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "ServiceNodeExclusion",
+        "release": "1.23",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "ServiceNodePortStaticSubrange",
+        "release": "1.31",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "ServiceTopology",
+        "release": "1.23",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "SetHostnameAsFQDN",
+        "release": "1.25",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "SizeMemoryBackedVolumes",
+        "release": "1.35",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "SkipReadOnlyValidationGCE",
+        "release": "1.31",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "StableLoadBalancerNodeSet",
+        "release": "1.32",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "StartupProbe",
+        "release": "1.24",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "StatefulSetMinReadySeconds",
+        "release": "1.27",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "StorageObjectInUseProtection",
+        "release": "1.25",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "StreamingProxyRedirects",
+        "release": "1.25",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "SupportIPVSProxyMode",
+        "release": "1.21",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "SupportNodePidsLimit",
+        "release": "1.24",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "SupportPodPidsLimit",
+        "release": "1.24",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "SuspendJob",
+        "release": "1.26",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "Sysctls",
+        "release": "1.23",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "TTLAfterFinished",
+        "release": "1.25",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "TaintBasedEvictions",
+        "release": "1.21",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "TaintNodesByCondition",
+        "release": "1.19",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "TokenRequest",
+        "release": "1.22",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "TokenRequestProjection",
+        "release": "1.22",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "TopologyAwareHints",
+        "release": "1.36",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "TopologyManager",
+        "release": "1.29",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "UserNamespacesPodSecurityStandards",
+        "release": "1.35",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "UserNamespacesStatelessPodsSupport",
+        "release": "1.28",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "ValidateProxyRedirects",
+        "release": "1.25",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "ValidatingAdmissionPolicy",
+        "release": "1.32",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "VolumeCapacityPriority",
+        "release": "1.33",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "VolumePVCDataSource",
+        "release": "1.22",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "VolumeScheduling",
+        "release": "1.17",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "VolumeSnapshotDataSource",
+        "release": "1.23",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "VolumeSubpath",
+        "release": "1.25",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "VolumeSubpathEnvExpansion",
+        "release": "1.25",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "WarningHeaders",
+        "release": "1.25",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "WatchBookmark",
+        "release": "1.33",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "WindowsEndpointSliceProxying",
+        "release": "1.25",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "WindowsGMSA",
+        "release": "1.19",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "WindowsHostProcessContainers",
+        "release": "1.28",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "WindowsRunAsUserName",
+        "release": "1.21",
+        "reason": "Removed before Kubernetes 1.25"
+      },
+      {
+        "name": "WorkloadAwarePreemption",
+        "release": "1.37",
+        "reason": "No registry rule covers the verified removal date and range"
+      },
+      {
+        "name": "ZeroLimitedNominalConcurrencyShares",
+        "release": "1.32",
+        "reason": "No registry rule covers the verified removal date and range"
+      }
+    ]
+  },
+  "helm": {
+    "selected": 1000,
+    "observed": 62,
+    "chartWideDeprecated": 11,
+    "olderOnly": 1,
+    "covered": 0,
+    "gaps": [
+      {
+        "chart": "cert-manager/cert-manager",
+        "reason": "No unambiguous newest chart entry with a creation timestamp"
+      },
+      {
+        "chart": "argo/argo-workflows",
+        "reason": "No unambiguous newest chart entry with a creation timestamp"
+      },
+      {
+        "chart": "argo/argocd-notifications",
+        "reason": "No registry rule covers the publisher's flagged chart versions"
+      },
+      {
+        "chart": "argo/argo",
+        "reason": "No registry rule covers the publisher's flagged chart versions"
+      },
+      {
+        "chart": "argo/argocd-applicationset",
+        "reason": "No registry rule covers the publisher's flagged chart versions"
+      },
+      {
+        "chart": "grafana/grafana",
+        "reason": "No registry rule covers the publisher's flagged chart versions"
+      },
+      {
+        "chart": "grafana/loki-stack",
+        "reason": "No registry rule covers the publisher's flagged chart versions"
+      },
+      {
+        "chart": "grafana/promtail",
+        "reason": "No registry rule covers the publisher's flagged chart versions"
+      },
+      {
+        "chart": "grafana/tempo",
+        "reason": "No registry rule covers the publisher's flagged chart versions"
+      },
+      {
+        "chart": "grafana/k8s-monitoring",
+        "reason": "No registry rule covers the publisher's flagged chart versions"
+      },
+      {
+        "chart": "grafana/tempo-distributed",
+        "reason": "No registry rule covers the publisher's flagged chart versions"
+      },
+      {
+        "chart": "grafana/loki-distributed",
+        "reason": "No registry rule covers the publisher's flagged chart versions"
+      },
+      {
+        "chart": "grafana/lgtm-distributed",
+        "reason": "No registry rule covers the publisher's flagged chart versions"
+      },
+      {
+        "chart": "grafana/grafana-agent-operator",
+        "reason": "No registry rule covers the publisher's flagged chart versions"
+      },
+      {
+        "chart": "bitnami/redis",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/postgresql",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/keycloak",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/rabbitmq",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/kafka",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/external-dns",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/mysql",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/mongodb",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/minio",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/nginx",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/thanos",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/wordpress",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/mariadb",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/elasticsearch",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/metrics-server",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/redis-cluster",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/postgresql-ha",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/metallb",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/spark",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/grafana",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/rabbitmq-cluster-operator",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/etcd",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/kubeapps",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/nginx-ingress-controller",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/kube-prometheus",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/odoo",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/zookeeper",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/fluentd",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/harbor",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/influxdb",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/kubernetes-event-exporter",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/clickhouse",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/ghost",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/airflow",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/mariadb-galera",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/phpmyadmin",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/cert-manager",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/cassandra",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/discourse",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/common",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/memcached",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/valkey",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/jenkins",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/mongodb-sharded",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/contour",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/kibana",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/argo-cd",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/kube-state-metrics",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/jupyterhub",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/tomcat",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/consul",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/grafana-loki",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/grafana-operator",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/moodle",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/redmine",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/sealed-secrets",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/drupal",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/logstash",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/matomo",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/pytorch",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/sonarqube",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/apache",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/oauth2-proxy",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/prometheus",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/schema-registry",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/spring-cloud-dataflow",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/dokuwiki",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/fluent-bit",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/owncloud",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/kong",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/mediawiki",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/nats",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/node-exporter",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/supabase",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/vault",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/flink",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/grafana-mimir",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/mastodon",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/mlflow",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/solr",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/apisix",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/gitea",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/grafana-tempo",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/joomla",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/keydb",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/prestashop",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/valkey-cluster",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/argo-workflows",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/aspnet-core",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/haproxy",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/magento",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/opensearch",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/parse",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/flux",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/milvus",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/mxnet",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami/wildfly",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "traefik/traefik",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "k8s-dashboard/kubernetes-dashboard",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "metrics-server/metrics-server",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "hashicorp/vault",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "hashicorp/consul",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "hashicorp/terraform",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "hashicorp/vault-secrets-operator",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "hashicorp/waypoint",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "gitlab/gitlab",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "gitlab/gitlab-runner",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "gitlab/gitlab-agent",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "gitlab/gitlab-operator",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "harbor/harbor",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "jenkinsci/jenkins",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "external-secrets-operator/external-secrets",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "external-dns/external-dns",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "longhorn/longhorn",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "aws/aws-load-balancer-controller",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "aws/aws-node-termination-handler",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "aws/aws-for-fluent-bit",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "aws/aws-vpc-cni",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "aws/csi-secrets-store-provider-aws",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "aws/aws-cloudwatch-metrics",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "aws/cni-metrics-helper",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "cilium/cilium",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "cilium/tetragon",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "apache-airflow/airflow",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "vmware-tanzu/velero",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "nextcloud/nextcloud",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "cluster-autoscaler/cluster-autoscaler",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "cluster-autoscaler/vertical-pod-autoscaler",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "metallb/metallb",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "kyverno/kyverno",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "kyverno/kyverno-policies",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "istio-official/istiod",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "istio-official/base",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "istio-official/gateway",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "istio-official/cni",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "istio-official/ztunnel",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "istio-official/ambient",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "cloudnative-pg/cloudnative-pg",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "cloudnative-pg/cluster",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "cloudnative-pg/plugin-barman-cloud",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "rancher-stable/rancher",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "sonarqube/sonarqube",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "sonarqube/sonarqube-lts",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "gitea/gitea",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "fluent/fluent-bit",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "fluent/fluentd",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "fluent/fluent-operator",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "datadog/datadog",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "datadog/datadog-operator",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "oauth2-proxy/oauth2-proxy",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "runix/pgadmin4",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "goauthentik/authentik",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bitnami-labs/sealed-secrets",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "nginx/nginx-ingress",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "nginx/nginx-service-mesh",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "kedacore/keda",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "nfs-subdir-external-provisioner/nfs-subdir-external-provisioner",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "artifact-hub/artifact-hub",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "community-charts/n8n",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "community-charts/mlflow",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "community-charts/cloudflared",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "community-charts/outline",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "community-charts/actualbudget",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "community-charts/pypiserver",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "community-charts/drone",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "community-charts/kserve",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "mojo2600/pihole",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "stakater/reloader",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "argo-cd-oci/argo-cd",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "descheduler/descheduler",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "jaegertracing/jaeger",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "jaegertracing/jaeger-operator",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "jupyterhub/jupyterhub",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "headlamp/headlamp",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "pmint93/metabase",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "nats/nats",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "open-8gears/n8n",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "sonatype/nexus-repository-manager",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "sonatype/nxrm-ha",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "sonatype/nexus-iq-server",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "dex/dex",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "renovate/renovate",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "uptime-kuma/uptime-kuma",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "kubeview/kubeview",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "airflow-helm/airflow",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "ollama-helm/ollama",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "falcosecurity/falco",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "falcosecurity/falcosidekick",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "falcosecurity/falco-exporter",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "kong/kong",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "kong/ingress",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "opentelemetry-helm/opentelemetry-collector",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "opentelemetry-helm/opentelemetry-operator",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "opentelemetry-helm/opentelemetry-kube-stack",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "kvaps/nfs-server-provisioner",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "superset/superset",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "chartmuseum/chartmuseum",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "grafana-community/grafana",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "grafana-community/loki",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "grafana-community/tempo",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "grafana-community/tempo-distributed",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "forgejo-helm/forgejo",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "minio/minio",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "rook/rook-ceph",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "rook/rook-ceph-cluster",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "dandydev-charts/redis-ha",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "crossplane/crossplane",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "twuni/docker-registry",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "codecentric/keycloak",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "codecentric/keycloakx",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "codecentric/mailhog",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "trivy-operator/trivy-operator",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "trivy-operator/trivy",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "victoriametrics/victoria-metrics-k8s-stack",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "victoriametrics/victoria-metrics-cluster",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "victoriametrics/victoria-metrics-operator",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "victoriametrics/victoria-logs-single",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "victoriametrics/victoria-metrics-single",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "victoriametrics/victoria-metrics-agent",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "victoriametrics/victoria-metrics-alert",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "victoriametrics/victoria-logs-collector",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "minecraft-server-charts/minecraft",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "minecraft-server-charts/minecraft-bedrock",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "minecraft-server-charts/minecraft-proxy",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "opensearch-project-helm-charts/opensearch",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "opensearch-project-helm-charts/opensearch-dashboards",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "kured/kured",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "kafka-ui/kafka-ui",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "openebs/openebs",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "helm-hass/home-assistant",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "linkerd2/linkerd2",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "linkerd2/linkerd-viz",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "linkerd2/linkerd-control-plane",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "linkerd2/linkerd-crds",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "linkerd2/linkerd-jaeger",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "linkerd2/linkerd2-cni",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "linkerd2/linkerd-multicluster",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "backstage/backstage",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "cloudpirates-redis/redis",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "open-webui/open-webui",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "projectcalico/tigera-operator",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "fairwinds-stable/goldilocks",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "fairwinds-stable/vpa",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "fairwinds-stable/polaris",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "fairwinds-stable/rbac-manager",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "fairwinds-stable/gemini",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "fairwinds-stable/helm-release-pruner",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "actions-runner-controller/actions-runner-controller",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "airbyte/airbyte",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "immich/immich",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "strimzi-kafka-operator/strimzi-kafka-operator",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "atlassian-data-center/jira",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "atlassian-data-center/confluence",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "atlassian-data-center/bitbucket",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "atlassian-data-center/crowd",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "atlassian-data-center/bamboo",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "coredns/coredns",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "vector/vector",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "apisix/apisix",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "apisix/apisix-ingress-controller",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "apisix/apisix-dashboard",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "qdrant/qdrant",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "enix/x509-certificate-exporter",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "enix/kube-image-keeper",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "enix/san-iscsi-csi",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "enix/eck-exporter",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "enix/cnpg-cluster",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "enix/kube-router",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "trino/trino",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "dagster/dagster",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "ananace-charts/matrix-synapse",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "ananace-charts/lemmy",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "ananace-charts/element-web",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "ananace-charts/peertube",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "ananace-charts/netbox",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "stevehipwell/nexus3",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "stevehipwell/plantuml",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "stevehipwell/istio-operator",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "stevehipwell/jira-software",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "stevehipwell/thanos",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "stevehipwell/confluence-server",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "stevehipwell/fluentd-aggregator",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "stevehipwell/sonarqube",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "aws-karpenter/karpenter",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "cloudpirates-keycloak/keycloak",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "zabbix-community/zabbix",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "jfrog/artifactory",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "jfrog/artifactory-oss",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "jfrog/artifactory-jcr",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "jfrog/artifactory-ha",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "jfrog/xray",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "jfrog/jfrog-platform",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "kong-z/graylog",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "netdata/netdata",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "onepassword-connect/connect",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "opencost/opencost",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "policy-reporter/policy-reporter",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "zitadel/zitadel",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "deliveryhero/node-problem-detector",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "deliveryhero/locust",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "deliveryhero/node-local-dns",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "deliveryhero/cluster-overprovisioner",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "deliveryhero/kube-downscaler",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "deliveryhero/aws-ebs-csi-driver",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "deliveryhero/metabase",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "deliveryhero/k8s-resources",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "valkey/valkey",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "fluxcd-community/flux2",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "fluxcd-community/flux2-sync",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "minio-official/minio",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "openfaas/openfaas",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "smallstep/step-certificates",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "smallstep/autocert",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "smallstep/step-issuer",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "open-metadata/openmetadata",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "docker-postfix/mail",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "strimzi/strimzi-kafka-operator",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "gissilabs/vaultwarden",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "drone/drone",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "drone/drone-runner-kube",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "netbox/netbox",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "sagikazarmark/sftpgo",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "sagikazarmark/dex-k8s-authenticator",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "enapter/keydb",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "rocketchat-server/rocketchat",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "cloudpirates-postgres/postgres",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "redpanda-data/redpanda",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "redpanda-data/console",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "redpanda-data/operator",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "zammad/zammad",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "gatekeeper/gatekeeper",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "helm-openldap/openldap-stack-ha",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "helm-openldap/openldap",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "piraeus-charts/snapshot-controller",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "piraeus-charts/snapshot-validation-webhook",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "oteemo-charts/sonarqube",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "crowdsec/crowdsec",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "tyk-helm/tyk-pro",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "tyk-helm/tyk-headless",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "tyk-helm/tyk-hybrid",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "mariadb-operator/mariadb-operator",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "mariadb-operator/mariadb-operator-crds",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "podinfo/podinfo",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "camunda/camunda-platform",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "semaphoreui/semaphore",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "apache-solr/solr-operator",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "apache-solr/solr",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "kasten/k10",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "mailu/mailu",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "influxdata/influxdb2",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "influxdata/telegraf",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "influxdata/influxdb",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "ceph-csi/ceph-csi-cephfs",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "ceph-csi/ceph-csi-rbd",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "coder-v2/coder",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "chaos-mesh/chaos-mesh",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "wiremind/clamav",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "wiremind/karma",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "wiremind/cerebro",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "wiremind/elasticsearch-cluster",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "wiremind/istio-operator",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "wiremind/clair",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "wiremind/druid",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "csi-driver-nfs/csi-driver-nfs",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "datahub/datahub",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "cloudpirates-rabbitmq/rabbitmq",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "emberstack/reflector",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "loft/vcluster",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "portainer/portainer",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bootc/netbox",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "opsmx/spinnaker",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "atlantis/atlantis",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "kubecost/cost-analyzer",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "milvus/milvus",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "dependencytrack/dependency-track",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "meshery/meshery",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "meshery/meshery-operator",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "flagger/flagger",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "allegroai/clearml",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "codefresh-gitops-runtime/gitops-runtime",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "penpot/penpot",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "weblate/weblate",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "cockroachdb/cockroachdb",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "containeroo/local-path-provisioner",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "containeroo/cloudflare-operator",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "jouve/mailpit",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "seaweedfs/seaweedfs",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "signoz/signoz",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "signoz/k8s-infra",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "openfga/openfga",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "hirosystems/bitcoin-core",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "hirosystems/stacks-blockchain",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "hirosystems/stacks-blockchain-api",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "cowboysysop/flowise",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "cowboysysop/mongo-express",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "cowboysysop/vertical-pod-autoscaler",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "cowboysysop/kroki",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "cowboysysop/kubeview",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "cowboysysop/lighthouse-ci",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "cowboysysop/whoami",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "node-red/node-red",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "mongodb-helm-charts/community-operator",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "keel/keel",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "groundhog2k/postgres",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "groundhog2k/rabbitmq",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "groundhog2k/redis",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "groundhog2k/wordpress",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "groundhog2k/graylog",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "groundhog2k/nextcloud",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "groundhog2k/valkey",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "fission-charts/fission-all",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "nginx-gateway-fabric/nginx-gateway-fabric",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "dragonfly/dragonfly",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "forgejo-runner/forgejo-runner",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "ygqygq2/nacos",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "ygqygq2/zipkin",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "emqx-operator/emqx",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "emqx-operator/emqx-operator",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "rancher-latest/rancher",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "kubeshark-helm-charts/kubeshark",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "rustfs/rustfs",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "stackgres-charts/stackgres-operator",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "douban/dify",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "cloudpirates-mariadb/mariadb",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "mattermost/mattermost-team-edition",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "mattermost/mattermost-operator",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "openbao/openbao",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "adwerx/awx",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "cetic/nifi",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "cetic/postgresql",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "cetic/zabbix",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "cetic/swaggerui",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "cetic/adminer",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "secret-store-csi-driver/secrets-store-csi-driver",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "vaultwarden/vaultwarden",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "kestra/kestra",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "langfuse-k8s/langfuse",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "thanos-community/thanos",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "nicholaswilde/code-server",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "nicholaswilde/diun",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "nicholaswilde/hedgedoc",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "nicholaswilde/etherpad",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "jitsi-meet/jitsi-meet",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "cloudpirates-mongodb/mongodb",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "opensearch-operator/opensearch-operator",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "gabe565/vaultwarden",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "gabe565/headscale",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "gabe565/paperless-ngx",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "gabe565/homer",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "gabe565/miniflux",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "gabe565/bookstack",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "percona/pxc-operator",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "percona/pxc-db",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "percona/pmm",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "eugen/rundeck",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "meilisearch-kubernetes/meilisearch",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "sumologic/sumologic",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "infracloudio/botkube",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "democratic-csi/democratic-csi",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "eclipse-che/eclipse-che",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "cloudpirates-minio/minio",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "cloudpirates-valkey/valkey",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "akhq/akhq",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "beryju-org/guacamole",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "wso2/mysql",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "mysql-operator/mysql-operator",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "mysql-operator/mysql-innodbcluster",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "minio-operator/operator",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "minio-operator/tenant",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "apache/pulsar",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "teleport-agent-kube/teleport-cluster",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "teleport-agent-kube/teleport-kube-agent",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "unleash/unleash",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "verdaccio/verdaccio",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "okteto/okteto",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "openproject-helm-charts/openproject",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "yourls/yourls",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "dify-helm/dify",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "appscode/kubed",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "appscode/config-syncer",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "datawire/ambassador",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "datawire/telepresence",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "datawire/emissary-ingress",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "datawire/edge-stack",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "couchdb/couchdb",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "ory/hydra",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "ory/kratos",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "ory/keto",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "ory/oathkeeper",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "kiali/kiali-server",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "newrelic/nri-bundle",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "prometheus-msteams/prometheus-msteams",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "proxmox-csi/proxmox-csi-plugin",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "fairwinds-incubator/timescaledb-single",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "kubevela/vela-core",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "vllm-production-stack/vllm-stack",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "gocd/gocd",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "homarr-labs/homarr",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "k8sgpt/k8sgpt-operator",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "k8tz/k8tz",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "node-feature-discovery/node-feature-discovery",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "sftpgo/sftpgo",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "backube-helm-charts/volsync",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "backube-helm-charts/scribe",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "concourse/concourse",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "dynatrace/dynatrace-operator",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "verwilst/rocketchat",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "wazuh-helm-morgoved/wazuh",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "armory/armory-spinnaker-operator",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "gadsme/cube",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "gadsme/cubestore",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "dapr/dapr",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "erpnext/erpnext",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "kokuwa/fluentd-elasticsearch",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "apache-hadoop-helm/hadoop",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "cloudposse/istio",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "cloudposse/superset",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "cloudposse/openvpn",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "temporalio/temporal",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "zot/zot",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "gadget/gadget",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "hpe-storage/hpe-csi-driver",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "kwatch/kwatch",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "ngrok/ngrok-operator",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "open-feature-operator/open-feature-operator",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "netapp-trident/trident-operator",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "weaviate/weaviate",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "nicklasfrahm-argocd/argocd",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "chatwoot/chatwoot",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "kubitodev/cloudflared",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "kubitodev/outline",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "kubitodev/servarr",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "kubitodev/kubernetes-cloudflare-ddns",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "kubitodev/searxng",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "csi-driver-smb/csi-driver-smb",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "geek-cookbook/home-assistant",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "geek-cookbook/mosquitto",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "k8gb/k8gb",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "k8up/k8up",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "aws-karpenter-crd/karpenter-crd",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "neo4j-helm-charts/neo4j",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "anza-labs/pocket-id",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "flux-operator/flux-operator",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "rimusz/gcloud-sqlproxy",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "rimusz/hostpath-provisioner",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "gitlab-jh/gitlab",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "imgproxy/imgproxy",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "kargo/kargo",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "redash/redash",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "halkeye/synapse",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "halkeye/element-web",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "halkeye/element-im",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "halkeye/freshrss",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "connector/connector",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "kube-starrocks/kube-starrocks",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "kube-starrocks/starrocks",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "oneuptime/oneuptime",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "rasa/rasa",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "telepresence-oss/telepresence-oss",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "cert-manager-webhook-ovh/cert-manager-webhook-ovh",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "evryfs-oss/dependency-track",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "factorio-server-charts/factorio-server-charts",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "falcon-helm/falcon-sensor",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "maikumori/gotenberg",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "volker-raschek/homeassistant",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "utkuozdemir/jellyfin",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "utkuozdemir/transmission-openvpn",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "utkuozdemir/plex",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "utkuozdemir/dontstarvetogether",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "utkuozdemir/filebrowser",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "ebrianne/local-path-provisioner",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "ebrianne/cert-manager-webhook-duckdns",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "jaconi/netbird",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "jaconi/coturn",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "openclaw-helm/openclaw",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "stenic/openvpn-as",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "mogenius/renovate-operator",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "stalwart-mail/stalwart-mail",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "yugabyte/yugabyte",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "aws-ebs-csi-driver/aws-ebs-csi-driver",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "dask/dask",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "dgraph/dgraph",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "dgraph/dgraph-lambda",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "litellm/litellm-helm",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "localstack/localstack",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "banzaicloud-stable/logging-operator",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "banzaicloud-stable/cadence",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "banzaicloud-stable/nodejs",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "banzaicloud-stable/thanos",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "postgres-operator/postgres-operator",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "choerodon/skywalking",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "choerodon/kube-prometheus",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "choerodon/nfs-subdir-external-provisioner",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "vikunja/vikunja",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "amd-gpu-helm/amd-gpu",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "authelia/authelia",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "flagsmith/flagsmith",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "glasskube/glasskube-operator",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "makeplane/plane-ce",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "cloudhippie/ansible-semaphore",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "cloudhippie/yopass",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "camel-k/camel-k",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "komodor/helm-dashboard",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "linkerd2-edge/linkerd-viz",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "linkerd2-edge/linkerd-control-plane",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "linkerd2-edge/linkerd-crds",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "mssql/mssql",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "netatlas/netatlas",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "oobeya/oobeya",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "opa-kube-mgmt/opa-kube-mgmt",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "prefect/prefect-server",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "prefect/prefect-worker",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "main/raw",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "main/manifests",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "oxyno-zeta/s3-proxy",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "spiffe/spire",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "wireguard/wireguard",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "docker-mailserver/docker-mailserver",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "mvisonneau/gitlab-ci-pipelines-exporter",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "mvisonneau/tailscale-relay",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "gpu-operator/gpu-operator",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "kube-prometheus-stack-oci/kube-prometheus-stack",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "kubescape/kubescape-operator",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "kube-vip/kube-vip",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "milvus-helm/milvus",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "outline/outline",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "privatebin/privatebin",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "ot-container-kit/redis-operator",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "rocketmq/rocketmq",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "t3n/snipeit",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "t3n/mosquitto",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "graviteeio/apim3",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "codefresh-onprem/codefresh",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "dash0-operator/dash0-operator",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "element-server-suite-community/matrix-stack",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "piped-kubernetes/piped",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "stackstorm/stackstorm-ha",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "rm3l/adguard-home",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "apicurio-registry-helm/apicurio-registry",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "avisto/cloudbeaver",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "avisto/wazuh-agent",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "collabora-online/collabora-online",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "couchbase/couchbase-operator",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "cloudpirates-etcd/etcd",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "sinextra/github-actions-runner",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "hlib/hlib",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "kubelauncher/kafka",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "kubelauncher/memcached",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "kubelauncher/mysql",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "kubelauncher/postgresql",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "kubelauncher/cassandra",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "kubelauncher/etcd",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "kubelauncher/keycloak",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "kubelauncher/kubectl",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "kubelauncher/mariadb",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "kubelauncher/mongodb",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "kubelauncher/openldap",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "kubelauncher/rabbitmq",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "kubelauncher/redis",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "kubelauncher/zookeeper",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "jkroepke/keycloak-config-cli",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "external-secrets/kubernetes-external-secrets",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "lakefs/lakefs",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "memgraph/memgraph",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "cloudpirates-nginx/nginx",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "openclaw/openclaw",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "cloudpirates-rabbitmq-cluster-operator/rabbitmq-cluster-operator",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "pree-helm-charts/radarr",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "pree-helm-charts/sonarr",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "pree-helm-charts/prowlarr",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "spegel/spegel",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "tokens-studio/supabase",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "otwld/velero-ui",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "wekan/wekan",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "cloudpirates-zookeeper/zookeeper",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "altinity-clickhouse-operator/altinity-clickhouse-operator",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bytebase/bytebase",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "contour/contour",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "glitchtip/glitchtip",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "kubernetes-replicator/kubernetes-replicator",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "naps/mosquitto",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "multi-juicer/multi-juicer",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "nativelink/nativelink",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "prefapp-helm/prefapp-helm",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "kiwigrid/prometheus-thanos",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "questdb/questdb",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "sentry/sentry",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "woodpecker-ci/woodpecker",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "carlosjgp/zipkin",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "codefresh-runner/cf-runtime",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "hivemq/hivemq-operator",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "apache-polaris/polaris",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "zilla/zilla",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "cloudflare/cloudflare-ddns",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "neuvectorcharts/core",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "csi-secrets-store-provider-azure/csi-secrets-store-provider-azure",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "joxit/docker-registry-ui",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "doris/doris",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "doris/doris-operator",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "druid-helm/druid",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "excalidraw/excalidraw",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "gopaddle-lite/gopaddle",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "companyinfo/helmet",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "m0nsterrr-homepage/homepage",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "rock8s/integration-operator",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "jaeger-all-in-one/jaeger-all-in-one",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "kubeblocks/kubeblocks",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "haproxytech/kubernetes-ingress",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "kuma/kuma",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "one-acre-fund/mautic",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "ntfy/ntfy",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "touk/nussknacker",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "octopus/octopus",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "arldka/prometheus-operator",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "artur9010/renterd",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "cloudpirates-rustfs/rustfs",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "sealed-secrets/sealed-secrets",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "sorry-cypress/sorry-cypress",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "stirling-pdf/stirling-pdf-chart",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "cloudpirates-timescaledb/timescaledb",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "fold/bitcoind",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "budibase/budibase",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "blakeblackshear/frigate",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "twin/gatus",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "dsri-helm-charts/jupyterlab",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "dsri-helm-charts/webapp",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "n8n/n8n",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "neo4j-helm/neo4j",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "moikot/nfs-client-provisioner",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "beeinventor/nsq",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "cloud-provider-openstack/openstack-cinder-csi",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "cloud-provider-openstack/openstack-cloud-controller-manager",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "fmjstudios/paperless-ngx",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "purelb/purelb",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "quickwit/quickwit",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "apowerb/apowerb-chart",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "appsemble/appsemble",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "connaisseur/connaisseur",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "ilum/ilum",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "korifi/korifi",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "kube-green-official/kube-green",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "kubewarden/kubewarden-controller",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "memphis/memphis",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "microcks/microcks",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "monica/monica",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "n8n-io/n8n",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "nautobot/nautobot",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "ortelius/ortelius",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "skyhook/radar",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "relution/relution",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "tailing-sidecar-operator/tailing-sidecar-operator",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "tbmq-helm-chart/tbmq-cluster",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "snowplow-devops/aws-load-balancer-controller-crds",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "alekc/caddy",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "alekc/phpmyadmin",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "alekc/home-assistant",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "alekc/sonarr",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "obeone/cyberchef",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "obeone/nfs-server",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "obeone/technitium-dnsserver",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "dependabot-gitlab/dependabot-gitlab",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "massdriver/elixir-phoenix",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "massdriver/ruby-on-rails",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "helmforge/envoy-gateway",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "helmforge/keycloak",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "helmforge/n8n",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "helmforge/pihole",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "helmforge/docmost",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "helmforge/wordpress",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "gogatekeeper/gatekeeper",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "dmunozv04/guacamole",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "adfinis/hedgedoc",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "adfinis/argoconfig",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "helm-charts-oci-proxy/helm-charts-oci-proxy",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "cf-common/helm-common",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "sstarcher/helm-exporter",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "oben01/homarr",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "beluga-cloud/jellyfin",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "lakekeeper/lakekeeper",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "f3k-tech/libretranslate",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "codechem/mastodon",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "codechem/penpot",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "microfunctions/microfunctions",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "linogics/n8n",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "paperless-ngx/paperless-ngx",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "ntppool/smtp",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "ntppool/geoip",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "preferred-ai/solr",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "sops-operator/sops-operator",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "platform9-community/spring-petclinic-cloud",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "stolon/stolon",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "sysdiglabs/sysdig-deploy",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "lemontech/temporal",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "kube-ops/traefik",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "kube-ops/grafana",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "christianhuth/umami",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "christianhuth/freshrss",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "waldo-vision/umami",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "valkey-redis/valkey",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "slybase-wordpress/wordpress",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "andrenarchy/zigbee2mqtt",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "andrenarchy/home-assistant",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "logdna/agent",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bifrost/bifrost",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "camunda-community-hub/camunda-bpm-platform",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "cloudbees/cloudbees-core",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "deploy-code-server/code-server",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "codimd/codimd",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "devtron/devtron-operator",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "ealenn/echo-server",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "envoy-gateway/gateway-helm",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "gaffer/hdfs",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "higress/higress",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "kafka/kafka",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "litmuschaos/litmus",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "loki/loki",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "kubegemsapp/nacos",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "kubegemsapp/skywalking",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "netrisai/netris-controller",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "nfs-ganesha-server-and-external-provisioner/nfs-server-provisioner",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "nuclio/nuclio",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "puppetserver/puppetserver",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "rlex/pyrra",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "retool/retool",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "selenium3/selenium3",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "microsoft/spark",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "openmined/syft",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "k8s-home-lab-repo/syncthing",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "tailscale/tailscale-operator",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "ververica/ververica-platform",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "zigbee2mqtt/zigbee2mqtt",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "astarte/astarte-operator",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "azure-api-management/azure-api-management-gateway",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "beaverdeck/beaverdeck",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "projectcapsule/capsule",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "coder/coder",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "epinio/epinio",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "gluu/gluu",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "graylog2/graylog",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "iomete/iomete-data-plane-enterprise",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "janssen-auth-server/janssen",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "lifecycle-toolkit/keptn",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "kubelet-csr-approver/kubelet-csr-approver",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "libredb-studio/libredb-studio",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "lightrun-helm-chart/lightrun-helm-chart",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "mercure/mercure",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "kuoss/myip",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "kuoss/venti-stack",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "fosrl/newt",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "opencost-oci/opencost",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "redis-enterprise-operator-official/redis-enterprise-operator",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "solarwinds/swo-k8s-collector",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "strangebee-helm/thehive",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "rhdh-chart/backstage",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "ckotzbauer/cadvisor",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "cerbos/cerbos",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "clutersecret/cluster-secret",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "convoy/convoy",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "zekker6/docuseal",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bigdata-charts/dolphinscheduler",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bigdata-charts/hadoop",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "isotoma/efs-provisioner",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "mkhpalm/etcd",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "ethereum-helm-charts/geth",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "gotify/gotify",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "hasura-extra/hasura",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "stackable-hbase-operator/hbase-operator",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "djjudas21/heimdall",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "instana/instana-agent",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "instana/instana-autotrace-webhook",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "intel/intel-device-plugins-gpu",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "invoiceninja/invoiceninja",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "loeken-at-home/jellyfin",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "mox/jira-software",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "kerbernetes/kerbernetes",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "kor/kor",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "getindata/kubeflow-pipelines",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "kube-logging/logging-operator",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "cloudeteer-helm-charts/m365-exporter",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "cloudpirates-memcached/memcached",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "k8sonlab/mosquitto",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "nginx-ingress-chart/nginx-ingress",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "olm/olm",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "speedtest/openspeedtest",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "suda/personal-ovpn",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "icoretech/pgbouncer",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "py-kube-downscaler/py-kube-downscaler",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "qualys-helm-chart/qcs-sensor",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "redisinsight-gui/redisinsight",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "heywood8-helm-charts/redisinsight",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "redisinsight-secure/redisinsight-secure",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "kir4h/registry-creds",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "sigstore/rekor",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "ectobit/rspamd",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "rstudio/rstudio-connect",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "bakito/sealed-secrets-web",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "sops-secrets-operator/sops-secrets-operator",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "olehrgf/spring-boot-microservice",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "truenas-csp/truenas-csp",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "vault-operator/vault-operator",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "sitewhere/warp10",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "wazuh-helm/wazuh",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "azure-workload-identity/workload-identity-webhook",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "aekondratiev/zabbix-server",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "gomods/athens-proxy",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "aws-web-service/aws-web-service",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "novum-rgi-charts/awx",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "awx-operator-helm/awx-operator",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "cortex/cortex",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "stable-crossplane/crossplane",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "k8s-csi-s3/csi-s3",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "fonos/fonos",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "hcloud/hcloud-csi",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "aqua-helm/kube-enforcer",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "lunar/lunar-proxy",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "edu/metallb",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "missing-container-metrics/missing-container-metrics",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "mongoose/mongooseim",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "simcube/mssqlserver-2022",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "nessie/nessie",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "cnieg/passbolt",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "passbolt/passbolt",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "colearendt/postgrest",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "reposilite/reposilite",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "blackfire/selenium",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "selenium-grid/selenium-grid",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "servarr/servarr",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "snyk/snyk-monitor",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "nimbolus/system-upgrade-controller",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "uffizzi-controller/uffizzi-controller",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "duyet/uptime-kuma",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "vsphere-tmm/vsphere-csi",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "cloudnativeapp/weave-scope",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "abcdesktop/abcdesktop",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "axelix/axelix",
+        "reason": "Publisher index URL awaits verification"
+      },
+      {
+        "chart": "evolves/backup",
+        "reason": "Publisher index URL awaits verification"
+      }
+    ]
+  }
+}

@@ -135,6 +135,23 @@ The offline report reads only those snapshots. It separates resource and data-so
 
 For example, the pinned [AWS v4 guide](https://github.com/hashicorp/terraform-provider-aws/blob/v4.0.0/website/docs/guides/version-4-upgrade.html.md#resource-aws_s3_bucket_object) explicitly names `aws_s3_object` for `aws_s3_bucket_object`. The [AzureRM v4 guide](https://github.com/hashicorp/terraform-provider-azurerm/blob/v4.0.0/website/docs/guides/4.0-upgrade-guide.html.markdown#azurerm_graph_account) records the `azurerm_graph_account` removal and names `azurerm_graph_services_account`. The pinned [Google v7 guide](https://github.com/hashicorp/terraform-provider-google/blob/v7.0.0/website/docs/guides/version_7_upgrade.html.markdown#resource-google_beyondcorp_application-is-now-removed) names the successor to `google_beyondcorp_application`. Scope includes the provider and distinguishes resources, data sources and attributes even if they reuse a name. The Terraform PURL decision and evidence checks in [#1286](https://github.com/velella-sh/ebb/issues/1286) precede registry promotion.
 
+## Recorded Kubernetes gates and Helm charts
+
+The Kubernetes recorder reads English feature-gate front matter from a local checkout of a pinned website commit. It keeps the published gate name, final stage and version, and source-file digest. Older removals and ambiguous versions remain visible in the report. Drafts for removal in 1.25 or later use the release announcement date and the Kubernetes minor version as their lower bound.
+
+The Helm selection uses Artifact Hub for chart names, repository URLs and star rank. The publisher's `index.yaml` supplies the deprecation flag. A newest flagged entry applies to the whole chart under Helm's deprecation policy. Flags confined to older entries apply only to those exact versions. A chart entry's creation timestamp is discovery evidence and supplies no lifecycle deadline. An explicitly named active chart in the same repository can be a successor. [Helm chart deprecation policy](https://helm.sh/docs/v3/topics/charts/#deprecating-charts)
+
+These recorders write evidence files and leave registry and weekly publication unchanged. Stage the search response files in numeric offset order and only stage independently checked publisher indexes as `<repository>.yaml`.
+
+```bash
+node dist/tools/importers/kubernetes-gates.js "$GATE_SOURCE_DIR" "$WEBSITE_COMMIT" tests/importers/recordings/kubernetes-gates.json
+node dist/tools/importers/selection/helm-top.js "$OBSERVED_DAY" tools/importers/selection/helm-top.json "${SEARCH_PAGES[@]}"
+node dist/tools/importers/helm-deprecated.js tools/importers/selection/helm-top.json "$PUBLISHER_INDEX_DIR" tests/importers/recordings/helm-deprecated.json
+node dist/tools/coverage/k8s-helm-removals.js
+```
+
+The first report covers 490 gate records and a ranked selection of 1,000 charts. Six independently inspected publisher indexes yielded 62 chart observations, including 11 chart-wide flags and one older-version-only flag. The report lists each unverified chart as a gap. The gate and chart consumers use `pkg:generic/kubernetes/feature-gate/APIListChunking` and `pkg:generic/helm-chart/grafana/loki-stack`, keeping feature and chart identities distinct from the host project repositories.
+
 ## Writing an importer
 
 An importer is one module that implements `Importer` from [`tools/importers/types.ts`](https://github.com/velella-sh/ebb/blob/main/tools/importers/types.ts):

@@ -1,0 +1,46 @@
+[
+  {
+    "packages": [
+      {
+        "name": "kube-prometheus-stack",
+        "stars": 1239,
+        "repository": {
+          "kind": 0,
+          "name": "prometheus-community",
+          "url": "https://prometheus-community.github.io/helm-charts"
+        }
+      },
+      {
+        "name": "cert-manager",
+        "stars": 999,
+        "repository": {
+          "kind": 0,
+          "name": "cert-manager",
+          "url": "https://charts.jetstack.io"
+        }
+      }
+    ]
+  },
+  {
+    "packages": [
+      {
+        "name": "kube-state-metrics",
+        "stars": 92,
+        "repository": {
+          "kind": 0,
+          "name": "prometheus-community",
+          "url": "https://prometheus-community.github.io/helm-charts"
+        }
+      },
+      {
+        "name": "consul",
+        "stars": 90,
+        "repository": {
+          "kind": 0,
+          "name": "hashicorp",
+          "url": "https://helm.releases.hashicorp.com"
+        }
+      }
+    ]
+  }
+]
