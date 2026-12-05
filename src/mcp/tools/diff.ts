@@ -74,6 +74,7 @@ export const diffTool: McpTool = {
       };
       const structuredContent = {
         ...result,
+        dataVersion: result.to.version ?? null,
         counts,
         changedRuleIds,
       } as unknown as Record<string, unknown>;

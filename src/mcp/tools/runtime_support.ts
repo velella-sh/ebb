@@ -1,6 +1,7 @@
 import { toolError } from "../format.js";
 import { EbbError } from "../../errors.js";
 import { firstSupporting, supports } from "../../compat.js";
+import { readInstalledPackageMeta } from "../package-meta.js";
 import type { McpTool, McpToolResult } from "../types.js";
 
 export const runtimeSupportTool: McpTool = {
@@ -21,7 +22,9 @@ export const runtimeSupportTool: McpTool = {
     outputSchema: {
       type: "object",
       properties: {
-        status: { enum: ["supported", "not-supported", "unknown"] },
+        purl: { type: "string" },
+        sourceUrls: { type: "array", items: { type: "string" } },
+        status: { type: "string", enum: ["supported", "not-supported", "unknown"] },
         version: { type: "string" },
         row: { type: "object" },
       },
@@ -50,7 +53,13 @@ export const runtimeSupportTool: McpTool = {
           : supports(purl, version, runtimePurl, runtimeVersion);
       return {
         content: [{ type: "text", text: JSON.stringify(result, null, 2) }],
-        structuredContent: result,
+        structuredContent: {
+          ...result,
+          purl,
+          ...(version === undefined ? {} : { version }),
+          dataVersion: readInstalledPackageMeta().version,
+          ...(result.status === "unknown" ? {} : { sourceUrls: [result.row.source.url] }),
+        },
         isError: false,
       };
     } catch (error) {

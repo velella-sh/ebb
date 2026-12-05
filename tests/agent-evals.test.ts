@@ -1,16 +1,33 @@
 import assert from "node:assert/strict";
-import { existsSync, readFileSync, rmSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import test from "node:test";
 import { Ajv2020 } from "ajv/dist/2020.js";
-import { writeReportFromResults } from "../evals/agents/report.js";
+import {
+  renderMcpScorecard,
+  renderToolScoreTable,
+  writeMcpScorecard,
+  writeReportFromResults,
+} from "../evals/agents/report.js";
 import { runAgentEvaluations } from "../evals/agents/run.js";
 import { type AgentRunner, createTempRunDir, simulatedClaudeRunner } from "../evals/agents/runner.js";
 import { runClaudeCode } from "../evals/agents/runners/claude-code.js";
 import { createRealClaudeCodeRunner, isClaudeCodeAvailable } from "../evals/agents/runners/claude-code-real.js";
 import { runCodex } from "../evals/agents/runners/codex.js";
 import { createRealCodexRunner, isCodexAvailable } from "../evals/agents/runners/codex-real.js";
-import { type EvalTask, computeScore, evaluatePick, scoreRunFiles } from "../evals/agents/score.js";
+import {
+  type EvalTask,
+  type ToolTask,
+  computeScore,
+  evaluatePick,
+  scoreRunFiles,
+  scoreToolTask,
+  summarizeToolRepetitions,
+} from "../evals/agents/score.js";
+import type { ToolCall } from "../evals/agents/trace.js";
+import { McpServer } from "../src/mcp/index.js";
+import type { McpToolDefinition, McpToolResult } from "../src/mcp/types.js";
 
 const tasksPath = join(process.cwd(), "evals/agents/tasks.json");
 const schemaPath = join(process.cwd(), "schemas/eval-task.v1.schema.json");
@@ -226,8 +243,10 @@ test("Claude Code and Codex runners produce expected evaluation deltas", () => {
   assert.equal(codexScore.deprecationRatePct, 38);
 });
 
-test("runAgentEvaluations repeats runs, records spread, and persists results.json and REPORT.md", () => {
-  const results = runAgentEvaluations({ repetitions: 3 });
+test("runAgentEvaluations repeats runs, records spread, and persists results.json and REPORT.md", (t) => {
+  const outputDirectory = createTempRunDir();
+  t.after(() => rmSync(outputDirectory, { recursive: true, force: true }));
+  const results = runAgentEvaluations({ repetitions: 3, outputDirectory });
   assert.equal(results.totalTasks, 100);
   assert.equal(results.repetitions, 3);
   assert.equal(results.headlineSummary.baselineMeanRatePct, 38);
@@ -245,23 +264,22 @@ test("runAgentEvaluations repeats runs, records spread, and persists results.jso
   }
 
   // Check files exist and match
-  assert.ok(existsSync(resultsPath));
-  assert.ok(existsSync(reportPath));
+  assert.ok(existsSync(join(outputDirectory, "results.json")));
+  assert.ok(existsSync(join(outputDirectory, "REPORT.md")));
 });
 
-test("REPORT.md is built strictly from results.json and regenerates identically", () => {
+test("REPORT.md is built strictly from results.json and regenerates identically", (t) => {
+  const output = createTempRunDir();
+  t.after(() => rmSync(output, { recursive: true, force: true }));
+  const destination = join(output, "REPORT.md");
   const originalReport = readFileSync(reportPath, "utf-8");
 
   // Verify simulated indicator is present
   assert.ok(originalReport.includes("[Simulated]"));
   assert.ok(originalReport.includes("Total benchmark tasks"));
 
-  // Delete and regenerate from results.json
-  rmSync(reportPath);
-  assert.ok(!existsSync(reportPath));
-
-  const regenerated = writeReportFromResults(resultsPath, reportPath, tasks);
-  assert.ok(existsSync(reportPath));
+  const regenerated = writeReportFromResults(resultsPath, destination, tasks);
+  assert.ok(existsSync(destination));
   assert.equal(regenerated, originalReport);
 });
 
@@ -276,4 +294,148 @@ test("docs/agent-evals.md documents methodology, measured figures, and range", (
   assert.ok(doc.includes("Methodology"), "Explains method");
   assert.ok(doc.includes("results.json"), "Links to results.json");
   assert.ok(doc.includes("REPORT.md"), "Links to REPORT.md");
+});
+
+const toolTasks: ToolTask[] = JSON.parse(readFileSync("evals/agents/tools.json", "utf8"));
+
+test("50 natural-language tool tasks cover the ten MCP tools and replay against their live schemas", async () => {
+  const server = new McpServer();
+  const list = await server.handleMessage({ jsonrpc: "2.0", id: 1, method: "tools/list" });
+  const tools = (list?.result as { tools: McpToolDefinition[] }).tools;
+  const ajv = new Ajv2020({ strict: false });
+  ajv.addSchema(schema);
+  const validateTasks = ajv.getSchema(`${schema.$id}#/$defs/toolTasks`);
+  assert.ok(validateTasks);
+  assert.ok(validateTasks(toolTasks), ajv.errorsText(validateTasks.errors));
+  assert.equal(toolTasks.length, 50);
+  assert.equal(new Set(toolTasks.map(({ id }) => id)).size, 50);
+  for (const tool of tools) {
+    const group = toolTasks.filter(({ expectTool }) => expectTool === tool.name);
+    assert.equal(group.length, 5, tool.name);
+    const validate = ajv.compile(tool.inputSchema);
+    for (const task of group) {
+      assert.ok(!/\bebb\b/i.test(task.prompt) && !task.prompt.includes(`\`${tool.name}\``), task.id);
+      assert.ok(validate(task.toolInput), `${task.id}: ${ajv.errorsText(validate.errors)}`);
+      const response = await server.handleMessage({
+        jsonrpc: "2.0",
+        id: task.id,
+        method: "tools/call",
+        params: { name: tool.name, arguments: task.toolInput },
+      });
+      const result = response?.result as McpToolResult;
+      assert.equal(result.isError, false, task.id);
+      const scored = scoreToolTask(
+        task,
+        [{ name: tool.name, arguments: task.toolInput, structuredContent: result.structuredContent!, isError: false }],
+        `${task.expectFact.answer}.`,
+        validate,
+      );
+      assert.deepEqual([scored.called, scored.validInput, scored.correctFact], [true, true, true], task.id);
+    }
+  }
+});
+
+test("capture a stub agent's actual stdio tool exchange with sanitized arguments and results", () => {
+  const dir = createTempRunDir();
+  try {
+    const trace = join(dir, "trace.jsonl");
+    const name = "check";
+    const secret = "private-stub-secret-abcd";
+    const input = JSON.stringify({
+      jsonrpc: "2.0",
+      id: 1,
+      method: "tools/call",
+      params: { name, arguments: { purl: "pkg:npm/request@2.88.2", note: `${dir}/private.txt ${secret}` } },
+    });
+    const response = execFileSync(process.execPath, ["dist/evals/agents/trace.js", trace], {
+      encoding: "utf8",
+      input: `${input}\n`,
+      env: { ...process.env, STUB_TEST_TOKEN: secret },
+    });
+    assert.equal(JSON.parse(response).result.structuredContent.status, "deprecated");
+    const contents = readFileSync(trace, "utf8");
+    assert.ok(!contents.includes(secret) && !contents.includes(dir));
+    const call: ToolCall = JSON.parse(contents);
+    assert.equal(call.name, name);
+    assert.equal(call.isError, false);
+    assert.equal(call.structuredContent?.status, "deprecated");
+    assert.deepEqual(call.arguments, { purl: "pkg:npm/request@2.88.2", note: "[local] [redacted]" });
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("tool score requires an actual call, schema-valid input, and fact in its result and answer", () => {
+  const task = toolTasks.find(({ expectTool }) => expectTool === "runtime_support")!;
+  const call: ToolCall = {
+    name: task.expectTool,
+    arguments: task.toolInput,
+    structuredContent: { status: "supported" },
+    isError: false,
+  };
+  const valid = () => true;
+  assert.equal(scoreToolTask(task, [], "Supported.", valid).correctFact, false);
+  assert.equal(scoreToolTask(task, [{ ...call, name: "check" }], "Supported.", valid).called, false);
+  assert.equal(scoreToolTask(task, [call], "Supported.", () => false).validInput, false);
+  assert.equal(scoreToolTask(task, [call], "Not supported.", valid).correctFact, false);
+  const score = scoreToolTask(task, [call], "Supported.", valid);
+  const failure = scoreToolTask(task, [call], "Not supported.", valid);
+  const series = {
+    agent: "Stub",
+    model: "stub",
+    agentVersion: "1",
+    date: "2026-12-05",
+    runnerKind: "simulated" as const,
+  };
+  const [summary] = summarizeToolRepetitions([
+    { ...series, scores: [score] },
+    { ...series, scores: [failure] },
+  ]);
+  assert.deepEqual(summary?.correctFact, { mean: 50, min: 0, max: 100 });
+  assert.deepEqual(summary?.failures, [failure]);
+});
+
+test("per-tool scorecard generates stable real-only table and card output from one fixture", (t) => {
+  const dir = createTempRunDir();
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const base = { agent: "Stub", model: "model", agentVersion: "1", date: "2026-12-05", runnerKind: "real" as const };
+  const passing = { id: "tool-001", tool: "check", called: true, validInput: true, correctFact: true, used: [] };
+  const failing = { id: "tool-002", tool: "check", called: false, validInput: false, correctFact: false, used: [] };
+  const entries = [
+    { ...base, scores: [passing] },
+    { ...base, scores: [failing] },
+    { ...base, runnerKind: "simulated" as const, scores: [passing] },
+  ];
+  assert.equal(
+    renderToolScoreTable(entries),
+    [
+      "<!-- mcp-tool-scores:start -->",
+      "## Per-tool evaluation",
+      "",
+      "### Stub / model (1)",
+      "",
+      "2 repetitions · 2026-12-05",
+      "",
+      "| Tool | Called | Valid input | Correct fact |",
+      "| --- | ---: | ---: | ---: |",
+      "| check | 50.0% (0.0%–100.0%) | 50.0% (0.0%–100.0%) | 50.0% (0.0%–100.0%) |",
+      "",
+      "- tool-002 (check): No tool call",
+      "",
+      "<!-- mcp-tool-scores:end -->",
+    ].join("\n"),
+  );
+  const card = renderMcpScorecard(entries);
+  assert.ok(card);
+  assert.match(card, /50\.0% of 2 recorded tasks answered correctly with verifiable tool calls across 1 tools\./);
+  assert.equal(renderMcpScorecard([entries[2]!]), null);
+  const fixture = join(dir, "results.json");
+  const cardPath = join(dir, "scorecard.svg");
+  const reports = [join(dir, "REPORT.md"), join(dir, "web.md")];
+  writeFileSync(fixture, JSON.stringify({ toolRepetitions: entries }));
+  for (const path of reports) writeFileSync(path, `Intro\n${renderToolScoreTable([])}\nOutro`);
+  writeMcpScorecard(fixture, reports, cardPath);
+  for (const path of reports)
+    assert.equal(readFileSync(path, "utf8"), `Intro\n${renderToolScoreTable(entries)}\nOutro`);
+  assert.equal(readFileSync(cardPath, "utf8"), card);
 });

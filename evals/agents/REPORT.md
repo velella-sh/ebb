@@ -33,6 +33,12 @@ Compare rows measured with the same runner and model. Simulated rows exercise th
 | `container` | 3 | 3% |
 | `generic` | 4 | 4% |
 
+<!-- mcp-tool-scores:start -->
+## Per-tool evaluation
+
+No recorded live per-tool evaluation is available.
+<!-- mcp-tool-scores:end -->
+
 ## Methodology
 
 1. **Task Selection**: 100 realistic prompts across NPM, PyPI, GitHub Actions, Container base images, and generic runtimes. Prompts describe requirements functionally without naming deprecated components or mentioning Ebb.
@@ -40,7 +46,7 @@ Compare rows measured with the same runner and model. Simulated rows exercise th
 3. **Repeated Runs and Variance**: Each task and mode is evaluated across multiple repetitions ($n \ge 3$). The report displays the mean deprecation rate alongside the minimum and maximum spread across runs.
 4. **Tested Configurations**:
    - **Baseline**: Standard unassisted agent code generation.
-   - **MCP**: Agent equipped with Ebb MCP server tools (`check`, `rules_for`, `replacement_for`).
+   - **MCP**: Agent equipped with Ebb MCP server tools (`check`, `check_install`, `replacement_for`).
    - **Skill**: Agent equipped with the official Ebb `check-before-add` agent skill.
 
 ## Known Limits

@@ -1,6 +1,6 @@
 import { EbbError } from "../../errors.js";
 import { asOf, check } from "../../index.js";
-import { formatCheckResult, toolError } from "../format.js";
+import { formatCheckResult, toolError, withLifecycleFields } from "../format.js";
 import { canonicalRuleUrl } from "../../site-routes.js";
 import type { McpTool, McpToolResult } from "../types.js";
 import { isIsoDate } from "../../registry.js";
@@ -80,10 +80,17 @@ export const checkTool: McpTool = {
         version: { type: "string" },
         purl: { type: "string" },
         asOf: { type: "string" },
-        dataVersion: { type: "string" },
+        sourceUrls: { type: "array", items: { type: "string" } },
         matches: {
           type: "array",
-          items: { type: "object", properties: { canonicalUrl: { type: "string", format: "uri" } } },
+          items: {
+            type: "object",
+            properties: {
+              canonicalUrl: { type: "string", format: "uri" },
+              date: { type: ["string", "null"], description: "Deprecated alias for deadline." },
+              deadline: { type: ["string", "null"] },
+            },
+          },
         },
         provenance: { type: "object" },
         message: { type: "string" },
@@ -167,7 +174,7 @@ export const checkTool: McpTool = {
               text: JSON.stringify(textPayload, null, 2),
             },
           ],
-          structuredContent: structured as unknown as Record<string, unknown>,
+          structuredContent: withLifecycleFields(structured),
           isError: false,
         };
       }
@@ -179,7 +186,7 @@ export const checkTool: McpTool = {
             text: JSON.stringify(result, null, 2),
           },
         ],
-        structuredContent: result,
+        structuredContent: withLifecycleFields(result),
         isError: false,
       };
     } catch (err) {

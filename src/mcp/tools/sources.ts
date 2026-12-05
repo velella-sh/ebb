@@ -36,6 +36,7 @@ export const sourcesTool: McpTool = {
         name: { type: "string" },
         status: { type: "string" },
         sources: { type: "array" },
+        sourceUrls: { type: "array", items: { type: "string" } },
         reviewer: { type: ["string", "null"] },
         reviewedAt: { type: ["string", "null"] },
         reviewDue: { type: "string" },
@@ -81,7 +82,7 @@ export const sourcesTool: McpTool = {
             text: JSON.stringify(result, null, 2),
           },
         ],
-        structuredContent: result as unknown as Record<string, unknown>,
+        structuredContent: { ...result, sourceUrls: result.sources.map(({ url }) => url) },
         isError: false,
       };
     } catch (err) {

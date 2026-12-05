@@ -15,6 +15,7 @@ import {
   type EvalRunScore,
   type EvalTask,
   type PickEvaluation,
+  type ToolRepetition,
   computeScore,
   scoreRunFiles,
 } from "./score.js";
@@ -39,6 +40,7 @@ export interface ModeSummary {
 }
 
 export interface FullBenchmarkResults {
+  toolRepetitions?: ToolRepetition[];
   timestamp: string;
   totalTasks: number;
   repetitions: number;
@@ -58,6 +60,7 @@ export interface FullBenchmarkResults {
 export interface RunOptions {
   repetitions?: number;
   real?: boolean;
+  outputDirectory?: string;
 }
 
 export function runAgentEvaluations(options: RunOptions = {}): FullBenchmarkResults {
@@ -160,11 +163,12 @@ export function runAgentEvaluations(options: RunOptions = {}): FullBenchmarkResu
     runs,
   };
 
-  writeFileSync(resultsPath, JSON.stringify(results, null, 2), "utf-8");
+  const output = options.outputDirectory;
+  writeFileSync(output ? join(output, "results.json") : resultsPath, JSON.stringify(results, null, 2), "utf-8");
 
   // Generate REPORT.md strictly from results.json data
   const reportMarkdown = generateMarkdownReport(results, tasks);
-  writeFileSync(reportPath, reportMarkdown, "utf-8");
+  writeFileSync(output ? join(output, "REPORT.md") : reportPath, reportMarkdown, "utf-8");
 
   return results;
 }

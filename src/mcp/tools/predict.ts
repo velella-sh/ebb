@@ -1,6 +1,7 @@
 import { toolError } from "../format.js";
 import { EbbError } from "../../errors.js";
 import { predictEol } from "../../predict.js";
+import { readInstalledPackageMeta } from "../package-meta.js";
 import type { McpTool } from "../types.js";
 
 export const predictTool: McpTool = {
@@ -15,7 +16,12 @@ export const predictTool: McpTool = {
     },
     outputSchema: {
       type: "object",
-      properties: { prediction: { type: ["object", "null"] } },
+      properties: {
+        purl: { type: "string" },
+        version: { type: "string" },
+        prediction: { type: ["object", "null"] },
+        sourceUrls: { type: "array", items: { type: "string" } },
+      },
       required: ["prediction"],
     },
   },
@@ -32,7 +38,13 @@ export const predictTool: McpTool = {
       const result = { prediction: predictEol(purl, version.trim()) };
       return {
         isError: false,
-        structuredContent: result,
+        structuredContent: {
+          ...result,
+          purl,
+          version: version.trim(),
+          dataVersion: result.prediction?.dataVersion ?? readInstalledPackageMeta().version,
+          ...(result.prediction ? { sourceUrls: result.prediction.evidence.map(({ url }) => url) } : {}),
+        },
         content: [{ type: "text", text: JSON.stringify(result, null, 2) }],
       };
     } catch (error) {

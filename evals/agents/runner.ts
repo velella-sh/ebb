@@ -2,6 +2,7 @@ import { mkdtempSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileS
 import { tmpdir } from "node:os";
 import { dirname, join, relative } from "node:path";
 import type { EvalTask } from "./score.js";
+import type { ToolCall } from "./trace.js";
 
 export type RunnerMode = "baseline" | "mcp" | "skill";
 export type RunnerKind = "simulated" | "real";
@@ -17,6 +18,7 @@ export interface RunnerRunResult {
   files: Record<string, string>;
   transcript: string;
   durationMs?: number;
+  toolTrace?: ToolCall[];
 }
 
 export interface AgentRunner {
