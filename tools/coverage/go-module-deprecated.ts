@@ -39,11 +39,13 @@ export function goModuleCoverage(selection: GoSelection, observations: GoObserva
   });
   const deprecations = facts.filter((fact) => fact.kind === "deprecated");
   const retractions = facts.filter((fact) => fact.kind === "retracted");
+  const observedModules = selection.modules.filter(({ module }) => observed.has(module)).length;
   return {
     selectionDate: selection.observedAt,
     observedAt: observations.drafts.observedAt,
     selectionSize: selection.modules.length,
-    observedModules: selection.modules.filter(({ module }) => observed.has(module)).length,
+    observedModules,
+    unobservedModules: selection.modules.length - observedModules,
     deprecatedModules: deprecations.length,
     deprecatedCovered: deprecations.filter((fact) => fact.covered).length,
     deprecationsWithReplacement: deprecations.filter((fact) => fact.declaresReplacement).length,

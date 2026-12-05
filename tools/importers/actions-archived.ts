@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
+import { isoDate } from "./canonical.js";
 import {
   actionRepository,
   actionSelectionPath,
@@ -103,6 +104,8 @@ export function createArchivedActionsImporter(readSelection: () => Promise<reado
           summary: `The owner archived the GitHub Action repository ${name}. The archive flag does not give a retirement date.`,
           severity: "medium",
           confidence: "likely",
+          confidenceNote: "GitHub's archive flag identifies the owner action but gives no effective retirement date.",
+          noDeadline: { reason: "vendor-gives-no-date", source: apiUrl, checkedAt: isoDate(context.now) },
           ...(successor
             ? {
                 replacements: [

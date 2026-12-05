@@ -59,12 +59,16 @@ test("thin ecosystem subpaths and real cases work from the installed tarball off
         rules: [...item.rules].sort(),
         localRules: item.rules.filter((id) => localIds.has(id)).sort(),
       }));
-    const match = cases.find(({ localRules }) => localRules.length > 0);
-    const miss = cases.find(({ rules }) => rules.length === 0);
-    assert.ok(match, `${name} needs a matching package case`);
-    assert.ok(miss, `${name} needs a non-matching package case`);
+    assert.ok(
+      cases.some(({ localRules }) => localRules.length > 0),
+      `${name} needs a matching package case`,
+    );
+    assert.ok(
+      cases.some(({ rules }) => rules.length === 0),
+      `${name} needs a non-matching package case`,
+    );
     t.diagnostic(`${name}: ${before} before, ${localIds.size} in candidate`);
-    return { name, count: localIds.size, cases: [match, miss] };
+    return { name, count: localIds.size, cases };
   });
 
   const tmp = mkdtempSync(join(tmpdir(), "ebb-thin-registries-"));

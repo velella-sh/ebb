@@ -5,7 +5,7 @@ layout: doc
 permalink: /vendor-drift/
 ---
 
-The initial watch covers 402 of 603 dated rules across 62 documents. The [coverage inventory](https://github.com/velella-sh/ebb/blob/main/tools/vendor-drift/coverage.json) lists the watched rules and the existing lines without locators. A grouped rule counts when one watched document supplies a locator for every dated release line. The weekly check runs on Wednesday after the Monday [source freshness check](/freshness/).
+The initial watch covers 402 of 603 dated rules across 63 documents. The [coverage inventory](https://github.com/velella-sh/ebb/blob/main/tools/vendor-drift/coverage.json) lists the watched rules and the existing lines without locators. A grouped rule counts when one watched document supplies a locator for every dated release line. If separate vendor notices announce the dates, the rule maps each dated release line to its cited document with `x-release-line-sources` and counts once all mapped locators are present. The weekly check runs on Wednesday after the Monday [source freshness check](/freshness/).
 
 The [ranked source inventory](https://github.com/velella-sh/ebb/blob/main/tools/vendor-drift/source-ranking.json) records the first 25 cited documents and explains which supply extractable dates. Additional authoritative documents supply dates for rules whose most-cited sources lack them.
 

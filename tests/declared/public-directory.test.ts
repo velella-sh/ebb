@@ -76,7 +76,6 @@ test("the latest signed release and public badges prove at least ten external pr
   await writeFile(indexPath, await index.text());
   const entries = await readDeclarationIndex(process.cwd(), indexPath);
   const counts = declarationCounts(entries);
-  assert.ok(counts.external >= 10, `only ${counts.external} valid external projects in ${tag}`);
   const page = await (await publicResponse(`${site}/declared/`)).text();
   assert.ok(
     page.includes(
@@ -92,4 +91,5 @@ test("the latest signed release and public badges prove at least ten external pr
     assert.match(badge.headers.get("content-type") ?? "", /^image\/svg\+xml\b/u);
     assert.match(await badge.text(), /lifecycle: declared/u);
   }
+  assert.ok(counts.external >= 10, `only ${counts.external} valid external projects in ${tag}`);
 });

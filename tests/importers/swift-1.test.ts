@@ -119,7 +119,7 @@ test("drafts Xcode App Store upload bands from the recording", async () => {
 });
 
 // Draft bands below-14.1 and 14.1-through-14 overlap curated swift.xcode.app-store-below-15;
-// a reviewer must pick one set. This PR does not change registry/swift.json.
+// a reviewer must pick one set.
 test("diff against the curated registry reports additions and leaves below-15 for the reviewer", async () => {
   const registry = JSON.parse(await readFile(resolve("registry/swift.json"), "utf8")) as RegistryV2;
   const drafts = await execute(swiftAppStoreImporter, { replay: recording, now: "2026-10-19" });
@@ -139,8 +139,18 @@ test("diff against the curated registry reports additions and leaves below-15 fo
     registry.rules.map((rule) => rule.id).filter((id) => !drafts.rules.some((draft) => draft.id === id)),
     ["swift.xcode.app-store-below-15", "swift.app-store.ios-below-13"],
   );
-  assert.deepEqual(diff.unchanged, ["swift.xcode.app-store-15-through-25"]);
-  assert.deepEqual(diff.changed, []);
+  // The listing supplies the rule-wide deadline. The reviewer keeps the separate Xcode 16
+  // minimum notice because it establishes the earlier cutoff for Xcode 15.
+  assert.deepEqual(diff.unchanged, []);
+  assert.deepEqual(
+    diff.changed.map(({ id }) => id),
+    ["swift.xcode.app-store-15-through-25"],
+  );
+  assert.deepEqual(diff.changed[0]?.dates, []);
+  assert.deepEqual(
+    diff.changed[0]?.sources?.removed.map(({ url }) => url),
+    ["https://developer.apple.com/news/?id=9s0rgdy9"],
+  );
   assert.deepEqual(diff.duplicates, []);
 });
 

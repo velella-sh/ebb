@@ -10,7 +10,7 @@ The [release-trust roadmap](https://github.com/velella-sh/ebb/issues/669) sets a
 The weekly watcher records the [OpenSSF API response](https://api.securityscorecards.dev/projects/github.com/velella-sh/ebb) in `metrics/scorecard.json`. A dash means the engine could not score the check. The release workflow requires a public score of at least 7 and a report published in the past seven days.
 
 <!-- scorecard-table:start -->
-Score **6.2** for `3a48ff6`, published `2026-12-05T01:22:06Z`.
+Score **7.5** for `471bdaf`, published `2026-12-05T17:48:59Z`.
 
 | Check | Score |
 | --- | ---: |
@@ -22,16 +22,16 @@ Score **6.2** for `3a48ff6`, published `2026-12-05T01:22:06Z`.
 | Contributors | 6 |
 | Dangerous-Workflow | 10 |
 | Dependency-Update-Tool | 10 |
-| Fuzzing | 0 |
+| Fuzzing | 10 |
 | License | 10 |
 | Maintained | 0 |
 | Packaging | 10 |
 | Pinned-Dependencies | 8 |
 | SAST | 10 |
 | Security-Policy | 10 |
-| Signed-Releases | 6 |
+| Signed-Releases | 8 |
 | Token-Permissions | 10 |
-| Vulnerabilities | 0 |
+| Vulnerabilities | 10 |
 <!-- scorecard-table:end -->
 
 The owner tracks Branch-Protection and Code-Review in [#722](https://github.com/velella-sh/ebb/issues/722), CII-Best-Practices in [#724](https://github.com/velella-sh/ebb/issues/724), and the README badge in [#796](https://github.com/velella-sh/ebb/issues/796).
@@ -76,6 +76,8 @@ The scanner groups 76 advisory records into those 44 groups by their aliases. Th
 ```bash
 tools/scorecard/osv-findings.sh --output-file findings.json
 ```
+
+The 6.8 result for `a8414e5` reported 23 advisory IDs. The pinned scanner traced them to the Renovate end-to-end runner lockfile. The runner keeps Renovate 45.15.3 and resolves the affected copies to glob 14.0.6, minimatch 11.0.9 and tar 8.0.2. After [the lockfile fix](https://github.com/velella-sh/ebb/pull/1711) landed, the [hosted Scorecard run](https://github.com/velella-sh/ebb/actions/runs/47549905612) published 7.5 for `471bdaf` with Vulnerabilities at 10.
 
 ## Verify the December cutoff report signatures
 
