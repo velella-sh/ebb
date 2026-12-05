@@ -37,6 +37,7 @@ import { gcloudFunctionsRuntimesImporter } from "./serverless-2.js";
 import { swiftAppStoreImporter } from "./swift-1.js";
 import { terraformCliImporter } from "./terraform-1.js";
 import { terraformProviderGuidesImporter } from "./terraform-2.js";
+import { terraformSchemaImporter } from "./terraform-3.js";
 import { runtimeSupportImporter } from "./runtime-support.js";
 import { imageVariantsImporter } from "./image-variants.js";
 import type { RegisteredImporter } from "./types.js";
@@ -84,4 +85,5 @@ export const importers: readonly RegisteredImporter[] = [
   swiftAppStoreImporter,
   terraformCliImporter,
   terraformProviderGuidesImporter,
+  terraformSchemaImporter([]),
 ];

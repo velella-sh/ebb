@@ -1,7 +1,9 @@
-import { readFile, readdir } from "node:fs/promises";
-import { basename, join } from "node:path";
+import { readFile } from "node:fs/promises";
+import { basename } from "node:path";
 import { schemaFindings } from "../importers/terraform-schema-diff.js";
-import { blockKinds, providerNames } from "../importers/terraform-schema.js";
+import { terraformBlockPurl } from "../importers/terraform-3.js";
+import type { DraftRegistry } from "../importers/types.js";
+import { blockKinds, providerNames, readProviderSnapshots } from "../importers/terraform-schema.js";
 import type { BlockKind, ProviderSnapshot, TerraformProvider } from "../importers/terraform-schema.js";
 
 interface ReviewedRule {
@@ -15,6 +17,7 @@ interface ReviewedRule {
 export function terraformDeprecationCoverage(
   snapshots: readonly ProviderSnapshot[],
   reviewed: readonly ReviewedRule[],
+  pending: DraftRegistry["rules"] = [],
 ) {
   const findings = schemaFindings(snapshots);
   return Object.fromEntries(
@@ -45,13 +48,26 @@ export function terraformDeprecationCoverage(
           ),
           deprecatedAttributes: rows.filter((row) => row.attribute && row.event === "deprecated").length,
           removedAttributes: rows.filter((row) => row.attribute && row.event === "removed").length,
+          pendingReview: pending
+            .filter((rule) => rule.purl.startsWith(`pkg:generic/hashicorp/terraform-provider-${provider}/`))
+            .map(({ id, purl, event, vers }) => ({ id, purl, event, vers })),
           findings: blocks.map((row) => {
             const rule = mapped(row);
+            const draft = pending.find(
+              (item) => item.purl === terraformBlockPurl(row.provider, row.kind, row.name) && item.event === row.event,
+            );
             const reason =
               row.event === "deprecated"
                 ? "First deprecated provider version and reviewed source evidence needed."
                 : "Reviewed resource identity and corroborating upgrade evidence needed.";
-            return { ...row, ...(rule ? { ruleId: rule.ruleId } : { reason }) };
+            return {
+              ...row,
+              ...(rule
+                ? { ruleId: rule.ruleId }
+                : draft
+                  ? { pendingRuleId: draft.id, reason: "Maintainer review pending." }
+                  : { reason }),
+            };
           }),
         },
       ];
@@ -60,13 +76,16 @@ export function terraformDeprecationCoverage(
 }
 
 if (process.argv[1] && basename(process.argv[1]) === "terraform-deprecations.js") {
-  const [snapshotDirectory, reviewedPath] = process.argv.slice(2);
-  if (!snapshotDirectory) throw new Error("Usage: terraform-deprecations <snapshot directory> [reviewed rules.json]");
-  const files = (await readdir(snapshotDirectory)).filter((file) => file.endsWith(".json")).sort();
-  if (!files.length) throw new Error("No Terraform schema snapshots found");
-  const snapshots = await Promise.all(
-    files.map(async (file) => JSON.parse(await readFile(join(snapshotDirectory, file), "utf8")) as ProviderSnapshot),
-  );
-  const reviewed: ReviewedRule[] = reviewedPath ? JSON.parse(await readFile(reviewedPath, "utf8")) : [];
-  process.stdout.write(`${JSON.stringify(terraformDeprecationCoverage(snapshots, reviewed), null, 2)}\n`);
+  const [snapshotDirectory, reviewedPath, pendingPath] = process.argv.slice(2);
+  if (!snapshotDirectory)
+    throw new Error(
+      "Usage: terraform-deprecations <snapshot directory> [reviewed rules.json or -] [pending drafts.json]",
+    );
+  const snapshots = await readProviderSnapshots(snapshotDirectory);
+  const reviewed: ReviewedRule[] =
+    reviewedPath && reviewedPath !== "-" ? JSON.parse(await readFile(reviewedPath, "utf8")) : [];
+  const pending: DraftRegistry["rules"] = pendingPath
+    ? (JSON.parse(await readFile(pendingPath, "utf8")) as DraftRegistry).rules
+    : [];
+  process.stdout.write(`${JSON.stringify(terraformDeprecationCoverage(snapshots, reviewed, pending), null, 2)}\n`);
 }

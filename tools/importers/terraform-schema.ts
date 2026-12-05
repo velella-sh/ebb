@@ -1,5 +1,5 @@
-import { readFile, writeFile } from "node:fs/promises";
-import { basename } from "node:path";
+import { readFile, readdir, writeFile } from "node:fs/promises";
+import { basename, join } from "node:path";
 
 export const providerNames = ["aws", "azurerm", "google"] as const;
 export type TerraformProvider = (typeof providerNames)[number];
@@ -101,6 +101,14 @@ export function trimSchema(
     resource_schemas: trimBlocks(schema.resource_schemas),
     data_source_schemas: trimBlocks(schema.data_source_schemas),
   };
+}
+
+export async function readProviderSnapshots(directory: string): Promise<ProviderSnapshot[]> {
+  const files = (await readdir(directory)).filter((file) => file.endsWith(".json")).sort();
+  if (!files.length) throw new Error("No Terraform schema snapshots found");
+  return Promise.all(
+    files.map(async (file) => JSON.parse(await readFile(join(directory, file), "utf8")) as ProviderSnapshot),
+  );
 }
 
 if (process.argv[1] && basename(process.argv[1]) === "terraform-schema.js") {
