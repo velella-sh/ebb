@@ -63,7 +63,12 @@ function deprecationOf(value: unknown): Deprecation | undefined {
     reasons: reasons.length ? reasons : ["Other"],
     ...(message ? { message } : {}),
     ...(typeof id === "string" && id.trim()
-      ? { alternatePackage: { id: id.trim(), ...(typeof range === "string" ? { range: range.trim() } : {}) } }
+      ? {
+          alternatePackage: {
+            id: id.trim(),
+            ...(range === undefined ? {} : { range: typeof range === "string" ? range.trim() : "" }),
+          },
+        }
       : {}),
   };
 }

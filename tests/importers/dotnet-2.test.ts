@@ -147,6 +147,18 @@ test("recorded NEST, xunit, ADAL and the MVC old range produce reviewable drafts
   );
 });
 
+test("dotnet-2 leaves a malformed publisher successor interval for review", async () => {
+  const name = "Example";
+  const issue = { reasons: ["Legacy"], alternatePackage: { id: "Supported", range: 42 } };
+  const draft = await nugetDeprecationImporterFor([name], [], []).import(
+    inline({
+      [registrationUrl(name)]: registration(leaf("1.0", issue)),
+    }),
+  );
+  assert.equal(draft.rules[0]?.replacements, undefined);
+  assert.match(draft.notes[0]!, /alternate package or version range requires review/);
+});
+
 test("obsoleteDate reads the Azure SDK wording and nothing else", () => {
   assert.equal(obsoleteDate("this package is obsolete as of 3/31/2023 and"), "2023-03-31");
   assert.equal(obsoleteDate("Obsolete as of 9/30/2026."), "2026-09-30");
