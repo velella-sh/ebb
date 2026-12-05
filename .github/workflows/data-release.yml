@@ -446,7 +446,8 @@ jobs:
         run: |
           set -euo pipefail
           export EBB_DATA_DIR="$RUNNER_TEMP/ebb-release-verification"
-          npm install -g @velella/ebb
+          npm ci --prefix tools/ci-pins --ignore-scripts
+          ebb() { "$GITHUB_WORKSPACE/tools/ci-pins/node_modules/.bin/ebb" "$@"; }
           help="$(ebb --help)"
           if ! grep -q '^  ebb update ' <<< "$help" || ! grep -q '^  ebb verify ' <<< "$help"; then
             echo "The published CLI predates data verification. Building the CLI from this release's source."

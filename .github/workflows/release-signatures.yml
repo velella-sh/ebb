@@ -1,0 +1,70 @@
+name: Audit release signatures
+
+on:
+  release:
+    types: [published]
+  schedule:
+    # Releases made with GITHUB_TOKEN do not fire another workflow.
+    - cron: '29 9 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-signature-audit
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      attestations: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+      - name: Verify published release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          set -euo pipefail
+          if [ -n "$RELEASE_TAG" ]; then
+            tags="$RELEASE_TAG"
+          else
+            tags=$(gh release list --repo "$GITHUB_REPOSITORY" --exclude-drafts --limit 5 --json tagName --jq '.[].tagName')
+          fi
+          test -n "$tags"
+          failure=0
+          while IFS= read -r tag; do
+            log="$RUNNER_TEMP/signature-audit.log"
+            if node --experimental-strip-types tools/scorecard/release-signatures.ts verify "$GITHUB_REPOSITORY" "$tag" >"$log" 2>&1; then
+              cat "$log"
+              continue
+            fi
+            failure=1
+            cat "$log"
+            title="Release signature audit failed for $tag"
+            issue=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title \"$title\"" \
+              --json title,number --jq '.[] | [.title, .number] | @tsv' | awk -F '\t' -v title="$title" '$1 == title { print $2 }')
+            body="$RUNNER_TEMP/signature-alert.md"
+            {
+              printf 'Verification failed for %s.\n\n' "$tag"
+              tail -n 40 "$log" | sed 's/^/    /'
+              printf '\n[Workflow run](%s/%s/actions/runs/%s)\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID"
+            } >"$body"
+            if [ -n "$issue" ]; then
+              gh issue edit "$issue" --repo "$GITHUB_REPOSITORY" --body-file "$body"
+            else
+              gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body-file "$body"
+            fi
+          done <<< "$tags"
+          exit "$failure"

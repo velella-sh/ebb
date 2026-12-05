@@ -32,6 +32,10 @@ jobs:
         with:
           node-version: 22
 
+      - name: Require a recent passing OpenSSF Scorecard result
+        if: github.event_name != 'pull_request'
+        run: node --experimental-strip-types tools/scorecard/watch.ts gate
+
       - run: npm ci
       - run: npm run check
       - run: npm run api:check

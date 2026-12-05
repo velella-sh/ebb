@@ -1,0 +1,63 @@
+name: Watch published OpenSSF Scorecard
+
+on:
+  schedule:
+    - cron: '43 8 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scorecard-watch
+
+jobs:
+  watch:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+      - name: Record published checks
+        run: node --experimental-strip-types tools/scorecard/watch.ts watch "$RUNNER_TEMP/scorecard-alert.md"
+      - name: Open or update the Scorecard alert
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          body="$RUNNER_TEMP/scorecard-alert.md"
+          if [ ! -s "$body" ]; then exit 0; fi
+          printf '\n[Workflow run](%s/%s/actions/runs/%s)\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" >> "$body"
+          title='Published OpenSSF Scorecard needs attention'
+          issue=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search 'in:title "Published OpenSSF Scorecard needs attention"' \
+            --json number,title --jq '.[] | select(.title == "Published OpenSSF Scorecard needs attention") | .number' | head -n 1)
+          if [ -n "$issue" ]; then
+            gh issue edit "$issue" --repo "$GITHUB_REPOSITORY" --body-file "$body"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body-file "$body"
+          fi
+      - name: Open or update the report pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          branch=automation/scorecard-watch
+          if git diff --quiet -- metrics/scorecard.json docs/scorecard.md; then exit 0; fi
+          gh auth setup-git
+          git switch -c "$branch"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -am 'Record the published OpenSSF Scorecard result'
+          git push --force-with-lease origin "HEAD:refs/heads/$branch"
+          if ! gh pr view "$branch" --repo "$GITHUB_REPOSITORY" --json state --jq .state | grep -qx OPEN; then
+            gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$branch" \
+              --title 'Record the published OpenSSF Scorecard result' \
+              --body 'Updates the snapshot and public check table from the OpenSSF API.'
+          fi

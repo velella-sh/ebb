@@ -33,7 +33,7 @@ jobs:
         run: |
           npm ci
           npm run build
-          pip install pre-commit==3.8.0
+          python -m pip install --require-hashes -r .github/requirements/pre-commit.txt
 
       - name: Test pre-commit hook in clean repository
         run: |

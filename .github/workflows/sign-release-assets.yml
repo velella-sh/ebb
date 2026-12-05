@@ -1,0 +1,37 @@
+name: Sign published cutoff release assets
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing cutoff-YYYY-MM-DD release tag
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sign-published-cutoff-${{ inputs.tag }}
+
+jobs:
+  sign:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+      - name: Verify stored checksums and add only missing signatures
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.tag }}
+        run: node --experimental-strip-types tools/scorecard/release-signatures.ts sign-cutoff "$GITHUB_REPOSITORY" "$RELEASE_TAG"
