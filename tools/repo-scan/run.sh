@@ -35,10 +35,13 @@ offline() {
 }
 offline true
 ebb="$tool_dir/node_modules/.bin/ebb"
+scan=( "$ebb" )
 if [ -z "$fixture_dir" ]; then
   version=$(jq -er .dataVersion "$lock")
-  offline "$ebb" data-status --json | \
-    jq -e --arg version "$version" '.source == "cache" and .version == $version' >/dev/null
+  pin_module=$(cd "$(dirname "$0")" && pwd -P)/pin-data.mjs
+  scan=(env "EBB_SCAN_DATA_VERSION=$version" node --import "$pin_module" "$ebb")
+  offline "${scan[@]}" data-status --json | \
+    jq -e --arg version "$version" '.source == "pinned" and .version == $version' >/dev/null
 fi
 mkdir -p "$output"
 if [ -e "$output/results.jsonl" ]; then
@@ -83,7 +86,7 @@ JS
   ' "$stage/original.json" > "$stage/sbom.json"
   digest=$(shasum -a 256 "$stage/sbom.json" | cut -d' ' -f1)
   exit_code=0
-  offline "$ebb" check-all "$stage/sbom.json" --json --as-of "$day" > "$stage/ebb.json" || exit_code=$?
+  offline "${scan[@]}" check-all "$stage/sbom.json" --json --as-of "$day" > "$stage/ebb.json" || exit_code=$?
   jq -e 'has("results") and has("summary")' "$stage/ebb.json" >/dev/null
   jq -nSc --argjson pin "$pin" --arg digest "$digest" --argjson exit "$exit_code" \
     --slurpfile ebb "$stage/ebb.json" --slurpfile sbom "$stage/sbom.json" '
