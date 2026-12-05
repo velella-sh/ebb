@@ -53,11 +53,9 @@ export interface EndedTagLine {
   source: Pick<RegistryV2Rule["sources"][number], "url" | "title">;
 }
 
-const manualTomcat85 = {
-  id: "apache.tomcat.end-of-life-8.5",
-  title: "Apache Tomcat 8.5.x end of life",
-  event: "end-of-life" as const,
-  deadline: "2024-03-31",
+const manualTomcatDates: Record<string, { deadline: string; url: string }> = {
+  "8.5": { deadline: "2024-03-31", url: "https://tomcat.apache.org/tomcat-85-eol.html" },
+  "10.0": { deadline: "2022-10-31", url: "https://tomcat.apache.org/tomcat-10.0-eol.html" },
 };
 
 export function officialImageUrl(name: string, commit: string): string {
@@ -274,12 +272,19 @@ export function endedImageLines(
         .split(".")
         .slice(0, mapping?.precision === "major" ? 1 : 2)
         .join(".");
+      const manual = name === "tomcat" ? manualTomcatDates[line] : undefined;
+      const title = `Apache Tomcat ${line}.x end of life`;
       const evidence = mapping
         ? linkedClaim(mapping, byId, tag.version, snapshot.observedAt)
-        : name === "tomcat" && line === "8.5" && snapshot.observedAt >= manualTomcat85.deadline
+        : manual && snapshot.observedAt >= manual.deadline
           ? {
-              claim: manualTomcat85,
-              source: { title: manualTomcat85.title, url: "https://tomcat.apache.org/tomcat-85-eol.html" },
+              claim: {
+                id: `apache.tomcat.end-of-life-${line}`,
+                title,
+                event: "end-of-life" as const,
+                deadline: manual.deadline,
+              },
+              source: { title, url: manual.url },
             }
           : undefined;
       if (!evidence) continue;
@@ -314,6 +319,13 @@ export function draftEndedImageLines(
     const id = `container.${name}.tags-${line}`;
     const coverage = existingImageRules(entry, existing).filter((rule) => rule.id !== id);
     const uncovered = tags.filter(({ tag }) => !coverage.some((rule) => versContains(rule.vers, tag)));
+    // Loose semver compares aliases like 8.0-apache and 8-apache as equal.
+    const distinctTags = uncovered.filter(({ tag }) => !/^\d+\.0(?:\.0)?(?:-|$)/u.test(tag));
+    if (distinctTags.length !== uncovered.length) {
+      notes.push(
+        `${name}:${line}: ${uncovered.length - distinctTags.length} tag spellings compare equal to a major-only alias and await exact tag matching.`,
+      );
+    }
     if (
       coverage.some(
         (rule) =>
@@ -326,7 +338,7 @@ export function draftEndedImageLines(
       );
       continue;
     }
-    if (!uncovered.length) continue;
+    if (!distinctTags.length) continue;
     if (lines.some((other) => other !== entry && other.name === name && other.line === line)) {
       notes.push(
         `${name}:${line}: product rules give multiple dates within the line; separate version evidence needs review.`,
@@ -334,7 +346,7 @@ export function draftEndedImageLines(
       continue;
     }
     const compare = versionScheme("semver").compare;
-    const tagConstraints = uncovered
+    const tagConstraints = distinctTags
       .map(({ tag }) => tag)
       .sort(compare)
       .filter((tag, index, list) => index === 0 || compare(list[index - 1]!, tag) !== 0);
@@ -348,6 +360,9 @@ export function draftEndedImageLines(
       title: `${name} official image release line ${line} has ended`,
       summary: `The vendor marks the product release used by these tags as ${claim.event} on ${claim.deadline}. Docker Official Images declares the affected tags at the recorded commit.`,
       severity: "high",
+      confidence: "likely",
+      confidenceNote:
+        "The vendor dates the release line and Docker maps the versioned tags. Maintainer review is pending.",
       sources: [
         source,
         { title: `Docker Official Images library/${name}`, url: officialImageUrl(name, snapshot.commit) },
@@ -355,7 +370,7 @@ export function draftEndedImageLines(
       "x-container-tags": {
         commit: snapshot.commit,
         productRule: claim.id,
-        observedTags: uncovered.map(({ tag }) => tag),
+        observedTags: distinctTags.map(({ tag }) => tag),
       },
     });
   }

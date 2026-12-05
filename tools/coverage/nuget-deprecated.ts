@@ -4,15 +4,10 @@ import { validateRegistryV2 } from "../../src/registry.js";
 import type { RegistryV2Rule } from "../../src/registry.js";
 import { versContains } from "../../src/vers.js";
 import { alternateVers, deprecatedRanges, nugetVersions } from "../importers/nuget-deprecation.js";
-import type { DeprecatedRange, NuGetReason } from "../importers/nuget-deprecation.js";
+import type { NuGetObservation, NuGetObservationSample, NuGetReason } from "../importers/nuget-deprecation.js";
 import { readRecording, replayContext } from "../importers/recording.js";
 import { NUGET_TOP_PATH, parseNugetSelection } from "../importers/selection/nuget-top.js";
 import type { NuGetSelection } from "../importers/selection/nuget-top.js";
-
-interface NuGetObservation {
-  id: string;
-  ranges: DeprecatedRange[];
-}
 
 export function nugetCoverage(
   selection: NuGetSelection,
@@ -69,12 +64,15 @@ export function nugetCoverage(
       alternateSuccessors++;
   }
   const complete = selection.packages.length === selection.requested && inspected === selection.requested;
+  const top3000 = selection.packages.slice(0, 3_000);
   return {
     selectionDate: selection.date,
     requested: selection.requested,
     selected: selection.packages.length,
     latestDeprecated: selection.packages.filter((entry) => entry.latestDeprecated).length,
     latestHasAlternate: selection.packages.filter((entry) => entry.latestHasAlternate).length,
+    top3000LatestDeprecated: top3000.filter((entry) => entry.latestDeprecated).length,
+    top3000LatestHasAlternate: top3000.filter((entry) => entry.latestHasAlternate).length,
     observedRegistrations: inspected,
     deprecatedInObservedRegistrations: deprecated,
     coveredInObservedRegistrations: covered,
@@ -88,16 +86,36 @@ export function nugetCoverage(
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const selection = parseNugetSelection(JSON.parse(await readFile(NUGET_TOP_PATH, "utf8")));
-  const recording = await readRecording(process.argv[2] ?? "tests/importers/recordings/nuget-deprecation.json");
+  const observations = process.argv[2]
+    ? await replayNugetObservations(process.argv[2])
+    : await readNugetObservationSample(selection);
   const registry = validateRegistryV2(await readFile("registry/dotnet.json", "utf8"));
+  const report = nugetCoverage(selection, observations, registry.rules);
+  await writeFile(process.argv[3] ?? "metrics/coverage/nuget-deprecated.json", JSON.stringify(report, null, 2) + "\n");
+}
+
+async function readNugetObservationSample(selection: NuGetSelection): Promise<NuGetObservation[]> {
+  const path = "metrics/coverage/nuget-deprecated-observations.json";
+  const sample = JSON.parse(await readFile(path, "utf8")) as NuGetObservationSample;
+  const flagged = selection.packages.filter(({ latestDeprecated }) => latestDeprecated);
+  if (
+    sample.selectionDate !== selection.date ||
+    sample.observations.length !== flagged.length ||
+    sample.observations.some(({ id }, index) => id !== flagged[index]?.id)
+  ) {
+    throw new Error("NuGet observation sample must match the pinned search flags. Refresh it with nuget-audit.");
+  }
+  return sample.observations;
+}
+
+async function replayNugetObservations(path: string): Promise<NuGetObservation[]> {
+  const recording = await readRecording(path);
   const context = replayContext(recording);
-  const observations = await Promise.all(
+  return Promise.all(
     recording.responses.flatMap(({ url }) => {
       const match = /^https:\/\/api\.nuget\.org\/v3\/registration5-gz-semver2\/([^/]+)\/index\.json$/u.exec(url);
       const id = match?.[1];
       return id ? [nugetVersions(context, id).then((versions) => ({ id, ranges: deprecatedRanges(versions) }))] : [];
     }),
   );
-  const report = nugetCoverage(selection, observations, registry.rules);
-  await writeFile(process.argv[3] ?? "metrics/coverage/nuget-deprecated.json", JSON.stringify(report, null, 2) + "\n");
 }

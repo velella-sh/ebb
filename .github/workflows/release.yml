@@ -53,7 +53,6 @@ jobs:
         id: pack
         run: |
           version=$(jq -er .version package.json)
-          budget=$(jq -er .ebb.sizeBudget package.json)
           test "$(jq -er .version jsr.json)" = "$version"
           test "$(jq -er .version server.json)" = "$version"
           test "$(jq -er '.packages[] | select(.registryType == "npm" and .identifier == "@velella/ebb") | .version' server.json)" = "$version"
@@ -65,9 +64,6 @@ jobs:
           npm run pack:release --silent -- "$destination"
           cd "$destination"
           tarball="velella-ebb-$version.tgz"
-          size=$(wc -c < "$tarball")
-          printf 'Exact release tarball: %d / %d bytes\n' "$size" "$budget"
-          test "$size" -le "$budget"
           sha256sum "$tarball" > "$tarball.sha256"
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
@@ -91,16 +87,45 @@ jobs:
           results="$RUNNER_TEMP/exact-package-test.tap"
           EBB_TEST_TARBALL="$destination/$tarball" node --test --test-reporter=tap \
             dist/tests/exports/pack.test.js dist/tests/mcp/packed.test.js dist/tests/bridge/cli.test.js \
-            dist/tests/package-diet/offline.test.js | tee "$results"
+            dist/tests/package-diet/offline.test.js dist/tests/package-diet/published.test.js | tee "$results"
           grep -Fxq '# skipped 0' "$results"
           (cd "$destination" && sha256sum --check "$tarball.sha256")
           {
             printf '### Clean consumer checks for %s\n\n' "$GITHUB_SHA"
             printf '```text\n'
             cat "$destination/$tarball.sha256"
+            grep -E '^# Package size: ' "$results"
             grep -E '^# (tests|pass|fail|skipped) ' "$results"
             printf '```\n'
           } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Test the conformance archive with the exact npm tarball
+        env:
+          VERSION: ${{ steps.pack.outputs.version }}
+        run: |
+          assets="$RUNNER_TEMP/conformance-release"
+          python3 tools/conformance-asset.py "$assets"
+          archive="ebb-conformance-$VERSION.tar.gz"
+          (cd "$assets" && sha256sum --check "$archive.sha256")
+
+          consumer="$(mktemp -d)"
+          cd "$consumer"
+          tar -xzf "$assets/$archive"
+          npm install --offline --ignore-scripts --no-audit --no-fund --no-save \
+            "$RUNNER_TEMP/npm-release/velella-ebb-$VERSION.tgz"
+          vectors=(conformance/vectors/{matching,events,predictions,aliases,vers-edges,dates,replacements}.json)
+          jq -es 'if all(.[]; type == "array" and length > 0) then add else error("empty vector file") end' \
+            "${vectors[@]}" > vectors.json
+          EBB_OFFLINE=1 ./node_modules/.bin/ebb conformance consumer --vectors vectors.json \
+            --report "$assets/edge-results.json" -- node conformance/adapters/ebb-js.mjs
+          jq -e --argjson count "$(jq length vectors.json)" \
+            '.pass == $count and .fail == 0 and .skipped == 0' "$assets/edge-results.json"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: conformance-release
+          path: ${{ runner.temp }}/conformance-release/
+          if-no-files-found: error
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

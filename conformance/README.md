@@ -49,7 +49,7 @@ ebb conformance consumer --profiles sbom-lifecycle --vectors conformance/vectors
 
 `vectors/distribution.json` uses `distribution-vector.schema.json`. Its independent inputs exercise three operations: `verify-bundle` checks the format and the integrity of inline bundle files, `verify-signature` authenticates a real release log using pinned local fixtures, and `update` checks the decision for an already verified manifest against a cached one. A reply gives the `decision` and `reason`, and includes `ageDays` for an offline cache hit. These operations need no network access.
 
-Run from the root of the extracted archive with Ebb installed in the same project.
+Verify the archive before extraction and install the matching Ebb release from npm in the same project. Disconnect networking before running the profile. A complete run reports one pass per vector and zero failures or skips.
 
 ```bash
 EBB_OFFLINE=1 ebb conformance consumer --profiles signed-distribution --vectors conformance/vectors/distribution.json -- node conformance/adapters/ebb-js.mjs

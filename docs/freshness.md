@@ -177,12 +177,13 @@ As of the v0.4.0 `stale` work, the bundled registries report **0** stale rules a
 ```ts
 import { stale } from "@velella/ebb";
 
-const report = stale({ asOf: "2026-11-14" });
-
-console.log(`${report.counts.stale} stale, ${report.counts.staleSoon} soon`);
-for (const entry of report.stale) {
-  console.log(`- ${entry.ruleId} reviewed ${entry.reviewedAt} (${entry.ageDays}d / ${entry.maxReviewAgeDays}d)`);
-  console.log(`  Review due: ${entry.reviewDue}; recorded checks: ${entry.checks?.length ?? 0}`);
+const report = stale({ asOf: "2029-01-01" });
+const entry = report.stale.find(({ ruleId }) => ruleId === "npm.package.request.deprecated");
+if (entry) {
+  console.log(`Review due: ${entry.reviewDue}`);
+  for (const check of entry.checks ?? []) {
+    console.log(`${check.check}: ${check.result} (${check.at}, ${check.tool})`);
+  }
 }
 ```
 

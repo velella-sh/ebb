@@ -70,6 +70,8 @@ export interface SourcesOfResult {
   readonly observedAt: string;
   readonly sources: readonly SourceEntry[];
   readonly deadline?: string | undefined;
+  readonly reviewDue?: string | undefined;
+  readonly checks?: Readonly<NonNullable<Provenance["checks"]>> | undefined;
   readonly replacement?: string | undefined;
 }
 ```
@@ -112,20 +114,14 @@ Use `ebb sources <rule-id>` to view evidence sources directly from your terminal
 ebb sources npm.package.request.deprecated
 ```
 
-### Example output (text)
+### Review trail excerpt
 
 ```text
-Rule: npm.package.request.deprecated
-Ecosystem: npm
-PURL: pkg:npm/request
-Event: deprecated
-Title: request is deprecated
 Reviewer: arminazimi (reviewed: 2026-10-14, observed: 2026-10-13)
-
-Sources (1):
-1. request package deprecation notice [unrecorded]
-   URL: https://www.npmjs.com/package/request
-   Accessed: 2026-10-13
+Review due: 2027-10-14
+Review checks:
+  schema: pass (2026-12-05, review-trail@cee2d49)
+  rule-cases: pass (2026-12-05, review-trail@cee2d49)
 ```
 
 ### Formatting options
