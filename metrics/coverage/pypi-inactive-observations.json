@@ -1,0 +1,116 @@
+{
+  "date": "2026-12-05",
+  "selectionSha256": "d502e930718526669932733ad284d921e2bcd6b315148c810382a9d20113c9e0",
+  "observations": [
+    {
+      "name": "requests",
+      "evidence": {
+        "version": "2.34.2",
+        "uploadedAt": "2026-05-14",
+        "classifier": false
+      },
+      "status": "active"
+    },
+    {
+      "name": "rsa",
+      "evidence": {
+        "version": "4.9.1",
+        "uploadedAt": "2025-04-16",
+        "classifier": false
+      },
+      "status": "archived"
+    },
+    {
+      "name": "bleach",
+      "evidence": {
+        "version": "6.4.0",
+        "uploadedAt": "2026-06-05",
+        "classifier": true
+      },
+      "status": "active"
+    },
+    {
+      "name": "click-plugins",
+      "evidence": {
+        "version": "1.1.1.2",
+        "uploadedAt": "2025-06-25",
+        "classifier": true
+      },
+      "status": "active"
+    },
+    {
+      "name": "langchain-community",
+      "evidence": {
+        "version": "0.4.2",
+        "uploadedAt": "2026-05-22",
+        "classifier": false
+      },
+      "status": "archived"
+    },
+    {
+      "name": "adal",
+      "evidence": {
+        "version": "1.2.7",
+        "uploadedAt": "2021-04-05",
+        "classifier": false
+      },
+      "status": "archived"
+    },
+    {
+      "name": "google-generativeai",
+      "evidence": {
+        "version": "0.8.6",
+        "uploadedAt": "2025-12-16",
+        "classifier": true
+      },
+      "status": "active"
+    },
+    {
+      "name": "hijri-converter",
+      "evidence": {
+        "version": "2.3.2.post1",
+        "uploadedAt": "2025-07-27",
+        "classifier": true,
+        "notice": "[DEPRECATED] Use 'hijridate' package instead"
+      },
+      "status": "active"
+    },
+    {
+      "name": "typed-ast",
+      "evidence": {
+        "version": "1.5.5",
+        "uploadedAt": "2023-07-04",
+        "classifier": true
+      },
+      "status": "archived"
+    },
+    {
+      "name": "braintrust-langchain",
+      "evidence": {
+        "version": "0.3.0",
+        "uploadedAt": "2026-04-01",
+        "classifier": true,
+        "notice": "DEPRECATED: LangChain integration is now included in the main braintrust package. Install braintrust instead."
+      },
+      "status": "archived"
+    },
+    {
+      "name": "jsonfield",
+      "evidence": {
+        "version": "3.2.0",
+        "uploadedAt": "2025-07-04",
+        "classifier": true
+      },
+      "status": "active"
+    },
+    {
+      "name": "opentracing",
+      "evidence": {
+        "version": "2.4.0",
+        "uploadedAt": "2020-11-19",
+        "classifier": false
+      },
+      "status": "archived"
+    }
+  ]
+}

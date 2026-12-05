@@ -1,0 +1,113 @@
+{
+  "date": "2026-12-05",
+  "snapshot": {
+    "date": "2026-12-01",
+    "url": "https://raw.githubusercontent.com/hugovk/top-pypi-packages/59933253cae12571f75535600e0cbfe39f02562b/top-pypi-packages-30-days.min.json",
+    "sha256": "d502e930718526669932733ad284d921e2bcd6b315148c810382a9d20113c9e0"
+  },
+  "selected": 5000,
+  "checked": 12,
+  "complete": false,
+  "failed": [],
+  "totals": {
+    "archived": {
+      "flagged": 6,
+      "covered": 0
+    },
+    "deprecated": {
+      "flagged": 0,
+      "covered": 0
+    },
+    "quarantined": {
+      "flagged": 0,
+      "covered": 0
+    },
+    "inactive-classifier": {
+      "flagged": 5,
+      "covered": 0
+    },
+    "summary-notice": {
+      "flagged": 0,
+      "covered": 0
+    }
+  },
+  "missing": [
+    {
+      "name": "rsa",
+      "rank": 183,
+      "kind": "archived",
+      "source": "https://pypi.org/simple/rsa/",
+      "reason": "No rule matches the latest release."
+    },
+    {
+      "name": "bleach",
+      "rank": 377,
+      "kind": "inactive-classifier",
+      "source": "https://pypi.org/pypi/bleach/json",
+      "reason": "No rule matches the latest release."
+    },
+    {
+      "name": "click-plugins",
+      "rank": 438,
+      "kind": "inactive-classifier",
+      "source": "https://pypi.org/pypi/click-plugins/json",
+      "reason": "No rule matches the latest release."
+    },
+    {
+      "name": "langchain-community",
+      "rank": 683,
+      "kind": "archived",
+      "source": "https://pypi.org/simple/langchain-community/",
+      "reason": "No rule matches the latest release."
+    },
+    {
+      "name": "adal",
+      "rank": 807,
+      "kind": "archived",
+      "source": "https://pypi.org/simple/adal/",
+      "reason": "No rule matches the latest release."
+    },
+    {
+      "name": "google-generativeai",
+      "rank": 1457,
+      "kind": "inactive-classifier",
+      "source": "https://pypi.org/pypi/google-generativeai/json",
+      "reason": "No rule matches the latest release."
+    },
+    {
+      "name": "hijri-converter",
+      "rank": 2941,
+      "kind": "inactive-classifier",
+      "source": "https://pypi.org/pypi/hijri-converter/json",
+      "reason": "No rule matches the latest release."
+    },
+    {
+      "name": "typed-ast",
+      "rank": 2988,
+      "kind": "archived",
+      "source": "https://pypi.org/simple/typed-ast/",
+      "reason": "No rule matches the latest release."
+    },
+    {
+      "name": "braintrust-langchain",
+      "rank": 3109,
+      "kind": "archived",
+      "source": "https://pypi.org/simple/braintrust-langchain/",
+      "reason": "No rule matches the latest release."
+    },
+    {
+      "name": "jsonfield",
+      "rank": 3820,
+      "kind": "inactive-classifier",
+      "source": "https://pypi.org/pypi/jsonfield/json",
+      "reason": "No rule matches the latest release."
+    },
+    {
+      "name": "opentracing",
+      "rank": 4720,
+      "kind": "archived",
+      "source": "https://pypi.org/simple/opentracing/",
+      "reason": "No rule matches the latest release."
+    }
+  ]
+}
