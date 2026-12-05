@@ -4,18 +4,22 @@ import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
+import { decodeEntities, stripHtml } from "../../tools/importers/html.js";
 
 const day = process.env.EBB_REPO_SCAN_PUBLIC_DAY;
 const repo = "velella-sh/ebb";
 const root = "https://velella.sh/ebb";
 
 function text(value: string) {
-  return value
-    .replace(/<[^>]*>/gu, "")
-    .replaceAll("&amp;", "&")
-    .replaceAll("&quot;", '"')
-    .trim();
+  return decodeEntities(stripHtml(value)).replace(/\s+/gu, " ").trim();
 }
+
+test("reads report text without reinterpreting escaped markup", () => {
+  assert.equal(
+    text("<p>Seed <code>ebb-repo-scan</code> and &amp;lt;literal&amp;gt;</p>"),
+    "Seed ebb-repo-scan and &lt;literal&gt;",
+  );
+});
 
 test("the public repository lifecycle report matches the signed release and independent replay", {
   skip: !day,
@@ -76,7 +80,8 @@ test("the public repository lifecycle report matches the signed release and inde
     const response = await fetch(`${root}/repo-scan-report/`, { signal: AbortSignal.timeout(30_000) });
     assert.ok(response.ok, `Public report returned ${response.status}`);
     const html = await response.text();
-    assert.ok(html.includes(`https://github.com/${repo}/releases/tag/${tag}`));
+    const links = new Set([...html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/gu)].map(([, href]) => decodeEntities(href!)));
+    assert.ok(links.has(`https://github.com/${repo}/releases/tag/${tag}`));
     const category = /^(docker|go|jvm|npm|pypi)$/u;
     const comparableCells = (cells: string[]) => cells.slice(0, /^\d+$/u.test(cells[1]!) ? 4 : 3);
     const tableRows = [...html.matchAll(/<tr>([\s\S]*?)<\/tr>/gu)]
@@ -91,7 +96,7 @@ test("the public repository lifecycle report matches the signed release and inde
     assert.deepEqual(tableRows.map(comparableCells), expectedRows.map(comparableCells));
     for (const line of markdown.split("\n").filter((line) => /^\| (docker|go|jvm|npm|pypi) \|/u.test(line))) {
       for (const [, url] of line.matchAll(/\(<([^>]+)>\)/gu)) {
-        assert.ok(html.includes(`href="${url!.replaceAll("&", "&amp;")}"`), `Missing evidence link ${url}`);
+        assert.ok(links.has(url!), `Missing evidence link ${url}`);
       }
     }
     const audit = markdown.split("\n").find((line) => line.startsWith("The audit sampled 30 findings"));
