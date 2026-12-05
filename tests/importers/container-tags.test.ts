@@ -164,7 +164,10 @@ test("weekly review state tracks tag and linked-rule changes without retrieval m
 });
 
 test("live drafts reuse vendor captures and pin the Docker file at the observed commit", async () => {
-  const { commit, files: [file] } = observed("php", true);
+  const {
+    commit,
+    files: [file],
+  } = observed("php", true);
   const response = recording.responses.find(({ url }) => url.includes(`${commit}/library/php`));
   assert.ok(file && response?.body);
   const output = await runImporter(containerTagsImporter, {
