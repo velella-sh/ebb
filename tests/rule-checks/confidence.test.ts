@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 
 import checkConfidence, { allowedConfidence, officialDocument } from "../../tools/rule-checks/confidence.js";
+import { runRuleChecks } from "../../tools/rule-checks/index.js";
 
 const sources = [
   { url: "https://nodejs.org/schedule", pointer: "/release/20/eol" },
@@ -97,4 +98,15 @@ test("the rule runner requires explicit confidence on additions, caps existing r
     }).issues,
     [],
   );
+});
+
+test("the changed-rule runner loads the confidence check for a newly added rule", async () => {
+  const file = "registry/nodejs.json";
+  const rule = { ...confirmed, sources: [] };
+  const existing = await runRuleChecks([{ file, rule, before: rule }]);
+  assert.deepEqual(existing.issues, []);
+  const added = await runRuleChecks([{ file, rule, before: undefined }]);
+  const confidence = added.issues.filter(({ message }) => message.startsWith("Explicit confidence"));
+  assert.equal(confidence.length, 1);
+  assert.equal(confidence[0]?.ruleId, rule.id);
 });

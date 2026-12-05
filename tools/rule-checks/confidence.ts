@@ -1,6 +1,7 @@
 import { CONFIDENCE_LEVELS, isOfficialSource, type RuleConfidence } from "../../src/confidence.js";
 import { isIsoDate, type RegistryV2Rule } from "../../src/registry.js";
 import type { RuleLintIssue } from "../../src/rule-lint.js";
+import type { RuleChange, RuleCheck } from "./index.js";
 
 type ConfidenceEvidence = {
   sources?: unknown;
@@ -131,11 +132,8 @@ export function confidenceIssues(
   return issues;
 }
 
-// The rule-check runner provides the prior rule when checking a change or an existing rule in --all.
-export default function checkConfidence(change: {
-  file: string;
-  rule: Record<string, unknown> & { id: string };
-  before: unknown;
-}): { issues: RuleLintIssue[] } {
-  return { issues: confidenceIssues(change.file, change.rule, change.before === undefined) };
-}
+const checkConfidence = (({ file, rule, before }: RuleChange) => ({
+  issues: confidenceIssues(file, rule, before === undefined),
+})) satisfies RuleCheck;
+
+export default checkConfidence;

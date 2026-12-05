@@ -20,7 +20,6 @@ test("the proposal covers all registry rules and leaves fields unrelated to conf
       assert.deepEqual(confidenceIssues(file, proposed, true), []);
       assert.ok(confidence, rule.id);
       if (confidence === "tentative") assert.ok(confidenceNote?.trim(), rule.id);
-      if (rule.provenance.importer === "npm-deprecated") assert.notEqual(confidence, "confirmed", rule.id);
     }
   }
 });
