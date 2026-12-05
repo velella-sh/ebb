@@ -1,4 +1,4 @@
-Recent deadlines within 90d (as of 2026-04-01, since 2026-01-01): 23 events
+Recent deadlines within 90d (as of 2026-04-01, since 2026-01-01): 24 events
 
 - 2026-04-01 (0d ago) [high] pkg:docker/library/alpine
     Rule: container.alpine.eol-3.20-and-older (end-of-life) - Alpine Linux image release lines 3.20 and older are end-of-life
@@ -18,6 +18,9 @@ Recent deadlines within 90d (as of 2026-04-01, since 2026-01-01): 23 events
 - 2026-03-31 (1d ago) [high] pkg:generic/google-appengine-runtime/ruby32
     Rule: serverless.google-appengine-runtime.ruby32 (end-of-support) - App Engine Ruby 3.2 runtime is past end of support
     Replacement: ruby33 or later
+- 2026-03-31 (1d ago) [medium] pkg:golang/cloud.google.com/go/pubsub
+    Rule: go.module.cloud.google.com.go.pubsub.deprecated (deprecated) - cloud.google.com/go/pubsub is deprecated
+    Replacement: cloud.google.com/go/pubsub/v2
 - 2026-03-31 (1d ago) [medium] pkg:generic/azure-aks
     Rule: kubernetes.azure-aks.1-32 (end-of-support) - AKS 1.32 cluster is past its 12-month support window
     Replacement: Azure Kubernetes Service 1.35 or later

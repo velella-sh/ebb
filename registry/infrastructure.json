@@ -16,7 +16,7 @@
         {
           "title": "Helm v2 Deprecation Timeline",
           "url": "https://docs.helm.sh/blog/helm-v2-deprecation-timeline/",
-          "accessedAt": "2026-12-05"
+          "accessedAt": "2026-12-06"
         },
         {
           "title": "Helm project meeting notes for 2020",
@@ -28,8 +28,8 @@
       ],
       "provenance": {
         "observedAt": "2026-11-28",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "method": "manual",
         "checks": [
           {
@@ -52,12 +52,22 @@
           }
         ],
         "reviewers": [
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ]
       },
       "deadline": "2020-08-13",
       "replacement": "Follow the Helm upgrade documentation to move to a maintained release.",
-      "confidenceNote": "Recorded evidence: no passing date check, source pointer, or recorded absence of a deadline, no human reviewer is recorded, no second official document or sole-publisher explanation is recorded."
+      "confidenceNote": "Recorded evidence: no passing date check, source pointer, or recorded absence of a deadline, no human reviewer is recorded, no second official document or sole-publisher explanation is recorded.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/helm",
+          "name": "Helm 3",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=3.0.0|<4.0.0",
+          "note": "Named by the Helm 2 notice as the replacement."
+        }
+      ]
     },
     {
       "id": "infrastructure.helm.eol-2",
@@ -73,7 +83,7 @@
         {
           "title": "Helm 2 and the Charts Project Are Now Unsupported",
           "url": "https://helm.sh/blog/helm-2-becomes-unsupported/",
-          "accessedAt": "2026-12-05"
+          "accessedAt": "2026-12-06"
         },
         {
           "title": "Helm project meeting notes for 2020",
@@ -85,8 +95,8 @@
       ],
       "provenance": {
         "observedAt": "2026-11-28",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "method": "manual",
         "checks": [
           {
@@ -109,12 +119,22 @@
           }
         ],
         "reviewers": [
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ]
       },
       "deadline": "2020-11-13",
       "replacement": "Follow the Helm upgrade documentation to move to a maintained release.",
-      "confidenceNote": "Recorded evidence: no passing date check, source pointer, or recorded absence of a deadline, no human reviewer is recorded, no second official document or sole-publisher explanation is recorded."
+      "confidenceNote": "Recorded evidence: no passing date check, source pointer, or recorded absence of a deadline, no human reviewer is recorded, no second official document or sole-publisher explanation is recorded.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/helm",
+          "name": "Helm 3",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=3.0.0|<4.0.0",
+          "note": "Named by the Helm 2 notice as the replacement."
+        }
+      ]
     },
     {
       "id": "infrastructure.helm.end-of-active-support-3",
@@ -130,13 +150,13 @@
         {
           "title": "Helm 3 End of Life",
           "url": "https://docs.helm.sh/blog/helm-v3-end-of-life/",
-          "accessedAt": "2026-11-28"
+          "accessedAt": "2026-12-06"
         }
       ],
       "provenance": {
         "observedAt": "2026-11-28",
-        "reviewedAt": "2026-11-28",
-        "reviewer": "unreviewed",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "method": "manual",
         "checks": [
           {
@@ -157,11 +177,23 @@
             "at": "2026-11-30",
             "tool": "review-trail@cee2d49"
           }
+        ],
+        "reviewers": [
+          "claude-agent"
         ]
       },
       "deadline": "2026-09-09",
       "replacement": "Follow the Helm upgrade documentation to move to a maintained release.",
-      "confidenceNote": "Recorded evidence: no passing date check, source pointer, or recorded absence of a deadline, no human reviewer is recorded, no second official document or sole-publisher explanation is recorded."
+      "confidenceNote": "Recorded evidence: no passing date check, source pointer, or recorded absence of a deadline, no human reviewer is recorded, no second official document or sole-publisher explanation is recorded.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/helm",
+          "name": "Helm 4",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=4.0.0|<5.0.0",
+          "note": "Helm's Helm 3 end-of-life notice urges all users to migrate to Helm 4."
+        }
+      ]
     },
     {
       "id": "infrastructure.helm.eol-3",
@@ -177,13 +209,13 @@
         {
           "title": "Helm 3 End of Life",
           "url": "https://docs.helm.sh/blog/helm-v3-end-of-life/",
-          "accessedAt": "2026-11-28"
+          "accessedAt": "2026-12-06"
         }
       ],
       "provenance": {
         "observedAt": "2026-11-28",
-        "reviewedAt": "2026-11-28",
-        "reviewer": "unreviewed",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "method": "manual",
         "checks": [
           {
@@ -204,11 +236,23 @@
             "at": "2026-11-30",
             "tool": "review-trail@cee2d49"
           }
+        ],
+        "reviewers": [
+          "claude-agent"
         ]
       },
       "deadline": "2027-02-10",
       "replacement": "Follow the Helm upgrade documentation to move to a maintained release.",
-      "confidenceNote": "Recorded evidence: no passing date check, source pointer, or recorded absence of a deadline, no human reviewer is recorded, no second official document or sole-publisher explanation is recorded."
+      "confidenceNote": "Recorded evidence: no passing date check, source pointer, or recorded absence of a deadline, no human reviewer is recorded, no second official document or sole-publisher explanation is recorded.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/helm",
+          "name": "Helm 4",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=4.0.0|<5.0.0",
+          "note": "Helm's Helm 3 end-of-life notice urges all users to migrate to Helm 4."
+        }
+      ]
     },
     {
       "id": "infrastructure.odoo-enterprise.end-of-standard-support-15",
@@ -225,12 +269,19 @@
           "title": "Odoo standard and extended support",
           "url": "https://www.odoo.com/documentation/18.0/administration/supported_versions.html",
           "accessedAt": "2026-11-28"
+        },
+        {
+          "title": "Odoo standard vs. extended support",
+          "url": "https://www.odoo.com/documentation/18.0/administration/standard_extended_support.html",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260306015558/https://www.odoo.com/documentation/18.0/administration/standard_extended_support.html",
+          "archivedAt": "2026-03-06"
         }
       ],
       "provenance": {
         "observedAt": "2026-11-28",
-        "reviewedAt": "2026-11-28",
-        "reviewer": "unreviewed",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "method": "manual",
         "checks": [
           {
@@ -251,13 +302,25 @@
             "at": "2026-11-30",
             "tool": "review-trail@cee2d49"
           }
+        ],
+        "reviewers": [
+          "claude-agent"
         ]
       },
       "deadline": "2024-10-31",
       "x-infrastructure": {
         "endOfLifeMonth": "2024-10"
       },
-      "confidenceNote": "Recorded evidence: no passing date check, source pointer, or recorded absence of a deadline, no human reviewer is recorded, no second official document or sole-publisher explanation is recorded."
+      "confidenceNote": "Recorded evidence: no passing date check, source pointer, or recorded absence of a deadline, no human reviewer is recorded, no second official document or sole-publisher explanation is recorded.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/odoo-enterprise",
+          "name": "Odoo 18.0",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=18.0.0|<19.0.0",
+          "note": "Odoo lists 18.0 in standard support until September 2027 (planned); 17.0 standard support ended September 2026. Extended support requires an additional fee."
+        }
+      ]
     },
     {
       "id": "infrastructure.odoo-enterprise.end-of-standard-support-16",
@@ -274,12 +337,19 @@
           "title": "Odoo standard and extended support",
           "url": "https://www.odoo.com/documentation/18.0/administration/supported_versions.html",
           "accessedAt": "2026-11-28"
+        },
+        {
+          "title": "Odoo standard vs. extended support",
+          "url": "https://www.odoo.com/documentation/18.0/administration/standard_extended_support.html",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260306015558/https://www.odoo.com/documentation/18.0/administration/standard_extended_support.html",
+          "archivedAt": "2026-03-06"
         }
       ],
       "provenance": {
         "observedAt": "2026-11-28",
-        "reviewedAt": "2026-11-28",
-        "reviewer": "unreviewed",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "method": "manual",
         "checks": [
           {
@@ -300,13 +370,25 @@
             "at": "2026-11-30",
             "tool": "review-trail@cee2d49"
           }
+        ],
+        "reviewers": [
+          "claude-agent"
         ]
       },
       "deadline": "2025-09-30",
       "x-infrastructure": {
         "endOfLifeMonth": "2025-09"
       },
-      "confidenceNote": "Recorded evidence: no passing date check, source pointer, or recorded absence of a deadline, no human reviewer is recorded, no second official document or sole-publisher explanation is recorded."
+      "confidenceNote": "Recorded evidence: no passing date check, source pointer, or recorded absence of a deadline, no human reviewer is recorded, no second official document or sole-publisher explanation is recorded.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/odoo-enterprise",
+          "name": "Odoo 18.0",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=18.0.0|<19.0.0",
+          "note": "Odoo lists 18.0 in standard support until September 2027 (planned); 17.0 standard support ended September 2026. Extended support requires an additional fee."
+        }
+      ]
     },
     {
       "id": "infrastructure.odoo-enterprise.end-of-standard-support-17",
@@ -323,12 +405,19 @@
           "title": "Odoo standard and extended support",
           "url": "https://www.odoo.com/documentation/18.0/administration/supported_versions.html",
           "accessedAt": "2026-11-28"
+        },
+        {
+          "title": "Odoo standard vs. extended support",
+          "url": "https://www.odoo.com/documentation/18.0/administration/standard_extended_support.html",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260306015558/https://www.odoo.com/documentation/18.0/administration/standard_extended_support.html",
+          "archivedAt": "2026-03-06"
         }
       ],
       "provenance": {
         "observedAt": "2026-11-28",
-        "reviewedAt": "2026-11-28",
-        "reviewer": "unreviewed",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "method": "manual",
         "checks": [
           {
@@ -349,13 +438,25 @@
             "at": "2026-11-30",
             "tool": "review-trail@cee2d49"
           }
+        ],
+        "reviewers": [
+          "claude-agent"
         ]
       },
       "deadline": "2026-09-30",
       "x-infrastructure": {
         "endOfLifeMonth": "2026-09"
       },
-      "confidenceNote": "Recorded evidence: no passing date check, source pointer, or recorded absence of a deadline, no human reviewer is recorded, no second official document or sole-publisher explanation is recorded."
+      "confidenceNote": "Recorded evidence: no passing date check, source pointer, or recorded absence of a deadline, no human reviewer is recorded, no second official document or sole-publisher explanation is recorded.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/odoo-enterprise",
+          "name": "Odoo 18.0",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=18.0.0|<19.0.0",
+          "note": "Odoo lists 18.0 in standard support until September 2027 (planned); 17.0 standard support ended September 2026. Extended support requires an additional fee."
+        }
+      ]
     },
     {
       "id": "infrastructure.odoo-enterprise.end-of-standard-support-before-15",
@@ -372,12 +473,19 @@
           "title": "Odoo standard and extended support",
           "url": "https://www.odoo.com/documentation/18.0/administration/supported_versions.html",
           "accessedAt": "2026-11-28"
+        },
+        {
+          "title": "Odoo standard vs. extended support",
+          "url": "https://www.odoo.com/documentation/18.0/administration/standard_extended_support.html",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260306015558/https://www.odoo.com/documentation/18.0/administration/standard_extended_support.html",
+          "archivedAt": "2026-03-06"
         }
       ],
       "provenance": {
         "observedAt": "2026-11-28",
-        "reviewedAt": "2026-11-28",
-        "reviewer": "unreviewed",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "method": "manual",
         "checks": [
           {
@@ -398,9 +506,26 @@
             "at": "2026-11-30",
             "tool": "review-trail@cee2d49"
           }
+        ],
+        "reviewers": [
+          "claude-agent"
         ]
       },
-      "confidenceNote": "Recorded evidence: no passing date check, source pointer, or recorded absence of a deadline, no human reviewer is recorded, no second official document or sole-publisher explanation is recorded."
+      "confidenceNote": "Recorded evidence: no passing date check, source pointer, or recorded absence of a deadline, no human reviewer is recorded, no second official document or sole-publisher explanation is recorded.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/odoo-enterprise",
+          "name": "Odoo 18.0",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=18.0.0|<19.0.0",
+          "note": "Odoo lists 18.0 in standard support until September 2027 (planned); 17.0 standard support ended September 2026. Extended support requires an additional fee."
+        }
+      ],
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://www.odoo.com/documentation/18.0/administration/standard_extended_support.html",
+        "checkedAt": "2026-12-06"
+      }
     },
     {
       "id": "infrastructure.odoo.end-of-security-support-through-15",
@@ -416,13 +541,20 @@
         {
           "title": "Odoo source repository security policy",
           "url": "https://github.com/odoo/odoo/security/policy",
-          "accessedAt": "2026-11-28"
+          "accessedAt": "2026-12-06"
+        },
+        {
+          "title": "Odoo standard vs. extended support",
+          "url": "https://www.odoo.com/documentation/18.0/administration/standard_extended_support.html",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260306015558/https://www.odoo.com/documentation/18.0/administration/standard_extended_support.html",
+          "archivedAt": "2026-03-06"
         }
       ],
       "provenance": {
         "observedAt": "2026-11-28",
-        "reviewedAt": "2026-11-28",
-        "reviewer": "unreviewed",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "method": "manual",
         "checks": [
           {
@@ -443,9 +575,26 @@
             "at": "2026-11-30",
             "tool": "review-trail@cee2d49"
           }
+        ],
+        "reviewers": [
+          "claude-agent"
         ]
       },
-      "confidenceNote": "Recorded evidence: no passing date check, source pointer, or recorded absence of a deadline, no human reviewer is recorded, no second official document or sole-publisher explanation is recorded."
+      "confidenceNote": "Recorded evidence: no passing date check, source pointer, or recorded absence of a deadline, no human reviewer is recorded, no second official document or sole-publisher explanation is recorded.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/odoo",
+          "name": "Odoo 18.0",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=18.0.0|<19.0.0",
+          "note": "Odoo's support page lists 18.0 as the oldest version in standard support (security updates), until September 2027 (planned). The GitHub security policy lists 16.0 and later as supported without dates."
+        }
+      ],
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://github.com/odoo/odoo/security/policy",
+        "checkedAt": "2026-12-06"
+      }
     },
     {
       "id": "infrastructure.linux.lts-eol-5.10",
@@ -461,15 +610,15 @@
         {
           "title": "The Linux Kernel Archives: Active kernel releases",
           "url": "https://www.kernel.org/releases.html",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261117160824/https://www.kernel.org/releases.html",
           "archivedAt": "2026-11-17"
         }
       ],
       "provenance": {
         "observedAt": "2026-11-28",
-        "reviewedAt": "2026-11-28",
-        "reviewer": "unreviewed",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "method": "manual",
         "checks": [
           {
@@ -490,13 +639,25 @@
             "at": "2026-11-30",
             "tool": "review-trail@cee2d49"
           }
+        ],
+        "reviewers": [
+          "claude-agent"
         ]
       },
       "deadline": "2026-12-31",
       "x-infrastructure": {
         "endOfLifeMonth": "2026-12"
       },
-      "confidenceNote": "Recorded evidence: no passing date check, source pointer, or recorded absence of a deadline, no human reviewer is recorded, no second official document or sole-publisher explanation is recorded."
+      "confidenceNote": "Recorded evidence: no passing date check, source pointer, or recorded absence of a deadline, no human reviewer is recorded, no second official document or sole-publisher explanation is recorded.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/linux",
+          "name": "Linux 6.1 LTS",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=6.1.0|<6.2.0",
+          "note": "kernel.org lists 6.1 as a longterm kernel with projected EOL Dec 2027; projected dates are not fixed."
+        }
+      ]
     },
     {
       "id": "infrastructure.linux.lts-eol-5.15",
@@ -512,15 +673,15 @@
         {
           "title": "The Linux Kernel Archives: Active kernel releases",
           "url": "https://www.kernel.org/releases.html",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261117160824/https://www.kernel.org/releases.html",
           "archivedAt": "2026-11-17"
         }
       ],
       "provenance": {
         "observedAt": "2026-11-28",
-        "reviewedAt": "2026-11-28",
-        "reviewer": "unreviewed",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "method": "manual",
         "checks": [
           {
@@ -541,13 +702,25 @@
             "at": "2026-11-30",
             "tool": "review-trail@cee2d49"
           }
+        ],
+        "reviewers": [
+          "claude-agent"
         ]
       },
       "deadline": "2026-12-31",
       "x-infrastructure": {
         "endOfLifeMonth": "2026-12"
       },
-      "confidenceNote": "Recorded evidence: no passing date check, source pointer, or recorded absence of a deadline, no human reviewer is recorded, no second official document or sole-publisher explanation is recorded."
+      "confidenceNote": "Recorded evidence: no passing date check, source pointer, or recorded absence of a deadline, no human reviewer is recorded, no second official document or sole-publisher explanation is recorded.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/linux",
+          "name": "Linux 6.1 LTS",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=6.1.0|<6.2.0",
+          "note": "kernel.org lists 6.1 as a longterm kernel with projected EOL Dec 2027; projected dates are not fixed."
+        }
+      ]
     },
     {
       "id": "infrastructure.linux.lts-eol-6.1",
@@ -563,15 +736,15 @@
         {
           "title": "The Linux Kernel Archives: Active kernel releases",
           "url": "https://www.kernel.org/releases.html",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261117160824/https://www.kernel.org/releases.html",
           "archivedAt": "2026-11-17"
         }
       ],
       "provenance": {
         "observedAt": "2026-11-28",
-        "reviewedAt": "2026-11-28",
-        "reviewer": "unreviewed",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "method": "manual",
         "checks": [
           {
@@ -592,13 +765,25 @@
             "at": "2026-11-30",
             "tool": "review-trail@cee2d49"
           }
+        ],
+        "reviewers": [
+          "claude-agent"
         ]
       },
       "deadline": "2027-12-31",
       "x-infrastructure": {
         "endOfLifeMonth": "2027-12"
       },
-      "confidenceNote": "Recorded evidence: no passing date check, source pointer, or recorded absence of a deadline, no human reviewer is recorded, no second official document or sole-publisher explanation is recorded."
+      "confidenceNote": "Recorded evidence: no passing date check, source pointer, or recorded absence of a deadline, no human reviewer is recorded, no second official document or sole-publisher explanation is recorded.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/linux",
+          "name": "Linux 6.6 LTS",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=6.6.0|<6.7.0",
+          "note": "kernel.org lists 6.6 as a longterm kernel with projected EOL Dec 2027; projected dates are not fixed."
+        }
+      ]
     },
     {
       "id": "infrastructure.linux.lts-eol-6.6",
@@ -614,15 +799,15 @@
         {
           "title": "The Linux Kernel Archives: Active kernel releases",
           "url": "https://www.kernel.org/releases.html",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261117160824/https://www.kernel.org/releases.html",
           "archivedAt": "2026-11-17"
         }
       ],
       "provenance": {
         "observedAt": "2026-11-28",
-        "reviewedAt": "2026-11-28",
-        "reviewer": "unreviewed",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "method": "manual",
         "checks": [
           {
@@ -643,13 +828,25 @@
             "at": "2026-11-30",
             "tool": "review-trail@cee2d49"
           }
+        ],
+        "reviewers": [
+          "claude-agent"
         ]
       },
       "deadline": "2027-12-31",
       "x-infrastructure": {
         "endOfLifeMonth": "2027-12"
       },
-      "confidenceNote": "Recorded evidence: no passing date check, source pointer, or recorded absence of a deadline, no human reviewer is recorded, no second official document or sole-publisher explanation is recorded."
+      "confidenceNote": "Recorded evidence: no passing date check, source pointer, or recorded absence of a deadline, no human reviewer is recorded, no second official document or sole-publisher explanation is recorded.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/linux",
+          "name": "Linux 6.12 LTS",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=6.12.0|<6.13.0",
+          "note": "kernel.org lists 6.12 as a longterm kernel with projected EOL Dec 2028; projected dates are not fixed."
+        }
+      ]
     },
     {
       "id": "infrastructure.linux.lts-eol-6.12",
@@ -665,15 +862,15 @@
         {
           "title": "The Linux Kernel Archives: Active kernel releases",
           "url": "https://www.kernel.org/releases.html",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261117160824/https://www.kernel.org/releases.html",
           "archivedAt": "2026-11-17"
         }
       ],
       "provenance": {
         "observedAt": "2026-11-28",
-        "reviewedAt": "2026-11-28",
-        "reviewer": "unreviewed",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "method": "manual",
         "checks": [
           {
@@ -694,13 +891,25 @@
             "at": "2026-11-30",
             "tool": "review-trail@cee2d49"
           }
+        ],
+        "reviewers": [
+          "claude-agent"
         ]
       },
       "deadline": "2028-12-31",
       "x-infrastructure": {
         "endOfLifeMonth": "2028-12"
       },
-      "confidenceNote": "Recorded evidence: no passing date check, source pointer, or recorded absence of a deadline, no human reviewer is recorded, no second official document or sole-publisher explanation is recorded."
+      "confidenceNote": "Recorded evidence: no passing date check, source pointer, or recorded absence of a deadline, no human reviewer is recorded, no second official document or sole-publisher explanation is recorded.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/linux",
+          "name": "Linux 6.18 LTS",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=6.18.0|<6.19.0",
+          "note": "kernel.org lists 6.18 as a longterm kernel with projected EOL Dec 2028; projected dates are not fixed. It shares the 6.12 projected EOL."
+        }
+      ]
     },
     {
       "id": "infrastructure.linux.lts-eol-6.18",
@@ -716,15 +925,15 @@
         {
           "title": "The Linux Kernel Archives: Active kernel releases",
           "url": "https://www.kernel.org/releases.html",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261117160824/https://www.kernel.org/releases.html",
           "archivedAt": "2026-11-17"
         }
       ],
       "provenance": {
         "observedAt": "2026-11-28",
-        "reviewedAt": "2026-11-28",
-        "reviewer": "unreviewed",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "method": "manual",
         "checks": [
           {
@@ -745,13 +954,20 @@
             "at": "2026-11-30",
             "tool": "review-trail@cee2d49"
           }
+        ],
+        "reviewers": [
+          "claude-agent"
         ]
       },
       "deadline": "2028-12-31",
       "x-infrastructure": {
         "endOfLifeMonth": "2028-12"
       },
-      "confidenceNote": "Recorded evidence: no passing date check, source pointer, or recorded absence of a deadline, no human reviewer is recorded, no second official document or sole-publisher explanation is recorded."
+      "confidenceNote": "Recorded evidence: no passing date check, source pointer, or recorded absence of a deadline, no human reviewer is recorded, no second official document or sole-publisher explanation is recorded.",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.kernel.org/releases.html"
+      }
     },
     {
       "id": "infrastructure.linux-cip.slts-eol-4.4",
@@ -772,13 +988,13 @@
         {
           "title": "Civil Infrastructure Platform: CIP kernel schedule",
           "url": "https://gitlab.com/cip-project/cip-lifecycle/-/raw/master/cip-kernel.yml",
-          "accessedAt": "2026-11-28"
+          "accessedAt": "2026-12-06"
         }
       ],
       "provenance": {
         "observedAt": "2026-11-28",
-        "reviewedAt": "2026-11-28",
-        "reviewer": "unreviewed",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "method": "manual",
         "checks": [
           {
@@ -793,13 +1009,25 @@
             "at": "2026-12-05",
             "tool": "review-trail@cee2d49"
           }
+        ],
+        "reviewers": [
+          "claude-agent"
         ]
       },
       "deadline": "2027-01-31",
       "x-infrastructure": {
         "endOfLifeMonth": "2027-01"
       },
-      "confidenceNote": "Recorded evidence: no passing date check, source pointer, or recorded absence of a deadline, no human reviewer is recorded."
+      "confidenceNote": "Recorded evidence: no passing date check, source pointer, or recorded absence of a deadline, no human reviewer is recorded.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/linux-cip",
+          "name": "Linux CIP SLTS 4.19",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=4.19.0|<4.20.0",
+          "note": "The CIP kernel lifecycle file projects Phase 2 maintenance of 4.19 until 2029-01-01. End dates are projected, not fixed."
+        }
+      ]
     },
     {
       "id": "infrastructure.linux-cip.slts-eol-4.19",
@@ -820,13 +1048,13 @@
         {
           "title": "Civil Infrastructure Platform: CIP kernel schedule",
           "url": "https://gitlab.com/cip-project/cip-lifecycle/-/raw/master/cip-kernel.yml",
-          "accessedAt": "2026-11-28"
+          "accessedAt": "2026-12-06"
         }
       ],
       "provenance": {
         "observedAt": "2026-11-28",
-        "reviewedAt": "2026-11-28",
-        "reviewer": "unreviewed",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "method": "manual",
         "checks": [
           {
@@ -841,13 +1069,25 @@
             "at": "2026-12-05",
             "tool": "review-trail@cee2d49"
           }
+        ],
+        "reviewers": [
+          "claude-agent"
         ]
       },
       "deadline": "2029-01-31",
       "x-infrastructure": {
         "endOfLifeMonth": "2029-01"
       },
-      "confidenceNote": "Recorded evidence: no passing date check, source pointer, or recorded absence of a deadline, no human reviewer is recorded."
+      "confidenceNote": "Recorded evidence: no passing date check, source pointer, or recorded absence of a deadline, no human reviewer is recorded.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/linux-cip",
+          "name": "Linux CIP SLTS 5.10",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=5.10.0|<5.11.0",
+          "note": "The CIP kernel lifecycle file projects Phase 2 maintenance of 5.10 until 2031-01-01. End dates are projected, not fixed."
+        }
+      ]
     },
     {
       "id": "infrastructure.linux-cip.slts-eol-5.10",
@@ -868,13 +1108,13 @@
         {
           "title": "Civil Infrastructure Platform: CIP kernel schedule",
           "url": "https://gitlab.com/cip-project/cip-lifecycle/-/raw/master/cip-kernel.yml",
-          "accessedAt": "2026-11-28"
+          "accessedAt": "2026-12-06"
         }
       ],
       "provenance": {
         "observedAt": "2026-11-28",
-        "reviewedAt": "2026-11-28",
-        "reviewer": "unreviewed",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "method": "manual",
         "checks": [
           {
@@ -889,13 +1129,25 @@
             "at": "2026-12-05",
             "tool": "review-trail@cee2d49"
           }
+        ],
+        "reviewers": [
+          "claude-agent"
         ]
       },
       "deadline": "2031-01-31",
       "x-infrastructure": {
         "endOfLifeMonth": "2031-01"
       },
-      "confidenceNote": "Recorded evidence: no passing date check, source pointer, or recorded absence of a deadline, no human reviewer is recorded."
+      "confidenceNote": "Recorded evidence: no passing date check, source pointer, or recorded absence of a deadline, no human reviewer is recorded.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/linux-cip",
+          "name": "Linux CIP SLTS 6.1",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=6.1.0|<6.2.0",
+          "note": "The CIP kernel lifecycle file projects Phase 2 maintenance of 6.1 until 2033-08-01. End dates are projected, not fixed."
+        }
+      ]
     },
     {
       "id": "infrastructure.linux-cip.slts-eol-6.1",
@@ -916,13 +1168,13 @@
         {
           "title": "Civil Infrastructure Platform: CIP kernel schedule",
           "url": "https://gitlab.com/cip-project/cip-lifecycle/-/raw/master/cip-kernel.yml",
-          "accessedAt": "2026-11-28"
+          "accessedAt": "2026-12-06"
         }
       ],
       "provenance": {
         "observedAt": "2026-11-28",
-        "reviewedAt": "2026-11-28",
-        "reviewer": "unreviewed",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "method": "manual",
         "checks": [
           {
@@ -937,13 +1189,25 @@
             "at": "2026-12-05",
             "tool": "review-trail@cee2d49"
           }
+        ],
+        "reviewers": [
+          "claude-agent"
         ]
       },
       "deadline": "2033-08-31",
       "x-infrastructure": {
         "endOfLifeMonth": "2033-08"
       },
-      "confidenceNote": "Recorded evidence: no passing date check, source pointer, or recorded absence of a deadline, no human reviewer is recorded."
+      "confidenceNote": "Recorded evidence: no passing date check, source pointer, or recorded absence of a deadline, no human reviewer is recorded.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/linux-cip",
+          "name": "Linux CIP SLTS 6.12",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=6.12.0|<6.13.0",
+          "note": "The CIP kernel lifecycle file projects Phase 2 maintenance of 6.12 until 2035-06-01. End dates are projected, not fixed."
+        }
+      ]
     },
     {
       "id": "infrastructure.linux-cip.slts-eol-6.12",
@@ -964,13 +1228,13 @@
         {
           "title": "Civil Infrastructure Platform: CIP kernel schedule",
           "url": "https://gitlab.com/cip-project/cip-lifecycle/-/raw/master/cip-kernel.yml",
-          "accessedAt": "2026-11-28"
+          "accessedAt": "2026-12-06"
         }
       ],
       "provenance": {
         "observedAt": "2026-11-28",
-        "reviewedAt": "2026-11-28",
-        "reviewer": "unreviewed",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "method": "manual",
         "checks": [
           {
@@ -985,13 +1249,20 @@
             "at": "2026-12-05",
             "tool": "review-trail@cee2d49"
           }
+        ],
+        "reviewers": [
+          "claude-agent"
         ]
       },
       "deadline": "2035-06-30",
       "x-infrastructure": {
         "endOfLifeMonth": "2035-06"
       },
-      "confidenceNote": "Recorded evidence: no passing date check, source pointer, or recorded absence of a deadline, no human reviewer is recorded."
+      "confidenceNote": "Recorded evidence: no passing date check, source pointer, or recorded absence of a deadline, no human reviewer is recorded.",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://gitlab.com/cip-project/cip-lifecycle/-/raw/master/cip-kernel.yml"
+      }
     },
     {
       "id": "infrastructure.minio.end-of-active-support",
@@ -1007,13 +1278,13 @@
         {
           "title": "MinIO Community Edition maintenance announcement",
           "url": "https://github.com/minio/minio/commit/27742d469462e1561c776f88ca7a1f26816d69e2",
-          "accessedAt": "2026-11-28"
+          "accessedAt": "2026-12-06"
         }
       ],
       "provenance": {
         "observedAt": "2026-11-28",
-        "reviewedAt": "2026-11-28",
-        "reviewer": "unreviewed",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "method": "manual",
         "checks": [
           {
@@ -1034,10 +1305,21 @@
             "at": "2026-11-30",
             "tool": "review-trail@cee2d49"
           }
+        ],
+        "reviewers": [
+          "claude-agent"
         ]
       },
       "deadline": "2025-12-03",
-      "confidenceNote": "Recorded evidence: no passing date check, source pointer, or recorded absence of a deadline, no human reviewer is recorded, no second official document or sole-publisher explanation is recorded."
+      "confidenceNote": "Recorded evidence: no passing date check, source pointer, or recorded absence of a deadline, no human reviewer is recorded, no second official document or sole-publisher explanation is recorded.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/minio-aistor",
+          "name": "MinIO AIStor",
+          "kind": "alternative",
+          "note": "The maintenance-mode notice points users to MinIO AIStor for enterprise support and actively maintained versions."
+        }
+      ]
     },
     {
       "id": "infrastructure.minio-community-binary.end-of-support",
@@ -1053,7 +1335,7 @@
         {
           "title": "MinIO Community Edition: Legacy binary releases",
           "url": "https://github.com/minio/minio/blob/master/README.md#legacy-binary-releases",
-          "accessedAt": "2026-11-28"
+          "accessedAt": "2026-12-06"
         },
         {
           "title": "MinIO Community Edition binary release example",
@@ -1063,8 +1345,8 @@
       ],
       "provenance": {
         "observedAt": "2026-11-28",
-        "reviewedAt": "2026-11-28",
-        "reviewer": "unreviewed",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "method": "manual",
         "checks": [
           {
@@ -1085,9 +1367,31 @@
             "at": "2026-11-30",
             "tool": "review-trail@cee2d49"
           }
+        ],
+        "reviewers": [
+          "claude-agent"
         ]
       },
-      "confidenceNote": "Recorded evidence: no passing date check, source pointer, or recorded absence of a deadline, no human reviewer is recorded."
+      "confidenceNote": "Recorded evidence: no passing date check, source pointer, or recorded absence of a deadline, no human reviewer is recorded.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/minio-aistor",
+          "name": "MinIO AIStor Free",
+          "kind": "alternative",
+          "note": "The MinIO README lists AIStor Free as a full-featured standalone edition for community use under a free license."
+        },
+        {
+          "purl": "pkg:generic/minio-aistor",
+          "name": "MinIO AIStor Enterprise",
+          "kind": "alternative",
+          "note": "The MinIO README lists AIStor Enterprise as the distributed edition with commercial support."
+        }
+      ],
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://github.com/minio/minio/blob/master/README.md#legacy-binary-releases",
+        "checkedAt": "2026-12-06"
+      }
     }
   ]
 }

@@ -28,9 +28,12 @@ test("replacementsFor covers a rule with structured items, a rule with text only
   assert.equal(nodeSassReplacements[0]?.purl, "pkg:npm/sass");
   assert.equal(nodeSassReplacements[0]?.kind, "successor");
 
-  // Rule with text only (e.g. left-pad has language feature guidance but no package replacements)
+  // left-pad names a built-in language feature, recorded as an alternative rather than a package
   const leftPadReplacements = replacementsFor("pkg:npm/left-pad", "1.3.0");
-  assert.deepEqual(leftPadReplacements, []);
+  assert.deepEqual(
+    leftPadReplacements.map(({ purl, kind }) => [purl, kind]),
+    [["pkg:generic/ecmascript/String.prototype.padStart", "alternative"]],
+  );
 
   // No match
   const noMatchReplacements = replacementsFor("pkg:npm/express", "4.21.0");

@@ -2,7 +2,7 @@
   "asOf": "2026-04-01",
   "within": "90d",
   "since": "2026-01-01",
-  "count": 23,
+  "count": 24,
   "items": [
     {
       "ruleId": "container.alpine.eol-3.20-and-older",
@@ -151,6 +151,47 @@
       "reviewedAt": "2026-11-28"
     },
     {
+      "ruleId": "go.module.cloud.google.com.go.pubsub.deprecated",
+      "purl": "pkg:golang/cloud.google.com/go/pubsub",
+      "ecosystem": "go",
+      "event": "deprecated",
+      "title": "cloud.google.com/go/pubsub is deprecated",
+      "severity": "medium",
+      "deadline": "2026-03-31",
+      "daysAgo": 1,
+      "estimated": false,
+      "replacement": "cloud.google.com/go/pubsub/v2",
+      "sources": [
+        {
+          "title": "cloud.google.com/go/pubsub v1.51.1 go.mod",
+          "url": "https://proxy.golang.org/cloud.google.com/go/pubsub/@v/v1.51.1.mod",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://raw.githubusercontent.com/googleapis/google-cloud-go/f059575f4169f72cd07f5057ce11e7b8ea278e6f/pubsub/go.mod",
+          "archivedAt": "2026-08-20"
+        },
+        {
+          "title": "Go module deprecation reference",
+          "url": "https://go.dev/ref/mod#go-mod-file-module-deprecation",
+          "accessedAt": "2026-10-20",
+          "archiveUrl": "https://web.archive.org/web/20261021035006/https://go.dev/ref/mod",
+          "archivedAt": "2026-10-21"
+        },
+        {
+          "title": "cloud.google.com/go/pubsub v1.50.2 go.mod (first release with the Deprecated directive)",
+          "url": "https://proxy.golang.org/cloud.google.com/go/pubsub/@v/v1.50.2.mod",
+          "accessedAt": "2026-12-06"
+        },
+        {
+          "title": "cloud.google.com/go/pubsub v1.50.2 release info",
+          "url": "https://proxy.golang.org/cloud.google.com/go/pubsub/@v/v1.50.2.info",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261205230143/https://proxy.golang.org/cloud.google.com/go/pubsub/@v/v1.50.2.info",
+          "archivedAt": "2026-12-05"
+        }
+      ],
+      "reviewedAt": "2026-12-06"
+    },
+    {
       "ruleId": "kubernetes.azure-aks.1-32",
       "purl": "pkg:generic/azure-aks",
       "ecosystem": "kubernetes",
@@ -187,7 +228,7 @@
         {
           "title": "Node.js deprecations: DEP0205",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -199,7 +240,7 @@
           "archivedAt": "2026-10-22"
         }
       ],
-      "reviewedAt": "2026-12-05"
+      "reviewedAt": "2026-12-06"
     },
     {
       "ruleId": "kubernetes.amazon-eks.1-32",
@@ -293,7 +334,7 @@
           "archivedAt": "2026-10-23"
         }
       ],
-      "reviewedAt": "2026-10-23"
+      "reviewedAt": "2026-12-06"
     },
     {
       "ruleId": "java.cle.maven.21657.c027f04509365276",
@@ -506,7 +547,7 @@
         {
           "title": "go.opentelemetry.io/otel/exporters/zipkin v1.47.0 go.mod",
           "url": "https://proxy.golang.org/go.opentelemetry.io/otel/exporters/zipkin/@v/v1.47.0.mod",
-          "accessedAt": "2026-10-20",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261020000000/https://proxy.golang.org/go.opentelemetry.io/otel/exporters/zipkin/@v/v1.47.0.mod",
           "archivedAt": "2026-10-20"
         },
@@ -530,9 +571,16 @@
           "accessedAt": "2026-12-05",
           "archiveUrl": "https://raw.githubusercontent.com/open-telemetry/opentelemetry-go/a3a5317c5caed1656fb5b301b66dfeb3c4c944e0/exporters/zipkin/go.mod",
           "archivedAt": "2026-02-02"
+        },
+        {
+          "title": "OpenTelemetry blog: Deprecating Zipkin Exporter",
+          "url": "https://opentelemetry.io/blog/2025/deprecating-zipkin-exporters/",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261009073023/https://opentelemetry.io/blog/2025/deprecating-zipkin-exporters/",
+          "archivedAt": "2026-10-09"
         }
       ],
-      "reviewedAt": "2026-12-05"
+      "reviewedAt": "2026-12-06"
     },
     {
       "ruleId": "database.google-cloud-sql-postgresql.extended-support-13",

@@ -1663,10 +1663,11 @@
       ],
       "provenance": {
         "observedAt": "2026-10-23",
-        "reviewedAt": "2026-10-23",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -1732,7 +1733,23 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "replacements": [
+        {
+          "purl": "pkg:composer/laravel/framework",
+          "name": "Laravel 12",
+          "kind": "upgrade",
+          "vers": "vers:composer/>=12.0.0|<13.0.0-0",
+          "note": "Oldest line the Laravel support policy lists as supported (PHP 8.2 - 8.5), with security fixes until 2027-02-24, within 90 days of 2026-12-06."
+        },
+        {
+          "purl": "pkg:composer/laravel/framework",
+          "name": "Laravel 13",
+          "kind": "upgrade",
+          "vers": "vers:composer/>=13.0.0|<14.0.0-0",
+          "note": "Requires PHP 8.3 or later. Security fixes until 2028-03-17."
+        }
+      ]
     },
     {
       "id": "php.package.laravel.framework-11.end-of-support",
@@ -1770,10 +1787,11 @@
       ],
       "provenance": {
         "observedAt": "2026-10-23",
-        "reviewedAt": "2026-10-23",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -1845,7 +1863,23 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "replacements": [
+        {
+          "purl": "pkg:composer/laravel/framework",
+          "name": "Laravel 12",
+          "kind": "upgrade",
+          "vers": "vers:composer/>=12.0.0|<13.0.0-0",
+          "note": "Oldest line the Laravel support policy lists as supported (PHP 8.2 - 8.5), with security fixes until 2027-02-24, within 90 days of 2026-12-06."
+        },
+        {
+          "purl": "pkg:composer/laravel/framework",
+          "name": "Laravel 13",
+          "kind": "upgrade",
+          "vers": "vers:composer/>=13.0.0|<14.0.0-0",
+          "note": "Requires PHP 8.3 or later. Security fixes until 2028-03-17."
+        }
+      ]
     },
     {
       "id": "php.package.laravel.framework-12.end-of-active-support",
@@ -1861,13 +1895,13 @@
         {
           "title": "Laravel support policy",
           "url": "https://laravel.com/docs/13.x/releases#support-policy",
-          "accessedAt": "2026-12-02"
+          "accessedAt": "2026-12-06"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-02",
-        "reviewedAt": "2026-12-02",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "method": "manual",
         "checks": [
           {
@@ -1882,10 +1916,22 @@
             "at": "2026-12-05",
             "tool": "review-trail@cee2d49"
           }
+        ],
+        "reviewers": [
+          "claude-agent"
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record, no second official document or sole-publisher note."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record, no second official document or sole-publisher note.",
+      "replacements": [
+        {
+          "purl": "pkg:composer/laravel/framework",
+          "name": "Laravel 13",
+          "kind": "upgrade",
+          "vers": "vers:composer/>=13.0.0|<14.0.0-0",
+          "note": "Requires PHP 8.3 or later. The support policy lists bug fixes until Q3 2027 and security fixes until 2028-03-17."
+        }
+      ]
     },
     {
       "id": "php.package.laravel.framework-12.end-of-support",
@@ -1901,13 +1947,13 @@
         {
           "title": "Laravel support policy",
           "url": "https://laravel.com/docs/13.x/releases#support-policy",
-          "accessedAt": "2026-12-02"
+          "accessedAt": "2026-12-06"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-02",
-        "reviewedAt": "2026-12-02",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "method": "manual",
         "checks": [
           {
@@ -1922,10 +1968,22 @@
             "at": "2026-12-05",
             "tool": "review-trail@cee2d49"
           }
+        ],
+        "reviewers": [
+          "claude-agent"
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record, no second official document or sole-publisher note."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record, no second official document or sole-publisher note.",
+      "replacements": [
+        {
+          "purl": "pkg:composer/laravel/framework",
+          "name": "Laravel 13",
+          "kind": "upgrade",
+          "vers": "vers:composer/>=13.0.0|<14.0.0-0",
+          "note": "Requires PHP 8.3 or later. The support policy lists bug fixes until Q3 2027 and security fixes until 2028-03-17."
+        }
+      ]
     },
     {
       "id": "php.package.laravel.framework-13.end-of-support",

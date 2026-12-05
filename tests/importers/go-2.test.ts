@@ -32,7 +32,10 @@ test("recorded drafts match the reviewed rules and never mutate the Go registry"
   assert.equal(diff.added.length, 0);
   assert.equal(diff.unchanged.length + diff.acknowledged.length, GO_MODULE_CANDIDATES.length);
   assert.deepEqual(diff.acknowledged, [
+    "go.module.cloud.google.com.go.pubsub.deprecated",
     "go.module.github.com.discord.lilliput.deprecated",
+    "go.module.github.com.golang.protobuf.deprecated",
+    "go.module.github.com.streadway.amqp.deprecated",
     "go.module.go.opentelemetry.io.otel.exporters.zipkin.deprecated",
   ]);
   assert.deepEqual([diff.changed, diff.removed, diff.duplicates], [[], [], []]);

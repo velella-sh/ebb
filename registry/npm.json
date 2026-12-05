@@ -281,18 +281,19 @@
         {
           "title": "left-pad registry deprecation notice",
           "url": "https://registry.npmjs.org/left-pad",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261019193007/https://registry.npmjs.org/left-pad",
           "archivedAt": "2026-10-19"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-13",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -374,7 +375,15 @@
       "singleSource": {
         "reason": "sole-publisher",
         "note": "npm publishes flags for all released versions."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/ecmascript/String.prototype.padStart",
+          "name": "String.prototype.padStart()",
+          "kind": "alternative",
+          "note": "Named in the registry deprecation message"
+        }
+      ]
     },
     {
       "id": "npm.package.hapi.joi.deprecated",
@@ -2145,18 +2154,19 @@
         {
           "title": "querystring registry metadata",
           "url": "https://registry.npmjs.org/querystring/latest",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/querystring/latest",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -2215,7 +2225,15 @@
         "reason": "vendor-gives-no-date",
         "source": "https://registry.npmjs.org/querystring/latest",
         "checkedAt": "2026-12-05"
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/ecmascript/URLSearchParams",
+          "name": "URLSearchParams",
+          "kind": "alternative",
+          "note": "Named in the registry deprecation message"
+        }
+      ]
     },
     {
       "id": "npm.package.request-promise.deprecated",
@@ -2241,7 +2259,7 @@
         {
           "title": "request-promise registry metadata",
           "url": "https://registry.npmjs.org/request-promise/latest",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/request-promise/latest",
           "archivedAt": "2026-10-16"
         },
@@ -2255,11 +2273,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -2318,6 +2337,10 @@
         "reason": "vendor-gives-no-date",
         "source": "https://registry.npmjs.org/request-promise/latest",
         "checkedAt": "2026-12-05"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://registry.npmjs.org/request-promise/latest"
       }
     },
     {
@@ -2344,7 +2367,7 @@
         {
           "title": "request-promise-native registry metadata",
           "url": "https://registry.npmjs.org/request-promise-native/latest",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/request-promise-native/latest",
           "archivedAt": "2026-10-16"
         },
@@ -2358,11 +2381,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -2421,6 +2445,10 @@
         "reason": "vendor-gives-no-date",
         "source": "https://registry.npmjs.org/request-promise-native/latest",
         "checkedAt": "2026-12-05"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://registry.npmjs.org/request-promise-native/latest"
       }
     },
     {
@@ -2644,18 +2672,19 @@
         {
           "title": "stable registry metadata",
           "url": "https://registry.npmjs.org/stable/latest",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/stable/latest",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -2708,7 +2737,15 @@
         "reason": "vendor-gives-no-date",
         "source": "https://www.npmjs.com/package/stable",
         "checkedAt": "2026-12-05"
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/ecmascript/Array.prototype.sort",
+          "name": "Array.prototype.sort",
+          "kind": "alternative",
+          "note": "Named in the registry deprecation message: Array#sort() is guaranteed stable"
+        }
+      ]
     },
     {
       "id": "npm.package.abab.deprecated",
@@ -2731,18 +2768,19 @@
         {
           "title": "abab registry metadata",
           "url": "https://registry.npmjs.org/abab/latest",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/abab/latest",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -2795,7 +2833,21 @@
         "reason": "vendor-gives-no-date",
         "source": "https://registry.npmjs.org/abab/latest",
         "checkedAt": "2026-12-05"
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/ecmascript/atob",
+          "name": "atob()",
+          "kind": "alternative",
+          "note": "Platform-native method named in the registry deprecation message"
+        },
+        {
+          "purl": "pkg:generic/ecmascript/btoa",
+          "name": "btoa()",
+          "kind": "alternative",
+          "note": "Platform-native method named in the registry deprecation message"
+        }
+      ]
     },
     {
       "id": "npm.package.domexception.deprecated",
@@ -2818,18 +2870,19 @@
         {
           "title": "domexception registry metadata",
           "url": "https://registry.npmjs.org/domexception/latest",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/domexception/latest",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -2882,7 +2935,15 @@
         "reason": "vendor-gives-no-date",
         "source": "https://www.npmjs.com/package/domexception",
         "checkedAt": "2026-12-05"
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/ecmascript/DOMException",
+          "name": "DOMException",
+          "kind": "alternative",
+          "note": "Platform-native class named in the registry deprecation message"
+        }
+      ]
     },
     {
       "id": "npm.package.w3c-hr-time.deprecated",
@@ -2905,18 +2966,19 @@
         {
           "title": "w3c-hr-time registry metadata",
           "url": "https://registry.npmjs.org/w3c-hr-time/latest",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/w3c-hr-time/latest",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -2969,7 +3031,21 @@
         "reason": "vendor-gives-no-date",
         "source": "https://www.npmjs.com/package/w3c-hr-time",
         "checkedAt": "2026-12-05"
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/ecmascript/performance.now",
+          "name": "performance.now()",
+          "kind": "alternative",
+          "note": "Platform-native method named in the registry deprecation message"
+        },
+        {
+          "purl": "pkg:generic/ecmascript/performance.timeOrigin",
+          "name": "performance.timeOrigin",
+          "kind": "alternative",
+          "note": "Platform-native property named in the registry deprecation message"
+        }
+      ]
     },
     {
       "id": "npm.package.sourcemap-codec.deprecated",
@@ -3274,18 +3350,19 @@
         {
           "title": "q registry metadata",
           "url": "https://registry.npmjs.org/q/latest",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/q/latest",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -3344,7 +3421,27 @@
         "reason": "vendor-gives-no-date",
         "source": "https://registry.npmjs.org/q/latest",
         "checkedAt": "2026-12-05"
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/ecmascript/Promise",
+          "name": "Promise",
+          "kind": "alternative",
+          "note": "The registry deprecation message says users can almost certainly migrate to the native JavaScript promise"
+        },
+        {
+          "purl": "pkg:npm/%40endo/eventual-send",
+          "name": "@endo/eventual-send",
+          "kind": "alternative",
+          "note": "Named in the deprecation message for CapTP with native promises"
+        },
+        {
+          "purl": "pkg:npm/%40endo/captp",
+          "name": "@endo/captp",
+          "kind": "alternative",
+          "note": "Named in the deprecation message for CapTP with native promises"
+        }
+      ]
     },
     {
       "id": "npm.package.lodash-get.deprecated",
@@ -3367,18 +3464,19 @@
         {
           "title": "lodash.get registry metadata",
           "url": "https://registry.npmjs.org/lodash.get/latest",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/lodash.get/latest",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -3431,7 +3529,15 @@
         "reason": "vendor-gives-no-date",
         "source": "https://registry.npmjs.org/lodash.get/latest",
         "checkedAt": "2026-12-05"
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/ecmascript/OptionalChaining",
+          "name": "Optional chaining (?.)",
+          "kind": "alternative",
+          "note": "Named in the registry deprecation message"
+        }
+      ]
     },
     {
       "id": "npm.package.lodash-isequal.deprecated",
@@ -3454,18 +3560,19 @@
         {
           "title": "lodash.isequal registry metadata",
           "url": "https://registry.npmjs.org/lodash.isequal/latest",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/lodash.isequal/latest",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -3524,7 +3631,15 @@
         "reason": "vendor-gives-no-date",
         "source": "https://registry.npmjs.org/lodash.isequal/latest",
         "checkedAt": "2026-12-05"
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/nodejs/util.isDeepStrictEqual",
+          "name": "util.isDeepStrictEqual",
+          "kind": "alternative",
+          "note": "Named in the registry deprecation message (require('node:util'))"
+        }
+      ]
     },
     {
       "id": "npm.package.npmlog.eol",
@@ -4376,7 +4491,7 @@
         {
           "title": "resolve-url registry metadata",
           "url": "https://registry.npmjs.org/resolve-url/latest",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/resolve-url/latest",
           "archivedAt": "2026-10-16"
         },
@@ -4390,11 +4505,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -4447,7 +4563,15 @@
         "reason": "vendor-gives-no-date",
         "source": "https://www.npmjs.com/package/resolve-url",
         "checkedAt": "2026-12-05"
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/ecmascript/URL",
+          "name": "URL",
+          "kind": "alternative",
+          "note": "Named in the package README: use URL to resolve URLs in the browser"
+        }
+      ]
     },
     {
       "id": "npm.package.babel-eslint.deprecated",
@@ -4797,18 +4921,26 @@
         {
           "title": "crypto-js registry metadata",
           "url": "https://registry.npmjs.org/crypto-js/latest",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261019000000/https://registry.npmjs.org/crypto-js/latest",
           "archivedAt": "2026-10-19"
+        },
+        {
+          "title": "crypto-js registry document and README",
+          "url": "https://registry.npmjs.org/crypto-js",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260221100658/https://registry.npmjs.org/crypto-js",
+          "archivedAt": "2026-02-21"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-19",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -4877,7 +5009,15 @@
         "reason": "vendor-gives-no-date",
         "source": "https://www.npmjs.com/package/crypto-js",
         "checkedAt": "2026-12-05"
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/nodejs/crypto",
+          "name": "crypto (Node.js native module)",
+          "kind": "alternative",
+          "note": "The README states development is discontinued and says to go for the native crypto module"
+        }
+      ]
     },
     {
       "id": "npm.package.eslint-plugin-nuxt.deprecated",
@@ -8819,18 +8959,18 @@
         {
           "url": "https://registry.npmjs.org/@types%2Fuuid/3.3.27",
           "title": "npm registry: @types/uuid@3.3.27",
-          "accessedAt": "2026-12-05"
+          "accessedAt": "2026-12-06"
         },
         {
           "title": "npm registry: @types/uuid@3.3.28",
           "url": "https://registry.npmjs.org/@types%2Fuuid/3.3.28",
-          "accessedAt": "2026-12-05"
+          "accessedAt": "2026-12-06"
         }
       ],
       "provenance": {
-        "reviewer": "codex-agent",
+        "reviewer": "claude-agent",
         "observedAt": "2026-11-28",
-        "reviewedAt": "2026-12-05",
+        "reviewedAt": "2026-12-06",
         "method": "upstream",
         "checks": [
           {
@@ -8853,7 +8993,8 @@
           }
         ],
         "reviewers": [
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ]
       },
       "replacement": "Use @types/uuidjs for the uuid.js package.",
@@ -8866,7 +9007,15 @@
         "reason": "vendor-gives-no-date",
         "source": "https://registry.npmjs.org/@types%2Fuuid/3.3.27",
         "checkedAt": "2026-12-05"
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:npm/%40types/uuidjs",
+          "name": "@types/uuidjs",
+          "kind": "successor",
+          "note": "Named in the registry deprecation message for uuid.js typings"
+        }
+      ]
     },
     {
       "id": "npm.package.types-uuid.deprecated-stub",
