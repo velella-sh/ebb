@@ -57,10 +57,15 @@ describe("sourcesOf", () => {
       assert.equal(versContains(rule.vers, before), false);
       assert.equal(versContains(rule.vers, after), true);
       const data = sourcesOf(id);
-      assert.equal(data.sources.length, 2);
-      assert.match(
-        data.sources[1]?.archiveUrl ?? "",
-        /raw[.]githubusercontent[.]com\/python\/cpython\/[a-f0-9]{40}\/Misc\/NEWS[.]d/,
+      assert.ok(
+        data.sources.some(({ url }) => url.startsWith("https://docs.python.org/3/whatsnew/")),
+        id,
+      );
+      assert.ok(
+        data.sources.some(({ archiveUrl }) =>
+          /raw[.]githubusercontent[.]com\/python\/cpython\/[a-f0-9]{40}\/Misc\/NEWS[.]d/.test(archiveUrl ?? ""),
+        ),
+        id,
       );
     }
   });

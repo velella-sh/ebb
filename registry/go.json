@@ -752,14 +752,29 @@
           "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261021035006/https://go.dev/ref/mod",
           "archivedAt": "2026-10-21"
+        },
+        {
+          "title": "Discord announcement: module deprecation and final release",
+          "url": "https://github.com/discord/lilliput/issues/303",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261024105731/https://github.com/discord/lilliput/issues/303",
+          "archivedAt": "2026-10-24"
+        },
+        {
+          "title": "Discord lilliput v1.5.1 release",
+          "url": "https://github.com/discord/lilliput/releases/tag/v1.5.1",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/discord/lilliput/1bf17f9a434ca017ab2e91160bc300ba95faa20d/go.mod",
+          "archivedAt": "2026-10-14"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-20",
         "reviewedAt": "2026-12-05",
-        "reviewer": "arminazimi",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -768,6 +783,12 @@
             "result": "pass",
             "at": "2026-12-05",
             "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "manual-source-review@1"
           }
         ]
       },
@@ -802,11 +823,12 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
+      "confidenceNote": "Discord identifies v1.5.1 as the release adding the Go module deprecation notice and dates that release. Human review pending.",
       "noSuccessor": {
         "reason": "vendor-names-none",
         "source": "https://proxy.golang.org/github.com/discord/lilliput/@v/v1.5.1.mod"
-      }
+      },
+      "deadline": "2026-10-14"
     },
     {
       "id": "go.module.github.com.golang.protobuf.deprecated",
@@ -997,14 +1019,29 @@
           "accessedAt": "2026-10-20",
           "archiveUrl": "https://web.archive.org/web/20261021035006/https://go.dev/ref/mod",
           "archivedAt": "2026-10-21"
+        },
+        {
+          "title": "OpenTelemetry Go v1.40.0",
+          "url": "https://github.com/open-telemetry/opentelemetry-go/releases/tag/v1.40.0",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261019215435/https://github.com/open-telemetry/opentelemetry-go/releases/tag/v1.40.0",
+          "archivedAt": "2026-10-19"
+        },
+        {
+          "title": "Zipkin exporter v1.40.0 module metadata",
+          "url": "https://proxy.golang.org/go.opentelemetry.io/otel/exporters/zipkin/@v/v1.40.0.mod",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/open-telemetry/opentelemetry-go/a3a5317c5caed1656fb5b301b66dfeb3c4c944e0/exporters/zipkin/go.mod",
+          "archivedAt": "2026-02-02"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-20",
-        "reviewedAt": "2026-10-20",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -1013,6 +1050,12 @@
             "result": "pass",
             "at": "2026-12-05",
             "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "manual-source-review@1"
           }
         ]
       },
@@ -1047,7 +1090,8 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "OpenTelemetry Go dates the release that added the Zipkin module deprecation; the earlier specification deprecation is a separate event. Human review pending.",
+      "deadline": "2026-02-02"
     },
     {
       "id": "go.api.io-ioutil.deprecated",
@@ -1063,7 +1107,9 @@
         {
           "title": "Go 1.16 release notes: Deprecation of io/ioutil",
           "url": "https://go.dev/doc/go1.16#ioutil",
-          "accessedAt": "2026-12-05"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/golang/website/fd82e1351b3c513e750e028ae21710366483b184/_content/doc/go1.16.md",
+          "archivedAt": "2026-02-02"
         },
         {
           "title": "Go 1.16 implementation documents the io/ioutil replacements",
@@ -1071,6 +1117,13 @@
           "accessedAt": "2026-12-05",
           "archiveUrl": "https://raw.githubusercontent.com/golang/go/f21be2fdc6f1becdbed1592ea0b245cdeedc5ac8/src/io/ioutil/ioutil.go",
           "archivedAt": "2021-02-16"
+        },
+        {
+          "title": "Go 1.16 release announcement",
+          "url": "https://go.dev/blog/go1.16",
+          "archiveUrl": "https://raw.githubusercontent.com/golang/website/f74533cb3d222cb0987af4771426c45b6a8874d6/_content/blog/go1.16.md",
+          "archivedAt": "2023-12-08",
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
@@ -1091,6 +1144,9 @@
             "at": "2026-12-05",
             "tool": "review-trail@cee2d49"
           }
+        ],
+        "reviewers": [
+          "codex-agent"
         ]
       },
       "usage": [
@@ -1104,7 +1160,8 @@
         "scope": "source"
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record."
+      "confidenceNote": "Vendor date checked. Human review pending.",
+      "deadline": "2021-02-16"
     },
     {
       "id": "go.godebug.asynctimerchan.removed",
@@ -1120,7 +1177,9 @@
         {
           "title": "Go 1.27 release notes: Runtime",
           "url": "https://go.dev/doc/go1.27#runtime",
-          "accessedAt": "2026-12-05"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/golang/website/586fb19aff820051b52ea98d530670782e2452d4/_content/doc/go1.27.md",
+          "archivedAt": "2026-10-02"
         },
         {
           "title": "Go runtime change removes the asynctimerchan GODEBUG setting",
@@ -1128,6 +1187,13 @@
           "accessedAt": "2026-12-05",
           "archiveUrl": "https://raw.githubusercontent.com/golang/go/a5bc606a68917caf9bc21d2f090b3bdfef92aa42/src/internal/godebugs/table.go",
           "archivedAt": "2026-05-26"
+        },
+        {
+          "title": "Go 1.27 release announcement",
+          "url": "https://go.dev/blog/go1.27",
+          "archiveUrl": "https://raw.githubusercontent.com/golang/website/b59583279e0acfc4669e82a664ec210b81021c43/_content/blog/go1.27.md",
+          "archivedAt": "2026-08-19",
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
@@ -1148,6 +1214,9 @@
             "at": "2026-12-05",
             "tool": "review-trail@cee2d49"
           }
+        ],
+        "reviewers": [
+          "codex-agent"
         ]
       },
       "usage": [
@@ -1167,7 +1236,8 @@
         "scope": "source"
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record."
+      "confidenceNote": "Vendor date checked. Human review pending.",
+      "deadline": "2026-08-19"
     }
   ]
 }

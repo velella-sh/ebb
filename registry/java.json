@@ -28,14 +28,28 @@
         {
           "title": "Oracle Java SE Support Roadmap",
           "url": "https://www.oracle.com/java/technologies/java-se-support-roadmap.html",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261127091501/https://www.oracle.com/java/technologies/java-se-support-roadmap.html",
           "archivedAt": "2026-11-27"
+        },
+        {
+          "title": "JDK 10 general availability",
+          "url": "https://openjdk.org/projects/jdk/10/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260307022827/https://openjdk.org/projects/jdk/10/",
+          "archivedAt": "2026-03-07"
+        },
+        {
+          "title": "JDK 11 general availability",
+          "url": "https://openjdk.org/projects/jdk/11/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260712103604/https://openjdk.org/projects/jdk/11/",
+          "archivedAt": "2026-07-12"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-17",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -54,6 +68,12 @@
             "result": "pass",
             "at": "2026-12-05",
             "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "manual-source-review@1"
           }
         ]
       },
@@ -89,7 +109,12 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "Oracle ties this cutoff to the next OpenJDK GA. Human review pending.",
+      "deadline": "2018-09-25",
+      "x-release-line-deadlines": {
+        "9": "2018-03-20",
+        "10": "2018-09-25"
+      }
     },
     {
       "id": "java.jdk.end-of-support-12-16",
@@ -98,7 +123,7 @@
       "vers": "vers:semver/>=12.0.0|<17.0.0",
       "event": "end-of-support",
       "title": "Java 12 to 16 are no longer supported",
-      "summary": "The Oracle Java SE Support Roadmap lists Java 12 to 16 as non-LTS releases whose Premier Support ended between September 2019 and September 2021. It says a previous non-LTS release is superseded once a new feature release is made available. The Eclipse Temurin support page lists Java 16 as EOSL, with end of availability in September 2021.",
+      "summary": "The Oracle Java SE Support Roadmap lists Java 12 to 16 as non-LTS releases whose Premier Support ended between September 2019 and September 2021. It says a previous non-LTS release is superseded once a new feature release is made available.",
       "severity": "high",
       "replacement": "Java 25 (LTS) or later",
       "replacements": [
@@ -114,21 +139,49 @@
         {
           "title": "Oracle Java SE Support Roadmap",
           "url": "https://www.oracle.com/java/technologies/java-se-support-roadmap.html",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261127091501/https://www.oracle.com/java/technologies/java-se-support-roadmap.html",
           "archivedAt": "2026-11-27"
         },
         {
-          "title": "Eclipse Temurin support",
-          "url": "https://adoptium.net/support/",
-          "accessedAt": "2026-11-28",
-          "archiveUrl": "https://web.archive.org/web/20261017000000/https://adoptium.net/support/",
-          "archivedAt": "2026-10-17"
+          "title": "JDK 13 general availability",
+          "url": "https://openjdk.org/projects/jdk/13/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260216190234/https://openjdk.org/projects/jdk/13/",
+          "archivedAt": "2026-02-16"
+        },
+        {
+          "title": "JDK 14 general availability",
+          "url": "https://openjdk.org/projects/jdk/14/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260216190235/https://openjdk.org/projects/jdk/14/",
+          "archivedAt": "2026-02-16"
+        },
+        {
+          "title": "JDK 15 general availability",
+          "url": "https://openjdk.org/projects/jdk/15/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260701051831/https://openjdk.org/projects/jdk/15/",
+          "archivedAt": "2026-07-01"
+        },
+        {
+          "title": "JDK 16 general availability",
+          "url": "https://openjdk.org/projects/jdk/16/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260712045821/https://openjdk.org/projects/jdk/16/",
+          "archivedAt": "2026-07-12"
+        },
+        {
+          "title": "JDK 17 general availability",
+          "url": "https://openjdk.org/projects/jdk/17/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261018050050/https://openjdk.org/projects/jdk/17/",
+          "archivedAt": "2026-10-18"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-17",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -147,6 +200,12 @@
             "result": "pass",
             "at": "2026-12-05",
             "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "manual-source-review@1"
           }
         ]
       },
@@ -182,7 +241,15 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Oracle ties this cutoff to the next OpenJDK GA. Human review pending.",
+      "deadline": "2021-09-14",
+      "x-release-line-deadlines": {
+        "12": "2019-09-17",
+        "13": "2020-03-17",
+        "14": "2020-09-15",
+        "15": "2021-03-16",
+        "16": "2021-09-14"
+      }
     },
     {
       "id": "java.jdk.end-of-support-18-20",
@@ -191,7 +258,7 @@
       "vers": "vers:semver/>=18.0.0|<21.0.0",
       "event": "end-of-support",
       "title": "Java 18 to 20 are no longer supported",
-      "summary": "The Oracle Java SE Support Roadmap lists Java 18 to 20 as non-LTS releases whose Premier Support ended between September 2022 and September 2023. It says a previous non-LTS release is superseded once a new feature release is made available. The Eclipse Temurin support page lists Java 18, 19, and 20 as EOSL, with end of availability in September 2022, March 2023, and September 2023.",
+      "summary": "The Oracle Java SE Support Roadmap lists Java 18 to 20 as non-LTS releases whose Premier Support ended between September 2022 and September 2023. It says a previous non-LTS release is superseded once a new feature release is made available.",
       "severity": "high",
       "replacement": "Java 25 (LTS) or later",
       "replacements": [
@@ -207,21 +274,35 @@
         {
           "title": "Oracle Java SE Support Roadmap",
           "url": "https://www.oracle.com/java/technologies/java-se-support-roadmap.html",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261127091501/https://www.oracle.com/java/technologies/java-se-support-roadmap.html",
           "archivedAt": "2026-11-27"
         },
         {
-          "title": "Eclipse Temurin support",
-          "url": "https://adoptium.net/support/",
-          "accessedAt": "2026-11-28",
-          "archiveUrl": "https://web.archive.org/web/20261017000000/https://adoptium.net/support/",
-          "archivedAt": "2026-10-17"
+          "title": "JDK 19 general availability",
+          "url": "https://openjdk.org/projects/jdk/19/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260804122639/https://openjdk.org/projects/jdk/19/",
+          "archivedAt": "2026-08-04"
+        },
+        {
+          "title": "JDK 20 general availability",
+          "url": "https://openjdk.org/projects/jdk/20/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261021085510/https://openjdk.org/projects/jdk/20/",
+          "archivedAt": "2026-10-21"
+        },
+        {
+          "title": "JDK 21 general availability",
+          "url": "https://openjdk.org/projects/jdk/21/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261120223003/https://openjdk.org/projects/jdk/21/",
+          "archivedAt": "2026-11-20"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-17",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -240,6 +321,12 @@
             "result": "pass",
             "at": "2026-12-05",
             "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "manual-source-review@1"
           }
         ]
       },
@@ -275,7 +362,13 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Oracle ties this cutoff to the next OpenJDK GA. Human review pending.",
+      "deadline": "2023-09-19",
+      "x-release-line-deadlines": {
+        "18": "2022-09-20",
+        "19": "2023-03-21",
+        "20": "2023-09-19"
+      }
     },
     {
       "id": "java.jdk.end-of-support-22-24",
@@ -284,7 +377,7 @@
       "vers": "vers:semver/>=22.0.0|<25.0.0",
       "event": "end-of-support",
       "title": "Java 22 to 24 are no longer supported",
-      "summary": "The Oracle Java SE Support Roadmap lists Java 22 to 24 as non-LTS releases whose Premier Support ended between September 2024 and September 2025. It says a previous non-LTS release is superseded once a new feature release is made available. The Eclipse Temurin support page lists Java 22, 23, and 24 as EOSL, with end of availability in September 2024, March 2025, and September 2025.",
+      "summary": "The Oracle Java SE Support Roadmap lists Java 22 to 24 as non-LTS releases whose Premier Support ended between September 2024 and September 2025. It says a previous non-LTS release is superseded once a new feature release is made available.",
       "severity": "high",
       "replacement": "Java 25 (LTS) or later",
       "replacements": [
@@ -300,21 +393,35 @@
         {
           "title": "Oracle Java SE Support Roadmap",
           "url": "https://www.oracle.com/java/technologies/java-se-support-roadmap.html",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261127091501/https://www.oracle.com/java/technologies/java-se-support-roadmap.html",
           "archivedAt": "2026-11-27"
         },
         {
-          "title": "Eclipse Temurin support",
-          "url": "https://adoptium.net/support/",
-          "accessedAt": "2026-11-28",
-          "archiveUrl": "https://web.archive.org/web/20261017000000/https://adoptium.net/support/",
-          "archivedAt": "2026-10-17"
+          "title": "JDK 23 general availability",
+          "url": "https://openjdk.org/projects/jdk/23/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261120223209/https://openjdk.org/projects/jdk/23/",
+          "archivedAt": "2026-11-20"
+        },
+        {
+          "title": "JDK 24 general availability",
+          "url": "https://openjdk.org/projects/jdk/24/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261120223248/https://openjdk.org/projects/jdk/24/",
+          "archivedAt": "2026-11-20"
+        },
+        {
+          "title": "JDK 25 general availability",
+          "url": "https://openjdk.org/projects/jdk/25/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261120223327/https://openjdk.org/projects/jdk/25/",
+          "archivedAt": "2026-11-20"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-17",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -333,6 +440,12 @@
             "result": "pass",
             "at": "2026-12-05",
             "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "manual-source-review@1"
           }
         ]
       },
@@ -368,7 +481,13 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Oracle ties this cutoff to the next OpenJDK GA. Human review pending.",
+      "deadline": "2025-09-16",
+      "x-release-line-deadlines": {
+        "22": "2024-09-17",
+        "23": "2025-03-18",
+        "24": "2025-09-16"
+      }
     },
     {
       "id": "java.jdk.end-of-support-26",
@@ -377,7 +496,7 @@
       "vers": "vers:semver/>=26.0.0|<27.0.0",
       "event": "end-of-support",
       "title": "Java 26 is no longer supported",
-      "summary": "The Oracle Java SE Support Roadmap lists Java 26 as a non-LTS release whose Premier Support ended in September 2026. It says a previous non-LTS release is superseded once a new feature release is made available. The Eclipse Temurin support page lists Java 26 as EOSL, with end of availability in September 2026.",
+      "summary": "The Oracle Java SE Support Roadmap lists Java 26 as a non-LTS release whose Premier Support ended in September 2026. It says a previous non-LTS release is superseded once a new feature release is made available.",
       "severity": "high",
       "replacement": "Java 25 (LTS) or later",
       "replacements": [
@@ -393,21 +512,21 @@
         {
           "title": "Oracle Java SE Support Roadmap",
           "url": "https://www.oracle.com/java/technologies/java-se-support-roadmap.html",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261127091501/https://www.oracle.com/java/technologies/java-se-support-roadmap.html",
           "archivedAt": "2026-11-27"
         },
         {
-          "title": "Eclipse Temurin support",
-          "url": "https://adoptium.net/support/",
-          "accessedAt": "2026-11-28",
-          "archiveUrl": "https://web.archive.org/web/20261017000000/https://adoptium.net/support/",
-          "archivedAt": "2026-10-17"
+          "title": "JDK 27 general availability",
+          "url": "https://openjdk.org/projects/jdk/27/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261203224529/https://openjdk.org/projects/jdk/27/",
+          "archivedAt": "2026-12-03"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-17",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -426,6 +545,12 @@
             "result": "pass",
             "at": "2026-12-05",
             "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "manual-source-review@1"
           }
         ]
       },
@@ -461,7 +586,11 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Oracle ties this cutoff to the next OpenJDK GA. Human review pending.",
+      "deadline": "2026-09-15",
+      "x-release-line-deadlines": {
+        "26": "2026-09-15"
+      }
     },
     {
       "id": "java.maven.mysql.mysql-connector-java.relocated",
@@ -487,11 +616,18 @@
           "accessedAt": "2026-12-04",
           "archiveUrl": "https://web.archive.org/web/20261017000000/https://repo1.maven.org/maven2/mysql/mysql-connector-java/8.0.33/mysql-connector-java-8.0.33.pom",
           "archivedAt": "2026-10-17"
+        },
+        {
+          "title": "Connector/J 8.0.31 relocation",
+          "url": "https://dev.mysql.com/doc/relnotes/connector-j/en/news-8-0-31.html",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260421132348/https://dev.mysql.com/doc/relnotes/connector-j/en/news-8-0-31.html",
+          "archivedAt": "2026-04-21"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-17",
-        "reviewedAt": "2026-12-04",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "reviewers": [
           "codex-agent",
@@ -517,6 +653,12 @@
             "result": "pass",
             "at": "2026-11-30",
             "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "manual-source-review@1"
           }
         ]
       },
@@ -563,7 +705,8 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "Oracle dates the 8.0.31 GA release and identifies it as the first to relocate the old Maven coordinates. Human review pending.",
+      "deadline": "2022-10-11"
     },
     {
       "id": "java.maven.org.slf4j.slf4j-log4j12.relocated",
@@ -856,7 +999,7 @@
       "vers": "vers:maven/>=2.0.0|<3.0.0",
       "event": "end-of-support",
       "title": "Spring Boot 2.x is out of open-source support",
-      "summary": "Spring Boot 2.x no longer receives regular open-source releases. Spring Boot 2.7 had an extended commercial support period, which is distinct from community OSS support. Upgrade to a supported Spring Boot 4.x line and follow the 2.x-to-3.x and 3.x-to-4.x migration guidance.",
+      "summary": "Spring Boot 2.7.x reached the scheduled end of community OSS support on 2023-06-30. Spring issued 2.7.18 as a final open-source release in November, and commercial coverage is separate. Upgrade to a supported Spring Boot 4.x line and follow the 2.x-to-3.x and 3.x-to-4.x migration guidance.",
       "severity": "high",
       "replacement": "Spring Boot 4.1.x",
       "replacements": [
@@ -872,17 +1015,24 @@
         {
           "title": "Spring Boot 2.7.18 and the end of open-source support for 2.x",
           "url": "https://spring.io/blog/2023/11/23/spring-boot-2-7-18-available-now/",
-          "accessedAt": "2026-12-04"
+          "accessedAt": "2026-12-05"
         },
         {
           "title": "Spring Boot 4.1 support dates",
           "url": "https://api.spring.io/projects/spring-boot/generations/4.1.x",
-          "accessedAt": "2026-12-04"
+          "accessedAt": "2026-12-05"
+        },
+        {
+          "title": "Spring enterprise and open-source support policy",
+          "url": "https://enterprise.spring.io/lts-releases/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260926185853/https://enterprise.spring.io/lts-releases/",
+          "archivedAt": "2026-09-26"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-25",
-        "reviewedAt": "2026-12-04",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "reviewers": [
           "codex-agent",
@@ -901,6 +1051,12 @@
             "result": "pass",
             "at": "2026-12-05",
             "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "manual-source-review@1"
           }
         ]
       },
@@ -935,7 +1091,8 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Vendor lifecycle evidence checked. Maintainer review of this update is pending.",
+      "deadline": "2023-06-30"
     },
     {
       "id": "java.maven.spring-boot.legacy-3x.end-of-support",
@@ -2034,22 +2191,29 @@
         {
           "title": "JEP 372: Remove the Nashorn JavaScript Engine",
           "url": "https://openjdk.org/jeps/372",
-          "accessedAt": "2026-12-04"
+          "accessedAt": "2026-12-05"
         },
         {
           "title": "OpenJDK Nashorn project README",
           "url": "https://github.com/openjdk/nashorn#readme",
-          "accessedAt": "2026-12-04"
+          "accessedAt": "2026-12-05"
         },
         {
           "title": "OpenJDK Nashorn changelog",
           "url": "https://github.com/openjdk/nashorn/blob/main/CHANGELOG.md",
-          "accessedAt": "2026-12-04"
+          "accessedAt": "2026-12-05"
+        },
+        {
+          "title": "OpenJDK 15 general availability schedule",
+          "url": "https://openjdk.org/projects/jdk/15/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260701051831/https://openjdk.org/projects/jdk/15/",
+          "archivedAt": "2026-07-01"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-02",
-        "reviewedAt": "2026-12-04",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "method": "manual",
         "checks": [
@@ -2064,7 +2228,16 @@
             "result": "pass",
             "at": "2026-12-05",
             "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "manual-source-review@1"
           }
+        ],
+        "reviewers": [
+          "codex-agent"
         ]
       },
       "usage": [
@@ -2083,7 +2256,8 @@
         "scope": "source"
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record."
+      "confidenceNote": "Vendor lifecycle evidence checked. Maintainer review of this update is pending.",
+      "deadline": "2020-09-15"
     }
   ]
 }

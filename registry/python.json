@@ -131,17 +131,18 @@
         {
           "title": "nose note to users",
           "url": "https://nose.readthedocs.io/en/latest/",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://nose.readthedocs.io/en/latest/",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-14",
-        "reviewedAt": "2026-10-14",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -237,7 +238,12 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "The publisher confirms the lifecycle status without an effective day. Human review pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://nose.readthedocs.io/en/latest/",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "python.package.django-nose.maintenance-only",
@@ -253,17 +259,18 @@
         {
           "title": "django-nose project notice",
           "url": "https://pypi.org/project/django-nose/",
-          "accessedAt": "2026-11-07",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261107000000/https://pypi.org/project/django-nose/",
           "archivedAt": "2026-11-07"
         }
       ],
       "provenance": {
         "observedAt": "2026-11-07",
-        "reviewedAt": "2026-11-07",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -347,7 +354,12 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "The publisher’s own notice names the lifecycle status without an effective date. Human review pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/project/django-nose/",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "python.package.pycrypto.obsolete",
@@ -468,17 +480,25 @@
         {
           "title": "sklearn deprecation notice",
           "url": "https://pypi.org/project/sklearn/",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://pypi.org/project/sklearn/",
           "archivedAt": "2026-10-16"
+        },
+        {
+          "title": "Published 0.0.post1 deprecation notice",
+          "url": "https://pypi.org/project/sklearn/0.0.post1/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20250717154004/https://pypi.org/project/sklearn/0.0.post1/",
+          "archivedAt": "2025-07-17"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -487,6 +507,12 @@
             "result": "pass",
             "at": "2026-12-05",
             "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "manual-source-review@1"
           }
         ]
       },
@@ -538,7 +564,8 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "Versioned publisher lifecycle evidence checked. Maintainer review of this update is pending.",
+      "deadline": "2022-11-07"
     },
     {
       "id": "python.package.distribute.deprecated",
@@ -557,14 +584,29 @@
           "accessedAt": "2026-10-16",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://pypi.org/project/distribute/",
           "archivedAt": "2026-10-16"
+        },
+        {
+          "title": "Setuptools merge history",
+          "url": "https://setuptools.pypa.io/en/latest/history.html",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261105164024/https://setuptools.pypa.io/en/latest/history.html",
+          "archivedAt": "2026-11-05"
+        },
+        {
+          "title": "PyPI Distribute 0.7.3",
+          "url": "https://pypi.org/pypi/distribute/0.7.3/json",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20241017113030/https://pypi.org/pypi/distribute/0.7.3/json",
+          "archivedAt": "2024-10-17"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -579,6 +621,12 @@
             "result": "pass",
             "at": "2026-11-30",
             "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "manual-source-review@1"
           }
         ]
       },
@@ -623,7 +671,8 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "Distribute 0.7.3 is the compatibility-wrapper release that installs Setuptools; PyPI dates that release. Setuptools documents the earlier source merge. Human review pending.",
+      "deadline": "2013-07-05"
     },
     {
       "id": "python.package.pep8.deprecated",
@@ -642,14 +691,29 @@
           "accessedAt": "2026-10-16",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://pypi.org/project/pycodestyle/",
           "archivedAt": "2026-10-16"
+        },
+        {
+          "title": "PyCQA: the final pep8 release and rename warning",
+          "url": "https://github.com/PyCQA/pycodestyle/releases/tag/1.7.1",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20251220215317/https://github.com/PyCQA/pycodestyle/releases/tag/1.7.1",
+          "archivedAt": "2025-12-20"
+        },
+        {
+          "title": "PyPI release metadata: pep8 1.7.1",
+          "url": "https://pypi.org/pypi/pep8/1.7.1/json",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20241017183000/https://pypi.org/pypi/pep8/1.7.1/json",
+          "archivedAt": "2024-10-17"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -658,6 +722,12 @@
             "result": "pass",
             "at": "2026-12-05",
             "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "manual-source-review@1"
           }
         ]
       },
@@ -705,7 +775,8 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "PyCQA identifies 1.7.1 as the final release carrying the rename warning; PyPI dates that version's availability. Human review pending.",
+      "deadline": "2017-10-24"
     },
     {
       "id": "python.package.pyinj.archived",
@@ -721,31 +792,39 @@
         {
           "title": "pyinj archival and migration notice",
           "url": "https://pypi.org/project/pyinj/",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://pypi.org/project/pyinj/",
           "archivedAt": "2026-10-16"
         },
         {
           "title": "pyinj project status (PyPI Simple API)",
           "url": "https://pypi.org/simple/pyinj/",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://pypi.org/simple/pyinj/",
           "archivedAt": "2026-10-16"
         },
         {
           "title": "Project status markers (PEP 792)",
           "url": "https://packaging.python.org/specifications/project-status-markers/",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://packaging.python.org/specifications/project-status-markers/",
           "archivedAt": "2026-10-16"
+        },
+        {
+          "title": "Published 1.3.0 retirement notice",
+          "url": "https://github.com/QriusGlobal/pyinj/blob/a8b4d9b8adaf3e5abe8df00f9b86befb3910c581/README.md",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/QriusGlobal/pyinj/a8b4d9b8adaf3e5abe8df00f9b86befb3910c581/README.md",
+          "archivedAt": "2025-09-15"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -754,6 +833,12 @@
             "result": "pass",
             "at": "2026-12-05",
             "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "manual-source-review@1"
           }
         ]
       },
@@ -801,7 +886,8 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "Versioned publisher lifecycle evidence checked. Maintainer review of this update is pending.",
+      "deadline": "2025-09-15"
     },
     {
       "id": "python.package.pytest-runner.deprecated",
@@ -825,14 +911,21 @@
         {
           "title": "pytest-runner deprecation notice",
           "url": "https://pypi.org/project/pytest-runner/",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://pypi.org/project/pytest-runner/",
           "archivedAt": "2026-10-16"
+        },
+        {
+          "title": "pytest-runner changelog: 5.2 project deprecation",
+          "url": "https://github.com/pytest-dev/pytest-runner/blob/main/CHANGES.rst",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/pytest-dev/pytest-runner/d760dfb4093a9492b2e9ff9476c29c71dbe14ae2/CHANGES.rst",
+          "archivedAt": "2019-10-26"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -851,6 +944,12 @@
             "result": "pass",
             "at": "2026-12-05",
             "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "manual-source-review@1"
           }
         ]
       },
@@ -884,7 +983,8 @@
         "package": "pytest-runner"
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "The versioned changelog announces deprecation in 5.2 and PyPI dates that release. Human review pending.",
+      "deadline": "2019-10-26"
     },
     {
       "id": "python.package.ipaddr.deprecated",
@@ -900,17 +1000,18 @@
         {
           "title": "ipaddr supersession notice",
           "url": "https://pypi.org/project/ipaddr/",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://pypi.org/project/ipaddr/",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -966,7 +1067,12 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "The publisher’s own notice names the lifecycle status without an effective date. Human review pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/project/ipaddr/",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "python.package.django-celery.deprecated",
@@ -998,11 +1104,18 @@
           "title": "Celery Django integration",
           "url": "https://docs.celeryq.dev/en/stable/django/first-steps-with-django.html",
           "accessedAt": "2026-11-28"
+        },
+        {
+          "title": "Celery 4.0.0 deprecated projects",
+          "url": "https://docs.celeryq.dev/en/v4.0.0/contributing.html#deprecated",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/celery/celery/751c509fe4ccf538fddd12bef541e10e219ebd28/docs/contributing.rst",
+          "archivedAt": "2016-11-04"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -1067,7 +1180,12 @@
         "package": "django-celery"
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Celery lists django-celery as deprecated without an effective day. Human review pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://docs.celeryq.dev/en/v4.0.0/contributing.html#deprecated",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "python.package.datacommons.deprecated",
@@ -1083,17 +1201,18 @@
         {
           "title": "datacommons deprecation notice",
           "url": "https://pypi.org/project/datacommons/",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://pypi.org/project/datacommons/",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -1149,7 +1268,12 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "The publisher confirms the lifecycle status without an effective day. Human review pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/project/datacommons/",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "python.package.vsdeband.deprecated",
@@ -1165,17 +1289,25 @@
         {
           "title": "vsdeband deprecation notice",
           "url": "https://pypi.org/project/vsdeband/",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://pypi.org/project/vsdeband/",
           "archivedAt": "2026-10-16"
+        },
+        {
+          "title": "Published 1.3.2 deprecation notice",
+          "url": "https://github.com/Jaded-Encoding-Thaumaturgy/vs-deband/blob/f30601e38c9543080fc938ac613ff2de1c82d866/README.md",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/Jaded-Encoding-Thaumaturgy/vs-deband/f30601e38c9543080fc938ac613ff2de1c82d866/README.md",
+          "archivedAt": "2025-02-13"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -1184,6 +1316,12 @@
             "result": "pass",
             "at": "2026-12-05",
             "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "manual-source-review@1"
           }
         ]
       },
@@ -1231,7 +1369,8 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "Versioned publisher lifecycle evidence checked. Maintainer review of this update is pending.",
+      "deadline": "2025-02-13"
     },
     {
       "id": "python.package.multimodal-timesfm.deprecated",
@@ -1247,17 +1386,25 @@
         {
           "title": "multimodal-timesfm rename notice",
           "url": "https://pypi.org/project/multimodal-timesfm/",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://pypi.org/project/multimodal-timesfm/",
           "archivedAt": "2026-10-16"
+        },
+        {
+          "title": "Published 0.6.1 deprecation notice",
+          "url": "https://github.com/himura467/tsfmx/blob/950a8fed1a27864d233e0412d491de7f997eba9c/README.md",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/himura467/tsfmx/950a8fed1a27864d233e0412d491de7f997eba9c/README.md",
+          "archivedAt": "2026-03-18"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -1266,6 +1413,12 @@
             "result": "pass",
             "at": "2026-12-05",
             "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "manual-source-review@1"
           }
         ]
       },
@@ -1313,7 +1466,8 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "Versioned publisher lifecycle evidence checked. Maintainer review of this update is pending.",
+      "deadline": "2026-03-18"
     },
     {
       "id": "python.package.saroku.deprecated",
@@ -1485,19 +1639,19 @@
         {
           "title": "superlinked-server deprecation notice",
           "url": "https://pypi.org/project/superlinked-server/",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://pypi.org/project/superlinked-server/",
           "archivedAt": "2026-10-16"
         },
         {
           "title": "SIE SDK package metadata",
           "url": "https://pypi.org/project/sie-sdk/",
-          "accessedAt": "2026-11-28"
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -1550,7 +1704,12 @@
         "package": "superlinked-server"
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "The publisher’s own notice names the lifecycle status without an effective date. Human review pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/project/superlinked-server/",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "python.package.goobook.eol",
@@ -1627,17 +1786,18 @@
         {
           "title": "imagej rename notice",
           "url": "https://pypi.org/project/imagej/",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://pypi.org/project/imagej/",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -1687,7 +1847,12 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "The publisher confirms the lifecycle status without an effective day. Human review pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/project/imagej/",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "python.package.poetry-version-plugin.deprecated",
@@ -1717,14 +1882,21 @@
         {
           "title": "poetry-version-plugin deprecation notice",
           "url": "https://pypi.org/project/poetry-version-plugin/",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://pypi.org/project/poetry-version-plugin/",
           "archivedAt": "2026-10-16"
+        },
+        {
+          "title": "Published 0.2.1 deprecation notice",
+          "url": "https://pypi.org/project/poetry-version-plugin/0.2.1/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20241020203015/https://pypi.org/project/poetry-version-plugin/0.2.1/",
+          "archivedAt": "2024-10-20"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -1743,6 +1915,12 @@
             "result": "pass",
             "at": "2026-12-05",
             "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "manual-source-review@1"
           }
         ]
       },
@@ -1770,7 +1948,8 @@
         "package": "poetry-version-plugin"
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "Versioned publisher lifecycle evidence checked. Maintainer review of this update is pending.",
+      "deadline": "2024-09-08"
     },
     {
       "id": "python.package.api-shield.deprecated",
@@ -1786,17 +1965,18 @@
         {
           "title": "api-shield deprecation notice",
           "url": "https://pypi.org/project/api-shield/",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://pypi.org/project/api-shield/",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -1846,7 +2026,12 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "The publisher confirms the lifecycle status without an effective day. Human review pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/project/api-shield/",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "python.package.asyncio-requests.deprecated",
@@ -1865,14 +2050,22 @@
           "accessedAt": "2026-10-16",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://pypi.org/project/asyncio-gateway/",
           "archivedAt": "2026-10-16"
+        },
+        {
+          "title": "asyncio-gateway 1.0.0 rename",
+          "url": "https://github.com/ajyadav013/asyncio-gateway/releases/tag/v1.0.0",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/ajyadav013/asyncio-gateway/11d6e26c4c3893f84983d5c8375dd713b8233113/CHANGELOG.md",
+          "archivedAt": "2026-08-19"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -1881,6 +2074,12 @@
             "result": "pass",
             "at": "2026-12-05",
             "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "manual-source-review@1"
           }
         ]
       },
@@ -1922,7 +2121,8 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "The publisher retired the old name in the first asyncio-gateway release and identifies 2.7.3 as the last old-name release. Human review pending.",
+      "deadline": "2026-08-19"
     },
     {
       "id": "python.package.opennms-api-wrapper.deprecated",
@@ -1938,17 +2138,25 @@
         {
           "title": "opennms-api-wrapper rename notice",
           "url": "https://pypi.org/project/opennms-api-wrapper/",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://pypi.org/project/opennms-api-wrapper/",
           "archivedAt": "2026-10-16"
+        },
+        {
+          "title": "Published 0.6.0 deprecation notice",
+          "url": "https://github.com/cnewkirk/python-opennms/blob/8f1f58a22eb79b32a1e37f24b639079f5fe61338/CHANGELOG.md",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/cnewkirk/python-opennms/8f1f58a22eb79b32a1e37f24b639079f5fe61338/CHANGELOG.md",
+          "archivedAt": "2026-08-19"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -1957,6 +2165,12 @@
             "result": "pass",
             "at": "2026-12-05",
             "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "manual-source-review@1"
           }
         ]
       },
@@ -1998,7 +2212,8 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "Versioned publisher lifecycle evidence checked. Maintainer review of this update is pending.",
+      "deadline": "2026-08-19"
     },
     {
       "id": "python.package.apisec-code-bolt.deprecated",
@@ -2083,17 +2298,18 @@
         {
           "title": "ghops deprecation notice",
           "url": "https://pypi.org/project/ghops/",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://pypi.org/project/ghops/",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -2143,7 +2359,12 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "The publisher’s own notice names the lifecycle status without an effective date. Human review pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/project/ghops/",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "python.package.mondobrain.eol",
@@ -2159,17 +2380,18 @@
         {
           "title": "mondobrain maintenance and replacement notice",
           "url": "https://pypi.org/project/mondobrain/",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://pypi.org/project/mondobrain/",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -2225,7 +2447,12 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "The publisher’s reason on all yanked files confirms end of maintenance and gives no date. Human review pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/project/mondobrain/",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "python.package.vsscale.deprecated",
@@ -2241,17 +2468,25 @@
         {
           "title": "vsscale deprecation notice",
           "url": "https://pypi.org/project/vsscale/",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://pypi.org/project/vsscale/",
           "archivedAt": "2026-10-16"
+        },
+        {
+          "title": "Published 2.3.2 deprecation notice",
+          "url": "https://github.com/Jaded-Encoding-Thaumaturgy/vs-scale/blob/c3006ae8e6e48be9168e84a6af234cc7eaf9da43/README.md",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/Jaded-Encoding-Thaumaturgy/vs-scale/c3006ae8e6e48be9168e84a6af234cc7eaf9da43/README.md",
+          "archivedAt": "2025-02-13"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -2260,6 +2495,12 @@
             "result": "pass",
             "at": "2026-12-05",
             "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "manual-source-review@1"
           }
         ]
       },
@@ -2301,7 +2542,8 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "Versioned publisher lifecycle evidence checked. Maintainer review of this update is pending.",
+      "deadline": "2025-02-13"
     },
     {
       "id": "python.package.batchnotebook.deprecated",
@@ -2325,14 +2567,14 @@
         {
           "title": "BatchNotebook deprecation notice",
           "url": "https://pypi.org/project/BatchNotebook/",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://pypi.org/project/BatchNotebook/",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -2385,7 +2627,12 @@
         "package": "batchnotebook"
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "The publisher’s own notice names the lifecycle status without an effective date. Human review pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/project/BatchNotebook/",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "python.package.llama-index-experimental.eol",
@@ -2400,17 +2647,18 @@
         {
           "title": "llama-index-experimental lifecycle notice",
           "url": "https://pypi.org/project/llama-index-experimental/",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://pypi.org/project/llama-index-experimental/",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -2446,7 +2694,12 @@
         "package": "llama-index-experimental"
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "The publisher’s own notice names the lifecycle status without an effective date. Human review pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/project/llama-index-experimental/",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "python.package.superlinked.deprecated",
@@ -2473,19 +2726,19 @@
         {
           "title": "superlinked legacy framework notice",
           "url": "https://pypi.org/project/superlinked/",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://pypi.org/project/superlinked/",
           "archivedAt": "2026-10-16"
         },
         {
           "title": "SIE SDK package metadata",
           "url": "https://pypi.org/project/sie-sdk/",
-          "accessedAt": "2026-11-28"
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -2538,7 +2791,12 @@
         "package": "superlinked"
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "The publisher’s own notice names the lifecycle status without an effective date. Human review pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/project/superlinked/",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "python.package.cmip-ref.eol",
@@ -2554,17 +2812,18 @@
         {
           "title": "cmip_ref rename and maintenance notice",
           "url": "https://pypi.org/project/cmip-ref/",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://pypi.org/project/cmip-ref/",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -2614,7 +2873,12 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "The publisher’s own notice names the lifecycle status without an effective date. Human review pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/project/cmip-ref/",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "python.package.headroom-cli.eol",
@@ -2702,14 +2966,22 @@
           "accessedAt": "2026-10-16",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://pypi.org/project/agentops-toolkit/",
           "archivedAt": "2026-10-16"
+        },
+        {
+          "title": "Azure AgentOps v0.3.0 rename",
+          "url": "https://github.com/Azure/agentops/releases/tag/v0.3.0",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/Azure/agentops/d851677b1948e11f1a52dd3b6f21de38a066a049/CHANGELOG.md",
+          "archivedAt": "2026-05-29"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -2718,6 +2990,12 @@
             "result": "pass",
             "at": "2026-12-05",
             "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "manual-source-review@1"
           }
         ]
       },
@@ -2759,7 +3037,8 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "Azure announced the rename and published the old distribution's deprecation tombstone on the same UTC day. Human review pending.",
+      "deadline": "2026-05-29"
     },
     {
       "id": "python.package.aiohttp-valera-validator.eol",
@@ -2775,17 +3054,18 @@
         {
           "title": "aiohttp-valera-validator rename notice",
           "url": "https://pypi.org/project/aiohttp-valera-validator/",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://pypi.org/project/aiohttp-valera-validator/",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -2835,7 +3115,12 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "The publisher’s own notice names the lifecycle status without an effective date. Human review pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/project/aiohttp-valera-validator/",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "python.runtime.eol-3.10-and-older",
@@ -3628,31 +3913,32 @@
         {
           "title": "argparse on PyPI",
           "url": "https://pypi.org/project/argparse/",
-          "accessedAt": "2026-10-20",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261020000000/https://pypi.org/project/argparse/",
           "archivedAt": "2026-10-20"
         },
         {
           "title": "argparse project status (PyPI Simple API)",
           "url": "https://pypi.org/simple/argparse/",
-          "accessedAt": "2026-10-20",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261020000000/https://pypi.org/simple/argparse/",
           "archivedAt": "2026-10-20"
         },
         {
           "title": "Project status markers (PEP 792)",
           "url": "https://packaging.python.org/specifications/project-status-markers/",
-          "accessedAt": "2026-10-20",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261020000000/https://packaging.python.org/specifications/project-status-markers/",
           "archivedAt": "2026-10-20"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-20",
-        "reviewedAt": "2026-10-20",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -3692,7 +3978,12 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "PyPI provides the archived project status without an effective date. Human review pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/simple/argparse/",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "python.package.enum.archived",
@@ -3707,31 +3998,32 @@
         {
           "title": "enum on PyPI",
           "url": "https://pypi.org/project/enum/",
-          "accessedAt": "2026-10-20",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261020000000/https://pypi.org/project/enum/",
           "archivedAt": "2026-10-20"
         },
         {
           "title": "enum project status (PyPI Simple API)",
           "url": "https://pypi.org/simple/enum/",
-          "accessedAt": "2026-10-20",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261020000000/https://pypi.org/simple/enum/",
           "archivedAt": "2026-10-20"
         },
         {
           "title": "Project status markers (PEP 792)",
           "url": "https://packaging.python.org/specifications/project-status-markers/",
-          "accessedAt": "2026-10-20",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261020000000/https://packaging.python.org/specifications/project-status-markers/",
           "archivedAt": "2026-10-20"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-20",
-        "reviewedAt": "2026-10-20",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -3771,7 +4063,12 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "PyPI provides the archived project status without an effective date. Human review pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/simple/enum/",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "python.package.google-cloud.archived",
@@ -3786,31 +4083,32 @@
         {
           "title": "google-cloud on PyPI",
           "url": "https://pypi.org/project/google-cloud/",
-          "accessedAt": "2026-10-20",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261020000000/https://pypi.org/project/google-cloud/",
           "archivedAt": "2026-10-20"
         },
         {
           "title": "google-cloud project status (PyPI Simple API)",
           "url": "https://pypi.org/simple/google-cloud/",
-          "accessedAt": "2026-10-20",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261020000000/https://pypi.org/simple/google-cloud/",
           "archivedAt": "2026-10-20"
         },
         {
           "title": "Project status markers (PEP 792)",
           "url": "https://packaging.python.org/specifications/project-status-markers/",
-          "accessedAt": "2026-10-20",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261020000000/https://packaging.python.org/specifications/project-status-markers/",
           "archivedAt": "2026-10-20"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-20",
-        "reviewedAt": "2026-10-20",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -3850,7 +4148,12 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "PyPI provides the archived project status without an effective date. Human review pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/simple/google-cloud/",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "python.package.pathlib.archived",
@@ -3865,31 +4168,32 @@
         {
           "title": "pathlib on PyPI",
           "url": "https://pypi.org/project/pathlib/",
-          "accessedAt": "2026-10-20",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261020000000/https://pypi.org/project/pathlib/",
           "archivedAt": "2026-10-20"
         },
         {
           "title": "pathlib project status (PyPI Simple API)",
           "url": "https://pypi.org/simple/pathlib/",
-          "accessedAt": "2026-10-20",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261020000000/https://pypi.org/simple/pathlib/",
           "archivedAt": "2026-10-20"
         },
         {
           "title": "Project status markers (PEP 792)",
           "url": "https://packaging.python.org/specifications/project-status-markers/",
-          "accessedAt": "2026-10-20",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261020000000/https://packaging.python.org/specifications/project-status-markers/",
           "archivedAt": "2026-10-20"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-20",
-        "reviewedAt": "2026-10-20",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -3929,7 +4233,12 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "PyPI provides the archived project status without an effective date. Human review pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/simple/pathlib/",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "python.package.pil.archived",
@@ -3944,31 +4253,32 @@
         {
           "title": "PIL on PyPI",
           "url": "https://pypi.org/project/pil/",
-          "accessedAt": "2026-10-20",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261020000000/https://pypi.org/project/pil/",
           "archivedAt": "2026-10-20"
         },
         {
           "title": "PIL project status (PyPI Simple API)",
           "url": "https://pypi.org/simple/pil/",
-          "accessedAt": "2026-10-20",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261020000000/https://pypi.org/simple/pil/",
           "archivedAt": "2026-10-20"
         },
         {
           "title": "Project status markers (PEP 792)",
           "url": "https://packaging.python.org/specifications/project-status-markers/",
-          "accessedAt": "2026-10-20",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261020000000/https://packaging.python.org/specifications/project-status-markers/",
           "archivedAt": "2026-10-20"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-20",
-        "reviewedAt": "2026-10-20",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -4008,7 +4318,12 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "PyPI provides the archived project status without an effective date. Human review pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/simple/pil/",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "python.package.typing.archived",
@@ -4023,31 +4338,32 @@
         {
           "title": "typing on PyPI",
           "url": "https://pypi.org/project/typing/",
-          "accessedAt": "2026-10-20",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261020000000/https://pypi.org/project/typing/",
           "archivedAt": "2026-10-20"
         },
         {
           "title": "typing project status (PyPI Simple API)",
           "url": "https://pypi.org/simple/typing/",
-          "accessedAt": "2026-10-20",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261020000000/https://pypi.org/simple/typing/",
           "archivedAt": "2026-10-20"
         },
         {
           "title": "Project status markers (PEP 792)",
           "url": "https://packaging.python.org/specifications/project-status-markers/",
-          "accessedAt": "2026-10-20",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261020000000/https://packaging.python.org/specifications/project-status-markers/",
           "archivedAt": "2026-10-20"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-20",
-        "reviewedAt": "2026-10-20",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -4087,7 +4403,12 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "PyPI provides the archived project status without an effective date. Human review pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/simple/typing/",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "python.package.django-1.3.eol",
@@ -6767,10 +7088,18 @@
             "at": "2026-12-05",
             "tool": "review-trail@cee2d49"
           }
+        ],
+        "reviewers": [
+          "codex-agent"
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record, no second official document or sole-publisher note."
+      "confidenceNote": "The publisher’s own notice names the lifecycle status without an effective date. Human review pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://urllib3.readthedocs.io/en/stable/v2-migration-guide.html#sunsetting-urllib3-1-26-x",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "python.symbol.datetime.utcnow",
@@ -6786,24 +7115,32 @@
         {
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3/whatsnew/3.12.html",
-          "accessedAt": "2026-10-21",
-          "archiveUrl": "https://web.archive.org/web/20261022093215/https://docs.python.org/3/whatsnew/3.12.html",
-          "archivedAt": "2026-10-22"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/whatsnew/3.12.rst",
+          "archivedAt": "2023-10-02"
         },
         {
           "title": "datetime documentation",
           "url": "https://docs.python.org/3/library/datetime.html",
-          "accessedAt": "2026-10-21",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261021000000/https://docs.python.org/3/library/datetime.html",
           "archivedAt": "2026-10-21"
+        },
+        {
+          "title": "PEP 693 release schedule",
+          "url": "https://peps.python.org/pep-0693/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0693.rst",
+          "archivedAt": "2026-12-01"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-10-21",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -6844,7 +7181,8 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Vendor date checked. Human review pending.",
+      "deadline": "2023-10-02"
     },
     {
       "id": "python.symbol.datetime.utcfromtimestamp",
@@ -6860,24 +7198,32 @@
         {
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3/whatsnew/3.12.html",
-          "accessedAt": "2026-10-21",
-          "archiveUrl": "https://web.archive.org/web/20261022093215/https://docs.python.org/3/whatsnew/3.12.html",
-          "archivedAt": "2026-10-22"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/whatsnew/3.12.rst",
+          "archivedAt": "2023-10-02"
         },
         {
           "title": "datetime documentation",
           "url": "https://docs.python.org/3/library/datetime.html",
-          "accessedAt": "2026-10-21",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261021000000/https://docs.python.org/3/library/datetime.html",
           "archivedAt": "2026-10-21"
+        },
+        {
+          "title": "PEP 693 release schedule",
+          "url": "https://peps.python.org/pep-0693/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0693.rst",
+          "archivedAt": "2026-12-01"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-10-21",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -6918,7 +7264,8 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Vendor date checked. Human review pending.",
+      "deadline": "2023-10-02"
     },
     {
       "id": "python.symbol.asyncio.get-event-loop",
@@ -7010,24 +7357,32 @@
         {
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3/whatsnew/3.12.html",
-          "accessedAt": "2026-10-21",
-          "archiveUrl": "https://web.archive.org/web/20261022093215/https://docs.python.org/3/whatsnew/3.12.html",
-          "archivedAt": "2026-10-22"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/whatsnew/3.12.rst",
+          "archivedAt": "2023-10-02"
         },
         {
           "title": "Python deprecations: pending removal in 3.14",
           "url": "https://docs.python.org/3/deprecations/pending-removal-in-3.14.html",
-          "accessedAt": "2026-10-21",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261022095515/https://docs.python.org/3/deprecations/pending-removal-in-3.14.html",
           "archivedAt": "2026-10-22"
+        },
+        {
+          "title": "PEP 693 release schedule",
+          "url": "https://peps.python.org/pep-0693/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0693.rst",
+          "archivedAt": "2026-12-01"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-10-21",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -7075,7 +7430,8 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Vendor date checked. Human review pending.",
+      "deadline": "2023-10-02"
     },
     {
       "id": "python.symbol.pkgutil.find-loader",
@@ -7091,24 +7447,32 @@
         {
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3/whatsnew/3.12.html",
-          "accessedAt": "2026-10-21",
-          "archiveUrl": "https://web.archive.org/web/20261022093215/https://docs.python.org/3/whatsnew/3.12.html",
-          "archivedAt": "2026-10-22"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/whatsnew/3.12.rst",
+          "archivedAt": "2023-10-02"
         },
         {
           "title": "Python deprecations: pending removal in 3.14",
           "url": "https://docs.python.org/3/deprecations/pending-removal-in-3.14.html",
-          "accessedAt": "2026-10-21",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261022095515/https://docs.python.org/3/deprecations/pending-removal-in-3.14.html",
           "archivedAt": "2026-10-22"
+        },
+        {
+          "title": "PEP 693 release schedule",
+          "url": "https://peps.python.org/pep-0693/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0693.rst",
+          "archivedAt": "2026-12-01"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-10-21",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -7156,7 +7520,8 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Vendor date checked. Human review pending.",
+      "deadline": "2023-10-02"
     },
     {
       "id": "python.symbol.pty.master-open",
@@ -7172,24 +7537,32 @@
         {
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3/whatsnew/3.12.html",
-          "accessedAt": "2026-10-21",
-          "archiveUrl": "https://web.archive.org/web/20261022093215/https://docs.python.org/3/whatsnew/3.12.html",
-          "archivedAt": "2026-10-22"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/whatsnew/3.12.rst",
+          "archivedAt": "2023-10-02"
         },
         {
           "title": "Python deprecations: pending removal in 3.14",
           "url": "https://docs.python.org/3/deprecations/pending-removal-in-3.14.html",
-          "accessedAt": "2026-10-21",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261022095515/https://docs.python.org/3/deprecations/pending-removal-in-3.14.html",
           "archivedAt": "2026-10-22"
+        },
+        {
+          "title": "PEP 693 release schedule",
+          "url": "https://peps.python.org/pep-0693/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0693.rst",
+          "archivedAt": "2026-12-01"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-10-21",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -7237,7 +7610,8 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Vendor date checked. Human review pending.",
+      "deadline": "2023-10-02"
     },
     {
       "id": "python.symbol.shutil.rmtree-onerror",
@@ -7331,17 +7705,25 @@
         {
           "title": "What's New in Python 3.11",
           "url": "https://docs.python.org/3/whatsnew/3.11.html",
-          "accessedAt": "2026-10-21",
-          "archiveUrl": "https://web.archive.org/web/20261021000000/https://docs.python.org/3/whatsnew/3.11.html",
-          "archivedAt": "2026-10-21"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/deaf509e8fc6e0363bd6f26d52ad42f976ec42f2/Doc/whatsnew/3.11.rst",
+          "archivedAt": "2022-10-24"
+        },
+        {
+          "title": "PEP 664 release schedule",
+          "url": "https://peps.python.org/pep-0664/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0664.rst",
+          "archivedAt": "2026-12-01"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-10-21",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -7382,7 +7764,8 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "Vendor date checked. Human review pending.",
+      "deadline": "2022-10-24"
     },
     {
       "id": "python.symbol.ast.constant-nodes",
@@ -7408,6 +7791,20 @@
           "accessedAt": "2026-12-05",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/60403a5409ff2c3f3b07dd2ca91a7a3e096839c7/Doc/library/ast.rst",
           "archivedAt": "2024-10-07"
+        },
+        {
+          "title": "What's New in Python 3.8",
+          "url": "https://docs.python.org/3/whatsnew/3.8.html",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/fa919fdf2583bdfead1df00e842f24f30b2a34bf/Doc/whatsnew/3.8.rst",
+          "archivedAt": "2019-10-14"
+        },
+        {
+          "title": "PEP 569 release schedule",
+          "url": "https://peps.python.org/pep-0569/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0569.rst",
+          "archivedAt": "2026-12-01"
         }
       ],
       "provenance": {
@@ -7485,7 +7882,8 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Vendor date checked. Human review pending.",
+      "deadline": "2019-10-14"
     },
     {
       "id": "python.symbol.unittest.make-suite",
@@ -7501,24 +7899,32 @@
         {
           "title": "What's New in Python 3.13",
           "url": "https://docs.python.org/3/whatsnew/3.13.html",
-          "accessedAt": "2026-10-21",
-          "archiveUrl": "https://web.archive.org/web/20261030203045/https://docs.python.org/3/whatsnew/3.13.html",
-          "archivedAt": "2026-10-30"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/60403a5409ff2c3f3b07dd2ca91a7a3e096839c7/Doc/whatsnew/3.13.rst",
+          "archivedAt": "2024-10-07"
         },
         {
           "title": "What's New in Python 3.11",
           "url": "https://docs.python.org/3/whatsnew/3.11.html",
-          "accessedAt": "2026-10-21",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261021000000/https://docs.python.org/3/whatsnew/3.11.html",
           "archivedAt": "2026-10-21"
+        },
+        {
+          "title": "PEP 719 release schedule",
+          "url": "https://peps.python.org/pep-0719/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0719.rst",
+          "archivedAt": "2026-12-01"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-10-21",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -7573,7 +7979,8 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Vendor date checked. Human review pending.",
+      "deadline": "2024-10-07"
     },
     {
       "id": "python.symbol.imp.find-module",
@@ -7590,8 +7997,8 @@
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3/whatsnew/3.12.html",
           "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20261022093215/https://docs.python.org/3/whatsnew/3.12.html",
-          "archivedAt": "2026-10-22"
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/whatsnew/3.12.rst",
+          "archivedAt": "2023-10-02"
         },
         {
           "title": "CPython removal of the imp module",
@@ -7599,6 +8006,13 @@
           "accessedAt": "2026-12-05",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/e1f14643dc0e6024f8df9ae975c3b05912a3cb28/Misc/NEWS.d/next/Library/2022-10-21-17-20-57.gh-issue-98040.3btbmA.rst",
           "archivedAt": "2023-04-28"
+        },
+        {
+          "title": "PEP 693 release schedule",
+          "url": "https://peps.python.org/pep-0693/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0693.rst",
+          "archivedAt": "2026-12-01"
         }
       ],
       "provenance": {
@@ -7648,7 +8062,8 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Vendor date checked. Human review pending.",
+      "deadline": "2023-10-02"
     },
     {
       "id": "python.symbol.imp.load-module",
@@ -7665,8 +8080,8 @@
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3/whatsnew/3.12.html",
           "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20261022093215/https://docs.python.org/3/whatsnew/3.12.html",
-          "archivedAt": "2026-10-22"
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/whatsnew/3.12.rst",
+          "archivedAt": "2023-10-02"
         },
         {
           "title": "CPython removal of the imp module",
@@ -7674,6 +8089,13 @@
           "accessedAt": "2026-12-05",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/e1f14643dc0e6024f8df9ae975c3b05912a3cb28/Misc/NEWS.d/next/Library/2022-10-21-17-20-57.gh-issue-98040.3btbmA.rst",
           "archivedAt": "2023-04-28"
+        },
+        {
+          "title": "PEP 693 release schedule",
+          "url": "https://peps.python.org/pep-0693/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0693.rst",
+          "archivedAt": "2026-12-01"
         }
       ],
       "provenance": {
@@ -7723,7 +8145,8 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Vendor date checked. Human review pending.",
+      "deadline": "2023-10-02"
     },
     {
       "id": "python.symbol.imp.new-module",
@@ -7740,8 +8163,8 @@
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3/whatsnew/3.12.html",
           "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20261022093215/https://docs.python.org/3/whatsnew/3.12.html",
-          "archivedAt": "2026-10-22"
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/whatsnew/3.12.rst",
+          "archivedAt": "2023-10-02"
         },
         {
           "title": "CPython removal of the imp module",
@@ -7749,6 +8172,13 @@
           "accessedAt": "2026-12-05",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/e1f14643dc0e6024f8df9ae975c3b05912a3cb28/Misc/NEWS.d/next/Library/2022-10-21-17-20-57.gh-issue-98040.3btbmA.rst",
           "archivedAt": "2023-04-28"
+        },
+        {
+          "title": "PEP 693 release schedule",
+          "url": "https://peps.python.org/pep-0693/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0693.rst",
+          "archivedAt": "2026-12-01"
         }
       ],
       "provenance": {
@@ -7798,7 +8228,8 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Vendor date checked. Human review pending.",
+      "deadline": "2023-10-02"
     },
     {
       "id": "python.symbol.imp.reload",
@@ -7815,8 +8246,8 @@
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3/whatsnew/3.12.html",
           "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20261022093215/https://docs.python.org/3/whatsnew/3.12.html",
-          "archivedAt": "2026-10-22"
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/whatsnew/3.12.rst",
+          "archivedAt": "2023-10-02"
         },
         {
           "title": "CPython removal of the imp module",
@@ -7824,6 +8255,13 @@
           "accessedAt": "2026-12-05",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/e1f14643dc0e6024f8df9ae975c3b05912a3cb28/Misc/NEWS.d/next/Library/2022-10-21-17-20-57.gh-issue-98040.3btbmA.rst",
           "archivedAt": "2023-04-28"
+        },
+        {
+          "title": "PEP 693 release schedule",
+          "url": "https://peps.python.org/pep-0693/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0693.rst",
+          "archivedAt": "2026-12-01"
         }
       ],
       "provenance": {
@@ -7873,7 +8311,8 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Vendor date checked. Human review pending.",
+      "deadline": "2023-10-02"
     },
     {
       "id": "python.symbol.imp.cache-from-source",
@@ -7890,8 +8329,8 @@
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3/whatsnew/3.12.html",
           "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20261022093215/https://docs.python.org/3/whatsnew/3.12.html",
-          "archivedAt": "2026-10-22"
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/whatsnew/3.12.rst",
+          "archivedAt": "2023-10-02"
         },
         {
           "title": "CPython removal of the imp module",
@@ -7899,6 +8338,13 @@
           "accessedAt": "2026-12-05",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/e1f14643dc0e6024f8df9ae975c3b05912a3cb28/Misc/NEWS.d/next/Library/2022-10-21-17-20-57.gh-issue-98040.3btbmA.rst",
           "archivedAt": "2023-04-28"
+        },
+        {
+          "title": "PEP 693 release schedule",
+          "url": "https://peps.python.org/pep-0693/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0693.rst",
+          "archivedAt": "2026-12-01"
         }
       ],
       "provenance": {
@@ -7948,7 +8394,8 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Vendor date checked. Human review pending.",
+      "deadline": "2023-10-02"
     },
     {
       "id": "python.symbol.imp.get-magic",
@@ -7965,8 +8412,8 @@
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3/whatsnew/3.12.html",
           "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20261022093215/https://docs.python.org/3/whatsnew/3.12.html",
-          "archivedAt": "2026-10-22"
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/whatsnew/3.12.rst",
+          "archivedAt": "2023-10-02"
         },
         {
           "title": "CPython removal of the imp module",
@@ -7974,6 +8421,13 @@
           "accessedAt": "2026-12-05",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/e1f14643dc0e6024f8df9ae975c3b05912a3cb28/Misc/NEWS.d/next/Library/2022-10-21-17-20-57.gh-issue-98040.3btbmA.rst",
           "archivedAt": "2023-04-28"
+        },
+        {
+          "title": "PEP 693 release schedule",
+          "url": "https://peps.python.org/pep-0693/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0693.rst",
+          "archivedAt": "2026-12-01"
         }
       ],
       "provenance": {
@@ -8023,7 +8477,8 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Vendor date checked. Human review pending.",
+      "deadline": "2023-10-02"
     },
     {
       "id": "python.symbol.imp.get-suffixes",
@@ -8040,8 +8495,8 @@
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3/whatsnew/3.12.html",
           "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20261022093215/https://docs.python.org/3/whatsnew/3.12.html",
-          "archivedAt": "2026-10-22"
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/whatsnew/3.12.rst",
+          "archivedAt": "2023-10-02"
         },
         {
           "title": "CPython removal of the imp module",
@@ -8049,6 +8504,13 @@
           "accessedAt": "2026-12-05",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/e1f14643dc0e6024f8df9ae975c3b05912a3cb28/Misc/NEWS.d/next/Library/2022-10-21-17-20-57.gh-issue-98040.3btbmA.rst",
           "archivedAt": "2023-04-28"
+        },
+        {
+          "title": "PEP 693 release schedule",
+          "url": "https://peps.python.org/pep-0693/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0693.rst",
+          "archivedAt": "2026-12-01"
         }
       ],
       "provenance": {
@@ -8098,7 +8560,8 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Vendor date checked. Human review pending.",
+      "deadline": "2023-10-02"
     },
     {
       "id": "python.symbol.imp.get-tag",
@@ -8115,8 +8578,8 @@
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3/whatsnew/3.12.html",
           "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20261022093215/https://docs.python.org/3/whatsnew/3.12.html",
-          "archivedAt": "2026-10-22"
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/whatsnew/3.12.rst",
+          "archivedAt": "2023-10-02"
         },
         {
           "title": "CPython removal of the imp module",
@@ -8124,6 +8587,13 @@
           "accessedAt": "2026-12-05",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/e1f14643dc0e6024f8df9ae975c3b05912a3cb28/Misc/NEWS.d/next/Library/2022-10-21-17-20-57.gh-issue-98040.3btbmA.rst",
           "archivedAt": "2023-04-28"
+        },
+        {
+          "title": "PEP 693 release schedule",
+          "url": "https://peps.python.org/pep-0693/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0693.rst",
+          "archivedAt": "2026-12-01"
         }
       ],
       "provenance": {
@@ -8173,7 +8643,8 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Vendor date checked. Human review pending.",
+      "deadline": "2023-10-02"
     },
     {
       "id": "python.symbol.imp.source-from-cache",
@@ -8190,8 +8661,8 @@
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3/whatsnew/3.12.html",
           "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20261022093215/https://docs.python.org/3/whatsnew/3.12.html",
-          "archivedAt": "2026-10-22"
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/whatsnew/3.12.rst",
+          "archivedAt": "2023-10-02"
         },
         {
           "title": "CPython removal of the imp module",
@@ -8199,6 +8670,13 @@
           "accessedAt": "2026-12-05",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/e1f14643dc0e6024f8df9ae975c3b05912a3cb28/Misc/NEWS.d/next/Library/2022-10-21-17-20-57.gh-issue-98040.3btbmA.rst",
           "archivedAt": "2023-04-28"
+        },
+        {
+          "title": "PEP 693 release schedule",
+          "url": "https://peps.python.org/pep-0693/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0693.rst",
+          "archivedAt": "2026-12-01"
         }
       ],
       "provenance": {
@@ -8248,7 +8726,8 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Vendor date checked. Human review pending.",
+      "deadline": "2023-10-02"
     },
     {
       "id": "python.symbol.imp.load-source",
@@ -8265,8 +8744,8 @@
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3/whatsnew/3.12.html",
           "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20261022093215/https://docs.python.org/3/whatsnew/3.12.html",
-          "archivedAt": "2026-10-22"
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/whatsnew/3.12.rst",
+          "archivedAt": "2023-10-02"
         },
         {
           "title": "CPython removal of the imp module",
@@ -8274,6 +8753,13 @@
           "accessedAt": "2026-12-05",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/e1f14643dc0e6024f8df9ae975c3b05912a3cb28/Misc/NEWS.d/next/Library/2022-10-21-17-20-57.gh-issue-98040.3btbmA.rst",
           "archivedAt": "2023-04-28"
+        },
+        {
+          "title": "PEP 693 release schedule",
+          "url": "https://peps.python.org/pep-0693/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0693.rst",
+          "archivedAt": "2026-12-01"
         }
       ],
       "provenance": {
@@ -8323,7 +8809,8 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Vendor date checked. Human review pending.",
+      "deadline": "2023-10-02"
     },
     {
       "id": "python.symbol.importlib.util.set-package",
@@ -8565,8 +9052,8 @@
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3/whatsnew/3.12.html",
           "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20261022093215/https://docs.python.org/3/whatsnew/3.12.html",
-          "archivedAt": "2026-10-22"
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/whatsnew/3.12.rst",
+          "archivedAt": "2023-10-02"
         },
         {
           "title": "CPython removal of locale.format",
@@ -8574,6 +9061,13 @@
           "accessedAt": "2026-12-05",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/cc0d5e568e1cd02ed71ade46e77789b3b2674871/Misc/NEWS.d/next/Library/2022-06-24-18-20-42.gh-issue-94226.8ZL4Fm.rst",
           "archivedAt": "2022-06-26"
+        },
+        {
+          "title": "PEP 693 release schedule",
+          "url": "https://peps.python.org/pep-0693/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0693.rst",
+          "archivedAt": "2026-12-01"
         }
       ],
       "provenance": {
@@ -8623,7 +9117,8 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Vendor date checked. Human review pending.",
+      "deadline": "2023-10-02"
     },
     {
       "id": "python.symbol.ssl.wrap-socket",
@@ -8867,8 +9362,8 @@
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3/whatsnew/3.12.html",
           "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20261022093215/https://docs.python.org/3/whatsnew/3.12.html",
-          "archivedAt": "2026-10-22"
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/whatsnew/3.12.rst",
+          "archivedAt": "2023-10-02"
         },
         {
           "title": "CPython removal of deprecated sqlite3 features",
@@ -8876,6 +9371,13 @@
           "accessedAt": "2026-12-05",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/00f22e8cc234aa52ec1f28094a170d7b87d0d08f/Misc/NEWS.d/next/Library/2022-05-09-11-55-04.gh-issue-92547.CzVZft.rst",
           "archivedAt": "2022-05-16"
+        },
+        {
+          "title": "PEP 693 release schedule",
+          "url": "https://peps.python.org/pep-0693/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0693.rst",
+          "archivedAt": "2026-12-01"
         }
       ],
       "provenance": {
@@ -8925,7 +9427,8 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Vendor date checked. Human review pending.",
+      "deadline": "2023-10-02"
     },
     {
       "id": "python.symbol.sqlite3.optimizedunicode",
@@ -8942,8 +9445,8 @@
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3/whatsnew/3.12.html",
           "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20261022093215/https://docs.python.org/3/whatsnew/3.12.html",
-          "archivedAt": "2026-10-22"
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/whatsnew/3.12.rst",
+          "archivedAt": "2023-10-02"
         },
         {
           "title": "CPython removal of deprecated sqlite3 features",
@@ -8951,6 +9454,13 @@
           "accessedAt": "2026-12-05",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/00f22e8cc234aa52ec1f28094a170d7b87d0d08f/Misc/NEWS.d/next/Library/2022-05-09-11-55-04.gh-issue-92547.CzVZft.rst",
           "archivedAt": "2022-05-16"
+        },
+        {
+          "title": "PEP 693 release schedule",
+          "url": "https://peps.python.org/pep-0693/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0693.rst",
+          "archivedAt": "2026-12-01"
         }
       ],
       "provenance": {
@@ -9000,7 +9510,8 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Vendor date checked. Human review pending.",
+      "deadline": "2023-10-02"
     },
     {
       "id": "python.symbol.io.openwrapper",
@@ -9169,8 +9680,8 @@
           "title": "What's New in Python 3.13",
           "url": "https://docs.python.org/3/whatsnew/3.13.html",
           "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20261030203045/https://docs.python.org/3/whatsnew/3.13.html",
-          "archivedAt": "2026-10-30"
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/60403a5409ff2c3f3b07dd2ca91a7a3e096839c7/Doc/whatsnew/3.13.rst",
+          "archivedAt": "2024-10-07"
         },
         {
           "title": "CPython removal of locale.resetlocale",
@@ -9178,6 +9689,13 @@
           "accessedAt": "2026-12-05",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0cb6b9b0db5df6b3f902e86eb3d4a1e504afb851/Misc/NEWS.d/next/Library/2023-05-23-04-01-27.gh-issue-104783.QyhIoq.rst",
           "archivedAt": "2023-06-06"
+        },
+        {
+          "title": "PEP 719 release schedule",
+          "url": "https://peps.python.org/pep-0719/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0719.rst",
+          "archivedAt": "2026-12-01"
         }
       ],
       "provenance": {
@@ -9227,7 +9745,8 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Vendor date checked. Human review pending.",
+      "deadline": "2024-10-07"
     },
     {
       "id": "python.symbol.webbrowser.macosx",
@@ -9244,8 +9763,8 @@
           "title": "What's New in Python 3.13",
           "url": "https://docs.python.org/3/whatsnew/3.13.html",
           "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20261030203045/https://docs.python.org/3/whatsnew/3.13.html",
-          "archivedAt": "2026-10-30"
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/60403a5409ff2c3f3b07dd2ca91a7a3e096839c7/Doc/whatsnew/3.13.rst",
+          "archivedAt": "2024-10-07"
         },
         {
           "title": "CPython 3.13 removal entry for webbrowser.MacOSX",
@@ -9253,6 +9772,13 @@
           "accessedAt": "2026-12-05",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/5ab4bc05c459f25c9d1dcb9b20f10bbd7e6eae5e/Misc/NEWS.d/next/Library/2023-05-23-21-25-54.gh-issue-104804.78fiE6.rst",
           "archivedAt": "2023-05-26"
+        },
+        {
+          "title": "PEP 719 release schedule",
+          "url": "https://peps.python.org/pep-0719/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0719.rst",
+          "archivedAt": "2026-12-01"
         }
       ],
       "provenance": {
@@ -9302,7 +9828,8 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Vendor date checked. Human review pending.",
+      "deadline": "2024-10-07"
     },
     {
       "id": "python.symbol.urllib.request.urlopen-cafile",
@@ -9319,8 +9846,8 @@
           "title": "What's New in Python 3.13",
           "url": "https://docs.python.org/3/whatsnew/3.13.html",
           "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20261030203045/https://docs.python.org/3/whatsnew/3.13.html",
-          "archivedAt": "2026-10-30"
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/60403a5409ff2c3f3b07dd2ca91a7a3e096839c7/Doc/whatsnew/3.13.rst",
+          "archivedAt": "2024-10-07"
         },
         {
           "title": "CPython 3.13 removal entry for urlopen TLS parameters",
@@ -9328,6 +9855,13 @@
           "accessedAt": "2026-12-05",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/2587b9f64eefde803a5e0b050171ad5f6654f31b/Misc/NEWS.d/next/Library/2023-06-06-16-00-03.gh-issue-105382.A1LgzA.rst",
           "archivedAt": "2023-06-06"
+        },
+        {
+          "title": "PEP 719 release schedule",
+          "url": "https://peps.python.org/pep-0719/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0719.rst",
+          "archivedAt": "2026-12-01"
         }
       ],
       "provenance": {
@@ -9394,7 +9928,8 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Vendor date checked. Human review pending.",
+      "deadline": "2024-10-07"
     },
     {
       "id": "python.symbol.typing.bytestring",
@@ -9420,6 +9955,20 @@
           "accessedAt": "2026-12-05",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/293b05c09b4f4bd169086e3924162104254c7766/Misc/NEWS.d/next/Library/2025-09-18-14-21-57.gh-issue-118803.2JPbto.rst",
           "archivedAt": "2025-09-18"
+        },
+        {
+          "title": "Python 3.9 typing module",
+          "url": "https://docs.python.org/3.9/library/typing.html",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/9cf6752276e6fcfd0c23fdb064ad27f448aaaf75/Doc/library/typing.rst",
+          "archivedAt": "2020-10-05"
+        },
+        {
+          "title": "PEP 596 release schedule",
+          "url": "https://peps.python.org/pep-0596/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0596.rst",
+          "archivedAt": "2026-12-01"
         }
       ],
       "provenance": {
@@ -9469,7 +10018,8 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Vendor date checked. Human review pending.",
+      "deadline": "2020-10-05"
     },
     {
       "id": "python.symbol.platform.java-ver",
@@ -9484,24 +10034,32 @@
         {
           "title": "What's New in Python 3.13",
           "url": "https://docs.python.org/3/whatsnew/3.13.html",
-          "accessedAt": "2026-10-21",
-          "archiveUrl": "https://web.archive.org/web/20261030203045/https://docs.python.org/3/whatsnew/3.13.html",
-          "archivedAt": "2026-10-30"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/60403a5409ff2c3f3b07dd2ca91a7a3e096839c7/Doc/whatsnew/3.13.rst",
+          "archivedAt": "2024-10-07"
         },
         {
           "title": "Python deprecations: pending removal in 3.15",
           "url": "https://docs.python.org/3/deprecations/pending-removal-in-3.15.html",
-          "accessedAt": "2026-10-21",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261022095515/https://docs.python.org/3/deprecations/pending-removal-in-3.15.html",
           "archivedAt": "2026-10-22"
+        },
+        {
+          "title": "PEP 719 release schedule",
+          "url": "https://peps.python.org/pep-0719/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0719.rst",
+          "archivedAt": "2026-12-01"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-10-21",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -9542,7 +10100,8 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Vendor date checked. Human review pending.",
+      "deadline": "2024-10-07"
     },
     {
       "id": "python.symbol.ctypes.setpointertype",
@@ -9557,24 +10116,32 @@
         {
           "title": "What's New in Python 3.13",
           "url": "https://docs.python.org/3/whatsnew/3.13.html",
-          "accessedAt": "2026-10-21",
-          "archiveUrl": "https://web.archive.org/web/20261030203045/https://docs.python.org/3/whatsnew/3.13.html",
-          "archivedAt": "2026-10-30"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/60403a5409ff2c3f3b07dd2ca91a7a3e096839c7/Doc/whatsnew/3.13.rst",
+          "archivedAt": "2024-10-07"
         },
         {
           "title": "Python deprecations: pending removal in 3.15",
           "url": "https://docs.python.org/3/deprecations/pending-removal-in-3.15.html",
-          "accessedAt": "2026-10-21",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261022095515/https://docs.python.org/3/deprecations/pending-removal-in-3.15.html",
           "archivedAt": "2026-10-22"
+        },
+        {
+          "title": "PEP 719 release schedule",
+          "url": "https://peps.python.org/pep-0719/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0719.rst",
+          "archivedAt": "2026-12-01"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-10-21",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -9615,7 +10182,8 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Vendor date checked. Human review pending.",
+      "deadline": "2024-10-07"
     },
     {
       "id": "python.symbol.glob.glob0",
@@ -9632,8 +10200,8 @@
           "title": "What's New in Python 3.13",
           "url": "https://docs.python.org/3/whatsnew/3.13.html",
           "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20261030203045/https://docs.python.org/3/whatsnew/3.13.html",
-          "archivedAt": "2026-10-30"
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/60403a5409ff2c3f3b07dd2ca91a7a3e096839c7/Doc/whatsnew/3.13.rst",
+          "archivedAt": "2024-10-07"
         },
         {
           "title": "CPython 3.13 deprecation entry for glob0 and glob1",
@@ -9641,6 +10209,13 @@
           "accessedAt": "2026-12-05",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/fc8007ee3635db6ab73e132ebff987c910b6d538/Misc/NEWS.d/next/Library/2024-03-29-15-58-01.gh-issue-117337.7w3Qwp.rst",
           "archivedAt": "2024-04-01"
+        },
+        {
+          "title": "PEP 719 release schedule",
+          "url": "https://peps.python.org/pep-0719/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0719.rst",
+          "archivedAt": "2026-12-01"
         }
       ],
       "provenance": {
@@ -9697,7 +10272,8 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Vendor date checked. Human review pending.",
+      "deadline": "2024-10-07"
     },
     {
       "id": "python.symbol.http.server.cgihttprequesthandler",
@@ -9712,24 +10288,32 @@
         {
           "title": "What's New in Python 3.13",
           "url": "https://docs.python.org/3/whatsnew/3.13.html",
-          "accessedAt": "2026-10-21",
-          "archiveUrl": "https://web.archive.org/web/20261030203045/https://docs.python.org/3/whatsnew/3.13.html",
-          "archivedAt": "2026-10-30"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/60403a5409ff2c3f3b07dd2ca91a7a3e096839c7/Doc/whatsnew/3.13.rst",
+          "archivedAt": "2024-10-07"
         },
         {
           "title": "Python deprecations: pending removal in 3.15",
           "url": "https://docs.python.org/3/deprecations/pending-removal-in-3.15.html",
-          "accessedAt": "2026-10-21",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261022095515/https://docs.python.org/3/deprecations/pending-removal-in-3.15.html",
           "archivedAt": "2026-10-22"
+        },
+        {
+          "title": "PEP 719 release schedule",
+          "url": "https://peps.python.org/pep-0719/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0719.rst",
+          "archivedAt": "2026-12-01"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-10-21",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -9770,7 +10354,8 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Vendor date checked. Human review pending.",
+      "deadline": "2024-10-07"
     },
     {
       "id": "python.symbol.sys.enablelegacywindowsfsencoding",
@@ -9786,24 +10371,32 @@
         {
           "title": "What's New in Python 3.13",
           "url": "https://docs.python.org/3/whatsnew/3.13.html",
-          "accessedAt": "2026-10-21",
-          "archiveUrl": "https://web.archive.org/web/20261030203045/https://docs.python.org/3/whatsnew/3.13.html",
-          "archivedAt": "2026-10-30"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/60403a5409ff2c3f3b07dd2ca91a7a3e096839c7/Doc/whatsnew/3.13.rst",
+          "archivedAt": "2024-10-07"
         },
         {
           "title": "Python deprecations: pending removal in 3.16",
           "url": "https://docs.python.org/3/deprecations/pending-removal-in-3.16.html",
-          "accessedAt": "2026-10-21",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261021000000/https://docs.python.org/3/deprecations/pending-removal-in-3.16.html",
           "archivedAt": "2026-10-21"
+        },
+        {
+          "title": "PEP 719 release schedule",
+          "url": "https://peps.python.org/pep-0719/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0719.rst",
+          "archivedAt": "2026-12-01"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-10-21",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -9844,7 +10437,8 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Vendor date checked. Human review pending.",
+      "deadline": "2024-10-07"
     },
     {
       "id": "python.symbol.typing.no-type-check-decorator",
@@ -9859,24 +10453,32 @@
         {
           "title": "What's New in Python 3.13",
           "url": "https://docs.python.org/3/whatsnew/3.13.html",
-          "accessedAt": "2026-10-21",
-          "archiveUrl": "https://web.archive.org/web/20261030203045/https://docs.python.org/3/whatsnew/3.13.html",
-          "archivedAt": "2026-10-30"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/60403a5409ff2c3f3b07dd2ca91a7a3e096839c7/Doc/whatsnew/3.13.rst",
+          "archivedAt": "2024-10-07"
         },
         {
           "title": "Python deprecations: pending removal in 3.15",
           "url": "https://docs.python.org/3/deprecations/pending-removal-in-3.15.html",
-          "accessedAt": "2026-10-21",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261022095515/https://docs.python.org/3/deprecations/pending-removal-in-3.15.html",
           "archivedAt": "2026-10-22"
+        },
+        {
+          "title": "PEP 719 release schedule",
+          "url": "https://peps.python.org/pep-0719/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0719.rst",
+          "archivedAt": "2026-12-01"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-10-21",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -9917,7 +10519,8 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Vendor date checked. Human review pending.",
+      "deadline": "2024-10-07"
     },
     {
       "id": "python.symbol.sysconfig.expand-makefile-vars",
@@ -9934,8 +10537,8 @@
           "title": "Python deprecations: pending removal in 3.16",
           "url": "https://docs.python.org/3/deprecations/pending-removal-in-3.16.html",
           "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20261021000000/https://docs.python.org/3/deprecations/pending-removal-in-3.16.html",
-          "archivedAt": "2026-10-21"
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/39afd290ae2b086bc1e7c560229164ead22cd9c4/Doc/deprecations/pending-removal-in-3.16.rst",
+          "archivedAt": "2025-05-02"
         },
         {
           "title": "CPython 3.16 removal entry records the sysconfig deprecation in 3.14",
@@ -9943,6 +10546,13 @@
           "accessedAt": "2026-12-05",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/9d07159cda9390c5714d46447ca918bae9fb8dcb/Misc/NEWS.d/next/Library/2026-05-07-17-35-47.gh-issue-149499.G2ER-R.rst",
           "archivedAt": "2026-05-07"
+        },
+        {
+          "title": "PEP 745 release schedule",
+          "url": "https://peps.python.org/pep-0745/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0745.rst",
+          "archivedAt": "2026-12-01"
         }
       ],
       "provenance": {
@@ -9992,7 +10602,8 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Vendor date checked. Human review pending.",
+      "deadline": "2025-10-07"
     },
     {
       "id": "python.module.distutils.removed",
@@ -10024,16 +10635,24 @@
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3/whatsnew/3.12.html",
           "accessedAt": "2026-12-05",
-          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/whatsnew/3.12.rst",
-          "archivedAt": "2026-11-16"
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/whatsnew/3.12.rst",
+          "archivedAt": "2023-10-02"
+        },
+        {
+          "title": "PEP 693 release schedule",
+          "url": "https://peps.python.org/pep-0693/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0693.rst",
+          "archivedAt": "2026-12-01"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
         "reviewedAt": "2026-12-05",
-        "reviewer": "arminazimi",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -10078,7 +10697,8 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Vendor date checked. Human review pending.",
+      "deadline": "2023-10-02"
     },
     {
       "id": "python.module.asynchat.removed",
@@ -10094,24 +10714,32 @@
         {
           "title": "PEP 594 — Removing dead batteries from the standard library",
           "url": "https://peps.python.org/pep-0594/",
-          "accessedAt": "2026-10-30",
-          "archiveUrl": "https://web.archive.org/web/20261104155754/https://peps.python.org/pep-0594/",
-          "archivedAt": "2026-11-04"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0594.rst",
+          "archivedAt": "2026-12-01"
         },
         {
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3/whatsnew/3.12.html",
-          "accessedAt": "2026-10-30",
-          "archiveUrl": "https://web.archive.org/web/20261022093215/https://docs.python.org/3/whatsnew/3.12.html",
-          "archivedAt": "2026-10-22"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/whatsnew/3.12.rst",
+          "archivedAt": "2023-10-02"
+        },
+        {
+          "title": "PEP 693 release schedule",
+          "url": "https://peps.python.org/pep-0693/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0693.rst",
+          "archivedAt": "2026-12-01"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
-        "reviewedAt": "2026-10-30",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -10156,7 +10784,8 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Vendor date checked. Human review pending.",
+      "deadline": "2023-10-02"
     },
     {
       "id": "python.module.asyncore.removed",
@@ -10172,24 +10801,32 @@
         {
           "title": "PEP 594 — Removing dead batteries from the standard library",
           "url": "https://peps.python.org/pep-0594/",
-          "accessedAt": "2026-10-30",
-          "archiveUrl": "https://web.archive.org/web/20261104155754/https://peps.python.org/pep-0594/",
-          "archivedAt": "2026-11-04"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0594.rst",
+          "archivedAt": "2026-12-01"
         },
         {
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3/whatsnew/3.12.html",
-          "accessedAt": "2026-10-30",
-          "archiveUrl": "https://web.archive.org/web/20261022093215/https://docs.python.org/3/whatsnew/3.12.html",
-          "archivedAt": "2026-10-22"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/whatsnew/3.12.rst",
+          "archivedAt": "2023-10-02"
+        },
+        {
+          "title": "PEP 693 release schedule",
+          "url": "https://peps.python.org/pep-0693/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0693.rst",
+          "archivedAt": "2026-12-01"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
-        "reviewedAt": "2026-10-30",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -10234,7 +10871,8 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Vendor date checked. Human review pending.",
+      "deadline": "2023-10-02"
     },
     {
       "id": "python.module.smtpd.removed",
@@ -10265,16 +10903,24 @@
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3/whatsnew/3.12.html",
           "accessedAt": "2026-12-05",
-          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/whatsnew/3.12.rst",
-          "archivedAt": "2026-11-16"
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/whatsnew/3.12.rst",
+          "archivedAt": "2023-10-02"
+        },
+        {
+          "title": "PEP 693 release schedule",
+          "url": "https://peps.python.org/pep-0693/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0693.rst",
+          "archivedAt": "2026-12-01"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
         "reviewedAt": "2026-12-05",
-        "reviewer": "arminazimi",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -10319,7 +10965,8 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Vendor date checked. Human review pending.",
+      "deadline": "2023-10-02"
     },
     {
       "id": "python.module.imp.removed",
@@ -10335,24 +10982,32 @@
         {
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3/whatsnew/3.12.html",
-          "accessedAt": "2026-10-30",
-          "archiveUrl": "https://web.archive.org/web/20261022093215/https://docs.python.org/3/whatsnew/3.12.html",
-          "archivedAt": "2026-10-22"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/whatsnew/3.12.rst",
+          "archivedAt": "2023-10-02"
         },
         {
           "title": "Python 3.11 documentation: imp — Access the import internals",
           "url": "https://docs.python.org/3.11/library/imp.html",
-          "accessedAt": "2026-10-30",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261030000000/https://docs.python.org/3.11/library/imp.html",
           "archivedAt": "2026-10-30"
+        },
+        {
+          "title": "PEP 693 release schedule",
+          "url": "https://peps.python.org/pep-0693/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0693.rst",
+          "archivedAt": "2026-12-01"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
-        "reviewedAt": "2026-10-30",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -10397,7 +11052,8 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Vendor date checked. Human review pending.",
+      "deadline": "2023-10-02"
     },
     {
       "id": "python.module.aifc.removed",
@@ -10428,16 +11084,24 @@
           "title": "What's New in Python 3.13",
           "url": "https://docs.python.org/3/whatsnew/3.13.html",
           "accessedAt": "2026-12-05",
-          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/e82a65ade532d4204e9c507e462dbcce8815fb93/Doc/whatsnew/3.13.rst",
-          "archivedAt": "2026-11-30"
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/60403a5409ff2c3f3b07dd2ca91a7a3e096839c7/Doc/whatsnew/3.13.rst",
+          "archivedAt": "2024-10-07"
+        },
+        {
+          "title": "PEP 719 release schedule",
+          "url": "https://peps.python.org/pep-0719/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0719.rst",
+          "archivedAt": "2026-12-01"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
         "reviewedAt": "2026-12-05",
-        "reviewer": "arminazimi",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -10482,7 +11146,8 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Vendor date checked. Human review pending.",
+      "deadline": "2024-10-07"
     },
     {
       "id": "python.module.audioop.removed",
@@ -10513,16 +11178,24 @@
           "title": "What's New in Python 3.13",
           "url": "https://docs.python.org/3/whatsnew/3.13.html",
           "accessedAt": "2026-12-05",
-          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/e82a65ade532d4204e9c507e462dbcce8815fb93/Doc/whatsnew/3.13.rst",
-          "archivedAt": "2026-11-30"
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/60403a5409ff2c3f3b07dd2ca91a7a3e096839c7/Doc/whatsnew/3.13.rst",
+          "archivedAt": "2024-10-07"
+        },
+        {
+          "title": "PEP 719 release schedule",
+          "url": "https://peps.python.org/pep-0719/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0719.rst",
+          "archivedAt": "2026-12-01"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
         "reviewedAt": "2026-12-05",
-        "reviewer": "arminazimi",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -10567,7 +11240,8 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Vendor date checked. Human review pending.",
+      "deadline": "2024-10-07"
     },
     {
       "id": "python.module.cgi.removed",
@@ -10604,16 +11278,24 @@
           "title": "What's New in Python 3.13",
           "url": "https://docs.python.org/3/whatsnew/3.13.html",
           "accessedAt": "2026-12-05",
-          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/e82a65ade532d4204e9c507e462dbcce8815fb93/Doc/whatsnew/3.13.rst",
-          "archivedAt": "2026-11-30"
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/60403a5409ff2c3f3b07dd2ca91a7a3e096839c7/Doc/whatsnew/3.13.rst",
+          "archivedAt": "2024-10-07"
+        },
+        {
+          "title": "PEP 719 release schedule",
+          "url": "https://peps.python.org/pep-0719/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0719.rst",
+          "archivedAt": "2026-12-01"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
         "reviewedAt": "2026-12-05",
-        "reviewer": "arminazimi",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -10658,7 +11340,8 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Vendor date checked. Human review pending.",
+      "deadline": "2024-10-07"
     },
     {
       "id": "python.module.cgitb.removed",
@@ -10689,16 +11372,24 @@
           "title": "What's New in Python 3.13",
           "url": "https://docs.python.org/3/whatsnew/3.13.html",
           "accessedAt": "2026-12-05",
-          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/e82a65ade532d4204e9c507e462dbcce8815fb93/Doc/whatsnew/3.13.rst",
-          "archivedAt": "2026-11-30"
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/60403a5409ff2c3f3b07dd2ca91a7a3e096839c7/Doc/whatsnew/3.13.rst",
+          "archivedAt": "2024-10-07"
+        },
+        {
+          "title": "PEP 719 release schedule",
+          "url": "https://peps.python.org/pep-0719/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0719.rst",
+          "archivedAt": "2026-12-01"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
         "reviewedAt": "2026-12-05",
-        "reviewer": "arminazimi",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -10743,7 +11434,8 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Vendor date checked. Human review pending.",
+      "deadline": "2024-10-07"
     },
     {
       "id": "python.module.chunk.removed",
@@ -10774,16 +11466,24 @@
           "title": "What's New in Python 3.13",
           "url": "https://docs.python.org/3/whatsnew/3.13.html",
           "accessedAt": "2026-12-05",
-          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/e82a65ade532d4204e9c507e462dbcce8815fb93/Doc/whatsnew/3.13.rst",
-          "archivedAt": "2026-11-30"
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/60403a5409ff2c3f3b07dd2ca91a7a3e096839c7/Doc/whatsnew/3.13.rst",
+          "archivedAt": "2024-10-07"
+        },
+        {
+          "title": "PEP 719 release schedule",
+          "url": "https://peps.python.org/pep-0719/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0719.rst",
+          "archivedAt": "2026-12-01"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
         "reviewedAt": "2026-12-05",
-        "reviewer": "arminazimi",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -10828,7 +11528,8 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Vendor date checked. Human review pending.",
+      "deadline": "2024-10-07"
     },
     {
       "id": "python.module.crypt.removed",
@@ -10866,16 +11567,24 @@
           "title": "What's New in Python 3.13",
           "url": "https://docs.python.org/3/whatsnew/3.13.html",
           "accessedAt": "2026-12-05",
-          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/e82a65ade532d4204e9c507e462dbcce8815fb93/Doc/whatsnew/3.13.rst",
-          "archivedAt": "2026-11-30"
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/60403a5409ff2c3f3b07dd2ca91a7a3e096839c7/Doc/whatsnew/3.13.rst",
+          "archivedAt": "2024-10-07"
+        },
+        {
+          "title": "PEP 719 release schedule",
+          "url": "https://peps.python.org/pep-0719/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0719.rst",
+          "archivedAt": "2026-12-01"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
         "reviewedAt": "2026-12-05",
-        "reviewer": "arminazimi",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -10920,7 +11629,8 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Vendor date checked. Human review pending.",
+      "deadline": "2024-10-07"
     },
     {
       "id": "python.module.imghdr.removed",
@@ -10961,16 +11671,24 @@
           "title": "What's New in Python 3.13",
           "url": "https://docs.python.org/3/whatsnew/3.13.html",
           "accessedAt": "2026-12-05",
-          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/e82a65ade532d4204e9c507e462dbcce8815fb93/Doc/whatsnew/3.13.rst",
-          "archivedAt": "2026-11-30"
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/60403a5409ff2c3f3b07dd2ca91a7a3e096839c7/Doc/whatsnew/3.13.rst",
+          "archivedAt": "2024-10-07"
+        },
+        {
+          "title": "PEP 719 release schedule",
+          "url": "https://peps.python.org/pep-0719/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0719.rst",
+          "archivedAt": "2026-12-01"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
         "reviewedAt": "2026-12-05",
-        "reviewer": "arminazimi",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -11015,7 +11733,8 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Vendor date checked. Human review pending.",
+      "deadline": "2024-10-07"
     },
     {
       "id": "python.module.mailcap.removed",
@@ -11046,16 +11765,24 @@
           "title": "What's New in Python 3.13",
           "url": "https://docs.python.org/3/whatsnew/3.13.html",
           "accessedAt": "2026-12-05",
-          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/e82a65ade532d4204e9c507e462dbcce8815fb93/Doc/whatsnew/3.13.rst",
-          "archivedAt": "2026-11-30"
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/60403a5409ff2c3f3b07dd2ca91a7a3e096839c7/Doc/whatsnew/3.13.rst",
+          "archivedAt": "2024-10-07"
+        },
+        {
+          "title": "PEP 719 release schedule",
+          "url": "https://peps.python.org/pep-0719/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0719.rst",
+          "archivedAt": "2026-12-01"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
         "reviewedAt": "2026-12-05",
-        "reviewer": "arminazimi",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -11100,7 +11827,8 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Vendor date checked. Human review pending.",
+      "deadline": "2024-10-07"
     },
     {
       "id": "python.module.msilib.removed",
@@ -11127,16 +11855,24 @@
           "title": "What's New in Python 3.13",
           "url": "https://docs.python.org/3/whatsnew/3.13.html",
           "accessedAt": "2026-12-05",
-          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/e82a65ade532d4204e9c507e462dbcce8815fb93/Doc/whatsnew/3.13.rst",
-          "archivedAt": "2026-11-30"
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/60403a5409ff2c3f3b07dd2ca91a7a3e096839c7/Doc/whatsnew/3.13.rst",
+          "archivedAt": "2024-10-07"
+        },
+        {
+          "title": "PEP 719 release schedule",
+          "url": "https://peps.python.org/pep-0719/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0719.rst",
+          "archivedAt": "2026-12-01"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
         "reviewedAt": "2026-12-05",
-        "reviewer": "arminazimi",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -11181,7 +11917,8 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Vendor date checked. Human review pending.",
+      "deadline": "2024-10-07"
     },
     {
       "id": "python.module.nis.removed",
@@ -11196,24 +11933,32 @@
         {
           "title": "PEP 594 — Removing dead batteries from the standard library",
           "url": "https://peps.python.org/pep-0594/",
-          "accessedAt": "2026-10-30",
-          "archiveUrl": "https://web.archive.org/web/20261104155754/https://peps.python.org/pep-0594/",
-          "archivedAt": "2026-11-04"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0594.rst",
+          "archivedAt": "2026-12-01"
         },
         {
           "title": "What's New in Python 3.13",
           "url": "https://docs.python.org/3/whatsnew/3.13.html",
-          "accessedAt": "2026-10-30",
-          "archiveUrl": "https://web.archive.org/web/20261030203045/https://docs.python.org/3/whatsnew/3.13.html",
-          "archivedAt": "2026-10-30"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/60403a5409ff2c3f3b07dd2ca91a7a3e096839c7/Doc/whatsnew/3.13.rst",
+          "archivedAt": "2024-10-07"
+        },
+        {
+          "title": "PEP 719 release schedule",
+          "url": "https://peps.python.org/pep-0719/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0719.rst",
+          "archivedAt": "2026-12-01"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
-        "reviewedAt": "2026-10-30",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -11258,7 +12003,8 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Vendor date checked. Human review pending.",
+      "deadline": "2024-10-07"
     },
     {
       "id": "python.module.nntplib.removed",
@@ -11293,16 +12039,24 @@
           "title": "What's New in Python 3.13",
           "url": "https://docs.python.org/3/whatsnew/3.13.html",
           "accessedAt": "2026-12-05",
-          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/e82a65ade532d4204e9c507e462dbcce8815fb93/Doc/whatsnew/3.13.rst",
-          "archivedAt": "2026-11-30"
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/60403a5409ff2c3f3b07dd2ca91a7a3e096839c7/Doc/whatsnew/3.13.rst",
+          "archivedAt": "2024-10-07"
+        },
+        {
+          "title": "PEP 719 release schedule",
+          "url": "https://peps.python.org/pep-0719/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0719.rst",
+          "archivedAt": "2026-12-01"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
         "reviewedAt": "2026-12-05",
-        "reviewer": "arminazimi",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -11347,7 +12101,8 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Vendor date checked. Human review pending.",
+      "deadline": "2024-10-07"
     },
     {
       "id": "python.module.ossaudiodev.removed",
@@ -11378,16 +12133,24 @@
           "title": "What's New in Python 3.13",
           "url": "https://docs.python.org/3/whatsnew/3.13.html",
           "accessedAt": "2026-12-05",
-          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/e82a65ade532d4204e9c507e462dbcce8815fb93/Doc/whatsnew/3.13.rst",
-          "archivedAt": "2026-11-30"
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/60403a5409ff2c3f3b07dd2ca91a7a3e096839c7/Doc/whatsnew/3.13.rst",
+          "archivedAt": "2024-10-07"
+        },
+        {
+          "title": "PEP 719 release schedule",
+          "url": "https://peps.python.org/pep-0719/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0719.rst",
+          "archivedAt": "2026-12-01"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
         "reviewedAt": "2026-12-05",
-        "reviewer": "arminazimi",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -11432,7 +12195,8 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Vendor date checked. Human review pending.",
+      "deadline": "2024-10-07"
     },
     {
       "id": "python.module.pipes.removed",
@@ -11463,16 +12227,24 @@
           "title": "What's New in Python 3.13",
           "url": "https://docs.python.org/3/whatsnew/3.13.html",
           "accessedAt": "2026-12-05",
-          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/e82a65ade532d4204e9c507e462dbcce8815fb93/Doc/whatsnew/3.13.rst",
-          "archivedAt": "2026-11-30"
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/60403a5409ff2c3f3b07dd2ca91a7a3e096839c7/Doc/whatsnew/3.13.rst",
+          "archivedAt": "2024-10-07"
+        },
+        {
+          "title": "PEP 719 release schedule",
+          "url": "https://peps.python.org/pep-0719/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0719.rst",
+          "archivedAt": "2026-12-01"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
         "reviewedAt": "2026-12-05",
-        "reviewer": "arminazimi",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -11517,7 +12289,8 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Vendor date checked. Human review pending.",
+      "deadline": "2024-10-07"
     },
     {
       "id": "python.module.sndhdr.removed",
@@ -11558,16 +12331,24 @@
           "title": "What's New in Python 3.13",
           "url": "https://docs.python.org/3/whatsnew/3.13.html",
           "accessedAt": "2026-12-05",
-          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/e82a65ade532d4204e9c507e462dbcce8815fb93/Doc/whatsnew/3.13.rst",
-          "archivedAt": "2026-11-30"
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/60403a5409ff2c3f3b07dd2ca91a7a3e096839c7/Doc/whatsnew/3.13.rst",
+          "archivedAt": "2024-10-07"
+        },
+        {
+          "title": "PEP 719 release schedule",
+          "url": "https://peps.python.org/pep-0719/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0719.rst",
+          "archivedAt": "2026-12-01"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
         "reviewedAt": "2026-12-05",
-        "reviewer": "arminazimi",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -11612,7 +12393,8 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Vendor date checked. Human review pending.",
+      "deadline": "2024-10-07"
     },
     {
       "id": "python.module.spwd.removed",
@@ -11642,16 +12424,24 @@
           "title": "What's New in Python 3.13",
           "url": "https://docs.python.org/3/whatsnew/3.13.html",
           "accessedAt": "2026-12-05",
-          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/e82a65ade532d4204e9c507e462dbcce8815fb93/Doc/whatsnew/3.13.rst",
-          "archivedAt": "2026-11-30"
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/60403a5409ff2c3f3b07dd2ca91a7a3e096839c7/Doc/whatsnew/3.13.rst",
+          "archivedAt": "2024-10-07"
+        },
+        {
+          "title": "PEP 719 release schedule",
+          "url": "https://peps.python.org/pep-0719/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0719.rst",
+          "archivedAt": "2026-12-01"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
         "reviewedAt": "2026-12-05",
-        "reviewer": "arminazimi",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -11696,7 +12486,8 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Vendor date checked. Human review pending.",
+      "deadline": "2024-10-07"
     },
     {
       "id": "python.module.sunau.removed",
@@ -11727,16 +12518,24 @@
           "title": "What's New in Python 3.13",
           "url": "https://docs.python.org/3/whatsnew/3.13.html",
           "accessedAt": "2026-12-05",
-          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/e82a65ade532d4204e9c507e462dbcce8815fb93/Doc/whatsnew/3.13.rst",
-          "archivedAt": "2026-11-30"
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/60403a5409ff2c3f3b07dd2ca91a7a3e096839c7/Doc/whatsnew/3.13.rst",
+          "archivedAt": "2024-10-07"
+        },
+        {
+          "title": "PEP 719 release schedule",
+          "url": "https://peps.python.org/pep-0719/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0719.rst",
+          "archivedAt": "2026-12-01"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
         "reviewedAt": "2026-12-05",
-        "reviewer": "arminazimi",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -11781,7 +12580,8 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Vendor date checked. Human review pending.",
+      "deadline": "2024-10-07"
     },
     {
       "id": "python.module.telnetlib.removed",
@@ -11817,16 +12617,24 @@
           "title": "What's New in Python 3.13",
           "url": "https://docs.python.org/3/whatsnew/3.13.html",
           "accessedAt": "2026-12-05",
-          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/e82a65ade532d4204e9c507e462dbcce8815fb93/Doc/whatsnew/3.13.rst",
-          "archivedAt": "2026-11-30"
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/60403a5409ff2c3f3b07dd2ca91a7a3e096839c7/Doc/whatsnew/3.13.rst",
+          "archivedAt": "2024-10-07"
+        },
+        {
+          "title": "PEP 719 release schedule",
+          "url": "https://peps.python.org/pep-0719/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0719.rst",
+          "archivedAt": "2026-12-01"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
         "reviewedAt": "2026-12-05",
-        "reviewer": "arminazimi",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -11871,7 +12679,8 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Vendor date checked. Human review pending.",
+      "deadline": "2024-10-07"
     },
     {
       "id": "python.module.uu.removed",
@@ -11902,16 +12711,24 @@
           "title": "What's New in Python 3.13",
           "url": "https://docs.python.org/3/whatsnew/3.13.html",
           "accessedAt": "2026-12-05",
-          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/e82a65ade532d4204e9c507e462dbcce8815fb93/Doc/whatsnew/3.13.rst",
-          "archivedAt": "2026-11-30"
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/60403a5409ff2c3f3b07dd2ca91a7a3e096839c7/Doc/whatsnew/3.13.rst",
+          "archivedAt": "2024-10-07"
+        },
+        {
+          "title": "PEP 719 release schedule",
+          "url": "https://peps.python.org/pep-0719/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0719.rst",
+          "archivedAt": "2026-12-01"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
         "reviewedAt": "2026-12-05",
-        "reviewer": "arminazimi",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -11956,7 +12773,8 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Vendor date checked. Human review pending.",
+      "deadline": "2024-10-07"
     },
     {
       "id": "python.module.xdrlib.removed",
@@ -11987,16 +12805,24 @@
           "title": "What's New in Python 3.13",
           "url": "https://docs.python.org/3/whatsnew/3.13.html",
           "accessedAt": "2026-12-05",
-          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/e82a65ade532d4204e9c507e462dbcce8815fb93/Doc/whatsnew/3.13.rst",
-          "archivedAt": "2026-11-30"
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/60403a5409ff2c3f3b07dd2ca91a7a3e096839c7/Doc/whatsnew/3.13.rst",
+          "archivedAt": "2024-10-07"
+        },
+        {
+          "title": "PEP 719 release schedule",
+          "url": "https://peps.python.org/pep-0719/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0719.rst",
+          "archivedAt": "2026-12-01"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
         "reviewedAt": "2026-12-05",
-        "reviewer": "arminazimi",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -12041,7 +12867,8 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Vendor date checked. Human review pending.",
+      "deadline": "2024-10-07"
     },
     {
       "id": "python.module.lib2to3.removed",
@@ -12058,8 +12885,8 @@
           "title": "What's New in Python 3.13",
           "url": "https://docs.python.org/3/whatsnew/3.13.html",
           "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20261030203045/https://docs.python.org/3/whatsnew/3.13.html",
-          "archivedAt": "2026-10-30"
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/60403a5409ff2c3f3b07dd2ca91a7a3e096839c7/Doc/whatsnew/3.13.rst",
+          "archivedAt": "2024-10-07"
         },
         {
           "title": "What's New in Python 3.9",
@@ -12074,14 +12901,22 @@
           "accessedAt": "2026-12-05",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/library/2to3.rst",
           "archivedAt": "2023-10-02"
+        },
+        {
+          "title": "PEP 719 release schedule",
+          "url": "https://peps.python.org/pep-0719/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0719.rst",
+          "archivedAt": "2026-12-01"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
         "reviewedAt": "2026-12-05",
-        "reviewer": "arminazimi",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -12126,7 +12961,7 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "confidenceNote": "Vendor date checked. Human review pending.",
       "replacements": [
         {
           "purl": "pkg:pypi/libcst",
@@ -12138,7 +12973,8 @@
           "name": "parso",
           "kind": "alternative"
         }
-      ]
+      ],
+      "deadline": "2024-10-07"
     },
     {
       "id": "python.symbol.unittest.removed-aliases",
@@ -12154,17 +12990,25 @@
         {
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3/whatsnew/3.12.html",
-          "accessedAt": "2026-11-02",
-          "archiveUrl": "https://web.archive.org/web/20261022093215/https://docs.python.org/3/whatsnew/3.12.html",
-          "archivedAt": "2026-10-22"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/whatsnew/3.12.rst",
+          "archivedAt": "2023-10-02"
+        },
+        {
+          "title": "PEP 693 release schedule",
+          "url": "https://peps.python.org/pep-0693/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0693.rst",
+          "archivedAt": "2026-12-01"
         }
       ],
       "provenance": {
         "observedAt": "2026-11-02",
-        "reviewedAt": "2026-11-02",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -12326,7 +13170,8 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "Vendor date checked. Human review pending.",
+      "deadline": "2023-10-02"
     }
   ]
 }

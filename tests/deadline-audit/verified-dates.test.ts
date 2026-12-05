@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { rulesFor, upcoming } from "../../src/index.js";
+import { check, rulesFor, upcoming } from "../../src/index.js";
 import { versContains } from "../../src/vers.js";
 import { hasArchiveReference } from "../../tools/archive-reference.js";
 
@@ -78,6 +78,7 @@ const nodeDates = [
   ["require.extensions", "0.10.6", "2013-05-14"],
   ["repl.builtinmodules", "24.0.0", "2025-05-06"],
   ["repl.builtinlibs", "14.3.0", "2020-05-19"],
+  ["url.parse", "18.13.0", "2022-10-17"],
 ] as const;
 
 test("publishes the verified event dates at their exact Node.js symbol version boundaries", () => {
@@ -96,6 +97,17 @@ test("publishes the verified event dates at their exact Node.js symbol version b
       assert.ok(hasArchiveReference(source?.archiveUrl, source?.archivedAt), id);
     }
   }
+});
+
+test("the legacy Node.js group date tracks the last ended release line", () => {
+  const legacy = rulesFor("pkg:generic/nodejs").find(({ id }) => id === "nodejs.runtime.legacy");
+  assert.equal(legacy?.deadline, "2023-09-11");
+  assert.equal(versContains(legacy.vers, "17.9.1"), true);
+  assert.equal(versContains(legacy.vers, "18.0.0"), false);
+  const schedule = legacy.sources.find(
+    ({ url }) => url === "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json",
+  );
+  assert.ok(hasArchiveReference(schedule?.archiveUrl, schedule?.archivedAt));
 });
 
 const pythonSymbols = [
@@ -127,6 +139,34 @@ test("publishes the verified Python 3.12 dates and source history", () => {
   }
 });
 
+test("dates Python standard library changes from the final release, including removals", () => {
+  const rules = new Map(rulesFor("pkg:generic/python").map((rule) => [rule.id, rule]));
+  const releases = [
+    ["symbol.ast.constant-nodes", "deprecated", "3.8", "2019-10-14", "0569"],
+    ["symbol.typing.bytestring", "deprecated", "3.9", "2020-10-05", "0596"],
+    ["symbol.locale.getdefaultlocale", "deprecated", "3.11", "2022-10-24", "0664"],
+    ["symbol.pty.master-open", "deprecated", "3.12", "2023-10-02", "0693"],
+    ["module.distutils.removed", "removed", "3.12", "2023-10-02", "0693"],
+    ["module.msilib.removed", "removed", "3.13", "2024-10-07", "0719"],
+    ["symbol.sysconfig.expand-makefile-vars", "deprecated", "3.14", "2025-10-07", "0745"],
+  ] as const;
+  for (const [symbol, event, version, date, pep] of releases) {
+    const id = `python.${symbol}`;
+    const rule = rules.get(id);
+    assert.ok(rule, id);
+    assert.equal(rule.event, event, id);
+    assert.equal(rule.deadline, date, id);
+    assert.ok(versContains(rule.vers, `${version}.0`), id);
+    assert.equal(versContains(rule.vers, `${version}.0rc1`), false, id);
+    const schedule = rule.sources.find(({ url }) => url === `https://peps.python.org/pep-${pep}/`);
+    assert.ok(hasArchiveReference(schedule?.archiveUrl, schedule?.archivedAt), id);
+    assert.ok(
+      rule.sources.some(({ archiveUrl }) => archiveUrl?.includes("/python/cpython/")),
+      id,
+    );
+  }
+});
+
 test("keeps the dated Terraform event in its window and npm absence out of upcoming", () => {
   const date = "2019-11-13";
   const rule = rulesFor("pkg:generic/terraform").find(({ id }) => id === "terraform.syntax.interpolation-only");
@@ -140,4 +180,99 @@ test("keeps the dated Terraform event in its window and npm absence out of upcom
   assert.equal(npm?.deadline, undefined);
   assert.equal(npm?.noDeadline?.reason, "vendor-gives-no-date");
   assert.equal(upcoming({ within: "30d", asOf: "2026-12-05", purls: ["pkg:npm/left-pad"] }).count, 0);
+});
+
+test("preserves release dates for Go and .NET and undated npm stub notices", () => {
+  const examples = [
+    ["pkg:generic/golang", "go.api.io-ioutil.deprecated", "2021-02-16"],
+    ["pkg:generic/golang", "go.godebug.asynctimerchan.removed", "2026-08-19"],
+    ["pkg:generic/dotnet", "dotnet.api.binaryformatter.deprecated", "2020-11-10"],
+    ["pkg:generic/dotnet", "dotnet.api.binaryformatter.removed", "2024-11-12"],
+  ] as const;
+  for (const [purl, id, date] of examples) {
+    const rule = rulesFor(purl).find((candidate) => candidate.id === id);
+    assert.equal(rule?.deadline, date, id);
+    assert.ok(
+      rule.sources.every(({ archiveUrl, archivedAt }) => hasArchiveReference(archiveUrl, archivedAt)),
+      id,
+    );
+  }
+  const stubPurl = "pkg:npm/%40types/diff";
+  const stub = rulesFor(stubPurl).find(({ id }) => id === "npm.package.types.diff.deprecated");
+  assert.equal(stub?.deadline, undefined);
+  assert.equal(stub?.noDeadline?.reason, "vendor-gives-no-date");
+  assert.equal(stub?.noDeadline?.source, "https://registry.npmjs.org/@types%2fdiff");
+  assert.equal(check(stubPurl, "8.0.0").status, "deprecated");
+  assert.equal(check(stubPurl, "7.0.2").status, "ok");
+});
+
+test("returns exact product support dates and archived undated npm notices", () => {
+  const dated = [
+    ["pkg:npm/react-native", "npm.package.react-native.0.77-to-0.84.end-of-support", "2026-08-11"],
+
+    ["pkg:pypi/sklearn", "python.package.sklearn.deprecated", "2022-11-07"],
+    ["pkg:pypi/poetry-version-plugin", "python.package.poetry-version-plugin.deprecated", "2024-09-08"],
+    ["pkg:pypi/vsdeband", "python.package.vsdeband.deprecated", "2025-02-13"],
+    ["pkg:pypi/vsscale", "python.package.vsscale.deprecated", "2025-02-13"],
+    ["pkg:pypi/multimodal-timesfm", "python.package.multimodal-timesfm.deprecated", "2026-03-18"],
+    ["pkg:pypi/opennms-api-wrapper", "python.package.opennms-api-wrapper.deprecated", "2026-08-19"],
+    ["pkg:pypi/pyinj", "python.package.pyinj.archived", "2025-09-15"],
+
+    ["pkg:npm/%40angular/core", "npm.package.angular.core.v18-and-older.end-of-support", "2025-11-21"],
+    ["pkg:npm/%40angular/core", "npm.package.angular.core.v19.end-of-support", "2026-05-19"],
+    ["pkg:npm/node-sass", "npm.package.node-sass.deprecated", "2024-07-24"],
+    ["pkg:npm/react-beautiful-dnd", "npm.package.react-beautiful-dnd.deprecated", "2024-10-14"],
+    ["pkg:generic/github-actions/set-output", "github-actions.workflow-command.set-output", "2022-10-11"],
+    ["pkg:generic/github-actions/save-state", "github-actions.workflow-command.save-state", "2022-10-11"],
+    ["pkg:generic/aws-rds/postgres", "database.aws-rds-postgres.end-of-support-10", "2023-04-17"],
+    ["pkg:generic/java", "java.api.nashorn.removed", "2020-09-15"],
+    ["pkg:maven/org.springframework.boot/spring-boot", "java.maven.spring-boot.legacy-2x.end-of-support", "2023-06-30"],
+  ] as const;
+  for (const [purl, id, date] of dated) {
+    assert.equal(rulesFor(purl).find((rule) => rule.id === id)?.deadline, date, id);
+  }
+  const undated = rulesFor("pkg:npm/npmlog").find((rule) => rule.id === "npm.package.npmlog.eol");
+  assert.equal(undated?.deadline, undefined);
+  assert.equal(undated?.noDeadline?.reason, "vendor-gives-no-date");
+  const source = undated?.sources.find(({ url }) => url === undated.noDeadline?.source);
+  assert.ok(hasArchiveReference(source?.archiveUrl, source?.archivedAt));
+  assert.equal(check("pkg:npm/npmlog", "7.0.1").status, "end-of-life");
+  assert.equal(check("pkg:npm/express", "4.21.0").status, "ok");
+});
+
+test("uses publisher-dated package and tool events and per-release Java cutoffs", () => {
+  const dated = [
+    ["pkg:npm/protractor", "npm.package.protractor.deprecated", "2022-08-10"],
+    ["pkg:npm/eslint", "npm.package.eslint-9.deprecated", "2026-08-06"],
+    ["pkg:pypi/agentops-toolkit", "python.package.agentops-toolkit.eol", "2026-05-29"],
+    ["pkg:pypi/distribute", "python.package.distribute.deprecated", "2013-07-05"],
+    ["pkg:pypi/asyncio-requests", "python.package.asyncio-requests.deprecated", "2026-08-19"],
+    [
+      "pkg:golang/go.opentelemetry.io/otel/exporters/zipkin",
+      "go.module.go.opentelemetry.io.otel.exporters.zipkin.deprecated",
+      "2026-02-02",
+    ],
+    ["pkg:generic/dockerfile", "container.dockerfile.legacy-env-format", "2020-12-08"],
+    ["pkg:maven/mysql/mysql-connector-java", "java.maven.mysql.mysql-connector-java.relocated", "2022-10-11"],
+  ] as const;
+  for (const [purl, id, date] of dated) {
+    assert.equal(rulesFor(purl).find(({ id: candidate }) => candidate === id)?.deadline, date, id);
+  }
+  const javaCases = [
+    ["9.0.0", "2018-03-20"],
+    ["10.0.0", "2018-09-25"],
+  ] as const;
+  for (const [version, date] of javaCases) {
+    const checked = check("pkg:generic/java", version);
+    assert.equal(checked.matches.find(({ ruleId }) => ruleId === "java.jdk.end-of-support-9-10")?.date, date);
+  }
+  const notices = [
+    ["pkg:npm/gulp-util", "https://registry.npmjs.org/gulp-util/latest"],
+    ["pkg:pub/analysis_server_client", "https://pub.dev/api/packages/analysis_server_client"],
+  ] as const;
+  for (const [purl, source] of notices) {
+    const rule = rulesFor(purl).find((candidate) => candidate.noDeadline?.source === source);
+    assert.equal(rule?.deadline, undefined, purl);
+    assert.equal(rule?.noDeadline?.reason, "vendor-gives-no-date", purl);
+  }
 });

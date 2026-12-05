@@ -273,6 +273,16 @@
       "purl": "pkg:generic/google-kubernetes-engine",
       "version": "1.27.3",
       "rules": ["kubernetes.google-gke.1.29-and-older"]
+    },
+    {
+      "purl": "pkg:generic/terraform",
+      "version": "0.14.11",
+      "rules": ["terraform.syntax.interpolation-only"]
+    },
+    {
+      "purl": "pkg:generic/terraform",
+      "version": "0.15.0",
+      "rules": ["terraform.function.list-map", "terraform.syntax.interpolation-only"]
     }
   ]
 }

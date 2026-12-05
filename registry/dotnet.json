@@ -2005,12 +2005,21 @@
         {
           "title": "BinaryFormatter serialization methods are obsolete and prohibited in ASP.NET apps",
           "url": "https://learn.microsoft.com/en-us/dotnet/core/compatibility/core-libraries/5.0/binaryformatter-serialization-obsolete",
-          "accessedAt": "2026-12-02"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/dotnet/docs/156931bb4ec1e81b028c76ea983553f2e9778bdd/docs/core/compatibility/serialization/5.0/binaryformatter-serialization-obsolete.md",
+          "archivedAt": "2026-03-29"
+        },
+        {
+          "title": ".NET 5.0.0 release record",
+          "url": "https://github.com/dotnet/core/blob/main/release-notes/5.0/5.0.0/5.0.0.md",
+          "archiveUrl": "https://raw.githubusercontent.com/dotnet/core/8c8e5836c343f854b65437dfedb13598d3aa3707/release-notes/5.0/5.0.0/5.0.0.md",
+          "archivedAt": "2025-01-14",
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-02",
-        "reviewedAt": "2026-12-02",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "method": "manual",
         "checks": [
@@ -2026,6 +2035,9 @@
             "at": "2026-12-05",
             "tool": "review-trail@cee2d49"
           }
+        ],
+        "reviewers": [
+          "codex-agent"
         ]
       },
       "usage": [
@@ -2043,7 +2055,8 @@
         "scope": "source"
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record, no second official document or sole-publisher note."
+      "confidenceNote": "Vendor date checked. Human review pending.",
+      "deadline": "2020-11-10"
     },
     {
       "id": "dotnet.api.binaryformatter.removed",
@@ -2059,12 +2072,21 @@
         {
           "title": "In-box BinaryFormatter implementation removed and always throws",
           "url": "https://learn.microsoft.com/en-us/dotnet/core/compatibility/serialization/9.0/binaryformatter-removal",
-          "accessedAt": "2026-12-02"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/dotnet/docs/020cd4a325f2f29d82412789c9d679f2940272ae/docs/core/compatibility/serialization/9.0/binaryformatter-removal.md",
+          "archivedAt": "2025-12-03"
+        },
+        {
+          "title": ".NET 9.0.0 release record",
+          "url": "https://github.com/dotnet/core/blob/main/release-notes/9.0/9.0.0/9.0.0.md",
+          "archiveUrl": "https://raw.githubusercontent.com/dotnet/core/1e25f89d8062c1bb82b1fed90f29b5ee8b10e716/release-notes/9.0/9.0.0/9.0.0.md",
+          "archivedAt": "2026-08-26",
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-02",
-        "reviewedAt": "2026-12-02",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "method": "manual",
         "checks": [
@@ -2080,6 +2102,9 @@
             "at": "2026-12-05",
             "tool": "review-trail@cee2d49"
           }
+        ],
+        "reviewers": [
+          "codex-agent"
         ]
       },
       "usage": [
@@ -2097,7 +2122,8 @@
         "scope": "source"
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record, no second official document or sole-publisher note."
+      "confidenceNote": "Vendor date checked. Human review pending.",
+      "deadline": "2024-11-12"
     }
   ]
 }

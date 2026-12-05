@@ -552,6 +552,216 @@
       "purl": "pkg:pypi/urllib3",
       "version": "2.8.0",
       "rules": []
+    },
+    {
+      "purl": "pkg:pypi/sklearn",
+      "version": "0.0.post1",
+      "rules": ["python.package.sklearn.deprecated"]
+    },
+    {
+      "purl": "pkg:pypi/pyinj",
+      "version": "1.3.0",
+      "rules": ["python.package.pyinj.archived"]
+    },
+    {
+      "purl": "pkg:pypi/vsdeband",
+      "version": "1.3.2",
+      "rules": ["python.package.vsdeband.deprecated"]
+    },
+    {
+      "purl": "pkg:pypi/multimodal-timesfm",
+      "version": "0.6.1",
+      "rules": ["python.package.multimodal-timesfm.deprecated"]
+    },
+    {
+      "purl": "pkg:pypi/poetry-version-plugin",
+      "version": "0.2.1",
+      "rules": ["python.package.poetry-version-plugin.deprecated"]
+    },
+    {
+      "purl": "pkg:pypi/opennms-api-wrapper",
+      "version": "0.6.0",
+      "rules": ["python.package.opennms-api-wrapper.deprecated"]
+    },
+    {
+      "purl": "pkg:pypi/vsscale",
+      "version": "2.3.2",
+      "rules": ["python.package.vsscale.deprecated"]
+    },
+    {
+      "purl": "pkg:pypi/argparse",
+      "version": "1.4.0",
+      "rules": ["python.package.argparse.archived"]
+    },
+    {
+      "purl": "pkg:pypi/packaging",
+      "version": "25.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:pypi/enum",
+      "version": "0.4.7",
+      "rules": ["python.package.enum.archived"]
+    },
+    {
+      "purl": "pkg:pypi/google-cloud",
+      "version": "0.34.0",
+      "rules": ["python.package.google-cloud.archived"]
+    },
+    {
+      "purl": "pkg:pypi/pathlib",
+      "version": "1.0.1",
+      "rules": ["python.package.pathlib.archived"]
+    },
+    {
+      "purl": "pkg:pypi/pil",
+      "version": "1.1.6",
+      "rules": ["python.package.pil.archived"]
+    },
+    {
+      "purl": "pkg:pypi/typing",
+      "version": "3.10.0.0",
+      "rules": ["python.package.typing.archived"]
+    },
+    {
+      "purl": "pkg:pypi/mondobrain",
+      "version": "0.2.0",
+      "rules": ["python.package.mondobrain.eol"]
+    },
+    {
+      "purl": "pkg:pypi/pytest-runner",
+      "version": "5.2",
+      "rules": ["python.package.pytest-runner.deprecated"]
+    },
+    {
+      "purl": "pkg:pypi/django-nose",
+      "version": "1.4.7",
+      "rules": ["python.package.django-nose.maintenance-only"]
+    },
+    {
+      "purl": "pkg:pypi/ipaddr",
+      "version": "2.2.0",
+      "rules": ["python.package.ipaddr.deprecated"]
+    },
+    {
+      "purl": "pkg:pypi/superlinked-server",
+      "version": "1.56.5",
+      "rules": ["python.package.superlinked-server.deprecated"]
+    },
+    {
+      "purl": "pkg:pypi/superlinked",
+      "version": "37.5.2",
+      "rules": ["python.package.superlinked.deprecated"]
+    },
+    {
+      "purl": "pkg:pypi/batchnotebook",
+      "version": "0.0.3",
+      "rules": ["python.package.batchnotebook.deprecated"]
+    },
+    {
+      "purl": "pkg:pypi/ghops",
+      "version": "1.0.0",
+      "rules": ["python.package.ghops.eol"]
+    },
+    {
+      "purl": "pkg:pypi/llama-index-experimental",
+      "version": "0.6.6",
+      "rules": ["python.package.llama-index-experimental.eol"]
+    },
+    {
+      "purl": "pkg:pypi/cmip-ref",
+      "version": "0.4.1",
+      "rules": ["python.package.cmip-ref.eol"]
+    },
+    {
+      "purl": "pkg:pypi/aiohttp-valera-validator",
+      "version": "0.1.1",
+      "rules": ["python.package.aiohttp-valera-validator.eol"]
+    },
+    {
+      "purl": "pkg:pypi/datacommons",
+      "version": "1.4.4",
+      "rules": ["python.package.datacommons.deprecated"]
+    },
+    {
+      "purl": "pkg:pypi/imagej",
+      "version": "0.3.2",
+      "rules": ["python.package.imagej.deprecated"]
+    },
+    {
+      "purl": "pkg:pypi/api-shield",
+      "version": "0.8.3",
+      "rules": ["python.package.api-shield.deprecated"]
+    },
+    {
+      "purl": "pkg:pypi/pep8",
+      "version": "1.7.1",
+      "rules": ["python.package.pep8.deprecated"]
+    },
+    {
+      "purl": "pkg:pypi/apisec-code-bolt",
+      "version": "0.1.12",
+      "rules": ["python.package.apisec-code-bolt.deprecated"]
+    },
+    {
+      "purl": "pkg:pypi/headroom-cli",
+      "version": "0.1.4",
+      "rules": ["python.package.headroom-cli.eol"]
+    },
+    {
+      "purl": "pkg:pypi/agentops-toolkit",
+      "version": "0.3.1",
+      "rules": ["python.package.agentops-toolkit.eol"]
+    },
+    {
+      "purl": "pkg:pypi/pycodestyle",
+      "version": "2.14.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:pypi/datacommons-client",
+      "version": "2.0.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:pypi/pyimagej",
+      "version": "1.8.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:pypi/agentops-accelerator",
+      "version": "0.3.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:pypi/distribute",
+      "version": "0.7.3",
+      "rules": ["python.package.distribute.deprecated"]
+    },
+    {
+      "purl": "pkg:pypi/setuptools",
+      "version": "78.1.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:pypi/asyncio-requests",
+      "version": "2.7.3",
+      "rules": ["python.package.asyncio-requests.deprecated"]
+    },
+    {
+      "purl": "pkg:pypi/asyncio-gateway",
+      "version": "1.0.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:pypi/django-celery",
+      "version": "3.3.1",
+      "rules": ["python.package.django-celery.deprecated"]
+    },
+    {
+      "purl": "pkg:pypi/django-celery-results",
+      "version": "2.6.0",
+      "rules": []
     }
   ]
 }

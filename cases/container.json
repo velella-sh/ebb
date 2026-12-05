@@ -469,6 +469,16 @@
       "purl": "pkg:generic/rhel",
       "version": "7.8.0",
       "rules": ["container.host-rhel.eol-7-and-older", "container.host-rhel.extended-support-7"]
+    },
+    {
+      "purl": "pkg:generic/dockerfile",
+      "version": "1.13.0",
+      "rules": ["container.dockerfile.legacy-env-format", "container.dockerfile.maintainer"]
+    },
+    {
+      "purl": "pkg:generic/dockerfile-tool",
+      "version": "1.13.0",
+      "rules": []
     }
   ]
 }

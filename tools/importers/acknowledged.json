@@ -189,7 +189,15 @@
     "ruby-1:ruby.runtime.eol-2.5": "3c294111d0887507",
     "ruby-1:ruby.runtime.eol-2.6": "999dae647b304653",
     "ruby-1:ruby.runtime.eol-3.0": "ca7fb7712ccd5f7c",
-    "ruby-1:ruby.runtime.eol-3.1": "ddbdabb9101d2868"
+    "ruby-1:ruby.runtime.eol-3.1": "ddbdabb9101d2868",
+    "go-2:go.module.github.com.discord.lilliput.deprecated": "c9ad7b24a305894b",
+    "go-2:go.module.go.opentelemetry.io.otel.exporters.zipkin.deprecated": "ac0ca5d6c59a8954",
+    "java-1:java.jdk.end-of-support-12-16": "136edf098fc1bb6f",
+    "java-1:java.jdk.end-of-support-18-20": "2b448d2c0ab74ac9",
+    "java-1:java.jdk.end-of-support-22-24": "8bfc125936089fd3",
+    "java-1:java.jdk.end-of-support-26": "2dfbc9768674ef18",
+    "java-1:java.jdk.end-of-support-9-10": "87f0c383fa9d9e24",
+    "java-2:java.maven.mysql.mysql-connector-java.relocated": "31e7b8045350d961"
   },
   "reasons": {
     "database-1:database.postgresql.end-of-life-11": "The draft drops the reviewed endoflife.date source and lowers the replacement to PostgreSQL 15; the registry replacement (16 or later) is kept. Reviewed 2026-11-10.",
@@ -381,6 +389,14 @@
     "ruby-1:ruby.runtime.eol-2.5": "The importer reads the release policy table. Keep the corroborating release announcement in the registry.",
     "ruby-1:ruby.runtime.eol-2.6": "The importer reads the release policy table. Keep the corroborating release announcement in the registry.",
     "ruby-1:ruby.runtime.eol-3.0": "The importer reads the release policy table. Keep the corroborating release announcement in the registry.",
-    "ruby-1:ruby.runtime.eol-3.1": "The importer reads the release policy table. Keep the corroborating release announcement in the registry."
+    "ruby-1:ruby.runtime.eol-3.1": "The importer reads the release policy table. Keep the corroborating release announcement in the registry.",
+    "java-1:java.jdk.end-of-support-12-16": "Keep the Oracle Premier Support policy and the dated OpenJDK GA milestones for each feature line.",
+    "java-1:java.jdk.end-of-support-18-20": "Keep the Oracle Premier Support policy and the dated OpenJDK GA milestones for each feature line.",
+    "java-1:java.jdk.end-of-support-22-24": "Keep the Oracle Premier Support policy and the dated OpenJDK GA milestones for each feature line.",
+    "java-1:java.jdk.end-of-support-26": "Keep the Oracle Premier Support policy and the dated OpenJDK GA milestones for each feature line.",
+    "java-1:java.jdk.end-of-support-9-10": "Keep the Oracle Premier Support policy and the dated OpenJDK GA milestones for each feature line.",
+    "java-2:java.maven.mysql.mysql-connector-java.relocated": "Keep Oracle's 8.0.31 release notes and the first relocated POM as the relocation date evidence.",
+    "go-2:go.module.github.com.discord.lilliput.deprecated": "Keep Discord's deprecation announcement and the publisher release that introduced the deprecation marker.",
+    "go-2:go.module.go.opentelemetry.io.otel.exporters.zipkin.deprecated": "Keep the OpenTelemetry Go release notes and the first module version with the deprecation marker."
   }
 }

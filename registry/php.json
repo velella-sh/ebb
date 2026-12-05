@@ -2218,19 +2218,20 @@
           "archivedAt": "2026-10-20"
         },
         {
-          "title": "Doctrine Cache migration to a PSR-6 cache",
+          "title": "Doctrine Cache deprecation notice",
           "url": "https://www.doctrine-project.org/projects/doctrine-cache/en/2.2/index",
           "accessedAt": "2026-12-05",
-          "archiveUrl": "https://raw.githubusercontent.com/doctrine/cache/1ca8f21980e770095a31456042471a57bc4c68fb/docs/en/index.rst",
-          "archivedAt": "2022-05-20"
+          "archiveUrl": "https://web.archive.org/web/20260622150123/https://www.doctrine-project.org/projects/doctrine-cache/en/2.2/index",
+          "archivedAt": "2026-06-22"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-20",
         "reviewedAt": "2026-12-05",
-        "reviewer": "arminazimi",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -2267,7 +2268,7 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "confidenceNote": "Doctrine confirms package deprecation without an effective day. Human review pending.",
       "replacement": "Use a PSR-6 or PSR-16 cache library. Doctrine demonstrates symfony/cache with a PSR-6 adapter.",
       "replacements": [
         {
@@ -2276,7 +2277,12 @@
           "kind": "alternative",
           "note": "Use DoctrineProvider::wrap() if a consumer still requires the legacy Doctrine Cache interface."
         }
-      ]
+      ],
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://www.doctrine-project.org/projects/doctrine-cache/en/2.2/index",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "php.package.fzaninotto.faker.abandoned",
@@ -2301,14 +2307,22 @@
           "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261018060742/https://repo.packagist.org/p2/fzaninotto/faker.json",
           "archivedAt": "2026-10-18"
+        },
+        {
+          "title": "Faker publisher's archive notice",
+          "url": "https://github.com/fzaninotto/Faker#readme",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261120142036/https://github.com/fzaninotto/Faker",
+          "archivedAt": "2026-11-20"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-20",
         "reviewedAt": "2026-12-05",
-        "reviewer": "arminazimi",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -2345,10 +2359,15 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "confidenceNote": "The Packagist abandonment flag and repository archive notice give no effective day for the package's abandoned status. Human review pending.",
       "noSuccessor": {
         "reason": "vendor-names-none",
         "source": "https://packagist.org/packages/fzaninotto/faker"
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://packagist.org/packages/fzaninotto/faker",
+        "checkedAt": "2026-12-05"
       }
     },
     {
@@ -2365,7 +2384,7 @@
         {
           "title": "sensiolabs/security-checker on Packagist",
           "url": "https://packagist.org/packages/sensiolabs/security-checker",
-          "accessedAt": "2026-10-20",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261020000000/https://packagist.org/packages/sensiolabs/security-checker",
           "archivedAt": "2026-10-20"
         },
@@ -2382,14 +2401,22 @@
           "accessedAt": "2026-12-05",
           "archiveUrl": "https://raw.githubusercontent.com/sensiolabs/security-checker/789ae9a586bef6ec8261cad09c771627e57d13c2/README.md",
           "archivedAt": "2021-01-15"
+        },
+        {
+          "title": "SensioLabs Security Checker publisher's retirement notice",
+          "url": "https://github.com/sensiolabs/security-checker/blob/789ae9a586bef6ec8261cad09c771627e57d13c2/README.md",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/sensiolabs/security-checker/789ae9a586bef6ec8261cad09c771627e57d13c2/README.md",
+          "archivedAt": "2021-01-15"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-20",
         "reviewedAt": "2026-12-05",
-        "reviewer": "arminazimi",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -2426,7 +2453,7 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "confidenceNote": "Packagist gives no effective day for package abandonment. The publisher separately gives month precision for the service shutdown. Human review pending.",
       "replacements": [
         {
           "purl": "pkg:github/symfony-cli/symfony-cli",
@@ -2434,7 +2461,12 @@
           "kind": "alternative",
           "note": "Use the CLI security:check command."
         }
-      ]
+      ],
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://packagist.org/packages/sensiolabs/security-checker",
+        "checkedAt": "2026-12-05"
+      }
     }
   ]
 }

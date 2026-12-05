@@ -135,26 +135,33 @@ Every valid entry in `results` has the schema documented in [Result model](resul
     {
       "ruleId": "npm.package.node-sass.deprecated",
       "event": "deprecated",
-      "date": null,
+      "date": "2024-07-24",
       "daysLeft": null,
       "replacement": "sass",
       "sources": [
         {
           "title": "node-sass package deprecation notice",
           "url": "https://www.npmjs.com/package/node-sass",
-          "accessedAt": "2026-10-30",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261030000000/https://www.npmjs.com/package/node-sass",
           "archivedAt": "2026-10-30"
         },
         {
           "title": "node-sass registry metadata",
           "url": "https://registry.npmjs.org/node-sass",
-          "accessedAt": "2026-10-30",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261030000000/https://registry.npmjs.org/node-sass",
           "archivedAt": "2026-10-30"
+        },
+        {
+          "title": "Sass announcement of Node Sass retirement and npm deprecation",
+          "url": "https://sass-lang.com/blog/node-sass-is-end-of-life/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/sass/sass-site/d3aabb9a8f54d644eca076c71efc4fe53ace1e34/source/blog/041-node-sass-is-end-of-life.md",
+          "archivedAt": "2024-07-24"
         }
       ],
-      "reviewedAt": "2026-10-30",
+      "reviewedAt": "2026-12-05",
       "confidence": "likely",
       "replacements": [
         {

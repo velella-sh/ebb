@@ -171,6 +171,31 @@
       "purl": "pkg:maven/org.hibernate/hibernate-entitymanager",
       "version": "5.6.15.Final",
       "rules": []
+    },
+    {
+      "purl": "pkg:generic/java",
+      "version": "9.0.0",
+      "rules": ["java.jdk.end-of-support-9-10"]
+    },
+    {
+      "purl": "pkg:generic/java",
+      "version": "11.0.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/java",
+      "version": "12.0.0",
+      "rules": ["java.jdk.end-of-support-12-16"]
+    },
+    {
+      "purl": "pkg:generic/java",
+      "version": "20.0.0",
+      "rules": ["java.jdk.end-of-support-18-20"]
+    },
+    {
+      "purl": "pkg:generic/java",
+      "version": "24.0.0",
+      "rules": ["java.jdk.end-of-support-22-24"]
     }
   ]
 }

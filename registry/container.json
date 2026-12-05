@@ -2968,24 +2968,39 @@
         {
           "title": "Dockerfile reference: MAINTAINER (deprecated)",
           "url": "https://docs.docker.com/reference/dockerfile/#maintainer-deprecated",
-          "accessedAt": "2026-10-31",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261031042335/https://docs.docker.com/reference/dockerfile/",
           "archivedAt": "2026-10-31"
         },
         {
           "title": "Docker build check: MaintainerDeprecated",
           "url": "https://docs.docker.com/reference/build-checks/maintainer-deprecated/",
-          "accessedAt": "2026-10-31",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20260811164316/https://docs.docker.com/reference/build-checks/maintainer-deprecated/",
           "archivedAt": "2026-08-11"
+        },
+        {
+          "title": "Docker Engine deprecations: MAINTAINER in Dockerfile",
+          "url": "https://docs.docker.com/engine/deprecated/#maintainer-in-dockerfile",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/docker-archive/docker-ce/d25cde411045c2ef8f6b28443126a967fa6cf827/components/cli/docs/deprecated.md",
+          "archivedAt": "2021-09-30"
+        },
+        {
+          "title": "Docker Engine prior releases: 1.13.0",
+          "url": "https://docs.docker.com/engine/release-notes/prior-releases/#1130-2017-01-18",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/docker/docs/9be23c80321d5434f1ab0f4f31230db2021fbcdc/content/manuals/engine/release-notes/prior-releases.md",
+          "archivedAt": "2026-02-08"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-31",
-        "reviewedAt": "2026-10-31",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -2994,6 +3009,12 @@
             "result": "pass",
             "at": "2026-12-05",
             "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "manual-source-review@1"
           }
         ]
       },
@@ -3022,7 +3043,8 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Docker identifies the version and release day. Human review pending.",
+      "deadline": "2017-01-18"
     },
     {
       "id": "container.dockerfile.legacy-env-format",
@@ -3048,14 +3070,29 @@
           "accessedAt": "2026-10-31",
           "archiveUrl": "https://web.archive.org/web/20261031042335/https://docs.docker.com/reference/dockerfile/",
           "archivedAt": "2026-10-31"
+        },
+        {
+          "title": "Docker notice for legacy ENV",
+          "url": "https://docs.docker.com/engine/deprecated/#dockerfile-legacy-env-name-value-syntax",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261122091608/https://docs.docker.com/engine/deprecated/",
+          "archivedAt": "2026-11-22"
+        },
+        {
+          "title": "Docker Engine 20.10.0 release notes",
+          "url": "https://docs.docker.com/engine/release-notes/20.10/#20100",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261116153122/https://docs.docker.com/engine/release-notes/20.10/",
+          "archivedAt": "2026-11-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-31",
-        "reviewedAt": "2026-10-31",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -3064,6 +3101,12 @@
             "result": "pass",
             "at": "2026-12-05",
             "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "manual-source-review@1"
           }
         ]
       },
@@ -3092,7 +3135,8 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Docker identifies Engine v20.10 as the deprecating release and dates v20.10.0. Human review pending.",
+      "deadline": "2020-12-08"
     },
     {
       "id": "container.host-ubuntu.eol-22.04-and-older",

@@ -135,14 +135,14 @@ Each cited source tracked by Ebb is evaluated against the following report statu
 <!-- ebb-source-status-counts:start -->
 | Status | Count | Description |
 |---|---|---|
-| `ok` | 361 | Reachable and verified unchanged |
+| `ok` | 362 | Reachable and verified unchanged |
 | `archived-only` | 0 | Unreachable primary, verified via archive snapshot |
 | `changed` | 0 | Title or URL redirected |
 | `date-changed` | 0 | Structured pointer value differs from rule date |
 | `date-missing` | 0 | Stated deadline not found in source text |
 | `unreachable` | 0 | HTTP error or connection timeout |
 | `blocked` | 0 | Anti-bot challenge or unverified response |
-| `unrecorded` | 316 | Cited in a rule but not yet locked |
+| `unrecorded` | 387 | Cited in a rule but not yet locked |
 | `stale` | 0 | Past human review freshness window |
 <!-- ebb-source-status-counts:end -->
 

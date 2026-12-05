@@ -201,7 +201,7 @@
       "vers": "vers:semver/<18.0.0",
       "event": "end-of-life",
       "title": "Legacy Node.js runtime is end-of-life",
-      "summary": "This Node.js release line is end-of-life and no longer receives security or bug fixes.",
+      "summary": "The supported release lines before Node.js 18 have all reached end of life. The last to do so was Node.js 16 on September 11, 2023.",
       "severity": "critical",
       "replacement": "Node.js 22 LTS or later",
       "sources": [
@@ -223,8 +223,15 @@
           "title": "Node.js release working group schedule",
           "url": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json",
           "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20261031163015/https://raw.githubusercontent.com/nodejs/Release/main/schedule.json",
+          "archiveUrl": "https://raw.githubusercontent.com/nodejs/Release/c3e8696312969c95643cb52f05f124c161db87b2/schedule.json",
           "archivedAt": "2026-10-31"
+        },
+        {
+          "title": "Node.js 16 end-of-life announcement",
+          "url": "https://nodejs.org/en/blog/announcements/nodejs16-eol",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/nodejs/nodejs.org/3a455b246c9a8ad79cbffdad15f4bdfac1b2adac/apps/site/pages/en/blog/announcements/nodejs16-eol.md",
+          "archivedAt": "2024-07-03"
         }
       ],
       "provenance": {
@@ -232,7 +239,8 @@
         "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -302,7 +310,7 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "confidenceNote": "Vendor date checked. Human review pending.",
       "x-release-line-deadlines": {
         "4": "2018-04-30",
         "5": "2016-06-30",
@@ -321,7 +329,8 @@
         "0.8": "2014-07-31",
         "0.10": "2016-10-31",
         "0.12": "2016-12-31"
-      }
+      },
+      "deadline": "2023-09-11"
     },
     {
       "id": "nodejs.runtime.eol-19",
@@ -1466,7 +1475,7 @@
       "vers": "vers:semver/>=18.13.0",
       "event": "deprecated",
       "title": "url.parse is deprecated",
-      "summary": "Node.js deprecates url.parse() because its behavior is not standardized and error-prone with security implications (DEP0169): documentation-only since v19.0.0 and v18.13.0, application runtime warning since v24.0.0.",
+      "summary": "Node.js first documented the url.parse() deprecation (DEP0169) in v19.0.0 on October 17, 2022 and backported it to v18.13.0 on January 5, 2023. Node.js v24.0.0 added a runtime warning for application code. The function is not standardized and can parse URLs inconsistently.",
       "severity": "medium",
       "replacement": "The WHATWG URL API, new URL()",
       "sources": [
@@ -1474,8 +1483,8 @@
           "title": "Node.js deprecations: DEP0169 url.parse",
           "url": "https://nodejs.org/api/deprecations.html",
           "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20261021000000/https://nodejs.org/api/deprecations.html",
-          "archivedAt": "2026-10-21"
+          "archiveUrl": "https://raw.githubusercontent.com/nodejs/node/f14cd3aa7bf9ca8df2cc5b8bb14beb0f335b1d93/doc/api/deprecations.md",
+          "archivedAt": "2026-10-13"
         },
         {
           "title": "Node.js 18.13.0 changelog records url.parse() deprecation",
@@ -1483,14 +1492,22 @@
           "accessedAt": "2026-12-05",
           "archiveUrl": "https://raw.githubusercontent.com/nodejs/node/2bb4b59fa5529569ad38d3bf7d36666c926d8e47/doc/changelogs/CHANGELOG_V18.md",
           "archivedAt": "2023-01-05"
+        },
+        {
+          "title": "Node.js release history",
+          "url": "https://nodejs.org/download/release/index.json",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261022225533/https://nodejs.org/download/release/index.json",
+          "archivedAt": "2026-10-22"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-21",
         "reviewedAt": "2026-12-05",
-        "reviewer": "arminazimi",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -1544,7 +1561,8 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Vendor date checked. Human review pending.",
+      "deadline": "2022-10-17"
     },
     {
       "id": "nodejs.symbol.crypto.createcipher",

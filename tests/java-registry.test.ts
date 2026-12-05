@@ -29,10 +29,10 @@ test("java registry has five valid end-of-support rules that cite the Oracle roa
       `${rule.id} does not cite the Oracle roadmap`,
     );
     assert.ok(
-      rule.sources.every((source) => [ORACLE, TEMURIN].includes(source.url)),
+      rule.sources.every(({ url }) => url === ORACLE || /^https:\/\/openjdk\.org\/projects\/jdk\/\d+\/$/u.test(url)),
       `${rule.id} cites another source`,
     );
-    assert.equal(rule.deadline, undefined, `${rule.id}: the sources give a month, not a day`);
+    assert.match(rule.deadline ?? "", /^\d{4}-\d{2}-\d{2}$/u, rule.id);
   }
   const scheduled = (await rules()).filter((rule) => rule.event === "scheduled-end-of-life");
   assert.ok(scheduled.length >= 1);

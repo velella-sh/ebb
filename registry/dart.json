@@ -1613,7 +1613,7 @@
         {
           "title": "analysis_server_client package metadata",
           "url": "https://pub.dev/api/packages/analysis_server_client",
-          "accessedAt": "2026-10-21",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261205032214/https://pub.dev/api/packages/analysis_server_client",
           "archivedAt": "2026-12-05"
         },
@@ -1627,10 +1627,11 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-10-30",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "imported",
         "importer": "dart-1",
@@ -1688,7 +1689,12 @@
         "package": "analysis_server_client"
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "The package publisher's discontinuation flag gives no effective day. Human review pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pub.dev/api/packages/analysis_server_client",
+        "checkedAt": "2026-12-05"
+      }
     }
   ]
 }

@@ -158,7 +158,7 @@ test("every package replacement across all 25 bundled ecosystems parses as a can
     }
   }
 
-  assert.equal(tested, 68, `expected all 68 version-level package replacements verified, got ${tested}`);
+  assert.equal(tested, 82, `expected all 82 version-level package replacements verified, got ${tested}`);
 });
 
 test("replacementFor preserves non-package APIs, URLs, runtime ids, and prose guidance", () => {
