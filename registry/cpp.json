@@ -20,7 +20,7 @@
         {
           "title": "CMake 4.0 release notes (compatibility older than 3.5 removed)",
           "url": "https://cmake.org/cmake/help/latest/release/4.0.html",
-          "accessedAt": "2026-10-19",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261019164919/https://cmake.org/cmake/help/latest/release/4.0.html",
           "archivedAt": "2026-10-19"
         },
@@ -41,10 +41,11 @@
       ],
       "provenance": {
         "observedAt": "2026-10-19",
-        "reviewedAt": "2026-10-19",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -89,7 +90,16 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/cmake/cmake_minimum_required",
+          "name": "cmake_minimum_required(VERSION 3.5 or newer, or <min>...<max>)",
+          "kind": "successor",
+          "vers": "vers:semver/>=3.5.0",
+          "note": "The CMake 4.0 notes say older versions remain supportable through the <min>...<max> syntax of the VERSION argument."
+        }
+      ]
     },
     {
       "id": "cpp.cmake.policy-below-3.10.deprecated",
@@ -106,7 +116,7 @@
         {
           "title": "CMake 3.31 release notes (compatibility older than 3.10 deprecated)",
           "url": "https://cmake.org/cmake/help/latest/release/3.31.html",
-          "accessedAt": "2026-10-19",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261018001426/https://cmake.org/cmake/help/latest/release/3.31.html",
           "archivedAt": "2026-10-18"
         },
@@ -127,10 +137,11 @@
       ],
       "provenance": {
         "observedAt": "2026-10-19",
-        "reviewedAt": "2026-10-19",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -174,7 +185,16 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/cmake/cmake_minimum_required",
+          "name": "cmake_minimum_required(VERSION 3.10 or newer, or <min>...<max>)",
+          "kind": "successor",
+          "vers": "vers:semver/>=3.10.0",
+          "note": "Compatibility with versions older than 3.10 is deprecated and will be removed from a future CMake version."
+        }
+      ]
     },
     {
       "id": "cpp.cmake.generator.visual-studio-12-2013.removed",
@@ -191,7 +211,7 @@
         {
           "title": "CMake 3.31 release notes (Visual Studio 12 2013 generator removed)",
           "url": "https://cmake.org/cmake/help/latest/release/3.31.html",
-          "accessedAt": "2026-10-19",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261018001426/https://cmake.org/cmake/help/latest/release/3.31.html",
           "archivedAt": "2026-10-18"
         },
@@ -201,14 +221,20 @@
           "accessedAt": "2026-10-19",
           "archiveUrl": "https://web.archive.org/web/20261015085153/https://cmake.org/cmake/help/latest/generator/Visual%20Studio%2012%202013.html",
           "archivedAt": "2026-10-15"
+        },
+        {
+          "title": "CMake Visual Studio 12 2013 generator (removed)",
+          "url": "https://cmake.org/cmake/help/latest/generator/Visual%20Studio%2012%202013.html",
+          "accessedAt": "2026-12-06"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-19",
-        "reviewedAt": "2026-10-19",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -252,7 +278,21 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/cmake-generator/visual-studio-15-2017",
+          "name": "Visual Studio 15 2017 generator (or later)",
+          "kind": "alternative",
+          "note": "The generator page says to install Visual Studio 2017 or newer, use its generator, and set CMAKE_GENERATOR_TOOLSET to v120 to build with the VS 2013 toolset."
+        },
+        {
+          "purl": "pkg:generic/cmake-generator/nmake-makefiles",
+          "name": "NMake Makefiles generator",
+          "kind": "alternative",
+          "note": "Named on the removed generator's page as the other option."
+        }
+      ]
     },
     {
       "id": "cpp.cmake.module.find-gdal.deprecated",
@@ -269,24 +309,25 @@
         {
           "title": "CMake 4.0 release notes (FindGDAL deprecated)",
           "url": "https://cmake.org/cmake/help/latest/release/4.0.html",
-          "accessedAt": "2026-10-19",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261019164919/https://cmake.org/cmake/help/latest/release/4.0.html",
           "archivedAt": "2026-10-19"
         },
         {
           "title": "FindGDAL module documentation",
           "url": "https://cmake.org/cmake/help/latest/module/FindGDAL.html",
-          "accessedAt": "2026-10-19",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20260610222549/https://cmake.org/cmake/help/latest/module/FindGDAL.html",
           "archivedAt": "2026-06-10"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-19",
-        "reviewedAt": "2026-10-19",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -331,7 +372,16 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/gdal",
+          "name": "GDAL upstream CMake package (find_package(GDAL CONFIG))",
+          "kind": "successor",
+          "vers": "vers:semver/>=3.5.0",
+          "note": "The FindGDAL page says GDAL 3.5 and above provide GDALConfig.cmake. Link the GDAL::GDAL imported target."
+        }
+      ]
     },
     {
       "id": "cpp.cmake.module.cmake-find-frameworks.deprecated",
@@ -348,24 +398,25 @@
         {
           "title": "CMake 3.31 release notes (CMakeFindFrameworks deprecated)",
           "url": "https://cmake.org/cmake/help/latest/release/3.31.html",
-          "accessedAt": "2026-10-19",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261018001426/https://cmake.org/cmake/help/latest/release/3.31.html",
           "archivedAt": "2026-10-18"
         },
         {
           "title": "CMakeFindFrameworks module documentation",
           "url": "https://cmake.org/cmake/help/latest/module/CMakeFindFrameworks.html",
-          "accessedAt": "2026-10-19",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20260102183014/https://cmake.org/cmake/help/latest/module/CMakeFindFrameworks.html",
           "archivedAt": "2026-01-02"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-19",
-        "reviewedAt": "2026-10-19",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -409,7 +460,15 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/cmake/find_library",
+          "name": "find_library()",
+          "kind": "alternative",
+          "note": "The CMake 3.31 notes advise projects to use find_library() instead (policy CMP0173)."
+        }
+      ]
     }
   ]
 }

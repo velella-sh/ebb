@@ -259,9 +259,15 @@ test("new node20 rules record the passed removal date as end-of-support", async 
     assert.ok(rule, id);
     assert.equal(rule.event, "end-of-support");
     assert.equal(rule.deadline, "2026-09-23");
-    assert.equal(rule.provenance.reviewer, "unreviewed");
-    assert.equal(rule.provenance.reviewedAt, "2026-11-15");
-    assert.ok(rule.sources.every((source) => source.accessedAt === "2026-11-15"));
+    // Rules reviewed for a successor or absence marker keep the new reviewer; the others stay as imported.
+    const reviewed = rule.provenance.reviewer === "claude-agent";
+    assert.ok(reviewed || rule.provenance.reviewer === "unreviewed", id);
+    assert.equal(rule.provenance.reviewedAt, reviewed ? "2026-12-06" : "2026-11-15");
+    assert.ok(
+      rule.sources.every((source) =>
+        (reviewed ? ["2026-11-15", "2026-12-06"] : ["2026-11-15"]).includes(source.accessedAt),
+      ),
+    );
   }
   const byId = (id: string) => registry.rules.find((entry) => entry.id === id)!;
   assert.match(byId("github-actions.ai-inference.node20").replacement ?? "", /@v2/);

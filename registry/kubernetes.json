@@ -360,7 +360,7 @@
         {
           "title": "Kubernetes Deprecated API Migration Guide",
           "url": "https://kubernetes.io/docs/reference/using-api/deprecation-guide/",
-          "accessedAt": "2026-10-17",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261119191838/https://kubernetes.io/docs/reference/using-api/deprecation-guide/",
           "archivedAt": "2026-11-19"
         },
@@ -374,10 +374,11 @@
       ],
       "provenance": {
         "observedAt": "2026-10-17",
-        "reviewedAt": "2026-10-17",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -433,7 +434,15 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/kubernetes/admission-controller/PodSecurity",
+          "name": "Pod Security Admission",
+          "kind": "successor",
+          "note": "Kubernetes names Pod Security Admission or a 3rd party admission webhook; see its migration guide from PodSecurityPolicy."
+        }
+      ]
     },
     {
       "id": "kubernetes.autoscaling.horizontalpodautoscaler.v2beta2.removed",
@@ -3319,7 +3328,7 @@
         {
           "title": "Kubernetes Deprecated API Migration Guide",
           "url": "https://kubernetes.io/docs/reference/using-api/deprecation-guide/",
-          "accessedAt": "2026-10-17",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261119191838/https://kubernetes.io/docs/reference/using-api/deprecation-guide/",
           "archivedAt": "2026-11-19"
         },
@@ -3333,10 +3342,11 @@
       ],
       "provenance": {
         "observedAt": "2026-10-20",
-        "reviewedAt": "2026-10-20",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -3401,7 +3411,16 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/kubernetes/policy/PodSecurityPolicy",
+          "name": "policy/v1beta1 PodSecurityPolicy",
+          "kind": "successor",
+          "vers": "vers:semver/>=1.10.0",
+          "note": "Available since Kubernetes 1.10. The policy/v1beta1 version is itself removed in 1.25; migrate to Pod Security Admission."
+        }
+      ]
     },
     {
       "id": "kubernetes.extensions.replicaset.v1beta1.removed",
@@ -6680,18 +6699,19 @@
         {
           "title": "Kubernetes release history",
           "url": "https://kubernetes.io/releases/",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261101195103/https://kubernetes.io/releases/",
           "archivedAt": "2026-11-01"
         }
       ],
       "provenance": {
         "observedAt": "2026-11-01",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -6782,7 +6802,8 @@
         "1.26": "2024-02-28",
         "1.27": "2024-07-16",
         "1.28": "2024-10-22"
-      }
+      },
+      "deadline": "2024-10-22"
     },
     {
       "id": "kubernetes.google-gke.1.33",

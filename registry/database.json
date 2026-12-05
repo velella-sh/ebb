@@ -2274,15 +2274,15 @@
         {
           "title": "Release calendars for Amazon RDS for PostgreSQL",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
-          "accessedAt": "2026-12-02",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "archivedAt": "2026-12-02"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-02",
-        "reviewedAt": "2026-12-02",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "method": "manual",
         "checks": [
           {
@@ -2297,10 +2297,22 @@
             "at": "2026-12-05",
             "tool": "review-trail@cee2d49"
           }
+        ],
+        "reviewers": [
+          "claude-agent"
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record, no second official document or sole-publisher note."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record, no second official document or sole-publisher note.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-rds/postgres",
+          "name": "Amazon RDS PostgreSQL 16",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=16|<17",
+          "note": "AWS lists standard support for RDS PostgreSQL 16 through February 2029. Check available and valid upgrade targets."
+        }
+      ]
     },
     {
       "id": "database.aws-rds-postgres.end-of-extended-support-15",
@@ -2316,7 +2328,7 @@
         {
           "title": "Release calendars for Amazon RDS for PostgreSQL",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
-          "accessedAt": "2026-12-02",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "archivedAt": "2026-12-02"
         },
@@ -2330,8 +2342,8 @@
       ],
       "provenance": {
         "observedAt": "2026-12-02",
-        "reviewedAt": "2026-12-02",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "method": "manual",
         "checks": [
           {
@@ -2346,10 +2358,17 @@
             "at": "2026-12-05",
             "tool": "review-trail@cee2d49"
           }
+        ],
+        "reviewers": [
+          "claude-agent"
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record.",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html"
+      }
     },
     {
       "id": "database.aws-rds-mysql.end-of-support-5.7",
@@ -3664,14 +3683,22 @@
           "accessedAt": "2026-11-11",
           "archiveUrl": "https://web.archive.org/web/20260606204854/https://www.mongodb.com/docs/manual/release-notes/8.0-upgrade-replica-set/",
           "archivedAt": "2026-06-06"
+        },
+        {
+          "title": "MongoDB Software Lifecycle Schedules",
+          "url": "https://www.mongodb.com/legal/support-policy/lifecycles",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261123033853/https://www.mongodb.com/legal/support-policy/lifecycles",
+          "archivedAt": "2026-11-23"
         }
       ],
       "provenance": {
         "observedAt": "2026-11-10",
-        "reviewedAt": "2026-11-11",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "database-2",
@@ -3743,7 +3770,16 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/mongodb",
+          "name": "MongoDB 7.0",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=7.0.0|<7.1.0",
+          "note": "MongoDB lists 7.0 as supported through 2027-08-31. Follow the supported upgrade path between major releases."
+        }
+      ]
     },
     {
       "id": "database.mongodb.end-of-life-4.2",
@@ -3783,14 +3819,22 @@
           "accessedAt": "2026-11-11",
           "archiveUrl": "https://web.archive.org/web/20260606204854/https://www.mongodb.com/docs/manual/release-notes/8.0-upgrade-replica-set/",
           "archivedAt": "2026-06-06"
+        },
+        {
+          "title": "MongoDB Software Lifecycle Schedules",
+          "url": "https://www.mongodb.com/legal/support-policy/lifecycles",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261123033853/https://www.mongodb.com/legal/support-policy/lifecycles",
+          "archivedAt": "2026-11-23"
         }
       ],
       "provenance": {
         "observedAt": "2026-11-10",
-        "reviewedAt": "2026-11-11",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "database-2",
@@ -3862,7 +3906,16 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/mongodb",
+          "name": "MongoDB 7.0",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=7.0.0|<7.1.0",
+          "note": "MongoDB lists 7.0 as supported through 2027-08-31. Follow the supported upgrade path between major releases."
+        }
+      ]
     },
     {
       "id": "database.mongodb.end-of-life-4.4",
@@ -3902,14 +3955,22 @@
           "accessedAt": "2026-11-11",
           "archiveUrl": "https://web.archive.org/web/20260606204854/https://www.mongodb.com/docs/manual/release-notes/8.0-upgrade-replica-set/",
           "archivedAt": "2026-06-06"
+        },
+        {
+          "title": "MongoDB Software Lifecycle Schedules",
+          "url": "https://www.mongodb.com/legal/support-policy/lifecycles",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261123033853/https://www.mongodb.com/legal/support-policy/lifecycles",
+          "archivedAt": "2026-11-23"
         }
       ],
       "provenance": {
         "observedAt": "2026-11-10",
-        "reviewedAt": "2026-11-11",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "database-2",
@@ -3981,7 +4042,16 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/mongodb",
+          "name": "MongoDB 7.0",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=7.0.0|<7.1.0",
+          "note": "MongoDB lists 7.0 as supported through 2027-08-31. Follow the supported upgrade path between major releases."
+        }
+      ]
     },
     {
       "id": "database.mongodb.end-of-life-5.0",
@@ -4021,14 +4091,22 @@
           "accessedAt": "2026-11-11",
           "archiveUrl": "https://web.archive.org/web/20260606204854/https://www.mongodb.com/docs/manual/release-notes/8.0-upgrade-replica-set/",
           "archivedAt": "2026-06-06"
+        },
+        {
+          "title": "MongoDB Software Lifecycle Schedules",
+          "url": "https://www.mongodb.com/legal/support-policy/lifecycles",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261123033853/https://www.mongodb.com/legal/support-policy/lifecycles",
+          "archivedAt": "2026-11-23"
         }
       ],
       "provenance": {
         "observedAt": "2026-11-10",
-        "reviewedAt": "2026-11-11",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "database-2",
@@ -4100,7 +4178,16 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/mongodb",
+          "name": "MongoDB 7.0",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=7.0.0|<7.1.0",
+          "note": "MongoDB lists 7.0 as supported through 2027-08-31. Follow the supported upgrade path between major releases."
+        }
+      ]
     },
     {
       "id": "database.mongodb.end-of-life-5.1",
@@ -4140,14 +4227,22 @@
           "accessedAt": "2026-11-11",
           "archiveUrl": "https://web.archive.org/web/20260606204854/https://www.mongodb.com/docs/manual/release-notes/8.0-upgrade-replica-set/",
           "archivedAt": "2026-06-06"
+        },
+        {
+          "title": "MongoDB Software Lifecycle Schedules",
+          "url": "https://www.mongodb.com/legal/support-policy/lifecycles",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261123033853/https://www.mongodb.com/legal/support-policy/lifecycles",
+          "archivedAt": "2026-11-23"
         }
       ],
       "provenance": {
         "observedAt": "2026-11-10",
-        "reviewedAt": "2026-11-11",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "database-2",
@@ -4219,7 +4314,16 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/mongodb",
+          "name": "MongoDB 7.0",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=7.0.0|<7.1.0",
+          "note": "MongoDB lists 7.0 as supported through 2027-08-31. Follow the supported upgrade path between major releases."
+        }
+      ]
     },
     {
       "id": "database.mongodb.end-of-life-5.2",
@@ -4259,14 +4363,22 @@
           "accessedAt": "2026-11-11",
           "archiveUrl": "https://web.archive.org/web/20260606204854/https://www.mongodb.com/docs/manual/release-notes/8.0-upgrade-replica-set/",
           "archivedAt": "2026-06-06"
+        },
+        {
+          "title": "MongoDB Software Lifecycle Schedules",
+          "url": "https://www.mongodb.com/legal/support-policy/lifecycles",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261123033853/https://www.mongodb.com/legal/support-policy/lifecycles",
+          "archivedAt": "2026-11-23"
         }
       ],
       "provenance": {
         "observedAt": "2026-11-10",
-        "reviewedAt": "2026-11-11",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "database-2",
@@ -4338,7 +4450,16 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/mongodb",
+          "name": "MongoDB 7.0",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=7.0.0|<7.1.0",
+          "note": "MongoDB lists 7.0 as supported through 2027-08-31. Follow the supported upgrade path between major releases."
+        }
+      ]
     },
     {
       "id": "database.mongodb.end-of-life-5.3",
@@ -4378,14 +4499,22 @@
           "accessedAt": "2026-11-11",
           "archiveUrl": "https://web.archive.org/web/20260606204854/https://www.mongodb.com/docs/manual/release-notes/8.0-upgrade-replica-set/",
           "archivedAt": "2026-06-06"
+        },
+        {
+          "title": "MongoDB Software Lifecycle Schedules",
+          "url": "https://www.mongodb.com/legal/support-policy/lifecycles",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261123033853/https://www.mongodb.com/legal/support-policy/lifecycles",
+          "archivedAt": "2026-11-23"
         }
       ],
       "provenance": {
         "observedAt": "2026-11-10",
-        "reviewedAt": "2026-11-11",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "database-2",
@@ -4457,7 +4586,16 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/mongodb",
+          "name": "MongoDB 7.0",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=7.0.0|<7.1.0",
+          "note": "MongoDB lists 7.0 as supported through 2027-08-31. Follow the supported upgrade path between major releases."
+        }
+      ]
     },
     {
       "id": "database.mongodb.end-of-life-6.0",
@@ -4497,14 +4635,22 @@
           "accessedAt": "2026-11-11",
           "archiveUrl": "https://web.archive.org/web/20260606204854/https://www.mongodb.com/docs/manual/release-notes/8.0-upgrade-replica-set/",
           "archivedAt": "2026-06-06"
+        },
+        {
+          "title": "MongoDB Software Lifecycle Schedules",
+          "url": "https://www.mongodb.com/legal/support-policy/lifecycles",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261123033853/https://www.mongodb.com/legal/support-policy/lifecycles",
+          "archivedAt": "2026-11-23"
         }
       ],
       "provenance": {
         "observedAt": "2026-11-10",
-        "reviewedAt": "2026-11-11",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "database-2",
@@ -4576,7 +4722,16 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/mongodb",
+          "name": "MongoDB 7.0",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=7.0.0|<7.1.0",
+          "note": "MongoDB lists 7.0 as supported through 2027-08-31. Follow the supported upgrade path between major releases."
+        }
+      ]
     },
     {
       "id": "database.mongodb.end-of-life-6.1",
@@ -4616,14 +4771,22 @@
           "accessedAt": "2026-11-11",
           "archiveUrl": "https://web.archive.org/web/20260606204854/https://www.mongodb.com/docs/manual/release-notes/8.0-upgrade-replica-set/",
           "archivedAt": "2026-06-06"
+        },
+        {
+          "title": "MongoDB Software Lifecycle Schedules",
+          "url": "https://www.mongodb.com/legal/support-policy/lifecycles",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261123033853/https://www.mongodb.com/legal/support-policy/lifecycles",
+          "archivedAt": "2026-11-23"
         }
       ],
       "provenance": {
         "observedAt": "2026-11-10",
-        "reviewedAt": "2026-11-11",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "database-2",
@@ -4695,7 +4858,16 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/mongodb",
+          "name": "MongoDB 7.0",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=7.0.0|<7.1.0",
+          "note": "MongoDB lists 7.0 as supported through 2027-08-31. Follow the supported upgrade path between major releases."
+        }
+      ]
     },
     {
       "id": "database.mongodb.end-of-life-6.2",
@@ -4735,14 +4907,22 @@
           "accessedAt": "2026-11-11",
           "archiveUrl": "https://web.archive.org/web/20260606204854/https://www.mongodb.com/docs/manual/release-notes/8.0-upgrade-replica-set/",
           "archivedAt": "2026-06-06"
+        },
+        {
+          "title": "MongoDB Software Lifecycle Schedules",
+          "url": "https://www.mongodb.com/legal/support-policy/lifecycles",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261123033853/https://www.mongodb.com/legal/support-policy/lifecycles",
+          "archivedAt": "2026-11-23"
         }
       ],
       "provenance": {
         "observedAt": "2026-11-10",
-        "reviewedAt": "2026-11-11",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "database-2",
@@ -4814,7 +4994,16 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/mongodb",
+          "name": "MongoDB 7.0",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=7.0.0|<7.1.0",
+          "note": "MongoDB lists 7.0 as supported through 2027-08-31. Follow the supported upgrade path between major releases."
+        }
+      ]
     },
     {
       "id": "database.mongodb.end-of-life-6.3",
@@ -4854,14 +5043,22 @@
           "accessedAt": "2026-11-11",
           "archiveUrl": "https://web.archive.org/web/20260606204854/https://www.mongodb.com/docs/manual/release-notes/8.0-upgrade-replica-set/",
           "archivedAt": "2026-06-06"
+        },
+        {
+          "title": "MongoDB Software Lifecycle Schedules",
+          "url": "https://www.mongodb.com/legal/support-policy/lifecycles",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261123033853/https://www.mongodb.com/legal/support-policy/lifecycles",
+          "archivedAt": "2026-11-23"
         }
       ],
       "provenance": {
         "observedAt": "2026-11-10",
-        "reviewedAt": "2026-11-11",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "database-2",
@@ -4933,7 +5130,16 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/mongodb",
+          "name": "MongoDB 7.0",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=7.0.0|<7.1.0",
+          "note": "MongoDB lists 7.0 as supported through 2027-08-31. Follow the supported upgrade path between major releases."
+        }
+      ]
     },
     {
       "id": "database.mongodb.end-of-life-7.1",
@@ -4973,14 +5179,22 @@
           "accessedAt": "2026-11-11",
           "archiveUrl": "https://web.archive.org/web/20260606204854/https://www.mongodb.com/docs/manual/release-notes/8.0-upgrade-replica-set/",
           "archivedAt": "2026-06-06"
+        },
+        {
+          "title": "MongoDB Software Lifecycle Schedules",
+          "url": "https://www.mongodb.com/legal/support-policy/lifecycles",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261123033853/https://www.mongodb.com/legal/support-policy/lifecycles",
+          "archivedAt": "2026-11-23"
         }
       ],
       "provenance": {
         "observedAt": "2026-11-10",
-        "reviewedAt": "2026-11-11",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "database-2",
@@ -5052,7 +5266,16 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/mongodb",
+          "name": "MongoDB 8.0",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=8.0.0|<8.1.0",
+          "note": "MongoDB lists 8.0 as supported through 2029-10-31. Follow the supported upgrade path between major releases."
+        }
+      ]
     },
     {
       "id": "database.mongodb.end-of-life-7.2",
@@ -5092,14 +5315,22 @@
           "accessedAt": "2026-11-11",
           "archiveUrl": "https://web.archive.org/web/20260606204854/https://www.mongodb.com/docs/manual/release-notes/8.0-upgrade-replica-set/",
           "archivedAt": "2026-06-06"
+        },
+        {
+          "title": "MongoDB Software Lifecycle Schedules",
+          "url": "https://www.mongodb.com/legal/support-policy/lifecycles",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261123033853/https://www.mongodb.com/legal/support-policy/lifecycles",
+          "archivedAt": "2026-11-23"
         }
       ],
       "provenance": {
         "observedAt": "2026-11-10",
-        "reviewedAt": "2026-11-11",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "database-2",
@@ -5171,7 +5402,16 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/mongodb",
+          "name": "MongoDB 8.0",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=8.0.0|<8.1.0",
+          "note": "MongoDB lists 8.0 as supported through 2029-10-31. Follow the supported upgrade path between major releases."
+        }
+      ]
     },
     {
       "id": "database.mongodb.end-of-life-7.3",
@@ -5211,14 +5451,22 @@
           "accessedAt": "2026-11-11",
           "archiveUrl": "https://web.archive.org/web/20260606204854/https://www.mongodb.com/docs/manual/release-notes/8.0-upgrade-replica-set/",
           "archivedAt": "2026-06-06"
+        },
+        {
+          "title": "MongoDB Software Lifecycle Schedules",
+          "url": "https://www.mongodb.com/legal/support-policy/lifecycles",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261123033853/https://www.mongodb.com/legal/support-policy/lifecycles",
+          "archivedAt": "2026-11-23"
         }
       ],
       "provenance": {
         "observedAt": "2026-11-10",
-        "reviewedAt": "2026-11-11",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "database-2",
@@ -5290,7 +5538,16 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/mongodb",
+          "name": "MongoDB 8.0",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=8.0.0|<8.1.0",
+          "note": "MongoDB lists 8.0 as supported through 2029-10-31. Follow the supported upgrade path between major releases."
+        }
+      ]
     },
     {
       "id": "database.mongodb.end-of-life-8.1",
@@ -5330,14 +5587,22 @@
           "accessedAt": "2026-11-11",
           "archiveUrl": "https://web.archive.org/web/20260606204854/https://www.mongodb.com/docs/manual/release-notes/8.0-upgrade-replica-set/",
           "archivedAt": "2026-06-06"
+        },
+        {
+          "title": "MongoDB Software Lifecycle Schedules",
+          "url": "https://www.mongodb.com/legal/support-policy/lifecycles",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261123033853/https://www.mongodb.com/legal/support-policy/lifecycles",
+          "archivedAt": "2026-11-23"
         }
       ],
       "provenance": {
         "observedAt": "2026-11-10",
-        "reviewedAt": "2026-11-11",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "database-2",
@@ -5409,7 +5674,16 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/mongodb",
+          "name": "MongoDB 8.3",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=8.3.0|<8.4.0",
+          "note": "MongoDB lists 8.3 as supported through 2029-10-31. Follow the supported upgrade path between major releases."
+        }
+      ]
     },
     {
       "id": "database.mongodb.end-of-life-8.2",
@@ -5449,14 +5723,22 @@
           "accessedAt": "2026-11-11",
           "archiveUrl": "https://web.archive.org/web/20260606204854/https://www.mongodb.com/docs/manual/release-notes/8.0-upgrade-replica-set/",
           "archivedAt": "2026-06-06"
+        },
+        {
+          "title": "MongoDB Software Lifecycle Schedules",
+          "url": "https://www.mongodb.com/legal/support-policy/lifecycles",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261123033853/https://www.mongodb.com/legal/support-policy/lifecycles",
+          "archivedAt": "2026-11-23"
         }
       ],
       "provenance": {
         "observedAt": "2026-11-10",
-        "reviewedAt": "2026-11-11",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "database-2",
@@ -5528,7 +5810,16 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/mongodb",
+          "name": "MongoDB 8.3",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=8.3.0|<8.4.0",
+          "note": "MongoDB lists 8.3 as supported through 2029-10-31. Follow the supported upgrade path between major releases."
+        }
+      ]
     },
     {
       "id": "database.redis.end-of-life-5.0",
@@ -5546,7 +5837,7 @@
         {
           "title": "Redis support policy (vendor)",
           "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
-          "accessedAt": "2026-11-10",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261030180244/https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
           "archivedAt": "2026-10-30"
         },
@@ -5567,10 +5858,11 @@
       ],
       "provenance": {
         "observedAt": "2026-11-10",
-        "reviewedAt": "2026-11-11",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "database-2",
@@ -5643,7 +5935,16 @@
             "purpose": "Review the plan and confirm no Terraform-managed resource still declares the retired version line, and that any version change is intended."
           }
         ]
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/redis",
+          "name": "Redis 6.2",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=6.2.0|<6.3.0",
+          "note": "The Redis version management page lists 6.2 as an extended release supported until 2027-04-01, about four months from 2026-12-06. Redis 7.2 and 7.4 are listed through 2029-12-01."
+        }
+      ]
     },
     {
       "id": "database.redis.end-of-life-6.0",
@@ -5661,7 +5962,7 @@
         {
           "title": "Redis support policy (vendor)",
           "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
-          "accessedAt": "2026-11-10",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261030180244/https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
           "archivedAt": "2026-10-30"
         },
@@ -5682,10 +5983,11 @@
       ],
       "provenance": {
         "observedAt": "2026-11-10",
-        "reviewedAt": "2026-11-11",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "database-2",
@@ -5758,7 +6060,16 @@
             "purpose": "Review the plan and confirm no Terraform-managed resource still declares the retired version line, and that any version change is intended."
           }
         ]
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/redis",
+          "name": "Redis 6.2",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=6.2.0|<6.3.0",
+          "note": "The Redis version management page lists 6.2 as an extended release supported until 2027-04-01, about four months from 2026-12-06. Redis 7.2 and 7.4 are listed through 2029-12-01."
+        }
+      ]
     }
   ]
 }
