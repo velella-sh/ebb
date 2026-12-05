@@ -142,6 +142,16 @@
     },
     {
       "purl": "pkg:docker/library/python",
+      "version": "3.9.9",
+      "rules": ["container.python.eol-3.10-and-older"]
+    },
+    {
+      "purl": "pkg:docker/library/python",
+      "version": "3.12.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:docker/library/python",
       "version": "3.11.0",
       "rules": ["container.python.eol-3.11-and-older"]
     },
@@ -262,6 +272,16 @@
     },
     {
       "purl": "pkg:docker/library/zookeeper",
+      "version": "3.6.1",
+      "rules": ["container.zookeeper.eol-3.7-and-older"]
+    },
+    {
+      "purl": "pkg:docker/library/zookeeper",
+      "version": "3.9.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:docker/library/zookeeper",
       "version": "3.8.0",
       "rules": []
     },
@@ -279,6 +299,16 @@
       "purl": "pkg:docker/library/traefik",
       "version": "1.0.0",
       "rules": ["container.traefik.eol-3.6-and-older"]
+    },
+    {
+      "purl": "pkg:docker/library/traefik",
+      "version": "2.11.4",
+      "rules": ["container.traefik.eol-3.6-and-older"]
+    },
+    {
+      "purl": "pkg:docker/library/traefik",
+      "version": "3.8.0",
+      "rules": []
     },
     {
       "purl": "pkg:docker/library/traefik",
@@ -394,6 +424,16 @@
       "purl": "pkg:generic/centos",
       "version": "6.10.0",
       "rules": ["container.host-centos.eol-8-and-older"]
+    },
+    {
+      "purl": "pkg:generic/amzn",
+      "version": "2018.03",
+      "rules": ["container.host-amazon-linux.eol-2-and-older"]
+    },
+    {
+      "purl": "pkg:generic/rhel",
+      "version": "7.8.0",
+      "rules": ["container.host-rhel.eol-7-and-older", "container.host-rhel.extended-support-7"]
     }
   ]
 }

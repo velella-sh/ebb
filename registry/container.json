@@ -263,28 +263,28 @@
         {
           "title": "Status of Python versions",
           "url": "https://devguide.python.org/versions/",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261128223941/https://devguide.python.org/versions/",
           "archivedAt": "2026-11-28"
         },
         {
           "title": "Python release cycle (machine-readable)",
           "url": "https://peps.python.org/api/release-cycle.json",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261031163015/https://peps.python.org/api/release-cycle.json",
           "archivedAt": "2026-10-31"
         },
         {
           "title": "Docker Official Image tags for python",
           "url": "https://github.com/docker-library/official-images/blob/master/library/python",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261127052442/https://github.com/docker-library/official-images/blob/master/library/python",
           "archivedAt": "2026-11-27"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -338,7 +338,22 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "x-release-line-deadlines": {
+        "2.6": "2013-10-29",
+        "2.7": "2020-01-01",
+        "3.0": "2009-06-27",
+        "3.1": "2012-04-09",
+        "3.2": "2016-02-20",
+        "3.3": "2017-09-29",
+        "3.4": "2019-03-18",
+        "3.5": "2020-09-30",
+        "3.6": "2021-12-23",
+        "3.7": "2023-06-27",
+        "3.8": "2024-10-07",
+        "3.9": "2025-10-31",
+        "3.10": "2026-10-01"
+      }
     },
     {
       "id": "container.python.eol-3.11-and-older",
@@ -1522,14 +1537,14 @@
           "note": "Apache lists 3.9.7 as stable. Check the supported rolling-upgrade path."
         }
       ],
-      "deadline": "2024-01-19",
+      "deadline": "2024-02-02",
       "sources": [
         {
-          "title": "Apache ZooKeeper release policy (vendor)",
-          "url": "https://zookeeper.apache.org/releases/",
-          "accessedAt": "2026-11-28",
-          "archiveUrl": "https://web.archive.org/web/20261121145705/https://zookeeper.apache.org/releases/",
-          "archivedAt": "2026-11-21"
+          "title": "Apache ZooKeeper end-of-life announcements",
+          "url": "https://zookeeper.apache.org/news/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260811023552/https://zookeeper.apache.org/news/",
+          "archivedAt": "2026-08-11"
         },
         {
           "title": "Docker Official Image tags for zookeeper",
@@ -1541,7 +1556,7 @@
       ],
       "provenance": {
         "observedAt": "2026-10-20",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -1601,7 +1616,12 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "x-release-line-deadlines": {
+        "3.5": "2022-06-01",
+        "3.6": "2022-12-30",
+        "3.7": "2024-02-02"
+      }
     },
     {
       "id": "container.drupal.eol-10.5-and-older",
@@ -1710,7 +1730,7 @@
       "vers": "vers:semver/<3.7.0",
       "event": "end-of-life",
       "title": "Traefik image release lines 3.6 and older are end-of-life",
-      "summary": "These Traefik release lines no longer receive security fixes from the vendor: the release policy lists 3.7 as the only supported line, and security support for 3.6 ended on 2026-08-16.",
+      "summary": "Traefik 3.6 ended security support on 2026-08-16 and 2.11 on 2026-09-07. The vendor publishes dates for the end of active support on 3.0 through 3.5, which had no separate security phase.",
       "severity": "high",
       "replacement": "A traefik image on a supported release line",
       "replacements": [
@@ -1722,14 +1742,14 @@
           "note": "Traefik lists 3.8 for active and security support. Review configuration changes."
         }
       ],
-      "deadline": "2026-08-16",
+      "deadline": "2026-09-07",
       "sources": [
         {
-          "title": "Traefik release policy (vendor)",
-          "url": "https://doc.traefik.io/traefik/deprecation/releases",
-          "accessedAt": "2026-11-28",
-          "archiveUrl": "https://web.archive.org/web/20261020000000/https://doc.traefik.io/traefik/deprecation/releases",
-          "archivedAt": "2026-10-20"
+          "title": "Traefik Proxy release policy and maintenance status",
+          "url": "https://doc.traefik.io/traefik/deprecation/releases/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261116072242/https://doc.traefik.io/traefik/deprecation/releases/",
+          "archivedAt": "2026-11-16"
         },
         {
           "title": "Docker Official Image tags for traefik",
@@ -1741,7 +1761,7 @@
       ],
       "provenance": {
         "observedAt": "2026-10-20",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -1801,7 +1821,17 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "x-release-line-deadlines": {
+        "2.11": "2026-09-07",
+        "3.0": "2024-07-15",
+        "3.1": "2024-10-28",
+        "3.2": "2025-01-06",
+        "3.3": "2025-05-05",
+        "3.4": "2025-07-23",
+        "3.5": "2025-11-07",
+        "3.6": "2026-08-16"
+      }
     },
     {
       "id": "container.clickhouse.eol-26.2-and-older",
@@ -3236,35 +3266,42 @@
         {
           "title": "Red Hat Enterprise Linux 7 end of maintenance",
           "url": "https://www.redhat.com/en/technologies/linux-platforms/enterprise-linux/rhel-7-end-of-maintenance",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261128113333/https://www.redhat.com/en/technologies/linux-platforms/enterprise-linux/rhel-7-end-of-maintenance",
           "archivedAt": "2026-11-28"
         },
         {
           "title": "Red Hat product life cycles",
           "url": "https://access.redhat.com/product-life-cycles",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261116180307/https://access.redhat.com/product-life-cycles",
           "archivedAt": "2026-11-16"
         },
         {
           "title": "Red Hat Enterprise Linux lifecycle",
           "url": "https://access.redhat.com/support/policy/updates/errata",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261127091543/https://access.redhat.com/support/policy/updates/errata",
           "archivedAt": "2026-11-27"
         },
         {
           "title": "RHEL 8.10 supported upgrade paths",
           "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/8/html/8.10_release_notes/overview",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261030153452/https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/8/html/8.10_release_notes/overview",
           "archivedAt": "2026-10-30"
+        },
+        {
+          "title": "Red Hat Enterprise Linux retired life cycle dates",
+          "url": "https://access.redhat.com/articles/4038291",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260815073354/https://access.redhat.com/articles/4038291",
+          "archivedAt": "2026-08-15"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -3318,7 +3355,15 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "x-release-line-deadlines": {
+        "3": "2010-10-31",
+        "4": "2012-02-29",
+        "5": "2017-03-31",
+        "6": "2020-11-30",
+        "7": "2024-06-30",
+        "7.8": "2020-09-30"
+      }
     },
     {
       "id": "container.host-centos.eol-8-and-older",
@@ -3443,7 +3488,7 @@
       "vers": "vers:semver/<2023.0.0",
       "event": "end-of-life",
       "title": "Amazon Linux 2 and the 2018.03 AMI are past end of support",
-      "summary": "Amazon Linux 2 reached the end of standard support on 2026-06-30, and Amazon Linux AMI 2018.03 ended support on 2023-12-31. Amazon Linux 2023 is supported until 2029-06-30.",
+      "summary": "Amazon Linux 2 reached the end of standard support on 2026-06-30. Its predecessor, Amazon Linux AMI 2018.03, reached the end of maintenance support on 2023-12-31.",
       "severity": "high",
       "replacement": "Amazon Linux 2023",
       "replacements": [
@@ -3458,23 +3503,23 @@
       "deadline": "2026-06-30",
       "sources": [
         {
-          "title": "Amazon Linux 2 release notes",
-          "url": "https://docs.aws.amazon.com/AL2/latest/relnotes/relnotes-al2.html",
-          "accessedAt": "2026-11-28",
-          "archiveUrl": "https://web.archive.org/web/20260716120630/https://docs.aws.amazon.com/AL2/latest/relnotes/relnotes-al2.html",
-          "archivedAt": "2026-07-16"
+          "title": "Amazon Linux 2 FAQs",
+          "url": "https://aws.amazon.com/amazon-linux-2/faqs/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261128141350/https://aws.amazon.com/amazon-linux-2/faqs/",
+          "archivedAt": "2026-11-28"
         },
         {
-          "title": "Amazon Linux 2023 release cadence",
-          "url": "https://docs.aws.amazon.com/linux/al2023/ug/release-cadence.html",
-          "accessedAt": "2026-11-28",
-          "archiveUrl": "https://web.archive.org/web/20261125140820/https://docs.aws.amazon.com/linux/al2023/ug/release-cadence.html",
-          "archivedAt": "2026-11-25"
+          "title": "Amazon Linux AMI end of life",
+          "url": "https://docs.aws.amazon.com/batch/latest/userguide/al1-ami-deprecation.html",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261124234545/https://docs.aws.amazon.com/batch/latest/userguide/al1-ami-deprecation.html",
+          "archivedAt": "2026-11-24"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -3528,7 +3573,11 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "x-release-line-deadlines": {
+        "2": "2026-06-30",
+        "2018.3": "2023-12-31"
+      }
     },
     {
       "id": "container.host-amazon-linux.end-of-active-support-2023",

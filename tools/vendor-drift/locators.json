@@ -806,7 +806,68 @@
       "targets": [
         {
           "ruleId": "container.python.eol-3.10-and-older",
-          "line": "3.10"
+          "line": "2.6",
+          "releaseLine": "2.6"
+        },
+        {
+          "ruleId": "container.python.eol-3.10-and-older",
+          "line": "2.7",
+          "releaseLine": "2.7"
+        },
+        {
+          "ruleId": "container.python.eol-3.10-and-older",
+          "line": "3.0",
+          "releaseLine": "3.0"
+        },
+        {
+          "ruleId": "container.python.eol-3.10-and-older",
+          "line": "3.1",
+          "releaseLine": "3.1"
+        },
+        {
+          "ruleId": "container.python.eol-3.10-and-older",
+          "line": "3.2",
+          "releaseLine": "3.2"
+        },
+        {
+          "ruleId": "container.python.eol-3.10-and-older",
+          "line": "3.3",
+          "releaseLine": "3.3"
+        },
+        {
+          "ruleId": "container.python.eol-3.10-and-older",
+          "line": "3.4",
+          "releaseLine": "3.4"
+        },
+        {
+          "ruleId": "container.python.eol-3.10-and-older",
+          "line": "3.5",
+          "releaseLine": "3.5"
+        },
+        {
+          "ruleId": "container.python.eol-3.10-and-older",
+          "line": "3.6",
+          "releaseLine": "3.6"
+        },
+        {
+          "ruleId": "container.python.eol-3.10-and-older",
+          "line": "3.7",
+          "releaseLine": "3.7"
+        },
+        {
+          "ruleId": "container.python.eol-3.10-and-older",
+          "line": "3.8",
+          "releaseLine": "3.8"
+        },
+        {
+          "ruleId": "container.python.eol-3.10-and-older",
+          "line": "3.9",
+          "releaseLine": "3.9"
+        },
+        {
+          "ruleId": "container.python.eol-3.10-and-older",
+          "line": "3.10",
+          "releaseLine": "3.10"
         },
         {
           "ruleId": "container.python.eol-3.11-and-older",
@@ -3448,7 +3509,7 @@
       ]
     }
   ],
-  "https://web.archive.org/web/20260216193435/https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule": [
+  "https://web.archive.org/web/20250714090300/https://cloud.google.com/kubernetes-engine/docs/release-schedule": [
     {
       "kind": "html-table",
       "lineHeader": "Minor version ( release date )",
@@ -3456,6 +3517,11 @@
       "targets": [
         {
           "ruleId": "kubernetes.google-gke.1.29-and-older",
+          "line": "1.27",
+          "releaseLine": "1.27"
+        },
+        {
+          "ruleId": "kubernetes.google-gke.1.29-and-older",
           "line": "1.28",
           "releaseLine": "1.28"
         },
@@ -3466,6 +3532,11 @@
         },
         {
           "ruleId": "terraform.gke.end-of-life-1.29-and-older",
+          "line": "1.27",
+          "releaseLine": "1.27"
+        },
+        {
+          "ruleId": "terraform.gke.end-of-life-1.29-and-older",
           "line": "1.28",
           "releaseLine": "1.28"
         },
@@ -3473,6 +3544,85 @@
           "ruleId": "terraform.gke.end-of-life-1.29-and-older",
           "line": "1.29",
           "releaseLine": "1.29"
+        }
+      ]
+    }
+  ],
+  "https://zookeeper.apache.org/news/": [
+    {
+      "kind": "text-near",
+      "pattern": "Apache ZooKeeper {line} End-of-Life The Apache ZooKeeper community would like to make the official announcement of {line} release line End-of-Life\\. It will be effective on (\\d{1,2}(?:st|nd|rd|th) of [A-Za-z]+, \\d{4})",
+      "targets": [
+        {
+          "ruleId": "container.zookeeper.eol-3.7-and-older",
+          "line": "3.5",
+          "releaseLine": "3.5"
+        },
+        {
+          "ruleId": "container.zookeeper.eol-3.7-and-older",
+          "line": "3.6",
+          "releaseLine": "3.6"
+        },
+        {
+          "ruleId": "container.zookeeper.eol-3.7-and-older",
+          "line": "3.7",
+          "releaseLine": "3.7"
+        }
+      ]
+    }
+  ],
+  "https://doc.traefik.io/traefik/deprecation/releases/": [
+    {
+      "kind": "html-table",
+      "lineHeader": "Version",
+      "dateHeader": "Security Support",
+      "targets": [
+        {
+          "ruleId": "container.traefik.eol-3.6-and-older",
+          "line": "2.11",
+          "releaseLine": "2.11"
+        },
+        {
+          "ruleId": "container.traefik.eol-3.6-and-older",
+          "line": "3.6",
+          "releaseLine": "3.6"
+        }
+      ]
+    },
+    {
+      "kind": "html-table",
+      "lineHeader": "Version",
+      "dateHeader": "Active Support",
+      "targets": [
+        {
+          "ruleId": "container.traefik.eol-3.6-and-older",
+          "line": "3.0",
+          "releaseLine": "3.0"
+        },
+        {
+          "ruleId": "container.traefik.eol-3.6-and-older",
+          "line": "3.1",
+          "releaseLine": "3.1"
+        },
+        {
+          "ruleId": "container.traefik.eol-3.6-and-older",
+          "line": "3.2",
+          "releaseLine": "3.2"
+        },
+        {
+          "ruleId": "container.traefik.eol-3.6-and-older",
+          "line": "3.3",
+          "releaseLine": "3.3"
+        },
+        {
+          "ruleId": "container.traefik.eol-3.6-and-older",
+          "line": "3.4",
+          "releaseLine": "3.4"
+        },
+        {
+          "ruleId": "container.traefik.eol-3.6-and-older",
+          "line": "3.5",
+          "releaseLine": "3.5"
         }
       ]
     }
