@@ -90,7 +90,7 @@ const MONTH_FIRST = `(?<monthFirst>${MONTH_NAMES}) +(?<daySecond>\\d{1,2})(?:st|
 const DAY_FIRST = `(?<dayFirst>\\d{1,2})(?:st|nd|rd|th)?(?: of)?[ -](?<monthSecond>${MONTH_NAMES}),?[ -](?<yearThird>\\d{4})`;
 const MONTH_YEAR = `(?<monthOnly>${MONTH_NAMES}),? +(?<yearAfter>\\d{4})`;
 const DAY_NUMERIC = "(?<numericDay>\\d{1,2})[-/.](?<numericMonth>\\d{1,2})[-/.](?<numericYear>\\d{4})";
-const ISO = "(?<isoYear>\\d{4})[-/.](?<isoMonth>\\d{2})(?:[-/.](?<isoDay>\\d{2}))?";
+const ISO = "(?<isoYear>\\d{4})[-/.](?<isoMonth>\\d{2})(?:[-/.](?<isoDay>\\d{2}))?(?![-/.]\\d)";
 const DATE_TOKEN = new RegExp(`\\b(?:${MONTH_FIRST}|${DAY_FIRST}|${MONTH_YEAR}|${DAY_NUMERIC}|${ISO})\\b`, "gi");
 
 /** Returns every valid date candidate. A bare year counts only when it is the entire value. */

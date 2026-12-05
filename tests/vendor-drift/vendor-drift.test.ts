@@ -70,7 +70,19 @@ test("locator validation rejects unknown rules and uncited source URLs", () => {
 test("each recorded official source produces one date per configured locator line", async () => {
   for (const [url, entries] of Object.entries(locators)) {
     const fixture = await readFile(`tests/fixtures/vendor-drift/${sources[url]}`, "utf8");
-    const errors = entries.flatMap((entry) => extract(fixture, entry)).filter((entry) => "error" in entry);
+    const errors = (
+      await Promise.all(
+        entries.map(async (entry) => {
+          const policy =
+            entry.kind === "text-near" && entry.policySource
+              ? await readFile(`tests/fixtures/vendor-drift/${sources[entry.policySource]}`, "utf8")
+              : undefined;
+          return extract(fixture, entry, policy);
+        }),
+      )
+    )
+      .flat()
+      .filter((entry) => "error" in entry);
     assert.deepEqual(errors, [], url);
   }
 });
@@ -146,4 +158,22 @@ test("fingerprints ignore render timestamps but report changed lifecycle dates w
   assert.deepEqual(failingCategories(report, ["changed", "date-missing"]), []);
   assert.equal(lock.sources[LAMBDA].contentHash, contentFingerprint(first));
   assert.equal(updatedLock(lock, observations, now).sources[LAMBDA]?.contentHash, contentFingerprint(changed));
+});
+
+test("calendar dates need explicit vendor evidence and retain the policy context", async () => {
+  const migration = await readFile("tests/fixtures/vendor-drift/kubernetes-migration-guide.html", "utf8");
+  const locator: Locator = {
+    kind: "text-near",
+    pattern: "versions of {line} is no longer served as of (v[0-9.]+)",
+    targets: [{ ruleId: "kubernetes.extensions.ingress.v1beta1.removed", line: "Ingress" }],
+  };
+  assert.match((extract(migration, locator)[0] as { error: string }).error, /found 0/);
+  const dart = locators["https://dart.dev/changelog"]?.[0];
+  assert.ok(dart);
+  const fixture = await readFile("tests/fixtures/vendor-drift/vendor-20.html", "utf8");
+  assert.match((extract(fixture, dart)[0] as { error: string }).error, /policy wording is missing/);
+  assert.equal(
+    (extract(table("1/31/2027"), { ...selector, dateFormat: "month-first" })[0] as { date: { iso: string } }).date.iso,
+    "2027-01-31",
+  );
 });

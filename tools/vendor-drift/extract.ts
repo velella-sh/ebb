@@ -24,7 +24,7 @@ function tableRows(html: string): Cell[][][] {
   );
 }
 
-export function extract(content: string, locator: Locator): Extraction[] {
+export function extract(content: string, locator: Locator, policy?: string): Extraction[] {
   let values: (line: string) => unknown[];
   try {
     switch (locator.kind) {
@@ -58,6 +58,9 @@ export function extract(content: string, locator: Locator): Extraction[] {
       }
       case "text-near": {
         const text = pageText(content);
+        const policyText = locator.policySource ? pageText(policy ?? "") : text;
+        if (locator.requiredText && !policyText.includes(locator.requiredText))
+          throw new Error("Required vendor policy wording is missing");
         values = (line) => {
           const literal = line.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
           const pattern = new RegExp(
@@ -76,7 +79,14 @@ export function extract(content: string, locator: Locator): Extraction[] {
     const candidates = values(target.line);
     if (candidates.length !== 1)
       return { target, error: `Expected one matching line for “${target.line}”, found ${candidates.length}` };
-    const value = candidates[0];
+    let value = candidates[0];
+    if (typeof value === "string" && locator.kind === "html-table") {
+      if (locator.dateFormat === "month-first") {
+        value = value.replace(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/, "$2/$1/$3");
+      } else if (locator.dateFormat === "iso-range-end") {
+        value = /^\d{4}-\d{2}-\d{2}\s+[–-]\s+(\d{4}-\d{2}-\d{2})$/.exec(value)?.[1];
+      }
+    }
     const dates = typeof value === "string" || typeof value === "number" ? evidenceDates(String(value)) : [];
     return dates.length === 1
       ? { target, date: dates[0]! }

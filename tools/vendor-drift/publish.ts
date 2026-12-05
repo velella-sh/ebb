@@ -8,7 +8,7 @@ import { loadRegistries } from "../check-sources.js";
 import { compare, type Drift } from "./compare.js";
 import type { Locators } from "./locator.js";
 import { documentKey, freshCapture, prBody, updateDraftFiles, type Capture } from "./propose.js";
-import type { ScanResult, ScanState } from "./scan.js";
+import { type ScanResult, type ScanState, readPolicies } from "./scan.js";
 
 const run = promisify(execFile);
 const git = (args: string[], cwd?: string) => run("git", args, { cwd });
@@ -112,7 +112,8 @@ export async function publish(
       if (existing) status = `[Draft already open](${existing.url})`;
       else {
         const archived = await capture(source, plan.day);
-        const replay = archived && compare(archived.content, locators[source]!, rules);
+        const replay =
+          archived && compare(archived.content, locators[source]!, rules, await readPolicies(locators[source]!));
         if (
           archived &&
           replay &&
@@ -137,7 +138,18 @@ export async function publish(
       status = "Needs review";
       if (!openIssues) {
         openIssues = JSON.parse(
-          await gh(["issue", "list", "--state", "open", "--limit", "1000", "--json", "body"]),
+          await gh([
+            "issue",
+            "list",
+            "--search",
+            '"Verify vendor locator" in:title',
+            "--state",
+            "open",
+            "--limit",
+            "11",
+            "--json",
+            "body",
+          ]),
         ) as { body: string }[];
         issueCount = openIssues.filter(({ body }) => body.includes(ISSUE_MARKER)).length;
       }

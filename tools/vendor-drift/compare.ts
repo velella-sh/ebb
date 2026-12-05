@@ -14,11 +14,16 @@ export function compare(
   content: string,
   locators: readonly Locator[],
   rules: ReadonlyMap<string, RegistryV2Rule>,
+  policies?: ReadonlyMap<string, string>,
 ): { drift: Drift[]; errors: Extract<Extraction, { error: string }>[] } {
   const drift: Drift[] = [];
   const errors: Extract<Extraction, { error: string }>[] = [];
   for (const locator of locators) {
-    for (const result of extract(content, locator)) {
+    for (const result of extract(
+      content,
+      locator,
+      locator.kind === "text-near" && locator.policySource ? policies?.get(locator.policySource) : undefined,
+    )) {
       if ("error" in result) {
         errors.push(result);
         continue;

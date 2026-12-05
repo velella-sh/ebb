@@ -8,8 +8,8 @@ export interface Target {
 
 type Selector =
   | { kind: "json-pointer"; pointer: string }
-  | { kind: "html-table"; lineHeader: string; dateHeader: string }
-  | { kind: "text-near"; pattern: string };
+  | { kind: "html-table"; lineHeader: string; dateHeader: string; dateFormat?: "month-first" | "iso-range-end" }
+  | { kind: "text-near"; pattern: string; requiredText?: string; policySource?: string };
 
 export type Locator = Selector & { targets: Target[] };
 export type Locators = Record<string, Locator[]>;
@@ -43,6 +43,14 @@ export function validateLocators(locators: Locators, rules: readonly RegistryV2R
         const rule = byId.get(target.ruleId);
         if (!rule) throw new Error(`Unknown rule ${target.ruleId}`);
         if (!rule.sources.some((evidence) => evidence.url === url)) throw new Error(`${rule.id} does not cite ${url}`);
+        if (
+          selector.kind === "text-near" &&
+          selector.policySource &&
+          (new URL(selector.policySource).protocol !== "https:" ||
+            !selector.requiredText ||
+            !rule.sources.some((evidence) => evidence.url === selector.policySource))
+        )
+          throw new Error(`${rule.id} is missing the cited support policy: ${selector.policySource}`);
         if (!target.line.trim()) throw new Error(`Missing source line for ${rule.id}`);
         const key = `${rule.id}:${target.releaseLine ?? ""}`;
         if (seen.has(key)) throw new Error(`Duplicate locator for ${key} on ${url}`);

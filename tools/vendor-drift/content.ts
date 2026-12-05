@@ -15,10 +15,13 @@ const ENTITIES: Record<string, string> = {
 export function pageText(html: string): string {
   return html
     .replace(/<!--[^]*?-->/g, " ")
-    .replace(/<(?:script|style)\b[^>]*>[^]*?<\/(?:script|style)\s*>/gi, " ")
+    .replace(/<(script|style)\b[^>]*>[^]*?<\/\1\b[^>]*>/gi, " ")
     .replace(/<[^>]*>/g, " ")
     .replace(/&([a-z]+|#x[0-9a-f]+|#\d+);/gi, (entity, value: string) => {
-      if (!value.startsWith("#")) return ENTITIES[value.toLowerCase()] ?? entity;
+      if (!value.startsWith("#")) {
+        const name = value.toLowerCase();
+        return Object.hasOwn(ENTITIES, name) ? ENTITIES[name]! : entity;
+      }
       const hex = value[1]?.toLowerCase() === "x";
       const point = Number.parseInt(value.slice(hex ? 2 : 1), hex ? 16 : 10);
       return point <= 0x10ffff ? String.fromCodePoint(point) : entity;
