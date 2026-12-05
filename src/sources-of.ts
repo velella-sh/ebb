@@ -76,6 +76,8 @@ export interface SourcesOfResult {
   readonly observedAt: string;
   /** Evidence entries cited by the rule. */
   readonly sources: readonly SourceEntry[];
+  /** Reason and explanation recorded when the rule relies on one independent source. */
+  readonly singleSource?: Readonly<NonNullable<RegistryV2Rule["singleSource"]>> | undefined;
   /** Announced deadline as a UTC calendar day, when known. */
   readonly deadline?: string | undefined;
   /** UTC calendar day by which the current review should be renewed. */
@@ -333,6 +335,7 @@ export function sourcesOf(ruleId: string, options: SourcesOfOptions = {}): Sourc
     reviewedAt: prov?.reviewedAt ?? "",
     observedAt: prov?.observedAt ?? "",
     sources: sourceEntries,
+    ...(foundRule.singleSource ? { singleSource: { ...foundRule.singleSource } } : {}),
     ...(foundRule.deadline ? { deadline: foundRule.deadline } : {}),
     ...(foundRule.replacement ? { replacement: foundRule.replacement } : {}),
     ...(prov ? { provenance: prov } : {}),

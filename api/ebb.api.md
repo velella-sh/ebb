@@ -408,6 +408,7 @@ export interface SourcesOfResult {
     readonly reviewers?: readonly string[] | undefined;
     readonly ruleId: string;
     readonly severity: Severity;
+    readonly singleSource?: Readonly<NonNullable<RegistryV2Rule["singleSource"]>> | undefined;
     readonly sources: readonly SourceEntry[];
     readonly summary: string;
     readonly title: string;
