@@ -450,6 +450,46 @@
       ]
     }
   ],
+  "https://cloud.google.com/kubernetes-engine/docs/release-schedule": [
+    {
+      "kind": "html-table",
+      "lineHeader": "Minor version ( release date )",
+      "dateHeader": "End of standard support (formerly end of life ) 3",
+      "targets": [
+        {
+          "ruleId": "kubernetes.google-gke.1.33",
+          "line": "1.33"
+        },
+        {
+          "ruleId": "kubernetes.google-gke.1.32",
+          "line": "1.32"
+        },
+        {
+          "ruleId": "terraform.gke.end-of-support-1.33",
+          "line": "1.33"
+        },
+        {
+          "ruleId": "terraform.gke.end-of-support-1.32",
+          "line": "1.32"
+        }
+      ]
+    },
+    {
+      "kind": "html-table",
+      "lineHeader": "Minor version ( release date )",
+      "dateHeader": "End of extended support 3",
+      "targets": [
+        {
+          "ruleId": "kubernetes.google-gke.1.31",
+          "line": "1.31"
+        },
+        {
+          "ruleId": "terraform.gke.end-of-life-1.31",
+          "line": "1.31"
+        }
+      ]
+    }
+  ],
   "https://developer.android.com/google/play/billing/deprecation-faq": [
     {
       "kind": "html-table",
@@ -824,6 +864,71 @@
       ]
     }
   ],
+  "https://dotnet.microsoft.com/platform/support/policy/dotnet-core": [
+    {
+      "kind": "html-table",
+      "lineHeader": "Version",
+      "dateHeader": "End of support",
+      "targets": [
+        {
+          "ruleId": "dotnet.runtime.end-of-support-11.0",
+          "line": ".NET 11"
+        },
+        {
+          "ruleId": "dotnet.runtime.end-of-support-10.0",
+          "line": ".NET 10"
+        },
+        {
+          "ruleId": "dotnet.runtime.end-of-support-9.0",
+          "line": ".NET 9"
+        },
+        {
+          "ruleId": "dotnet.runtime.end-of-support-8.0",
+          "line": ".NET 8"
+        },
+        {
+          "ruleId": "dotnet.runtime.end-of-support-7.0",
+          "line": ".NET 7"
+        },
+        {
+          "ruleId": "dotnet.runtime.end-of-support-6.0",
+          "line": ".NET 6"
+        },
+        {
+          "ruleId": "dotnet.runtime.end-of-support-5.0",
+          "line": ".NET 5"
+        },
+        {
+          "ruleId": "dotnet.runtime.end-of-support-3.1",
+          "line": ".NET Core 3.1"
+        },
+        {
+          "ruleId": "dotnet.runtime.end-of-support-3.0",
+          "line": ".NET Core 3.0"
+        },
+        {
+          "ruleId": "dotnet.runtime.end-of-support-2.2",
+          "line": ".NET Core 2.2"
+        },
+        {
+          "ruleId": "dotnet.runtime.end-of-support-2.1",
+          "line": ".NET Core 2.1"
+        },
+        {
+          "ruleId": "dotnet.runtime.end-of-support-2.0",
+          "line": ".NET Core 2.0"
+        },
+        {
+          "ruleId": "dotnet.runtime.end-of-support-1.1",
+          "line": ".NET Core 1.1"
+        },
+        {
+          "ruleId": "dotnet.runtime.end-of-support-1.0",
+          "line": ".NET Core 1.0"
+        }
+      ]
+    }
+  ],
   "https://github.blog/changelog/2023-07-16-github-actions-removal-of-node12-from-the-actions-runner/": [
     {
       "kind": "text-near",
@@ -1024,6 +1129,135 @@
         {
           "ruleId": "github-actions.bake-action.node20",
           "line": "Node 20 is no longer available in GitHub Actions"
+        }
+      ]
+    }
+  ],
+  "https://github.com/nodejs/Release/blob/main/schedule.json": [
+    {
+      "kind": "json-pointer",
+      "pointer": "/{line}/end",
+      "targets": [
+        {
+          "ruleId": "container.node.eol-21-and-older",
+          "line": "v4",
+          "releaseLine": "4"
+        },
+        {
+          "ruleId": "container.node.eol-21-and-older",
+          "line": "v5",
+          "releaseLine": "5"
+        },
+        {
+          "ruleId": "container.node.eol-21-and-older",
+          "line": "v6",
+          "releaseLine": "6"
+        },
+        {
+          "ruleId": "container.node.eol-21-and-older",
+          "line": "v7",
+          "releaseLine": "7"
+        },
+        {
+          "ruleId": "container.node.eol-21-and-older",
+          "line": "v8",
+          "releaseLine": "8"
+        },
+        {
+          "ruleId": "container.node.eol-21-and-older",
+          "line": "v9",
+          "releaseLine": "9"
+        },
+        {
+          "ruleId": "container.node.eol-21-and-older",
+          "line": "v10",
+          "releaseLine": "10"
+        },
+        {
+          "ruleId": "container.node.eol-21-and-older",
+          "line": "v11",
+          "releaseLine": "11"
+        },
+        {
+          "ruleId": "container.node.eol-21-and-older",
+          "line": "v12",
+          "releaseLine": "12"
+        },
+        {
+          "ruleId": "container.node.eol-21-and-older",
+          "line": "v13",
+          "releaseLine": "13"
+        },
+        {
+          "ruleId": "container.node.eol-21-and-older",
+          "line": "v14",
+          "releaseLine": "14"
+        },
+        {
+          "ruleId": "container.node.eol-21-and-older",
+          "line": "v15",
+          "releaseLine": "15"
+        },
+        {
+          "ruleId": "container.node.eol-21-and-older",
+          "line": "v16",
+          "releaseLine": "16"
+        },
+        {
+          "ruleId": "container.node.eol-21-and-older",
+          "line": "v17",
+          "releaseLine": "17"
+        },
+        {
+          "ruleId": "container.node.eol-21-and-older",
+          "line": "v18",
+          "releaseLine": "18"
+        },
+        {
+          "ruleId": "container.node.eol-21-and-older",
+          "line": "v19",
+          "releaseLine": "19"
+        },
+        {
+          "ruleId": "container.node.eol-21-and-older",
+          "line": "v20",
+          "releaseLine": "20"
+        },
+        {
+          "ruleId": "container.node.eol-21-and-older",
+          "line": "v21",
+          "releaseLine": "21"
+        },
+        {
+          "ruleId": "container.node.eol-21-and-older",
+          "line": "v0.8",
+          "releaseLine": "0.8"
+        },
+        {
+          "ruleId": "container.node.eol-21-and-older",
+          "line": "v0.10",
+          "releaseLine": "0.10"
+        },
+        {
+          "ruleId": "container.node.eol-21-and-older",
+          "line": "v0.12",
+          "releaseLine": "0.12"
+        },
+        {
+          "ruleId": "container.node.eol-22-and-older",
+          "line": "v22"
+        },
+        {
+          "ruleId": "nodejs.runtime.eol-24",
+          "line": "v24"
+        },
+        {
+          "ruleId": "nodejs.runtime.eol-26",
+          "line": "v26"
+        },
+        {
+          "ruleId": "nodejs.runtime.eol-27",
+          "line": "v27"
         }
       ]
     }
