@@ -92,7 +92,15 @@ test("counts only confirmed whole-version rules and matching runner dates", asyn
   assert.equal(result.runners.announced, 2);
   assert.equal(result.runners.covered, 1);
   assert.equal(result.runners.entries[1]?.reason, "Source dates conflict.");
-  const baseline = JSON.parse(await readFile("metrics/coverage/actions-archived.json", "utf8"));
+  const [baseline, selection, announcements, registry] = await Promise.all(
+    [
+      "metrics/coverage/actions-archived.json",
+      "tools/importers/selection/actions-top.json",
+      "tools/importers/selection/runner-announcements.json",
+      "registry/github-actions.json",
+    ].map(async (path) => JSON.parse(await readFile(path, "utf8"))),
+  );
   assert.equal(baseline.actions.archived, 48);
-  assert.equal(baseline.runners.announced, 17);
+  assert.equal(baseline.runners.announced, 18);
+  assert.deepEqual(archivedActionCoverage(selection, announcements.rows, registry.rules), baseline);
 });

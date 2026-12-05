@@ -10,6 +10,7 @@ export interface CutoffMethod {
   promptSha256: string;
   temperature: number;
   maxOutputTokens: number;
+  monthlySpendCapUsd?: number | null;
   scorerVersion: string;
   scorerSha256: string;
   controlSha256: string;

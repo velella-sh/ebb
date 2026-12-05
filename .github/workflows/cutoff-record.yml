@@ -1,85 +1,208 @@
 name: Cutoff report record
 
-# Manual only: a run spends provider credits and must never trigger on push.
 on:
+  schedule:
+    - cron: '17 6 2 * *'
   workflow_dispatch:
     inputs:
-      tag:
-        description: "Release tag for the raw files, for example cutoff-2026-12-04"
-        required: true
+      date:
+        description: Reference date (YYYY-MM-01), or blank for the current UTC month
         type: string
-      publish:
-        description: "Also create a draft GitHub release with the raw files (never overwrites an existing one)"
-        required: true
+      record:
+        description: Spend the approved budget and publish signed raw data
         type: boolean
         default: false
 
 permissions:
   contents: read
 
+concurrency:
+  group: cutoff-monthly
+  cancel-in-progress: false
+
 jobs:
-  record:
+  prepare:
+    if: github.repository == 'velella-sh/ebb' && github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.EBB_CUTOFF_MONTHLY == '1')
     runs-on: ubuntu-latest
-    timeout-minutes: 30
-    env:
-      TAG: ${{ inputs.tag }}
+    timeout-minutes: 10
+    outputs:
+      date: ${{ steps.questions.outputs.date }}
     steps:
-      - name: Check the tag name
-        run: |
-          [[ "$TAG" =~ ^cutoff-[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { echo "Tag must look like cutoff-YYYY-MM-DD." >&2; exit 1; }
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: "24"
+          node-version: '24'
       - run: npm ci
       - run: npm run build --silent
-      - name: Run the scorer tests
+      - name: Run scorer and recording replay tests
         run: node --test 'dist/tests/cutoff/*.test.js'
-      - name: Record OpenAI replies
+      - name: Derive monthly questions from a signed release
+        id: questions
         env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          REQUESTED_DATE: ${{ inputs.date }}
         run: |
-          mkdir -p recordings
-          node dist/evals/cutoff/record.js --out recordings/cutoff-raw-openai-gpt-4.1-mini-2025-04-14.json
-          cp evals/cutoff/questions.json recordings/cutoff-questions.json
-      - name: Score and generate the report, card and audit sample
-        run: |
-          node dist/tools/cutoff-report.js --recorded recordings/cutoff-raw-*.json \
-            --questions recordings/cutoff-questions.json \
-            --raw-url "https://github.com/${GITHUB_REPOSITORY}/releases/tag/${TAG}" \
-            --out cutoff-output
-      - name: Write checksums
-        run: (cd recordings && sha256sum cutoff-*.json > SHA256SUMS)
+          as_of=${REQUESTED_DATE:-$(date -u +%Y-%m-01)}
+          [[ "$as_of" =~ ^[0-9]{4}-[0-9]{2}-01$ && ! "$as_of" > "$(date -u +%F)" ]]
+          releases=$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/releases?per_page=100")
+          version=$(jq -er --arg date "$as_of" '
+            flatten | map(select(.draft == false and .published_at != null
+              and .published_at[:10] <= $date and (.tag_name | test("^data-v[0-9]{4}\\.[0-9]{2}\\.[0-9]{2}(\\.[0-9]+)?$"))))
+            | max_by(.tag_name | ltrimstr("data-v") | split(".") | map(tonumber))
+            | .tag_name | ltrimstr("data-v")
+          ' <<< "$releases")
+          if jq -e --arg tag "cutoff-$as_of" 'flatten | any(.tag_name == $tag)' <<< "$releases"; then
+            echo "Raw release for $as_of already exists." >&2
+            exit 1
+          fi
+          data_dir="$RUNNER_TEMP/cutoff-data"
+          bundle="ebb-data-$version.json"
+          gh release download "data-v$version" --repo "$GITHUB_REPOSITORY" --dir "$data_dir" \
+            --pattern "$bundle" --pattern "$bundle.sigstore.json" \
+            --pattern release-log.jsonl --pattern release-log.jsonl.sigstore.json
+          digest=$(sha256sum "$data_dir/$bundle" | cut -d ' ' -f 1)
+          args=()
+          if [[ "$version" == 2026.11.11 ]]; then
+            npm install --prefix "$RUNNER_TEMP/cutoff-historical" --ignore-scripts --no-audit --no-fund @velella/ebb@0.2.0
+            args+=(--historical-verifier "$RUNNER_TEMP/cutoff-historical/node_modules/@velella/ebb")
+          fi
+          node dist/evals/cutoff/month-questions.js --as-of "$as_of" --version "$version" --sha256 "$digest" \
+            --bundle "$data_dir/$bundle" --signature "$data_dir/$bundle.sigstore.json" --out "$RUNNER_TEMP/questions.json" "${args[@]}"
+          node dist/evals/cutoff/record.js --monthly --questions "$RUNNER_TEMP/questions.json" --estimate
+          echo "date=$as_of" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: cutoff-candidate-${{ inputs.tag }}
+          name: cutoff-monthly-questions
+          path: ${{ runner.temp }}/questions.json
+          if-no-files-found: error
+
+  record:
+    needs: prepare
+    if: vars.EBB_CUTOFF_MONTHLY == '1' && (github.event_name == 'schedule' || inputs.record)
+    environment: ${{ github.event_name == 'schedule' && 'cutoff' || 'cutoff-manual' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805925da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: cutoff-monthly-questions
+          path: ${{ runner.temp }}/monthly
+      - run: npm ci
+      - run: npm run build --silent
+      - name: Check approved budget and record all replies
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          node dist/evals/cutoff/record.js --monthly --questions "$RUNNER_TEMP/monthly/questions.json" \
+            --out recordings > "$RUNNER_TEMP/cutoff-input.json"
+      - name: Score and render the complete month
+        env:
+          DATE: ${{ needs.prepare.outputs.date }}
+        run: |
+          node dist/tools/cutoff-report.js --monthly-input "$RUNNER_TEMP/cutoff-input.json" \
+            --raw-url "https://github.com/${GITHUB_REPOSITORY}/releases/tag/cutoff-${DATE}" --out cutoff-output
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+      - name: Sign and verify all raw assets and their checksum manifest
+        env:
+          WORKFLOW_REF: ${{ github.workflow_ref }}
+        run: bash evals/cutoff/sign-assets.sh sign recordings "https://github.com/${WORKFLOW_REF}"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: cutoff-monthly-output
           path: |
             recordings/
             cutoff-output/
           if-no-files-found: error
 
   publish:
-    if: ${{ inputs.publish }}
-    needs: record
+    needs: [prepare, record]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       contents: write
+      pull-requests: write
     env:
-      TAG: ${{ inputs.tag }}
+      DATE: ${{ needs.prepare.outputs.date }}
       GH_TOKEN: ${{ github.token }}
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805925da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: cutoff-candidate-${{ inputs.tag }}
-      - name: Create a draft release with the raw files
+          name: cutoff-monthly-output
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+      - name: Verify the artifact and create the raw release
+        env:
+          WORKFLOW_REF: ${{ github.workflow_ref }}
         run: |
-          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            echo "Release $TAG already exists; refusing to overwrite its files." >&2
-            exit 1
+          bash evals/cutoff/sign-assets.sh verify recordings "https://github.com/${WORKFLOW_REF}"
+          tag="cutoff-$DATE"
+          if ! gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest=false \
+              --title "Cutoff report raw data $DATE" \
+              --notes "Signed raw replies, question sets and method for $DATE. Workflow: https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID." \
+              recordings/cutoff-*.json recordings/cutoff-*.json.sigstore.json recordings/SHA256SUMS*
+          else
+            remote="$RUNNER_TEMP/cutoff-existing"
+            gh release download "$tag" --repo "$GITHUB_REPOSITORY" --dir "$remote"
+            bash evals/cutoff/sign-assets.sh verify "$remote" "https://github.com/${WORKFLOW_REF}"
+            cmp recordings/SHA256SUMS "$remote/SHA256SUMS"
           fi
-          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --draft --title "Cutoff report raw data $TAG" \
-            --notes "Raw provider replies, the exact question set and SHA256SUMS for the dated cutoff report." \
-            recordings/cutoff-*.json recordings/SHA256SUMS
+      - name: Open a draft report pull request
+        run: |
+          month=${DATE%-01}
+          branch="automation/cutoff-$month"
+          if gh pr view "$branch" --repo "$GITHUB_REPOSITORY" --json number >/dev/null 2>&1; then
+            exit 0
+          fi
+          mkdir -p docs/cutoff-report docs/assets/cutoff
+          cp cutoff-output/history.json evals/cutoff/history.json
+          cp cutoff-output/cutoff-report.md docs/cutoff-report.md
+          cp "cutoff-output/$month.md" "docs/cutoff-report/$month.md"
+          cp "cutoff-output/$month.svg" "docs/assets/cutoff/$month.svg"
+          gh auth setup-git
+          git switch -c "$branch"
+          git add evals/cutoff/history.json docs/cutoff-report.md "docs/cutoff-report/$month.md" "docs/assets/cutoff/$month.svg"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m "Publish the $month cutoff report"
+          git push origin "$branch"
+          gh pr create --draft --head "$branch" --base main --title "Publish the $month cutoff report" \
+            --body "Signed raw data: https://github.com/${GITHUB_REPOSITORY}/releases/tag/cutoff-$DATE"
+
+  alert:
+    needs: [prepare, record, publish]
+    if: failure() && vars.EBB_CUTOFF_MONTHLY == '1' && (github.event_name == 'schedule' || inputs.record)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PREPARE: ${{ needs.prepare.result }}
+      RECORD: ${{ needs.record.result }}
+      PUBLISH: ${{ needs.publish.result }}
+    steps:
+      - name: Open or update the cutoff failure alert
+        run: |
+          title="Monthly cutoff report needs attention"
+          issue=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title \"$title\"" \
+            --json number,title --jq '.[] | select(.title == "Monthly cutoff report needs attention") | .number' | head -n 1)
+          body="Prepare: $PREPARE. Record: $RECORD. Publish: $PUBLISH. Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          if [[ -n "$issue" ]]; then
+            gh issue edit "$issue" --repo "$GITHUB_REPOSITORY" --body "$body"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body "$body"
+          fi

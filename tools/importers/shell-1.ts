@@ -56,8 +56,7 @@ function addDays(day: string, days: number): string {
 
 /**
  * Reads the PowerShell end-of-support tables and drafts one `end-of-life` rule for each PowerShell 7
- * release whose end-of-support date has passed, and one for all of PowerShell 6 (its last release's
- * date). A release with a missing or future date is never drafted. Windows PowerShell follows the
+ * release whose end-of-support date has passed, and one for all of PowerShell 6 with its line dates. A release with a missing or future date is never drafted. Windows PowerShell follows the
  * Windows lifecycle, not this page, so it is never drafted.
  */
 export const powershellLifecycleImporter: Importer = {
@@ -86,7 +85,14 @@ export const powershellLifecycleImporter: Importer = {
     const rules: DraftRule[] = [];
     const notes: string[] = [];
     const sixes = releases.filter((release) => release.major === 6);
-    const draft = (id: string, label: string, vers: string, deadline: string, summary: string) =>
+    const draft = (
+      id: string,
+      label: string,
+      vers: string,
+      deadline: string,
+      summary: string,
+      lineDeadlines?: Record<string, string>,
+    ) =>
       rules.push({
         id: `shell.powershell.end-of-life-${id}`,
         ecosystem: "shell",
@@ -98,6 +104,7 @@ export const powershellLifecycleImporter: Importer = {
         severity: "high",
         ...(replacement ? { replacement } : {}),
         deadline,
+        ...(lineDeadlines ? { "x-release-line-deadlines": lineDeadlines } : {}),
         sources: [{ title: "PowerShell support lifecycle", url: POWERSHELL_LIFECYCLE_URL }],
       });
 
@@ -125,6 +132,7 @@ export const powershellLifecycleImporter: Importer = {
         "vers:semver/>=6.0.0|<7.0.0",
         last,
         `Microsoft's PowerShell support lifecycle lists every PowerShell 6 release as retired; the last reached end of support on ${last}.`,
+        Object.fromEntries(sixes.map(({ major, minor, endOfSupport }) => [`${major}.${minor}`, endOfSupport])),
       );
     }
     notes.push("Windows PowerShell follows the Windows support lifecycle and is not drafted.");

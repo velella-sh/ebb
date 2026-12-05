@@ -4,5 +4,21 @@
   "private": true,
   "dependencies": {
     "renovate": "45.15.3"
+  },
+  "overrides": {
+    "@yarnpkg/core": {
+      "tar": "8.0.2"
+    },
+    "cacache": {
+      "glob": "14.0.6"
+    },
+    "gaxios": {
+      "rimraf": {
+        "glob": "14.0.6"
+      }
+    },
+    "node-gyp": {
+      "tar": "8.0.2"
+    }
   }
 }
