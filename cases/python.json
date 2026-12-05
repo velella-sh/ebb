@@ -678,6 +678,36 @@
       "purl": "pkg:pypi/agentops-accelerator",
       "version": "0.3.1",
       "rules": []
+    },
+    {
+      "purl": "pkg:pypi/distribute",
+      "version": "0.7.3",
+      "rules": ["python.package.distribute.deprecated"]
+    },
+    {
+      "purl": "pkg:pypi/setuptools",
+      "version": "78.1.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:pypi/asyncio-requests",
+      "version": "2.7.3",
+      "rules": ["python.package.asyncio-requests.deprecated"]
+    },
+    {
+      "purl": "pkg:pypi/asyncio-gateway",
+      "version": "1.0.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:pypi/django-celery",
+      "version": "3.3.1",
+      "rules": ["python.package.django-celery.deprecated"]
+    },
+    {
+      "purl": "pkg:pypi/django-celery-results",
+      "version": "2.6.0",
+      "rules": []
     }
   ]
 }

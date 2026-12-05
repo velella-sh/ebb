@@ -102,6 +102,36 @@
       "purl": "pkg:composer/laravel/framework",
       "version": "13.0.0",
       "rules": ["php.package.laravel.framework-13.end-of-support"]
+    },
+    {
+      "purl": "pkg:composer/doctrine/cache",
+      "version": "2.2.0",
+      "rules": ["php.package.doctrine.cache.abandoned"]
+    },
+    {
+      "purl": "pkg:composer/psr/cache",
+      "version": "3.0.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/fzaninotto/faker",
+      "version": "1.9.2",
+      "rules": ["php.package.fzaninotto.faker.abandoned"]
+    },
+    {
+      "purl": "pkg:composer/fakerphp/faker",
+      "version": "1.24.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/sensiolabs/security-checker",
+      "version": "6.0.3",
+      "rules": ["php.package.sensiolabs.security-checker.abandoned"]
+    },
+    {
+      "purl": "pkg:composer/symfony/console",
+      "version": "7.0.0",
+      "rules": []
     }
   ]
 }

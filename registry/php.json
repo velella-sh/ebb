@@ -2170,14 +2170,20 @@
           "accessedAt": "2026-10-20",
           "archiveUrl": "https://web.archive.org/web/20261020000000/https://repo.packagist.org/p2/doctrine/cache.json",
           "archivedAt": "2026-10-20"
+        },
+        {
+          "title": "Doctrine Cache deprecation notice",
+          "url": "https://www.doctrine-project.org/projects/doctrine-cache/en/2.2/index",
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-20",
-        "reviewedAt": "2026-10-20",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -2214,7 +2220,12 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Doctrine confirms package deprecation without an effective day. Human review pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://www.doctrine-project.org/projects/doctrine-cache/en/2.2/index",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "php.package.fzaninotto.faker.abandoned",
@@ -2229,7 +2240,7 @@
         {
           "title": "fzaninotto/faker on Packagist",
           "url": "https://packagist.org/packages/fzaninotto/faker",
-          "accessedAt": "2026-10-20",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261020000000/https://packagist.org/packages/fzaninotto/faker",
           "archivedAt": "2026-10-20"
         },
@@ -2239,14 +2250,20 @@
           "accessedAt": "2026-10-20",
           "archiveUrl": "https://web.archive.org/web/20261020000000/https://repo.packagist.org/p2/fzaninotto/faker.json",
           "archivedAt": "2026-10-20"
+        },
+        {
+          "title": "Faker publisher's archive notice",
+          "url": "https://github.com/fzaninotto/Faker#readme",
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-20",
-        "reviewedAt": "2026-10-20",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -2283,7 +2300,12 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "The Packagist abandonment flag and repository archive notice give no effective day for the package's abandoned status. Human review pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://packagist.org/packages/fzaninotto/faker",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "php.package.sensiolabs.security-checker.abandoned",
@@ -2299,7 +2321,7 @@
         {
           "title": "sensiolabs/security-checker on Packagist",
           "url": "https://packagist.org/packages/sensiolabs/security-checker",
-          "accessedAt": "2026-10-20",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261020000000/https://packagist.org/packages/sensiolabs/security-checker",
           "archivedAt": "2026-10-20"
         },
@@ -2309,14 +2331,22 @@
           "accessedAt": "2026-10-20",
           "archiveUrl": "https://web.archive.org/web/20261020000000/https://repo.packagist.org/p2/sensiolabs/security-checker.json",
           "archivedAt": "2026-10-20"
+        },
+        {
+          "title": "SensioLabs Security Checker publisher's retirement notice",
+          "url": "https://github.com/sensiolabs/security-checker/blob/789ae9a586bef6ec8261cad09c771627e57d13c2/README.md",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/sensiolabs/security-checker/789ae9a586bef6ec8261cad09c771627e57d13c2/README.md",
+          "archivedAt": "2021-01-15"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-20",
-        "reviewedAt": "2026-10-20",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -2353,7 +2383,12 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Packagist gives no effective day for package abandonment. The publisher separately gives month precision for the service shutdown. Human review pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://packagist.org/packages/sensiolabs/security-checker",
+        "checkedAt": "2026-12-05"
+      }
     }
   ]
 }

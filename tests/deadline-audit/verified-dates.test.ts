@@ -245,6 +245,8 @@ test("uses publisher-dated package and tool events and per-release Java cutoffs"
     ["pkg:npm/protractor", "npm.package.protractor.deprecated", "2022-08-10"],
     ["pkg:npm/eslint", "npm.package.eslint-9.deprecated", "2026-08-06"],
     ["pkg:pypi/agentops-toolkit", "python.package.agentops-toolkit.eol", "2026-05-29"],
+    ["pkg:pypi/distribute", "python.package.distribute.deprecated", "2013-07-05"],
+    ["pkg:pypi/asyncio-requests", "python.package.asyncio-requests.deprecated", "2026-08-19"],
     [
       "pkg:golang/go.opentelemetry.io/otel/exporters/zipkin",
       "go.module.go.opentelemetry.io.otel.exporters.zipkin.deprecated",
