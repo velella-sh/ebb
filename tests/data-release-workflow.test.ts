@@ -101,6 +101,24 @@ test("the bundle is signed keylessly and verified against the signer identity be
   assert.match(verify, /--certificate-identity-regexp "\$\{IDENTITY_PATTERN\}"/);
 });
 
+test("production publication requires the pinned released reader to install and verify the signed candidate", () => {
+  const artifact = job.steps.findIndex(({ name }) => name === "Keep the files as an artifact");
+  const preflight = job.steps.findIndex(
+    ({ name }) => name === "Check that the published reader can install the signed release",
+  );
+  const tag = job.steps.findIndex(({ name }) => name === "Create the tag for a branch release");
+  const publish = job.steps.findIndex(({ id }) => id === "publish");
+  assert.ok(artifact >= 0 && artifact < preflight && preflight < tag && tag < publish);
+  const step = job.steps[preflight]!;
+  assert.equal(step.if, "steps.version.outputs.publish == 'true'");
+  assert.equal(step.env?.EBB_OFFLINE, "1");
+  assert.match(step.run!, /npm ci --prefix tools\/ci-pins --ignore-scripts/u);
+  assert.match(step.run!, /EBB_DATA_DIR=.*mktemp -d/u);
+  assert.match(step.run!, /ebb=tools\/ci-pins\/node_modules\/\.bin\/ebb/u);
+  assert.match(step.run!, /"\$ebb" update --offline --from "\$BUNDLE" --data-version "\$VERSION"/u);
+  assert.match(step.run!, /"\$ebb" verify "\$EBB_DATA_DIR\/data\/\$VERSION\/bundle\.json"/u);
+});
+
 test("the workflow and the verifier agree on who may sign", () => {
   assert.equal(job.env?.IDENTITY_PATTERN, DATA_SIGNER.identityPattern);
   assert.equal(job.env?.OIDC_ISSUER, DATA_SIGNER.issuer);

@@ -1,0 +1,366 @@
+{
+  "date": "2026-12-05",
+  "snapshot": {
+    "date": "2026-12-01",
+    "url": "https://raw.githubusercontent.com/hugovk/top-pypi-packages/59933253cae12571f75535600e0cbfe39f02562b/top-pypi-packages-30-days.min.json",
+    "sha256": "d502e930718526669932733ad284d921e2bcd6b315148c810382a9d20113c9e0"
+  },
+  "selected": 5000,
+  "checked": 5000,
+  "complete": false,
+  "failed": [
+    {
+      "name": "aaaaaaaaa",
+      "reasons": [
+        "GET https://pypi.org/pypi/aaaaaaaaa/json failed: HTTP 404",
+        "GET https://pypi.org/simple/aaaaaaaaa/ failed: HTTP 404"
+      ]
+    }
+  ],
+  "totals": {
+    "archived": {
+      "flagged": 25,
+      "covered": 4
+    },
+    "deprecated": {
+      "flagged": 0,
+      "covered": 0
+    },
+    "quarantined": {
+      "flagged": 0,
+      "covered": 0
+    },
+    "inactive-classifier": {
+      "flagged": 25,
+      "covered": 1
+    },
+    "summary-notice": {
+      "flagged": 1,
+      "covered": 0
+    }
+  },
+  "missing": [
+    {
+      "name": "rsa",
+      "rank": 183,
+      "kind": "archived",
+      "source": "https://pypi.org/simple/rsa/",
+      "reason": "No rule matches the latest release."
+    },
+    {
+      "name": "bleach",
+      "rank": 377,
+      "kind": "inactive-classifier",
+      "source": "https://pypi.org/pypi/bleach/json",
+      "reason": "No rule matches the latest release."
+    },
+    {
+      "name": "click-plugins",
+      "rank": 438,
+      "kind": "inactive-classifier",
+      "source": "https://pypi.org/pypi/click-plugins/json",
+      "reason": "No rule matches the latest release."
+    },
+    {
+      "name": "langchain-community",
+      "rank": 683,
+      "kind": "archived",
+      "source": "https://pypi.org/simple/langchain-community/",
+      "reason": "No rule matches the latest release."
+    },
+    {
+      "name": "oauth2client",
+      "rank": 717,
+      "kind": "inactive-classifier",
+      "source": "https://pypi.org/pypi/oauth2client/json",
+      "reason": "No rule matches the latest release."
+    },
+    {
+      "name": "adal",
+      "rank": 807,
+      "kind": "archived",
+      "source": "https://pypi.org/simple/adal/",
+      "reason": "No rule matches the latest release."
+    },
+    {
+      "name": "mkdocs-material",
+      "rank": 964,
+      "kind": "inactive-classifier",
+      "source": "https://pypi.org/pypi/mkdocs-material/json",
+      "reason": "No rule matches the latest release."
+    },
+    {
+      "name": "msrestazure",
+      "rank": 1092,
+      "kind": "inactive-classifier",
+      "source": "https://pypi.org/pypi/msrestazure/json",
+      "reason": "No rule matches the latest release."
+    },
+    {
+      "name": "google-generativeai",
+      "rank": 1457,
+      "kind": "inactive-classifier",
+      "source": "https://pypi.org/pypi/google-generativeai/json",
+      "reason": "No rule matches the latest release."
+    },
+    {
+      "name": "avro-python3",
+      "rank": 1647,
+      "kind": "inactive-classifier",
+      "source": "https://pypi.org/pypi/avro-python3/json",
+      "reason": "No rule matches the latest release."
+    },
+    {
+      "name": "pytest-forked",
+      "rank": 1862,
+      "kind": "inactive-classifier",
+      "source": "https://pypi.org/pypi/pytest-forked/json",
+      "reason": "No rule matches the latest release."
+    },
+    {
+      "name": "sqlglotrs",
+      "rank": 2018,
+      "kind": "summary-notice",
+      "source": "https://pypi.org/pypi/sqlglotrs/json",
+      "reason": "No rule matches the latest release."
+    },
+    {
+      "name": "grpc-stubs",
+      "rank": 2101,
+      "kind": "archived",
+      "source": "https://pypi.org/simple/grpc-stubs/",
+      "reason": "No rule matches the latest release."
+    },
+    {
+      "name": "svgwrite",
+      "rank": 2123,
+      "kind": "inactive-classifier",
+      "source": "https://pypi.org/pypi/svgwrite/json",
+      "reason": "No rule matches the latest release."
+    },
+    {
+      "name": "azure-graphrbac",
+      "rank": 2251,
+      "kind": "archived",
+      "source": "https://pypi.org/simple/azure-graphrbac/",
+      "reason": "No rule matches the latest release."
+    },
+    {
+      "name": "azure-mgmt-media",
+      "rank": 2318,
+      "kind": "inactive-classifier",
+      "source": "https://pypi.org/pypi/azure-mgmt-media/json",
+      "reason": "No rule matches the latest release."
+    },
+    {
+      "name": "azure-mgmt-batchai",
+      "rank": 2323,
+      "kind": "inactive-classifier",
+      "source": "https://pypi.org/pypi/azure-mgmt-batchai/json",
+      "reason": "No rule matches the latest release."
+    },
+    {
+      "name": "gotrue",
+      "rank": 2412,
+      "kind": "archived",
+      "source": "https://pypi.org/simple/gotrue/",
+      "reason": "No rule matches the latest release."
+    },
+    {
+      "name": "supafunc",
+      "rank": 2510,
+      "kind": "inactive-classifier",
+      "source": "https://pypi.org/pypi/supafunc/json",
+      "reason": "No rule matches the latest release."
+    },
+    {
+      "name": "hijri-converter",
+      "rank": 2941,
+      "kind": "inactive-classifier",
+      "source": "https://pypi.org/pypi/hijri-converter/json",
+      "reason": "No rule matches the latest release."
+    },
+    {
+      "name": "typed-ast",
+      "rank": 2988,
+      "kind": "archived",
+      "source": "https://pypi.org/simple/typed-ast/",
+      "reason": "No rule matches the latest release."
+    },
+    {
+      "name": "apify-shared",
+      "rank": 3031,
+      "kind": "inactive-classifier",
+      "source": "https://pypi.org/pypi/apify-shared/json",
+      "reason": "No rule matches the latest release."
+    },
+    {
+      "name": "langchain-experimental",
+      "rank": 3054,
+      "kind": "archived",
+      "source": "https://pypi.org/simple/langchain-experimental/",
+      "reason": "No rule matches the latest release."
+    },
+    {
+      "name": "braintrust-langchain",
+      "rank": 3109,
+      "kind": "archived",
+      "source": "https://pypi.org/simple/braintrust-langchain/",
+      "reason": "No rule matches the latest release."
+    },
+    {
+      "name": "pynvml",
+      "rank": 3204,
+      "kind": "inactive-classifier",
+      "source": "https://pypi.org/pypi/pynvml/json",
+      "reason": "No rule matches the latest release."
+    },
+    {
+      "name": "asyncio-mqtt",
+      "rank": 3390,
+      "kind": "archived",
+      "source": "https://pypi.org/simple/asyncio-mqtt/",
+      "reason": "No rule matches the latest release."
+    },
+    {
+      "name": "aioredis",
+      "rank": 3479,
+      "kind": "archived",
+      "source": "https://pypi.org/simple/aioredis/",
+      "reason": "No rule matches the latest release."
+    },
+    {
+      "name": "botbuilder-schema",
+      "rank": 3513,
+      "kind": "archived",
+      "source": "https://pypi.org/simple/botbuilder-schema/",
+      "reason": "No rule matches the latest release."
+    },
+    {
+      "name": "botframework-connector",
+      "rank": 3516,
+      "kind": "archived",
+      "source": "https://pypi.org/simple/botframework-connector/",
+      "reason": "No rule matches the latest release."
+    },
+    {
+      "name": "brotlipy",
+      "rank": 3551,
+      "kind": "archived",
+      "source": "https://pypi.org/simple/brotlipy/",
+      "reason": "No rule matches the latest release."
+    },
+    {
+      "name": "botbuilder-core",
+      "rank": 3615,
+      "kind": "archived",
+      "source": "https://pypi.org/simple/botbuilder-core/",
+      "reason": "No rule matches the latest release."
+    },
+    {
+      "name": "verspec",
+      "rank": 3677,
+      "kind": "archived",
+      "source": "https://pypi.org/simple/verspec/",
+      "reason": "No rule matches the latest release."
+    },
+    {
+      "name": "jsonfield",
+      "rank": 3820,
+      "kind": "inactive-classifier",
+      "source": "https://pypi.org/pypi/jsonfield/json",
+      "reason": "No rule matches the latest release."
+    },
+    {
+      "name": "compact-json",
+      "rank": 4078,
+      "kind": "archived",
+      "source": "https://pypi.org/simple/compact-json/",
+      "reason": "No rule matches the latest release."
+    },
+    {
+      "name": "azure",
+      "rank": 4177,
+      "kind": "inactive-classifier",
+      "source": "https://pypi.org/pypi/azure/json",
+      "reason": "No rule matches the latest release."
+    },
+    {
+      "name": "azure-loganalytics",
+      "rank": 4199,
+      "kind": "archived",
+      "source": "https://pypi.org/simple/azure-loganalytics/",
+      "reason": "No rule matches the latest release."
+    },
+    {
+      "name": "bumpversion",
+      "rank": 4328,
+      "kind": "inactive-classifier",
+      "source": "https://pypi.org/pypi/bumpversion/json",
+      "reason": "No rule matches the latest release."
+    },
+    {
+      "name": "azure-mgmt",
+      "rank": 4365,
+      "kind": "inactive-classifier",
+      "source": "https://pypi.org/pypi/azure-mgmt/json",
+      "reason": "No rule matches the latest release."
+    },
+    {
+      "name": "azure-servicemanagement-legacy",
+      "rank": 4394,
+      "kind": "inactive-classifier",
+      "source": "https://pypi.org/pypi/azure-servicemanagement-legacy/json",
+      "reason": "No rule matches the latest release."
+    },
+    {
+      "name": "azure-mgmt-scheduler",
+      "rank": 4419,
+      "kind": "inactive-classifier",
+      "source": "https://pypi.org/pypi/azure-mgmt-scheduler/json",
+      "reason": "No rule matches the latest release."
+    },
+    {
+      "name": "azure-applicationinsights",
+      "rank": 4420,
+      "kind": "archived",
+      "source": "https://pypi.org/simple/azure-applicationinsights/",
+      "reason": "No rule matches the latest release."
+    },
+    {
+      "name": "plotly-express",
+      "rank": 4547,
+      "kind": "archived",
+      "source": "https://pypi.org/simple/plotly-express/",
+      "reason": "No rule matches the latest release."
+    },
+    {
+      "name": "neptune-fetcher",
+      "rank": 4554,
+      "kind": "inactive-classifier",
+      "source": "https://pypi.org/pypi/neptune-fetcher/json",
+      "reason": "No rule matches the latest release."
+    },
+    {
+      "name": "python-chess",
+      "rank": 4617,
+      "kind": "inactive-classifier",
+      "source": "https://pypi.org/pypi/python-chess/json",
+      "reason": "No rule matches the latest release."
+    },
+    {
+      "name": "opentracing",
+      "rank": 4720,
+      "kind": "archived",
+      "source": "https://pypi.org/simple/opentracing/",
+      "reason": "No rule matches the latest release."
+    },
+    {
+      "name": "daytona-sdk",
+      "rank": 4998,
+      "kind": "inactive-classifier",
+      "source": "https://pypi.org/pypi/daytona-sdk/json",
+      "reason": "No rule matches the latest release."
+    }
+  ]
+}

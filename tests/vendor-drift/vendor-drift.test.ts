@@ -67,6 +67,29 @@ test("locator validation rejects unknown rules and uncited source URLs", () => {
   assert.throws(() => validateLocators({ "https://example.test/other": [selector] }, rules), /does not cite/);
 });
 
+test("split Xcode announcements cover and replay only their assigned release lines", async () => {
+  const apple2025 = "https://developer.apple.com/news/?id=9s0rgdy9";
+  const apple2026 = "https://developer.apple.com/news/upcoming-requirements/?id=04282026a";
+  const rule = byId.get("swift.xcode.app-store-15-through-25")!;
+  const prior = locators[apple2025]![0]!;
+  const newer = locators[apple2026]!.find((entry) => entry.targets.some(({ ruleId }) => ruleId === rule.id))!;
+  const notices = { [apple2025]: [prior], [apple2026]: [newer] };
+  validateLocators(notices, [rule]);
+  assert.deepEqual(datedCoverage(notices, [rule]).watchedRules, [rule.id]);
+  assert.deepEqual(datedCoverage({ [apple2026]: [newer] }, [rule]), {
+    datedRules: 1,
+    watchedRules: [],
+    missingTargets: [`${apple2025} ${rule.id}:15`],
+  });
+  assert.throws(() => validateLocators({ [apple2026]: [prior] }, [rule]), /assigned to another source/);
+  const ruleWithoutSource = { ...rule, "x-release-line-sources": { "15": apple2025 } };
+  assert.throws(() => validateLocators(notices, [ruleWithoutSource]), /must map every dated release line/);
+  for (const [url, entries] of Object.entries(notices)) {
+    const fixture = await readFile(`tests/fixtures/vendor-drift/${sources[url]}`, "utf8");
+    assert.deepEqual(compare(fixture, entries, byId), { drift: [], errors: [] });
+  }
+});
+
 test("each recorded official source produces one date per configured locator line", async () => {
   for (const [url, entries] of Object.entries(locators)) {
     const fixture = await readFile(`tests/fixtures/vendor-drift/${sources[url]}`, "utf8");

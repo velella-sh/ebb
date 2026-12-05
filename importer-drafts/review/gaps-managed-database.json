@@ -1,0 +1,422 @@
+{
+  "importer": "gaps-managed-database",
+  "ecosystem": "database",
+  "observedAt": "2026-12-05",
+  "rules": [
+    {
+      "id": "database.aurora-15-standard",
+      "ecosystem": "database",
+      "purl": "pkg:generic/aws-aurora/postgresql",
+      "event": "scheduled-end-of-life",
+      "deadline": "2028-02-29",
+      "vers": "vers:semver/>=15.2.0|<16.0.0",
+      "title": "Aurora PostgreSQL 15 standard support boundary",
+      "summary": "AWS lists February 29, 2028 as the end of standard support for the Aurora PostgreSQL 15 major line beginning at 15.2. The minor-version calendar publishes earlier cutoffs for some releases.",
+      "severity": "low",
+      "confidence": "likely",
+      "sources": [
+        {
+          "title": "Aurora PostgreSQL release calendar",
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261203204847/https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
+          "archivedAt": "2026-12-03"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "method": "upstream",
+        "checks": [
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "node@22.23.1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "database.aurora-15-extended",
+      "ecosystem": "database",
+      "purl": "pkg:generic/aws-aurora/postgresql",
+      "event": "end-of-extended-support",
+      "deadline": "2031-02-28",
+      "vers": "vers:semver/>=15.10.0|<15.11.0",
+      "title": "Aurora PostgreSQL 15.10 Extended Support end",
+      "summary": "AWS lists 15.10 as eligible for paid Extended Support through February 28, 2031. Eligibility for other Aurora PostgreSQL 15 minor lines was undetermined in the archived calendar.",
+      "severity": "low",
+      "confidence": "likely",
+      "sources": [
+        {
+          "title": "Aurora PostgreSQL release calendar",
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261203204847/https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
+          "archivedAt": "2026-12-03"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "method": "upstream",
+        "checks": [
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "node@22.23.1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "database.azure-postgresql-14-standard",
+      "ecosystem": "database",
+      "purl": "pkg:generic/azure-database-postgresql",
+      "event": "scheduled-end-of-life",
+      "deadline": "2027-01-31",
+      "vers": "vers:semver/>=14.0.0|<15.0.0",
+      "title": "Azure PostgreSQL 14 standard support end",
+      "summary": "Microsoft lists January 31, 2027 as the end of standard support for Azure Database for PostgreSQL Flexible Server 14.",
+      "severity": "low",
+      "confidence": "likely",
+      "sources": [
+        {
+          "title": "Azure Database for PostgreSQL version policy",
+          "url": "https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/concepts-version-policy",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261205032239/https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/concepts-version-policy",
+          "archivedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "method": "upstream",
+        "checks": [
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "node@22.23.1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "database.azure-postgresql-14-extended",
+      "ecosystem": "database",
+      "purl": "pkg:generic/azure-database-postgresql",
+      "vers": "vers:semver/>=14.0.0|<15.0.0",
+      "event": "end-of-extended-support",
+      "deadline": "2029-11-11",
+      "title": "Azure PostgreSQL 14 Extended Support end",
+      "summary": "The live and archived Microsoft Extended Support tables list November 11, 2029 as the end of the Extended Support phase for Flexible Server 14.",
+      "severity": "low",
+      "confidence": "likely",
+      "sources": [
+        {
+          "title": "Azure Database for PostgreSQL Flexible Server Extended Support",
+          "url": "https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/extended-support",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260731141722/https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/extended-support",
+          "archivedAt": "2026-07-31"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "method": "upstream",
+        "checks": [
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "node@22.23.1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "database.cloud-sql-postgresql-14-extended-start",
+      "ecosystem": "database",
+      "purl": "pkg:generic/google-cloud-sql-postgresql",
+      "event": "end-of-active-support",
+      "deadline": "2027-02-01",
+      "vers": "vers:semver/>=14.0.0|<15.0.0",
+      "title": "Cloud SQL PostgreSQL 14 enters Extended Support",
+      "summary": "Google lists February 1, 2027 as the start of Extended Support for Cloud SQL PostgreSQL 14.",
+      "severity": "low",
+      "confidence": "likely",
+      "sources": [
+        {
+          "title": "Cloud SQL database version policies",
+          "url": "https://docs.cloud.google.com/sql/docs/postgres/db-versions",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20251203083258/https://docs.cloud.google.com/sql/docs/postgres/db-versions",
+          "archivedAt": "2025-12-03"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "method": "upstream",
+        "checks": [
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "node@22.23.1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "database.cloud-sql-postgresql-14-deprecation",
+      "ecosystem": "database",
+      "purl": "pkg:generic/google-cloud-sql-postgresql",
+      "event": "deprecated",
+      "deadline": "2030-02-01",
+      "vers": "vers:semver/>=14.0.0|<15.0.0",
+      "title": "Cloud SQL PostgreSQL 14 deprecation",
+      "summary": "Google lists February 1, 2030 in the deprecation column for Cloud SQL PostgreSQL 14.",
+      "severity": "high",
+      "confidence": "likely",
+      "sources": [
+        {
+          "title": "Cloud SQL database version policies",
+          "url": "https://docs.cloud.google.com/sql/docs/postgres/db-versions",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20251203083258/https://docs.cloud.google.com/sql/docs/postgres/db-versions",
+          "archivedAt": "2025-12-03"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "method": "upstream",
+        "checks": [
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "node@22.23.1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "database.mariadb-community-10.6",
+      "ecosystem": "database",
+      "purl": "pkg:generic/mariadb",
+      "event": "end-of-support",
+      "deadline": "2026-07-06",
+      "vers": "vers:semver/>=10.6.0|<10.7.0-0",
+      "title": "MariaDB 10.6 Community maintenance ended",
+      "summary": "The MariaDB Foundation lists July 6, 2026 as the Community maintenance end for MariaDB Server 10.6. Distributions can have separate support policies.",
+      "severity": "high",
+      "confidence": "likely",
+      "sources": [
+        {
+          "title": "MariaDB Foundation Community maintenance policy",
+          "url": "https://mariadb.org/about/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261120001940/https://mariadb.org/about/",
+          "archivedAt": "2026-11-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "method": "upstream",
+        "checks": [
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "node@22.23.1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "database.mariadb-community-10.11",
+      "ecosystem": "database",
+      "purl": "pkg:generic/mariadb",
+      "event": "scheduled-end-of-life",
+      "deadline": "2028-02-16",
+      "vers": "vers:semver/>=10.11.0|<10.12.0-0",
+      "title": "MariaDB 10.11 Community maintenance end",
+      "summary": "The MariaDB Foundation lists February 16, 2028 as the Community maintenance end for MariaDB Server 10.11. Enterprise and distribution package policies are separate.",
+      "severity": "low",
+      "confidence": "likely",
+      "sources": [
+        {
+          "title": "MariaDB Foundation Community maintenance policy",
+          "url": "https://mariadb.org/about/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261120001940/https://mariadb.org/about/",
+          "archivedAt": "2026-11-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "method": "upstream",
+        "checks": [
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "node@22.23.1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "database.mariadb-community-11.4",
+      "ecosystem": "database",
+      "purl": "pkg:generic/mariadb",
+      "event": "scheduled-end-of-life",
+      "deadline": "2029-05-29",
+      "vers": "vers:semver/>=11.4.0|<11.5.0-0",
+      "title": "MariaDB 11.4 Community maintenance end",
+      "summary": "The MariaDB Foundation lists May 29, 2029 as the Community maintenance end for MariaDB Server 11.4. Enterprise and distribution package policies are separate.",
+      "severity": "low",
+      "confidence": "likely",
+      "sources": [
+        {
+          "title": "MariaDB Foundation Community maintenance policy",
+          "url": "https://mariadb.org/about/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261120001940/https://mariadb.org/about/",
+          "archivedAt": "2026-11-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "method": "upstream",
+        "checks": [
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "node@22.23.1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "database.mariadb-community-11.8",
+      "ecosystem": "database",
+      "purl": "pkg:generic/mariadb",
+      "event": "scheduled-end-of-life",
+      "deadline": "2028-06-04",
+      "vers": "vers:semver/>=11.8.0|<11.9.0-0",
+      "title": "MariaDB 11.8 Community binary maintenance end",
+      "summary": "The MariaDB Foundation lists June 4, 2028 for Community maintenance of MariaDB Server 11.8. The policy provides two additional years of critical and security fixes through source releases.",
+      "severity": "low",
+      "confidence": "likely",
+      "sources": [
+        {
+          "title": "MariaDB Foundation Community maintenance policy",
+          "url": "https://mariadb.org/about/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261120001940/https://mariadb.org/about/",
+          "archivedAt": "2026-11-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "method": "upstream",
+        "checks": [
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "node@22.23.1"
+          }
+        ]
+      }
+    }
+  ],
+  "notes": [
+    "MariaDB 12.3 is held: the maintenance table lists June 12, 2029 and the Foundation article lists May 29, 2029 for Community binaries.",
+    "MySQL 8.4 is outside the frozen twenty. Its Community cutoff remains unverified.",
+    "The archived Azure Extended Support table confirms the end of that phase. Its historical standard and transition dates differ from the current vendor tables."
+  ]
+}

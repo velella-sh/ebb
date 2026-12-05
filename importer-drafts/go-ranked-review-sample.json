@@ -1,0 +1,204 @@
+{
+  "importer": "go-2",
+  "ecosystem": "go",
+  "observedAt": "2026-12-05",
+  "rules": [
+    {
+      "id": "go.module.github.com.charmbracelet.bubbletea.deprecated",
+      "ecosystem": "go",
+      "purl": "pkg:golang/github.com/charmbracelet/bubbletea",
+      "vers": "vers:golang/*",
+      "event": "deprecated",
+      "title": "github.com/charmbracelet/bubbletea is deprecated",
+      "summary": "The latest github.com/charmbracelet/bubbletea module declares: \"use charm.land/bubbletea/v2 instead.\"",
+      "severity": "medium",
+      "replacement": "charm.land/bubbletea/v2",
+      "sources": [
+        {
+          "title": "github.com/charmbracelet/bubbletea v1.3.11 go.mod",
+          "url": "https://proxy.golang.org/github.com/charmbracelet/bubbletea/@v/v1.3.11.mod",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/charmbracelet/bubbletea/7752d97582d00ed7b7cad7b928428c125f743528/go.mod",
+          "archivedAt": "2026-11-30"
+        },
+        {
+          "title": "github.com/charmbracelet/bubbletea package page",
+          "url": "https://pkg.go.dev/github.com/charmbracelet/bubbletea",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260811230305/https://pkg.go.dev/github.com/charmbracelet/bubbletea",
+          "archivedAt": "2026-08-11"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "imported",
+        "importer": "go-2"
+      },
+      "replacements": [
+        {
+          "purl": "pkg:golang/charm.land/bubbletea/v2",
+          "name": "charm.land/bubbletea/v2",
+          "kind": "alternative"
+        }
+      ],
+      "confidence": "likely"
+    },
+    {
+      "id": "go.module.github.com.fsnotify.fsnotify.retracted",
+      "ecosystem": "go",
+      "purl": "pkg:golang/github.com/fsnotify/fsnotify",
+      "vers": "vers:golang/v1.5.0|v1.5.3",
+      "event": "deprecated",
+      "title": "github.com/fsnotify/fsnotify versions retracted by its author",
+      "summary": "v1.5.3: Published an incorrect branch accidentally https://github.com/fsnotify/fsnotify/issues/445. v1.5.0: Contains symlink regression https://github.com/fsnotify/fsnotify/pull/394.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "github.com/fsnotify/fsnotify v1.10.1 go.mod",
+          "url": "https://proxy.golang.org/github.com/fsnotify/fsnotify/@v/v1.10.1.mod",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/fsnotify/fsnotify/76b01a6e8f502187fecedea8b025e79e5a86085c/go.mod",
+          "archivedAt": "2026-05-04"
+        },
+        {
+          "title": "github.com/fsnotify/fsnotify package page",
+          "url": "https://pkg.go.dev/github.com/fsnotify/fsnotify",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261109014025/https://pkg.go.dev/github.com/fsnotify/fsnotify",
+          "archivedAt": "2026-11-09"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "imported",
+        "importer": "go-2"
+      },
+      "confidence": "likely"
+    },
+    {
+      "id": "go.module.github.com.ibm.sarama.retracted",
+      "ecosystem": "go",
+      "purl": "pkg:golang/github.com/ibm/sarama",
+      "vers": "vers:golang/>=v1.24.1|<=v1.25.0|>=v1.26.0|<=v1.26.1|>=v1.31.0|<=v1.31.1|v1.32.0",
+      "event": "deprecated",
+      "title": "github.com/IBM/sarama versions retracted by its author",
+      "summary": "v1.32.0: producer hangs on retry https://github.com/IBM/sarama/issues/2150. v1.31.0 through v1.31.1: producer deadlock https://github.com/IBM/sarama/issues/2129. v1.26.0 through v1.26.1: consumer fetch session allocation https://github.com/IBM/sarama/pull/1644. v1.24.1 through v1.25.0: consumer group metadata reqs https://github.com/IBM/sarama/issues/1544.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "github.com/IBM/sarama v1.62.0 go.mod",
+          "url": "https://proxy.golang.org/github.com/!i!b!m/sarama/@v/v1.62.0.mod",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/IBM/sarama/3c1a067f90bbe4a33f891bb129f00aeb3ce099ca/go.mod",
+          "archivedAt": "2026-11-20"
+        },
+        {
+          "title": "github.com/IBM/sarama package page",
+          "url": "https://pkg.go.dev/github.com/IBM/sarama",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260814085118/https://pkg.go.dev/github.com/IBM/sarama",
+          "archivedAt": "2026-08-14"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "imported",
+        "importer": "go-2"
+      },
+      "confidence": "likely"
+    },
+    {
+      "id": "go.module.github.com.klauspost.compress.retracted",
+      "ecosystem": "go",
+      "purl": "pkg:golang/github.com/klauspost/compress",
+      "vers": "vers:golang/v1.14.1|v1.14.2|v1.14.3|v1.18.1",
+      "event": "deprecated",
+      "title": "github.com/klauspost/compress versions retracted by its author",
+      "summary": "v1.18.1: https://github.com/klauspost/compress/issues/1114. v1.14.3: https://github.com/klauspost/compress/pull/503. v1.14.2: no rationale in go.mod. v1.14.1: no rationale in go.mod.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "github.com/klauspost/compress v1.20.5 go.mod",
+          "url": "https://proxy.golang.org/github.com/klauspost/compress/@v/v1.20.5.mod",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/klauspost/compress/25ef2419b213082aab10f81dc5a41d4f152c2532/go.mod",
+          "archivedAt": "2026-11-19"
+        },
+        {
+          "title": "github.com/klauspost/compress package page",
+          "url": "https://pkg.go.dev/github.com/klauspost/compress",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260614013750/https://pkg.go.dev/github.com/klauspost/compress",
+          "archivedAt": "2026-06-14"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "imported",
+        "importer": "go-2"
+      },
+      "confidence": "likely"
+    },
+    {
+      "id": "go.module.github.com.mattn.go.sqlite3.retracted",
+      "ecosystem": "go",
+      "purl": "pkg:golang/github.com/mattn/go-sqlite3",
+      "vers": "vers:golang/>=v2.0.0%2Bincompatible|<=v2.0.7%2Bincompatible",
+      "event": "deprecated",
+      "title": "github.com/mattn/go-sqlite3 versions retracted by its author",
+      "summary": "v2.0.0+incompatible through v2.0.7+incompatible: Accidental; no major changes or features..",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "github.com/mattn/go-sqlite3 v1.14.53 go.mod",
+          "url": "https://proxy.golang.org/github.com/mattn/go-sqlite3/@v/v1.14.53.mod",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/mattn/go-sqlite3/93c7e0a2ec6762a38ab371755d49a2b3f4a12e67/go.mod",
+          "archivedAt": "2026-11-05"
+        },
+        {
+          "title": "github.com/mattn/go-sqlite3 package page",
+          "url": "https://pkg.go.dev/github.com/mattn/go-sqlite3",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260609160719/https://pkg.go.dev/github.com/mattn/go-sqlite3",
+          "archivedAt": "2026-06-09"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "imported",
+        "importer": "go-2"
+      },
+      "confidence": "likely"
+    }
+  ],
+  "notes": [
+    "The primary go.mod files were replayed on the official Go proxy and compared byte for byte with the upstream GitHub commit snapshots. The pkg.go.dev captures preserve package identity and documentation context.",
+    "Maintainer approval and behavior cases are pending."
+  ]
+}

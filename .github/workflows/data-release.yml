@@ -335,6 +335,20 @@ jobs:
           path: out/
           retention-days: 30
 
+      - name: Check that the published reader can install the signed release
+        if: steps.version.outputs.publish == 'true'
+        env:
+          EBB_OFFLINE: '1'
+        run: |
+          set -euo pipefail
+          npm ci --prefix tools/ci-pins --ignore-scripts --no-audit --no-fund
+          EBB_DATA_DIR="$(mktemp -d "$RUNNER_TEMP/ebb-release-preflight.XXXXXX")"
+          export EBB_DATA_DIR
+          ebb=tools/ci-pins/node_modules/.bin/ebb
+          "$ebb" --version
+          "$ebb" update --offline --from "$BUNDLE" --data-version "$VERSION"
+          "$ebb" verify "$EBB_DATA_DIR/data/$VERSION/bundle.json"
+
       - name: Prepare the GitHub release and pull request notes
         if: steps.version.outputs.publish == 'true'
         env:
