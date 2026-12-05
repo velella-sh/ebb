@@ -555,9 +555,36 @@
           "roles": [
             "consumer"
           ]
+        },
+        {
+          "text": "A verified reader discovering a stable Ebb release MUST choose the highest numeric published `data-vYYYY.MM.DD[.N]` tag with both `ebb-data-<version>.json` and its detached `.sigstore.json` asset.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "consumer"
+          ]
+        },
+        {
+          "text": "The reader MUST confirm that the verified manifest version matches the chosen tag.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "consumer"
+          ]
         }
       ],
-      "vectors": [],
+      "vectors": [
+        {
+          "file": "conformance/vectors/distribution.json",
+          "id": "bundle-unsupported-format"
+        },
+        {
+          "file": "conformance/vectors/distribution.json",
+          "id": "bundle-newer-reader-required"
+        }
+      ],
       "tests": []
     },
     {
@@ -575,9 +602,51 @@
           "roles": [
             "consumer"
           ]
+        },
+        {
+          "text": "Before installation, a verified reader MUST check the supported format and minimum implementation version.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "consumer"
+          ]
         }
       ],
-      "vectors": [],
+      "vectors": [
+        {
+          "file": "conformance/vectors/distribution.json",
+          "id": "bundle-valid"
+        },
+        {
+          "file": "conformance/vectors/distribution.json",
+          "id": "bundle-missing-file"
+        },
+        {
+          "file": "conformance/vectors/distribution.json",
+          "id": "bundle-extra-file"
+        },
+        {
+          "file": "conformance/vectors/distribution.json",
+          "id": "bundle-wrong-size"
+        },
+        {
+          "file": "conformance/vectors/distribution.json",
+          "id": "bundle-wrong-file-digest"
+        },
+        {
+          "file": "conformance/vectors/distribution.json",
+          "id": "bundle-wrong-content-digest"
+        },
+        {
+          "file": "conformance/vectors/distribution.json",
+          "id": "bundle-reordered-keys"
+        },
+        {
+          "file": "conformance/vectors/distribution.json",
+          "id": "bundle-unicode-utf16-key-order"
+        }
+      ],
       "tests": []
     },
     {
@@ -613,10 +682,123 @@
           "roles": [
             "consumer"
           ]
+        },
+        {
+          "text": "A verified reader MUST use a trusted Sigstore root.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "consumer"
+          ]
+        },
+        {
+          "text": "A reader consuming the optional release log in verified mode MUST authenticate the log's bytes under the same signer policy and check that it extends any previously verified copy.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "consumer"
+          ]
+        },
+        {
+          "text": "A verified reader MUST stage verified bytes and atomically replace the active cache only after the checks pass.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "consumer"
+          ]
+        },
+        {
+          "text": "The reader MUST preserve the active bundle on failure, including when a download is partial.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "consumer"
+          ]
+        },
+        {
+          "text": "An offline reader MUST use the last verified bundle and report its age from `createdAt`.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "consumer"
+          ]
+        },
+        {
+          "text": "A verified reader MUST refuse a rollback and keep the existing cache for the same verified release version and content digest.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "consumer"
+          ]
         }
       ],
-      "vectors": [],
-      "tests": []
+      "vectors": [
+        {
+          "file": "conformance/vectors/distribution.json",
+          "id": "signature-release-log"
+        },
+        {
+          "file": "conformance/vectors/distribution.json",
+          "id": "signature-tampered-log"
+        },
+        {
+          "file": "conformance/vectors/distribution.json",
+          "id": "signature-wrong-workflow"
+        },
+        {
+          "file": "conformance/vectors/distribution.json",
+          "id": "signature-wrong-issuer"
+        },
+        {
+          "file": "conformance/vectors/distribution.json",
+          "id": "signature-missing-bundle"
+        },
+        {
+          "file": "conformance/vectors/distribution.json",
+          "id": "update-newer"
+        },
+        {
+          "file": "conformance/vectors/distribution.json",
+          "id": "update-older-sequence"
+        },
+        {
+          "file": "conformance/vectors/distribution.json",
+          "id": "update-older-created-at"
+        },
+        {
+          "file": "conformance/vectors/distribution.json",
+          "id": "update-older-legacy-version"
+        },
+        {
+          "file": "conformance/vectors/distribution.json",
+          "id": "update-same-release"
+        },
+        {
+          "file": "conformance/vectors/distribution.json",
+          "id": "update-unsupported-format"
+        },
+        {
+          "file": "conformance/vectors/distribution.json",
+          "id": "update-interrupted-download"
+        },
+        {
+          "file": "conformance/vectors/distribution.json",
+          "id": "update-offline"
+        },
+        {
+          "file": "conformance/vectors/distribution.json",
+          "id": "update-offline-no-cache"
+        }
+      ],
+      "tests": [
+        "tests/conformance/distribution.test.ts"
+      ]
     },
     {
       "id": "ELF-EVENT-01",
@@ -2127,7 +2309,7 @@
   ],
   "totals": {
     "ids": 49,
-    "keywords": 83,
-    "idsWithoutVectors": 8
+    "keywords": 92,
+    "idsWithoutVectors": 5
   }
 }

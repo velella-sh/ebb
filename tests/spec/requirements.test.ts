@@ -5,9 +5,15 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { requirementMap, uncoveredRequirements } from "../../tools/spec/requirements.js";
 
+function assertCompleteCoverage(map: ReturnType<typeof requirementMap>): void {
+  assert.deepEqual(uncoveredRequirements(map), [], "Add a conformance vector or a named process check with a reason");
+}
+
 test("the committed requirement map matches the specification, vectors and tests", () => {
   const committed = JSON.parse(readFileSync("conformance/requirements.json", "utf8"));
-  assert.deepEqual(requirementMap(), committed, "Run node dist/tools/spec/requirements.js and commit the updated map");
+  const generated = requirementMap();
+  assert.deepEqual(generated, committed, "Run node dist/tools/spec/requirements.js and commit the updated map");
+  assertCompleteCoverage(generated);
 });
 
 test("an uncovered MUST fails coverage and code examples do not create requirements", (context) => {
@@ -21,7 +27,7 @@ test("an uncovered MUST fails coverage and code examples do not create requireme
 
   const map = requirementMap(root);
   assert.deepEqual(map.totals, { ids: 1, keywords: 2, idsWithoutVectors: 1 });
-  assert.deepEqual(uncoveredRequirements(map), ["example.md: ELF-EXAMPLE-01"]);
+  assert.throws(() => assertCompleteCoverage(map), /example\.md: ELF-EXAMPLE-01/u);
   assert.deepEqual(map.requirements[0]?.roles, ["consumer"]);
 });
 

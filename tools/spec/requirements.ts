@@ -211,7 +211,7 @@ export function uncoveredRequirements({ requirements }: ReturnType<typeof requir
       ({ id, roles, vectors, process }) =>
         id === "unlabelled" ||
         (roles.some((role) => role !== "process") && vectors.length === 0) ||
-        (roles.includes("process") && !process),
+        (roles.includes("process") && (!process?.check.trim() || !process.reason.trim())),
     )
     .map(({ chapter, id }) => `${chapter}: ${id}`);
 }
