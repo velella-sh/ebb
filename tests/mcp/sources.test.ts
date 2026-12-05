@@ -37,7 +37,7 @@ describe("MCP sources_of tool", () => {
 
     assert.equal(parsed.ruleId, "npm.package.request.deprecated");
     assert.equal(parsed.ecosystem, "npm");
-    assert.equal(parsed.reviewer, "arminazimi");
+    assert.equal(parsed.reviewer, "claude-agent");
     assert.ok(Array.isArray(parsed.sources));
     assert.ok(parsed.sources.length > 0);
     assert.ok(parsed.sources[0].url);

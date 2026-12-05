@@ -35,13 +35,19 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "tool": "review-trail@0.2.1"
           },
           {
             "check": "rule-cases",
             "result": "pass",
             "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -51,7 +57,7 @@
         ],
         "ruleId": "npm.package.request.deprecated"
       },
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
       "noSuccessor": {
         "reason": "vendor-names-none",
@@ -61,6 +67,10 @@
         "reason": "vendor-gives-no-date",
         "source": "https://osv.dev/vulnerability/GHSA-p8p7-x288-28g6",
         "checkedAt": "2026-12-06"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OSV republishes the GitHub Advisory Database record GHSA-p8p7-x288-28g6, whose publisher is GitHub; the OSV page adds no separate statement of the advisory."
       }
     },
     {

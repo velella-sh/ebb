@@ -9,6 +9,7 @@ import { defaultRuleFiles } from "../src/rule-lint.js";
 // An independent source is a distinct official document that states the rule's claim.
 // Query strings, fragments and trailing slashes don't identify separate documents.
 // The npm package page and its registry response expose the same deprecation flag.
+// Packagist's package page and its Composer metadata likewise expose the same abandoned flag.
 // PyPI's project page and Simple endpoint likewise expose the same project status.
 // GitHub's blob and raw views of the same ref/path are one document. For other cases,
 // reviewers must check the actual claim: a guide that only quotes or links its source
@@ -51,6 +52,13 @@ function documentKey(url: URL): string {
         return `${url.origin}${path}`;
       }
     }
+  }
+  if (host === "packagist.org" || host === "repo.packagist.org") {
+    const name =
+      host === "packagist.org"
+        ? /^\/packages\/([^/]+\/[^/]+)$/u.exec(path)?.[1]
+        : /^\/p2?\/([^/]+\/[^/]+?)(?:~dev)?\.json$/u.exec(path)?.[1];
+    if (name) return `packagist:${name.toLowerCase()}`;
   }
   if (host === "pypi.org") {
     const project = /^\/(?:project|simple)\/([^/]+)/u.exec(path)?.[1];

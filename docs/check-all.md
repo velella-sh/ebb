@@ -117,13 +117,18 @@ Every valid entry in `results` has the schema documented in [Result model](resul
         {
           "title": "Node Sass is end-of-life",
           "url": "https://sass-lang.com/blog/node-sass-is-end-of-life/",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://sass-lang.com/blog/node-sass-is-end-of-life/",
           "archivedAt": "2026-10-16"
+        },
+        {
+          "title": "node-sass npm registry deprecation message",
+          "url": "https://registry.npmjs.org/node-sass/latest",
+          "accessedAt": "2026-12-06"
         }
       ],
-      "reviewedAt": "2026-10-14",
-      "confidence": "likely",
+      "reviewedAt": "2026-12-06",
+      "confidence": "confirmed",
       "replacements": [
         {
           "purl": "pkg:npm/sass",

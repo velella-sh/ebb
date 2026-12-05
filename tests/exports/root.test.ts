@@ -97,7 +97,7 @@ test("root exports evaluate components and expose the public types", () => {
   const sources = root.sourcesOf("npm.package.request.deprecated");
   assert.equal(sources.ruleId, "npm.package.request.deprecated");
   assert.ok(sources.sources.length > 0);
-  assert.equal(sources.reviewer, "arminazimi");
+  assert.equal(sources.reviewer, "claude-agent");
 
   assert.equal(typeof root.toICal, "function");
   assert.match(root.toICal({ rules: [], asOf: "2026-01-01", stamp: "2026-01-01" }), /BEGIN:VCALENDAR\r\n/);
