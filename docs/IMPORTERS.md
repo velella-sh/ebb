@@ -125,8 +125,14 @@ The weekly Action retirement drafts and monthly selection refresh require the re
 The [NuGet search API](https://learn.microsoft.com/en-us/nuget/api/search-query-service-resource#search-for-packages)
 documents a maximum `skip` of 3,000 and `take` of 1,000. The five requested pages yielded 4,000 distinct IDs on
 2026-12-05, with an empty fifth page. The monthly workflow preserves the previous selection when a complete
-snapshot cannot be built. The checked-in report shows search flags for the latest version and registration
-evidence for the recorded sample. Full-selection coverage requires complete registration observations.
+snapshot cannot be built. The [coverage report](https://github.com/velella-sh/ebb/blob/main/metrics/coverage/nuget-deprecated.json)
+counts search flags for the latest version and checks the corresponding registration histories against reviewed rules.
+Packages whose latest release is unflagged may still have affected older versions. The report leaves full coverage
+unknown until all 5,000 package histories can be inspected.
+
+After building, run `node dist/tools/importers/nuget-audit.js metrics/coverage/nuget-deprecated-observations.json`
+to refresh the flagged sample from the registration API. Run `node dist/tools/coverage/nuget-deprecated.js` to
+rebuild the report offline from that sample and the reviewed registry. Drafts await source archive and maintainer review.
 
 ## Terraform provider schemas
 
