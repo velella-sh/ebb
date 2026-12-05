@@ -493,6 +493,41 @@
       "purl": "pkg:pypi/urllib3",
       "version": "2.0.7",
       "rules": []
+    },
+    {
+      "purl": "pkg:pypi/sklearn",
+      "version": "0.0.post1",
+      "rules": ["python.package.sklearn.deprecated"]
+    },
+    {
+      "purl": "pkg:pypi/pyinj",
+      "version": "1.3.0",
+      "rules": ["python.package.pyinj.archived"]
+    },
+    {
+      "purl": "pkg:pypi/vsdeband",
+      "version": "1.3.2",
+      "rules": ["python.package.vsdeband.deprecated"]
+    },
+    {
+      "purl": "pkg:pypi/multimodal-timesfm",
+      "version": "0.6.1",
+      "rules": ["python.package.multimodal-timesfm.deprecated"]
+    },
+    {
+      "purl": "pkg:pypi/poetry-version-plugin",
+      "version": "0.2.1",
+      "rules": ["python.package.poetry-version-plugin.deprecated"]
+    },
+    {
+      "purl": "pkg:pypi/opennms-api-wrapper",
+      "version": "0.6.0",
+      "rules": ["python.package.opennms-api-wrapper.deprecated"]
+    },
+    {
+      "purl": "pkg:pypi/vsscale",
+      "version": "2.3.2",
+      "rules": ["python.package.vsscale.deprecated"]
     }
   ]
 }

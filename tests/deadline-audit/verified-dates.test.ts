@@ -208,6 +208,14 @@ test("preserves release dates for Go and .NET and undated npm stub notices", () 
 
 test("returns exact product support dates and archived undated npm notices", () => {
   const dated = [
+    ["pkg:pypi/sklearn", "python.package.sklearn.deprecated", "2022-11-07"],
+    ["pkg:pypi/poetry-version-plugin", "python.package.poetry-version-plugin.deprecated", "2024-09-08"],
+    ["pkg:pypi/vsdeband", "python.package.vsdeband.deprecated", "2025-02-13"],
+    ["pkg:pypi/vsscale", "python.package.vsscale.deprecated", "2025-02-13"],
+    ["pkg:pypi/multimodal-timesfm", "python.package.multimodal-timesfm.deprecated", "2026-03-18"],
+    ["pkg:pypi/opennms-api-wrapper", "python.package.opennms-api-wrapper.deprecated", "2026-08-19"],
+    ["pkg:pypi/pyinj", "python.package.pyinj.archived", "2025-09-15"],
+
     ["pkg:npm/%40angular/core", "npm.package.angular.core.v18-and-older.end-of-support", "2025-11-21"],
     ["pkg:npm/%40angular/core", "npm.package.angular.core.v19.end-of-support", "2026-05-19"],
     ["pkg:npm/node-sass", "npm.package.node-sass.deprecated", "2024-07-24"],
