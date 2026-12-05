@@ -69,10 +69,14 @@ test("reads sentences that list several versions and several kinds", async () =>
 test("recorded drafts match the reviewed rules", async () => {
   const drafts = await execute(kubernetesDeprecationGuideImporter, { replay: recording });
   const reviewed = await registry();
-  // Helm repository rules are curated by hand; the guide importer only drafts API removals.
+  // Compare API removals only. Feature gates and Helm rules use separate sources.
   const apiRules = {
     ...reviewed,
-    rules: reviewed.rules.filter((rule) => rule.purl.startsWith("pkg:generic/kubernetes/")),
+    rules: reviewed.rules.filter(
+      (rule) =>
+        rule.purl.startsWith("pkg:generic/kubernetes/") &&
+        !rule.purl.startsWith("pkg:generic/kubernetes/feature-gate/"),
+    ),
   };
   const diff = diffDrafts(drafts, apiRules);
   assert.deepEqual(diff.changed, []);

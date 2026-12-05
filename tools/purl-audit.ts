@@ -185,6 +185,9 @@ function classify(
   ) {
     reason =
       "This row names a feature, API or configurable platform requirement within a project. The project repository does not identify the individual feature.";
+  } else if (component.startsWith("helm-chart/")) {
+    reason =
+      "This row identifies a chart distributed by a Helm publisher. A source repository PURL identifies a different artifact.";
   } else if (component.startsWith("helm-repository/")) {
     reason =
       "This row identifies a repository of charts. No individual chart identity or source mapping is represented by this rule.";
@@ -371,6 +374,10 @@ export function remainingIdentities(rows: readonly AuditRow[], publishedAliases:
     let reasonClass: string;
     if (row.class === "proposed-type" || ecosystem === "ci-images") {
       reasonClass = "managed-service";
+    } else if (key.startsWith("kubernetes/feature-gate/")) {
+      reasonClass = "feature-or-setting";
+    } else if (key.startsWith("helm-chart/")) {
+      reasonClass = "helm-chart";
     } else if (key.startsWith("kubernetes/")) {
       reasonClass = "kubernetes-api-kind";
     } else if (

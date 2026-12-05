@@ -2138,6 +2138,82 @@
         {
           "ruleId": "kubernetes.policy.poddisruptionbudget.v1beta1.removed",
           "line": "Kubernetes 1.25"
+        },
+        {
+          "ruleId": "kubernetes.feature-gate.csiserviceaccounttoken.removed",
+          "line": "Kubernetes 1.25"
+        },
+        {
+          "ruleId": "kubernetes.feature-gate.endpointslice.removed",
+          "line": "Kubernetes 1.25"
+        },
+        {
+          "ruleId": "kubernetes.feature-gate.endpointslicenodename.removed",
+          "line": "Kubernetes 1.25"
+        },
+        {
+          "ruleId": "kubernetes.feature-gate.endpointsliceproxying.removed",
+          "line": "Kubernetes 1.25"
+        },
+        {
+          "ruleId": "kubernetes.feature-gate.genericephemeralvolume.removed",
+          "line": "Kubernetes 1.25"
+        },
+        {
+          "ruleId": "kubernetes.feature-gate.hugepagestoragemediumsize.removed",
+          "line": "Kubernetes 1.25"
+        },
+        {
+          "ruleId": "kubernetes.feature-gate.immutableephemeralvolumes.removed",
+          "line": "Kubernetes 1.25"
+        },
+        {
+          "ruleId": "kubernetes.feature-gate.ingressclassnamespacedparams.removed",
+          "line": "Kubernetes 1.25"
+        },
+        {
+          "ruleId": "kubernetes.feature-gate.ipv6dualstack.removed",
+          "line": "Kubernetes 1.25"
+        },
+        {
+          "ruleId": "kubernetes.feature-gate.runtimeclass.removed",
+          "line": "Kubernetes 1.25"
+        },
+        {
+          "ruleId": "kubernetes.feature-gate.sethostnameasfqdn.removed",
+          "line": "Kubernetes 1.25"
+        },
+        {
+          "ruleId": "kubernetes.feature-gate.storageobjectinuseprotection.removed",
+          "line": "Kubernetes 1.25"
+        },
+        {
+          "ruleId": "kubernetes.feature-gate.streamingproxyredirects.removed",
+          "line": "Kubernetes 1.25"
+        },
+        {
+          "ruleId": "kubernetes.feature-gate.ttlafterfinished.removed",
+          "line": "Kubernetes 1.25"
+        },
+        {
+          "ruleId": "kubernetes.feature-gate.validateproxyredirects.removed",
+          "line": "Kubernetes 1.25"
+        },
+        {
+          "ruleId": "kubernetes.feature-gate.volumesubpath.removed",
+          "line": "Kubernetes 1.25"
+        },
+        {
+          "ruleId": "kubernetes.feature-gate.volumesubpathenvexpansion.removed",
+          "line": "Kubernetes 1.25"
+        },
+        {
+          "ruleId": "kubernetes.feature-gate.warningheaders.removed",
+          "line": "Kubernetes 1.25"
+        },
+        {
+          "ruleId": "kubernetes.feature-gate.windowsendpointsliceproxying.removed",
+          "line": "Kubernetes 1.25"
         }
       ]
     }
@@ -2158,6 +2234,74 @@
         {
           "ruleId": "kubernetes.flowcontrol-apiserver-k8s-io.prioritylevelconfiguration.v1beta1.removed",
           "line": "Kubernetes 1.26"
+        },
+        {
+          "ruleId": "kubernetes.feature-gate.allowinsecurebackendproxy.removed",
+          "line": "Kubernetes 1.26"
+        },
+        {
+          "ruleId": "kubernetes.feature-gate.configurablefsgrouppolicy.removed",
+          "line": "Kubernetes 1.26"
+        },
+        {
+          "ruleId": "kubernetes.feature-gate.csimigrationopenstack.removed",
+          "line": "Kubernetes 1.26"
+        },
+        {
+          "ruleId": "kubernetes.feature-gate.csivolumefsgrouppolicy.removed",
+          "line": "Kubernetes 1.26"
+        },
+        {
+          "ruleId": "kubernetes.feature-gate.csrduration.removed",
+          "line": "Kubernetes 1.26"
+        },
+        {
+          "ruleId": "kubernetes.feature-gate.defaultpodtopologyspread.removed",
+          "line": "Kubernetes 1.26"
+        },
+        {
+          "ruleId": "kubernetes.feature-gate.dynamickubeletconfig.removed",
+          "line": "Kubernetes 1.26"
+        },
+        {
+          "ruleId": "kubernetes.feature-gate.indexedjob.removed",
+          "line": "Kubernetes 1.26"
+        },
+        {
+          "ruleId": "kubernetes.feature-gate.nonpreemptingpriority.removed",
+          "line": "Kubernetes 1.26"
+        },
+        {
+          "ruleId": "kubernetes.feature-gate.podaffinitynamespaceselector.removed",
+          "line": "Kubernetes 1.26"
+        },
+        {
+          "ruleId": "kubernetes.feature-gate.poddisruptionbudget.removed",
+          "line": "Kubernetes 1.26"
+        },
+        {
+          "ruleId": "kubernetes.feature-gate.podoverhead.removed",
+          "line": "Kubernetes 1.26"
+        },
+        {
+          "ruleId": "kubernetes.feature-gate.prefernominatednode.removed",
+          "line": "Kubernetes 1.26"
+        },
+        {
+          "ruleId": "kubernetes.feature-gate.selectorindex.removed",
+          "line": "Kubernetes 1.26"
+        },
+        {
+          "ruleId": "kubernetes.feature-gate.servicelbnodeportcontrol.removed",
+          "line": "Kubernetes 1.26"
+        },
+        {
+          "ruleId": "kubernetes.feature-gate.serviceloadbalancerclass.removed",
+          "line": "Kubernetes 1.26"
+        },
+        {
+          "ruleId": "kubernetes.feature-gate.suspendjob.removed",
+          "line": "Kubernetes 1.26"
         }
       ]
     }
@@ -2174,6 +2318,62 @@
         {
           "ruleId": "kubernetes.flowcontrol-apiserver-k8s-io.prioritylevelconfiguration.v1beta2.removed",
           "line": "Kubernetes v1.29"
+        },
+        {
+          "ruleId": "kubernetes.feature-gate.cronjobtimezone.removed",
+          "line": "Kubernetes v1.29"
+        },
+        {
+          "ruleId": "kubernetes.feature-gate.csimigrationvsphere.removed",
+          "line": "Kubernetes v1.29"
+        },
+        {
+          "ruleId": "kubernetes.feature-gate.downwardapihugepages.removed",
+          "line": "Kubernetes v1.29"
+        },
+        {
+          "ruleId": "kubernetes.feature-gate.grpccontainerprobe.removed",
+          "line": "Kubernetes v1.29"
+        },
+        {
+          "ruleId": "kubernetes.feature-gate.jobmutablenodeschedulingdirectives.removed",
+          "line": "Kubernetes v1.29"
+        },
+        {
+          "ruleId": "kubernetes.feature-gate.jobtrackingwithfinalizers.removed",
+          "line": "Kubernetes v1.29"
+        },
+        {
+          "ruleId": "kubernetes.feature-gate.kubeletcredentialproviders.removed",
+          "line": "Kubernetes v1.29"
+        },
+        {
+          "ruleId": "kubernetes.feature-gate.legacyserviceaccounttokennoautogeneration.removed",
+          "line": "Kubernetes v1.29"
+        },
+        {
+          "ruleId": "kubernetes.feature-gate.multicidrrangeallocator.removed",
+          "line": "Kubernetes v1.29"
+        },
+        {
+          "ruleId": "kubernetes.feature-gate.openapiv3.removed",
+          "line": "Kubernetes v1.29"
+        },
+        {
+          "ruleId": "kubernetes.feature-gate.probeterminationgraceperiod.removed",
+          "line": "Kubernetes v1.29"
+        },
+        {
+          "ruleId": "kubernetes.feature-gate.retroactivedefaultstorageclass.removed",
+          "line": "Kubernetes v1.29"
+        },
+        {
+          "ruleId": "kubernetes.feature-gate.seccompdefault.removed",
+          "line": "Kubernetes v1.29"
+        },
+        {
+          "ruleId": "kubernetes.feature-gate.topologymanager.removed",
+          "line": "Kubernetes v1.29"
         }
       ]
     }
@@ -2189,6 +2389,66 @@
         },
         {
           "ruleId": "kubernetes.flowcontrol-apiserver-k8s-io.prioritylevelconfiguration.v1beta3.removed",
+          "line": "Kubernetes v1.32"
+        },
+        {
+          "ruleId": "kubernetes.feature-gate.clouddualstacknodeips.removed",
+          "line": "Kubernetes v1.32"
+        },
+        {
+          "ruleId": "kubernetes.feature-gate.dracontrolplanecontroller.removed",
+          "line": "Kubernetes v1.32"
+        },
+        {
+          "ruleId": "kubernetes.feature-gate.hpacontainermetrics.removed",
+          "line": "Kubernetes v1.32"
+        },
+        {
+          "ruleId": "kubernetes.feature-gate.kmsv2.removed",
+          "line": "Kubernetes v1.32"
+        },
+        {
+          "ruleId": "kubernetes.feature-gate.kmsv2kdf.removed",
+          "line": "Kubernetes v1.32"
+        },
+        {
+          "ruleId": "kubernetes.feature-gate.legacyserviceaccounttokencleanup.removed",
+          "line": "Kubernetes v1.32"
+        },
+        {
+          "ruleId": "kubernetes.feature-gate.mindomainsinpodtopologyspread.removed",
+          "line": "Kubernetes v1.32"
+        },
+        {
+          "ruleId": "kubernetes.feature-gate.newvolumemanagerreconstruction.removed",
+          "line": "Kubernetes v1.32"
+        },
+        {
+          "ruleId": "kubernetes.feature-gate.nodeoutofservicevolumedetach.removed",
+          "line": "Kubernetes v1.32"
+        },
+        {
+          "ruleId": "kubernetes.feature-gate.podhostips.removed",
+          "line": "Kubernetes v1.32"
+        },
+        {
+          "ruleId": "kubernetes.feature-gate.serversideapply.removed",
+          "line": "Kubernetes v1.32"
+        },
+        {
+          "ruleId": "kubernetes.feature-gate.serversidefieldvalidation.removed",
+          "line": "Kubernetes v1.32"
+        },
+        {
+          "ruleId": "kubernetes.feature-gate.stableloadbalancernodeset.removed",
+          "line": "Kubernetes v1.32"
+        },
+        {
+          "ruleId": "kubernetes.feature-gate.validatingadmissionpolicy.removed",
+          "line": "Kubernetes v1.32"
+        },
+        {
+          "ruleId": "kubernetes.feature-gate.zerolimitednominalconcurrencyshares.removed",
           "line": "Kubernetes v1.32"
         }
       ]

@@ -55,7 +55,7 @@ The previous reader could derive `confirmed` from an official-source URL and a r
 |---|---:|---:|---:|---:|
 | android | 5 / 0 | 1 / 6 | 0 / 0 | 0 |
 | ci-images | 5 / 0 | 0 / 5 | 0 / 0 | 0 |
-| container | 28 / 0 | 25 / 53 | 4 / 4 | 0 |
+| container | 28 / 0 | 25 / 58 | 4 / 4 | 0 |
 | cpp | 5 / 0 | 0 / 5 | 0 / 0 | 0 |
 | dart | 14 / 0 | 1 / 15 | 0 / 0 | 0 |
 | database | 16 / 0 | 33 / 49 | 2 / 2 | 0 |
@@ -66,7 +66,7 @@ The previous reader could derive `confirmed` from an official-source URL and a r
 | go | 14 / 0 | 0 / 14 | 0 / 0 | 0 |
 | infrastructure | 0 / 0 | 22 / 22 | 0 / 0 | 0 |
 | java | 27 / 0 | 3 / 30 | 0 / 0 | 0 |
-| kubernetes | 72 / 0 | 8 / 80 | 0 / 0 | 0 |
+| kubernetes | 72 / 0 | 8 / 251 | 0 / 0 | 0 |
 | nodejs | 79 / 4 | 4 / 79 | 0 / 0 | 0 |
 | npm | 22 / 0 | 68 / 90 | 0 / 0 | 0 |
 | osv | 0 / 0 | 2 / 2 | 0 / 0 | 0 |
@@ -79,5 +79,5 @@ The previous reader could derive `confirmed` from an official-source URL and a r
 | shell | 5 / 0 | 2 / 7 | 0 / 0 | 0 |
 | swift | 3 / 0 | 0 / 3 | 0 / 0 | 0 |
 | terraform | 23 / 0 | 10 / 18 | 0 / 0 | 0 |
-| **Total** | 726 / 5 | 190 / 902 | 6 / 6 | 0 |
+| **Total** | 726 / 5 | 190 / 1078 | 6 / 6 | 0 |
 <!-- ebb-confidence-counts:end -->
