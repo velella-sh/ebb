@@ -55,9 +55,10 @@ function answer({ rules, query, predictions, aliases, profiles }) {
     }
     return response;
   } catch (error) {
-    if (!(error instanceof VersError)) throw error;
+    const invalidDate = error?.code === "invalid-date";
+    if (!invalidDate && !(error instanceof VersError)) throw error;
     return {
-      status: "invalid-version",
+      status: invalidDate ? "invalid-date" : "invalid-version",
       event: null,
       deadline: null,
       matchedRuleIds: [],

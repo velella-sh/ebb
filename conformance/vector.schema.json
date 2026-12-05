@@ -38,7 +38,7 @@
             "properties": {
               "purl": { "type": "string", "pattern": "^pkg:" },
               "version": { "type": "string", "minLength": 1 },
-              "asOf": { "$ref": "#/$defs/date" },
+              "asOf": { "type": "string", "minLength": 1 },
               "historical": { "type": "boolean" }
             }
           },
@@ -47,7 +47,7 @@
             "required": ["status", "matchedRuleIds", "event", "deadline"],
             "additionalProperties": false,
             "properties": {
-              "status": { "enum": ["affected", "no-match", "unknown", "invalid-version"] },
+              "status": { "enum": ["affected", "no-match", "unknown", "invalid-version", "invalid-date"] },
               "event": { "enum": [null, "deprecated", "end-of-support", "end-of-life", "removed", "scheduled-end-of-life", "end-of-active-support", "end-of-extended-support"] },
               "deadline": { "anyOf": [{ "type": "null" }, { "$ref": "#/$defs/date" }] },
               "matchedVia": { "const": "alias" },
@@ -86,12 +86,20 @@
             }
           }
         },
-        "if": {
-          "required": ["profiles"],
-          "properties": { "profiles": { "type": "array", "contains": { "const": "replacements" } } }
-        },
-        "then": { "properties": { "expected": { "type": "object", "required": ["replacements"] } } },
-        "else": { "properties": { "expected": { "type": "object", "not": { "required": ["replacements"] } } } }
+        "allOf": [
+          {
+            "if": {
+              "required": ["profiles"],
+              "properties": { "profiles": { "type": "array", "contains": { "const": "replacements" } } }
+            },
+            "then": { "properties": { "expected": { "type": "object", "required": ["replacements"] } } },
+            "else": { "properties": { "expected": { "type": "object", "not": { "required": ["replacements"] } } } }
+          },
+          {
+            "if": { "properties": { "expected": { "type": "object", "properties": { "status": { "const": "invalid-date" } } } } },
+            "else": { "properties": { "query": { "type": "object", "properties": { "asOf": { "$ref": "#/$defs/date" } } } } }
+          }
+        ]
       },
       { "$ref": "#/$defs/declarationVector" },
       { "$ref": "#/$defs/sbomVector" }
