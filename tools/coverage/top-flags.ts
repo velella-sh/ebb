@@ -53,7 +53,11 @@ export async function readPublic(url: string, accept?: string, allowMissing = fa
       await response.body?.cancel();
       throw new Error(`HTTP ${response.status} for ${url}.`);
     }
-    return { body: await response.text(), status: response.status, fetchedAt: new Date().toISOString() };
+    try {
+      return { body: await response.text(), status: response.status, fetchedAt: new Date().toISOString() };
+    } catch (error) {
+      throw new Error(`Could not read the response body from ${url}.`, { cause: error });
+    }
   }
 }
 

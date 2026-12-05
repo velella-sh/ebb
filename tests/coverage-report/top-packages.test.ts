@@ -5,7 +5,7 @@ import { test } from "node:test";
 import { renderCoverageCard } from "../../tools/coverage/card.js";
 import { renderGaps } from "../../tools/coverage/gaps.js";
 import { buildCoverage, renderCoverage } from "../../tools/coverage/report.js";
-import { parseFlag, type FlagObservation } from "../../tools/coverage/top-flags.js";
+import { parseFlag, readPublic, type FlagObservation } from "../../tools/coverage/top-flags.js";
 import { snapshot, type TopList } from "../../tools/coverage/top-lists.js";
 import { coversPackage, measureRegistry } from "../../tools/coverage/top-packages.js";
 import { rule } from "./fixture.js";
@@ -62,6 +62,21 @@ test("recorded npm/PyPI manifests supply only official flags", async () => {
       status: 404,
     }).unavailable,
     "not-found",
+  );
+});
+
+test("an interrupted registry response identifies the URL", async (t) => {
+  const damaged = new Response(
+    new ReadableStream({
+      start(controller) {
+        controller.error(new Error("broken stream"));
+      },
+    }),
+  );
+  t.mock.method(globalThis, "fetch", async () => damaged);
+  await assert.rejects(
+    readPublic("https://registry.example/top"),
+    /response body from https:\/\/registry.example\/top/u,
   );
 });
 
