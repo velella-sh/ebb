@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { promisify } from "node:util";
+import { replayTimestamp } from "../archive-reference.js";
 import { loadRegistries } from "../check-sources.js";
 import { compare, type Drift } from "./compare.js";
 import type { Locators } from "./locator.js";
@@ -97,6 +98,9 @@ export async function publish(
     const { source, hash, drift } = item;
     const errors = [...item.errors];
     const dayChanges = drift.filter((change) => change.dayPrecision);
+    if (replayTimestamp(source) && drift.length) {
+      errors.push("Recorded dates differ from the cited archive. Maintainer review is required.");
+    }
     if (dayChanges.length !== drift.length)
       errors.push(
         "Vendor date changed at month/year precision. Maintainer review is required before choosing a rule date.",

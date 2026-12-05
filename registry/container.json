@@ -263,28 +263,28 @@
         {
           "title": "Status of Python versions",
           "url": "https://devguide.python.org/versions/",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261128223941/https://devguide.python.org/versions/",
           "archivedAt": "2026-11-28"
         },
         {
           "title": "Python release cycle (machine-readable)",
           "url": "https://peps.python.org/api/release-cycle.json",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261031163015/https://peps.python.org/api/release-cycle.json",
           "archivedAt": "2026-10-31"
         },
         {
           "title": "Docker Official Image tags for python",
           "url": "https://github.com/docker-library/official-images/blob/master/library/python",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261127052442/https://github.com/docker-library/official-images/blob/master/library/python",
           "archivedAt": "2026-11-27"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -338,7 +338,22 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "x-release-line-deadlines": {
+        "2.6": "2013-10-29",
+        "2.7": "2020-01-01",
+        "3.0": "2009-06-27",
+        "3.1": "2012-04-09",
+        "3.2": "2016-02-20",
+        "3.3": "2017-09-29",
+        "3.4": "2019-03-18",
+        "3.5": "2020-09-30",
+        "3.6": "2021-12-23",
+        "3.7": "2023-06-27",
+        "3.8": "2024-10-07",
+        "3.9": "2025-10-31",
+        "3.10": "2026-10-01"
+      }
     },
     {
       "id": "container.python.eol-3.11-and-older",
@@ -471,21 +486,21 @@
         {
           "title": "PostgreSQL versioning policy",
           "url": "https://www.postgresql.org/support/versioning/",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261129021120/https://www.postgresql.org/support/versioning/",
           "archivedAt": "2026-11-29"
         },
         {
           "title": "Docker Official Image tags for PostgreSQL",
           "url": "https://github.com/docker-library/official-images/blob/master/library/postgres",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261128124036/https://github.com/docker-library/official-images/blob/master/library/postgres",
           "archivedAt": "2026-11-28"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -538,7 +553,33 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "x-release-line-deadlines": {
+        "6.3": "2003-03-01",
+        "6.4": "2003-10-30",
+        "6.5": "2004-06-09",
+        "7.0": "2005-05-08",
+        "7.1": "2006-04-13",
+        "7.2": "2007-02-04",
+        "7.3": "2007-11-27",
+        "7.4": "2010-10-01",
+        "8.0": "2010-10-01",
+        "8.1": "2010-11-08",
+        "8.2": "2011-12-05",
+        "8.3": "2013-02-07",
+        "8.4": "2014-07-24",
+        "9.0": "2015-10-08",
+        "9.1": "2016-10-27",
+        "9.2": "2017-11-09",
+        "9.3": "2018-11-08",
+        "9.4": "2020-02-13",
+        "9.5": "2021-02-11",
+        "9.6": "2021-11-11",
+        "10": "2022-11-10",
+        "11": "2023-11-09",
+        "12": "2024-11-21",
+        "13": "2025-11-13"
+      }
     },
     {
       "id": "container.postgres.eol-14-and-older",
@@ -758,21 +799,21 @@
         {
           "title": "Ruby maintenance branches",
           "url": "https://www.ruby-lang.org/en/downloads/branches/",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261118045641/https://www.ruby-lang.org/en/downloads/branches/",
           "archivedAt": "2026-11-18"
         },
         {
           "title": "Docker Official Image tags for ruby",
           "url": "https://github.com/docker-library/official-images/blob/master/library/ruby",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261115230737/https://github.com/docker-library/official-images/blob/master/library/ruby",
           "archivedAt": "2026-11-15"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -825,7 +866,20 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "x-release-line-deadlines": {
+        "2.0": "2016-02-24",
+        "2.1": "2017-03-31",
+        "2.2": "2018-03-31",
+        "2.3": "2019-03-31",
+        "2.4": "2020-03-31",
+        "2.5": "2021-04-05",
+        "2.6": "2022-04-12",
+        "2.7": "2023-03-31",
+        "3.0": "2024-04-23",
+        "3.1": "2025-03-26",
+        "3.2": "2026-04-01"
+      }
     },
     {
       "id": "container.ruby.eol-3.3-and-older",
@@ -1175,21 +1229,21 @@
         {
           "title": "MariaDB release policy (vendor)",
           "url": "https://mariadb.org/about/#maintenance-policy",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261120001940/https://mariadb.org/about/",
           "archivedAt": "2026-11-20"
         },
         {
           "title": "Docker Official Image tags for mariadb",
           "url": "https://github.com/docker-library/official-images/blob/master/library/mariadb",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261021203004/https://github.com/docker-library/official-images/blob/master/library/mariadb",
           "archivedAt": "2026-10-21"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-20",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -1243,7 +1297,20 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "x-release-line-deadlines": {
+        "5.1": "2015-02-01",
+        "5.2": "2015-11-10",
+        "5.3": "2017-03-01",
+        "5.5": "2020-04-11",
+        "10.0": "2019-03-31",
+        "10.1": "2020-10-17",
+        "10.2": "2022-05-23",
+        "10.3": "2023-05-25",
+        "10.4": "2024-06-18",
+        "10.5": "2025-06-24",
+        "10.6": "2026-07-06"
+      }
     },
     {
       "id": "container.redis.eol-6.0-and-older",
@@ -1470,14 +1537,14 @@
           "note": "Apache lists 3.9.7 as stable. Check the supported rolling-upgrade path."
         }
       ],
-      "deadline": "2024-01-19",
+      "deadline": "2024-02-02",
       "sources": [
         {
-          "title": "Apache ZooKeeper release policy (vendor)",
-          "url": "https://zookeeper.apache.org/releases/",
-          "accessedAt": "2026-11-28",
-          "archiveUrl": "https://web.archive.org/web/20261121145705/https://zookeeper.apache.org/releases/",
-          "archivedAt": "2026-11-21"
+          "title": "Apache ZooKeeper end-of-life announcements",
+          "url": "https://zookeeper.apache.org/news/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260811023552/https://zookeeper.apache.org/news/",
+          "archivedAt": "2026-08-11"
         },
         {
           "title": "Docker Official Image tags for zookeeper",
@@ -1489,7 +1556,7 @@
       ],
       "provenance": {
         "observedAt": "2026-10-20",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -1549,7 +1616,15 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "x-ical": {
+        "sequence": 1
+      },
+      "x-release-line-deadlines": {
+        "3.5": "2022-06-01",
+        "3.6": "2022-12-30",
+        "3.7": "2024-02-02"
+      }
     },
     {
       "id": "container.drupal.eol-10.5-and-older",
@@ -1575,7 +1650,7 @@
         {
           "title": "Drupal release policy (vendor)",
           "url": "https://www.drupal.org/about/core/policies/core-release-cycles/schedule",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261124002033/https://www.drupal.org/about/core/policies/core-release-cycles/schedule",
           "archivedAt": "2026-11-24"
         },
@@ -1585,11 +1660,18 @@
           "accessedAt": "2026-11-28",
           "archiveUrl": "https://web.archive.org/web/20261005003246/https://github.com/docker-library/official-images/blob/master/library/drupal",
           "archivedAt": "2026-10-05"
+        },
+        {
+          "title": "Drupal core 11.4.0 release record",
+          "url": "https://www.drupal.org/project/drupal/releases/11.4.0",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261110090415/https://www.drupal.org/project/drupal/releases/11.4.0",
+          "archivedAt": "2026-11-10"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-20",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -1649,7 +1731,14 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "x-release-line-deadlines": {
+        "6": "2016-02-24",
+        "7": "2025-01-05",
+        "8": "2021-11-17",
+        "9": "2023-11-01",
+        "10.5": "2026-07-01"
+      }
     },
     {
       "id": "container.traefik.eol-3.6-and-older",
@@ -1658,7 +1747,7 @@
       "vers": "vers:semver/<3.7.0",
       "event": "end-of-life",
       "title": "Traefik image release lines 3.6 and older are end-of-life",
-      "summary": "These Traefik release lines no longer receive security fixes from the vendor: the release policy lists 3.7 as the only supported line, and security support for 3.6 ended on 2026-08-16.",
+      "summary": "Traefik 3.6 ended security support on 2026-08-16 and 2.11 on 2026-09-07. The vendor publishes dates for the end of active support on 3.0 through 3.5, which had no separate security phase.",
       "severity": "high",
       "replacement": "A traefik image on a supported release line",
       "replacements": [
@@ -1670,14 +1759,14 @@
           "note": "Traefik lists 3.8 for active and security support. Review configuration changes."
         }
       ],
-      "deadline": "2026-08-16",
+      "deadline": "2026-09-07",
       "sources": [
         {
-          "title": "Traefik release policy (vendor)",
-          "url": "https://doc.traefik.io/traefik/deprecation/releases",
-          "accessedAt": "2026-11-28",
-          "archiveUrl": "https://web.archive.org/web/20261020000000/https://doc.traefik.io/traefik/deprecation/releases",
-          "archivedAt": "2026-10-20"
+          "title": "Traefik Proxy release policy and maintenance status",
+          "url": "https://doc.traefik.io/traefik/deprecation/releases/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261116072242/https://doc.traefik.io/traefik/deprecation/releases/",
+          "archivedAt": "2026-11-16"
         },
         {
           "title": "Docker Official Image tags for traefik",
@@ -1689,7 +1778,7 @@
       ],
       "provenance": {
         "observedAt": "2026-10-20",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -1749,7 +1838,20 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "x-ical": {
+        "sequence": 1
+      },
+      "x-release-line-deadlines": {
+        "2.11": "2026-09-07",
+        "3.0": "2024-07-15",
+        "3.1": "2024-10-28",
+        "3.2": "2025-01-06",
+        "3.3": "2025-05-05",
+        "3.4": "2025-07-23",
+        "3.5": "2025-11-07",
+        "3.6": "2026-08-16"
+      }
     },
     {
       "id": "container.clickhouse.eol-26.2-and-older",
@@ -1857,7 +1959,7 @@
       "vers": "vers:semver/<7.6.0",
       "event": "end-of-life",
       "title": "Couchbase Server image release lines 7.2 and older are end-of-life",
-      "summary": "These Couchbase Server release lines are past their end-of-life date in the vendor's lifecycle schedule (7.2 reached end of life in July 2026; 7.6 is supported until March 2027).",
+      "summary": "These Couchbase Server release lines no longer receive vendor support. Couchbase marks the software end-of-life on the first day after the last month of support in its published schedule.",
       "severity": "high",
       "replacement": "A couchbase image on a supported release line",
       "replacements": [
@@ -1869,14 +1971,14 @@
           "note": "Couchbase lists Server 8.0 for maintenance through October 2028. Check the supported platform, edition, and upgrade path."
         }
       ],
-      "deadline": "2026-07-31",
+      "deadline": "2026-08-01",
       "sources": [
         {
-          "title": "Couchbase software lifecycle schedules",
+          "title": "Couchbase Software Lifecycle Schedules",
           "url": "https://www.couchbase.com/support-policy/EOL/",
-          "accessedAt": "2026-11-28",
-          "archiveUrl": "https://web.archive.org/web/20261020000000/https://www.couchbase.com/support-policy/EOL/",
-          "archivedAt": "2026-10-20"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261205032153/https://www.couchbase.com/support-policy/EOL/",
+          "archivedAt": "2026-12-05"
         },
         {
           "title": "Couchbase enterprise software support policy",
@@ -1895,7 +1997,7 @@
       ],
       "provenance": {
         "observedAt": "2026-10-20",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -1949,7 +2051,32 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "x-release-line-deadlines": {
+        "1.8": "2015-02-01",
+        "2.0": "2015-07-01",
+        "2.1": "2016-01-01",
+        "2.2": "2016-04-01",
+        "2.5": "2017-01-01",
+        "3.0": "2017-05-01",
+        "3.1": "2018-03-01",
+        "4.0": "2018-05-01",
+        "4.1": "2019-05-01",
+        "4.5": "2019-05-01",
+        "4.6": "2019-09-01",
+        "5.0": "2021-11-01",
+        "5.1": "2021-11-01",
+        "5.5": "2021-11-01",
+        "6.0": "2022-11-01",
+        "6.5": "2022-11-01",
+        "6.6": "2023-11-01",
+        "7.0": "2025-08-01",
+        "7.1": "2025-08-01",
+        "7.2": "2026-08-01"
+      },
+      "x-ical": {
+        "sequence": 1
+      }
     },
     {
       "id": "container.couchdb.eol-3.3-and-older",
@@ -1974,7 +2101,7 @@
         {
           "title": "Apache CouchDB security policy",
           "url": "https://docs.couchdb.org/en/stable/cve/index.html",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261114203700/https://docs.couchdb.org/en/stable/cve/index.html",
           "archivedAt": "2026-11-14"
         },
@@ -1991,11 +2118,18 @@
           "accessedAt": "2026-11-28",
           "archiveUrl": "https://web.archive.org/web/20261015035327/https://github.com/docker-library/official-images/blob/master/library/couchdb",
           "archivedAt": "2026-10-15"
+        },
+        {
+          "title": "Apache CouchDB 3.5.0 release announcement",
+          "url": "https://blog.couchdb.org/2025/05/06/3-5-0/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261004150956/https://blog.couchdb.org/2025/05/06/3-5-0/",
+          "archivedAt": "2026-10-04"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-20",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -2055,7 +2189,10 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "x-release-line-deadlines": {
+        "3.3": "2025-05-06"
+      }
     },
     {
       "id": "container.phpmyadmin.eol-4.8-and-older",
@@ -2080,9 +2217,9 @@
         {
           "title": "phpMyAdmin downloads and version support policy",
           "url": "https://www.phpmyadmin.net/downloads/",
-          "accessedAt": "2026-11-28",
-          "archiveUrl": "https://web.archive.org/web/20261129102027/https://www.phpmyadmin.net/downloads/",
-          "archivedAt": "2026-11-29"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261201114459/https://www.phpmyadmin.net/downloads/",
+          "archivedAt": "2026-12-01"
         },
         {
           "title": "Docker Official Image tags for phpmyadmin",
@@ -2094,7 +2231,7 @@
       ],
       "provenance": {
         "observedAt": "2026-10-20",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -2154,7 +2291,18 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "x-release-line-deadlines": {
+        "4.0": "2017-04-01",
+        "4.1": "2015-01-01",
+        "4.2": "2015-07-01",
+        "4.3": "2015-10-01",
+        "4.4": "2016-10-01",
+        "4.5": "2016-04-01",
+        "4.6": "2017-04-01",
+        "4.7": "2018-04-07",
+        "4.8": "2019-06-04"
+      }
     },
     {
       "id": "container.ubuntu.eol-20.04-and-older",
@@ -2163,7 +2311,7 @@
       "vers": "vers:semver/<20.10.0",
       "event": "end-of-life",
       "title": "Ubuntu image release lines 20.04 and older are past standard support end-of-life",
-      "summary": "These Ubuntu releases no longer receive standard security updates from the vendor.",
+      "summary": "These releases reached the end of standard support by 29 May 2025, when Canonical moved Ubuntu 20.04 LTS to Extended Security Maintenance. Each recorded line has its own support end date.",
       "severity": "high",
       "replacement": "An ubuntu image on a supported release line",
       "replacements": [
@@ -2175,7 +2323,7 @@
           "note": "Choose an official Ubuntu 24.04 image and rebuild the container."
         }
       ],
-      "deadline": "2025-05-31",
+      "deadline": "2025-05-29",
       "sources": [
         {
           "title": "Ubuntu release cycle",
@@ -2190,11 +2338,39 @@
           "accessedAt": "2026-11-28",
           "archiveUrl": "https://web.archive.org/web/20261129052751/https://github.com/docker-library/official-images/blob/master/library/ubuntu",
           "archivedAt": "2026-11-29"
+        },
+        {
+          "title": "Ubuntu Release Team release archive",
+          "url": "https://ubuntu.com/project/docs/release-team/list-of-releases/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261129134743/https://ubuntu.com/project/docs/release-team/list-of-releases/",
+          "archivedAt": "2026-11-29"
+        },
+        {
+          "title": "Ubuntu 14.04 basic support ended 25 April 2019",
+          "url": "https://lists.ubuntu.com/archives/ubuntu-announce/2019-May/000244.html",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20240803141446/https://lists.ubuntu.com/archives/ubuntu-announce/2019-May/000244.html",
+          "archivedAt": "2024-08-03"
+        },
+        {
+          "title": "Ubuntu 18.04 standard support ended 31 May 2023",
+          "url": "https://lists.ubuntu.com/archives/ubuntu-security-announce/2023-June/007463.html",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260621005340/https://lists.ubuntu.com/archives/ubuntu-security-announce/2023-June/007463.html",
+          "archivedAt": "2026-06-21"
+        },
+        {
+          "title": "Ubuntu 20.04 standard support ended 29 May 2025",
+          "url": "https://lists.ubuntu.com/archives/ubuntu-announce/2025-May/000312.html",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260820133610/https://lists.ubuntu.com/archives/ubuntu-announce/2025-May/000312.html",
+          "archivedAt": "2026-08-20"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-26",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -2253,7 +2429,43 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "x-release-line-deadlines": {
+        "4.10": "2006-04-30",
+        "5.4": "2006-10-31",
+        "5.10": "2007-04-13",
+        "6.6": "2011-06-01",
+        "6.10": "2008-04-26",
+        "7.4": "2008-10-19",
+        "7.10": "2009-04-18",
+        "8.4": "2013-05-09",
+        "8.10": "2010-04-30",
+        "9.4": "2010-10-23",
+        "9.10": "2011-04-30",
+        "10.4": "2015-04-30",
+        "10.10": "2012-04-10",
+        "11.4": "2012-10-28",
+        "11.10": "2013-05-09",
+        "12.4": "2017-04-28",
+        "12.10": "2014-05-16",
+        "13.4": "2014-01-27",
+        "13.10": "2014-07-17",
+        "14.4": "2019-04-25",
+        "14.10": "2015-07-23",
+        "15.4": "2016-02-04",
+        "15.10": "2016-07-28",
+        "16.10": "2017-07-20",
+        "17.4": "2018-01-13",
+        "17.10": "2018-07-19",
+        "18.4": "2023-05-31",
+        "18.10": "2019-07-18",
+        "19.4": "2020-01-23",
+        "19.10": "2020-07-17",
+        "20.4": "2025-05-29"
+      },
+      "x-ical": {
+        "sequence": 1
+      }
     },
     {
       "id": "container.ubuntu.eol-22.04",
@@ -2364,25 +2576,34 @@
       "summary": "The Debian 12 Official Image uses the Bookworm release line. The Debian project schedules the end of Bookworm long-term support for June 30, 2028.",
       "severity": "low",
       "deadline": "2028-06-30",
+      "replacement": "Debian 13 (trixie)",
+      "replacements": [
+        {
+          "purl": "pkg:docker/library/debian",
+          "vers": "vers:semver/>=13.0.0|<14.0.0-0",
+          "name": "Debian 13 (trixie)",
+          "kind": "upgrade"
+        }
+      ],
       "sources": [
         {
           "title": "Debian Bookworm release information",
           "url": "https://www.debian.org/releases/bookworm/",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261128135427/https://www.debian.org/releases/bookworm/",
           "archivedAt": "2026-11-28"
         },
         {
           "title": "Docker Official Images Debian library definition",
           "url": "https://github.com/docker-library/official-images/blob/c788a3606c4d0231711ae26d9e6de137e60d1002/library/debian",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261128135412/https://github.com/docker-library/official-images/blob/c788a3606c4d0231711ae26d9e6de137e60d1002/library/debian",
           "archivedAt": "2026-11-28"
         }
       ],
       "provenance": {
         "observedAt": "2026-11-28",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "method": "manual",
         "checks": [
@@ -2433,28 +2654,28 @@
         {
           "title": "Debian LTS",
           "url": "https://wiki.debian.org/LTS",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261128113331/https://wiki.debian.org/LTS",
           "archivedAt": "2026-11-28"
         },
         {
           "title": "Debian Releases",
           "url": "https://www.debian.org/releases/",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261202144300/https://www.debian.org/releases/",
           "archivedAt": "2026-12-02"
         },
         {
           "title": "Docker Official Image tags for debian",
           "url": "https://github.com/docker-library/official-images/blob/master/library/debian",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261201123248/https://github.com/docker-library/official-images/blob/master/library/debian",
           "archivedAt": "2026-12-01"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-26",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -2507,7 +2728,15 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "x-release-line-deadlines": {
+        "6": "2016-02-29",
+        "7": "2018-05-31",
+        "8": "2020-06-30",
+        "9": "2022-07-01",
+        "10": "2024-06-30",
+        "11": "2026-08-31"
+      }
     },
     {
       "id": "container.alpine.eol-3.20-and-older",
@@ -2872,7 +3101,7 @@
       "vers": "vers:semver/<22.0.0",
       "event": "end-of-life",
       "title": "Ubuntu releases before 22.04 LTS are past standard support",
-      "summary": "Ubuntu 20.04 LTS, the newest release this range covers, stopped receiving standard security updates on 2025-05-31; interim releases in the range ended earlier. Extended Security Maintenance is a separate paid subscription.",
+      "summary": "These releases reached the end of standard support by 29 May 2025, when Canonical moved Ubuntu 20.04 LTS to Extended Security Maintenance. Each recorded line has its own support end date.",
       "severity": "high",
       "replacement": "An Ubuntu release in standard support, such as 24.04 LTS",
       "replacements": [
@@ -2884,7 +3113,7 @@
           "note": "Canonical lists standard security maintenance for Ubuntu 24.04 through May 2029. Follow the supported release upgrade sequence."
         }
       ],
-      "deadline": "2025-05-31",
+      "deadline": "2025-05-29",
       "sources": [
         {
           "title": "Ubuntu release cycle",
@@ -2892,11 +3121,39 @@
           "accessedAt": "2026-11-28",
           "archiveUrl": "https://web.archive.org/web/20261128210756/https://ubuntu.com/about/release-cycle",
           "archivedAt": "2026-11-28"
+        },
+        {
+          "title": "Ubuntu Release Team release archive",
+          "url": "https://ubuntu.com/project/docs/release-team/list-of-releases/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261129134743/https://ubuntu.com/project/docs/release-team/list-of-releases/",
+          "archivedAt": "2026-11-29"
+        },
+        {
+          "title": "Ubuntu 14.04 basic support ended 25 April 2019",
+          "url": "https://lists.ubuntu.com/archives/ubuntu-announce/2019-May/000244.html",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20240803141446/https://lists.ubuntu.com/archives/ubuntu-announce/2019-May/000244.html",
+          "archivedAt": "2024-08-03"
+        },
+        {
+          "title": "Ubuntu 18.04 standard support ended 31 May 2023",
+          "url": "https://lists.ubuntu.com/archives/ubuntu-security-announce/2023-June/007463.html",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260621005340/https://lists.ubuntu.com/archives/ubuntu-security-announce/2023-June/007463.html",
+          "archivedAt": "2026-06-21"
+        },
+        {
+          "title": "Ubuntu 20.04 standard support ended 29 May 2025",
+          "url": "https://lists.ubuntu.com/archives/ubuntu-announce/2025-May/000312.html",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260820133610/https://lists.ubuntu.com/archives/ubuntu-announce/2025-May/000312.html",
+          "archivedAt": "2026-08-20"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -2950,7 +3207,46 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
+      "x-release-line-deadlines": {
+        "4.10": "2006-04-30",
+        "5.4": "2006-10-31",
+        "5.10": "2007-04-13",
+        "6.6": "2011-06-01",
+        "6.10": "2008-04-26",
+        "7.4": "2008-10-19",
+        "7.10": "2009-04-18",
+        "8.4": "2013-05-09",
+        "8.10": "2010-04-30",
+        "9.4": "2010-10-23",
+        "9.10": "2011-04-30",
+        "10.4": "2015-04-30",
+        "10.10": "2012-04-10",
+        "11.4": "2012-10-28",
+        "11.10": "2013-05-09",
+        "12.4": "2017-04-28",
+        "12.10": "2014-05-16",
+        "13.4": "2014-01-27",
+        "13.10": "2014-07-17",
+        "14.4": "2019-04-25",
+        "14.10": "2015-07-23",
+        "15.4": "2016-02-04",
+        "15.10": "2016-07-28",
+        "16.10": "2017-07-20",
+        "17.4": "2018-01-13",
+        "17.10": "2018-07-19",
+        "18.4": "2023-05-31",
+        "18.10": "2019-07-18",
+        "19.4": "2020-01-23",
+        "19.10": "2020-07-17",
+        "20.4": "2025-05-29",
+        "20.10": "2021-07-22",
+        "21.4": "2022-01-20",
+        "21.10": "2022-07-14"
+      },
+      "x-ical": {
+        "sequence": 1
+      }
     },
     {
       "id": "container.host-debian.end-of-active-support-12",
@@ -2962,25 +3258,34 @@
       "summary": "The final day of full Bookworm support was 2026-07-11. The Debian LTS Team continues security support for a reduced set of architectures and packages through 2028-06-30.",
       "severity": "medium",
       "deadline": "2026-07-11",
+      "replacement": "Debian 13 (trixie)",
+      "replacements": [
+        {
+          "purl": "pkg:generic/debian",
+          "vers": "vers:semver/>=13.0.0|<14.0.0-0",
+          "name": "Debian 13 (trixie)",
+          "kind": "upgrade"
+        }
+      ],
       "sources": [
         {
           "title": "Debian Releases",
           "url": "https://www.debian.org/releases/",
-          "accessedAt": "2026-12-02",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261202144300/https://www.debian.org/releases/",
           "archivedAt": "2026-12-02"
         },
         {
           "title": "Updated Debian 12: 12.15 released",
           "url": "https://www.debian.org/News/2026/2026071102",
-          "accessedAt": "2026-12-02",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261128035930/https://www.debian.org/News/2026/2026071102",
           "archivedAt": "2026-11-28"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-02",
-        "reviewedAt": "2026-12-02",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "method": "manual",
         "checks": [
@@ -3011,6 +3316,15 @@
       "summary": "The Debian project schedules the end of Bookworm long-term support for June 30, 2028. During LTS, Debian covers only i386, amd64, armhf, arm64 and ppc64el.",
       "severity": "low",
       "deadline": "2028-06-30",
+      "replacement": "Debian 13 (trixie)",
+      "replacements": [
+        {
+          "purl": "pkg:generic/debian",
+          "vers": "vers:semver/>=13.0.0|<14.0.0-0",
+          "name": "Debian 13 (trixie)",
+          "kind": "upgrade"
+        }
+      ],
       "sources": [
         {
           "title": "Debian Bookworm release information",
@@ -3083,28 +3397,28 @@
         {
           "title": "Debian releases",
           "url": "https://www.debian.org/releases/",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261202144300/https://www.debian.org/releases/",
           "archivedAt": "2026-12-02"
         },
         {
           "title": "Debian Long Term Support",
           "url": "https://wiki.debian.org/LTS",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261128113331/https://wiki.debian.org/LTS",
           "archivedAt": "2026-11-28"
         },
         {
           "title": "Debian 13 lifecycle and release notes",
           "url": "https://www.debian.org/releases/trixie/",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261128210722/https://www.debian.org/releases/trixie/",
           "archivedAt": "2026-11-28"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -3152,7 +3466,15 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "x-release-line-deadlines": {
+        "6": "2016-02-29",
+        "7": "2018-05-31",
+        "8": "2020-06-30",
+        "9": "2022-07-01",
+        "10": "2024-06-30",
+        "11": "2026-08-31"
+      }
     },
     {
       "id": "container.host-rhel.eol-7-and-older",
@@ -3178,35 +3500,42 @@
         {
           "title": "Red Hat Enterprise Linux 7 end of maintenance",
           "url": "https://www.redhat.com/en/technologies/linux-platforms/enterprise-linux/rhel-7-end-of-maintenance",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261128113333/https://www.redhat.com/en/technologies/linux-platforms/enterprise-linux/rhel-7-end-of-maintenance",
           "archivedAt": "2026-11-28"
         },
         {
           "title": "Red Hat product life cycles",
           "url": "https://access.redhat.com/product-life-cycles",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261116180307/https://access.redhat.com/product-life-cycles",
           "archivedAt": "2026-11-16"
         },
         {
           "title": "Red Hat Enterprise Linux lifecycle",
           "url": "https://access.redhat.com/support/policy/updates/errata",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261127091543/https://access.redhat.com/support/policy/updates/errata",
           "archivedAt": "2026-11-27"
         },
         {
           "title": "RHEL 8.10 supported upgrade paths",
           "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/8/html/8.10_release_notes/overview",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261030153452/https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/8/html/8.10_release_notes/overview",
           "archivedAt": "2026-10-30"
+        },
+        {
+          "title": "Red Hat Enterprise Linux retired life cycle dates",
+          "url": "https://access.redhat.com/articles/4038291",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260815073354/https://access.redhat.com/articles/4038291",
+          "archivedAt": "2026-08-15"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -3260,7 +3589,15 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "x-release-line-deadlines": {
+        "3": "2010-10-31",
+        "4": "2012-02-29",
+        "5": "2017-03-31",
+        "6": "2020-11-30",
+        "7": "2024-06-30",
+        "7.8": "2020-09-30"
+      }
     },
     {
       "id": "container.host-centos.eol-8-and-older",
@@ -3286,21 +3623,35 @@
         {
           "title": "CentOS Linux",
           "url": "https://www.centos.org/centos-linux/",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261105093908/https://www.centos.org/centos-linux/",
           "archivedAt": "2026-11-05"
         },
         {
+          "title": "CentOS Linux and CentOS Stream lifecycle comparison",
+          "url": "https://www.centos.org/cl-vs-cs/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260830050655/https://www.centos.org/cl-vs-cs/",
+          "archivedAt": "2026-08-30"
+        },
+        {
           "title": "CentOS Stream releases",
           "url": "https://www.centos.org/centos-stream/",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261110075100/https://www.centos.org/centos-stream/",
           "archivedAt": "2026-11-10"
+        },
+        {
+          "title": "CentOS lifecycle FAQ",
+          "url": "https://wiki.centos.org/FAQ(2f)General.html",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261120065144/https://wiki.centos.org/FAQ(2f)General.html",
+          "archivedAt": "2026-11-20"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -3354,7 +3705,15 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "x-release-line-deadlines": {
+        "3": "2010-10-31",
+        "4": "2012-02-29",
+        "5": "2017-03-31",
+        "6": "2020-11-30",
+        "7": "2024-06-30",
+        "8": "2021-12-31"
+      }
     },
     {
       "id": "container.host-amazon-linux.eol-2-and-older",
@@ -3363,7 +3722,7 @@
       "vers": "vers:semver/<2023.0.0",
       "event": "end-of-life",
       "title": "Amazon Linux 2 and the 2018.03 AMI are past end of support",
-      "summary": "Amazon Linux 2 reached the end of standard support on 2026-06-30, and Amazon Linux AMI 2018.03 ended support on 2023-12-31. Amazon Linux 2023 is supported until 2029-06-30.",
+      "summary": "Amazon Linux 2 reached the end of standard support on 2026-06-30. Its predecessor, Amazon Linux AMI 2018.03, reached the end of maintenance support on 2023-12-31.",
       "severity": "high",
       "replacement": "Amazon Linux 2023",
       "replacements": [
@@ -3378,23 +3737,23 @@
       "deadline": "2026-06-30",
       "sources": [
         {
-          "title": "Amazon Linux 2 release notes",
-          "url": "https://docs.aws.amazon.com/AL2/latest/relnotes/relnotes-al2.html",
-          "accessedAt": "2026-11-28",
-          "archiveUrl": "https://web.archive.org/web/20260716120630/https://docs.aws.amazon.com/AL2/latest/relnotes/relnotes-al2.html",
-          "archivedAt": "2026-07-16"
+          "title": "Amazon Linux 2 FAQs",
+          "url": "https://aws.amazon.com/amazon-linux-2/faqs/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261128141350/https://aws.amazon.com/amazon-linux-2/faqs/",
+          "archivedAt": "2026-11-28"
         },
         {
-          "title": "Amazon Linux 2023 release cadence",
-          "url": "https://docs.aws.amazon.com/linux/al2023/ug/release-cadence.html",
-          "accessedAt": "2026-11-28",
-          "archiveUrl": "https://web.archive.org/web/20261125140820/https://docs.aws.amazon.com/linux/al2023/ug/release-cadence.html",
-          "archivedAt": "2026-11-25"
+          "title": "Amazon Linux AMI end of life",
+          "url": "https://docs.aws.amazon.com/batch/latest/userguide/al1-ami-deprecation.html",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261124234545/https://docs.aws.amazon.com/batch/latest/userguide/al1-ami-deprecation.html",
+          "archivedAt": "2026-11-24"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -3448,7 +3807,11 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "x-release-line-deadlines": {
+        "2": "2026-06-30",
+        "2018.3": "2023-12-31"
+      }
     },
     {
       "id": "container.host-amazon-linux.end-of-active-support-2023",
@@ -3726,14 +4089,14 @@
         {
           "title": "Alpine Linux releases",
           "url": "https://alpinelinux.org/releases/",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261126103318/https://alpinelinux.org/releases/",
           "archivedAt": "2026-11-26"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -3781,7 +4144,37 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
+      "x-release-line-deadlines": {
+        "2.1": "2012-11-01",
+        "2.2": "2013-05-01",
+        "2.3": "2013-11-01",
+        "2.4": "2014-05-01",
+        "2.5": "2014-11-01",
+        "2.6": "2015-05-01",
+        "2.7": "2015-11-01",
+        "3.0": "2016-05-01",
+        "3.1": "2016-11-01",
+        "3.2": "2017-05-01",
+        "3.3": "2017-11-01",
+        "3.4": "2018-05-01",
+        "3.5": "2018-11-01",
+        "3.6": "2019-05-01",
+        "3.7": "2019-11-01",
+        "3.8": "2020-05-01",
+        "3.9": "2020-11-01",
+        "3.10": "2021-05-01",
+        "3.11": "2021-11-01",
+        "3.12": "2022-05-01",
+        "3.13": "2022-11-01",
+        "3.14": "2023-05-01",
+        "3.15": "2023-11-01",
+        "3.16": "2024-05-23",
+        "3.17": "2024-11-22",
+        "3.18": "2025-05-09",
+        "3.19": "2025-11-01",
+        "3.20": "2026-04-01"
+      }
     },
     {
       "id": "container.host-sles.eol-15-sp6-and-older",
@@ -3807,21 +4200,21 @@
         {
           "title": "SUSE product support lifecycle",
           "url": "https://www.suse.com/lifecycle/",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261128113329/https://www.suse.com/lifecycle/",
           "archivedAt": "2026-11-28"
         },
         {
           "title": "SLES 15 SP6 lifecycle and support",
           "url": "https://documentation.suse.com/sles/15-SP6/html/SLES-all/cha-upgrade-background.html",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20251106024403/https://documentation.suse.com/sles/15-SP6/html/SLES-all/cha-upgrade-background.html",
           "archivedAt": "2025-11-06"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -3875,7 +4268,32 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "x-release-line-deadlines": {
+        "10.0": "2007-12-31",
+        "10.1": "2008-11-30",
+        "10.2": "2010-04-11",
+        "10.3": "2011-10-11",
+        "10.4": "2013-07-31",
+        "11.0": "2010-12-31",
+        "11.1": "2012-08-31",
+        "11.2": "2014-01-31",
+        "11.3": "2016-01-31",
+        "11.4": "2019-03-31",
+        "12.0": "2016-06-30",
+        "12.1": "2017-05-31",
+        "12.2": "2018-03-31",
+        "12.3": "2019-06-30",
+        "12.4": "2020-06-30",
+        "12.5": "2024-10-31",
+        "15.0": "2019-12-31",
+        "15.1": "2021-01-31",
+        "15.2": "2021-12-31",
+        "15.3": "2022-12-31",
+        "15.4": "2023-12-31",
+        "15.5": "2024-12-31",
+        "15.6": "2025-12-31"
+      }
     },
     {
       "id": "container.ubuntu.extended-support-14.04",

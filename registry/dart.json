@@ -1498,21 +1498,21 @@
         {
           "title": "Dart security policy",
           "url": "https://dart.dev/security",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261120042040/https://dart.dev/security",
           "archivedAt": "2026-11-20"
         },
         {
           "title": "Dart changelog",
           "url": "https://dart.dev/changelog",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261120021106/https://dart.dev/changelog",
           "archivedAt": "2026-11-20"
         }
       ],
       "provenance": {
         "observedAt": "2026-11-07",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -1585,7 +1585,13 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "x-release-line-deadlines": {
+        "2.16": "2022-05-11",
+        "2.17": "2022-08-30",
+        "2.18": "2023-01-24",
+        "2.19": "2023-05-10"
+      }
     },
     {
       "id": "dart.package.analysis-server-client.discontinued",

@@ -253,6 +253,26 @@
       "purl": "pkg:generic/azure-kubernetes-service",
       "version": "1.90.4",
       "rules": []
+    },
+    {
+      "purl": "pkg:generic/azure-kubernetes-service",
+      "version": "1.27.3",
+      "rules": ["kubernetes.azure-aks.1-28-and-older"]
+    },
+    {
+      "purl": "pkg:generic/azure-kubernetes-service",
+      "version": "1.28.4",
+      "rules": ["kubernetes.azure-aks.1-28-and-older"]
+    },
+    {
+      "purl": "pkg:generic/google-kubernetes-engine",
+      "version": "1.28.4",
+      "rules": ["kubernetes.google-gke.1.29-and-older"]
+    },
+    {
+      "purl": "pkg:generic/google-kubernetes-engine",
+      "version": "1.27.3",
+      "rules": ["kubernetes.google-gke.1.29-and-older"]
     }
   ]
 }

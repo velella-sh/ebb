@@ -33,6 +33,7 @@ test("the generated docs show median, range, date, exact npm version, and eviden
       "![Recorded Ebb quickstart](/ebb/demo/terminal.svg)",
     ].join("\n"),
   );
+  assert.match(render({ ...report, candidate: true }), /Ebb `0\.2\.1` candidate on 2026-12-05/u);
   checkBudget(report, { linux: 1000 });
   assert.throws(() => checkBudget(report, { linux: 999 }), /median 1000 ms exceeds budget 999 ms/u);
 });

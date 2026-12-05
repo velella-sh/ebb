@@ -557,18 +557,28 @@
       "summary": "The PostgreSQL Global Development Group lists 2027-11-11 as the final release date for major version 15. Community bug and security fixes end after that release.",
       "severity": "low",
       "deadline": "2027-11-11",
+      "replacement": "PostgreSQL 16",
+      "replacements": [
+        {
+          "purl": "pkg:generic/postgresql",
+          "vers": "vers:semver/>=16.0.0|<17.0.0-0",
+          "name": "PostgreSQL 16",
+          "kind": "upgrade",
+          "note": "Use pg_upgrade or dump and reload for the major upgrade."
+        }
+      ],
       "sources": [
         {
           "title": "PostgreSQL versioning policy",
           "url": "https://www.postgresql.org/support/versioning/",
-          "accessedAt": "2026-12-02",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261130141315/https://www.postgresql.org/support/versioning/",
           "archivedAt": "2026-11-30"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-02",
-        "reviewedAt": "2026-12-02",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "method": "manual",
         "checks": [

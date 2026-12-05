@@ -1,12 +1,20 @@
 name: Quickstart cold timing
 
 on:
+  push:
+    tags: ['v*.*.*']
+  schedule:
+    - cron: '21 9 * * 2'
   workflow_dispatch:
     inputs:
       version:
         description: Exact published npm release to measure
         type: string
-        required: true
+        required: false
+      candidate:
+        description: Measure the exact packed checkout and upload a preview
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -18,11 +26,15 @@ concurrency:
 jobs:
   version:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 12
     outputs:
       package: ${{ steps.version.outputs.package }}
       day: ${{ steps.version.outputs.day }}
+      available: ${{ steps.version.outputs.available }}
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: "22"
@@ -30,19 +42,57 @@ jobs:
       - id: version
         env:
           REQUESTED: ${{ inputs.version }}
+          CANDIDATE: ${{ inputs.candidate }}
         run: |
           set -euo pipefail
-          version="$REQUESTED"
-          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[a-zA-Z0-9]+([.-][a-zA-Z0-9]+)*)?$ ]]
-          if [[ "$(npm view "@velella/ebb@$version" version)" != "$version" ]]; then
-            echo "Ebb $version is unavailable from the npm registry." >&2
-            exit 1
+          if [[ "$CANDIDATE" == true ]]; then
+            version=$(jq -er .version package.json)
+          elif [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            version="${GITHUB_REF_NAME#v}"
+          elif [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
+            version=$(npm view @velella/ebb@latest version)
+          else
+            version="$REQUESTED"
           fi
-          echo "package=$version" >> "$GITHUB_OUTPUT"
-          echo "day=$(date --utc +%F)" >> "$GITHUB_OUTPUT"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[a-zA-Z0-9]+([.-][a-zA-Z0-9]+)*)?$ ]]
+          # The published 0.2.1 Windows bin cannot be measured. Keep manual baseline replay available.
+          if [[ "$GITHUB_EVENT_NAME" == schedule && "$version" == 0.2.1 ]]; then
+            echo "Waiting for a release with a working Windows bin."
+            exit 0
+          fi
+          if [[ "$CANDIDATE" != true ]]; then
+            # A release tag can trigger this workflow before npm serves the package.
+            for attempt in {1..30}; do
+              if [[ "$(npm view "@velella/ebb@$version" version 2>/dev/null)" == "$version" ]]; then
+                break
+              fi
+              if [[ "$GITHUB_EVENT_NAME" != push || "$attempt" == 30 ]]; then
+                echo "Ebb $version is unavailable from the npm registry." >&2
+                exit 1
+              fi
+              sleep 15
+            done
+          fi
+          {
+            echo "package=$version"
+            echo "day=$(date --utc +%F)"
+            echo "available=true"
+          } >> "$GITHUB_OUTPUT"
+      - if: inputs.candidate
+        run: |
+          npm ci
+          npm run build --silent
+          npm run pack:release --silent -- "$RUNNER_TEMP"
+      - if: inputs.candidate
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: quickstart-package
+          path: ${{ runner.temp }}/velella-ebb-${{ steps.version.outputs.package }}.tgz
+          if-no-files-found: error
 
   measure:
     needs: version
+    if: needs.version.outputs.available == 'true'
     strategy:
       fail-fast: false
       matrix:
@@ -59,11 +109,22 @@ jobs:
           package-manager-cache: false
       - run: npm ci
       - run: npm run build --silent
+      - if: inputs.candidate
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: quickstart-package
+          path: ${{ runner.temp }}
       - name: Time the exact npm package in five fresh workspaces
         env:
           PACKAGE_VERSION: ${{ needs.version.outputs.package }}
           MEASUREMENT: ${{ runner.os }}.json
-        run: node dist/tools/quickstart-time.js collect --version "$PACKAGE_VERSION" --out "$MEASUREMENT"
+          CANDIDATE: ${{ inputs.candidate }}
+        run: |
+          args=()
+          if [[ "$CANDIDATE" == true ]]; then
+            args=(--tarball "$RUNNER_TEMP/velella-ebb-$PACKAGE_VERSION.tgz")
+          fi
+          node dist/tools/quickstart-time.js collect --version "$PACKAGE_VERSION" --out "$MEASUREMENT" "${args[@]}"
         shell: bash
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -73,6 +134,7 @@ jobs:
 
   recording:
     needs: version
+    if: needs.version.outputs.available == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -85,11 +147,19 @@ jobs:
           package-manager-cache: false
       - run: npm ci
       - run: npm run build --silent
-      - name: Fetch the exact published tarball
+      - if: inputs.candidate
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: quickstart-package
+          path: ${{ runner.temp }}
+      - name: Select the exact recording tarball
         env:
+          CANDIDATE: ${{ inputs.candidate }}
           PACKAGE_VERSION: ${{ needs.version.outputs.package }}
         run: |
-          npm pack "@velella/ebb@$PACKAGE_VERSION" --pack-destination "$RUNNER_TEMP"
+          if [[ "$CANDIDATE" != true ]]; then
+            npm pack "@velella/ebb@$PACKAGE_VERSION" --pack-destination "$RUNNER_TEMP"
+          fi
           echo "EBB_QUICKSTART_TARBALL=$RUNNER_TEMP/velella-ebb-$PACKAGE_VERSION.tgz" >> "$GITHUB_ENV"
       - uses: charmbracelet/vhs-action@f6d7db07a432fcd3b06772628d36a57f96d95dcf # v2.1.1
         with:
@@ -124,11 +194,15 @@ jobs:
         env:
           PACKAGE_VERSION: ${{ needs.version.outputs.package }}
           DAY: ${{ needs.version.outputs.day }}
+          CANDIDATE: ${{ inputs.candidate }}
         run: |
           mkdir -p "$RUNNER_TEMP/quickstart"
           cp quickstart-artifacts/quickstart-{macOS,Linux,Windows}/*.json "$RUNNER_TEMP/quickstart/"
           cp quickstart-artifacts/quickstart-recording/terminal.svg docs/demo/terminal.svg
-          node dist/tools/quickstart-time.js report "$RUNNER_TEMP/quickstart" \
+          args=()
+          if [[ "$CANDIDATE" == true ]]; then args=(--candidate); fi
+          node dist/tools/quickstart-time.js report "$RUNNER_TEMP/quickstart" "${args[@]}" \
+            --budget metrics/quickstart/budget.json \
             --version "$PACKAGE_VERSION" --date "$DAY" --run "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
             --recording /ebb/demo/terminal.svg --out "metrics/quickstart/$DAY.json"
           node dist/tools/quickstart-time.js render "metrics/quickstart/$DAY.json"
@@ -141,3 +215,58 @@ jobs:
             docs/benchmarks.md
             docs/demo/terminal.svg
           if-no-files-found: error
+
+  publish:
+    needs: [version, report]
+    if: github.event_name != 'workflow_dispatch' && !contains(needs.version.outputs.package, '-')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: "22"
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: quickstart-preview
+          path: ${{ runner.temp }}/quickstart-preview
+      - name: Advance the timing report draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DAY: ${{ needs.version.outputs.day }}
+        run: |
+          branch=automation/quickstart-time
+          gh auth setup-git
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c "$branch"
+          if git ls-remote --exit-code origin "refs/heads/$branch" >/dev/null; then
+            git fetch --no-tags origin "$branch"
+            if gh pr view "$branch" --json state --jq .state | grep -qx OPEN; then
+              git merge --no-edit FETCH_HEAD
+            else
+              git merge --strategy=ours --no-edit FETCH_HEAD
+            fi
+          fi
+          npm ci
+          npm run build --silent
+          report="metrics/quickstart/$DAY.json"
+          cp "$RUNNER_TEMP/quickstart-preview/$report" "$report"
+          cp "$RUNNER_TEMP/quickstart-preview/docs/demo/terminal.svg" docs/demo/terminal.svg
+          node dist/tools/quickstart-time.js render "$report"
+          git add "$report" docs/QUICKSTART.md docs/benchmarks.md docs/demo/terminal.svg
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Record npm quickstart timings for $DAY"
+          git push origin "HEAD:refs/heads/$branch"
+          if ! gh pr view "$branch" --json state --jq .state | grep -qx OPEN; then
+            gh pr create --draft --head "$branch" --base main --title 'Update published quickstart evidence' \
+              --body "Updates the measurements and recording from [the npm quickstart run]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)."
+          fi

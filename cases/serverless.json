@@ -592,6 +592,11 @@
     },
     {
       "purl": "pkg:generic/azure-app-service/java",
+      "version": "7.0.0",
+      "rules": ["serverless.azure-app-service.java-7-and-older"]
+    },
+    {
+      "purl": "pkg:generic/azure-app-service/java",
       "version": "8.0.0",
       "rules": []
     },
@@ -622,12 +627,32 @@
     },
     {
       "purl": "pkg:generic/azure-app-service/python",
+      "version": "3.8.1",
+      "rules": ["serverless.azure-app-service.python-below-3-10"]
+    },
+    {
+      "purl": "pkg:generic/azure-app-service/python",
       "version": "3.10.0",
       "rules": ["serverless.azure-app-service.python-3-10"]
     },
     {
       "purl": "pkg:generic/azure-app-service/dotnet",
       "version": "1.0.0",
+      "rules": ["serverless.azure-app-service.dotnet-below-6-0"]
+    },
+    {
+      "purl": "pkg:generic/azure-app-service/dotnet",
+      "version": "3.0.3",
+      "rules": ["serverless.azure-app-service.dotnet-below-6-0"]
+    },
+    {
+      "purl": "pkg:generic/azure-app-service/dotnet",
+      "version": "3.1.32",
+      "rules": ["serverless.azure-app-service.dotnet-below-6-0"]
+    },
+    {
+      "purl": "pkg:generic/azure-app-service/dotnet",
+      "version": "5.0.17",
       "rules": ["serverless.azure-app-service.dotnet-below-6-0"]
     },
     {

@@ -30,9 +30,9 @@ function rule(id: string, vers: string, deadline: string): RegistryV2Rule {
 }
 
 describe("completeness of release lines", () => {
-  it("marks a contiguous runtime complete and still notes versions past the last rule", () => {
+  it("flags historical Node.js gaps and still notes versions past the last rule", () => {
     const node = supportedVersions("node", { asOf: "2026-11-15" });
-    assert.equal(node.complete, true);
+    assert.equal(node.complete, false);
     assert.ok(node.notes.some((note) => note.includes("newer than 26.x")));
     assert.ok(node.notes.some((note) => note.includes("nodejs.runtime.legacy")));
 

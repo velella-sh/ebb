@@ -198,6 +198,50 @@ test("a wrongly dated scheduled rule is not rescued by a correctly dated non-sch
   assert.equal(result.gaps[0]?.kind, "deadline-mismatch");
 });
 
+test("checks standard and final deadlines when separate rules encode both support phases", () => {
+  const lineVers = "vers:semver/>=2023.0.0|<2024.0.0";
+  const expected: ExpectedRuntime = {
+    runtime: "amazon-linux",
+    purl: "pkg:generic/amzn",
+    registry: "container.json",
+    scheduleUrl: "https://example.com/schedule",
+    reviewedAt: "2026-12-05",
+    sources: [],
+    lines: [
+      {
+        id: "2023",
+        sampleVersion: "2023.0.0",
+        lineVers,
+        status: "supported",
+        end: { date: "2027-06-30", precision: "day" },
+        extendedEnd: { date: "2029-06-30", precision: "day" },
+      },
+    ],
+  };
+  const standard = baseRule({
+    id: "standard",
+    vers: lineVers,
+    event: "end-of-active-support",
+    deadline: "2027-06-30",
+  });
+  const final = baseRule({
+    id: "final",
+    vers: lineVers,
+    event: "scheduled-end-of-life",
+    deadline: "2029-06-30",
+  });
+  assert.equal(assessRuntime(expected, [standard, final]).complete, true);
+  assert.match(
+    assessRuntime(expected, [{ ...standard, deadline: "2027-06-29" }, final]).gaps[0]?.detail ?? "",
+    /standard support/,
+  );
+  assert.match(
+    assessRuntime(expected, [standard, { ...final, deadline: "2027-06-30" }]).gaps[0]?.detail ?? "",
+    /2029-06-30/,
+  );
+  assert.deepEqual(assessRuntime(expected, [standard]).missingLines, ["2023"]);
+});
+
 test("checkRuntimeCoverage reads expected JSON against the real registry", async () => {
   const report = await checkRuntimeCoverage();
   assert.ok(report.runtimes.length >= 10);
@@ -209,6 +253,8 @@ test("checkRuntimeCoverage reads expected JSON against the real registry", async
   assert.match(text, /Runtime release-line coverage/);
   assert.ok(java.complete, "java including Temurin LTS without fixed EOL must be complete");
   assert.ok(report.runtimes.some((runtime) => runtime.runtime === "postgresql"));
+  assert.ok(report.runtimes.some((runtime) => runtime.runtime === "amazon-linux" && runtime.complete));
+  assert.ok(!report.runtimes.find((runtime) => runtime.runtime === "debian")?.gaps.some((gap) => gap.line === "12"));
   assert.ok(report.runtimes.some((runtime) => runtime.runtime === "postgresql (official image)"));
 });
 

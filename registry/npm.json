@@ -776,11 +776,18 @@
           "accessedAt": "2026-10-16",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/gulp-util/latest",
           "archivedAt": "2026-10-16"
+        },
+        {
+          "title": "Gulp utility replacements by function",
+          "url": "https://github.com/gulpjs/gulp-util/blob/master/README.md",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/gulpjs/gulp-util/eb5e7ad98e88d201036beda45860f8c2b2c488e4/README.md",
+          "archivedAt": "2019-11-23"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
+        "reviewedAt": "2026-12-05",
         "reviewer": "arminazimi",
         "reviewers": [
           "arminazimi"
@@ -837,7 +844,75 @@
         "package": "gulp-util"
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
+      "replacements": [
+        {
+          "purl": "pkg:npm/vinyl",
+          "name": "vinyl",
+          "kind": "alternative",
+          "note": "File objects and file type predicates."
+        },
+        {
+          "purl": "pkg:npm/replace-ext",
+          "name": "replace-ext",
+          "kind": "alternative",
+          "note": "Change a filename extension outside Vinyl."
+        },
+        {
+          "purl": "pkg:npm/ansi-colors",
+          "name": "ansi-colors",
+          "kind": "alternative",
+          "note": "Color terminal messages."
+        },
+        {
+          "purl": "pkg:npm/date-format",
+          "name": "date-format",
+          "kind": "alternative",
+          "note": "Format dates."
+        },
+        {
+          "purl": "pkg:npm/fancy-log",
+          "name": "fancy-log",
+          "kind": "alternative",
+          "note": "Log messages."
+        },
+        {
+          "purl": "pkg:npm/minimist",
+          "name": "minimist",
+          "kind": "alternative",
+          "note": "Parse command-line flags."
+        },
+        {
+          "purl": "pkg:npm/beeper",
+          "name": "beeper",
+          "kind": "alternative",
+          "note": "Play terminal beeps."
+        },
+        {
+          "purl": "pkg:npm/through2",
+          "name": "through2",
+          "kind": "alternative",
+          "note": "Create a passthrough stream."
+        },
+        {
+          "purl": "pkg:npm/multipipe",
+          "name": "multipipe",
+          "kind": "alternative",
+          "note": "Combine streams."
+        },
+        {
+          "purl": "pkg:npm/list-stream",
+          "name": "list-stream",
+          "kind": "alternative",
+          "note": "Buffer a stream."
+        },
+        {
+          "purl": "pkg:npm/plugin-error",
+          "name": "plugin-error",
+          "kind": "alternative",
+          "note": "Create plugin error objects."
+        }
+      ]
     },
     {
       "id": "npm.package.har-validator.deprecated",
@@ -852,21 +927,21 @@
         {
           "title": "har-validator package deprecation notice",
           "url": "https://www.npmjs.com/package/har-validator",
-          "accessedAt": "2026-10-16",
-          "archiveUrl": "https://web.archive.org/web/20261016000000/https://www.npmjs.com/package/har-validator",
-          "archivedAt": "2026-10-16"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20250807175655/https://www.npmjs.com/package/har-validator",
+          "archivedAt": "2025-08-07"
         },
         {
           "title": "har-validator registry metadata",
           "url": "https://registry.npmjs.org/har-validator/latest",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/har-validator/latest",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
+        "reviewedAt": "2026-12-05",
         "reviewer": "arminazimi",
         "reviewers": [
           "arminazimi"
@@ -923,7 +998,11 @@
         "package": "har-validator"
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.npmjs.com/package/har-validator"
+      }
     },
     {
       "id": "npm.package.inflight.deprecated",
@@ -1627,6 +1706,15 @@
       "title": "nomnom is deprecated",
       "summary": "npm states that nomnom is no longer supported.",
       "severity": "medium",
+      "replacement": "commander",
+      "replacements": [
+        {
+          "purl": "pkg:npm/commander",
+          "name": "Commander.js",
+          "kind": "alternative",
+          "note": "Select a Commander release supported by the project’s Node.js version."
+        }
+      ],
       "sources": [
         {
           "title": "nomnom package deprecation notice",
@@ -1638,14 +1726,21 @@
         {
           "title": "nomnom registry metadata",
           "url": "https://registry.npmjs.org/nomnom/latest",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/nomnom/latest",
           "archivedAt": "2026-10-16"
+        },
+        {
+          "title": "Nomnom README deprecation notice and recommendation",
+          "url": "https://github.com/harthur/nomnom/blob/master/README.md",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/harthur/nomnom/6110ac36f9d94b7b7a0799e70ace729872fb26eb/README.md",
+          "archivedAt": "2015-09-09"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
+        "reviewedAt": "2026-12-05",
         "reviewer": "arminazimi",
         "reviewers": [
           "arminazimi"
@@ -1811,21 +1906,28 @@
         {
           "title": "protractor package deprecation notice",
           "url": "https://www.npmjs.com/package/protractor",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://www.npmjs.com/package/protractor",
           "archivedAt": "2026-10-16"
         },
         {
           "title": "protractor registry metadata",
           "url": "https://registry.npmjs.org/protractor/latest",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/protractor/latest",
           "archivedAt": "2026-10-16"
+        },
+        {
+          "title": "Angular announcement and Protractor migration guides",
+          "url": "https://blog.angular.dev/the-state-of-end-to-end-testing-with-angular-d175f751cb9c",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20250522015922/https://blog.angular.dev/the-state-of-end-to-end-testing-with-angular-d175f751cb9c",
+          "archivedAt": "2025-05-22"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
+        "reviewedAt": "2026-12-05",
         "reviewer": "arminazimi",
         "reviewers": [
           "arminazimi"
@@ -1882,7 +1984,29 @@
         "package": "protractor"
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
+      "replacements": [
+        {
+          "purl": "pkg:npm/cypress",
+          "name": "Cypress",
+          "kind": "alternative"
+        },
+        {
+          "purl": "pkg:npm/nightwatch",
+          "name": "Nightwatch",
+          "kind": "alternative"
+        },
+        {
+          "purl": "pkg:npm/webdriverio",
+          "name": "WebdriverIO",
+          "kind": "alternative"
+        },
+        {
+          "purl": "pkg:npm/%40playwright/test",
+          "name": "Playwright Test",
+          "kind": "alternative"
+        }
+      ]
     },
     {
       "id": "npm.package.querystring.deprecated",
@@ -3205,25 +3329,29 @@
       "title": "npmlog is no longer supported",
       "summary": "npm states that the npmlog package is no longer supported.",
       "severity": "high",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://registry.npmjs.org/npmlog/latest"
+      },
       "sources": [
         {
           "title": "npmlog package deprecation notice",
           "url": "https://www.npmjs.com/package/npmlog",
-          "accessedAt": "2026-10-16",
-          "archiveUrl": "https://web.archive.org/web/20261016000000/https://www.npmjs.com/package/npmlog",
-          "archivedAt": "2026-10-16"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20250808015524/https://www.npmjs.com/package/npmlog",
+          "archivedAt": "2025-08-08"
         },
         {
           "title": "npmlog registry metadata",
           "url": "https://registry.npmjs.org/npmlog/latest",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/npmlog/latest",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
+        "reviewedAt": "2026-12-05",
         "reviewer": "arminazimi",
         "reviewers": [
           "arminazimi"
@@ -3289,21 +3417,21 @@
         {
           "title": "are-we-there-yet package deprecation notice",
           "url": "https://www.npmjs.com/package/are-we-there-yet",
-          "accessedAt": "2026-10-16",
-          "archiveUrl": "https://web.archive.org/web/20261016000000/https://www.npmjs.com/package/are-we-there-yet",
-          "archivedAt": "2026-10-16"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20250610061639/https://www.npmjs.com/package/are-we-there-yet",
+          "archivedAt": "2025-06-10"
         },
         {
           "title": "are-we-there-yet registry metadata",
           "url": "https://registry.npmjs.org/are-we-there-yet/latest",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/are-we-there-yet/latest",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
+        "reviewedAt": "2026-12-05",
         "reviewer": "arminazimi",
         "reviewers": [
           "arminazimi"
@@ -3354,7 +3482,11 @@
         "package": "are-we-there-yet"
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.npmjs.com/package/are-we-there-yet"
+      }
     },
     {
       "id": "npm.package.gauge.eol",
@@ -3365,25 +3497,29 @@
       "title": "gauge is no longer supported",
       "summary": "npm states that the gauge package is no longer supported.",
       "severity": "high",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://registry.npmjs.org/gauge/latest"
+      },
       "sources": [
         {
           "title": "gauge package deprecation notice",
           "url": "https://www.npmjs.com/package/gauge",
-          "accessedAt": "2026-10-16",
-          "archiveUrl": "https://web.archive.org/web/20261016000000/https://www.npmjs.com/package/gauge",
-          "archivedAt": "2026-10-16"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20250714192823/https://www.npmjs.com/package/gauge",
+          "archivedAt": "2025-07-14"
         },
         {
           "title": "gauge registry metadata",
           "url": "https://registry.npmjs.org/gauge/latest",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/gauge/latest",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
+        "reviewedAt": "2026-12-05",
         "reviewer": "arminazimi",
         "reviewers": [
           "arminazimi"
@@ -3445,25 +3581,29 @@
       "title": "osenv is no longer supported",
       "summary": "npm states that the osenv package is no longer supported.",
       "severity": "high",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://registry.npmjs.org/osenv/latest"
+      },
       "sources": [
         {
           "title": "osenv package deprecation notice",
           "url": "https://www.npmjs.com/package/osenv",
-          "accessedAt": "2026-10-16",
-          "archiveUrl": "https://web.archive.org/web/20261016000000/https://www.npmjs.com/package/osenv",
-          "archivedAt": "2026-10-16"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20250524204015/https://www.npmjs.com/package/osenv",
+          "archivedAt": "2025-05-24"
         },
         {
           "title": "osenv registry metadata",
           "url": "https://registry.npmjs.org/osenv/latest",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/osenv/latest",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
+        "reviewedAt": "2026-12-05",
         "reviewer": "arminazimi",
         "reviewers": [
           "arminazimi"
@@ -3701,25 +3841,29 @@
       "title": "figgy-pudding is no longer supported",
       "summary": "npm states that the figgy-pudding module is no longer supported.",
       "severity": "high",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://registry.npmjs.org/figgy-pudding/latest"
+      },
       "sources": [
         {
           "title": "figgy-pudding package deprecation notice",
           "url": "https://www.npmjs.com/package/figgy-pudding",
-          "accessedAt": "2026-10-16",
-          "archiveUrl": "https://web.archive.org/web/20261016000000/https://www.npmjs.com/package/figgy-pudding",
-          "archivedAt": "2026-10-16"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260915201951/https://www.npmjs.com/package/figgy-pudding",
+          "archivedAt": "2026-09-15"
         },
         {
           "title": "figgy-pudding registry metadata",
           "url": "https://registry.npmjs.org/figgy-pudding/latest",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/figgy-pudding/latest",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
+        "reviewedAt": "2026-12-05",
         "reviewer": "arminazimi",
         "reviewers": [
           "arminazimi"
@@ -3781,25 +3925,29 @@
       "title": "fstream is no longer supported",
       "summary": "npm states that the fstream package is no longer supported.",
       "severity": "high",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://registry.npmjs.org/fstream/latest"
+      },
       "sources": [
         {
           "title": "fstream package deprecation notice",
           "url": "https://www.npmjs.com/package/fstream",
-          "accessedAt": "2026-10-16",
-          "archiveUrl": "https://web.archive.org/web/20261016000000/https://www.npmjs.com/package/fstream",
-          "archivedAt": "2026-10-16"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20250914050336/https://www.npmjs.com/package/fstream",
+          "archivedAt": "2025-09-14"
         },
         {
           "title": "fstream registry metadata",
           "url": "https://registry.npmjs.org/fstream/latest",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/fstream/latest",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
+        "reviewedAt": "2026-12-05",
         "reviewer": "arminazimi",
         "reviewers": [
           "arminazimi"
@@ -8047,18 +8195,32 @@
         {
           "url": "https://registry.npmjs.org/uuid/10.0.0",
           "title": "npm registry: uuid@10.0.0",
-          "accessedAt": "2026-11-28"
+          "accessedAt": "2026-12-05"
         },
         {
           "title": "npm registry: uuid package metadata and per-version deprecation flags",
           "url": "https://registry.npmjs.org/uuid",
-          "accessedAt": "2026-11-28"
+          "accessedAt": "2026-12-05"
+        },
+        {
+          "title": "uuid package support for ESM and CommonJS",
+          "url": "https://github.com/uuidjs/uuid/blob/v14.0.3/README.md",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/uuidjs/uuid/993ff7b64a289ef7f921ccafc8bb98ef9461d214/README.md",
+          "archivedAt": "2026-10-10"
+        },
+        {
+          "title": "uuid 11 usage with CommonJS",
+          "url": "https://github.com/uuidjs/uuid/blob/v11.1.0/README.md",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/uuidjs/uuid/3d1eba06be81fb3a02e16d06ef6fe959c9bb5c5c/README.md",
+          "archivedAt": "2025-02-19"
         }
       ],
       "provenance": {
         "reviewer": "unreviewed",
         "observedAt": "2026-11-28",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "method": "upstream",
         "checks": [
           {
@@ -8086,7 +8248,23 @@
         "package": "uuid"
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record, no second official document or sole-publisher note."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record, no second official document or sole-publisher note.",
+      "replacements": [
+        {
+          "purl": "pkg:npm/uuid",
+          "name": "uuid for ESM",
+          "kind": "upgrade",
+          "vers": "vers:npm/>=12.0.0",
+          "note": "Use the current supported release."
+        },
+        {
+          "purl": "pkg:npm/uuid",
+          "name": "uuid 11 for CommonJS",
+          "kind": "upgrade",
+          "vers": "vers:npm/>=11.0.0|<12.0.0-0",
+          "note": "The registry expects to deprecate this line in 2028."
+        }
+      ]
     },
     {
       "id": "npm.package.types-jest.deprecated-26-0-5",
@@ -8101,13 +8279,15 @@
         {
           "url": "https://registry.npmjs.org/@types%2Fjest/26.0.5",
           "title": "npm registry: @types/jest@26.0.5",
-          "accessedAt": "2026-11-28"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261128003427/https://registry.npmjs.org/@types%2Fjest/26.0.5",
+          "archivedAt": "2026-11-28"
         }
       ],
       "provenance": {
         "reviewer": "unreviewed",
         "observedAt": "2026-11-28",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "method": "upstream",
         "checks": [
           {
@@ -8135,7 +8315,15 @@
         "package": "@types/jest"
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record, no second official document or sole-publisher note."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record, no second official document or sole-publisher note.",
+      "replacements": [
+        {
+          "purl": "pkg:npm/%40types/jest",
+          "name": "@types/jest 26.0.6",
+          "kind": "upgrade",
+          "vers": "vers:npm/26.0.6"
+        }
+      ]
     },
     {
       "id": "npm.package.types-uuid.deprecated-uuidjs-typings",
@@ -8204,13 +8392,20 @@
         {
           "url": "https://registry.npmjs.org/@types%2Fuuid/11.0.0",
           "title": "npm registry: @types/uuid@11.0.0",
-          "accessedAt": "2026-11-28"
+          "accessedAt": "2026-12-05"
+        },
+        {
+          "title": "DefinitelyTyped package replacement and first bundled declaration version",
+          "url": "https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/notNeededPackages.json",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/DefinitelyTyped/DefinitelyTyped/80f56ca5a1fea2ab1c25484cd7c1218d7e983b2d/notNeededPackages.json",
+          "archivedAt": "2026-12-05"
         }
       ],
       "provenance": {
         "reviewer": "unreviewed",
         "observedAt": "2026-11-28",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "method": "upstream",
         "checks": [
           {
@@ -8238,7 +8433,16 @@
         "package": "@types/uuid"
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record, no second official document or sole-publisher note."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record, no second official document or sole-publisher note.",
+      "replacements": [
+        {
+          "purl": "pkg:npm/uuid",
+          "name": "uuid",
+          "kind": "successor",
+          "vers": "vers:npm/>=11.0.0",
+          "note": "The package includes its own TypeScript declarations."
+        }
+      ]
     },
     {
       "id": "npm.package.types-minimatch.deprecated-stub",
@@ -8253,13 +8457,20 @@
         {
           "url": "https://registry.npmjs.org/@types%2Fminimatch/6.0.0",
           "title": "npm registry: @types/minimatch@6.0.0",
-          "accessedAt": "2026-11-28"
+          "accessedAt": "2026-12-05"
+        },
+        {
+          "title": "DefinitelyTyped package replacement and first bundled declaration version",
+          "url": "https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/notNeededPackages.json",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/DefinitelyTyped/DefinitelyTyped/80f56ca5a1fea2ab1c25484cd7c1218d7e983b2d/notNeededPackages.json",
+          "archivedAt": "2026-12-05"
         }
       ],
       "provenance": {
         "reviewer": "unreviewed",
         "observedAt": "2026-11-28",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "method": "upstream",
         "checks": [
           {
@@ -8287,7 +8498,16 @@
         "package": "@types/minimatch"
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record, no second official document or sole-publisher note."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record, no second official document or sole-publisher note.",
+      "replacements": [
+        {
+          "purl": "pkg:npm/minimatch",
+          "name": "minimatch",
+          "kind": "successor",
+          "vers": "vers:npm/>=6.0.0",
+          "note": "The package includes its own TypeScript declarations."
+        }
+      ]
     },
     {
       "id": "npm.package.types-dompurify.deprecated-stub",
@@ -8302,13 +8522,20 @@
         {
           "url": "https://registry.npmjs.org/@types%2Fdompurify/3.2.0",
           "title": "npm registry: @types/dompurify@3.2.0",
-          "accessedAt": "2026-11-28"
+          "accessedAt": "2026-12-05"
+        },
+        {
+          "title": "DefinitelyTyped package replacement and first bundled declaration version",
+          "url": "https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/notNeededPackages.json",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/DefinitelyTyped/DefinitelyTyped/80f56ca5a1fea2ab1c25484cd7c1218d7e983b2d/notNeededPackages.json",
+          "archivedAt": "2026-12-05"
         }
       ],
       "provenance": {
         "reviewer": "unreviewed",
         "observedAt": "2026-11-28",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "method": "upstream",
         "checks": [
           {
@@ -8336,7 +8563,16 @@
         "package": "@types/dompurify"
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record, no second official document or sole-publisher note."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record, no second official document or sole-publisher note.",
+      "replacements": [
+        {
+          "purl": "pkg:npm/dompurify",
+          "name": "dompurify",
+          "kind": "successor",
+          "vers": "vers:npm/>=3.2.0",
+          "note": "The package includes its own TypeScript declarations."
+        }
+      ]
     },
     {
       "id": "npm.package.types-bcryptjs.deprecated-stub",
@@ -8351,13 +8587,20 @@
         {
           "url": "https://registry.npmjs.org/@types%2Fbcryptjs/3.0.0",
           "title": "npm registry: @types/bcryptjs@3.0.0",
-          "accessedAt": "2026-11-28"
+          "accessedAt": "2026-12-05"
+        },
+        {
+          "title": "DefinitelyTyped package replacement and first bundled declaration version",
+          "url": "https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/notNeededPackages.json",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/DefinitelyTyped/DefinitelyTyped/80f56ca5a1fea2ab1c25484cd7c1218d7e983b2d/notNeededPackages.json",
+          "archivedAt": "2026-12-05"
         }
       ],
       "provenance": {
         "reviewer": "unreviewed",
         "observedAt": "2026-11-28",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "method": "upstream",
         "checks": [
           {
@@ -8385,7 +8628,16 @@
         "package": "@types/bcryptjs"
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record, no second official document or sole-publisher note."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record, no second official document or sole-publisher note.",
+      "replacements": [
+        {
+          "purl": "pkg:npm/bcryptjs",
+          "name": "bcryptjs",
+          "kind": "successor",
+          "vers": "vers:npm/>=3.0.0",
+          "note": "The package includes its own TypeScript declarations."
+        }
+      ]
     },
     {
       "id": "npm.package.eslint-9.deprecated",
@@ -8400,13 +8652,20 @@
         {
           "url": "https://registry.npmjs.org/eslint",
           "title": "Official npm registry deprecation flags for ESLint",
-          "accessedAt": "2026-11-28"
+          "accessedAt": "2026-12-05"
+        },
+        {
+          "title": "ESLint v9-to-v10 migration guide",
+          "url": "https://github.com/eslint/eslint/blob/v10.16.0/docs/src/use/migrate-to-10.0.0.md",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/eslint/eslint/e369c141c215a3a2a981bad443c3c0199bc6c0a5/docs/src/use/migrate-to-10.0.0.md",
+          "archivedAt": "2026-11-27"
         }
       ],
       "provenance": {
         "reviewer": "unreviewed",
         "observedAt": "2026-11-28",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "method": "manual",
         "checks": [
           {
@@ -8430,7 +8689,19 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record, no second official document or sole-publisher note."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record, no second official document or sole-publisher note.",
+      "replacements": [
+        {
+          "purl": "pkg:npm/eslint",
+          "name": "ESLint 10",
+          "kind": "upgrade",
+          "vers": "vers:npm/>=10.0.0|<11.0.0-0",
+          "note": "Requires Node.js 20.19+ on 20.x, 22.13+ on 22.x, or 24+."
+        }
+      ],
+      "requires": {
+        "node": "20.19.0"
+      }
     }
   ]
 }

@@ -58,3 +58,35 @@ test("requires dates for evidenced lines only and reports changes as warnings", 
   assert.equal(check({ ...grouped, vers: "vers:semver/>=12.0.0|<13.0.0" }).issues.length, 0);
   assert.equal(check({ ...grouped, purl: "pkg:docker/library/other" }).issues.length, 0);
 });
+
+test("uses canonical registry keys for a vendor label with a leading zero", () => {
+  const { officialImage: _oldImage, ...base } = expected;
+  const ubuntu: ExpectedRuntime = {
+    ...base,
+    purl: "pkg:generic/ubuntu",
+    lines: [
+      {
+        id: "18.04",
+        sampleVersion: "18.4.0",
+        lineVers: "vers:semver/>=18.4.0|<18.5.0",
+        status: "ended",
+        end: { date: "2023-05-31", precision: "day" },
+      },
+      {
+        id: "20.04",
+        sampleVersion: "20.4.0",
+        lineVers: "vers:semver/>=20.4.0|<20.5.0",
+        status: "ended",
+        end: { date: "2025-05-29", precision: "day" },
+      },
+    ],
+  };
+  const rule = {
+    ...grouped,
+    purl: ubuntu.purl,
+    vers: "vers:semver/<21.0.0",
+    "x-release-line-deadlines": { "18.4": "2023-05-31", "20.4": "2025-05-29" },
+  };
+  const result = checkReleaseLines({ file: "container.json", rule, before: undefined }, [ubuntu]);
+  assert.deepEqual(result, { issues: [], warnings: [] });
+});

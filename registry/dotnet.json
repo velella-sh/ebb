@@ -1384,9 +1384,9 @@
         {
           "title": "WindowsAzure.Storage on NuGet (deprecation metadata)",
           "url": "https://www.nuget.org/packages/WindowsAzure.Storage",
-          "accessedAt": "2026-10-17",
-          "archiveUrl": "https://web.archive.org/web/20261017000000/https://www.nuget.org/packages/WindowsAzure.Storage",
-          "archivedAt": "2026-10-17"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261116055909/https://www.nuget.org/packages/WindowsAzure.Storage/",
+          "archivedAt": "2026-11-16"
         },
         {
           "title": "NuGet package deprecation",
@@ -1401,11 +1401,18 @@
           "accessedAt": "2026-10-17",
           "archiveUrl": "https://web.archive.org/web/20261017000000/https://azure.github.io/azure-sdk/policies_support.html",
           "archivedAt": "2026-10-17"
+        },
+        {
+          "title": "Azure Table Storage SDK migration guide",
+          "url": "https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/tables/Azure.Data.Tables/MigrationGuide.md",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/Azure/azure-sdk-for-net/11d99156352edc21959e930b793e4ff5680c7407/sdk/tables/Azure.Data.Tables/MigrationGuide.md",
+          "archivedAt": "2026-12-04"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-17",
-        "reviewedAt": "2026-10-17",
+        "reviewedAt": "2026-12-05",
         "reviewer": "arminazimi",
         "reviewers": [
           "arminazimi"
@@ -1491,7 +1498,39 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "replacements": [
+        {
+          "purl": "pkg:nuget/Azure.Storage.Blobs",
+          "name": "Azure.Storage.Blobs",
+          "kind": "successor",
+          "note": "For Blob Storage."
+        },
+        {
+          "purl": "pkg:nuget/Azure.Storage.Queues",
+          "name": "Azure.Storage.Queues",
+          "kind": "successor",
+          "note": "For Queue Storage."
+        },
+        {
+          "purl": "pkg:nuget/Azure.Storage.Files.Shares",
+          "name": "Azure.Storage.Files.Shares",
+          "kind": "successor",
+          "note": "For Azure Files shares."
+        },
+        {
+          "purl": "pkg:nuget/Azure.Data.Tables",
+          "name": "Azure.Data.Tables",
+          "kind": "successor",
+          "note": "For Azure Table Storage."
+        },
+        {
+          "purl": "pkg:nuget/Azure.Storage.Common",
+          "name": "Azure.Storage.Common",
+          "kind": "successor",
+          "note": "Shared SDK primitives for the service-specific clients."
+        }
+      ]
     },
     {
       "id": "dotnet.package.microsoft-azure-documentdb.deprecated",
@@ -1508,9 +1547,9 @@
         {
           "title": "Microsoft.Azure.DocumentDB on NuGet (deprecation metadata)",
           "url": "https://www.nuget.org/packages/Microsoft.Azure.DocumentDB",
-          "accessedAt": "2026-10-19",
-          "archiveUrl": "https://web.archive.org/web/20261019000000/https://www.nuget.org/packages/Microsoft.Azure.DocumentDB",
-          "archivedAt": "2026-10-19"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261106065958/https://www.nuget.org/packages/Microsoft.Azure.DocumentDb",
+          "archivedAt": "2026-11-06"
         },
         {
           "title": "NuGet package deprecation",
@@ -1522,7 +1561,7 @@
       ],
       "provenance": {
         "observedAt": "2026-10-19",
-        "reviewedAt": "2026-10-19",
+        "reviewedAt": "2026-12-05",
         "reviewer": "arminazimi",
         "reviewers": [
           "arminazimi"
@@ -1585,7 +1624,14 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
+      "replacements": [
+        {
+          "purl": "pkg:nuget/Microsoft.Azure.Cosmos",
+          "name": "Microsoft.Azure.Cosmos",
+          "kind": "successor"
+        }
+      ]
     },
     {
       "id": "dotnet.package.microsoft-azure-servicebus.deprecated",
@@ -1612,11 +1658,18 @@
           "accessedAt": "2026-10-19",
           "archiveUrl": "https://web.archive.org/web/20261019000000/https://learn.microsoft.com/nuget/nuget-org/deprecate-packages",
           "archivedAt": "2026-10-19"
+        },
+        {
+          "title": "Azure Service Bus SDK migration guide",
+          "url": "https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/servicebus/Azure.Messaging.ServiceBus/MigrationGuide.md",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/Azure/azure-sdk-for-net/11d99156352edc21959e930b793e4ff5680c7407/sdk/servicebus/Azure.Messaging.ServiceBus/MigrationGuide.md",
+          "archivedAt": "2026-12-04"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-19",
-        "reviewedAt": "2026-10-19",
+        "reviewedAt": "2026-12-05",
         "reviewer": "arminazimi",
         "reviewers": [
           "arminazimi"
@@ -1685,7 +1738,15 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
+      "replacements": [
+        {
+          "purl": "pkg:nuget/Azure.Messaging.ServiceBus",
+          "name": "Azure.Messaging.ServiceBus",
+          "kind": "successor",
+          "vers": "vers:nuget/>=7.0.0|<8.0.0-0"
+        }
+      ]
     },
     {
       "id": "dotnet.package.microsoft-azure-storage-blob.deprecated",
@@ -1702,9 +1763,9 @@
         {
           "title": "Microsoft.Azure.Storage.Blob on NuGet (deprecation metadata)",
           "url": "https://www.nuget.org/packages/Microsoft.Azure.Storage.Blob",
-          "accessedAt": "2026-10-19",
-          "archiveUrl": "https://web.archive.org/web/20261019000000/https://www.nuget.org/packages/Microsoft.Azure.Storage.Blob",
-          "archivedAt": "2026-10-19"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260812001506/https://www.nuget.org/packages/Microsoft.Azure.Storage.Blob/",
+          "archivedAt": "2026-08-12"
         },
         {
           "title": "NuGet package deprecation",
@@ -1716,7 +1777,7 @@
       ],
       "provenance": {
         "observedAt": "2026-10-19",
-        "reviewedAt": "2026-10-19",
+        "reviewedAt": "2026-12-05",
         "reviewer": "arminazimi",
         "reviewers": [
           "arminazimi"
@@ -1786,7 +1847,14 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
+      "replacements": [
+        {
+          "purl": "pkg:nuget/Azure.Storage.Blobs",
+          "name": "Azure.Storage.Blobs",
+          "kind": "successor"
+        }
+      ]
     },
     {
       "id": "dotnet.package.microsoft-aspnet-mvc.end-of-support-4",

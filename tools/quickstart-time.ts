@@ -40,6 +40,7 @@ interface Report {
   packageVersion: string;
   runUrl: string;
   recording?: string;
+  candidate?: boolean;
   runners: Measurement[];
 }
 
@@ -174,7 +175,7 @@ export function render(report: Report): string {
       return `| ${runner.os} ${runner.architecture} | ${runner.nodeVersion} | ${timing.medianMs} | ${timing.minMs}–${timing.maxMs} |`;
     });
   const result = [
-    `Cold-start measurements for Ebb \`${report.packageVersion}\` on ${report.date}. Each runner used five fresh npm caches. [CI run](${report.runUrl})`,
+    `Cold-start measurements for Ebb \`${report.packageVersion}\`${report.candidate ? " candidate" : ""} on ${report.date}. Each runner used five fresh npm caches. [CI run](${report.runUrl})`,
     "",
     "| Runner | Node | Median (ms) | Range (ms) |",
     "| --- | --- | ---: | ---: |",
@@ -221,6 +222,7 @@ async function main(): Promise<void> {
       run: { type: "string" },
       recording: { type: "string" },
       budget: { type: "string" },
+      candidate: { type: "boolean" },
     },
     allowPositionals: true,
   });
@@ -251,6 +253,7 @@ async function main(): Promise<void> {
       date: values.date,
       packageVersion: semver(values.version),
       runUrl: values.run,
+      ...(values.candidate && { candidate: true }),
       ...(values.recording !== undefined && { recording: values.recording }),
       runners,
     };

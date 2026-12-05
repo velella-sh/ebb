@@ -1982,9 +1982,9 @@
         {
           "title": "swiftmailer/swiftmailer on Packagist",
           "url": "https://packagist.org/packages/swiftmailer/swiftmailer",
-          "accessedAt": "2026-10-19",
-          "archiveUrl": "https://web.archive.org/web/20261019000000/https://packagist.org/packages/swiftmailer/swiftmailer",
-          "archivedAt": "2026-10-19"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260831163256/https://packagist.org/packages/swiftmailer/swiftmailer",
+          "archivedAt": "2026-08-31"
         },
         {
           "title": "The end of Swiftmailer (Symfony Blog)",
@@ -1996,7 +1996,7 @@
       ],
       "provenance": {
         "observedAt": "2026-10-19",
-        "reviewedAt": "2026-10-19",
+        "reviewedAt": "2026-12-05",
         "reviewer": "arminazimi",
         "reviewers": [
           "arminazimi"
@@ -2078,7 +2078,14 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "replacements": [
+        {
+          "purl": "pkg:composer/symfony/mailer",
+          "name": "symfony/mailer",
+          "kind": "successor"
+        }
+      ]
     },
     {
       "id": "php.package.zendframework.zend-stdlib.abandoned",
@@ -2095,9 +2102,9 @@
         {
           "title": "zendframework/zend-stdlib on Packagist",
           "url": "https://packagist.org/packages/zendframework/zend-stdlib",
-          "accessedAt": "2026-10-19",
-          "archiveUrl": "https://web.archive.org/web/20261019000000/https://packagist.org/packages/zendframework/zend-stdlib",
-          "archivedAt": "2026-10-19"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260614192206/https://packagist.org/packages/zendframework/zend-stdlib",
+          "archivedAt": "2026-06-14"
         },
         {
           "title": "Endings and Beginnings: Goodbye, and Please Welcome the Laminas Project!",
@@ -2109,7 +2116,7 @@
       ],
       "provenance": {
         "observedAt": "2026-10-19",
-        "reviewedAt": "2026-10-19",
+        "reviewedAt": "2026-12-05",
         "reviewer": "arminazimi",
         "reviewers": [
           "arminazimi"
@@ -2177,7 +2184,14 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "replacements": [
+        {
+          "purl": "pkg:composer/laminas/laminas-stdlib",
+          "name": "laminas/laminas-stdlib",
+          "kind": "successor"
+        }
+      ]
     },
     {
       "id": "php.package.doctrine.cache.abandoned",
@@ -2192,21 +2206,28 @@
         {
           "title": "doctrine/cache on Packagist",
           "url": "https://packagist.org/packages/doctrine/cache",
-          "accessedAt": "2026-10-20",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261020000000/https://packagist.org/packages/doctrine/cache",
           "archivedAt": "2026-10-20"
         },
         {
           "title": "doctrine/cache Composer metadata",
           "url": "https://repo.packagist.org/p2/doctrine/cache.json",
-          "accessedAt": "2026-10-20",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261020000000/https://repo.packagist.org/p2/doctrine/cache.json",
           "archivedAt": "2026-10-20"
+        },
+        {
+          "title": "Doctrine Cache migration to a PSR-6 cache",
+          "url": "https://www.doctrine-project.org/projects/doctrine-cache/en/2.2/index",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/doctrine/cache/1ca8f21980e770095a31456042471a57bc4c68fb/docs/en/index.rst",
+          "archivedAt": "2022-05-20"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-20",
-        "reviewedAt": "2026-10-20",
+        "reviewedAt": "2026-12-05",
         "reviewer": "arminazimi",
         "reviewers": [
           "arminazimi"
@@ -2246,7 +2267,16 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "replacement": "Use a PSR-6 or PSR-16 cache library. Doctrine demonstrates symfony/cache with a PSR-6 adapter.",
+      "replacements": [
+        {
+          "purl": "pkg:composer/symfony/cache",
+          "name": "Symfony Cache",
+          "kind": "alternative",
+          "note": "Use DoctrineProvider::wrap() if a consumer still requires the legacy Doctrine Cache interface."
+        }
+      ]
     },
     {
       "id": "php.package.fzaninotto.faker.abandoned",
@@ -2261,21 +2291,21 @@
         {
           "title": "fzaninotto/faker on Packagist",
           "url": "https://packagist.org/packages/fzaninotto/faker",
-          "accessedAt": "2026-10-20",
-          "archiveUrl": "https://web.archive.org/web/20261020000000/https://packagist.org/packages/fzaninotto/faker",
-          "archivedAt": "2026-10-20"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260711175230/https://packagist.org/packages/fzaninotto/faker",
+          "archivedAt": "2026-07-11"
         },
         {
           "title": "fzaninotto/faker Composer metadata",
           "url": "https://repo.packagist.org/p2/fzaninotto/faker.json",
-          "accessedAt": "2026-10-20",
-          "archiveUrl": "https://web.archive.org/web/20261020000000/https://repo.packagist.org/p2/fzaninotto/faker.json",
-          "archivedAt": "2026-10-20"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261018060742/https://repo.packagist.org/p2/fzaninotto/faker.json",
+          "archivedAt": "2026-10-18"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-20",
-        "reviewedAt": "2026-10-20",
+        "reviewedAt": "2026-12-05",
         "reviewer": "arminazimi",
         "reviewers": [
           "arminazimi"
@@ -2315,7 +2345,11 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://packagist.org/packages/fzaninotto/faker"
+      }
     },
     {
       "id": "php.package.sensiolabs.security-checker.abandoned",
@@ -2341,11 +2375,18 @@
           "accessedAt": "2026-10-20",
           "archiveUrl": "https://web.archive.org/web/20261020000000/https://repo.packagist.org/p2/sensiolabs/security-checker.json",
           "archivedAt": "2026-10-20"
+        },
+        {
+          "title": "SensioLabs retirement and Symfony CLI instructions",
+          "url": "https://github.com/sensiolabs/security-checker/blob/master/README.md",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/sensiolabs/security-checker/789ae9a586bef6ec8261cad09c771627e57d13c2/README.md",
+          "archivedAt": "2021-01-15"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-20",
-        "reviewedAt": "2026-10-20",
+        "reviewedAt": "2026-12-05",
         "reviewer": "arminazimi",
         "reviewers": [
           "arminazimi"
@@ -2385,7 +2426,15 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "replacements": [
+        {
+          "purl": "pkg:github/symfony-cli/symfony-cli",
+          "name": "Symfony CLI",
+          "kind": "alternative",
+          "note": "Use the CLI security:check command."
+        }
+      ]
     }
   ]
 }
