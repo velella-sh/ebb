@@ -69,9 +69,9 @@ test("the weekly workflow runs every schedulable importer whose registry file ex
     jobs: {
       draft: {
         permissions: Record<string, string>;
-        strategy: { matrix: { include: Array<{ importer: string; ecosystem: string }> } };
+        strategy: { matrix: string };
       };
-      propose: { permissions: Record<string, string>; strategy: { matrix: { importer: string[] } } };
+      propose: { permissions: Record<string, string>; strategy: { matrix: string } };
     };
   };
   for (const id of UNSCHEDULED_IMPORTERS) {
@@ -87,11 +87,26 @@ test("the weekly workflow runs every schedulable importer whose registry file ex
     })
     .map((importer) => [importer.id, importer.ecosystem])
     .sort();
-  const drafted = workflow.jobs.draft.strategy.matrix.include.map((entry) => [entry.importer, entry.ecosystem]).sort();
+  function matrixOptions<T>(expression: string): [T, T] {
+    assert.match(expression, /fromJSON\(inputs\.k8s-helm-only/);
+    const entries = expression.split("'").filter((entry) => entry.startsWith("{"));
+    assert.equal(entries.length, 2);
+    return [JSON.parse(entries[0]!) as T, JSON.parse(entries[1]!) as T];
+  }
+  const [scopedDraft, weeklyDraft] = matrixOptions<{ include: { importer: string; ecosystem: string }[] }>(
+    workflow.jobs.draft.strategy.matrix,
+  );
+  const [scopedPropose, weeklyPropose] = matrixOptions<{ importer: string[] }>(workflow.jobs.propose.strategy.matrix);
+  const drafted = weeklyDraft.include.map(({ importer, ecosystem }) => [importer, ecosystem]).sort();
   assert.deepEqual(drafted, expected);
   assert.deepEqual(
-    [...workflow.jobs.propose.strategy.matrix.importer].sort(),
+    [...weeklyPropose.importer].sort(),
     expected.map(([id]) => id),
+  );
+  assert.deepEqual(scopedPropose.importer, ["kubernetes-gates", "helm-deprecated"]);
+  assert.deepEqual(
+    scopedDraft.include,
+    scopedPropose.importer.map((importer) => ({ importer, ecosystem: "kubernetes" })),
   );
   for (const id of UNSCHEDULED_IMPORTERS) {
     assert.ok(!drafted.some(([importerId]) => importerId === id), `${id} must not be in the draft matrix`);

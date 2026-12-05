@@ -96,7 +96,7 @@ test("weekly Packagist drafts and scheduled refresh writes require explicit opt-
     readFile(".github/workflows/importers.yml", "utf8"),
     readFile(".github/workflows/packagist-selection.yml", "utf8"),
   ]);
-  assert.match(weekly, /\{ importer: php-2, ecosystem: php \}/);
+  assert.match(weekly, /\{"importer":"php-2","ecosystem":"php"\}/);
   const generate = weekly.split("id: generate")[1]?.split("env:")[0];
   const propose = weekly.split("name: Open or update the pull request")[1]?.split("env:")[0];
   for (const guard of [generate, propose]) {

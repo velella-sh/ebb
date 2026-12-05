@@ -142,8 +142,8 @@ Each cited source tracked by Ebb is evaluated against the following report statu
 | `date-missing` | 0 | Stated deadline not found in source text |
 | `unreachable` | 0 | HTTP error or connection timeout |
 | `blocked` | 0 | Anti-bot challenge or unverified response |
-| `unrecorded` | 659 | Cited in a rule but not yet locked |
-| `stale` | 0 | Past evidence review freshness window |
+| `unrecorded` | 692 | Cited in a rule but not yet locked |
+| `stale` | 0 | Past evidence verification window |
 <!-- ebb-source-status-counts:end -->
 
 
