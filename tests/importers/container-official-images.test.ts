@@ -40,7 +40,14 @@ test("the curated image rules preserve the recorded lifecycle drafts and cite th
     const committed = registry.rules.find((rule) => rule.id === draft.id);
     assert.ok(committed, `${draft.id} is missing from registry/container.json`);
     const { provenance: _draft, sources: draftSources, ...draftBody } = draft;
-    const { provenance: _committed, sources: committedSources, replacements, ...committedBody } = committed;
+    const {
+      provenance: _committed,
+      sources: committedSources,
+      replacements,
+      confidence: _level,
+      confidenceNote: _note,
+      ...committedBody
+    } = committed;
     assert.deepEqual(committedBody, draftBody, draft.id);
     assert.deepEqual(
       withoutAccessDates(committedSources.slice(0, draftSources.length)),

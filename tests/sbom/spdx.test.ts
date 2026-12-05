@@ -3,24 +3,24 @@ import test from "node:test";
 
 import { enrichSbom } from "../../src/sbom/index.js";
 
-const purl = "pkg:npm/node-sass@9.0.0";
-const eol = "https://velella.sh/ebb/api/v1/rules/npm.package.node-sass.eol.json";
-const timestamp = "2024-07-24T00:00:00Z";
+const purl = "pkg:generic/python@3.10.14";
+const eol = "https://velella.sh/ebb/api/v1/rules/python.runtime.eol-3.10-and-older.json";
+const timestamp = "2026-10-01T00:00:00Z";
 
 test("SPDX 2.3 keeps SPDX package data and adds a valid-until date and rule references", () => {
   const input = {
     spdxVersion: "SPDX-2.3",
     packages: [
       {
-        SPDXID: "SPDXRef-sass",
-        name: "node-sass",
-        versionInfo: "9.0.0",
+        SPDXID: "SPDXRef-python",
+        name: "CPython",
+        versionInfo: "3.10.14",
         licenseConcluded: "MIT",
         externalRefs: [{ referenceCategory: "PACKAGE-MANAGER", referenceType: "purl", referenceLocator: purl }],
       },
     ],
     relationships: [
-      { relationshipType: "DESCRIBES", spdxElementId: "SPDXRef-DOCUMENT", relatedSpdxElement: "SPDXRef-sass" },
+      { relationshipType: "DESCRIBES", spdxElementId: "SPDXRef-DOCUMENT", relatedSpdxElement: "SPDXRef-python" },
     ],
   };
   const result = enrichSbom(input, "spdx");
@@ -42,13 +42,13 @@ test("SPDX 3.0 JSON-LD enriches packages identified by the software field or a p
   const input = {
     "@context": "https://spdx.org/rdf/3.0.1/spdx-context.jsonld",
     "@graph": [
-      { type: "software_Package", spdxId: "urn:example:sass", name: "node-sass", software_packageUrl: purl },
+      { type: "software_Package", spdxId: "urn:example:python", name: "CPython", software_packageUrl: purl },
       {
         type: "software_Package",
-        spdxId: "urn:example:sass-other",
-        name: "node-sass",
+        spdxId: "urn:example:python-other",
+        name: "CPython",
         externalIdentifier: [{ type: "ExternalIdentifier", externalIdentifierType: "packageUrl", identifier: purl }],
-        validUntilTime: "2025-01-01T12:30:00Z",
+        validUntilTime: "2026-10-05T12:30:00Z",
         supportLevel: ["limitedSupport"],
       },
       { type: "Relationship", spdxId: "urn:example:relationship" },
@@ -63,7 +63,7 @@ test("SPDX 3.0 JSON-LD enriches packages identified by the software field or a p
   assert.equal(pkg?.validUntilTime, timestamp);
   assert.deepEqual(pkg?.supportLevel, ["endOfSupport"]);
   assert.ok(pkg?.externalRef?.some((ref) => ref.externalRefType === "eolNotice" && ref.locator[0] === eol));
-  assert.equal(supplied?.validUntilTime, "2025-01-01T12:30:00Z");
+  assert.equal(supplied?.validUntilTime, "2026-10-05T12:30:00Z");
   assert.deepEqual(supplied?.supportLevel, ["limitedSupport"]);
   assert.deepEqual(relationship, input["@graph"][2]);
   assert.deepEqual(enrichSbom(document), result);
@@ -74,11 +74,11 @@ test("SPDX 3.0 JSON-LD enriches packages identified by the software field or a p
 });
 
 const spdx3Context = "https://spdx.org/rdf/3.0.1/spdx-context.jsonld";
-const packageId = "urn:example:sass";
+const packageId = "urn:example:python";
 const annotatorId = "urn:ebb:lifecycle:annotator";
-const annotationId = "urn:ebb:lifecycle:annotation:urn%3Aexample%3Asass:npm.package.node-sass.eol";
+const annotationId = "urn:ebb:lifecycle:annotation:urn%3Aexample%3Apython:python.runtime.eol-3.10-and-older";
 const fixedTime = new Date("2030-01-01T10:00:00Z");
-const packageNode = { type: "software_Package", spdxId: packageId, name: "node-sass", software_packageUrl: purl };
+const packageNode = { type: "software_Package", spdxId: packageId, name: "CPython", software_packageUrl: purl };
 
 test("SPDX 3.0.1 adds a graph only when compact package enrichment introduces graph nodes", () => {
   const input = { "@context": spdx3Context, ...packageNode, description: "Producer detail" };
@@ -99,7 +99,7 @@ test("SPDX 3.0.1 adds a graph only when compact package enrichment introduces gr
   assert.deepEqual(input, untouched);
   assert.deepEqual(enrichSbom(result.document, "spdx", new Date("2031-02-01T10:00:00Z")), result);
 
-  const noMatch = { ...input, software_packageUrl: "pkg:npm/ebb-test-unknown@9.0.0" };
+  const noMatch = { ...input, software_packageUrl: "pkg:npm/ebb-test-unknown@3.10.14" };
   assert.deepEqual(enrichSbom(noMatch).document, noMatch);
 });
 
@@ -123,7 +123,7 @@ test("SPDX 3.0.1 registers and refreshes annotations in the document's explicit 
 
   const changedPackage = graph.find((entry) => entry.spdxId === packageId);
   assert.ok(changedPackage && "software_packageUrl" in changedPackage);
-  changedPackage.software_packageUrl = "pkg:npm/ebb-test-unknown@9.0.0";
+  changedPackage.software_packageUrl = "pkg:npm/ebb-test-unknown@3.10.14";
   const refreshed = enrichSbom(result.document).document["@graph"] as typeof graph;
   assert.deepEqual(refreshed[0]?.element, [...existing, annotatorId]);
   assert.ok(refreshed.every((entry) => entry.type !== "Annotation"));

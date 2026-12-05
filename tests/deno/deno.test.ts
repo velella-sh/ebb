@@ -118,7 +118,10 @@ test("deno: checks the packaged root from an HTTP module URL, as on JSR", { skip
       `import { check } from "http://127.0.0.1:${address.port}/dist/src/index.js";
        console.log(JSON.stringify(check("pkg:npm/request", "2.88.2", "2026-12-03")));`,
     ],
-    { timeout: 20_000 },
+    {
+      timeout: 20_000,
+      env: { ...process.env, EBB_DATA_DIR: join(directory, "data-cache"), DENO_DIR: join(directory, "deno-cache") },
+    },
   );
   const { check } = await import("../../src/index.js");
   assert.deepEqual(JSON.parse(stdout), check("pkg:npm/request", "2.88.2", "2026-12-03"));

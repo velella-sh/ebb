@@ -14,7 +14,7 @@ test("sbom enrich writes JSON or a separate output file, and invalid input fails
   const source = JSON.stringify({
     bomFormat: "CycloneDX",
     specVersion: "1.6",
-    components: [{ name: "node-sass", purl: "pkg:npm/node-sass@9.0.0" }],
+    components: [{ name: "CPython", purl: "pkg:generic/python@3.10.14" }],
   });
   writeFileSync(file, source);
   let stdout = "";
@@ -34,7 +34,7 @@ test("sbom enrich writes JSON or a separate output file, and invalid input fails
 
   assert.equal(await runCli(["sbom", "enrich", file, "--format", "cyclonedx"], io), 0);
   const enriched = JSON.parse(stdout);
-  assert.equal(enriched.components[0].properties[0].value, "2024-07-24");
+  assert.equal(enriched.components[0].properties[0].value, "2026-10-01");
   const summary = { checked: 1, enriched: 1, notIdentified: [] };
   assert.deepEqual(JSON.parse(stderr), summary);
 

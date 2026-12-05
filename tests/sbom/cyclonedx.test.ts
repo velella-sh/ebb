@@ -11,16 +11,16 @@ test("CycloneDX enrichment preserves the input, order, unknown fields and unrela
     bomFormat: "CycloneDX",
     specVersion: "1.6",
     version: 1,
-    dependencies: [{ ref: "app", dependsOn: ["sass"] }],
+    dependencies: [{ ref: "app", dependsOn: ["python"] }],
     metadata: { component: { type: "application", name: "app" } },
     components: [
       {
-        name: "node-sass",
-        purl: "pkg:npm/node-sass@9.0.0",
-        "bom-ref": "sass",
+        name: "CPython",
+        purl: "pkg:generic/python@3.10.14",
+        "bom-ref": "python",
         vendorMetadata: { keep: true },
         properties: [{ name: "environment", value: "build" }],
-        externalReferences: [{ type: "website", url: "https://sass-lang.com/" }],
+        externalReferences: [{ type: "website", url: "https://python.org/" }],
         components: [{ name: "unknown", purl: "pkg:npm/ebb-test-unknown@1.0.0" }],
       },
       { name: "bad PURL", purl: "pkg:%ZZ", version: "1.0.0" },
@@ -29,21 +29,21 @@ test("CycloneDX enrichment preserves the input, order, unknown fields and unrela
   const original = structuredClone(input);
   const result = enrichSbom(input);
   const document = result.document as typeof input;
-  const [sass, bad] = document.components;
+  const [python, bad] = document.components;
   assert.deepEqual(result.summary, { checked: 2, enriched: 1, notIdentified: ["app", "bad PURL"] });
-  assert.deepEqual(sass?.properties?.slice(0, 3), [
+  assert.deepEqual(python?.properties?.slice(0, 3), [
     { name: "environment", value: "build" },
-    { name: eol, value: "2024-07-24" },
-    { name: "ebb:lifecycle:ruleId", value: "npm.package.node-sass.eol" },
+    { name: eol, value: "2026-10-01" },
+    { name: "ebb:lifecycle:ruleId", value: "python.runtime.eol-3.10-and-older" },
   ]);
   assert.ok(
-    sass?.externalReferences?.some(
-      (ref) => ref.type === "evidence" && ref.url === `${evidenceBase}npm.package.node-sass.eol.json`,
+    python?.externalReferences?.some(
+      (ref) => ref.type === "evidence" && ref.url === `${evidenceBase}python.runtime.eol-3.10-and-older.json`,
     ),
   );
-  assert.deepEqual(sass?.externalReferences?.[0], input.components[0]?.externalReferences?.[0]);
-  assert.deepEqual(sass?.vendorMetadata, { keep: true });
-  assert.deepEqual(sass?.components, original.components[0]?.components);
+  assert.deepEqual(python?.externalReferences?.[0], input.components[0]?.externalReferences?.[0]);
+  assert.deepEqual(python?.vendorMetadata, { keep: true });
+  assert.deepEqual(python?.components, original.components[0]?.components);
   assert.deepEqual(bad, original.components[1]);
   assert.deepEqual(document.dependencies, original.dependencies);
   assert.deepEqual(input, original);
@@ -51,13 +51,37 @@ test("CycloneDX enrichment preserves the input, order, unknown fields and unrela
   assert.equal(JSON.stringify(enrichSbom(document).document), JSON.stringify(document));
 });
 
+test("a likely rule retains its SBOM evidence without a definitive milestone", () => {
+  const input = {
+    bomFormat: "CycloneDX",
+    specVersion: "1.6",
+    components: [{ name: "node-sass", purl: "pkg:npm/node-sass@9.0.0" }],
+  };
+  const { document, summary } = enrichSbom(input);
+  const component = (
+    document as typeof input & {
+      components: { properties: { name: string; value: string }[] }[];
+    }
+  ).components[0];
+  assert.equal(summary.enriched, 1);
+  assert.ok(
+    component?.properties.some(
+      ({ name, value }) => name === "ebb:lifecycle:ruleId" && value === "npm.package.node-sass.eol",
+    ),
+  );
+  assert.equal(
+    component?.properties.some(({ name }) => name === eol),
+    false,
+  );
+});
+
 test("CycloneDX refresh retains supplier data and removes milestone values owned by Ebb", () => {
   const input = {
     bomFormat: "CycloneDX",
     specVersion: "1.7",
     components: [
-      { name: "Supplier day", purl: "pkg:npm/node-sass@9.0.0", properties: [{ name: eol, value: "2024-07-25" }] },
-      { name: "Ebb day", purl: "pkg:npm/node-sass@9.0.0", properties: [{ name: "unrelated", value: "yes" }] },
+      { name: "Supplier day", purl: "pkg:generic/python@3.10.14", properties: [{ name: eol, value: "2026-10-02" }] },
+      { name: "Ebb day", purl: "pkg:generic/python@3.10.14", properties: [{ name: "unrelated", value: "yes" }] },
     ],
   };
   const first = enrichSbom(input).document as typeof input & {

@@ -135,7 +135,7 @@ describe("GitHub Action (action/main.js)", () => {
     const mock = createMockIo();
     const code = runAction({ INPUT_SBOM: input, INPUT_SBOM_OUTPUT: output, GITHUB_STEP_SUMMARY: summaryPath }, mock.io);
     assert.equal(code, 0, mock.stderr);
-    assert.match(readFileSync(output, "utf8"), /cdx:lifecycle:milestone:endOfLife/);
+    assert.match(readFileSync(output, "utf8"), /ebb:lifecycle:ruleId/);
     assert.equal(readFileSync(input, "utf8"), source);
     const summary = readFileSync(summaryPath, "utf8");
     assert.match(summary, /Ebb SBOM enrichment/);

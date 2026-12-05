@@ -48,7 +48,7 @@ When reading third-party registry data without an explicit level, Ebb continues 
 
 In the first three columns each cell gives the previous reader's level on 2026-12-05, followed by the number of rules that now store that level explicitly. The last column counts rules without an explicit value. `npm run badges` regenerates the current counts from the registry.
 
-The previous reader could derive `confirmed` from an official-source URL and a review date. The new criteria also require recorded date evidence, a human reviewer, and independent support or a documented sole publisher. A lower explicit confirmed count reflects that change of criteria.
+The previous reader could derive `confirmed` from an official-source URL and a review date. The new criteria also require recorded date evidence, a human reviewer, and independent support or a documented sole publisher. A lower explicit confirmed count reflects that change of criteria. The rule can still match and carry its original evidence. SBOM enrichment writes a definitive date only for confirmed calendar-day milestones. For example, the node-sass rule continues to match and provide evidence, with its date omitted from the typed SBOM milestone field.
 
 <!-- ebb-confidence-counts:start -->
 | Registry | Confirmed | Likely | Tentative | Without explicit |

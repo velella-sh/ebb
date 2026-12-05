@@ -17,7 +17,14 @@ for (const version of ["1.6", "1.7"]) {
     const ajv = new Ajv({ strict: false, validateFormats: false });
     for (const ref of references) ajv.addSchema(json(`${base}${version}/${ref}`));
     const validate = ajv.compile(json(`${base}${version}.schema.json`));
-    const input = json(`tests/fixtures/sbom/cyclonedx-${version}.json`);
+    const fixture = json(`tests/fixtures/sbom/cyclonedx-${version}.json`) as { components: unknown[] };
+    const input = {
+      ...fixture,
+      components: [
+        ...fixture.components,
+        { type: "application", name: "CPython", version: "3.10.14", purl: "pkg:generic/python@3.10.14" },
+      ],
+    };
     assert.ok(validate(input), JSON.stringify(validate.errors));
     const { document, summary } = enrichSbom(input, "cyclonedx");
     assert.ok(summary.enriched >= 2);

@@ -123,7 +123,7 @@ Every valid entry in `results` has the schema documented in [Result model](resul
         }
       ],
       "reviewedAt": "2026-10-14",
-      "confidence": "confirmed",
+      "confidence": "likely",
       "replacements": [
         {
           "purl": "pkg:npm/sass",
