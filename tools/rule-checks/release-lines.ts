@@ -4,12 +4,7 @@ import type { RuleLintIssue } from "../../src/rule-lint.js";
 import { releaseLineFromVers, ruleCoversLineRange } from "../../src/rule-versions.js";
 import { loadExpectedRuntimes, type ExpectedRuntime } from "../coverage/runtimes.js";
 
-type RuleDocument = Record<string, unknown> & { id: string };
-interface RuleChange {
-  file: string;
-  rule: RuleDocument;
-  before: RuleDocument | undefined;
-}
+import type { RuleChange, RuleCheck } from "./index.js";
 
 const END_EVENTS = new Set(["end-of-life", "end-of-support", "scheduled-end-of-life", "end-of-extended-support"]);
 
@@ -57,4 +52,5 @@ export function checkReleaseLines({ file, rule, before }: RuleChange, expected: 
 }
 
 const expected = await loadExpectedRuntimes(undefined, true);
-export default (change: RuleChange) => checkReleaseLines(change, expected);
+const check: RuleCheck = (change) => checkReleaseLines(change, expected);
+export default check;
