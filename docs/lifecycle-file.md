@@ -78,13 +78,14 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          path: project
           persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: "22"
       - uses: velella-sh/ebb/validate@4ac7279ff938dd8f7e63526d1bc28da02f170fb2 # v0.2.1
         with:
-          path: lifecycle.json
+          path: project/lifecycle.json
 ```
 
 ## Keep it current
