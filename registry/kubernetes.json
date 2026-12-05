@@ -21719,6 +21719,408 @@
         "reason": "vendor-names-none",
         "source": "https://steve.hipwell.xyz/helm-charts/index.yaml"
       }
+    },
+    {
+      "id": "kubernetes.helm-chart.argo.argocd-applicationset.deprecated",
+      "ecosystem": "kubernetes",
+      "purl": "pkg:generic/helm-chart/argo/argocd-applicationset",
+      "vers": "vers:semver/*",
+      "event": "deprecated",
+      "title": "argo/argocd-applicationset Helm chart is deprecated",
+      "summary": "The publisher marks the newest chart version (1.12.1) deprecated.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "argo Helm chart index",
+          "url": "https://argoproj.github.io/argo-helm/index.yaml",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261017164434id_/https://argoproj.github.io/argo-helm/index.yaml",
+          "archivedAt": "2026-10-17"
+        },
+        {
+          "title": "argo/argocd-applicationset on Artifact Hub",
+          "url": "https://artifacthub.io/packages/helm/argo/argocd-applicationset",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261205195304id_/https://artifacthub.io/packages/helm/argo/argocd-applicationset",
+          "archivedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "upstream",
+        "importer": "helm-deprecated",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "ebb-registry@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The publisher index records the affected chart versions. Human review is required for confirmed confidence.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://argoproj.github.io/argo-helm/index.yaml",
+        "checkedAt": "2026-12-05"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://argoproj.github.io/argo-helm/index.yaml"
+      }
+    },
+    {
+      "id": "kubernetes.helm-chart.bitnami.magento.deprecated",
+      "ecosystem": "kubernetes",
+      "purl": "pkg:generic/helm-chart/bitnami/magento",
+      "vers": "vers:semver/*",
+      "event": "deprecated",
+      "title": "bitnami/magento Helm chart is deprecated",
+      "summary": "The publisher marks the newest chart version (28.0.5) deprecated.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "bitnami Helm chart index",
+          "url": "https://repo.broadcom.com/bitnami-files/index.yaml",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261017164434id_/https://repo.broadcom.com/bitnami-files/index.yaml",
+          "archivedAt": "2026-10-17"
+        },
+        {
+          "title": "bitnami/magento on Artifact Hub",
+          "url": "https://artifacthub.io/packages/helm/bitnami/magento",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261205195413id_/https://artifacthub.io/packages/helm/bitnami/magento",
+          "archivedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "upstream",
+        "importer": "helm-deprecated",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "ebb-registry@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The publisher index records the affected chart versions. Human review is required for confirmed confidence.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://repo.broadcom.com/bitnami-files/index.yaml",
+        "checkedAt": "2026-12-05"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://repo.broadcom.com/bitnami-files/index.yaml"
+      }
+    },
+    {
+      "id": "kubernetes.helm-chart.falcosecurity.falco-exporter.deprecated",
+      "ecosystem": "kubernetes",
+      "purl": "pkg:generic/helm-chart/falcosecurity/falco-exporter",
+      "vers": "vers:semver/*",
+      "event": "deprecated",
+      "title": "falcosecurity/falco-exporter Helm chart is deprecated",
+      "summary": "The publisher marks the newest chart version (0.12.2) deprecated.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "falcosecurity Helm chart index",
+          "url": "https://falcosecurity.github.io/charts/index.yaml",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/falcosecurity/charts/7060264df243ed17e3929e5505fc7037df6e81d4/index.yaml",
+          "archivedAt": "2026-12-01"
+        },
+        {
+          "title": "falcosecurity/falco-exporter on Artifact Hub",
+          "url": "https://artifacthub.io/packages/helm/falcosecurity/falco-exporter",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20240621055953id_/https://artifacthub.io/packages/helm/falcosecurity/falco-exporter",
+          "archivedAt": "2024-06-21"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "upstream",
+        "importer": "helm-deprecated",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "ebb-registry@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The publisher index records the affected chart versions. Human review is required for confirmed confidence.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://falcosecurity.github.io/charts/index.yaml",
+        "checkedAt": "2026-12-05"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://falcosecurity.github.io/charts/index.yaml"
+      }
+    },
+    {
+      "id": "kubernetes.helm-chart.grafana-community.grafana.deprecated",
+      "ecosystem": "kubernetes",
+      "purl": "pkg:generic/helm-chart/grafana-community/grafana",
+      "vers": "vers:semver/5.5.6|5.5.7|10.5.15",
+      "event": "deprecated",
+      "title": "grafana-community/grafana Helm chart has deprecated versions",
+      "summary": "The publisher marks the listed older chart versions deprecated.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "grafana-community Helm chart index",
+          "url": "https://grafana-community.github.io/helm-charts/index.yaml",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/grafana-community/helm-charts/b61af561d4c6947213809a6ba31017a5effbd1d4/index.yaml",
+          "archivedAt": "2026-12-05"
+        },
+        {
+          "title": "grafana-community/grafana on Artifact Hub",
+          "url": "https://artifacthub.io/packages/helm/grafana-community/grafana",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261006141611id_/https://artifacthub.io/packages/helm/grafana-community/grafana",
+          "archivedAt": "2026-10-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "upstream",
+        "importer": "helm-deprecated",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "ebb-registry@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The publisher index records the affected chart versions. Human review is required for confirmed confidence.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://grafana-community.github.io/helm-charts/index.yaml",
+        "checkedAt": "2026-12-05"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://grafana-community.github.io/helm-charts/index.yaml"
+      }
+    },
+    {
+      "id": "kubernetes.helm-chart.kokuwa.fluentd-elasticsearch.deprecated",
+      "ecosystem": "kubernetes",
+      "purl": "pkg:generic/helm-chart/kokuwa/fluentd-elasticsearch",
+      "vers": "vers:semver/*",
+      "event": "deprecated",
+      "title": "kokuwa/fluentd-elasticsearch Helm chart is deprecated",
+      "summary": "The publisher marks the newest chart version (15.0.0) deprecated.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "kokuwa Helm chart index",
+          "url": "https://kokuwaio.github.io/helm-charts/index.yaml",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/kokuwaio/helm-charts/f4c6acbdf0e8b0c86a2093407e5db52478e75913/index.yaml",
+          "archivedAt": "2026-10-21"
+        },
+        {
+          "title": "kokuwa/fluentd-elasticsearch on Artifact Hub",
+          "url": "https://artifacthub.io/packages/helm/kokuwa/fluentd-elasticsearch",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260617232530id_/https://artifacthub.io/packages/helm/kokuwa/fluentd-elasticsearch",
+          "archivedAt": "2026-06-17"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "upstream",
+        "importer": "helm-deprecated",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "ebb-registry@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The publisher index records the affected chart versions. Human review is required for confirmed confidence.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://kokuwaio.github.io/helm-charts/index.yaml",
+        "checkedAt": "2026-12-05"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://kokuwaio.github.io/helm-charts/index.yaml"
+      }
+    },
+    {
+      "id": "kubernetes.helm-chart.stevehipwell.confluence-server.deprecated",
+      "ecosystem": "kubernetes",
+      "purl": "pkg:generic/helm-chart/stevehipwell/confluence-server",
+      "vers": "vers:semver/5.5.18",
+      "event": "deprecated",
+      "title": "stevehipwell/confluence-server Helm chart has deprecated versions",
+      "summary": "The publisher marks the listed older chart versions deprecated.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "stevehipwell Helm chart index",
+          "url": "https://steve.hipwell.xyz/helm-charts/index.yaml",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/stevehipwell/helm-charts/c74ff5b3882513af7ef484fad6fc606379d63a6b/index.yaml",
+          "archivedAt": "2026-12-02"
+        },
+        {
+          "title": "stevehipwell/confluence-server on Artifact Hub",
+          "url": "https://artifacthub.io/packages/helm/stevehipwell/confluence-server",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261205195659id_/https://artifacthub.io/packages/helm/stevehipwell/confluence-server",
+          "archivedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "upstream",
+        "importer": "helm-deprecated",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "ebb-registry@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The publisher index records the affected chart versions. Human review is required for confirmed confidence.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://steve.hipwell.xyz/helm-charts/index.yaml",
+        "checkedAt": "2026-12-05"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://steve.hipwell.xyz/helm-charts/index.yaml"
+      }
     }
   ]
 }

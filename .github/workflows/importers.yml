@@ -25,7 +25,7 @@ on:
 permissions: {}
 
 concurrency:
-  group: importers
+  group: ${{ inputs.k8s-helm-only && github.ref_name != github.event.repository.default_branch && 'importers-k8s-helm-preview' || 'importers' }}
   cancel-in-progress: false
 
 jobs:
@@ -47,54 +47,55 @@ jobs:
       contents: read
     strategy:
       fail-fast: false
-      matrix:
-        include:
-          - { importer: ci-images-1, ecosystem: ci-images }
-          - { importer: cle, ecosystem: java }
-          - { importer: container-official-images, ecosystem: container }
-          - { importer: container-tags, ecosystem: container }
-          - { importer: cpp-1, ecosystem: cpp }
-          - { importer: dart-1, ecosystem: dart }
-          - { importer: database-1, ecosystem: database }
-          - { importer: database-2, ecosystem: database }
-          - { importer: dotnet-1, ecosystem: dotnet }
-          - { importer: dotnet-2, ecosystem: dotnet }
-          - { importer: endoflife-date, ecosystem: container }
-          - { importer: actions-archived, ecosystem: github-actions }
-          - { importer: github-actions-runtime, ecosystem: github-actions }
-          - { importer: runner-images, ecosystem: github-actions }
-          - { importer: go-1, ecosystem: go }
-          - { importer: go-2, ecosystem: go }
-          - { importer: java-1, ecosystem: java }
-          - { importer: java-2, ecosystem: java }
-          - { importer: kubernetes-1, ecosystem: kubernetes }
-          - { importer: kubernetes-gates, ecosystem: kubernetes }
-          - { importer: helm-deprecated, ecosystem: kubernetes }
-          - { importer: managed-aws-database, ecosystem: database }
-          - { importer: managed-aws-kubernetes, ecosystem: kubernetes }
-          - { importer: managed-azure-database, ecosystem: database }
-          - { importer: managed-azure-kubernetes, ecosystem: kubernetes }
-          - { importer: managed-google-database, ecosystem: database }
-          - { importer: managed-google-kubernetes, ecosystem: kubernetes }
-          - { importer: nodejs-schedule, ecosystem: nodejs }
-          - { importer: npm-deprecated, ecosystem: npm }
-          - { importer: osv, ecosystem: osv }
-          - { importer: php-1, ecosystem: php }
-          - { importer: php-2, ecosystem: php }
-          - { importer: pypi-inactive, ecosystem: python }
-          - { importer: pypi-status, ecosystem: python }
-          - { importer: python-release-cycle, ecosystem: python }
-          - { importer: ruby-1, ecosystem: ruby }
-          - { importer: rust-1, ecosystem: rust }
-          - { importer: serverless-1, ecosystem: serverless }
-          - { importer: serverless-2, ecosystem: serverless }
-          - { importer: shell-1, ecosystem: shell }
-          - { importer: swift-1, ecosystem: swift }
-          - { importer: terraform-1, ecosystem: terraform }
+      matrix: >-
+        ${{ fromJSON(inputs.k8s-helm-only
+          && '{"include":[{"importer":"kubernetes-gates","ecosystem":"kubernetes"},{"importer":"helm-deprecated","ecosystem":"kubernetes"}]}'
+          || '{"include":[
+          {"importer":"ci-images-1","ecosystem":"ci-images"},
+          {"importer":"cle","ecosystem":"java"},
+          {"importer":"container-official-images","ecosystem":"container"},
+          {"importer":"container-tags","ecosystem":"container"},
+          {"importer":"cpp-1","ecosystem":"cpp"},
+          {"importer":"dart-1","ecosystem":"dart"},
+          {"importer":"database-1","ecosystem":"database"},
+          {"importer":"database-2","ecosystem":"database"},
+          {"importer":"dotnet-1","ecosystem":"dotnet"},
+          {"importer":"dotnet-2","ecosystem":"dotnet"},
+          {"importer":"endoflife-date","ecosystem":"container"},
+          {"importer":"actions-archived","ecosystem":"github-actions"},
+          {"importer":"github-actions-runtime","ecosystem":"github-actions"},
+          {"importer":"runner-images","ecosystem":"github-actions"},
+          {"importer":"go-1","ecosystem":"go"},
+          {"importer":"go-2","ecosystem":"go"},
+          {"importer":"java-1","ecosystem":"java"},
+          {"importer":"java-2","ecosystem":"java"},
+          {"importer":"kubernetes-1","ecosystem":"kubernetes"},
+          {"importer":"kubernetes-gates","ecosystem":"kubernetes"},
+          {"importer":"helm-deprecated","ecosystem":"kubernetes"},
+          {"importer":"managed-aws-database","ecosystem":"database"},
+          {"importer":"managed-aws-kubernetes","ecosystem":"kubernetes"},
+          {"importer":"managed-azure-database","ecosystem":"database"},
+          {"importer":"managed-azure-kubernetes","ecosystem":"kubernetes"},
+          {"importer":"managed-google-database","ecosystem":"database"},
+          {"importer":"managed-google-kubernetes","ecosystem":"kubernetes"},
+          {"importer":"nodejs-schedule","ecosystem":"nodejs"},
+          {"importer":"npm-deprecated","ecosystem":"npm"},
+          {"importer":"osv","ecosystem":"osv"},
+          {"importer":"php-1","ecosystem":"php"},
+          {"importer":"php-2","ecosystem":"php"},
+          {"importer":"pypi-inactive","ecosystem":"python"},
+          {"importer":"pypi-status","ecosystem":"python"},
+          {"importer":"python-release-cycle","ecosystem":"python"},
+          {"importer":"ruby-1","ecosystem":"ruby"},
+          {"importer":"rust-1","ecosystem":"rust"},
+          {"importer":"serverless-1","ecosystem":"serverless"},
+          {"importer":"serverless-2","ecosystem":"serverless"},
+          {"importer":"shell-1","ecosystem":"shell"},
+          {"importer":"swift-1","ecosystem":"swift"},
+          {"importer":"terraform-1","ecosystem":"terraform"}
+          ]}') }}
     env:
-      IMPORTER_DISABLED: >-
-        ${{ (inputs.k8s-helm-only && matrix.importer != 'kubernetes-gates' && matrix.importer != 'helm-deprecated')
-        || (contains(fromJSON('["actions-archived","runner-images"]'), matrix.importer) && vars.EBB_ACTION_RETIREMENTS != 'true') }}
+      IMPORTER_DISABLED: ${{ contains(fromJSON('["actions-archived","runner-images"]'), matrix.importer) && vars.EBB_ACTION_RETIREMENTS != 'true' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         if: env.IMPORTER_DISABLED != 'true'
@@ -272,55 +273,25 @@ jobs:
       pull-requests: write
     strategy:
       fail-fast: false
-      matrix:
-        importer:
-          - ci-images-1
-          - cle
-          - container-official-images
-          - container-tags
-          - cpp-1
-          - dart-1
-          - database-1
-          - database-2
-          - dotnet-1
-          - dotnet-2
-          - endoflife-date
-          - actions-archived
-          - github-actions-runtime
-          - runner-images
-          - go-1
-          - go-2
-          - java-1
-          - java-2
-          - kubernetes-1
-          - kubernetes-gates
-          - helm-deprecated
-          - managed-aws-database
-          - managed-aws-kubernetes
-          - managed-azure-database
-          - managed-azure-kubernetes
-          - managed-google-database
-          - managed-google-kubernetes
-          - nodejs-schedule
-          - npm-deprecated
-          - osv
-          - php-1
-          - php-2
-          - pypi-inactive
-          - pypi-status
-          - python-release-cycle
-          - ruby-1
-          - rust-1
-          - serverless-1
-          - serverless-2
-          - shell-1
-          - swift-1
-          - terraform-1
+      matrix: >-
+        ${{ fromJSON(inputs.k8s-helm-only
+          && '{"importer":["kubernetes-gates","helm-deprecated"]}'
+          || '{"importer":[
+          "ci-images-1", "cle", "container-official-images", "container-tags", "cpp-1",
+          "dart-1", "database-1", "database-2", "dotnet-1", "dotnet-2",
+          "endoflife-date", "actions-archived", "github-actions-runtime", "runner-images", "go-1",
+          "go-2", "java-1", "java-2", "kubernetes-1", "kubernetes-gates",
+          "helm-deprecated", "managed-aws-database", "managed-aws-kubernetes", "managed-azure-database", "managed-azure-kubernetes",
+          "managed-google-database", "managed-google-kubernetes", "nodejs-schedule", "npm-deprecated", "osv",
+          "php-1", "php-2", "pypi-inactive", "pypi-status", "python-release-cycle",
+          "ruby-1", "rust-1", "serverless-1", "serverless-2", "shell-1",
+          "swift-1", "terraform-1"
+          ]}') }}
     env:
       IMPORTER_DISABLED: >-
-        ${{ (inputs.k8s-helm-only && matrix.importer != 'kubernetes-gates' && matrix.importer != 'helm-deprecated')
-        || (contains(fromJSON('["actions-archived","runner-images"]'), matrix.importer) && vars.EBB_ACTION_RETIREMENTS != 'true')
-        || (needs.draft.result != 'success' && !startsWith(matrix.importer, 'pypi-')) }}
+        ${{ (contains(fromJSON('["actions-archived","runner-images"]'), matrix.importer) && vars.EBB_ACTION_RETIREMENTS != 'true')
+        || (needs.draft.result != 'success' && !startsWith(matrix.importer, 'pypi-')
+        && !contains(fromJSON('["kubernetes-gates","helm-deprecated"]'), matrix.importer)) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         if: env.IMPORTER_DISABLED != 'true'

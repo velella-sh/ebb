@@ -2279,6 +2279,61 @@
       "purl": "pkg:generic/helm-chart/stevehipwell/nexus3",
       "version": "5.28.0",
       "rules": []
+    },
+    {
+      "purl": "pkg:generic/helm-chart/argo/argocd-applicationset",
+      "version": "1.12.1",
+      "rules": ["kubernetes.helm-chart.argo.argocd-applicationset.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/bitnami/magento",
+      "version": "28.0.5",
+      "rules": ["kubernetes.helm-chart.bitnami.magento.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/falcosecurity/falco-exporter",
+      "version": "0.12.2",
+      "rules": ["kubernetes.helm-chart.falcosecurity.falco-exporter.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/falcosecurity/falco",
+      "version": "9.2.2",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/helm-chart/grafana-community/grafana",
+      "version": "10.5.15",
+      "rules": ["kubernetes.helm-chart.grafana-community.grafana.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/grafana-community/grafana",
+      "version": "5.5.7",
+      "rules": ["kubernetes.helm-chart.grafana-community.grafana.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/grafana-community/grafana",
+      "version": "5.5.6",
+      "rules": ["kubernetes.helm-chart.grafana-community.grafana.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/grafana-community/grafana",
+      "version": "14.7.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/helm-chart/kokuwa/fluentd-elasticsearch",
+      "version": "15.0.0",
+      "rules": ["kubernetes.helm-chart.kokuwa.fluentd-elasticsearch.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/stevehipwell/confluence-server",
+      "version": "5.5.18",
+      "rules": ["kubernetes.helm-chart.stevehipwell.confluence-server.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/stevehipwell/confluence-server",
+      "version": "5.7.1",
+      "rules": []
     }
   ]
 }

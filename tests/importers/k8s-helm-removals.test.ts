@@ -110,6 +110,43 @@ test("publisher index rounds never turn creation time or age into a deprecation 
   assert.ok(ignored.observations.every(({ reason }) => reason));
 });
 
+test("publisher failures preserve the ranked repository order and do not hide other observations", async () => {
+  const repositories = { first: "https://first.example", second: "https://second.example" };
+  const selected: HelmSelection = {
+    ...selection,
+    repositories,
+    charts: [
+      ["first", "loki", 2],
+      ["second", "loki-stack", 1],
+    ],
+  };
+  let releaseFirst: () => void = () => {};
+  const waitForSecond = new Promise<void>((resolve) => {
+    releaseFirst = resolve;
+  });
+  const result = await collectHelmEvidence(selected, repositories, {
+    ...context,
+    async fetchText(url) {
+      if (url === "https://first.example/index.yaml") {
+        await waitForSecond;
+        throw new Error("Index unavailable");
+      }
+      releaseFirst();
+      return grafana;
+    },
+  });
+  assert.deepEqual(
+    result.observations.map(({ repository }) => repository),
+    ["first", "second"],
+  );
+  assert.match(result.observations[0]?.reason ?? "", /Index unavailable/);
+  assert.equal(result.observations[1]?.affected, "all");
+  assert.deepEqual(
+    result.indexes.map(({ repository }) => repository),
+    ["second"],
+  );
+});
+
 test("only an explicitly named active same-repository successor is drafted", () => {
   const chart = (version: string, deprecated: boolean, description: string) => ({
     version,
@@ -121,13 +158,15 @@ test("only an explicitly named active same-repository successor is drafted", () 
     entries: {
       old: [chart("1.0.0", true, "Use demo/new instead.")],
       unrelated: [chart("1.0.0", true, "Use upstream/new instead.")],
+      local: [chart("1.0.0", true, "Use the `new` chart instead.")],
       new: [chart("2.0.0", false, "")],
       conflict: [chart("1.0.0+a", true, ""), chart("1.0.0+b", false, "")],
     },
   });
-  const [old, unrelated, conflict] = readHelmIndex("demo", ["old", "unrelated", "conflict"], input);
+  const [old, unrelated, local, conflict] = readHelmIndex("demo", ["old", "unrelated", "local", "conflict"], input);
   assert.equal(old?.successor, "new");
   assert.equal(unrelated?.successor, undefined);
+  assert.equal(local?.successor, "new");
   assert.ok(conflict?.reason);
 });
 
@@ -141,13 +180,14 @@ test("offline coverage matches checked-in metrics and the importer rules can be 
   const data = [...gate.rules, ...helm.rules];
   const staged = k8sHelmCoverage(recordedGates, recordedCharts, data);
   assert.equal(staged.gates.releases["1.33"]?.covered, 16);
-  assert.equal(staged.helm.covered, 29);
-  assert.equal(baseline.helm.observed, 228);
-  assert.equal(baseline.helm.chartWideDeprecated, 27);
+  assert.equal(staged.helm.covered, 40);
+  assert.equal(baseline.helm.observed, 423);
+  assert.equal(baseline.helm.covered, 23);
+  assert.equal(baseline.helm.chartWideDeprecated, 35);
   const overbroad = helm.rules.map((rule) =>
     rule.purl.endsWith("/grafana/k8s-monitoring") ? { ...rule, vers: "vers:semver/*" } : rule,
   );
-  assert.equal(k8sHelmCoverage(recordedGates, recordedCharts, overbroad).helm.covered, 28);
+  assert.equal(k8sHelmCoverage(recordedGates, recordedCharts, overbroad).helm.covered, 39);
   const client = createEbb({ ecosystems: [{ ecosystem: "kubernetes", rules: data }], asOf: "2026-12-05" });
   assert.equal(client.check("pkg:generic/kubernetes/feature-gate/APIListChunking", "1.33.0").status, "removed");
   assert.equal(client.check("pkg:generic/kubernetes/feature-gate/APIListChunking", "1.32.0").status, "ok");

@@ -37,6 +37,11 @@
       "sha256": "d4397d9fd1e6de916d8116b454879b897fb1ebbefa50ac28eace39c6642d7d79"
     },
     {
+      "repository": "external-dns",
+      "url": "https://kubernetes-sigs.github.io/external-dns/index.yaml",
+      "sha256": "3310d64743bb6324cfd7767115ad88c5478ed066caed71a536855d1806108e2a"
+    },
+    {
       "repository": "aws",
       "url": "https://aws.github.io/eks-charts/index.yaml",
       "sha256": "ab4568211ca22afbfefcbd8ff1b3a91ae1d6ecf5a851dc4dbf1d3bc7a2afc952"
@@ -47,9 +52,39 @@
       "sha256": "45650dab2c4e50c9a808cce86aab506b15d46a579b2dcd7ef51e35b78b5b9457"
     },
     {
+      "repository": "vmware-tanzu",
+      "url": "https://vmware-tanzu.github.io/helm-charts/index.yaml",
+      "sha256": "6bcc85b1c3b604df4bdd650b03d490957d63dd5ad6b42cdcc46b90ce466d3670"
+    },
+    {
+      "repository": "nextcloud",
+      "url": "https://nextcloud.github.io/helm/index.yaml",
+      "sha256": "0dba01c66190421e48ba81bec72430aa3590f40d3b692b14b401f4a9ecf294f4"
+    },
+    {
       "repository": "istio-official",
       "url": "https://istio-release.storage.googleapis.com/charts/index.yaml",
       "sha256": "a448228c5d44649462331055517de2f5f56dd640a962bdf35b37047fd307c22b"
+    },
+    {
+      "repository": "fluent",
+      "url": "https://fluent.github.io/helm-charts/index.yaml",
+      "sha256": "f3d7585fee23db0333b5ea6125efce93005f4f6cefbc8b9e310f5efc0d8f2f89"
+    },
+    {
+      "repository": "oauth2-proxy",
+      "url": "https://oauth2-proxy.github.io/manifests/index.yaml",
+      "sha256": "ab53c205d78152ad02b2fff24b8d6d8bb4607b66c838aafe15cced159b8c60ad"
+    },
+    {
+      "repository": "kedacore",
+      "url": "https://kedacore.github.io/charts/index.yaml",
+      "sha256": "509bc47f84b384c9281c64df05ab6b8a541d29c2cf2349d612a9b715c711a7bd"
+    },
+    {
+      "repository": "nfs-subdir-external-provisioner",
+      "url": "https://kubernetes-sigs.github.io/nfs-subdir-external-provisioner/index.yaml",
+      "sha256": "ab79e97b541fe18f4d19aa12c6fbfce4d892cb16d4feca1d92f006d8e0adbef1"
     },
     {
       "repository": "community-charts",
@@ -57,9 +92,94 @@
       "sha256": "2211146de0ca8042ef21ca92af567b55641bcc3cb7c6e866de903a3113f71be6"
     },
     {
+      "repository": "mojo2600",
+      "url": "https://mojo2600.github.io/pihole-kubernetes/index.yaml",
+      "sha256": "33eb3cfab163ab388b2e26feff2441d6760380d0f9ac575b2e9f4f3c83bcea3d"
+    },
+    {
+      "repository": "jaegertracing",
+      "url": "https://jaegertracing.github.io/helm-charts/index.yaml",
+      "sha256": "b5bd7146b23b9290e2ea1607d3e28b56907a6791a83953c9ee5dd20e8488a1a3"
+    },
+    {
+      "repository": "pmint93",
+      "url": "https://pmint93.github.io/helm-charts/index.yaml",
+      "sha256": "fa8e4c7b44e8aa2b87ba5c5827eed970ecf9efa390c61c866b9abf6d18bce104"
+    },
+    {
+      "repository": "nats",
+      "url": "https://nats-io.github.io/k8s/helm/charts/index.yaml",
+      "sha256": "806c404b860e4a0a112b6acd5048716a114267602a34129dccf7b9afd17a1ca2"
+    },
+    {
+      "repository": "sonatype",
+      "url": "https://sonatype.github.io/helm3-charts/index.yaml",
+      "sha256": "169b781627789670df49efc3bac4930097f2310f4caf5d757d85e80761e0188e"
+    },
+    {
+      "repository": "ollama-helm",
+      "url": "https://otwld.github.io/ollama-helm/index.yaml",
+      "sha256": "38d34d3846fe19192dcb8165f71984f4120eb797dcb15908ff41f6fe576934ea"
+    },
+    {
+      "repository": "falcosecurity",
+      "url": "https://falcosecurity.github.io/charts/index.yaml",
+      "sha256": "77388e25a60a538d9c22b5f8db88d93ffd453c83386fb6bc5cb0bff05e6064f2"
+    },
+    {
+      "repository": "opentelemetry-helm",
+      "url": "https://open-telemetry.github.io/opentelemetry-helm-charts/index.yaml",
+      "sha256": "f2a731132950809496c18fa209b0cdfcd68812b7b309efd692ef5f4afaaf62ff"
+    },
+    {
+      "repository": "kvaps",
+      "url": "https://kvaps.github.io/charts/index.yaml",
+      "sha256": "99ebd389a80c0031fe700df0e61d93eaa865972f8a7b665617a3fe020715e402"
+    },
+    {
+      "repository": "chartmuseum",
+      "url": "https://chartmuseum.github.io/charts/index.yaml",
+      "sha256": "696b6100945a26d4161f9726d88d565d294c542b8d7f81be77008919521e0ec2"
+    },
+    {
+      "repository": "grafana-community",
+      "url": "https://grafana-community.github.io/helm-charts/index.yaml",
+      "sha256": "599883a856ec54f3a769133dd2d7a9e2ab53aafc67a6fc3b377586c328cf1dfc"
+    },
+    {
+      "repository": "codecentric",
+      "url": "https://codecentric.github.io/helm-charts/index.yaml",
+      "sha256": "f6b42e107a5e8dfe70f4418fe78d91542268486c192c1e4a0af467c983924479"
+    },
+    {
+      "repository": "trivy-operator",
+      "url": "https://aquasecurity.github.io/helm-charts/index.yaml",
+      "sha256": "8a8b391f9bd6a455c99fa31f07ed25d278a27280d5ac1594cf778d090f907439"
+    },
+    {
       "repository": "victoriametrics",
       "url": "https://victoriametrics.github.io/helm-charts/index.yaml",
       "sha256": "64479c109e743ac004f3075594cec1d8fa5e8d8656d890d2b186e79d747e2279"
+    },
+    {
+      "repository": "minecraft-server-charts",
+      "url": "https://itzg.github.io/minecraft-server-charts/index.yaml",
+      "sha256": "80d7af8ef2076f93b6f1ce5c4214fdf39e5005297c724aa38afa5bbf1efd1db8"
+    },
+    {
+      "repository": "opensearch-project-helm-charts",
+      "url": "https://opensearch-project.github.io/helm-charts/index.yaml",
+      "sha256": "f808f3d26da84213d14410f096d415adc1597dd237f68d5f1e1412b9d8186448"
+    },
+    {
+      "repository": "kured",
+      "url": "https://kubereboot.github.io/charts/index.yaml",
+      "sha256": "2b8a931f4e1c12af06aa38f137937e40fc5f5cdf60df49066a357eb769afd98a"
+    },
+    {
+      "repository": "airbyte",
+      "url": "https://airbytehq.github.io/helm-charts/index.yaml",
+      "sha256": "36f616bc815b47c6f293523660eee443d2c2d5eb424a4822fc77cf23126f1216"
     },
     {
       "repository": "atlassian-data-center",
@@ -67,9 +187,39 @@
       "sha256": "08f8a18b62c15787b9daea2d9b9dc10b6dca66bbab9fafc6e35b127cac30375d"
     },
     {
+      "repository": "qdrant",
+      "url": "https://qdrant.github.io/qdrant-helm/index.yaml",
+      "sha256": "bb82fa9224c2515db9eb4d2e4a80e813259a2a982f0ea8f069d17eb7be6f049f"
+    },
+    {
+      "repository": "trino",
+      "url": "https://trinodb.github.io/charts/index.yaml",
+      "sha256": "05a48736cfde42e7b1b322a67a490170060d9a47f456d551da04ad6024c8ef66"
+    },
+    {
       "repository": "stevehipwell",
       "url": "https://steve.hipwell.xyz/helm-charts/index.yaml",
       "sha256": "57e3be2eac6d3dc3a0e82b84ea4fa1d60f07dd92dbc0c805bfa35949cfa05d40"
+    },
+    {
+      "repository": "zabbix-community",
+      "url": "https://zabbix-community.github.io/helm-zabbix/index.yaml",
+      "sha256": "933446163a133464266605ea90389f49caa2748951fefdf6215f92b5e209f9d0"
+    },
+    {
+      "repository": "onepassword-connect",
+      "url": "https://1password.github.io/connect-helm-charts/index.yaml",
+      "sha256": "79b32157a81f5d85b7b6f2b12f69e266b714a2513c7a42089bd5bc0de0e62a6a"
+    },
+    {
+      "repository": "opencost",
+      "url": "https://opencost.github.io/opencost-helm-chart/index.yaml",
+      "sha256": "543114021381985f48c4029cea2eff1572df7de74a16534d6b4309c668d5e2f7"
+    },
+    {
+      "repository": "policy-reporter",
+      "url": "https://kyverno.github.io/policy-reporter/index.yaml",
+      "sha256": "7f9926aa0551e48e74021ae6c4e1db09774748570fed095fae65be1007a2fed7"
     },
     {
       "repository": "deliveryhero",
@@ -77,14 +227,699 @@
       "sha256": "4e34967f41d5cc26f9f48b811af3dfae7a5d175123f9cf6e6737dfa2ea14c74c"
     },
     {
+      "repository": "fluxcd-community",
+      "url": "https://fluxcd-community.github.io/helm-charts/index.yaml",
+      "sha256": "a72317da5bfd4a3a47bf59a220e38d9c94842cb353d94dcf946d86479c03ac6b"
+    },
+    {
+      "repository": "docker-postfix",
+      "url": "https://bokysan.github.io/docker-postfix/index.yaml",
+      "sha256": "8b48ef2afc9ddb202f1045c8d4dc9cfce74f20994bef22201b10df555db1ea46"
+    },
+    {
+      "repository": "gissilabs",
+      "url": "https://gissilabs.github.io/charts/index.yaml",
+      "sha256": "8f19a7ca3261a7fb389d07a54422e746c104385cbf9e49b9447a750d2ec61910"
+    },
+    {
+      "repository": "enapter",
+      "url": "https://enapter.github.io/charts/index.yaml",
+      "sha256": "725faccf9f189ed6efac0f9380cfbae7f0cb827be7e460e6b5dbf727fd8acc42"
+    },
+    {
+      "repository": "rocketchat-server",
+      "url": "https://rocketchat.github.io/helm-charts/index.yaml",
+      "sha256": "f4c9d789406554f929612faefbc19b4b444a4c1b3cab17cd2a9208d3d91ca671"
+    },
+    {
+      "repository": "helm-openldap",
+      "url": "https://jp-gouin.github.io/helm-openldap/index.yaml",
+      "sha256": "08fe644e5d5788dbe57a1c6944a3fe43085dc491b74f2c6c06abf13fb21e0f12"
+    },
+    {
+      "repository": "oteemo-charts",
+      "url": "https://oteemo.github.io/charts/index.yaml",
+      "sha256": "990ac72834ab31aacfb615e22f3e80db4fead2c79b121208962e8662ab369be8"
+    },
+    {
+      "repository": "crowdsec",
+      "url": "https://crowdsecurity.github.io/helm-charts/index.yaml",
+      "sha256": "8af5f15d1edd7846559b7ea914c0acd0fb441c8487dee131e7ec19fe272f607a"
+    },
+    {
+      "repository": "semaphoreui",
+      "url": "https://semaphoreui.github.io/charts/index.yaml",
+      "sha256": "4ccac7d9e83dfb6ec0625d5f81065569f6ce0f6c3947008a92a27c4123b2eb36"
+    },
+    {
+      "repository": "mailu",
+      "url": "https://mailu.github.io/helm-charts/index.yaml",
+      "sha256": "404add7eb70f469c325e179790eb1869d7aca70b8ab1e3728dc43be33d6c507b"
+    },
+    {
+      "repository": "portainer",
+      "url": "https://portainer.github.io/k8s/index.yaml",
+      "sha256": "10942f63bf49ec3b3121056f312e126f430d1265016469dbfb80709794ebb5c3"
+    },
+    {
+      "repository": "atlantis",
+      "url": "https://runatlantis.github.io/helm-charts/index.yaml",
+      "sha256": "064abec00426baca3e0860959e05bd40839b1586609c606c1f62ff369750342b"
+    },
+    {
+      "repository": "dependencytrack",
+      "url": "https://dependencytrack.github.io/helm-charts/index.yaml",
+      "sha256": "9240d2b840da37575fcd09adb8b6af9ff4a909ce7c25496b5c106dcdd3350fc9"
+    },
+    {
+      "repository": "jouve",
+      "url": "https://jouve.github.io/charts/index.yaml",
+      "sha256": "7f1e8fbac81d292db927560abcab527da1adade3b9583da0bd73ffb2be1a0a06"
+    },
+    {
+      "repository": "seaweedfs",
+      "url": "https://seaweedfs.github.io/seaweedfs/helm/index.yaml",
+      "sha256": "54291c25d21d2973054aafb28c6541547a8236298716963089bb0492c35d516a"
+    },
+    {
+      "repository": "node-red",
+      "url": "https://schwarzit.github.io/node-red-chart/index.yaml",
+      "sha256": "d883a0f919e34c6f2995429ed5a1afb2a03617cf4984655d7b5e91864faa963d"
+    },
+    {
+      "repository": "mongodb-helm-charts",
+      "url": "https://mongodb.github.io/helm-charts/index.yaml",
+      "sha256": "03feec87cb50d5476ee168e67e6cf4ee82a26927fde5316641bc92c9e605d6b5"
+    },
+    {
       "repository": "groundhog2k",
       "url": "https://groundhog2k.github.io/helm-charts/index.yaml",
       "sha256": "cce8a32ef9851dbfea2a54c867ed7654f7204ea35e540c0740607e99bcdaef0c"
     },
     {
+      "repository": "fission-charts",
+      "url": "https://fission.github.io/fission-charts/index.yaml",
+      "sha256": "54e29fcbccad343596b89562c0edac3aefe60d5de021c358f8b45727f4bdda8e"
+    },
+    {
+      "repository": "ygqygq2",
+      "url": "https://ygqygq2.github.io/charts/index.yaml",
+      "sha256": "953613a4076705860ac7722aa26d6c3f3f1df53983bf5fea9103fc61713fa898"
+    },
+    {
+      "repository": "douban",
+      "url": "https://douban.github.io/charts/index.yaml",
+      "sha256": "4e7efe143f018cfac2009ae5048df526124fdab056136e0ebe8b098f34d30a64"
+    },
+    {
+      "repository": "openbao",
+      "url": "https://openbao.github.io/openbao-helm/index.yaml",
+      "sha256": "f8e5826f4bdb523ba44570bbd7c2fe039ea6296e9ab16bc680e08eecbb2c69bb"
+    },
+    {
+      "repository": "adwerx",
+      "url": "https://adwerx.github.io/charts/index.yaml",
+      "sha256": "cb17c6f5000ce282096f349d85f09321d12c62a31f8877bb2f8d1ce1c6c2921f"
+    },
+    {
+      "repository": "cetic",
+      "url": "https://cetic.github.io/helm-charts/index.yaml",
+      "sha256": "f49447f3cb4af9c1e924b60658ea5e3295960f7c4dde4ae9727f10ada53fac60"
+    },
+    {
+      "repository": "vaultwarden",
+      "url": "https://guerzon.github.io/vaultwarden/index.yaml",
+      "sha256": "c870618fd5037ab7150548d96099ccdc936e2e7da7d810d36b5883f6f4f24c06"
+    },
+    {
+      "repository": "langfuse-k8s",
+      "url": "https://langfuse.github.io/langfuse-k8s/index.yaml",
+      "sha256": "1a1e3b61add512e7cb5b9d79bd2c65e9ea171eac40f26e484d703710e9c988e1"
+    },
+    {
+      "repository": "jitsi-meet",
+      "url": "https://jitsi-contrib.github.io/jitsi-helm/index.yaml",
+      "sha256": "9c959a18f7e94a0a7d716b27f8039a5715a08e66f20c8bd04db40fcae5f76738"
+    },
+    {
+      "repository": "opensearch-operator",
+      "url": "https://opensearch-project.github.io/opensearch-k8s-operator/index.yaml",
+      "sha256": "c67e6147bb6c1235a4828adca2c17764d59e16cb6eaa274e21b7c3843be68c8d"
+    },
+    {
+      "repository": "eugen",
+      "url": "https://eugenmayer.github.io/helm-charts/index.yaml",
+      "sha256": "8ad333738c96f5c46124fe5ddceb8860da2b292d8baf19df01ea1f8e8aaa2046"
+    },
+    {
+      "repository": "meilisearch-kubernetes",
+      "url": "https://meilisearch.github.io/meilisearch-kubernetes/index.yaml",
+      "sha256": "a6b933d96a396ac6bb1a4f4c9978975eddfc5958e733f209de8959c7f100b70b"
+    },
+    {
+      "repository": "democratic-csi",
+      "url": "https://democratic-csi.github.io/charts/index.yaml",
+      "sha256": "3a80c81fdadd7c669a50c8943a385f6ea1f8fea5a979d7ec3d007a546773514b"
+    },
+    {
+      "repository": "mysql-operator",
+      "url": "https://mysql.github.io/mysql-operator/index.yaml",
+      "sha256": "f1ddabee39eb27efab1b22ab8072233ce0ed602ad1aeab78850d28e2ef968cda"
+    },
+    {
+      "repository": "dify-helm",
+      "url": "https://borispolonsky.github.io/dify-helm/index.yaml",
+      "sha256": "469dba07459e23451c8cf4eb467b888999d3f5f0ddbd23b12ef18e9f1e531559"
+    },
+    {
+      "repository": "vllm-production-stack",
+      "url": "https://vllm-project.github.io/production-stack/index.yaml",
+      "sha256": "99a3563273b33d94852f915d0c34fe2f950c736a2ad4d0b9b0027efb31201296"
+    },
+    {
+      "repository": "gocd",
+      "url": "https://gocd.github.io/helm-chart/index.yaml",
+      "sha256": "3ecc96b11e03577acecaed091f393627ac6d712d0e32bb1ea85d2702a0a11eeb"
+    },
+    {
+      "repository": "k8tz",
+      "url": "https://k8tz.github.io/k8tz/index.yaml",
+      "sha256": "a1e4ced17b9cbd0f2494d103244b695ab2c3f1fce368c9abcfb8c6ce910e4503"
+    },
+    {
+      "repository": "backube-helm-charts",
+      "url": "https://backube.github.io/helm-charts/index.yaml",
+      "sha256": "e45b8ebdf75aa9e8e3d4f2841d89596752d3cd7a5c15d66f1a8ab387640f544e"
+    },
+    {
+      "repository": "gadsme",
+      "url": "https://gadsme.github.io/charts/index.yaml",
+      "sha256": "69dc75b3d825071a6f9fa6978d30f707af80e92c12508abe4f952271b105a7da"
+    },
+    {
+      "repository": "kokuwa",
+      "url": "https://kokuwaio.github.io/helm-charts/index.yaml",
+      "sha256": "bf5ed99371a394dd5b9e154c2d6d884201cd9b99ebe74acb2a4cc7267346356f"
+    },
+    {
+      "repository": "apache-hadoop-helm",
+      "url": "https://pfisterer.github.io/apache-hadoop-helm/index.yaml",
+      "sha256": "8ddaa2ae5976c1941326e0a8af5b1a8f4806b08b4a192dbac21e6754df6a7410"
+    },
+    {
+      "repository": "gadget",
+      "url": "https://inspektor-gadget.github.io/charts/index.yaml",
+      "sha256": "42216a31c63b6b6d9c76e0881ffa97ebee2134f60db3065162e0b62599dde1ab"
+    },
+    {
+      "repository": "weaviate",
+      "url": "https://weaviate.github.io/weaviate-helm/index.yaml",
+      "sha256": "a3f04ea86addafe43412ad18066a1a7541e03e88d6bb8be8c378a0aa05ce5196"
+    },
+    {
+      "repository": "chatwoot",
+      "url": "https://chatwoot.github.io/charts/index.yaml",
+      "sha256": "67c671fc29d366b2969fd8c6382111624b1f035d722160e0f063f4c0e29151c4"
+    },
+    {
+      "repository": "geek-cookbook",
+      "url": "https://geek-cookbook.github.io/charts/index.yaml",
+      "sha256": "5c1b8ddcf862484a128dd2008aac2e958dcb40ce51fcaaed42ea4ec711d6b339"
+    },
+    {
+      "repository": "anza-labs",
+      "url": "https://anza-labs.github.io/charts/index.yaml",
+      "sha256": "7ccba97145ac539fdfd364e55479f72c766f0254a2aea1b57bd746d8c968ced1"
+    },
+    {
+      "repository": "redash",
+      "url": "https://getredash.github.io/contrib-helm-chart/index.yaml",
+      "sha256": "6d97fccc6e0c5ca0d304ad07c527af6c596dc24da2c08dfd9c2d07c3353426dd"
+    },
+    {
+      "repository": "connector",
+      "url": "https://twingate.github.io/helm-charts/index.yaml",
+      "sha256": "2af58f8b68fde2211fb0e077dd27446c0a7f5008aedfbae4f7b51f82405e06be"
+    },
+    {
+      "repository": "cert-manager-webhook-ovh",
+      "url": "https://aureq.github.io/cert-manager-webhook-ovh/index.yaml",
+      "sha256": "60977bfaf98cf63ee7183a661bd480e427be53dc08f881a6d19cd37d4041806b"
+    },
+    {
+      "repository": "evryfs-oss",
+      "url": "https://evryfs.github.io/helm-charts/index.yaml",
+      "sha256": "b1f4266ed449d82f4d6834ff03dd9386a66853c75011e9fdbdad03a248e73bc1"
+    },
+    {
+      "repository": "maikumori",
+      "url": "https://maikumori.github.io/helm-charts/index.yaml",
+      "sha256": "44e79cc734b816d32891ff866f63f2a0c02dd1eecdd44ac5bf284e3c6f15e4fd"
+    },
+    {
+      "repository": "flagsmith",
+      "url": "https://flagsmith.github.io/flagsmith-charts/index.yaml",
+      "sha256": "3e136b74ec202d07fc99c9239bb9ce9c19376490f7ca432dcee09e6a790b1b20"
+    },
+    {
+      "repository": "cloudhippie",
+      "url": "https://cloudhippie.github.io/charts/index.yaml",
+      "sha256": "255ec4c7360fa876c9ac5c1de4ff59cef895efa1bb2dff9cedddc3969b7aec3e"
+    },
+    {
+      "repository": "oobeya",
+      "url": "https://oobeyaio.github.io/oobeya-helm-chart/index.yaml",
+      "sha256": "5026fbdcc21a79b28bcdd9dfe69eface2a9612c47a84c9a725915d1250ce0858"
+    },
+    {
+      "repository": "prefect",
+      "url": "https://prefecthq.github.io/prefect-helm/index.yaml",
+      "sha256": "4bbeaba759dac48342552ad76f5ee110d046712c8e72e3bd43b390eab5e4a29f"
+    },
+    {
+      "repository": "main",
+      "url": "https://bedag.github.io/helm-charts/index.yaml",
+      "sha256": "42a09fa9c1b75ac0bb86de4eeaade6c48124870572c387150e9a5355e579d0a4"
+    },
+    {
+      "repository": "oxyno-zeta",
+      "url": "https://oxyno-zeta.github.io/helm-charts-v2/index.yaml",
+      "sha256": "7b167a1f83390e958edbcac0f4d2643b8ca3eb3f1c197a6bb6cc0973351ba6a7"
+    },
+    {
+      "repository": "wireguard",
+      "url": "https://bryopsida.github.io/wireguard-chart/index.yaml",
+      "sha256": "6bbd6ce5447f2f1f80577711b6a367d5c7f19080127bae30332cce91cf827047"
+    },
+    {
+      "repository": "kube-vip",
+      "url": "https://kube-vip.github.io/helm-charts/index.yaml",
+      "sha256": "5428c3d99081a6fba34a83be7a788fbf27f2ce9b58f4b538752eaa25eb45c563"
+    },
+    {
+      "repository": "privatebin",
+      "url": "https://privatebin.github.io/helm-chart/index.yaml",
+      "sha256": "83bd17ea0f6498e9740f5d63fd562dc5ddaef1ec28dc0e6e03fdb69696c1517c"
+    },
+    {
+      "repository": "ot-container-kit",
+      "url": "https://ot-container-kit.github.io/helm-charts/index.yaml",
+      "sha256": "603ba345be003187995fb9629381f67bbd6dcbc08860641f9b1716c1e21e053e"
+    },
+    {
+      "repository": "couchbase",
+      "url": "https://couchbase-partners.github.io/helm-charts/index.yaml",
+      "sha256": "99955f20fa1943ab2af98127708423cf65e648b3e65b1a4207b215284296a350"
+    },
+    {
+      "repository": "hlib",
+      "url": "https://anatolek.github.io/helm-charts/index.yaml",
+      "sha256": "04d30af4f0a8227909b27785ccc3301938f61bb557c66f3314ae5fc12b473bdf"
+    },
+    {
       "repository": "kubelauncher",
       "url": "https://kubelauncher.github.io/charts/index.yaml",
       "sha256": "244ae364212071265e300bc8bdc5de8625c44617f6367215222eceed2bb59bc0"
+    },
+    {
+      "repository": "jkroepke",
+      "url": "https://jkroepke.github.io/helm-charts/index.yaml",
+      "sha256": "8cb8dbcda4a7962e1a7512d74830ec891d5ab622a67b53b7402afc522547f8b5"
+    },
+    {
+      "repository": "external-secrets",
+      "url": "https://external-secrets.github.io/kubernetes-external-secrets/index.yaml",
+      "sha256": "7a831ce8e444f75cd8c741d60b9f89a1557b227cd311e7538d30ae0629c482d8"
+    },
+    {
+      "repository": "memgraph",
+      "url": "https://memgraph.github.io/helm-charts/index.yaml",
+      "sha256": "0ab6bcf572c8005d3d4f64f4102df492bd3dce4c460a742fe269de7f0fa45bc8"
+    },
+    {
+      "repository": "naps",
+      "url": "https://naps.github.io/helm-charts/index.yaml",
+      "sha256": "56ac68f1a377cdb37ed366b204662fff1005f7cb851bd4aa5240b0fdbe80392a"
+    },
+    {
+      "repository": "prefapp-helm",
+      "url": "https://prefapp.github.io/prefapp-helm/index.yaml",
+      "sha256": "346de8253150eb1929768a1a7503dd77abe035b2d166188666dafcb384482bc3"
+    },
+    {
+      "repository": "sentry",
+      "url": "https://sentry-kubernetes.github.io/charts/index.yaml",
+      "sha256": "50c52bcfb0dacb6a2cd7d6cac5b288fbcc800559c3b10fc940817328a852c981"
+    },
+    {
+      "repository": "carlosjgp",
+      "url": "https://carlosjgp.github.io/open-charts/index.yaml",
+      "sha256": "9ce851ea07c8b1b416b18ab2f33d2fdc163a4342b532059308b68f96e3c2d928"
+    },
+    {
+      "repository": "hivemq",
+      "url": "https://hivemq.github.io/helm-charts/index.yaml",
+      "sha256": "712c142da0a9f52ef8707dcd88c8bcde8c2e7a685cfc1712a4ab7f084e7b3ba0"
+    },
+    {
+      "repository": "neuvectorcharts",
+      "url": "https://neuvector.github.io/neuvector-helm/index.yaml",
+      "sha256": "5a36ca702783a5bc792ef4cb8dba92a955dc2db9ecb457fec2ac444a485a3317"
+    },
+    {
+      "repository": "excalidraw",
+      "url": "https://pmoscode-helm.github.io/excalidraw/index.yaml",
+      "sha256": "2d6456471638c0b46028bb74e65e812ee5c71a4eeecd81728f89486d5261a181"
+    },
+    {
+      "repository": "gopaddle-lite",
+      "url": "https://gopaddle-io.github.io/gopaddle-lite/index.yaml",
+      "sha256": "fbd01292092c81a6b86c7b558239e4cd0493ab95b55d3b70b2ed7864b7325901"
+    },
+    {
+      "repository": "kubeblocks",
+      "url": "https://apecloud.github.io/helm-charts/index.yaml",
+      "sha256": "2465735b386a8f6ba214873dd11650b5436482bae0158297814bbea8d98d5f94"
+    },
+    {
+      "repository": "haproxytech",
+      "url": "https://haproxytech.github.io/helm-charts/index.yaml",
+      "sha256": "9a7cdd8f5094c525c2ab694e83f12e7f3b64caf540f769d7422a01a29c2421aa"
+    },
+    {
+      "repository": "kuma",
+      "url": "https://kumahq.github.io/charts/index.yaml",
+      "sha256": "a130bce3ab71217a2691289d079ba2005e23dfd4236c56d5c844e683ce0c8d8d"
+    },
+    {
+      "repository": "one-acre-fund",
+      "url": "https://one-acre-fund.github.io/oaf-public-charts/index.yaml",
+      "sha256": "d749a6f4029c489d0630447e87a82c353b891ff4d83291636312b87a5e329ecf"
+    },
+    {
+      "repository": "arldka",
+      "url": "https://arldka.github.io/helm-charts/index.yaml",
+      "sha256": "60d1a70c21662cdf2347579c6c61d6f8910ad32344aef6ef773397f5d49f9f79"
+    },
+    {
+      "repository": "sealed-secrets",
+      "url": "https://bitnami.github.io/sealed-secrets/index.yaml",
+      "sha256": "6adbc887a3c0ac24924d4e0178283089f01912f28364d674eee70c562aacdeec"
+    },
+    {
+      "repository": "blakeblackshear",
+      "url": "https://blakeblackshear.github.io/blakeshome-charts/index.yaml",
+      "sha256": "441482dd3f125742e92a24e4131c032f5cb728d296311e3b5f5565a8cd3e1372"
+    },
+    {
+      "repository": "twin",
+      "url": "https://twin.github.io/helm-charts/index.yaml",
+      "sha256": "770cf8ae00baa27b169fe3478f2c8e392e849635d8fc6ed4b60b243da1eb0a57"
+    },
+    {
+      "repository": "dsri-helm-charts",
+      "url": "https://maastrichtu-ids.github.io/dsri-helm-charts/index.yaml",
+      "sha256": "6c8b96d304ba2910932f4844738c134ec843531d17b401ab4e07f7c529b7e06d"
+    },
+    {
+      "repository": "beeinventor",
+      "url": "https://beeinventor.github.io/charts/index.yaml",
+      "sha256": "99d66cdd58eb9d52dc9361b2fbd0b559a463fc8e14d01dff01e14fcf58833509"
+    },
+    {
+      "repository": "monica",
+      "url": "https://monicahq.github.io/helm/index.yaml",
+      "sha256": "84d5adf0a95bbb5fb66d20bc287414329ac0879721e8a591477a9c5cf3e51ff3"
+    },
+    {
+      "repository": "nautobot",
+      "url": "https://nautobot.github.io/helm-charts/index.yaml",
+      "sha256": "d6063ce16c45da6b7f8c26903b55aade1441d39f232f90f9d463916a63994865"
+    },
+    {
+      "repository": "ortelius",
+      "url": "https://ortelius.github.io/helmcharts/index.yaml",
+      "sha256": "dd617f10875c7374c82a6d5f99a22a3d15e733706d48adacd478b1dc66c22982"
+    },
+    {
+      "repository": "skyhook",
+      "url": "https://skyhook-io.github.io/helm-charts/index.yaml",
+      "sha256": "89fc457c6d4de25f7f75cbfe1f08a18536f48a8cd61d47fa1084e1582d55c499"
+    },
+    {
+      "repository": "tailing-sidecar-operator",
+      "url": "https://sumologic.github.io/tailing-sidecar/index.yaml",
+      "sha256": "eabf8c605ee11b04101236c1d7f90b6dd1cdc1a534574b205f2c0879f5e4be0b"
+    },
+    {
+      "repository": "snowplow-devops",
+      "url": "https://snowplow-devops.github.io/helm-charts/index.yaml",
+      "sha256": "d2f10be44feb7456391206f74b0e233d4f44ef500aaf46f6d1ab0654e5061fb1"
+    },
+    {
+      "repository": "massdriver",
+      "url": "https://massdriver-cloud.github.io/helm-charts/index.yaml",
+      "sha256": "66eb8482bfebf503c811962e765d2b809f34325f6b3e695df594c08a2453287a"
+    },
+    {
+      "repository": "gogatekeeper",
+      "url": "https://gogatekeeper.github.io/helm-gogatekeeper/index.yaml",
+      "sha256": "7366a070b9b8d8305a50e811c479eab211151b2957c52bfd6b67391064cf767f"
+    },
+    {
+      "repository": "beluga-cloud",
+      "url": "https://beluga-cloud.github.io/charts/index.yaml",
+      "sha256": "dee287d2729c6fbc5064c0ffcf29b310af1dde8b167ac46aeded77ae2210341d"
+    },
+    {
+      "repository": "f3k-tech",
+      "url": "https://f3k-tech.github.io/helm/index.yaml",
+      "sha256": "37293654fa1481ca7c7f7fe234412e4e600c60ae5cfd4807100c324e2a5b862f"
+    },
+    {
+      "repository": "platform9-community",
+      "url": "https://platform9-community.github.io/helm-charts/index.yaml",
+      "sha256": "c6c3fb964feca8d6a4325b9c4d03632db6e6bb0fb11b427fb9e2ebc7954d01f6"
+    },
+    {
+      "repository": "waldo-vision",
+      "url": "https://waldo-vision.github.io/waldo-helm/index.yaml",
+      "sha256": "4004f74c640af362543c7d20fb61e39e35c5d34366ad7fc3940e68e7cc00fe56"
+    },
+    {
+      "repository": "valkey-redis",
+      "url": "https://start-codex.github.io/valkey-helm-chart/index.yaml",
+      "sha256": "ee8f7f5e78dd35caa0ea4e5b9f184c6f368fa50b34f3cbee30612e5b8f0986a1"
+    },
+    {
+      "repository": "andrenarchy",
+      "url": "https://andrenarchy.github.io/helm-charts/index.yaml",
+      "sha256": "112df5c06b5c7160fb71554516f7a4284d69f18ee73b093e2ad85a23cbc928bc"
+    },
+    {
+      "repository": "deploy-code-server",
+      "url": "https://code-server-boilerplates.github.io/charts/index.yaml",
+      "sha256": "162be5fe8ac0695af59ff7925e7f878313d18a4db0a92aabaf8ae1de3c35685a"
+    },
+    {
+      "repository": "ealenn",
+      "url": "https://ealenn.github.io/charts/index.yaml",
+      "sha256": "1217c82709cf8e57f5cda0fc444380f54feaf259caaf02d54653cce8fe38cf80"
+    },
+    {
+      "repository": "litmuschaos",
+      "url": "https://litmuschaos.github.io/litmus-helm/index.yaml",
+      "sha256": "e012c8aa2665ec792737383f4e514c418badb518cd9d4a1641b6575c1a387d6a"
+    },
+    {
+      "repository": "netrisai",
+      "url": "https://netrisai.github.io/charts/index.yaml",
+      "sha256": "b2bd0f432c5cb59f04e234bb071541fa86d8fdce64c62b07c2badcbd60d799a8"
+    },
+    {
+      "repository": "puppetserver",
+      "url": "https://puppetlabs.github.io/puppetserver-helm-chart/index.yaml",
+      "sha256": "ffa8879b4ba267345eb190ef2f59c35511a2cfc57204456fcfdd58c2ceb4332d"
+    },
+    {
+      "repository": "rlex",
+      "url": "https://rlex.github.io/helm-charts/index.yaml",
+      "sha256": "9786cede2276c6a376f48d2e92c444b653d118b07bb88c5b11699affa21aee85"
+    },
+    {
+      "repository": "microsoft",
+      "url": "https://microsoft.github.io/charts/repo/index.yaml",
+      "sha256": "04d72e33c24bf008058acb95493b7726dc870452d8ec7584a73c39fd283790df"
+    },
+    {
+      "repository": "k8s-home-lab-repo",
+      "url": "https://k8s-home-lab.github.io/helm-charts/index.yaml",
+      "sha256": "05f0756dbfbe57c0b58f153be8c1dba8eec18cdab17da98089ead39643b2e7ca"
+    },
+    {
+      "repository": "azure-api-management",
+      "url": "https://azure.github.io/api-management-self-hosted-gateway/helm-charts/index.yaml",
+      "sha256": "62b4a7af6e578ce27db19bb00085b3838125e2333eba178e5ed5d1c2eb65821d"
+    },
+    {
+      "repository": "kubelet-csr-approver",
+      "url": "https://postfinance.github.io/kubelet-csr-approver/index.yaml",
+      "sha256": "eb513089af29165ecbc115b26644267463f4d7a94ce19946e0cb8f43d2dfcccb"
+    },
+    {
+      "repository": "kuoss",
+      "url": "https://kuoss.github.io/helm-charts/index.yaml",
+      "sha256": "8d7c14b23c7d7f442db2408dc2ad534c8de56eb2c0b92412942327b050a66651"
+    },
+    {
+      "repository": "convoy",
+      "url": "https://frain-dev.github.io/helm-charts/index.yaml",
+      "sha256": "919847a1f8cc6dc20d2ff24347c796acb1a6956278e33729895518cd9715c1e6"
+    },
+    {
+      "repository": "zekker6",
+      "url": "https://zekker6.github.io/helm-charts/index.yaml",
+      "sha256": "1e57c82572d6179a426a7dbaf0c43107a846649cabf818ec96d934025330e4f6"
+    },
+    {
+      "repository": "isotoma",
+      "url": "https://isotoma.github.io/charts/index.yaml",
+      "sha256": "11ce0deb7009151ebf0b80337dbdec2d8fdb698c2cd48c24ff441b0c126addd9"
+    },
+    {
+      "repository": "mkhpalm",
+      "url": "https://mkhpalm.github.io/helm-charts/index.yaml",
+      "sha256": "0ef6892638228781b95ae1d3e849f45001297b7bb86d94377e1a9b7552c321f6"
+    },
+    {
+      "repository": "ethereum-helm-charts",
+      "url": "https://ethpandaops.github.io/ethereum-helm-charts/index.yaml",
+      "sha256": "0833dec7db3b780a7aca14d8088b37bf2ed8aaa3fc073bf46ae04e875797fcaf"
+    },
+    {
+      "repository": "gotify",
+      "url": "https://pmoscode-helm.github.io/gotify/index.yaml",
+      "sha256": "9ffeb2b1eacafe19d3acb8228c4936d43b12f9beb46f019535c27ca3c6949444"
+    },
+    {
+      "repository": "djjudas21",
+      "url": "https://djjudas21.github.io/charts/index.yaml",
+      "sha256": "16b9457b5a25bffa9d0c6bda902e1beafec2424fad2eb3ee36d2d3dcd02de0e0"
+    },
+    {
+      "repository": "intel",
+      "url": "https://intel.github.io/helm-charts/index.yaml",
+      "sha256": "4242fad9f915c137204355bdc9b3f345b31f986d566215843cb569ecfa292818"
+    },
+    {
+      "repository": "kor",
+      "url": "https://yonahd.github.io/kor/index.yaml",
+      "sha256": "0c65ed71daf48933330ed8a948866184fb0042b880e4e8a1da5f2420e6dfa065"
+    },
+    {
+      "repository": "speedtest",
+      "url": "https://openspeedtest.github.io/Helm-chart/index.yaml",
+      "sha256": "b7dd02ef15b4548fe41dec12ecb163993a06e1fcfe6df39cca36c3992a078194"
+    },
+    {
+      "repository": "suda",
+      "url": "https://suda.github.io/charts/index.yaml",
+      "sha256": "780e28aeca5797e3b5adfd495996277f7db676c6b8673ae1a4e171b661184f18"
+    },
+    {
+      "repository": "icoretech",
+      "url": "https://icoretech.github.io/helm/index.yaml",
+      "sha256": "5bffd1da62259b3fb99ea85a70ea7576e2d6d2d0244408f39bb060ff8afcedf2"
+    },
+    {
+      "repository": "py-kube-downscaler",
+      "url": "https://caas-team.github.io/helm-charts/index.yaml",
+      "sha256": "ea7a9f6122ed54ed314b6eae1f9b86cdd4ac5389c079a9b2344d566bbbef870b"
+    },
+    {
+      "repository": "redisinsight-gui",
+      "url": "https://mrnim94.github.io/redisinsight/index.yaml",
+      "sha256": "4cb26a55613ca2e63da18771b2d507f083cc21fec14071e9293a015dfd970c22"
+    },
+    {
+      "repository": "heywood8-helm-charts",
+      "url": "https://heywood8.github.io/helm-charts/index.yaml",
+      "sha256": "25cccf5848ebd3c4029da8a8a25d337754a301819704a6055f6e66531bf155ab"
+    },
+    {
+      "repository": "sigstore",
+      "url": "https://sigstore.github.io/helm-charts/index.yaml",
+      "sha256": "23a099aee314ee5a4f58f814ecaa6fffcc458931e5ba431e5f66ee8ca3d90edb"
+    },
+    {
+      "repository": "sops-secrets-operator",
+      "url": "https://isindir.github.io/sops-secrets-operator/index.yaml",
+      "sha256": "8c98044222753708569cbb42adc913f58aef7dda5cf93c36a2a9e35ce8a30f98"
+    },
+    {
+      "repository": "olehrgf",
+      "url": "https://olehrgf.github.io/helm-charts/index.yaml",
+      "sha256": "0b93146b24160d92ff5ca03fb5ad9c855b6f8914e6c27a2a5eec9da4b5531adf"
+    },
+    {
+      "repository": "wazuh-helm",
+      "url": "https://promptlylabs.github.io/wazuh-helm-chart/index.yaml",
+      "sha256": "7d4006a1f574e9429d60e806a2bcb5de734be3a8f0fdb6dd18cbb57d17685613"
+    },
+    {
+      "repository": "aekondratiev",
+      "url": "https://aekondratiev.github.io/helm-charts/index.yaml",
+      "sha256": "da480dc74d24b60fee49f1c70f901c3cd0b72696a0c5cd7d7d2e55419d0a7898"
+    },
+    {
+      "repository": "novum-rgi-charts",
+      "url": "https://novumrgi.github.io/helm/index.yaml",
+      "sha256": "c6e3f89a84e6be15cb658951810140db150e395de0a80767fec4b794562b7ba6"
+    },
+    {
+      "repository": "awx-operator-helm",
+      "url": "https://ansible-community.github.io/awx-operator-helm/index.yaml",
+      "sha256": "9e1c3bbdd851b440e2aa0afe7a566d7d11d4d73737d0991344d78dfffb1f0941"
+    },
+    {
+      "repository": "cortex",
+      "url": "https://cortexproject.github.io/cortex-helm-chart/index.yaml",
+      "sha256": "5b864d8e4de46d022219271c3a78e4a56871fadf8c948cc34223d6bbeb073b4e"
+    },
+    {
+      "repository": "k8s-csi-s3",
+      "url": "https://yandex-cloud.github.io/k8s-csi-s3/charts/index.yaml",
+      "sha256": "2aa26782c80eb68333c37206123a46432eb2d12019cc05894cb13611df0bd270"
+    },
+    {
+      "repository": "nimbolus",
+      "url": "https://nimbolus.github.io/helm-charts/index.yaml",
+      "sha256": "94c03b61287768a0de36be50407d7b64f54e412edea813cee7d8c5effdb74891"
+    },
+    {
+      "repository": "duyet",
+      "url": "https://duyet.github.io/charts/index.yaml",
+      "sha256": "c51b969dabdbeece063cc0bf54ea89e01aef84457a40dbcad90ed1fd3570644b"
+    },
+    {
+      "repository": "vsphere-tmm",
+      "url": "https://vsphere-tmm.github.io/helm-charts/index.yaml",
+      "sha256": "38974dfc94f6e208f2be510e78d5ac7f051d09fa85c70ab33a2ca1197c8b378a"
+    },
+    {
+      "repository": "cloudnativeapp",
+      "url": "https://cloudnativeapp.github.io/charts/curated/index.yaml",
+      "sha256": "0fab62236046c2bb427a5a8369557add1c86d374fe0efd02e3a68b3ec70c3107"
+    },
+    {
+      "repository": "abcdesktop",
+      "url": "https://abcdesktopio.github.io/helm/index.yaml",
+      "sha256": "95334216293f4b7494246d4f61521d1ff33b2acb74d6f7098b7408975f9f19f2"
+    },
+    {
+      "repository": "axelix",
+      "url": "https://axelixlabs.github.io/axelix/index.yaml",
+      "sha256": "9123e9fe3d648f215da117877ea2ec2201242ad3908d29e2bb25606b60aa0505"
     }
   ],
   "observations": [
@@ -1562,7 +2397,11 @@
     {
       "repository": "external-dns",
       "name": "external-dns",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "1.24.0",
+        "deprecated": false,
+        "created": "2026-11-19T17:15:03.368885123Z"
+      }
     },
     {
       "repository": "longhorn",
@@ -1741,12 +2580,20 @@
     {
       "repository": "vmware-tanzu",
       "name": "velero",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "12.2.5",
+        "deprecated": false,
+        "created": "2026-11-12T11:15:04.227790063Z"
+      }
     },
     {
       "repository": "nextcloud",
       "name": "nextcloud",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "9.4.6",
+        "deprecated": false,
+        "created": "2026-11-25T21:40:55.687313892Z"
+      }
     },
     {
       "repository": "cluster-autoscaler",
@@ -1865,17 +2712,29 @@
     {
       "repository": "fluent",
       "name": "fluent-bit",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.59.0",
+        "deprecated": false,
+        "created": "2026-11-30T14:45:23.591147535Z"
+      }
     },
     {
       "repository": "fluent",
       "name": "fluentd",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.6.0",
+        "deprecated": false,
+        "created": "2026-08-14T10:03:38.316948794Z"
+      }
     },
     {
       "repository": "fluent",
       "name": "fluent-operator",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "4.5.0",
+        "deprecated": false,
+        "created": "2026-12-02T15:07:13.663150907Z"
+      }
     },
     {
       "repository": "datadog",
@@ -1890,7 +2749,11 @@
     {
       "repository": "oauth2-proxy",
       "name": "oauth2-proxy",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "10.7.4",
+        "deprecated": false,
+        "created": "2026-11-11T08:10:59.239163169Z"
+      }
     },
     {
       "repository": "runix",
@@ -1920,12 +2783,20 @@
     {
       "repository": "kedacore",
       "name": "keda",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "2.21.1",
+        "deprecated": false,
+        "created": "2026-11-16T10:04:49.757004174+01:00"
+      }
     },
     {
       "repository": "nfs-subdir-external-provisioner",
       "name": "nfs-subdir-external-provisioner",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "4.0.18",
+        "deprecated": false,
+        "created": "2023-03-13T20:27:14.509346129Z"
+      }
     },
     {
       "repository": "artifact-hub",
@@ -2008,7 +2879,11 @@
     {
       "repository": "mojo2600",
       "name": "pihole",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "3.0.0-rc.4",
+        "deprecated": false,
+        "created": "2026-11-16T06:05:14.47272783Z"
+      }
     },
     {
       "repository": "stakater",
@@ -2028,12 +2903,20 @@
     {
       "repository": "jaegertracing",
       "name": "jaeger",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "4.20.1",
+        "deprecated": false,
+        "created": "2026-11-26T21:42:50.329928416Z"
+      }
     },
     {
       "repository": "jaegertracing",
       "name": "jaeger-operator",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "2.57.0",
+        "deprecated": false,
+        "created": "2024-09-30T23:29:54.323188585Z"
+      }
     },
     {
       "repository": "jupyterhub",
@@ -2048,12 +2931,20 @@
     {
       "repository": "pmint93",
       "name": "metabase",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "2.27.8",
+        "deprecated": false,
+        "created": "2026-10-31T15:18:19.143708892Z"
+      }
     },
     {
       "repository": "nats",
       "name": "nats",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "2.15.3",
+        "deprecated": false,
+        "created": "2026-11-19T03:36:49.561532406Z"
+      }
     },
     {
       "repository": "open-8gears",
@@ -2063,17 +2954,30 @@
     {
       "repository": "sonatype",
       "name": "nexus-repository-manager",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "64.2.0",
+        "deprecated": true,
+        "created": "2026-12-02T18:26:02.923357351Z"
+      },
+      "affected": "all"
     },
     {
       "repository": "sonatype",
       "name": "nxrm-ha",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "99.0.0",
+        "deprecated": false,
+        "created": "2026-12-02T18:26:03.170448633Z"
+      }
     },
     {
       "repository": "sonatype",
       "name": "nexus-iq-server",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "210.0.0",
+        "deprecated": false,
+        "created": "2026-12-02T18:26:02.34686725Z"
+      }
     },
     {
       "repository": "dex",
@@ -2103,22 +3007,39 @@
     {
       "repository": "ollama-helm",
       "name": "ollama",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "1.96.0",
+        "deprecated": false,
+        "created": "2026-11-24T11:16:08.688477061Z"
+      }
     },
     {
       "repository": "falcosecurity",
       "name": "falco",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "9.2.2",
+        "deprecated": false,
+        "created": "2026-10-30T09:53:09.262006246Z"
+      }
     },
     {
       "repository": "falcosecurity",
       "name": "falcosidekick",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "1.0.0-beta.1",
+        "deprecated": false,
+        "created": "2026-11-12T18:48:10.708572857Z"
+      }
     },
     {
       "repository": "falcosecurity",
       "name": "falco-exporter",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.12.2",
+        "deprecated": true,
+        "created": "2025-03-14T17:08:16.570089512Z"
+      },
+      "affected": "all"
     },
     {
       "repository": "kong",
@@ -2133,22 +3054,38 @@
     {
       "repository": "opentelemetry-helm",
       "name": "opentelemetry-collector",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.184.3",
+        "deprecated": false,
+        "created": "2026-12-04T16:29:50.60740227Z"
+      }
     },
     {
       "repository": "opentelemetry-helm",
       "name": "opentelemetry-operator",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.130.0",
+        "deprecated": false,
+        "created": "2026-11-30T16:00:10.354346779Z"
+      }
     },
     {
       "repository": "opentelemetry-helm",
       "name": "opentelemetry-kube-stack",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.29.0",
+        "deprecated": false,
+        "created": "2026-12-04T16:18:43.635445184Z"
+      }
     },
     {
       "repository": "kvaps",
       "name": "nfs-server-provisioner",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "1.8.0",
+        "deprecated": false,
+        "created": "2025-02-25T12:02:16.235547+01:00"
+      }
     },
     {
       "repository": "superset",
@@ -2158,27 +3095,58 @@
     {
       "repository": "chartmuseum",
       "name": "chartmuseum",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "3.10.5",
+        "deprecated": false,
+        "created": "2026-11-30T21:18:21.619925104Z"
+      }
     },
     {
       "repository": "grafana-community",
       "name": "grafana",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "14.7.1",
+        "deprecated": false,
+        "created": "2026-12-02T15:18:07.699565971Z"
+      },
+      "affected": [
+        "10.5.15",
+        "5.5.7",
+        "5.5.6"
+      ]
     },
     {
       "repository": "grafana-community",
       "name": "loki",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "21.6.6",
+        "deprecated": false,
+        "created": "2026-12-05T02:14:19.310480694Z"
+      }
     },
     {
       "repository": "grafana-community",
       "name": "tempo",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "3.2.1",
+        "deprecated": false,
+        "created": "2026-10-21T22:36:12.388986058Z"
+      },
+      "affected": [
+        "1.24.4"
+      ]
     },
     {
       "repository": "grafana-community",
       "name": "tempo-distributed",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "4.4.1",
+        "deprecated": false,
+        "created": "2026-12-05T02:08:33.513542087Z"
+      },
+      "affected": [
+        "1.61.3"
+      ]
     },
     {
       "repository": "forgejo-helm",
@@ -2218,27 +3186,47 @@
     {
       "repository": "codecentric",
       "name": "keycloak",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "18.10.0",
+        "deprecated": false,
+        "created": "2025-01-29T10:08:08.666248804Z"
+      }
     },
     {
       "repository": "codecentric",
       "name": "keycloakx",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "7.4.0",
+        "deprecated": false,
+        "created": "2026-10-14T12:34:26.37393374Z"
+      }
     },
     {
       "repository": "codecentric",
       "name": "mailhog",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "5.8.0",
+        "deprecated": false,
+        "created": "2025-01-29T10:08:08.930021011Z"
+      }
     },
     {
       "repository": "trivy-operator",
       "name": "trivy-operator",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.38.1",
+        "deprecated": false,
+        "created": "2026-10-29T08:11:35.411643521Z"
+      }
     },
     {
       "repository": "trivy-operator",
       "name": "trivy",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.29.0",
+        "deprecated": false,
+        "created": "2026-12-01T11:43:27.878506606Z"
+      }
     },
     {
       "repository": "victoriametrics",
@@ -2315,32 +3303,52 @@
     {
       "repository": "minecraft-server-charts",
       "name": "minecraft",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "5.4.1",
+        "deprecated": false,
+        "created": "2026-11-30T13:43:10.466145834Z"
+      }
     },
     {
       "repository": "minecraft-server-charts",
       "name": "minecraft-bedrock",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "2.9.0",
+        "deprecated": false,
+        "created": "2026-03-08T18:39:14.412350905Z"
+      }
     },
     {
       "repository": "minecraft-server-charts",
       "name": "minecraft-proxy",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "No unambiguous newest chart entry with a creation timestamp"
     },
     {
       "repository": "opensearch-project-helm-charts",
       "name": "opensearch",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "3.11.0",
+        "deprecated": false,
+        "created": "2026-11-25T23:45:00.525400795Z"
+      }
     },
     {
       "repository": "opensearch-project-helm-charts",
       "name": "opensearch-dashboards",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "3.10.0",
+        "deprecated": false,
+        "created": "2026-11-18T03:44:04.680503528Z"
+      }
     },
     {
       "repository": "kured",
       "name": "kured",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "6.1.0",
+        "deprecated": false,
+        "created": "2026-06-30T11:48:47.933741097Z"
+      }
     },
     {
       "repository": "kafka-ui",
@@ -2450,7 +3458,12 @@
     {
       "repository": "airbyte",
       "name": "airbyte",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "1.9.3",
+        "deprecated": true,
+        "created": "2026-07-31T19:45:57.226158Z"
+      },
+      "affected": "all"
     },
     {
       "repository": "immich",
@@ -2515,7 +3528,11 @@
     {
       "repository": "qdrant",
       "name": "qdrant",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "1.20.3",
+        "deprecated": false,
+        "created": "2026-12-01T17:50:31.702052485Z"
+      }
     },
     {
       "repository": "enix",
@@ -2550,7 +3567,11 @@
     {
       "repository": "trino",
       "name": "trino",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "1.45.0",
+        "deprecated": false,
+        "created": "2026-10-18T07:44:32.785565636Z"
+      }
     },
     {
       "repository": "dagster",
@@ -2674,7 +3695,11 @@
     {
       "repository": "zabbix-community",
       "name": "zabbix",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "8.0.1",
+        "deprecated": false,
+        "created": "2026-11-07T20:20:20.170437164Z"
+      }
     },
     {
       "repository": "jfrog",
@@ -2719,17 +3744,29 @@
     {
       "repository": "onepassword-connect",
       "name": "connect",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "2.4.3",
+        "deprecated": false,
+        "created": "2026-10-22T14:39:24.525318882Z"
+      }
     },
     {
       "repository": "opencost",
       "name": "opencost",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "2.5.35",
+        "deprecated": false,
+        "created": "2026-11-25T17:08:34.77395123Z"
+      }
     },
     {
       "repository": "policy-reporter",
       "name": "policy-reporter",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "3.11.2",
+        "deprecated": false,
+        "created": "2026-10-25T09:27:16.70260298Z"
+      }
     },
     {
       "repository": "zitadel",
@@ -2808,12 +3845,20 @@
     {
       "repository": "fluxcd-community",
       "name": "flux2",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "2.20.0",
+        "deprecated": false,
+        "created": "2026-11-03T22:59:28.754750957Z"
+      }
     },
     {
       "repository": "fluxcd-community",
       "name": "flux2-sync",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "1.16.0",
+        "deprecated": false,
+        "created": "2026-11-03T22:59:29.079130667Z"
+      }
     },
     {
       "repository": "minio-official",
@@ -2848,7 +3893,11 @@
     {
       "repository": "docker-postfix",
       "name": "mail",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "5.2.1",
+        "deprecated": false,
+        "created": "2026-11-02T06:54:08.523765692Z"
+      }
     },
     {
       "repository": "strimzi",
@@ -2858,7 +3907,11 @@
     {
       "repository": "gissilabs",
       "name": "vaultwarden",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "1.4.2",
+        "deprecated": false,
+        "created": "2026-09-02T20:32:17.005148214Z"
+      }
     },
     {
       "repository": "drone",
@@ -2888,12 +3941,20 @@
     {
       "repository": "enapter",
       "name": "keydb",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.48.0",
+        "deprecated": false,
+        "created": "2023-03-15T12:52:18.705550666+03:00"
+      }
     },
     {
       "repository": "rocketchat-server",
       "name": "rocketchat",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "7.1.0",
+        "deprecated": false,
+        "created": "2026-10-21T17:19:55.452842209Z"
+      }
     },
     {
       "repository": "cloudpirates-postgres",
@@ -2928,12 +3989,20 @@
     {
       "repository": "helm-openldap",
       "name": "openldap-stack-ha",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "4.3.3",
+        "deprecated": false,
+        "created": "2025-02-15T10:25:14.4698298Z"
+      }
     },
     {
       "repository": "helm-openldap",
       "name": "openldap",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "2.0.4",
+        "deprecated": false,
+        "created": "2025-02-15T10:25:14.40819377Z"
+      }
     },
     {
       "repository": "piraeus-charts",
@@ -2948,12 +4017,21 @@
     {
       "repository": "oteemo-charts",
       "name": "sonarqube",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "9.11.0",
+        "deprecated": true,
+        "created": "2022-06-24T14:06:31.838024535Z"
+      },
+      "affected": "all"
     },
     {
       "repository": "crowdsec",
       "name": "crowdsec",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.24.3",
+        "deprecated": false,
+        "created": "2026-11-05T12:38:21.025451638Z"
+      }
     },
     {
       "repository": "tyk-helm",
@@ -2993,7 +4071,11 @@
     {
       "repository": "semaphoreui",
       "name": "semaphore",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "16.2.2",
+        "deprecated": false,
+        "created": "2026-05-18T13:36:31.630939349Z"
+      }
     },
     {
       "repository": "apache-solr",
@@ -3013,7 +4095,11 @@
     {
       "repository": "mailu",
       "name": "mailu",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "2.8.0",
+        "deprecated": false,
+        "created": "2026-09-19T11:32:32.577091442Z"
+      }
     },
     {
       "repository": "influxdata",
@@ -3113,7 +4199,11 @@
     {
       "repository": "portainer",
       "name": "portainer",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "245.4.1",
+        "deprecated": false,
+        "created": "2026-11-30T05:14:33.281781076Z"
+      }
     },
     {
       "repository": "bootc",
@@ -3128,7 +4218,11 @@
     {
       "repository": "atlantis",
       "name": "atlantis",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "7.9.0",
+        "deprecated": false,
+        "created": "2026-11-30T17:17:34.954739731Z"
+      }
     },
     {
       "repository": "kubecost",
@@ -3143,7 +4237,11 @@
     {
       "repository": "dependencytrack",
       "name": "dependency-track",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "2.10.0",
+        "deprecated": false,
+        "created": "2026-11-19T11:16:13.751425113Z"
+      }
     },
     {
       "repository": "meshery",
@@ -3198,12 +4296,16 @@
     {
       "repository": "jouve",
       "name": "mailpit",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.39.2",
+        "deprecated": false,
+        "created": "2026-12-01T09:48:13.958371445Z"
+      }
     },
     {
       "repository": "seaweedfs",
       "name": "seaweedfs",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "No unambiguous newest chart entry with a creation timestamp"
     },
     {
       "repository": "signoz",
@@ -3273,12 +4375,20 @@
     {
       "repository": "node-red",
       "name": "node-red",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.40.2",
+        "deprecated": false,
+        "created": "2026-07-21T08:00:35.686374701Z"
+      }
     },
     {
       "repository": "mongodb-helm-charts",
       "name": "community-operator",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.13.0",
+        "deprecated": false,
+        "created": "2025-04-11T18:17:13.007389739Z"
+      }
     },
     {
       "repository": "keel",
@@ -3351,7 +4461,7 @@
     {
       "repository": "fission-charts",
       "name": "fission-all",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "No unambiguous newest chart entry with a creation timestamp"
     },
     {
       "repository": "nginx-gateway-fabric",
@@ -3371,12 +4481,20 @@
     {
       "repository": "ygqygq2",
       "name": "nacos",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "2.1.10",
+        "deprecated": false,
+        "created": "2025-07-07T01:12:01.424366154Z"
+      }
     },
     {
       "repository": "ygqygq2",
       "name": "zipkin",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "2.1.4",
+        "deprecated": false,
+        "created": "2023-01-13T06:28:21.816506848Z"
+      }
     },
     {
       "repository": "emqx-operator",
@@ -3411,7 +4529,11 @@
     {
       "repository": "douban",
       "name": "dify",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.10.0",
+        "deprecated": false,
+        "created": "2026-07-10T06:31:35.276230406Z"
+      }
     },
     {
       "repository": "cloudpirates-mariadb",
@@ -3431,37 +4553,65 @@
     {
       "repository": "openbao",
       "name": "openbao",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.30.8",
+        "deprecated": false,
+        "created": "2026-11-19T19:57:42.337983117Z"
+      }
     },
     {
       "repository": "adwerx",
       "name": "awx",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "3.4.3",
+        "deprecated": false,
+        "created": "2024-02-27T08:58:57.179003-05:00"
+      }
     },
     {
       "repository": "cetic",
       "name": "nifi",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "1.2.1",
+        "deprecated": false,
+        "created": "2024-02-12T14:12:24.496188673Z"
+      }
     },
     {
       "repository": "cetic",
       "name": "postgresql",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.2.5",
+        "deprecated": false,
+        "created": "2024-02-12T14:12:24.524718924Z"
+      }
     },
     {
       "repository": "cetic",
       "name": "zabbix",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "3.1.3",
+        "deprecated": false,
+        "created": "2024-02-12T14:12:24.867817993Z"
+      }
     },
     {
       "repository": "cetic",
       "name": "swaggerui",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.3.6",
+        "deprecated": false,
+        "created": "2024-02-12T14:12:24.533786697Z"
+      }
     },
     {
       "repository": "cetic",
       "name": "adminer",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.2.1",
+        "deprecated": false,
+        "created": "2024-02-12T14:12:22.351275986Z"
+      }
     },
     {
       "repository": "secret-store-csi-driver",
@@ -3471,7 +4621,11 @@
     {
       "repository": "vaultwarden",
       "name": "vaultwarden",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.46.4",
+        "deprecated": false,
+        "created": "2026-11-03T12:58:44.875587991Z"
+      }
     },
     {
       "repository": "kestra",
@@ -3481,7 +4635,11 @@
     {
       "repository": "langfuse-k8s",
       "name": "langfuse",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "2.3.2",
+        "deprecated": false,
+        "created": "2026-12-03T14:00:47.638287689Z"
+      }
     },
     {
       "repository": "thanos-community",
@@ -3511,7 +4669,11 @@
     {
       "repository": "jitsi-meet",
       "name": "jitsi-meet",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "3.15.0",
+        "deprecated": false,
+        "created": "2026-12-04T10:32:59.035117041+03:00"
+      }
     },
     {
       "repository": "cloudpirates-mongodb",
@@ -3521,7 +4683,11 @@
     {
       "repository": "opensearch-operator",
       "name": "opensearch-operator",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "3.0.14",
+        "deprecated": false,
+        "created": "2026-09-25T17:04:18.99274322Z"
+      }
     },
     {
       "repository": "gabe565",
@@ -3571,12 +4737,20 @@
     {
       "repository": "eugen",
       "name": "rundeck",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "3.3.0",
+        "deprecated": false,
+        "created": "2026-10-23T04:24:47.168721965Z"
+      }
     },
     {
       "repository": "meilisearch-kubernetes",
       "name": "meilisearch",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.42.0",
+        "deprecated": false,
+        "created": "2026-10-26T12:23:10.882513599Z"
+      }
     },
     {
       "repository": "sumologic",
@@ -3591,7 +4765,11 @@
     {
       "repository": "democratic-csi",
       "name": "democratic-csi",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.15.1",
+        "deprecated": false,
+        "created": "2026-01-07T20:26:34.478643289Z"
+      }
     },
     {
       "repository": "eclipse-che",
@@ -3626,12 +4804,20 @@
     {
       "repository": "mysql-operator",
       "name": "mysql-operator",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "2.3.2",
+        "deprecated": false,
+        "created": "2026-11-26T14:37:13.252556205+01:00"
+      }
     },
     {
       "repository": "mysql-operator",
       "name": "mysql-innodbcluster",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "2.3.2",
+        "deprecated": false,
+        "created": "2026-11-26T14:37:13.251616798+01:00"
+      }
     },
     {
       "repository": "minio-operator",
@@ -3686,7 +4872,11 @@
     {
       "repository": "dify-helm",
       "name": "dify",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.41.0",
+        "deprecated": false,
+        "created": "2026-11-30T05:21:10.663390337Z"
+      }
     },
     {
       "repository": "appscode",
@@ -3776,12 +4966,20 @@
     {
       "repository": "vllm-production-stack",
       "name": "vllm-stack",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.1.14",
+        "deprecated": false,
+        "created": "2026-11-07T01:46:34.737755929Z"
+      }
     },
     {
       "repository": "gocd",
       "name": "gocd",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "2.20.2",
+        "deprecated": false,
+        "created": "2026-12-05T06:23:54.640745235Z"
+      }
     },
     {
       "repository": "homarr-labs",
@@ -3796,7 +4994,11 @@
     {
       "repository": "k8tz",
       "name": "k8tz",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.22.0",
+        "deprecated": false,
+        "created": "2026-10-31T18:48:25.726649564Z"
+      }
     },
     {
       "repository": "node-feature-discovery",
@@ -3811,12 +5013,20 @@
     {
       "repository": "backube-helm-charts",
       "name": "volsync",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.17.0",
+        "deprecated": false,
+        "created": "2026-10-21T11:04:54.344812-04:00"
+      }
     },
     {
       "repository": "backube-helm-charts",
       "name": "scribe",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.2.0",
+        "deprecated": false,
+        "created": "2021-05-26T14:59:11.65736351-04:00"
+      }
     },
     {
       "repository": "concourse",
@@ -3846,12 +5056,20 @@
     {
       "repository": "gadsme",
       "name": "cube",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "4.0.0",
+        "deprecated": false,
+        "created": "2026-11-02T21:42:22.305239758Z"
+      }
     },
     {
       "repository": "gadsme",
       "name": "cubestore",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "1.3.0",
+        "deprecated": false,
+        "created": "2026-11-02T21:42:22.619198795Z"
+      }
     },
     {
       "repository": "dapr",
@@ -3866,12 +5084,21 @@
     {
       "repository": "kokuwa",
       "name": "fluentd-elasticsearch",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "15.0.0",
+        "deprecated": true,
+        "created": "2025-06-23T11:48:55.470741255Z"
+      },
+      "affected": "all"
     },
     {
       "repository": "apache-hadoop-helm",
       "name": "hadoop",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "1.3.0",
+        "deprecated": false,
+        "created": "2025-07-15T08:01:44.480714+02:00"
+      }
     },
     {
       "repository": "cloudposse",
@@ -3901,7 +5128,11 @@
     {
       "repository": "gadget",
       "name": "gadget",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.58.1",
+        "deprecated": false,
+        "created": "2026-12-02T04:12:51.196887727Z"
+      }
     },
     {
       "repository": "hpe-storage",
@@ -3931,7 +5162,11 @@
     {
       "repository": "weaviate",
       "name": "weaviate",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "17.9.0",
+        "deprecated": false,
+        "created": "2026-11-23T16:32:53.338475667Z"
+      }
     },
     {
       "repository": "nicklasfrahm-argocd",
@@ -3941,7 +5176,11 @@
     {
       "repository": "chatwoot",
       "name": "chatwoot",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "2.0.29",
+        "deprecated": false,
+        "created": "2026-11-25T12:56:33.085549343Z"
+      }
     },
     {
       "repository": "kubitodev",
@@ -3976,12 +5215,20 @@
     {
       "repository": "geek-cookbook",
       "name": "home-assistant",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "13.5.0",
+        "deprecated": false,
+        "created": "2023-03-17T07:21:30.375124653Z"
+      }
     },
     {
       "repository": "geek-cookbook",
       "name": "mosquitto",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "4.8.2",
+        "deprecated": false,
+        "created": "2022-08-02T14:41:46.474866526Z"
+      }
     },
     {
       "repository": "k8gb",
@@ -4006,7 +5253,11 @@
     {
       "repository": "anza-labs",
       "name": "pocket-id",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "2.3.1",
+        "deprecated": false,
+        "created": "2026-11-29T18:05:09.875848193Z"
+      }
     },
     {
       "repository": "flux-operator",
@@ -4041,7 +5292,11 @@
     {
       "repository": "redash",
       "name": "redash",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "5.0.0",
+        "deprecated": false,
+        "created": "2026-10-25T21:29:07.663005589Z"
+      }
     },
     {
       "repository": "halkeye",
@@ -4066,7 +5321,11 @@
     {
       "repository": "connector",
       "name": "connector",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.1.36",
+        "deprecated": false,
+        "created": "2026-12-03T16:11:27.953635059Z"
+      }
     },
     {
       "repository": "kube-starrocks",
@@ -4096,12 +5355,20 @@
     {
       "repository": "cert-manager-webhook-ovh",
       "name": "cert-manager-webhook-ovh",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.9.21-alpha.0",
+        "deprecated": false,
+        "created": "2026-11-27T02:47:18.216293316Z"
+      }
     },
     {
       "repository": "evryfs-oss",
       "name": "dependency-track",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "1.5.5",
+        "deprecated": false,
+        "created": "2022-12-01T12:22:31.835477033Z"
+      }
     },
     {
       "repository": "factorio-server-charts",
@@ -4116,7 +5383,11 @@
     {
       "repository": "maikumori",
       "name": "gotenberg",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "2.1.0",
+        "deprecated": false,
+        "created": "2026-12-02T17:19:39.253213014Z"
+      }
     },
     {
       "repository": "volker-raschek",
@@ -4281,7 +5552,11 @@
     {
       "repository": "flagsmith",
       "name": "flagsmith",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.85.0",
+        "deprecated": false,
+        "created": "2026-10-16T11:19:58.274974664Z"
+      }
     },
     {
       "repository": "glasskube",
@@ -4296,12 +5571,20 @@
     {
       "repository": "cloudhippie",
       "name": "ansible-semaphore",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "15.7.0",
+        "deprecated": false,
+        "created": "2026-12-04T09:18:27.134988127Z"
+      }
     },
     {
       "repository": "cloudhippie",
       "name": "yopass",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "12.0.0",
+        "deprecated": false,
+        "created": "2026-12-04T09:18:28.023654041Z"
+      }
     },
     {
       "repository": "camel-k",
@@ -4341,7 +5624,11 @@
     {
       "repository": "oobeya",
       "name": "oobeya",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "1.0.16",
+        "deprecated": false,
+        "created": "2026-11-25T11:56:20.79618+03:00"
+      }
     },
     {
       "repository": "opa-kube-mgmt",
@@ -4351,27 +5638,40 @@
     {
       "repository": "prefect",
       "name": "prefect-server",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "No unambiguous newest chart entry with a creation timestamp"
     },
     {
       "repository": "prefect",
       "name": "prefect-worker",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "No unambiguous newest chart entry with a creation timestamp"
     },
     {
       "repository": "main",
       "name": "raw",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "2.0.2",
+        "deprecated": false,
+        "created": "2025-09-25T20:52:34.28504598Z"
+      }
     },
     {
       "repository": "main",
       "name": "manifests",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "1.0.1",
+        "deprecated": true,
+        "created": "2025-09-25T20:52:34.096416177Z"
+      },
+      "affected": "all"
     },
     {
       "repository": "oxyno-zeta",
       "name": "s3-proxy",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "2.29.0",
+        "deprecated": false,
+        "created": "2026-11-23T20:52:16.496106609Z"
+      }
     },
     {
       "repository": "spiffe",
@@ -4381,7 +5681,11 @@
     {
       "repository": "wireguard",
       "name": "wireguard",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.32.0",
+        "deprecated": false,
+        "created": "2026-06-17T03:02:53.405824179Z"
+      }
     },
     {
       "repository": "docker-mailserver",
@@ -4416,7 +5720,11 @@
     {
       "repository": "kube-vip",
       "name": "kube-vip",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.11.2",
+        "deprecated": false,
+        "created": "2026-10-20T18:04:54.136985375Z"
+      }
     },
     {
       "repository": "milvus-helm",
@@ -4431,12 +5739,20 @@
     {
       "repository": "privatebin",
       "name": "privatebin",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.23.8",
+        "deprecated": false,
+        "created": "2026-11-05T14:17:52.512688794Z"
+      }
     },
     {
       "repository": "ot-container-kit",
       "name": "redis-operator",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.27.0",
+        "deprecated": false,
+        "created": "2026-10-09T05:52:47.903377934Z"
+      }
     },
     {
       "repository": "rocketmq",
@@ -4511,7 +5827,7 @@
     {
       "repository": "couchbase",
       "name": "couchbase-operator",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "No unambiguous newest chart entry with a creation timestamp"
     },
     {
       "repository": "cloudpirates-etcd",
@@ -4526,7 +5842,11 @@
     {
       "repository": "hlib",
       "name": "hlib",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.10.1",
+        "deprecated": false,
+        "created": "2026-10-07T13:15:04.754689129Z"
+      }
     },
     {
       "repository": "kubelauncher",
@@ -4657,12 +5977,21 @@
     {
       "repository": "jkroepke",
       "name": "keycloak-config-cli",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "1.3.8",
+        "deprecated": false,
+        "created": "2026-09-06T16:30:36.756352124Z"
+      }
     },
     {
       "repository": "external-secrets",
       "name": "kubernetes-external-secrets",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "8.5.5",
+        "deprecated": true,
+        "created": "2022-03-23T20:40:35.687617313+01:00"
+      },
+      "affected": "all"
     },
     {
       "repository": "lakefs",
@@ -4672,7 +6001,11 @@
     {
       "repository": "memgraph",
       "name": "memgraph",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "1.0.9",
+        "deprecated": false,
+        "created": "2026-10-21T12:09:15.259408666Z"
+      }
     },
     {
       "repository": "cloudpirates-nginx",
@@ -4757,7 +6090,11 @@
     {
       "repository": "naps",
       "name": "mosquitto",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "1.0.4",
+        "deprecated": false,
+        "created": "2020-11-01T14:52:35.160929025Z"
+      }
     },
     {
       "repository": "multi-juicer",
@@ -4772,7 +6109,11 @@
     {
       "repository": "prefapp-helm",
       "name": "prefapp-helm",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "1.21.0",
+        "deprecated": false,
+        "created": "2024-08-30T09:21:07.260931035Z"
+      }
     },
     {
       "repository": "kiwigrid",
@@ -4787,7 +6128,11 @@
     {
       "repository": "sentry",
       "name": "sentry",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "37.0.0",
+        "deprecated": false,
+        "created": "2026-12-01T20:43:04.413555884Z"
+      }
     },
     {
       "repository": "woodpecker-ci",
@@ -4797,7 +6142,11 @@
     {
       "repository": "carlosjgp",
       "name": "zipkin",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.2.0",
+        "deprecated": false,
+        "created": "2020-04-05T18:58:37.796158663Z"
+      }
     },
     {
       "repository": "codefresh-runner",
@@ -4807,7 +6156,11 @@
     {
       "repository": "hivemq",
       "name": "hivemq-operator",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.11.62",
+        "deprecated": false,
+        "created": "2025-12-09T15:12:09.217492572Z"
+      }
     },
     {
       "repository": "apache-polaris",
@@ -4827,7 +6180,11 @@
     {
       "repository": "neuvectorcharts",
       "name": "core",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "2.12.0",
+        "deprecated": false,
+        "created": "2026-11-23T14:09:35.205822845Z"
+      }
     },
     {
       "repository": "csi-secrets-store-provider-azure",
@@ -4857,12 +6214,16 @@
     {
       "repository": "excalidraw",
       "name": "excalidraw",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.18.0",
+        "deprecated": false,
+        "created": "2025-10-16T23:35:07.318051+02:00"
+      }
     },
     {
       "repository": "gopaddle-lite",
       "name": "gopaddle",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "No unambiguous newest chart entry with a creation timestamp"
     },
     {
       "repository": "companyinfo",
@@ -4887,22 +6248,38 @@
     {
       "repository": "kubeblocks",
       "name": "kubeblocks",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "1.2.0-alpha.3",
+        "deprecated": false,
+        "created": "2026-09-16T07:14:25.425283079Z"
+      }
     },
     {
       "repository": "haproxytech",
       "name": "kubernetes-ingress",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "1.58.1",
+        "deprecated": false,
+        "created": "2026-12-02T13:25:34.953303675Z"
+      }
     },
     {
       "repository": "kuma",
       "name": "kuma",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "3.0.1",
+        "deprecated": false,
+        "created": "2026-10-29T20:36:54.979792979Z"
+      }
     },
     {
       "repository": "one-acre-fund",
       "name": "mautic",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.1.7",
+        "deprecated": false,
+        "created": "2024-10-16T16:16:28.196339203Z"
+      }
     },
     {
       "repository": "ntfy",
@@ -4922,7 +6299,11 @@
     {
       "repository": "arldka",
       "name": "prometheus-operator",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "13.0.1",
+        "deprecated": false,
+        "created": "2024-04-29T18:06:34.935045662Z"
+      }
     },
     {
       "repository": "artur9010",
@@ -4937,7 +6318,11 @@
     {
       "repository": "sealed-secrets",
       "name": "sealed-secrets",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "2.22.0",
+        "deprecated": false,
+        "created": "2026-10-26T13:43:06.632747078Z"
+      }
     },
     {
       "repository": "sorry-cypress",
@@ -4967,22 +6352,38 @@
     {
       "repository": "blakeblackshear",
       "name": "frigate",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "7.8.0",
+        "deprecated": false,
+        "created": "2025-03-01T11:37:24.666113862Z"
+      }
     },
     {
       "repository": "twin",
       "name": "gatus",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "1.5.0",
+        "deprecated": false,
+        "created": "2026-02-10T22:09:27.475561394Z"
+      }
     },
     {
       "repository": "dsri-helm-charts",
       "name": "jupyterlab",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.1.38",
+        "deprecated": false,
+        "created": "2022-05-03T07:55:54.908676357Z"
+      }
     },
     {
       "repository": "dsri-helm-charts",
       "name": "webapp",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.1.18",
+        "deprecated": false,
+        "created": "2021-12-15T13:15:25.269924613Z"
+      }
     },
     {
       "repository": "n8n",
@@ -5002,7 +6403,11 @@
     {
       "repository": "beeinventor",
       "name": "nsq",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "1.3.0",
+        "deprecated": false,
+        "created": "2026-05-26T09:42:48.203526896Z"
+      }
     },
     {
       "repository": "cloud-provider-openstack",
@@ -5077,7 +6482,11 @@
     {
       "repository": "monica",
       "name": "monica",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "1.0.15",
+        "deprecated": false,
+        "created": "2026-06-13T21:48:09.674082838Z"
+      }
     },
     {
       "repository": "n8n-io",
@@ -5087,17 +6496,29 @@
     {
       "repository": "nautobot",
       "name": "nautobot",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "3.2.0",
+        "deprecated": false,
+        "created": "2026-10-21T08:32:25.385001705Z"
+      }
     },
     {
       "repository": "ortelius",
       "name": "ortelius",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "12.0.478",
+        "deprecated": false,
+        "created": "2026-12-04T19:26:34.4427727Z"
+      }
     },
     {
       "repository": "skyhook",
       "name": "radar",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "1.23.1",
+        "deprecated": false,
+        "created": "2026-12-04T19:32:35.979895463Z"
+      }
     },
     {
       "repository": "relution",
@@ -5107,7 +6528,11 @@
     {
       "repository": "tailing-sidecar-operator",
       "name": "tailing-sidecar-operator",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.111.0",
+        "deprecated": false,
+        "created": "2026-01-16T10:58:35.08720722Z"
+      }
     },
     {
       "repository": "tbmq-helm-chart",
@@ -5117,7 +6542,11 @@
     {
       "repository": "snowplow-devops",
       "name": "aws-load-balancer-controller-crds",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.2.0",
+        "deprecated": false,
+        "created": "2026-07-21T07:15:29.310824174Z"
+      }
     },
     {
       "repository": "alekc",
@@ -5162,12 +6591,20 @@
     {
       "repository": "massdriver",
       "name": "elixir-phoenix",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.1.7",
+        "deprecated": false,
+        "created": "2024-03-28T20:39:46.182817338Z"
+      }
     },
     {
       "repository": "massdriver",
       "name": "ruby-on-rails",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.2.6",
+        "deprecated": false,
+        "created": "2025-06-16T07:56:45.614931202Z"
+      }
     },
     {
       "repository": "helmforge",
@@ -5202,7 +6639,11 @@
     {
       "repository": "gogatekeeper",
       "name": "gatekeeper",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.1.68",
+        "deprecated": false,
+        "created": "2026-11-20T21:53:46.116837169Z"
+      }
     },
     {
       "repository": "dmunozv04",
@@ -5242,7 +6683,11 @@
     {
       "repository": "beluga-cloud",
       "name": "jellyfin",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "2.3.0",
+        "deprecated": false,
+        "created": "2023-12-12T18:16:02.576515483Z"
+      }
     },
     {
       "repository": "lakekeeper",
@@ -5252,7 +6697,11 @@
     {
       "repository": "f3k-tech",
       "name": "libretranslate",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "1.165.1",
+        "deprecated": false,
+        "created": "2026-07-09T13:59:21.951484389Z"
+      }
     },
     {
       "repository": "codechem",
@@ -5302,7 +6751,11 @@
     {
       "repository": "platform9-community",
       "name": "spring-petclinic-cloud",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.2.0",
+        "deprecated": false,
+        "created": "2021-06-23T14:37:34.7059983-04:00"
+      }
     },
     {
       "repository": "stolon",
@@ -5342,12 +6795,20 @@
     {
       "repository": "waldo-vision",
       "name": "umami",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.0.1",
+        "deprecated": false,
+        "created": "2023-01-04T20:24:14.717947639Z"
+      }
     },
     {
       "repository": "valkey-redis",
       "name": "valkey",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.3.7",
+        "deprecated": false,
+        "created": "2026-11-10T20:28:30.365084065Z"
+      }
     },
     {
       "repository": "slybase-wordpress",
@@ -5357,12 +6818,20 @@
     {
       "repository": "andrenarchy",
       "name": "zigbee2mqtt",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "9.46.0",
+        "deprecated": false,
+        "created": "2026-11-01T20:29:02.542430672Z"
+      }
     },
     {
       "repository": "andrenarchy",
       "name": "home-assistant",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "14.106.0",
+        "deprecated": false,
+        "created": "2026-11-10T12:08:57.399741014Z"
+      }
     },
     {
       "repository": "logdna",
@@ -5387,7 +6856,11 @@
     {
       "repository": "deploy-code-server",
       "name": "code-server",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "1.0.3",
+        "deprecated": false,
+        "created": "2021-06-05T15:33:32.71080675Z"
+      }
     },
     {
       "repository": "codimd",
@@ -5402,7 +6875,11 @@
     {
       "repository": "ealenn",
       "name": "echo-server",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.5.0",
+        "deprecated": false,
+        "created": "2022-07-17T12:46:31.452140105Z"
+      }
     },
     {
       "repository": "envoy-gateway",
@@ -5427,7 +6904,11 @@
     {
       "repository": "litmuschaos",
       "name": "litmus",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "3.30.0",
+        "deprecated": false,
+        "created": "2026-06-24T07:56:20.344616354Z"
+      }
     },
     {
       "repository": "loki",
@@ -5447,7 +6928,11 @@
     {
       "repository": "netrisai",
       "name": "netris-controller",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "2.8.2",
+        "deprecated": false,
+        "created": "2026-06-03T09:55:56.431555374Z"
+      }
     },
     {
       "repository": "nfs-ganesha-server-and-external-provisioner",
@@ -5462,12 +6947,20 @@
     {
       "repository": "puppetserver",
       "name": "puppetserver",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "9.5.2",
+        "deprecated": false,
+        "created": "2024-06-27T14:10:53.061905541Z"
+      }
     },
     {
       "repository": "rlex",
       "name": "pyrra",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.15.0",
+        "deprecated": false,
+        "created": "2026-09-14T14:16:34.168768626Z"
+      }
     },
     {
       "repository": "retool",
@@ -5482,7 +6975,11 @@
     {
       "repository": "microsoft",
       "name": "spark",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "1.0.4",
+        "deprecated": false,
+        "created": "2020-07-02T19:25:18.4465432-07:00"
+      }
     },
     {
       "repository": "openmined",
@@ -5492,7 +6989,11 @@
     {
       "repository": "k8s-home-lab-repo",
       "name": "syncthing",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "5.2.0",
+        "deprecated": false,
+        "created": "2026-06-22T19:34:01.852719498Z"
+      }
     },
     {
       "repository": "tailscale",
@@ -5517,7 +7018,11 @@
     {
       "repository": "azure-api-management",
       "name": "azure-api-management-gateway",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "1.17.2",
+        "deprecated": false,
+        "created": "2026-11-02T09:42:23.227238643Z"
+      }
     },
     {
       "repository": "beaverdeck",
@@ -5567,7 +7072,11 @@
     {
       "repository": "kubelet-csr-approver",
       "name": "kubelet-csr-approver",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "1.2.16",
+        "deprecated": false,
+        "created": "2026-11-19T10:56:41.369083892Z"
+      }
     },
     {
       "repository": "libredb-studio",
@@ -5587,12 +7096,20 @@
     {
       "repository": "kuoss",
       "name": "myip",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.2.2",
+        "deprecated": false,
+        "created": "2025-09-18T17:40:44.23742095Z"
+      }
     },
     {
       "repository": "kuoss",
       "name": "venti-stack",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.6.1",
+        "deprecated": false,
+        "created": "2026-11-05T02:43:13.151215104Z"
+      }
     },
     {
       "repository": "fosrl",
@@ -5642,12 +7159,20 @@
     {
       "repository": "convoy",
       "name": "convoy",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "3.7.13",
+        "deprecated": false,
+        "created": "2026-08-31T16:09:31.279311048Z"
+      }
     },
     {
       "repository": "zekker6",
       "name": "docuseal",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "1.143.0",
+        "deprecated": false,
+        "created": "2026-12-01T11:36:30.886707449Z"
+      }
     },
     {
       "repository": "bigdata-charts",
@@ -5662,22 +7187,38 @@
     {
       "repository": "isotoma",
       "name": "efs-provisioner",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.14.0",
+        "deprecated": false,
+        "created": "2022-07-01T22:57:45.162879364Z"
+      }
     },
     {
       "repository": "mkhpalm",
       "name": "etcd",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.1.3",
+        "deprecated": false,
+        "created": "2021-06-05T03:39:16.607766051Z"
+      }
     },
     {
       "repository": "ethereum-helm-charts",
       "name": "geth",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "1.1.6",
+        "deprecated": false,
+        "created": "2026-11-27T07:51:18.445319315Z"
+      }
     },
     {
       "repository": "gotify",
       "name": "gotify",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.9.0",
+        "deprecated": false,
+        "created": "2026-10-18T21:49:39.350096+02:00"
+      }
     },
     {
       "repository": "hasura-extra",
@@ -5692,7 +7233,12 @@
     {
       "repository": "djjudas21",
       "name": "heimdall",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "8.5.4",
+        "deprecated": true,
+        "created": "2024-04-03T10:48:03.618839129Z"
+      },
+      "affected": "all"
     },
     {
       "repository": "instana",
@@ -5707,7 +7253,11 @@
     {
       "repository": "intel",
       "name": "intel-device-plugins-gpu",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.37.3",
+        "deprecated": false,
+        "created": "2026-12-02T06:21:07.505348774Z"
+      }
     },
     {
       "repository": "invoiceninja",
@@ -5732,7 +7282,11 @@
     {
       "repository": "kor",
       "name": "kor",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.2.19",
+        "deprecated": false,
+        "created": "2026-11-25T18:45:42.269039373Z"
+      }
     },
     {
       "repository": "getindata",
@@ -5772,22 +7326,38 @@
     {
       "repository": "speedtest",
       "name": "openspeedtest",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.1.2",
+        "deprecated": false,
+        "created": "2023-07-22T11:36:39.94081+05:30"
+      }
     },
     {
       "repository": "suda",
       "name": "personal-ovpn",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.2.2",
+        "deprecated": false,
+        "created": "2021-10-05T09:20:52.311399264Z"
+      }
     },
     {
       "repository": "icoretech",
       "name": "pgbouncer",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "4.2.6",
+        "deprecated": false,
+        "created": "2026-11-25T14:59:45.263698079Z"
+      }
     },
     {
       "repository": "py-kube-downscaler",
       "name": "py-kube-downscaler",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.3.13",
+        "deprecated": false,
+        "created": "2026-12-02T20:59:23.39712017Z"
+      }
     },
     {
       "repository": "qualys-helm-chart",
@@ -5797,12 +7367,20 @@
     {
       "repository": "redisinsight-gui",
       "name": "redisinsight",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "1.3.6",
+        "deprecated": false,
+        "created": "2026-11-17T14:35:11.704150718Z"
+      }
     },
     {
       "repository": "heywood8-helm-charts",
       "name": "redisinsight",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.4.5",
+        "deprecated": false,
+        "created": "2023-07-27T08:15:12.835670489Z"
+      }
     },
     {
       "repository": "redisinsight-secure",
@@ -5817,7 +7395,11 @@
     {
       "repository": "sigstore",
       "name": "rekor",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "1.9.0",
+        "deprecated": false,
+        "created": "2026-12-05T12:19:07.431172866Z"
+      }
     },
     {
       "repository": "ectobit",
@@ -5837,12 +7419,20 @@
     {
       "repository": "sops-secrets-operator",
       "name": "sops-secrets-operator",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.30.2",
+        "deprecated": false,
+        "created": "2026-11-22T10:35:29.824455Z"
+      }
     },
     {
       "repository": "olehrgf",
       "name": "spring-boot-microservice",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "1.0.5",
+        "deprecated": false,
+        "created": "2023-10-24T17:42:14.402822452Z"
+      }
     },
     {
       "repository": "truenas-csp",
@@ -5862,7 +7452,11 @@
     {
       "repository": "wazuh-helm",
       "name": "wazuh",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.0.8",
+        "deprecated": false,
+        "created": "2025-12-09T10:50:10.692363585Z"
+      }
     },
     {
       "repository": "azure-workload-identity",
@@ -5872,7 +7466,11 @@
     {
       "repository": "aekondratiev",
       "name": "zabbix-server",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "1.0.6",
+        "deprecated": false,
+        "created": "2021-10-20T13:13:03.008651583Z"
+      }
     },
     {
       "repository": "gomods",
@@ -5887,17 +7485,29 @@
     {
       "repository": "novum-rgi-charts",
       "name": "awx",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.1.6",
+        "deprecated": false,
+        "created": "2022-06-07T13:14:20.378581877Z"
+      }
     },
     {
       "repository": "awx-operator-helm",
       "name": "awx-operator",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "3.2.1",
+        "deprecated": false,
+        "created": "2026-03-12T17:51:00.363518096Z"
+      }
     },
     {
       "repository": "cortex",
       "name": "cortex",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "3.7.0",
+        "deprecated": false,
+        "created": "2026-11-20T17:44:49.435644579Z"
+      }
     },
     {
       "repository": "stable-crossplane",
@@ -5907,7 +7517,11 @@
     {
       "repository": "k8s-csi-s3",
       "name": "csi-s3",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.43.7",
+        "deprecated": false,
+        "created": "2026-05-05T12:23:52.689985761Z"
+      }
     },
     {
       "repository": "fonos",
@@ -5997,7 +7611,11 @@
     {
       "repository": "nimbolus",
       "name": "system-upgrade-controller",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.7.0",
+        "deprecated": false,
+        "created": "2025-12-14T11:18:21.735634281Z"
+      }
     },
     {
       "repository": "uffizzi-controller",
@@ -6007,27 +7625,43 @@
     {
       "repository": "duyet",
       "name": "uptime-kuma",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.1.8",
+        "deprecated": false,
+        "created": "2026-09-22T12:15:14.087087442Z"
+      }
     },
     {
       "repository": "vsphere-tmm",
       "name": "vsphere-csi",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "3.8.1",
+        "deprecated": false,
+        "created": "2025-10-09T13:03:00.687309022Z"
+      }
     },
     {
       "repository": "cloudnativeapp",
       "name": "weave-scope",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "1.0.0",
+        "deprecated": false,
+        "created": "2021-03-26T05:28:14.227855+08:00"
+      }
     },
     {
       "repository": "abcdesktop",
       "name": "abcdesktop",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "No unambiguous newest chart entry with a creation timestamp"
     },
     {
       "repository": "axelix",
       "name": "axelix",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "1.3.3",
+        "deprecated": false,
+        "created": "2026-12-01T16:47:34.458891463Z"
+      }
     },
     {
       "repository": "evolves",

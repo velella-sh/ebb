@@ -99,6 +99,17 @@ jobs:
             printf '```\n'
           } >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Verify Kubernetes and Helm from the exact tarball
+        shell: bash
+        env:
+          VERSION: ${{ steps.pack.outputs.version }}
+        run: |
+          consumer=$(mktemp -d)
+          cp tests/package-diet/kubernetes-helm.mjs "$consumer/"
+          cd "$consumer"
+          npm install --offline --ignore-scripts --no-audit --no-fund "$RUNNER_TEMP/npm-release/velella-ebb-$VERSION.tgz"
+          node kubernetes-helm.mjs | tee -a "$GITHUB_STEP_SUMMARY"
+
       - name: Test the conformance archive with the exact npm tarball
         env:
           VERSION: ${{ steps.pack.outputs.version }}
@@ -238,6 +249,7 @@ jobs:
           exit 1
 
       - name: Verify npm tarball and registry provenance
+        shell: bash
         run: |
           candidate="$PWD/npm-release/velella-ebb-$VERSION.tgz"
           packed_budget=$(jq -er .ebb.sizeBudget package.json)
@@ -259,6 +271,8 @@ jobs:
             "$VERSION" "$packed" "$unpacked" "$files" | tee -a "$GITHUB_STEP_SUMMARY"
           npm init -y >/dev/null
           npm install "@velella/ebb@$VERSION" --save-exact --ignore-scripts --no-audit --no-fund
+          cp "$GITHUB_WORKSPACE/tests/package-diet/kubernetes-helm.mjs" .
+          node kubernetes-helm.mjs | tee -a "$GITHUB_STEP_SUMMARY"
           npm audit signatures
           test "$(npm view "@velella/ebb@$VERSION" dist.attestations.provenance.predicateType)" = https://slsa.dev/provenance/v1
 

@@ -5,11 +5,13 @@ import { createHash } from "node:crypto";
 import { parse } from "yaml";
 import { compareStrictSemver, isValidStrictSemver } from "../../src/vers/semver.js";
 import { isoDate } from "./canonical.js";
+import { githubHelmPublishers } from "./selection/helm-publishers.js";
 import type { HelmSelection } from "./selection/helm-top.js";
 import type { DraftRule, Importer, ImporterContext } from "./types.js";
 
 // Reviewed publisher locations. An Artifact Hub result cannot add to this allowlist.
 const APPROVED_PUBLISHERS = {
+  ...Object.fromEntries(githubHelmPublishers.map(([name, url]) => [name, url])),
   argo: "https://argoproj.github.io/argo-helm",
   "atlassian-data-center": "https://atlassian.github.io/data-center-helm-charts",
   aws: "https://aws.github.io/eks-charts",
@@ -104,14 +106,17 @@ function replacement(
   const names = new Set(
     matches.flatMap(([, target]) => {
       const [targetRepo, targetName] = target!.split("/");
-      return targetRepo === repository &&
-        targetName &&
-        targetName !== name &&
-        releases(index[targetName])?.[0]?.deprecated === false
-        ? [targetName]
-        : [];
+      return targetRepo === repository && targetName ? [targetName] : [];
     }),
   );
+  for (const [, target] of description.matchAll(
+    /\b(?:use|migrate to|replaced by)\s+(?:the\s+)?[`'"]?([a-z0-9._-]+)[`'"]?\s+chart\b/giu,
+  )) {
+    if (target) names.add(target);
+  }
+  for (const target of names) {
+    if (target === name || releases(index[target])?.[0]?.deprecated !== false) names.delete(target);
+  }
   return names.size === 1 ? [...names][0] : undefined;
 }
 
@@ -156,31 +161,37 @@ export async function collectHelmEvidence(
     names.push(name);
     chartNames.set(repository, names);
   }
-  for (const [repository, names] of chartNames) {
-    const approved = Object.hasOwn(approvedPublishers, repository) ? approvedPublishers[repository] : undefined;
-    if (!approved || approved !== selection.repositories[repository] || !approved.startsWith("https://")) {
-      observations.push(
-        ...names.map((name) => ({
-          repository,
-          name,
-          reason: selection.repositories[repository]?.startsWith("oci:")
+  const groups = [...chartNames];
+  for (let offset = 0; offset < groups.length; offset += 8) {
+    // Limit simultaneous publisher requests and retain selection order when requests finish out of order.
+    const batch = await Promise.all(
+      groups.slice(offset, offset + 8).map(async ([repository, names]) => {
+        const discovered = selection.repositories[repository];
+        const approved = Object.hasOwn(approvedPublishers, repository) ? approvedPublishers[repository] : undefined;
+        let reason: string;
+        if (approved && approved === discovered && approved.startsWith("https://")) {
+          const url = indexUrl(approved);
+          try {
+            const text = await context.fetchText(url, { redirect: "same-origin" });
+            const observed = readHelmIndex(repository, names, text);
+            return {
+              index: { repository, url, sha256: createHash("sha256").update(text).digest("hex") },
+              observed,
+            };
+          } catch (error) {
+            reason = `Publisher index could not be inspected: ${error instanceof Error ? error.message : String(error)}`;
+          }
+        } else {
+          reason = discovered?.startsWith("oci:")
             ? "OCI publisher has no HTTP Helm index in the selection"
-            : "Publisher index URL awaits verification",
-        })),
-      );
-      continue;
-    }
-    const url = indexUrl(approved);
-    try {
-      const text = await context.fetchText(url, { redirect: "same-origin" });
-      const observed = readHelmIndex(repository, names, text);
-      indexes.push({ repository, url, sha256: createHash("sha256").update(text).digest("hex") });
+            : "Publisher index URL awaits verification";
+        }
+        return { observed: names.map((name) => ({ repository, name, reason })) };
+      }),
+    );
+    for (const { index, observed } of batch) {
+      if (index) indexes.push(index);
       observations.push(...observed);
-    } catch (error) {
-      const reason = error instanceof Error ? error.message : String(error);
-      observations.push(
-        ...names.map((name) => ({ repository, name, reason: `Publisher index could not be inspected: ${reason}` })),
-      );
     }
   }
   return { selectionDate: selection.checkedAt, indexes, observations };
