@@ -7366,38 +7366,46 @@
         {
           "title": "React Native Releases Working Group support policy",
           "url": "https://github.com/reactwg/react-native-releases/blob/main/docs/support.md",
-          "accessedAt": "2026-10-23",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261023000000/https://github.com/reactwg/react-native-releases/blob/main/docs/support.md",
           "archivedAt": "2026-10-23"
         },
         {
           "title": "React Native releases overview",
           "url": "https://reactnative.dev/releases/overview",
-          "accessedAt": "2026-10-23",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261023000000/https://reactnative.dev/releases/overview",
           "archivedAt": "2026-10-23"
         },
         {
           "title": "React Native upgrading guide",
           "url": "https://reactnative.dev/docs/upgrading",
-          "accessedAt": "2026-10-23",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261023000000/https://reactnative.dev/docs/upgrading",
           "archivedAt": "2026-10-23"
         },
         {
           "title": "React Native Upgrade Helper",
           "url": "https://react-native-community.github.io/upgrade-helper/",
-          "accessedAt": "2026-10-23",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261023000000/https://react-native-community.github.io/upgrade-helper/",
           "archivedAt": "2026-10-23"
+        },
+        {
+          "title": "React Native 0.87 release announces end of support for 0.84",
+          "url": "https://reactnative.dev/blog/2026/08/11/react-native-0.87",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/facebook/react-native-website/bcb0f3a0294576e12359a78f0d730d358a0c1226/website/blog/2026-08-11-react-native-0.87.mdx",
+          "archivedAt": "2026-08-13"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-23",
-        "reviewedAt": "2026-10-23",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -7412,6 +7420,12 @@
             "result": "pass",
             "at": "2026-11-30",
             "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "manual-source-review@1"
           }
         ]
       },
@@ -7486,7 +7500,8 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "Versioned publisher lifecycle evidence checked. Maintainer review of this update is pending.",
+      "deadline": "2026-08-11"
     },
     {
       "id": "npm.package.vue.eol-2",

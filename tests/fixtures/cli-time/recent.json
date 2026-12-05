@@ -2,7 +2,7 @@
   "asOf": "2026-04-01",
   "within": "90d",
   "since": "2026-01-01",
-  "count": 22,
+  "count": 23,
   "items": [
     {
       "ruleId": "container.alpine.eol-3.20-and-older",
@@ -266,6 +266,35 @@
         }
       ],
       "reviewedAt": "2026-11-28"
+    },
+    {
+      "ruleId": "python.package.multimodal-timesfm.deprecated",
+      "purl": "pkg:pypi/multimodal-timesfm",
+      "ecosystem": "python",
+      "event": "deprecated",
+      "title": "multimodal-timesfm is no longer maintained",
+      "severity": "medium",
+      "deadline": "2026-03-18",
+      "daysAgo": 14,
+      "estimated": false,
+      "replacement": "tsfmx",
+      "sources": [
+        {
+          "title": "multimodal-timesfm rename notice",
+          "url": "https://pypi.org/project/multimodal-timesfm/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261016000000/https://pypi.org/project/multimodal-timesfm/",
+          "archivedAt": "2026-10-16"
+        },
+        {
+          "title": "Published 0.6.1 deprecation notice",
+          "url": "https://github.com/himura467/tsfmx/blob/950a8fed1a27864d233e0412d491de7f997eba9c/README.md",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/himura467/tsfmx/950a8fed1a27864d233e0412d491de7f997eba9c/README.md",
+          "archivedAt": "2026-03-18"
+        }
+      ],
+      "reviewedAt": "2026-12-05"
     },
     {
       "ruleId": "php.package.laravel.framework-11.end-of-support",

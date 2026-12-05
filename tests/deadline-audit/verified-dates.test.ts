@@ -208,6 +208,8 @@ test("preserves release dates for Go and .NET and undated npm stub notices", () 
 
 test("returns exact product support dates and archived undated npm notices", () => {
   const dated = [
+    ["pkg:npm/react-native", "npm.package.react-native.0.77-to-0.84.end-of-support", "2026-08-11"],
+
     ["pkg:pypi/sklearn", "python.package.sklearn.deprecated", "2022-11-07"],
     ["pkg:pypi/poetry-version-plugin", "python.package.poetry-version-plugin.deprecated", "2024-09-08"],
     ["pkg:pypi/vsdeband", "python.package.vsdeband.deprecated", "2025-02-13"],

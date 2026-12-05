@@ -1,4 +1,4 @@
-Recent deadlines within 90d (as of 2026-04-01, since 2026-01-01): 22 events
+Recent deadlines within 90d (as of 2026-04-01, since 2026-01-01): 23 events
 
 - 2026-04-01 (0d ago) [high] pkg:docker/library/alpine
     Rule: container.alpine.eol-3.20-and-older (end-of-life) - Alpine Linux image release lines 3.20 and older are end-of-life
@@ -33,6 +33,9 @@ Recent deadlines within 90d (as of 2026-04-01, since 2026-01-01): 22 events
 - 2026-03-23 (9d ago) [medium] pkg:generic/amazon-eks
     Rule: terraform.eks.end-of-support-1.32 (end-of-support) - Amazon EKS 1.32 is past end of standard support
     Replacement: Amazon EKS 1.35 or later
+- 2026-03-18 (14d ago) [medium] pkg:pypi/multimodal-timesfm
+    Rule: python.package.multimodal-timesfm.deprecated (deprecated) - multimodal-timesfm is no longer maintained
+    Replacement: tsfmx
 - 2026-03-12 (20d ago) [high] pkg:composer/laravel/framework
     Rule: php.package.laravel.framework-11.end-of-support (end-of-support) - Laravel 11 is no longer supported
     Replacement: Laravel 13
