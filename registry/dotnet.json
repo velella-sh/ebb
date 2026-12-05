@@ -2124,6 +2124,485 @@
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2024-11-12"
+    },
+    {
+      "id": "dotnet.package.automapper-extensions-microsoft-dependencyinjection.833369429193.deprecated-12-0-1",
+      "ecosystem": "dotnet",
+      "purl": "pkg:nuget/AutoMapper.Extensions.Microsoft.DependencyInjection",
+      "vers": "vers:nuget/12.0.1",
+      "event": "deprecated",
+      "title": "AutoMapper.Extensions.Microsoft.DependencyInjection is deprecated on NuGet",
+      "summary": "NuGet marks 1 listed stable version(s) of AutoMapper.Extensions.Microsoft.DependencyInjection as deprecated (reasons: Legacy). The publisher's message: \"The functionality of this package is now included directly in AutoMapper.\"",
+      "severity": "medium",
+      "replacement": "AutoMapper",
+      "sources": [
+        {
+          "title": "AutoMapper.Extensions.Microsoft.DependencyInjection on NuGet (deprecation metadata)",
+          "url": "https://www.nuget.org/packages/AutoMapper.Extensions.Microsoft.DependencyInjection",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261205194647id_/https://www.nuget.org/packages/AutoMapper.Extensions.Microsoft.DependencyInjection",
+          "archivedAt": "2026-12-05"
+        },
+        {
+          "title": "AutoMapper.Extensions.Microsoft.DependencyInjection NuGet registration",
+          "url": "https://api.nuget.org/v3/registration5-gz-semver2/automapper.extensions.microsoft.dependencyinjection/index.json",
+          "accessedAt": "2026-12-05",
+          "archivedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261205150706id_/https://api.nuget.org/v3/registration5-gz-semver2/automapper.extensions.microsoft.dependencyinjection/index.json"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "dotnet-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "ebb-changed-rules@8d16a1a6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "ebb-changed-rules@8d16a1a6"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "node-fetch@22.23.1"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "wayback-replay@2026-12-05"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "NuGet's publisher registration verifies the affected versions. Confidence reflects automated source review.",
+      "replacements": [
+        {
+          "purl": "pkg:nuget/AutoMapper",
+          "name": "AutoMapper",
+          "kind": "successor",
+          "vers": "vers:nuget/>=13.0.0"
+        }
+      ],
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://api.nuget.org/v3/registration5-gz-semver2/automapper.extensions.microsoft.dependencyinjection/index.json",
+        "checkedAt": "2026-12-05"
+      }
+    },
+    {
+      "id": "dotnet.package.elasticsearch-net.ad6eaa28d2da.deprecated-7-17-5",
+      "ecosystem": "dotnet",
+      "purl": "pkg:nuget/Elasticsearch.Net",
+      "vers": "vers:nuget/7.17.5",
+      "event": "deprecated",
+      "title": "Elasticsearch.Net is deprecated on NuGet",
+      "summary": "NuGet marks 1 listed stable version(s) of Elasticsearch.Net as deprecated (reasons: Legacy). The publisher's message: \"Elasticsearch.Net goes end of life at the end of the year and will no longer be maintained after this date. Please consider migrating to the new client.\"",
+      "severity": "medium",
+      "replacement": "Elastic.Clients.Elasticsearch",
+      "sources": [
+        {
+          "title": "Elasticsearch.Net on NuGet (deprecation metadata)",
+          "url": "https://www.nuget.org/packages/Elasticsearch.Net/7.17.5",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260422081417id_/https://www.nuget.org/packages/Elasticsearch.Net/7.17.5",
+          "archivedAt": "2026-04-22"
+        },
+        {
+          "title": "Elasticsearch.Net NuGet registration",
+          "url": "https://api.nuget.org/v3/registration5-gz-semver2/elasticsearch.net/index.json",
+          "accessedAt": "2026-12-05",
+          "archivedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261205150709id_/https://api.nuget.org/v3/registration5-gz-semver2/elasticsearch.net/index.json"
+        },
+        {
+          "title": "Elasticsearch.Net NuGet registration page containing 7.17.5",
+          "url": "https://api.nuget.org/v3/registration5-gz-semver2/elasticsearch.net/page/7.4.2/7.17.5.json",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261205150701id_/https://api.nuget.org/v3/registration5-gz-semver2/elasticsearch.net/page/7.4.2/7.17.5.json",
+          "archivedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "dotnet-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "ebb-changed-rules@8d16a1a6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "ebb-changed-rules@8d16a1a6"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "node-fetch@22.23.1"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "wayback-replay@2026-12-05"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "NuGet's publisher registration verifies the affected versions. Confidence reflects automated source review.",
+      "replacements": [
+        {
+          "purl": "pkg:nuget/Elastic.Clients.Elasticsearch",
+          "name": "Elastic.Clients.Elasticsearch",
+          "kind": "successor",
+          "vers": "vers:nuget/*"
+        }
+      ],
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://api.nuget.org/v3/registration5-gz-semver2/elasticsearch.net/page/7.4.2/7.17.5.json",
+        "checkedAt": "2026-12-05"
+      }
+    },
+    {
+      "id": "dotnet.package.microsoft-identitymodel-clients-activedirectory.f88b6d9577d3.deprecated",
+      "ecosystem": "dotnet",
+      "purl": "pkg:nuget/Microsoft.IdentityModel.Clients.ActiveDirectory",
+      "vers": "vers:nuget/>=1.0.0|<=5.3.0",
+      "event": "deprecated",
+      "title": "Microsoft.IdentityModel.Clients.ActiveDirectory is deprecated on NuGet",
+      "summary": "NuGet marks 61 listed stable version(s) of Microsoft.IdentityModel.Clients.ActiveDirectory as deprecated (reasons: Legacy). The publisher's message: \"Please note, a newer package is available Microsoft.Identity.Client. This package will continue to receive critical bug fixes until December 2022, we strongly encourage you to upgrade. See https://docs.microsoft.com/azure/active-directory/develop/msal-net-migration for Migration guide and more details.\"",
+      "severity": "medium",
+      "replacement": "Microsoft.Identity.Client",
+      "sources": [
+        {
+          "title": "Microsoft.IdentityModel.Clients.ActiveDirectory NuGet registration",
+          "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identitymodel.clients.activedirectory/index.json",
+          "accessedAt": "2026-12-05",
+          "archivedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261205150641id_/https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identitymodel.clients.activedirectory/index.json"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "dotnet-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "ebb-changed-rules@8d16a1a6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "ebb-changed-rules@8d16a1a6"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "node-fetch@22.23.1"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "wayback-replay@2026-12-05"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "NuGet's publisher registration verifies the affected versions. Confidence reflects automated source review.",
+      "replacements": [
+        {
+          "purl": "pkg:nuget/Microsoft.Identity.Client",
+          "name": "Microsoft.Identity.Client",
+          "kind": "successor",
+          "vers": "vers:nuget/*"
+        }
+      ],
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identitymodel.clients.activedirectory/index.json",
+        "checkedAt": "2026-12-05"
+      },
+      "singleSource": {
+        "reason": "second-source-unavailable",
+        "note": "NuGet registration contains the exact publisher flags and alternate package. A replay of the Gallery notice could not be verified."
+      }
+    },
+    {
+      "id": "dotnet.package.nest.deprecated-7-17-5",
+      "ecosystem": "dotnet",
+      "purl": "pkg:nuget/NEST",
+      "vers": "vers:nuget/7.17.5",
+      "event": "deprecated",
+      "title": "NEST is deprecated on NuGet",
+      "summary": "NuGet marks 1 listed stable version(s) of NEST as deprecated (reasons: Legacy). The publisher's message: \"NEST goes end of life at the end of the year and will no longer be maintained after this date. Please consider migrating to the new client.\"",
+      "severity": "medium",
+      "replacement": "Elastic.Clients.Elasticsearch",
+      "sources": [
+        {
+          "title": "NEST on NuGet (deprecation metadata)",
+          "url": "https://www.nuget.org/packages/NEST/7.17.5",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260411203541id_/https://www.nuget.org/packages/NEST/7.17.5",
+          "archivedAt": "2026-04-11"
+        },
+        {
+          "title": "NEST NuGet registration",
+          "url": "https://api.nuget.org/v3/registration5-gz-semver2/nest/index.json",
+          "accessedAt": "2026-12-05",
+          "archivedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261205150509id_/https://api.nuget.org/v3/registration5-gz-semver2/nest/index.json"
+        },
+        {
+          "title": "NEST NuGet registration page containing 7.17.5",
+          "url": "https://api.nuget.org/v3/registration5-gz-semver2/nest/page/7.17.0/7.17.5.json",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261205151217id_/https://api.nuget.org/v3/registration5-gz-semver2/nest/page/7.17.0/7.17.5.json",
+          "archivedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "dotnet-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "ebb-changed-rules@8d16a1a6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "ebb-changed-rules@8d16a1a6"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "node-fetch@22.23.1"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "wayback-replay@2026-12-05"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "NuGet's publisher registration verifies the affected versions. Confidence reflects automated source review.",
+      "replacements": [
+        {
+          "purl": "pkg:nuget/Elastic.Clients.Elasticsearch",
+          "name": "Elastic.Clients.Elasticsearch",
+          "kind": "successor",
+          "vers": "vers:nuget/*"
+        }
+      ],
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://api.nuget.org/v3/registration5-gz-semver2/nest/page/7.17.0/7.17.5.json",
+        "checkedAt": "2026-12-05"
+      }
+    },
+    {
+      "id": "dotnet.package.polly-extensions-http.a900ecc3353f.deprecated",
+      "ecosystem": "dotnet",
+      "purl": "pkg:nuget/Polly.Extensions.Http",
+      "vers": "vers:nuget/>=1.0.3|<=3.0.0",
+      "event": "deprecated",
+      "title": "Polly.Extensions.Http is deprecated on NuGet",
+      "summary": "NuGet marks 4 listed stable version(s) of Polly.Extensions.Http as deprecated (reasons: Legacy). The publisher's message: \"This package is deprecated in favor of the new Microsoft.Extensions.Http.Resilience package. This new package is built on top of Polly, and it takes full advantage of the new Polly v8 features.\"",
+      "severity": "medium",
+      "replacement": "Microsoft.Extensions.Http.Resilience",
+      "sources": [
+        {
+          "title": "Polly.Extensions.Http on NuGet (deprecation metadata)",
+          "url": "https://www.nuget.org/packages/Polly.Extensions.Http",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260718175151id_/https://www.nuget.org/packages/Polly.Extensions.Http",
+          "archivedAt": "2026-07-18"
+        },
+        {
+          "title": "Polly.Extensions.Http NuGet registration",
+          "url": "https://api.nuget.org/v3/registration5-gz-semver2/polly.extensions.http/index.json",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261205151232id_/https://api.nuget.org/v3/registration5-gz-semver2/polly.extensions.http/index.json",
+          "archivedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "dotnet-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "ebb-changed-rules@8d16a1a6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "ebb-changed-rules@8d16a1a6"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "node-fetch@22.23.1"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "wayback-replay@2026-12-05"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "NuGet's publisher registration verifies the affected versions. Confidence reflects automated source review.",
+      "replacements": [
+        {
+          "purl": "pkg:nuget/Microsoft.Extensions.Http.Resilience",
+          "name": "Microsoft.Extensions.Http.Resilience",
+          "kind": "successor",
+          "vers": "vers:nuget/*"
+        }
+      ],
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://api.nuget.org/v3/registration5-gz-semver2/polly.extensions.http/index.json",
+        "checkedAt": "2026-12-05"
+      }
+    },
+    {
+      "id": "dotnet.package.xunit.deprecated",
+      "ecosystem": "dotnet",
+      "purl": "pkg:nuget/xunit",
+      "vers": "vers:nuget/>=1.7.0.1540|<=2.9.3",
+      "event": "deprecated",
+      "title": "xunit is deprecated on NuGet",
+      "summary": "NuGet marks 33 listed stable version(s) of xunit as deprecated (reasons: Legacy). The publisher's message: \"This package will only be updated for security issues. All future feature work has moved onto v3. Guide for migrating from xUnit.net v2 to v3: https://xunit.net/docs/getting-started/v3/migration\"",
+      "severity": "medium",
+      "replacement": "xunit.v3",
+      "sources": [
+        {
+          "title": "xunit on NuGet (deprecation metadata)",
+          "url": "https://www.nuget.org/packages/xunit",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261114024342id_/https://www.nuget.org/packages/xunit",
+          "archivedAt": "2026-11-14"
+        },
+        {
+          "title": "xunit NuGet registration",
+          "url": "https://api.nuget.org/v3/registration5-gz-semver2/xunit/index.json",
+          "accessedAt": "2026-12-05",
+          "archivedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261205150633id_/https://api.nuget.org/v3/registration5-gz-semver2/xunit/index.json"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "dotnet-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "ebb-changed-rules@8d16a1a6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "ebb-changed-rules@8d16a1a6"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "node-fetch@22.23.1"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "wayback-replay@2026-12-05"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "NuGet's publisher registration verifies the affected versions. Confidence reflects automated source review.",
+      "replacements": [
+        {
+          "purl": "pkg:nuget/xunit.v3",
+          "name": "xunit.v3",
+          "kind": "successor",
+          "vers": "vers:nuget/*"
+        }
+      ],
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://api.nuget.org/v3/registration5-gz-semver2/xunit/index.json",
+        "checkedAt": "2026-12-05"
+      }
     }
   ]
 }

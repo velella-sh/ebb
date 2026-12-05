@@ -5040,6 +5040,631 @@
           }
         ]
       }
+    },
+    {
+      "id": "container.php.tags-7.4",
+      "ecosystem": "container",
+      "purl": "pkg:docker/library/php",
+      "vers": "vers:semver/7.4-alpine|7.4-alpine3.15|7.4-alpine3.16|7.4-apache|7.4-apache-bullseye|7.4-apache-buster|7.4-bullseye|7.4-buster|7.4-cli|7.4-cli-alpine|7.4-cli-alpine3.15|7.4-cli-alpine3.16|7.4-cli-bullseye|7.4-cli-buster|7.4-fpm|7.4-fpm-alpine|7.4-fpm-alpine3.15|7.4-fpm-alpine3.16|7.4-fpm-bullseye|7.4-fpm-buster|7.4-zts|7.4-zts-alpine|7.4-zts-alpine3.15|7.4-zts-alpine3.16|7.4-zts-bullseye|7.4-zts-buster|7.4|7.4.33-alpine|7.4.33-alpine3.15|7.4.33-alpine3.16|7.4.33-apache|7.4.33-apache-bullseye|7.4.33-apache-buster|7.4.33-bullseye|7.4.33-buster|7.4.33-cli|7.4.33-cli-alpine|7.4.33-cli-alpine3.15|7.4.33-cli-alpine3.16|7.4.33-cli-bullseye|7.4.33-cli-buster|7.4.33-fpm|7.4.33-fpm-alpine|7.4.33-fpm-alpine3.15|7.4.33-fpm-alpine3.16|7.4.33-fpm-bullseye|7.4.33-fpm-buster|7.4.33-zts|7.4.33-zts-alpine|7.4.33-zts-alpine3.15|7.4.33-zts-alpine3.16|7.4.33-zts-bullseye|7.4.33-zts-buster|7.4.33",
+      "event": "end-of-life",
+      "title": "php official image release line 7.4 has ended",
+      "summary": "The vendor marks the product release used by these tags as end-of-life on 2022-11-28. Docker Official Images declares the affected tags at the recorded commit.",
+      "severity": "high",
+      "replacements": [
+        {
+          "purl": "pkg:docker/library/php",
+          "name": "PHP 8.5 official image",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=8.5.0|<8.6.0",
+          "note": "Use a maintained PHP line and choose the image variant matching your server or CLI workload."
+        }
+      ],
+      "deadline": "2022-11-28",
+      "sources": [
+        {
+          "title": "PHP unsupported branches",
+          "url": "https://www.php.net/eol.php",
+          "archiveUrl": "https://web.archive.org/web/20261203151315/https://www.php.net/eol.php",
+          "archivedAt": "2026-12-03",
+          "accessedAt": "2026-12-05"
+        },
+        {
+          "title": "Docker Official Images library/php",
+          "url": "https://github.com/docker-library/official-images/blob/bbe1bb203650f5386cdeb78c0adbf403e1b90a15/library/php",
+          "archiveUrl": "https://raw.githubusercontent.com/docker-library/official-images/bbe1bb203650f5386cdeb78c0adbf403e1b90a15/library/php",
+          "archivedAt": "2022-11-26",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "ebb-registry@22b4da5"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "vendor-evidence@f3f10af6"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "wayback-git-evidence@f3f10af6"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The vendor dates the release line and Docker maps the versioned tags. Historical declarations do not establish registry retention.",
+      "x-container-tags": {
+        "commit": "bbe1bb203650f5386cdeb78c0adbf403e1b90a15",
+        "productRule": "php.runtime.eol-7.4",
+        "observedTags": [
+          "7.4",
+          "7.4-alpine",
+          "7.4-alpine3.15",
+          "7.4-alpine3.16",
+          "7.4-apache",
+          "7.4-apache-bullseye",
+          "7.4-apache-buster",
+          "7.4-bullseye",
+          "7.4-buster",
+          "7.4-cli",
+          "7.4-cli-alpine",
+          "7.4-cli-alpine3.15",
+          "7.4-cli-alpine3.16",
+          "7.4-cli-bullseye",
+          "7.4-cli-buster",
+          "7.4-fpm",
+          "7.4-fpm-alpine",
+          "7.4-fpm-alpine3.15",
+          "7.4-fpm-alpine3.16",
+          "7.4-fpm-bullseye",
+          "7.4-fpm-buster",
+          "7.4-zts",
+          "7.4-zts-alpine",
+          "7.4-zts-alpine3.15",
+          "7.4-zts-alpine3.16",
+          "7.4-zts-bullseye",
+          "7.4-zts-buster",
+          "7.4.33",
+          "7.4.33-alpine",
+          "7.4.33-alpine3.15",
+          "7.4.33-alpine3.16",
+          "7.4.33-apache",
+          "7.4.33-apache-bullseye",
+          "7.4.33-apache-buster",
+          "7.4.33-bullseye",
+          "7.4.33-buster",
+          "7.4.33-cli",
+          "7.4.33-cli-alpine",
+          "7.4.33-cli-alpine3.15",
+          "7.4.33-cli-alpine3.16",
+          "7.4.33-cli-bullseye",
+          "7.4.33-cli-buster",
+          "7.4.33-fpm",
+          "7.4.33-fpm-alpine",
+          "7.4.33-fpm-alpine3.15",
+          "7.4.33-fpm-alpine3.16",
+          "7.4.33-fpm-bullseye",
+          "7.4.33-fpm-buster",
+          "7.4.33-zts",
+          "7.4.33-zts-alpine",
+          "7.4.33-zts-alpine3.15",
+          "7.4.33-zts-alpine3.16",
+          "7.4.33-zts-bullseye",
+          "7.4.33-zts-buster"
+        ]
+      }
+    },
+    {
+      "id": "container.php.tags-8.0",
+      "ecosystem": "container",
+      "purl": "pkg:docker/library/php",
+      "vers": "vers:semver/8.0.30-alpine|8.0.30-alpine3.16|8.0.30-apache|8.0.30-apache-bullseye|8.0.30-apache-buster|8.0.30-bullseye|8.0.30-buster|8.0.30-cli|8.0.30-cli-alpine|8.0.30-cli-alpine3.16|8.0.30-cli-bullseye|8.0.30-cli-buster|8.0.30-fpm|8.0.30-fpm-alpine|8.0.30-fpm-alpine3.16|8.0.30-fpm-bullseye|8.0.30-fpm-buster|8.0.30-zts|8.0.30-zts-alpine|8.0.30-zts-alpine3.16|8.0.30-zts-bullseye|8.0.30-zts-buster|8.0.30",
+      "event": "end-of-life",
+      "title": "php official image release line 8.0 has ended",
+      "summary": "The vendor marks the product release used by these tags as end-of-life on 2023-11-26. Docker Official Images declares the affected tags at the recorded commit.",
+      "severity": "high",
+      "replacements": [
+        {
+          "purl": "pkg:docker/library/php",
+          "name": "PHP 8.5 official image",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=8.5.0|<8.6.0",
+          "note": "Use a maintained PHP line and choose the image variant matching your server or CLI workload."
+        }
+      ],
+      "deadline": "2023-11-26",
+      "sources": [
+        {
+          "title": "PHP unsupported branches",
+          "url": "https://www.php.net/eol.php",
+          "archiveUrl": "https://web.archive.org/web/20261203151315/https://www.php.net/eol.php",
+          "archivedAt": "2026-12-03",
+          "accessedAt": "2026-12-05"
+        },
+        {
+          "title": "Docker Official Images library/php",
+          "url": "https://github.com/docker-library/official-images/blob/fcd3fe4e6fb7448031c2de6582d5966a1003b54e/library/php",
+          "archiveUrl": "https://raw.githubusercontent.com/docker-library/official-images/fcd3fe4e6fb7448031c2de6582d5966a1003b54e/library/php",
+          "archivedAt": "2023-11-27",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "ebb-registry@22b4da5"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "vendor-evidence@f3f10af6"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "wayback-git-evidence@f3f10af6"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The vendor dates the release line and Docker maps the versioned tags. Historical declarations do not establish registry retention.",
+      "x-container-tags": {
+        "commit": "fcd3fe4e6fb7448031c2de6582d5966a1003b54e",
+        "productRule": "php.runtime.eol-8.0",
+        "observedTags": [
+          "8.0.30",
+          "8.0.30-alpine",
+          "8.0.30-alpine3.16",
+          "8.0.30-apache",
+          "8.0.30-apache-bullseye",
+          "8.0.30-apache-buster",
+          "8.0.30-bullseye",
+          "8.0.30-buster",
+          "8.0.30-cli",
+          "8.0.30-cli-alpine",
+          "8.0.30-cli-alpine3.16",
+          "8.0.30-cli-bullseye",
+          "8.0.30-cli-buster",
+          "8.0.30-fpm",
+          "8.0.30-fpm-alpine",
+          "8.0.30-fpm-alpine3.16",
+          "8.0.30-fpm-bullseye",
+          "8.0.30-fpm-buster",
+          "8.0.30-zts",
+          "8.0.30-zts-alpine",
+          "8.0.30-zts-alpine3.16",
+          "8.0.30-zts-bullseye",
+          "8.0.30-zts-buster"
+        ]
+      }
+    },
+    {
+      "id": "container.php.tags-8.1",
+      "ecosystem": "container",
+      "purl": "pkg:docker/library/php",
+      "vers": "vers:semver/8.1-alpine|8.1-alpine3.21|8.1-alpine3.22|8.1-apache|8.1-apache-bookworm|8.1-apache-trixie|8.1-bookworm|8.1-cli|8.1-cli-alpine|8.1-cli-alpine3.21|8.1-cli-alpine3.22|8.1-cli-bookworm|8.1-cli-trixie|8.1-fpm|8.1-fpm-alpine|8.1-fpm-alpine3.21|8.1-fpm-alpine3.22|8.1-fpm-bookworm|8.1-fpm-trixie|8.1-trixie|8.1-zts|8.1-zts-alpine|8.1-zts-alpine3.21|8.1-zts-alpine3.22|8.1-zts-bookworm|8.1-zts-trixie|8.1|8.1.34-alpine|8.1.34-alpine3.21|8.1.34-alpine3.22|8.1.34-apache|8.1.34-apache-bookworm|8.1.34-apache-trixie|8.1.34-bookworm|8.1.34-cli|8.1.34-cli-alpine|8.1.34-cli-alpine3.21|8.1.34-cli-alpine3.22|8.1.34-cli-bookworm|8.1.34-cli-trixie|8.1.34-fpm|8.1.34-fpm-alpine|8.1.34-fpm-alpine3.21|8.1.34-fpm-alpine3.22|8.1.34-fpm-bookworm|8.1.34-fpm-trixie|8.1.34-trixie|8.1.34-zts|8.1.34-zts-alpine|8.1.34-zts-alpine3.21|8.1.34-zts-alpine3.22|8.1.34-zts-bookworm|8.1.34-zts-trixie|8.1.34",
+      "event": "end-of-life",
+      "title": "php official image release line 8.1 has ended",
+      "summary": "The vendor marks the product release used by these tags as end-of-life on 2025-12-31. Docker Official Images declares the affected tags at the recorded commit.",
+      "severity": "high",
+      "replacements": [
+        {
+          "purl": "pkg:docker/library/php",
+          "name": "PHP 8.5 official image",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=8.5.0|<8.6.0",
+          "note": "Use a maintained PHP line and choose the image variant matching your server or CLI workload."
+        }
+      ],
+      "deadline": "2025-12-31",
+      "sources": [
+        {
+          "title": "PHP unsupported branches",
+          "url": "https://www.php.net/eol.php",
+          "archiveUrl": "https://web.archive.org/web/20261203151315/https://www.php.net/eol.php",
+          "archivedAt": "2026-12-03",
+          "accessedAt": "2026-12-05"
+        },
+        {
+          "title": "Docker Official Images library/php",
+          "url": "https://github.com/docker-library/official-images/blob/f9e6cd79fab8a5c8902dd675b80968c711138f77/library/php",
+          "archiveUrl": "https://raw.githubusercontent.com/docker-library/official-images/f9e6cd79fab8a5c8902dd675b80968c711138f77/library/php",
+          "archivedAt": "2025-12-19",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "ebb-registry@22b4da5"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "vendor-evidence@f3f10af6"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "wayback-git-evidence@f3f10af6"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The vendor dates the release line and Docker maps the versioned tags. Historical declarations do not establish registry retention.",
+      "x-container-tags": {
+        "commit": "f9e6cd79fab8a5c8902dd675b80968c711138f77",
+        "productRule": "php.runtime.eol-8.1",
+        "observedTags": [
+          "8.1",
+          "8.1-alpine",
+          "8.1-alpine3.21",
+          "8.1-alpine3.22",
+          "8.1-apache",
+          "8.1-apache-bookworm",
+          "8.1-apache-trixie",
+          "8.1-bookworm",
+          "8.1-cli",
+          "8.1-cli-alpine",
+          "8.1-cli-alpine3.21",
+          "8.1-cli-alpine3.22",
+          "8.1-cli-bookworm",
+          "8.1-cli-trixie",
+          "8.1-fpm",
+          "8.1-fpm-alpine",
+          "8.1-fpm-alpine3.21",
+          "8.1-fpm-alpine3.22",
+          "8.1-fpm-bookworm",
+          "8.1-fpm-trixie",
+          "8.1-trixie",
+          "8.1-zts",
+          "8.1-zts-alpine",
+          "8.1-zts-alpine3.21",
+          "8.1-zts-alpine3.22",
+          "8.1-zts-bookworm",
+          "8.1-zts-trixie",
+          "8.1.34",
+          "8.1.34-alpine",
+          "8.1.34-alpine3.21",
+          "8.1.34-alpine3.22",
+          "8.1.34-apache",
+          "8.1.34-apache-bookworm",
+          "8.1.34-apache-trixie",
+          "8.1.34-bookworm",
+          "8.1.34-cli",
+          "8.1.34-cli-alpine",
+          "8.1.34-cli-alpine3.21",
+          "8.1.34-cli-alpine3.22",
+          "8.1.34-cli-bookworm",
+          "8.1.34-cli-trixie",
+          "8.1.34-fpm",
+          "8.1.34-fpm-alpine",
+          "8.1.34-fpm-alpine3.21",
+          "8.1.34-fpm-alpine3.22",
+          "8.1.34-fpm-bookworm",
+          "8.1.34-fpm-trixie",
+          "8.1.34-trixie",
+          "8.1.34-zts",
+          "8.1.34-zts-alpine",
+          "8.1.34-zts-alpine3.21",
+          "8.1.34-zts-alpine3.22",
+          "8.1.34-zts-bookworm",
+          "8.1.34-zts-trixie"
+        ]
+      }
+    },
+    {
+      "id": "container.tomcat.tags-10.0",
+      "ecosystem": "container",
+      "purl": "pkg:docker/library/tomcat",
+      "vers": "vers:semver/10.0.27-jdk11|10.0.27-jdk11-corretto|10.0.27-jdk11-corretto-al2|10.0.27-jdk11-temurin|10.0.27-jdk11-temurin-focal|10.0.27-jdk11-temurin-jammy|10.0.27-jdk17|10.0.27-jdk17-corretto|10.0.27-jdk17-corretto-al2|10.0.27-jdk17-temurin|10.0.27-jdk17-temurin-focal|10.0.27-jdk17-temurin-jammy|10.0.27-jdk8|10.0.27-jdk8-corretto|10.0.27-jdk8-corretto-al2|10.0.27-jdk8-temurin|10.0.27-jdk8-temurin-focal|10.0.27-jdk8-temurin-jammy|10.0.27-jre11|10.0.27-jre11-temurin|10.0.27-jre11-temurin-focal|10.0.27-jre11-temurin-jammy|10.0.27-jre17|10.0.27-jre17-temurin|10.0.27-jre17-temurin-focal|10.0.27-jre17-temurin-jammy|10.0.27-jre8|10.0.27-jre8-temurin|10.0.27-jre8-temurin-focal|10.0.27-jre8-temurin-jammy|10.0.27",
+      "event": "end-of-life",
+      "title": "tomcat official image release line 10.0 has ended",
+      "summary": "The vendor marks the product release used by these tags as end-of-life on 2022-10-31. Docker Official Images declares the affected tags at the recorded commit.",
+      "severity": "high",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://tomcat.apache.org/tomcat-10.0-eol.html"
+      },
+      "deadline": "2022-10-31",
+      "sources": [
+        {
+          "title": "Apache Tomcat 10.0.x end of life",
+          "url": "https://tomcat.apache.org/tomcat-10.0-eol.html",
+          "archiveUrl": "https://web.archive.org/web/20250513162845/https://tomcat.apache.org/tomcat-10.0-eol.html",
+          "archivedAt": "2025-05-13",
+          "accessedAt": "2026-12-05"
+        },
+        {
+          "title": "Docker Official Images library/tomcat",
+          "url": "https://github.com/docker-library/official-images/blob/788b05e25a7cc6e592ccf4307507c50846e967d1/library/tomcat",
+          "archiveUrl": "https://raw.githubusercontent.com/docker-library/official-images/788b05e25a7cc6e592ccf4307507c50846e967d1/library/tomcat",
+          "archivedAt": "2022-10-11",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "ebb-registry@22b4da5"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "vendor-evidence@f3f10af6"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "wayback-git-evidence@f3f10af6"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The vendor dates the release line and Docker maps the versioned tags. Historical declarations do not establish registry retention.",
+      "x-container-tags": {
+        "commit": "788b05e25a7cc6e592ccf4307507c50846e967d1",
+        "productRule": "apache.tomcat.end-of-life-10.0",
+        "observedTags": [
+          "10.0.27",
+          "10.0.27-jdk11",
+          "10.0.27-jdk11-corretto",
+          "10.0.27-jdk11-corretto-al2",
+          "10.0.27-jdk11-temurin",
+          "10.0.27-jdk11-temurin-focal",
+          "10.0.27-jdk11-temurin-jammy",
+          "10.0.27-jdk17",
+          "10.0.27-jdk17-corretto",
+          "10.0.27-jdk17-corretto-al2",
+          "10.0.27-jdk17-temurin",
+          "10.0.27-jdk17-temurin-focal",
+          "10.0.27-jdk17-temurin-jammy",
+          "10.0.27-jdk8",
+          "10.0.27-jdk8-corretto",
+          "10.0.27-jdk8-corretto-al2",
+          "10.0.27-jdk8-temurin",
+          "10.0.27-jdk8-temurin-focal",
+          "10.0.27-jdk8-temurin-jammy",
+          "10.0.27-jre11",
+          "10.0.27-jre11-temurin",
+          "10.0.27-jre11-temurin-focal",
+          "10.0.27-jre11-temurin-jammy",
+          "10.0.27-jre17",
+          "10.0.27-jre17-temurin",
+          "10.0.27-jre17-temurin-focal",
+          "10.0.27-jre17-temurin-jammy",
+          "10.0.27-jre8",
+          "10.0.27-jre8-temurin",
+          "10.0.27-jre8-temurin-focal",
+          "10.0.27-jre8-temurin-jammy"
+        ]
+      }
+    },
+    {
+      "id": "container.tomcat.tags-8.5",
+      "ecosystem": "container",
+      "purl": "pkg:docker/library/tomcat",
+      "vers": "vers:semver/8.5-jdk11|8.5-jdk11-corretto|8.5-jdk11-corretto-al2|8.5-jdk11-temurin|8.5-jdk11-temurin-focal|8.5-jdk11-temurin-jammy|8.5-jdk17|8.5-jdk17-corretto|8.5-jdk17-corretto-al2|8.5-jdk17-temurin|8.5-jdk17-temurin-focal|8.5-jdk17-temurin-jammy|8.5-jdk21|8.5-jdk21-corretto|8.5-jdk21-corretto-al2|8.5-jdk21-temurin|8.5-jdk21-temurin-jammy|8.5-jdk8|8.5-jdk8-corretto|8.5-jdk8-corretto-al2|8.5-jdk8-temurin|8.5-jdk8-temurin-focal|8.5-jdk8-temurin-jammy|8.5-jre11|8.5-jre11-temurin|8.5-jre11-temurin-focal|8.5-jre11-temurin-jammy|8.5-jre17|8.5-jre17-temurin|8.5-jre17-temurin-focal|8.5-jre17-temurin-jammy|8.5-jre21|8.5-jre21-temurin|8.5-jre21-temurin-jammy|8.5-jre8|8.5-jre8-temurin|8.5-jre8-temurin-focal|8.5-jre8-temurin-jammy|8.5|8.5.100-jdk11|8.5.100-jdk11-corretto|8.5.100-jdk11-corretto-al2|8.5.100-jdk11-temurin|8.5.100-jdk11-temurin-focal|8.5.100-jdk11-temurin-jammy|8.5.100-jdk17|8.5.100-jdk17-corretto|8.5.100-jdk17-corretto-al2|8.5.100-jdk17-temurin|8.5.100-jdk17-temurin-focal|8.5.100-jdk17-temurin-jammy|8.5.100-jdk21|8.5.100-jdk21-corretto|8.5.100-jdk21-corretto-al2|8.5.100-jdk21-temurin|8.5.100-jdk21-temurin-jammy|8.5.100-jdk8|8.5.100-jdk8-corretto|8.5.100-jdk8-corretto-al2|8.5.100-jdk8-temurin|8.5.100-jdk8-temurin-focal|8.5.100-jdk8-temurin-jammy|8.5.100-jre11|8.5.100-jre11-temurin|8.5.100-jre11-temurin-focal|8.5.100-jre11-temurin-jammy|8.5.100-jre17|8.5.100-jre17-temurin|8.5.100-jre17-temurin-focal|8.5.100-jre17-temurin-jammy|8.5.100-jre21|8.5.100-jre21-temurin|8.5.100-jre21-temurin-jammy|8.5.100-jre8|8.5.100-jre8-temurin|8.5.100-jre8-temurin-focal|8.5.100-jre8-temurin-jammy|8.5.100",
+      "event": "end-of-life",
+      "title": "tomcat official image release line 8.5 has ended",
+      "summary": "The vendor marks the product release used by these tags as end-of-life on 2024-03-31. Docker Official Images declares the affected tags at the recorded commit.",
+      "severity": "high",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://tomcat.apache.org/tomcat-85-eol.html"
+      },
+      "deadline": "2024-03-31",
+      "sources": [
+        {
+          "title": "Apache Tomcat 8.5.x end of life",
+          "url": "https://tomcat.apache.org/tomcat-85-eol.html",
+          "archiveUrl": "https://web.archive.org/web/20261005152316/https://tomcat.apache.org/tomcat-85-eol.html",
+          "archivedAt": "2026-10-05",
+          "accessedAt": "2026-12-05"
+        },
+        {
+          "title": "Docker Official Images library/tomcat",
+          "url": "https://github.com/docker-library/official-images/blob/538db143c18ccf293eeb7186eedd0a090b76ad94/library/tomcat",
+          "archiveUrl": "https://raw.githubusercontent.com/docker-library/official-images/538db143c18ccf293eeb7186eedd0a090b76ad94/library/tomcat",
+          "archivedAt": "2024-03-25",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "ebb-registry@22b4da5"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "vendor-evidence@f3f10af6"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "wayback-git-evidence@f3f10af6"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The vendor dates the release line and Docker maps the versioned tags. Historical declarations do not establish registry retention.",
+      "x-container-tags": {
+        "commit": "538db143c18ccf293eeb7186eedd0a090b76ad94",
+        "productRule": "apache.tomcat.end-of-life-8.5",
+        "observedTags": [
+          "8.5",
+          "8.5-jdk11",
+          "8.5-jdk11-corretto",
+          "8.5-jdk11-corretto-al2",
+          "8.5-jdk11-temurin",
+          "8.5-jdk11-temurin-focal",
+          "8.5-jdk11-temurin-jammy",
+          "8.5-jdk17",
+          "8.5-jdk17-corretto",
+          "8.5-jdk17-corretto-al2",
+          "8.5-jdk17-temurin",
+          "8.5-jdk17-temurin-focal",
+          "8.5-jdk17-temurin-jammy",
+          "8.5-jdk21",
+          "8.5-jdk21-corretto",
+          "8.5-jdk21-corretto-al2",
+          "8.5-jdk21-temurin",
+          "8.5-jdk21-temurin-jammy",
+          "8.5-jdk8",
+          "8.5-jdk8-corretto",
+          "8.5-jdk8-corretto-al2",
+          "8.5-jdk8-temurin",
+          "8.5-jdk8-temurin-focal",
+          "8.5-jdk8-temurin-jammy",
+          "8.5-jre11",
+          "8.5-jre11-temurin",
+          "8.5-jre11-temurin-focal",
+          "8.5-jre11-temurin-jammy",
+          "8.5-jre17",
+          "8.5-jre17-temurin",
+          "8.5-jre17-temurin-focal",
+          "8.5-jre17-temurin-jammy",
+          "8.5-jre21",
+          "8.5-jre21-temurin",
+          "8.5-jre21-temurin-jammy",
+          "8.5-jre8",
+          "8.5-jre8-temurin",
+          "8.5-jre8-temurin-focal",
+          "8.5-jre8-temurin-jammy",
+          "8.5.100",
+          "8.5.100-jdk11",
+          "8.5.100-jdk11-corretto",
+          "8.5.100-jdk11-corretto-al2",
+          "8.5.100-jdk11-temurin",
+          "8.5.100-jdk11-temurin-focal",
+          "8.5.100-jdk11-temurin-jammy",
+          "8.5.100-jdk17",
+          "8.5.100-jdk17-corretto",
+          "8.5.100-jdk17-corretto-al2",
+          "8.5.100-jdk17-temurin",
+          "8.5.100-jdk17-temurin-focal",
+          "8.5.100-jdk17-temurin-jammy",
+          "8.5.100-jdk21",
+          "8.5.100-jdk21-corretto",
+          "8.5.100-jdk21-corretto-al2",
+          "8.5.100-jdk21-temurin",
+          "8.5.100-jdk21-temurin-jammy",
+          "8.5.100-jdk8",
+          "8.5.100-jdk8-corretto",
+          "8.5.100-jdk8-corretto-al2",
+          "8.5.100-jdk8-temurin",
+          "8.5.100-jdk8-temurin-focal",
+          "8.5.100-jdk8-temurin-jammy",
+          "8.5.100-jre11",
+          "8.5.100-jre11-temurin",
+          "8.5.100-jre11-temurin-focal",
+          "8.5.100-jre11-temurin-jammy",
+          "8.5.100-jre17",
+          "8.5.100-jre17-temurin",
+          "8.5.100-jre17-temurin-focal",
+          "8.5.100-jre17-temurin-jammy",
+          "8.5.100-jre21",
+          "8.5.100-jre21-temurin",
+          "8.5.100-jre21-temurin-jammy",
+          "8.5.100-jre8",
+          "8.5.100-jre8-temurin",
+          "8.5.100-jre8-temurin-focal",
+          "8.5.100-jre8-temurin-jammy"
+        ]
+      }
     }
   ]
 }

@@ -7,6 +7,8 @@ import { versContains } from "../../src/vers.js";
 import { containerTagsCoverage } from "../../tools/coverage/container-tags.js";
 import { historicalTagEvidence, readContainerTagHistory } from "../../tools/importers/container-tag-history.js";
 import {
+  containerTagReviewState,
+  containerTagsImporter,
   draftEndedImageLines,
   endedImageLines,
   libraryBlob,
@@ -127,7 +129,8 @@ test("historical pinned aliases replay PHP, Tomcat and Go lifecycle rules in an 
 test("committed coverage matches the current pin and makes no historical tag claims", async () => {
   const report = containerTagsCoverage(inputs.selection, current, inputs.mappings, inputs.rules);
   assert.equal(report.officialImages, 141);
-  assert.equal(report.withRules, 19);
+  assert.equal(report.withVendorPolicy, 27);
+  assert.equal(report.withRules, 21);
   assert.equal(report.endedLinesWithDeclaredTags, 0);
   assert.deepEqual(report.endedLinesMissingRules, []);
   const history = historicalTagEvidence(await readContainerTagHistory(), inputs.mappings, inputs.rules);
@@ -145,6 +148,45 @@ test("committed coverage matches the current pin and makes no historical tag cla
       ),
     /snapshot/,
   );
+});
+
+test("weekly review state tracks tag and linked-rule changes without retrieval metadata churn", () => {
+  const { mappings, rules } = inputs;
+  const before = containerTagReviewState(current, mappings, rules);
+  const later = { ...current, observedAt: "2026-12-12", commit: "a".repeat(40) };
+  assert.equal(containerTagReviewState(later, mappings, rules), before);
+  const changedTags = { ...later, files: later.files.slice(1) };
+  assert.notEqual(containerTagReviewState(changedTags, mappings, rules), before);
+
+  const linkedId = mappings.php!.ruleIds[0];
+  const changedRules = rules.map((rule) => (rule.id === linkedId ? { ...rule, deadline: "2026-12-01" } : rule));
+  assert.notEqual(containerTagReviewState(later, mappings, changedRules), before);
+});
+
+test("live drafts reuse vendor captures and pin the Docker file at the observed commit", async () => {
+  const {
+    commit,
+    files: [file],
+  } = observed("php", true);
+  const response = recording.responses.find(({ url }) => url.includes(`${commit}/library/php`));
+  assert.ok(file && response?.body);
+  const output = await runImporter(containerTagsImporter, {
+    now: new Date("2026-12-05T12:00:00Z"),
+    async fetchText(url) {
+      if (url.endsWith("/commits/master"))
+        return JSON.stringify({ sha: commit, commit: { committer: { date: "2022-11-26T12:00:00Z" } } });
+      if (url.includes("/git/trees/"))
+        return JSON.stringify({ tree: [{ type: "blob", path: "library/php", sha: file.blob }] });
+      if (url === response.url) return response.body!;
+      if (url === "https://www.php.net/eol.php") return "PHP unsupported branches";
+      throw new Error(`Unexpected URL: ${url}`);
+    },
+  });
+  const rule = output.rules.find(({ id }) => id === "container.php.tags-7.4");
+  assert.ok(rule);
+  assert.match(rule.sources[0]?.archiveUrl ?? "", /^https:\/\/web\.archive\.org/);
+  assert.equal(rule.sources[1]?.archiveUrl, response.url);
+  assert.equal(rule.sources[1]?.archivedAt, "2022-11-26");
 });
 
 test("historical review drafts preserve archived line-scoped aliases and record the Go conflict", async () => {

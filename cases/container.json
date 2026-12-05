@@ -479,6 +479,91 @@
       "purl": "pkg:generic/dockerfile-tool",
       "version": "1.13.0",
       "rules": []
+    },
+    {
+      "purl": "pkg:docker/library/php",
+      "version": "7.4",
+      "rules": ["container.php.tags-7.4"]
+    },
+    {
+      "purl": "pkg:docker/library/php",
+      "version": "7.4-apache",
+      "rules": ["container.php.tags-7.4"]
+    },
+    {
+      "purl": "pkg:docker/library/php",
+      "version": "8.6.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:docker/library/php",
+      "version": "8.0.30",
+      "rules": ["container.php.tags-8.0"]
+    },
+    {
+      "purl": "pkg:docker/library/php",
+      "version": "8.0.30-apache",
+      "rules": ["container.php.tags-8.0"]
+    },
+    {
+      "purl": "pkg:docker/library/php",
+      "version": "8.0-apache",
+      "rules": []
+    },
+    {
+      "purl": "pkg:docker/library/php",
+      "version": "8-apache",
+      "rules": []
+    },
+    {
+      "purl": "pkg:docker/library/php",
+      "version": "8.1",
+      "rules": ["container.php.tags-8.1"]
+    },
+    {
+      "purl": "pkg:docker/library/php",
+      "version": "8.1-apache",
+      "rules": ["container.php.tags-8.1"]
+    },
+    {
+      "purl": "pkg:docker/library/php",
+      "version": "8.1.33-apache",
+      "rules": []
+    },
+    {
+      "purl": "pkg:docker/library/tomcat",
+      "version": "10.0.27",
+      "rules": ["container.tomcat.tags-10.0"]
+    },
+    {
+      "purl": "pkg:docker/library/tomcat",
+      "version": "10.0.27-jdk17-temurin-jammy",
+      "rules": ["container.tomcat.tags-10.0"]
+    },
+    {
+      "purl": "pkg:docker/library/tomcat",
+      "version": "10.0-jdk17",
+      "rules": []
+    },
+    {
+      "purl": "pkg:docker/library/tomcat",
+      "version": "10-jdk17",
+      "rules": []
+    },
+    {
+      "purl": "pkg:docker/library/tomcat",
+      "version": "8.5",
+      "rules": ["container.tomcat.tags-8.5"]
+    },
+    {
+      "purl": "pkg:docker/library/tomcat",
+      "version": "8.5-jdk17-temurin-jammy",
+      "rules": ["container.tomcat.tags-8.5"]
+    },
+    {
+      "purl": "pkg:docker/library/tomcat",
+      "version": "11.0.29",
+      "rules": []
     }
   ]
 }

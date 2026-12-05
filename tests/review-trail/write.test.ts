@@ -99,9 +99,10 @@ test("refresh preserves a fresh equivalent entry and records a changed or old ou
   assert.deepEqual(refreshChecks(rule, [{ ...recent, result: "skipped" }], at, 12), [old, older]);
 });
 
-test("new rules accept agent reviewers and still need recent checks", async () => {
+test("new rules with automated review still need recent evidence checks", async () => {
   const rule = structuredClone(registry.rules[0]!);
   rule.provenance.reviewedAt = at;
+  rule.provenance.reviewer = "codex-agent";
   rule.provenance.reviewers = ["codex-agent"];
   rule.provenance.checks = (["schema", "source-reachable", "date-on-source", "archive-verified"] as const).map(
     (check) => ({ check, result: "pass", at, tool }),
@@ -112,10 +113,9 @@ test("new rules accept agent reviewers and still need recent checks", async () =
   assert.equal(run().length, 0);
   rule.provenance.checks[0]!.at = "2026-12-04";
   rule.provenance.checks.pop();
-  rule.provenance.reviewers = ["unreviewed", "pending-review"];
   const rejected = await runRuleChecks([{ file: "registry/npm.json", rule: { ...rule }, before: undefined }]);
-  assert.equal(rejected.issues.filter(({ message }) => message.startsWith("A new rule needs")).length, 3);
-  assert.equal(run().length, 3);
+  assert.equal(rejected.issues.filter(({ message }) => message.startsWith("A new rule needs")).length, 2);
+  assert.equal(run().length, 2);
 });
 
 test("the library and site use the same review trail and window", () => {

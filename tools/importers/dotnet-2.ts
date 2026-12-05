@@ -93,7 +93,7 @@ export function nugetDeprecationImporterFor(
             severity: "medium",
             confidence: "likely",
             confidenceNote:
-              "The publisher's NuGet registration establishes the affected versions. The draft awaits maintainer and archive review.",
+              "NuGet's publisher registration verifies the affected versions. Confidence reflects automated source review.",
             ...(successor
               ? {
                   replacement: successor,
