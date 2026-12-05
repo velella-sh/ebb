@@ -285,12 +285,12 @@ export interface ReplacementDetails {
 }
 
 // @public
-export function replacementFor(purl: string, version: string): string | null;
-
-// @public
 export function replacementFor(purl: string, version: string, options: {
     details: true;
 }): ReplacementDetails;
+
+// @public
+export function replacementFor(purl: string, version: string): string | null;
 
 // @public
 export interface ReplacementItem {
