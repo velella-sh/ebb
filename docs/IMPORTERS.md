@@ -249,7 +249,7 @@ runner also accepts `managed-aws-database`, `managed-aws-kubernetes`, `managed-a
 `managed-azure-kubernetes`, `managed-google-database` and `managed-google-kubernetes`. Each has a
 30-day freshness target. The weekly matrix only prepares draft pull requests on the default branch
 when `EBB_MANAGED_CALENDARS` is enabled. Keep the opt-in disabled until the existing IDs, source archives
-and maintainer review are reconciled. A parser error fails the draft job before proposing a change.
+and maintainer review are reconciled. A parser error fails the draft job, then opens or updates an issue for the affected calendar.
 
 The [coverage report](https://github.com/velella-sh/ebb/blob/main/metrics/coverage/managed-versions.json)
 records 273 rows, 185 with at least one exact day. It compares exact phase, range and date and
