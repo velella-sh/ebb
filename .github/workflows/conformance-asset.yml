@@ -29,6 +29,15 @@ jobs:
           jq -e '.[0] | .id and .query and .rules' conformance/vectors/matching.json
           test -f conformance/adapters/README.md
           test -f schemas/lifecycle/document.schema.json
+          jq -e 'length > 0 and all(.[]; .operation and .input and .expected)' conformance/vectors/distribution.json
+          test -f conformance/distribution-vector.schema.json
+          test -f conformance/adapters/distribution-js.mjs
+          cd conformance/fixtures/distribution
+          jq -er '
+            (.files | to_entries[] | "\(.value.sha256)  \(.key)"),
+            (.tampered | "\(.sha256)  \(.file)")
+          ' capture.json > checksums.txt
+          sha256sum --strict --check checksums.txt
   publish:
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest

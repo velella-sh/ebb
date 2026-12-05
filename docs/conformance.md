@@ -31,7 +31,9 @@ The default suite includes boundary cases for SemVer, PEP 440 (`pypi`), Go and M
 
 ## Signed distribution profile
 
-The signed distribution vectors cover file integrity, detached Sigstore signatures, and decisions about cached and incoming releases. They include actual signed release-log fixtures and do not require a live release endpoint. Extract the conformance archive under a clean project with the npm package installed, then run the offline suite with the archived JavaScript adapter.
+The `signed-distribution` profile defines three adapter operations. `verify-bundle` checks the manifest and inline files. `verify-signature` checks detached Sigstore signatures on the captured release log. `update` decides whether to accept a verified incoming manifest or keep the cache. Replies include a decision and reason, plus the cache age for an offline hit.
+
+Verify and extract the conformance archive in a clean project with the matching Ebb release installed from npm. Disconnect networking before running the suite. The adapter verifies signatures against the archived trust root and fixtures. Follow the [archive verification instructions](https://github.com/velella-sh/ebb/tree/main/conformance#consumers).
 
 ```bash
 EBB_OFFLINE=1 ebb conformance consumer --profiles signed-distribution --vectors conformance/vectors/distribution.json -- node conformance/adapters/ebb-js.mjs
