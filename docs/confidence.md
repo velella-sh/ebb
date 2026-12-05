@@ -60,7 +60,7 @@ The previous reader could derive `confirmed` from an official-source URL and a r
 | dart | 14 / 0 | 1 / 15 | 0 / 0 | 0 |
 | database | 16 / 0 | 33 / 49 | 2 / 2 | 0 |
 | deno | 8 / 0 | 0 / 8 | 0 / 0 | 0 |
-| dotnet | 14 / 0 | 9 / 32 | 0 / 0 | 0 |
+| dotnet | 14 / 0 | 9 / 29 | 0 / 0 | 0 |
 | elixir | 5 / 0 | 0 / 5 | 0 / 0 | 0 |
 | github-actions | 54 / 0 | 0 / 54 | 0 / 0 | 0 |
 | go | 14 / 0 | 0 / 14 | 0 / 0 | 0 |
@@ -79,5 +79,5 @@ The previous reader could derive `confirmed` from an official-source URL and a r
 | shell | 5 / 0 | 2 / 7 | 0 / 0 | 0 |
 | swift | 3 / 0 | 0 / 3 | 0 / 0 | 0 |
 | terraform | 23 / 0 | 10 / 18 | 0 / 0 | 0 |
-| **Total** | 726 / 5 | 190 / 905 | 6 / 6 | 0 |
+| **Total** | 726 / 5 | 190 / 902 | 6 / 6 | 0 |
 <!-- ebb-confidence-counts:end -->

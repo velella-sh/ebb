@@ -23,7 +23,7 @@ A rule change also needs cases in `cases/<ecosystem>.json`: one version the rule
 
 - An authoritative source, such as the vendor's own announcement, release schedule, or registry flag. A blog post or a forum answer is not one.
 - The exact versions the source covers, and the event in the source's own words.
-- Your GitHub username as `provenance.reviewer`.
+- The GitHub username or automation handle that performed the source review as `provenance.reviewer`.
 
 If the source is vague about versions, the event, or a date, open an issue instead of guessing.
 

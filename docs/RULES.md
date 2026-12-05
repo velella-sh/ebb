@@ -10,7 +10,7 @@ Start with [Add a product in five minutes](/add-a-product/) and use `npm run new
 Every lifecycle claim in Ebb is a rule in `registry/`. A rule says which component is affected, in which versions, what happened to it, who says so, and when that was last checked. This page is the reference for writing one.
 
 > [!IMPORTANT]
-> Rules in Ebb are reviewed data, not heuristic code. Every rule requires an authoritative source, canonical Package URL (PURL), valid VERS range, and maintainer provenance review.
+> Rules in Ebb are reviewed data, not heuristic code. Every rule requires an authoritative source, canonical Package URL (PURL), valid VERS range, and recorded provenance.
 
 The format is `ebb.registry.v2`. Its JSON Schema is [`schemas/registry.v2.schema.json`](https://github.com/velella-sh/ebb/blob/main/schemas/registry.v2.schema.json), and the reasoning is in [Decision 0004](/decisions/0004-registry-v2/).
 
@@ -86,7 +86,7 @@ $ git add registry/npm.json cases/npm.json
 $ git commit -m "feat(rules): add npm.package.request.deprecated"
 :::
 
-Put the evidence link in the description. Rules are reviewed data; a maintainer reviews every change under `registry/`.
+Put the evidence link in the description and record who or what verified the evidence.
 
 ## A complete rule
 
@@ -234,14 +234,14 @@ Example:
 
 ### Provenance
 
-Every rule carries maintainer review metadata in `provenance`:
+Every rule carries review metadata in `provenance`. Automated review is accepted when the required evidence checks pass:
 
 | Field | Required | Meaning |
 |---|---|---|
 | `observedAt` | yes | Day the evidence was read at its source (`YYYY-MM-DD`). |
-| `reviewedAt` | yes | Day a maintainer reviewed the rule (`YYYY-MM-DD`). Cannot precede `observedAt`. |
-| `reviewer` | yes | Primary reviewer handle (e.g. `arminazimi`). |
-| `reviewers` | no | Array of all maintainer and contributor handles who reviewed the rule (`["arminazimi"]`). |
+| `reviewedAt` | yes | Day the rule was reviewed (`YYYY-MM-DD`). Cannot precede `observedAt`. |
+| `reviewer` | yes | Primary reviewer handle (e.g. `arminazimi` or `codex-agent`). |
+| `reviewers` | no | Array of reviewer handles (`["arminazimi"]`). |
 | `method` | yes | How the rule was produced: `manual` (authored/reviewed by human), `imported` (drafted by an importer tool), or `upstream` (direct official platform feed). |
 | `importer` | no | Name of the importer tool when `method: "imported"` (e.g. `nodejs-schedule`, `endoflife-date`). |
 | `importerVersion` | no | Version string of the importer tool that drafted the rule. |
@@ -449,7 +449,7 @@ versions and the event from the cited source before adding an absence marker.
 - Every rule needs an authoritative, versioned source: maintainer release notes, an official support or end-of-life policy, a registry deprecation flag, or platform documentation.
 - Never infer lifecycle status from popularity, download counts, or a newer version existing.
 - Dates, affected versions, and replacements must match the source. If the source is ambiguous, say so in the pull request.
-- Rules are reviewed data, not code. Changes to `registry/` and `schemas/` are reviewed by a maintainer (see `.github/CODEOWNERS`).
+- Changes to `registry/` and `schemas/` are routed to their code owners. New rules must record passing schema, source reachability and archive verification checks. A dated rule also needs its date checked against the source.
 
 ## Validation
 

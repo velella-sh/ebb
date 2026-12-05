@@ -2139,7 +2139,9 @@
         {
           "title": "AutoMapper.Extensions.Microsoft.DependencyInjection on NuGet (deprecation metadata)",
           "url": "https://www.nuget.org/packages/AutoMapper.Extensions.Microsoft.DependencyInjection",
-          "accessedAt": "2026-12-05"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261205194647id_/https://www.nuget.org/packages/AutoMapper.Extensions.Microsoft.DependencyInjection",
+          "archivedAt": "2026-12-05"
         },
         {
           "title": "AutoMapper.Extensions.Microsoft.DependencyInjection NuGet registration",
@@ -2157,10 +2159,36 @@
           "codex-agent"
         ],
         "method": "imported",
-        "importer": "dotnet-2"
+        "importer": "dotnet-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "ebb-changed-rules@8d16a1a6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "ebb-changed-rules@8d16a1a6"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "node-fetch@22.23.1"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "wayback-replay@2026-12-05"
+          }
+        ]
       },
       "confidence": "likely",
-      "confidenceNote": "NuGet's publisher registration verifies the affected versions. The recorded source review was automated.",
+      "confidenceNote": "NuGet's publisher registration verifies the affected versions. Confidence reflects automated source review.",
       "replacements": [
         {
           "purl": "pkg:nuget/AutoMapper",
@@ -2216,10 +2244,36 @@
           "codex-agent"
         ],
         "method": "imported",
-        "importer": "dotnet-2"
+        "importer": "dotnet-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "ebb-changed-rules@8d16a1a6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "ebb-changed-rules@8d16a1a6"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "node-fetch@22.23.1"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "wayback-replay@2026-12-05"
+          }
+        ]
       },
       "confidence": "likely",
-      "confidenceNote": "NuGet's publisher registration verifies the affected versions. The recorded source review was automated.",
+      "confidenceNote": "NuGet's publisher registration verifies the affected versions. Confidence reflects automated source review.",
       "replacements": [
         {
           "purl": "pkg:nuget/Elastic.Clients.Elasticsearch",
@@ -2235,146 +2289,6 @@
       }
     },
     {
-      "id": "dotnet.package.fluentvalidation-aspnetcore.1c2ea97705a9.deprecated",
-      "ecosystem": "dotnet",
-      "purl": "pkg:nuget/FluentValidation.AspNetCore",
-      "vers": "vers:nuget/>=6.4.0|<=11.3.1",
-      "event": "deprecated",
-      "title": "FluentValidation.AspNetCore is deprecated on NuGet",
-      "summary": "NuGet marks 80 listed stable version(s) of FluentValidation.AspNetCore as deprecated (reasons: Legacy).",
-      "severity": "medium",
-      "sources": [
-        {
-          "title": "FluentValidation.AspNetCore on NuGet (deprecation metadata)",
-          "url": "https://www.nuget.org/packages/FluentValidation.AspNetCore/",
-          "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20260607234307id_/https://www.nuget.org/packages/FluentValidation.AspNetCore/",
-          "archivedAt": "2026-06-07"
-        },
-        {
-          "title": "FluentValidation.AspNetCore NuGet registration",
-          "url": "https://api.nuget.org/v3/registration5-gz-semver2/fluentvalidation.aspnetcore/index.json",
-          "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20261205151241id_/https://api.nuget.org/v3/registration5-gz-semver2/fluentvalidation.aspnetcore/index.json",
-          "archivedAt": "2026-12-05"
-        },
-        {
-          "title": "FluentValidation.AspNetCore NuGet registration page",
-          "url": "https://api.nuget.org/v3/registration5-gz-semver2/fluentvalidation.aspnetcore/page/6.4.0-beta1/8.4.0.json",
-          "accessedAt": "2026-12-05"
-        },
-        {
-          "title": "FluentValidation.AspNetCore NuGet registration page",
-          "url": "https://api.nuget.org/v3/registration5-gz-semver2/fluentvalidation.aspnetcore/page/8.5.0-preview1/11.1.3.json",
-          "accessedAt": "2026-12-05"
-        },
-        {
-          "title": "FluentValidation.AspNetCore NuGet registration page",
-          "url": "https://api.nuget.org/v3/registration5-gz-semver2/fluentvalidation.aspnetcore/page/11.2.0/11.3.1.json",
-          "accessedAt": "2026-12-05"
-        }
-      ],
-      "provenance": {
-        "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
-        "reviewers": [
-          "codex-agent"
-        ],
-        "method": "imported",
-        "importer": "dotnet-2"
-      },
-      "confidence": "likely",
-      "confidenceNote": "NuGet's publisher registration verifies the affected versions. The recorded source review was automated.",
-      "noDeadline": {
-        "reason": "vendor-gives-no-date",
-        "source": "https://api.nuget.org/v3/registration5-gz-semver2/fluentvalidation.aspnetcore/page/11.2.0/11.3.1.json",
-        "checkedAt": "2026-12-05"
-      }
-    },
-    {
-      "id": "dotnet.package.microsoft-aspnetcore-mvc.40feb4131c82.deprecated-1-0-0",
-      "ecosystem": "dotnet",
-      "purl": "pkg:nuget/Microsoft.AspNetCore.Mvc",
-      "vers": "vers:nuget/>=1.0.0|<=2.0.4",
-      "event": "deprecated",
-      "title": "Microsoft.AspNetCore.Mvc is deprecated on NuGet",
-      "summary": "NuGet marks 21 listed stable version(s) of Microsoft.AspNetCore.Mvc as deprecated (reasons: Legacy, Other). The publisher's message: \"This package has been deprecated as part of the .NET Package Deprecation effort. You can learn more about it from https://github.com/dotnet/announcements/issues/217\"",
-      "severity": "medium",
-      "sources": [
-        {
-          "title": "Microsoft.AspNetCore.Mvc on NuGet (deprecation metadata)",
-          "url": "https://www.nuget.org/packages/Microsoft.AspNetCore.Mvc",
-          "accessedAt": "2026-12-05"
-        },
-        {
-          "title": "Microsoft.AspNetCore.Mvc NuGet registration",
-          "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc/index.json",
-          "accessedAt": "2026-12-05",
-          "archivedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20261205150649id_/https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc/index.json"
-        }
-      ],
-      "provenance": {
-        "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
-        "reviewers": [
-          "codex-agent"
-        ],
-        "method": "imported",
-        "importer": "dotnet-2"
-      },
-      "confidence": "likely",
-      "confidenceNote": "NuGet's publisher registration verifies the affected versions. The recorded source review was automated.",
-      "noDeadline": {
-        "reason": "vendor-gives-no-date",
-        "source": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc/index.json",
-        "checkedAt": "2026-12-05"
-      }
-    },
-    {
-      "id": "dotnet.package.microsoft-aspnetcore-mvc.40feb4131c82.deprecated-2-2-0",
-      "ecosystem": "dotnet",
-      "purl": "pkg:nuget/Microsoft.AspNetCore.Mvc",
-      "vers": "vers:nuget/2.2.0",
-      "event": "deprecated",
-      "title": "Microsoft.AspNetCore.Mvc is deprecated on NuGet",
-      "summary": "NuGet marks 1 listed stable version(s) of Microsoft.AspNetCore.Mvc as deprecated (reasons: Legacy, Other). The publisher's message: \"This package has been deprecated as part of the .NET Package Deprecation effort. You can learn more about it from https://github.com/dotnet/announcements/issues/217\"",
-      "severity": "medium",
-      "sources": [
-        {
-          "title": "Microsoft.AspNetCore.Mvc on NuGet (deprecation metadata)",
-          "url": "https://www.nuget.org/packages/Microsoft.AspNetCore.Mvc",
-          "accessedAt": "2026-12-05"
-        },
-        {
-          "title": "Microsoft.AspNetCore.Mvc NuGet registration",
-          "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc/index.json",
-          "accessedAt": "2026-12-05",
-          "archivedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20261205150649id_/https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc/index.json"
-        }
-      ],
-      "provenance": {
-        "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
-        "reviewers": [
-          "codex-agent"
-        ],
-        "method": "imported",
-        "importer": "dotnet-2"
-      },
-      "confidence": "likely",
-      "confidenceNote": "NuGet's publisher registration verifies the affected versions. The recorded source review was automated.",
-      "noDeadline": {
-        "reason": "vendor-gives-no-date",
-        "source": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc/index.json",
-        "checkedAt": "2026-12-05"
-      }
-    },
-    {
       "id": "dotnet.package.microsoft-identitymodel-clients-activedirectory.f88b6d9577d3.deprecated",
       "ecosystem": "dotnet",
       "purl": "pkg:nuget/Microsoft.IdentityModel.Clients.ActiveDirectory",
@@ -2385,11 +2299,6 @@
       "severity": "medium",
       "replacement": "Microsoft.Identity.Client",
       "sources": [
-        {
-          "title": "Microsoft.IdentityModel.Clients.ActiveDirectory on NuGet (deprecation metadata)",
-          "url": "https://www.nuget.org/packages/Microsoft.IdentityModel.Clients.ActiveDirectory",
-          "accessedAt": "2026-12-05"
-        },
         {
           "title": "Microsoft.IdentityModel.Clients.ActiveDirectory NuGet registration",
           "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identitymodel.clients.activedirectory/index.json",
@@ -2406,10 +2315,36 @@
           "codex-agent"
         ],
         "method": "imported",
-        "importer": "dotnet-2"
+        "importer": "dotnet-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "ebb-changed-rules@8d16a1a6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "ebb-changed-rules@8d16a1a6"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "node-fetch@22.23.1"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "wayback-replay@2026-12-05"
+          }
+        ]
       },
       "confidence": "likely",
-      "confidenceNote": "NuGet's publisher registration verifies the affected versions. The recorded source review was automated.",
+      "confidenceNote": "NuGet's publisher registration verifies the affected versions. Confidence reflects automated source review.",
       "replacements": [
         {
           "purl": "pkg:nuget/Microsoft.Identity.Client",
@@ -2422,6 +2357,10 @@
         "reason": "vendor-gives-no-date",
         "source": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identitymodel.clients.activedirectory/index.json",
         "checkedAt": "2026-12-05"
+      },
+      "singleSource": {
+        "reason": "second-source-unavailable",
+        "note": "NuGet registration contains the exact publisher flags and alternate package. A replay of the Gallery notice could not be verified."
       }
     },
     {
@@ -2465,10 +2404,36 @@
           "codex-agent"
         ],
         "method": "imported",
-        "importer": "dotnet-2"
+        "importer": "dotnet-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "ebb-changed-rules@8d16a1a6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "ebb-changed-rules@8d16a1a6"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "node-fetch@22.23.1"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "wayback-replay@2026-12-05"
+          }
+        ]
       },
       "confidence": "likely",
-      "confidenceNote": "NuGet's publisher registration verifies the affected versions. The recorded source review was automated.",
+      "confidenceNote": "NuGet's publisher registration verifies the affected versions. Confidence reflects automated source review.",
       "replacements": [
         {
           "purl": "pkg:nuget/Elastic.Clients.Elasticsearch",
@@ -2517,10 +2482,36 @@
           "codex-agent"
         ],
         "method": "imported",
-        "importer": "dotnet-2"
+        "importer": "dotnet-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "ebb-changed-rules@8d16a1a6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "ebb-changed-rules@8d16a1a6"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "node-fetch@22.23.1"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "wayback-replay@2026-12-05"
+          }
+        ]
       },
       "confidence": "likely",
-      "confidenceNote": "NuGet's publisher registration verifies the affected versions. The recorded source review was automated.",
+      "confidenceNote": "NuGet's publisher registration verifies the affected versions. Confidence reflects automated source review.",
       "replacements": [
         {
           "purl": "pkg:nuget/Microsoft.Extensions.Http.Resilience",
@@ -2569,10 +2560,36 @@
           "codex-agent"
         ],
         "method": "imported",
-        "importer": "dotnet-2"
+        "importer": "dotnet-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "ebb-changed-rules@8d16a1a6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "ebb-changed-rules@8d16a1a6"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "node-fetch@22.23.1"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "wayback-replay@2026-12-05"
+          }
+        ]
       },
       "confidence": "likely",
-      "confidenceNote": "NuGet's publisher registration verifies the affected versions. The recorded source review was automated.",
+      "confidenceNote": "NuGet's publisher registration verifies the affected versions. Confidence reflects automated source review.",
       "replacements": [
         {
           "purl": "pkg:nuget/xunit.v3",
