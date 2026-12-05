@@ -50,7 +50,7 @@ jobs:
       github.ref == format('refs/heads/{0}', github.event.repository.default_branch) &&
       (github.event.schedule == '47 7 * * 2' || inputs.mode == 'review')
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 45
     permissions:
       contents: read
     steps:
@@ -64,10 +64,21 @@ jobs:
           node dist/tools/importers/run.js go-2 \
             --go-selection tools/importers/selection/go-top.json \
             --out "$RUNNER_TEMP/go-drafts.json"
+      - name: Request and record source snapshots
+        timeout-minutes: 10
+        run: |
+          status=0
+          node dist/tools/archive-sources.js --backfill --submit \
+            --draft "$RUNNER_TEMP/go-drafts.json" --max-requests 12 \
+            --out "$RUNNER_TEMP/go-archives.json" || status=$?
+          # Exit 1 means some archive evidence still needs review. Keep the report with the drafts.
+          if (( status > 1 )); then exit "$status"; fi
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: go-drafts
-          path: ${{ runner.temp }}/go-drafts.json
+          path: |
+            ${{ runner.temp }}/go-drafts.json
+            ${{ runner.temp }}/go-archives.json
           if-no-files-found: error
 
   propose:
@@ -110,7 +121,7 @@ jobs:
             title='data: review ranked Go module drafts'
             jq -e '.importer == "go-2" and .ecosystem == "go" and
               (.rules | length > 0 and all(.[]; .provenance.reviewer == "pending-review"))' "$incoming" > /dev/null
-            fields='.rules | map(del(.provenance, .sources[].accessedAt))'
+            fields='.rules | map(del(.provenance, .sources[].accessedAt, .noDeadline.checkedAt))'
             if [[ -f "$file" ]] && cmp -s <(jq -S "$fields" "$file") <(jq -S "$fields" "$incoming"); then
               exit 0
             fi

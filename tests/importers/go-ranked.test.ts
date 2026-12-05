@@ -55,7 +55,17 @@ test("drafts exact official deprecations, validates replacements, and adds only 
   assert.equal(protobuf.provenance.importer, "go-2");
   assert.equal(protobuf.provenance.reviewer, "pending-review");
   assert.equal(protobuf.provenance.observedAt, "2026-12-05");
-  assert.ok(drafts.rules.every((rule) => rule.deadline === undefined));
+  for (const rule of drafts.rules) {
+    assert.equal(rule.deadline, undefined);
+    assert.deepEqual(rule.noDeadline, {
+      reason: "vendor-gives-no-date",
+      source: rule.sources[0]!.url,
+      checkedAt: drafts.observedAt,
+    });
+    assert.equal(rule.confidence, "likely");
+    assert.match(rule.confidenceNote ?? "", /author's go\.mod/);
+    assert.match(rule.sources[1]!.url, /^https:\/\/pkg\.go\.dev\//);
+  }
 
   const sarama = drafts.rules.find((rule) => rule.id === "go.module.github.com.ibm.sarama.retracted")!;
   assert.match(sarama.sources[0]!.url, /\/!i!b!m\/sarama\//);

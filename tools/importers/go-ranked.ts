@@ -1,4 +1,5 @@
 import { setTimeout as delay } from "node:timers/promises";
+import { isoDate } from "./canonical.js";
 import { GO_MODULE_CANDIDATES, GO_MODULE_DEPRECATION_URL } from "./go-2.js";
 import { GO_PROXY, GO_VERSION, goModUrl, goModulePurl, isGoModule, latestUrl, moduleInfo } from "./go-mod.js";
 import { goReplacement } from "./go-replacement.js";
@@ -46,6 +47,12 @@ async function draftModule(context: ImporterContext, module: string): Promise<Im
     event: "deprecated",
     severity: "medium",
     confidence: "likely",
+    confidenceNote: "The package page identifies the module. The author's go.mod supplies the lifecycle notice.",
+    noDeadline: {
+      reason: "vendor-gives-no-date",
+      source: sourceUrl,
+      checkedAt: isoDate(context.now),
+    },
     sources: [
       { title: `${module} ${latestVersion} go.mod`, url: sourceUrl },
       { title: `${module} package page`, url: `https://pkg.go.dev/${module}` },
@@ -130,7 +137,7 @@ export function goImporterFor(modules: readonly string[], concurrency = 1): Impo
       }
       if (rules.length)
         notes.push(
-          "Rules are drafts. Verify source archives, explicit confidence and the review trail before applying.",
+          "Rules are drafts. Request source captures with archive-sources --backfill --submit --draft, then verify the evidence and complete the review trail before applying.",
         );
       return { rules, notes };
     },
