@@ -724,21 +724,21 @@
         {
           "title": "github.com/discord/lilliput v1.5.1 go.mod",
           "url": "https://proxy.golang.org/github.com/discord/lilliput/@v/v1.5.1.mod",
-          "accessedAt": "2026-10-20",
-          "archiveUrl": "https://web.archive.org/web/20261020000000/https://proxy.golang.org/github.com/discord/lilliput/@v/v1.5.1.mod",
-          "archivedAt": "2026-10-20"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/discord/lilliput/1bf17f9a434ca017ab2e91160bc300ba95faa20d/go.mod",
+          "archivedAt": "2026-10-14"
         },
         {
           "title": "Go module deprecation reference",
           "url": "https://go.dev/ref/mod#go-mod-file-module-deprecation",
-          "accessedAt": "2026-10-20",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261020000000/https://go.dev/ref/mod#go-mod-file-module-deprecation",
           "archivedAt": "2026-10-20"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-20",
-        "reviewedAt": "2026-10-20",
+        "reviewedAt": "2026-12-05",
         "reviewer": "arminazimi",
         "reviewers": [
           "arminazimi"
@@ -784,7 +784,11 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://proxy.golang.org/github.com/discord/lilliput/@v/v1.5.1.mod"
+      }
     },
     {
       "id": "go.module.github.com.golang.protobuf.deprecated",

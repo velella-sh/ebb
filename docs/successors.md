@@ -53,6 +53,8 @@ For older Spring Boot lines outside open-source support, the structured upgrade 
 
 The [successor audit](https://github.com/velella-sh/ebb/blob/main/tools/successors-audit.ts) counts structured targets, evidence of absence, text-only guidance, and rules with neither. Text classification flags possible evidence of absence for review. Run `npm run build` and `node dist/tools/successors-audit.js --json` from a checkout to reproduce the counts or pass `--registry` to inspect a saved snapshot. Add `--require-complete` to fail when any lifecycle rule lacks structured successor evidence.
 
+On December 5, 2026, the 922-rule successor candidate audit counted 638 rules with structured targets and 10 with explicit absence. Another 181 carried text-only guidance, and 93 had neither field. The strict check reports 274 unresolved rules.
+
 The following audit compares the 892-rule registry from November 28, 2026 before and after the structured successor update.
 
 | Candidate class | Before | After |

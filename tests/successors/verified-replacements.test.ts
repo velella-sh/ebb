@@ -119,3 +119,38 @@ test("npm's archived support withdrawals do not invent migration targets", () =>
     assert.deepEqual(details.replacements, []);
   }
 });
+
+test("publisher notices expose an exact rollback and named framework alternatives", () => {
+  const jest = "pkg:npm/%40types/jest";
+  const [rollback] = replacementsFor(jest, "26.0.5");
+  assert.deepEqual(rollback, { purl: jest, name: "@types/jest 26.0.6", kind: "upgrade", vers: "vers:npm/26.0.6" });
+  assert.deepEqual(check(jest, "26.0.6").matches, []);
+  assert.deepEqual(
+    replacementsFor("pkg:npm/protractor", "7.0.0").map(({ purl }) => purl),
+    ["pkg:npm/cypress", "pkg:npm/nightwatch", "pkg:npm/webdriverio", "pkg:npm/%40playwright/test"],
+  );
+});
+
+test("authoritative library migrations and withdrawals remain distinct", () => {
+  const library = (version: string) =>
+    check("pkg:generic/python", version).matches.find(({ ruleId }) => ruleId === "python.module.lib2to3.removed");
+  assert.equal(library("3.12.8"), undefined);
+  assert.deepEqual(
+    library("3.13.5")?.replacements?.map(({ purl }) => purl),
+    ["pkg:pypi/libcst", "pkg:pypi/parso"],
+  );
+  assert.equal(replacementsFor("pkg:composer/doctrine/cache", "2.2.0")[0]?.purl, "pkg:composer/symfony/cache");
+
+  for (const [purl, version, source] of [
+    ["pkg:composer/fzaninotto/faker", "1.9.2", "https://packagist.org/packages/fzaninotto/faker"],
+    [
+      "pkg:golang/github.com/discord/lilliput",
+      "1.5.1",
+      "https://proxy.golang.org/github.com/discord/lilliput/@v/v1.5.1.mod",
+    ],
+  ] as const) {
+    const details = replacementFor(purl, version, { details: true });
+    assert.deepEqual(details.noSuccessor, { reason: "vendor-names-none", source });
+    assert.deepEqual(details.replacements, []);
+  }
+});

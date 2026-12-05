@@ -103,6 +103,16 @@
       "version": "1.27.0",
       "rules": ["go.api.io-ioutil.deprecated", "go.godebug.asynctimerchan.removed"],
       "scope": "source"
+    },
+    {
+      "purl": "pkg:golang/github.com/discord/lilliput",
+      "version": "1.5.1",
+      "rules": ["go.module.github.com.discord.lilliput.deprecated"]
+    },
+    {
+      "purl": "pkg:golang/github.com/discord/not-lilliput",
+      "version": "1.5.1",
+      "rules": []
     }
   ]
 }

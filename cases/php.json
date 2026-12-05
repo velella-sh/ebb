@@ -132,6 +132,26 @@
       "purl": "pkg:composer/laminas/laminas-stdlib",
       "version": "3.22.0",
       "rules": []
+    },
+    {
+      "purl": "pkg:composer/doctrine/cache",
+      "version": "2.2.0",
+      "rules": ["php.package.doctrine.cache.abandoned"]
+    },
+    {
+      "purl": "pkg:composer/symfony/cache",
+      "version": "7.4.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/fzaninotto/faker",
+      "version": "1.9.2",
+      "rules": ["php.package.fzaninotto.faker.abandoned"]
+    },
+    {
+      "purl": "pkg:composer/fakerphp/faker",
+      "version": "1.24.1",
+      "rules": []
     }
   ]
 }

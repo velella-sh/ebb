@@ -11888,26 +11888,33 @@
       "title": "The lib2to3 module was removed in Python 3.13",
       "summary": "Python 3.13 removed lib2to3, so importing it raises ModuleNotFoundError; use a maintained parser such as libcst or tree-sitter.",
       "severity": "high",
-      "replacement": "libcst or tree-sitter",
+      "replacement": "LibCST or parso",
       "sources": [
         {
           "title": "What's New in Python 3.13",
           "url": "https://docs.python.org/3/whatsnew/3.13.html",
-          "accessedAt": "2026-10-30",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261030000000/https://docs.python.org/3/whatsnew/3.13.html",
           "archivedAt": "2026-10-30"
         },
         {
           "title": "What's New in Python 3.9",
           "url": "https://docs.python.org/3/whatsnew/3.9.html",
-          "accessedAt": "2026-10-30",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261030000000/https://docs.python.org/3/whatsnew/3.9.html",
           "archivedAt": "2026-10-30"
+        },
+        {
+          "title": "Python 3.12 2to3 and lib2to3 documentation",
+          "url": "https://docs.python.org/3.12/library/2to3.html",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/library/2to3.rst",
+          "archivedAt": "2023-10-02"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
-        "reviewedAt": "2026-10-30",
+        "reviewedAt": "2026-12-05",
         "reviewer": "arminazimi",
         "reviewers": [
           "arminazimi"
@@ -11955,7 +11962,19 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "replacements": [
+        {
+          "purl": "pkg:pypi/libcst",
+          "name": "LibCST",
+          "kind": "alternative"
+        },
+        {
+          "purl": "pkg:pypi/parso",
+          "name": "parso",
+          "kind": "alternative"
+        }
+      ]
     },
     {
       "id": "python.symbol.unittest.removed-aliases",

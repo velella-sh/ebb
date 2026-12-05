@@ -244,6 +244,16 @@
       "purl": "pkg:npm/%40npmcli/arborist",
       "version": "10.0.5",
       "rules": []
+    },
+    {
+      "purl": "pkg:npm/protractor",
+      "version": "7.0.0",
+      "rules": ["npm.package.protractor.deprecated"]
+    },
+    {
+      "purl": "pkg:npm/cypress",
+      "version": "16.5.0",
+      "rules": []
     }
   ]
 }

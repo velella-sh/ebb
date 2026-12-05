@@ -1906,21 +1906,28 @@
         {
           "title": "protractor package deprecation notice",
           "url": "https://www.npmjs.com/package/protractor",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://www.npmjs.com/package/protractor",
           "archivedAt": "2026-10-16"
         },
         {
           "title": "protractor registry metadata",
           "url": "https://registry.npmjs.org/protractor/latest",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/protractor/latest",
           "archivedAt": "2026-10-16"
+        },
+        {
+          "title": "Angular announcement and Protractor migration guides",
+          "url": "https://blog.angular.dev/the-state-of-end-to-end-testing-with-angular-d175f751cb9c",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20250522015922/https://blog.angular.dev/the-state-of-end-to-end-testing-with-angular-d175f751cb9c",
+          "archivedAt": "2025-05-22"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
+        "reviewedAt": "2026-12-05",
         "reviewer": "arminazimi",
         "reviewers": [
           "arminazimi"
@@ -1977,7 +1984,29 @@
         "package": "protractor"
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
+      "replacements": [
+        {
+          "purl": "pkg:npm/cypress",
+          "name": "Cypress",
+          "kind": "alternative"
+        },
+        {
+          "purl": "pkg:npm/nightwatch",
+          "name": "Nightwatch",
+          "kind": "alternative"
+        },
+        {
+          "purl": "pkg:npm/webdriverio",
+          "name": "WebdriverIO",
+          "kind": "alternative"
+        },
+        {
+          "purl": "pkg:npm/%40playwright/test",
+          "name": "Playwright Test",
+          "kind": "alternative"
+        }
+      ]
     },
     {
       "id": "npm.package.querystring.deprecated",
@@ -8250,13 +8279,15 @@
         {
           "url": "https://registry.npmjs.org/@types%2Fjest/26.0.5",
           "title": "npm registry: @types/jest@26.0.5",
-          "accessedAt": "2026-11-28"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261128003427/https://registry.npmjs.org/@types%2Fjest/26.0.5",
+          "archivedAt": "2026-11-28"
         }
       ],
       "provenance": {
         "reviewer": "unreviewed",
         "observedAt": "2026-11-28",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "method": "upstream",
         "checks": [
           {
@@ -8284,7 +8315,15 @@
         "package": "@types/jest"
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record, no second official document or sole-publisher note."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record, no second official document or sole-publisher note.",
+      "replacements": [
+        {
+          "purl": "pkg:npm/%40types/jest",
+          "name": "@types/jest 26.0.6",
+          "kind": "upgrade",
+          "vers": "vers:npm/26.0.6"
+        }
+      ]
     },
     {
       "id": "npm.package.types-uuid.deprecated-uuidjs-typings",
