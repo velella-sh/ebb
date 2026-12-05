@@ -2281,14 +2281,64 @@
       "rules": []
     },
     {
+      "purl": "pkg:generic/helm-chart/airbyte/airbyte",
+      "version": "1.9.3",
+      "rules": ["kubernetes.helm-chart.airbyte.airbyte.deprecated"]
+    },
+    {
       "purl": "pkg:generic/helm-chart/argo/argocd-applicationset",
       "version": "1.12.1",
       "rules": ["kubernetes.helm-chart.argo.argocd-applicationset.deprecated"]
     },
     {
+      "purl": "pkg:generic/helm-chart/argo/argocd-notifications",
+      "version": "1.8.1",
+      "rules": ["kubernetes.helm-chart.argo.argocd-notifications.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/aws/csi-secrets-store-provider-aws",
+      "version": "0.0.4",
+      "rules": ["kubernetes.helm-chart.aws.csi-secrets-store-provider-aws.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/aws/aws-load-balancer-controller",
+      "version": "3.7.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/helm-chart/bitnami/dokuwiki",
+      "version": "16.2.11",
+      "rules": ["kubernetes.helm-chart.bitnami.dokuwiki.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/bitnami/joomla",
+      "version": "20.0.4",
+      "rules": ["kubernetes.helm-chart.bitnami.joomla.deprecated"]
+    },
+    {
       "purl": "pkg:generic/helm-chart/bitnami/magento",
       "version": "28.0.5",
       "rules": ["kubernetes.helm-chart.bitnami.magento.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/bitnami/mxnet",
+      "version": "3.5.2",
+      "rules": ["kubernetes.helm-chart.bitnami.mxnet.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/bitnami/supabase",
+      "version": "5.3.6",
+      "rules": ["kubernetes.helm-chart.bitnami.supabase.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/djjudas21/heimdall",
+      "version": "8.5.4",
+      "rules": ["kubernetes.helm-chart.djjudas21.heimdall.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/external-secrets/kubernetes-external-secrets",
+      "version": "8.5.5",
+      "rules": ["kubernetes.helm-chart.external-secrets.kubernetes-external-secrets.deprecated"]
     },
     {
       "purl": "pkg:generic/helm-chart/falcosecurity/falco-exporter",
@@ -2321,9 +2371,54 @@
       "rules": []
     },
     {
+      "purl": "pkg:generic/helm-chart/grafana-community/tempo-distributed",
+      "version": "1.61.3",
+      "rules": ["kubernetes.helm-chart.grafana-community.tempo-distributed.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/grafana-community/tempo-distributed",
+      "version": "4.4.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/helm-chart/grafana-community/tempo",
+      "version": "1.24.4",
+      "rules": ["kubernetes.helm-chart.grafana-community.tempo.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/grafana-community/tempo",
+      "version": "3.2.1",
+      "rules": []
+    },
+    {
       "purl": "pkg:generic/helm-chart/kokuwa/fluentd-elasticsearch",
       "version": "15.0.0",
       "rules": ["kubernetes.helm-chart.kokuwa.fluentd-elasticsearch.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/main/manifests",
+      "version": "1.0.1",
+      "rules": ["kubernetes.helm-chart.main.manifests.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/main/raw",
+      "version": "2.0.2",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/helm-chart/oteemo-charts/sonarqube",
+      "version": "9.11.0",
+      "rules": ["kubernetes.helm-chart.oteemo-charts.sonarqube.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/sonatype/nexus-repository-manager",
+      "version": "64.2.0",
+      "rules": ["kubernetes.helm-chart.sonatype.nexus-repository-manager.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/sonatype/nxrm-ha",
+      "version": "99.0.0",
+      "rules": []
     },
     {
       "purl": "pkg:generic/helm-chart/stevehipwell/confluence-server",
@@ -2334,6 +2429,21 @@
       "purl": "pkg:generic/helm-chart/stevehipwell/confluence-server",
       "version": "5.7.1",
       "rules": []
+    },
+    {
+      "purl": "pkg:generic/helm-chart/stevehipwell/fluentd-aggregator",
+      "version": "5.8.1",
+      "rules": ["kubernetes.helm-chart.stevehipwell.fluentd-aggregator.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/stevehipwell/jira-software",
+      "version": "5.12.6",
+      "rules": ["kubernetes.helm-chart.stevehipwell.jira-software.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/stevehipwell/sonarqube",
+      "version": "5.7.1",
+      "rules": ["kubernetes.helm-chart.stevehipwell.sonarqube.deprecated"]
     }
   ]
 }

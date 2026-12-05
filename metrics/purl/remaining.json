@@ -1581,7 +1581,61 @@
     ]
   },
   {
+    "purl": "pkg:generic/helm-chart/airbyte/airbyte",
+    "rules": 1,
+    "reasonClass": "helm-chart",
+    "reason": "This row identifies a chart distributed by a Helm publisher. A source repository PURL identifies a different artifact.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
     "purl": "pkg:generic/helm-chart/argo/argo",
+    "rules": 1,
+    "reasonClass": "helm-chart",
+    "reason": "This row identifies a chart distributed by a Helm publisher. A source repository PURL identifies a different artifact.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/helm-chart/argo/argocd-applicationset",
+    "rules": 1,
+    "reasonClass": "helm-chart",
+    "reason": "This row identifies a chart distributed by a Helm publisher. A source repository PURL identifies a different artifact.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/helm-chart/argo/argocd-notifications",
+    "rules": 1,
+    "reasonClass": "helm-chart",
+    "reason": "This row identifies a chart distributed by a Helm publisher. A source repository PURL identifies a different artifact.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/helm-chart/aws/csi-secrets-store-provider-aws",
+    "rules": 1,
+    "reasonClass": "helm-chart",
+    "reason": "This row identifies a chart distributed by a Helm publisher. A source repository PURL identifies a different artifact.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/helm-chart/bitnami/dokuwiki",
+    "rules": 1,
+    "reasonClass": "helm-chart",
+    "reason": "This row identifies a chart distributed by a Helm publisher. A source repository PURL identifies a different artifact.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/helm-chart/bitnami/joomla",
     "rules": 1,
     "reasonClass": "helm-chart",
     "reason": "This row identifies a chart distributed by a Helm publisher. A source repository PURL identifies a different artifact.",
@@ -1599,7 +1653,25 @@
     ]
   },
   {
+    "purl": "pkg:generic/helm-chart/bitnami/magento",
+    "rules": 1,
+    "reasonClass": "helm-chart",
+    "reason": "This row identifies a chart distributed by a Helm publisher. A source repository PURL identifies a different artifact.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
     "purl": "pkg:generic/helm-chart/bitnami/mediawiki",
+    "rules": 1,
+    "reasonClass": "helm-chart",
+    "reason": "This row identifies a chart distributed by a Helm publisher. A source repository PURL identifies a different artifact.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/helm-chart/bitnami/mxnet",
     "rules": 1,
     "reasonClass": "helm-chart",
     "reason": "This row identifies a chart distributed by a Helm publisher. A source repository PURL identifies a different artifact.",
@@ -1635,7 +1707,70 @@
     ]
   },
   {
+    "purl": "pkg:generic/helm-chart/bitnami/supabase",
+    "rules": 1,
+    "reasonClass": "helm-chart",
+    "reason": "This row identifies a chart distributed by a Helm publisher. A source repository PURL identifies a different artifact.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
     "purl": "pkg:generic/helm-chart/community-charts/kserve",
+    "rules": 1,
+    "reasonClass": "helm-chart",
+    "reason": "This row identifies a chart distributed by a Helm publisher. A source repository PURL identifies a different artifact.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/helm-chart/djjudas21/heimdall",
+    "rules": 1,
+    "reasonClass": "helm-chart",
+    "reason": "This row identifies a chart distributed by a Helm publisher. A source repository PURL identifies a different artifact.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/helm-chart/external-secrets/kubernetes-external-secrets",
+    "rules": 1,
+    "reasonClass": "helm-chart",
+    "reason": "This row identifies a chart distributed by a Helm publisher. A source repository PURL identifies a different artifact.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/helm-chart/falcosecurity/falco-exporter",
+    "rules": 1,
+    "reasonClass": "helm-chart",
+    "reason": "This row identifies a chart distributed by a Helm publisher. A source repository PURL identifies a different artifact.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/helm-chart/grafana-community/grafana",
+    "rules": 1,
+    "reasonClass": "helm-chart",
+    "reason": "This row identifies a chart distributed by a Helm publisher. A source repository PURL identifies a different artifact.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/helm-chart/grafana-community/tempo",
+    "rules": 1,
+    "reasonClass": "helm-chart",
+    "reason": "This row identifies a chart distributed by a Helm publisher. A source repository PURL identifies a different artifact.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/helm-chart/grafana-community/tempo-distributed",
     "rules": 1,
     "reasonClass": "helm-chart",
     "reason": "This row identifies a chart distributed by a Helm publisher. A source repository PURL identifies a different artifact.",
@@ -1725,7 +1860,79 @@
     ]
   },
   {
+    "purl": "pkg:generic/helm-chart/kokuwa/fluentd-elasticsearch",
+    "rules": 1,
+    "reasonClass": "helm-chart",
+    "reason": "This row identifies a chart distributed by a Helm publisher. A source repository PURL identifies a different artifact.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/helm-chart/main/manifests",
+    "rules": 1,
+    "reasonClass": "helm-chart",
+    "reason": "This row identifies a chart distributed by a Helm publisher. A source repository PURL identifies a different artifact.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/helm-chart/oteemo-charts/sonarqube",
+    "rules": 1,
+    "reasonClass": "helm-chart",
+    "reason": "This row identifies a chart distributed by a Helm publisher. A source repository PURL identifies a different artifact.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/helm-chart/sonatype/nexus-repository-manager",
+    "rules": 1,
+    "reasonClass": "helm-chart",
+    "reason": "This row identifies a chart distributed by a Helm publisher. A source repository PURL identifies a different artifact.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/helm-chart/stevehipwell/confluence-server",
+    "rules": 1,
+    "reasonClass": "helm-chart",
+    "reason": "This row identifies a chart distributed by a Helm publisher. A source repository PURL identifies a different artifact.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/helm-chart/stevehipwell/fluentd-aggregator",
+    "rules": 1,
+    "reasonClass": "helm-chart",
+    "reason": "This row identifies a chart distributed by a Helm publisher. A source repository PURL identifies a different artifact.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
     "purl": "pkg:generic/helm-chart/stevehipwell/istio-operator",
+    "rules": 1,
+    "reasonClass": "helm-chart",
+    "reason": "This row identifies a chart distributed by a Helm publisher. A source repository PURL identifies a different artifact.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/helm-chart/stevehipwell/jira-software",
+    "rules": 1,
+    "reasonClass": "helm-chart",
+    "reason": "This row identifies a chart distributed by a Helm publisher. A source repository PURL identifies a different artifact.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/helm-chart/stevehipwell/sonarqube",
     "rules": 1,
     "reasonClass": "helm-chart",
     "reason": "This row identifies a chart distributed by a Helm publisher. A source repository PURL identifies a different artifact.",

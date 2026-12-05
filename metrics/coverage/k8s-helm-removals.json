@@ -510,7 +510,7 @@
     "observed": 423,
     "chartWideDeprecated": 35,
     "olderOnly": 5,
-    "covered": 23,
+    "covered": 40,
     "gaps": [
       {
         "chart": "cert-manager/cert-manager",
@@ -519,26 +519,6 @@
       {
         "chart": "argo/argo-workflows",
         "reason": "No unambiguous newest chart entry with a creation timestamp"
-      },
-      {
-        "chart": "argo/argocd-notifications",
-        "reason": "Registry coverage does not match the publisher's flagged chart versions"
-      },
-      {
-        "chart": "bitnami/dokuwiki",
-        "reason": "Registry coverage does not match the publisher's flagged chart versions"
-      },
-      {
-        "chart": "bitnami/supabase",
-        "reason": "Registry coverage does not match the publisher's flagged chart versions"
-      },
-      {
-        "chart": "bitnami/joomla",
-        "reason": "Registry coverage does not match the publisher's flagged chart versions"
-      },
-      {
-        "chart": "bitnami/mxnet",
-        "reason": "Registry coverage does not match the publisher's flagged chart versions"
       },
       {
         "chart": "traefik/traefik",
@@ -583,10 +563,6 @@
       {
         "chart": "longhorn/longhorn",
         "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "aws/csi-secrets-store-provider-aws",
-        "reason": "Registry coverage does not match the publisher's flagged chart versions"
       },
       {
         "chart": "cilium/cilium",
@@ -705,10 +681,6 @@
         "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
-        "chart": "sonatype/nexus-repository-manager",
-        "reason": "Registry coverage does not match the publisher's flagged chart versions"
-      },
-      {
         "chart": "dex/dex",
         "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
@@ -739,14 +711,6 @@
       {
         "chart": "superset/superset",
         "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "grafana-community/tempo",
-        "reason": "Registry coverage does not match the publisher's flagged chart versions"
-      },
-      {
-        "chart": "grafana-community/tempo-distributed",
-        "reason": "Registry coverage does not match the publisher's flagged chart versions"
       },
       {
         "chart": "forgejo-helm/forgejo",
@@ -865,10 +829,6 @@
         "reason": "Publisher index URL awaits verification"
       },
       {
-        "chart": "airbyte/airbyte",
-        "reason": "Registry coverage does not match the publisher's flagged chart versions"
-      },
-      {
         "chart": "immich/immich",
         "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
@@ -963,18 +923,6 @@
       {
         "chart": "ananace-charts/netbox",
         "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "stevehipwell/jira-software",
-        "reason": "Registry coverage does not match the publisher's flagged chart versions"
-      },
-      {
-        "chart": "stevehipwell/fluentd-aggregator",
-        "reason": "Registry coverage does not match the publisher's flagged chart versions"
-      },
-      {
-        "chart": "stevehipwell/sonarqube",
-        "reason": "Registry coverage does not match the publisher's flagged chart versions"
       },
       {
         "chart": "aws-karpenter/karpenter",
@@ -1111,10 +1059,6 @@
       {
         "chart": "piraeus-charts/snapshot-validation-webhook",
         "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "oteemo-charts/sonarqube",
-        "reason": "Registry coverage does not match the publisher's flagged chart versions"
       },
       {
         "chart": "tyk-helm/tyk-pro",
@@ -1981,10 +1925,6 @@
         "reason": "No unambiguous newest chart entry with a creation timestamp"
       },
       {
-        "chart": "main/manifests",
-        "reason": "Registry coverage does not match the publisher's flagged chart versions"
-      },
-      {
         "chart": "spiffe/spire",
         "reason": "Publisher index URL awaits verification"
       },
@@ -2087,10 +2027,6 @@
       {
         "chart": "sinextra/github-actions-runner",
         "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "external-secrets/kubernetes-external-secrets",
-        "reason": "Registry coverage does not match the publisher's flagged chart versions"
       },
       {
         "chart": "lakefs/lakefs",
@@ -2699,10 +2635,6 @@
       {
         "chart": "stackable-hbase-operator/hbase-operator",
         "reason": "OCI publisher has no HTTP Helm index in the selection"
-      },
-      {
-        "chart": "djjudas21/heimdall",
-        "reason": "Registry coverage does not match the publisher's flagged chart versions"
       },
       {
         "chart": "instana/instana-agent",

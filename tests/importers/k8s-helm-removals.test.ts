@@ -182,7 +182,7 @@ test("offline coverage matches checked-in metrics and the importer rules can be 
   assert.equal(staged.gates.releases["1.33"]?.covered, 16);
   assert.equal(staged.helm.covered, 40);
   assert.equal(baseline.helm.observed, 423);
-  assert.equal(baseline.helm.covered, 23);
+  assert.equal(baseline.helm.covered, 40);
   assert.equal(baseline.helm.chartWideDeprecated, 35);
   const overbroad = helm.rules.map((rule) =>
     rule.purl.endsWith("/grafana/k8s-monitoring") ? { ...rule, vers: "vers:semver/*" } : rule,
