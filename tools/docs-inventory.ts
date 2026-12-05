@@ -1,8 +1,14 @@
-import { readFileSync, readdirSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse as parseYaml } from "yaml";
-import { buildPermalinkMap, escapeTableCell, extractMarkdownLinks, resolveInternalLink } from "./markdown.js";
+import {
+  buildPermalinkMap,
+  escapeTableCell,
+  extractMarkdownLinks,
+  getMarkdownFiles,
+  resolveInternalLink,
+} from "./markdown.js";
 
 interface NavGroup {
   title: string;
@@ -61,10 +67,7 @@ export function inventoryDocs(repoRoot: string): { pages: Page[]; candidates: st
   );
   const pages = new Map<string, Page>();
   const bodies = new Map<string, string>();
-  const markdownFiles = readdirSync(docsDir, { recursive: true, withFileTypes: true })
-    .filter((entry) => entry.isFile() && entry.name.endsWith(".md"))
-    .map((entry) => join(entry.parentPath, entry.name))
-    .sort();
+  const markdownFiles = getMarkdownFiles(docsDir).sort();
   for (const file of markdownFiles) {
     const source = readFileSync(file, "utf8");
     const matter = source.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n/u);

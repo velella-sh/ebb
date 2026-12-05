@@ -407,6 +407,22 @@ export async function checkExternalLinks(files: string[], timeoutMs = 5000): Pro
   return broken;
 }
 
+/** List Markdown sources, excluding hidden folders and dependency or build output. */
+export function getMarkdownFiles(dir: string): string[] {
+  const list: string[] = [];
+  if (!existsSync(dir)) return list;
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name.startsWith(".")) continue;
+    const full = join(dir, entry.name);
+    if (entry.isDirectory() && entry.name !== "node_modules" && entry.name !== "dist") {
+      list.push(...getMarkdownFiles(full));
+    } else if (entry.isFile() && entry.name.endsWith(".md")) {
+      list.push(full);
+    }
+  }
+  return list;
+}
+
 /**
  * CLI runner for markdown link verification.
  */
@@ -414,21 +430,6 @@ export async function runMarkdownCli(args: string[]): Promise<number> {
   const repoRoot = resolve(process.cwd());
   const checkInternal = args.includes("--check-internal") || (!args.includes("--check-external") && args.length === 0);
   const checkExternal = args.includes("--check-external");
-
-  function getMarkdownFiles(dir: string): string[] {
-    const list: string[] = [];
-    if (!existsSync(dir)) return list;
-    for (const entry of readdirSync(dir, { withFileTypes: true })) {
-      if (entry.name.startsWith(".")) continue;
-      const full = join(dir, entry.name);
-      if (entry.isDirectory() && entry.name !== "node_modules" && entry.name !== "dist") {
-        list.push(...getMarkdownFiles(full));
-      } else if (entry.isFile() && entry.name.endsWith(".md")) {
-        list.push(full);
-      }
-    }
-    return list;
-  }
 
   const files = [resolve(repoRoot, "README.md"), ...getMarkdownFiles(resolve(repoRoot, "docs"))];
 

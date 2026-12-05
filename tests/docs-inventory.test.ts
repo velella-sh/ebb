@@ -10,6 +10,7 @@ test("the inventory records routes, inbound links, generated sections and potent
   const docs = join(root, "docs");
   mkdirSync(join(docs, "_data"), { recursive: true });
   mkdirSync(join(docs, "_templates"));
+  mkdirSync(join(docs, ".mizzen"));
   try {
     writeFileSync(
       join(docs, "_data/navigation.yml"),
@@ -24,6 +25,7 @@ test("the inventory records routes, inbound links, generated sections and potent
       "# Second\n\n## Install\n\n## Check\n\nSee also [first](FIRST.md).\n\n<!-- coverage:begin -->\n",
     );
     writeFileSync(join(docs, "_templates/record.md"), "# {title}\n");
+    writeFileSync(join(docs, ".mizzen/generated.md"), "# Ignored generated output\n");
     writeFileSync(join(docs, "draft.md"), "---\npublished: false\n---\n# Draft\n");
     const result = inventoryDocs(root);
     assert.deepEqual(
