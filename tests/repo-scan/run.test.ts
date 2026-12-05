@@ -34,6 +34,9 @@ test("two network-denied scans reproduce the exact outputs for three sample repo
         typeof entry.body === "string" ? entry.body : JSON.stringify(entry.body),
       );
     }
+    const npm = join(fixtures, "fixture", "npm");
+    writeFileSync(join(npm, "package.json"), JSON.stringify({ devDependencies: { "w3c-hr-time": "1.0.2" } }));
+    writeFileSync(join(npm, "yarn.lock"), '# yarn lockfile v1\n\nw3c-hr-time@1.0.2:\n  version "1.0.2"\n');
     const pins = cases.map((entry, index) => ({
       repository: `fixture/${entry.name}`,
       manifestType: entry.name,
@@ -67,6 +70,7 @@ test("two network-denied scans reproduce the exact outputs for three sample repo
       ["docker", "npm", "pypi"],
     );
     assert.ok(rows.every((row) => /^[a-f0-9]{64}$/u.test(row.sbomSha256) && row.ebb.summary.total > 0));
+    assert.ok(rows[1].components.some(({ purl }: { purl: string }) => purl === "pkg:npm/w3c-hr-time@1.0.2"));
     const fixtureOutput = process.env.EBB_REPO_SCAN_FIXTURE_OUTPUT;
     if (fixtureOutput) writeFileSync(fixtureOutput, result);
   } finally {
