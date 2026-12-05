@@ -62,7 +62,7 @@ export function draftManagedRules(results: readonly CalendarResult[], now: Date)
           deadline,
           sources: [source],
           confidence: "likely",
-          confidenceNote: "The provider calendar supplies this date. Maintainer review is pending.",
+          confidenceNote: "The provider calendar supplies the date. Corroboration is pending.",
           ...(replacement && { replacement: `Plan an upgrade to ${calendar.product} ${replacement.version}.` }),
         });
       }

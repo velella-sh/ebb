@@ -5,7 +5,7 @@ layout: doc
 permalink: /source-heal/
 ---
 
-Ebb relies on authoritative evidence sources to justify every lifecycle rule. When upstream documentation moves, gets reorganized, or experiences transient outages, the automated source checker (`tools/check-sources.ts`) and the healing pipeline (`tools/source-heal/`) work together to detect issues, verify candidates, and prepare focused pull requests for human review.
+Ebb relies on authoritative evidence sources to justify every lifecycle rule. When upstream documentation moves, gets reorganized, or experiences transient outages, the automated source checker (`tools/check-sources.ts`) and the healing pipeline (`tools/source-heal/`) work together to detect issues, verify candidates, and prepare focused pull requests with their verification results.
 
 ## Problem Analysis
 
@@ -37,7 +37,7 @@ The healer processes dead sources according to strict automated rules:
 1. **Never change lifecycle claims**: A heal pull request NEVER alters dates, events, severity, or VERS ranges.
 2. **Verify lifecycle date presence**: A candidate URL or archive snapshot is only accepted if it explicitly contains the rule's documented lifecycle date or matches the structured JSON pointer.
 3. **Prefer live relocated URLs over archives**: If a valid redirect or repository relocation exists and passes verification, update `sources[].url`. If only an archive snapshot is available, keep the original `url` and set `archiveUrl` and `archivedAt`.
-4. **Human review required**: When no candidate satisfies the verification criteria, the issue remains open with full provenance records for maintainer review.
+4. **Unverified candidate**: When no candidate satisfies the verification criteria, the issue remains open with provenance until supporting evidence is available.
 
 ## Reviewing a Heal Pull Request
 

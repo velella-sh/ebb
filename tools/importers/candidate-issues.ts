@@ -109,7 +109,7 @@ Please review the source to confirm the event, affected version range, and effec
 ### Steps
 
 1. Verify the evidence source above to confirm the lifecycle claim, affected versions, and effective date.
-2. Add the rule to \`registry/${ecosystem}.json\` with your GitHub username in \`provenance.reviewer\` and today's date (\`YYYY-MM-DD\`) in \`provenance.reviewedAt\`. Ensure \`provenance.reviewer\` is not left as \`pending-review\`.
+2. Add the rule to \`registry/${ecosystem}.json\` with the verifying person or automation handle in \`provenance.reviewer\` and today's date (\`YYYY-MM-DD\`) in \`provenance.reviewedAt\`. Ensure \`provenance.reviewer\` is not left as \`pending-review\`.
 3. Add cases to \`cases/${ecosystem}.json\`: one version the rule must judge and one it must not, so the range is checked from both sides.
 4. Run \`npm run check\` and ensure all checks and schema validations pass.
 

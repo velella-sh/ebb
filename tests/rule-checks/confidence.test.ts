@@ -41,7 +41,7 @@ const cases = [
   ],
   ["Inferred date", { ...confirmed, sources: sources.map(({ url }) => ({ url })) }, "likely"],
   [
-    "Importer reviewed by an agent",
+    "Importer with verified source evidence",
     {
       ...confirmed,
       provenance: { ...provenance, method: "imported", reviewers: ["codex-agent"] },
@@ -81,9 +81,9 @@ test("the rule runner requires explicit confidence on additions, caps existing r
   assert.deepEqual(checkConfidence({ file, rule: confirmed, before: confirmed }).issues, []);
   assert.match(checkConfidence({ file, rule: confirmed, before: undefined }).issues[0]?.message ?? "", /Explicit/);
 
-  const unconfirmed = { ...confirmed, provenance: { ...provenance, reviewers: ["pending-review"] } };
+  const unconfirmed = { ...confirmed, sources: primaryOnly, provenance: { ...provenance, reviewers: ["codex-agent"] } };
   const raised = checkConfidence({ file, rule: { ...unconfirmed, confidence: "confirmed" }, before: confirmed });
-  assert.match(raised.issues[0]?.message ?? "", /exceeds likely: no reviewer/);
+  assert.match(raised.issues[0]?.message ?? "", /exceeds likely: no second official document/);
 
   for (const confidence of ["likely", "tentative"]) {
     assert.match(
@@ -94,7 +94,7 @@ test("the rule runner requires explicit confidence on additions, caps existing r
   assert.deepEqual(
     checkConfidence({
       file,
-      rule: { ...unconfirmed, confidence: "likely", confidenceNote: "Per-rule review is pending." },
+      rule: { ...unconfirmed, confidence: "likely", confidenceNote: "Only one official document is cited." },
       before: confirmed,
     }).issues,
     [],

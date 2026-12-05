@@ -53,7 +53,7 @@ Confirm only after reviewing the two versions. Reuse an affected version already
 
 Review `git diff` and run `npm run lint:rules` and `npm run check`. For an actual new rule, use the file list the tool printed to stage and commit only the rule, cases and generated module. Push the branch and run `gh pr create`. In the PR body, link the source and describe how it supports the range, event and date.
 
-If evidence review is pending, use `gh pr create --draft` and record the check results in the description. Record the evidence review and the completed checks before merging the rule.
+If evidence verification is pending, use `gh pr create --draft`. Record the passing checks and evidence in the pull request before merging the rule.
 
 The evidence comment reports schema and lint results, matching cases, source reachability, whether the claimed date appeared in the source, and any archive request. A matching date is a pointer for review. The maintainer still verifies what the vendor actually says.
 
@@ -65,6 +65,6 @@ On 28 November 2026, a fresh clone reached an [open draft pull request](https://
 
 The run read the [official npm registry metadata for ESLint](https://registry.npmjs.org/eslint) after cloning. It enumerated 51 published stable ESLint 9 versions flagged as deprecated, used released versions `9.39.5` and `10.16.0` as the match and non-match, and left the deadline absent.
 
-The measured steps included `npm ci`, `npm run new-rule`, review of the generated rule and cases, `git diff --check`, `npm run lint:rules`, `npm run check`, `npm run api:check`, `npm run size`, commit, push, and `gh pr create --draft`. Schema, lint, cases, API and size checks passed. The full suite reported four failures. Its reviewer guard rejected the pending-review marker, and three CLI golden tests expected the previous newest review date, 27 November. The draft records the actual 28 November observation. Merge readiness requires a recorded evidence review and green checks.
+The measured steps included `npm ci`, `npm run new-rule`, review of the generated rule and cases, `git diff --check`, `npm run lint:rules`, `npm run check`, `npm run api:check`, `npm run size`, commit, push, and `gh pr create --draft`. Schema, lint, cases, API and size checks passed. The full suite reported four failures. Its reviewer guard rejected the pending-review marker, and three CLI golden tests expected the previous newest review date, 27 November. The draft records the actual 28 November observation. Merge readiness requires an independent maintainer review and green checks.
 
 The hosted evidence check confirmed schema, lint and all 206 behavior cases. The hosted runner reported the npm URL unreachable during its check. [Evidence check on the draft](https://github.com/velella-sh/ebb/pull/1094#issuecomment-7236905178)

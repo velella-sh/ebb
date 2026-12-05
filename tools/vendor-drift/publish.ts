@@ -99,11 +99,13 @@ export async function publish(
     const errors = [...item.errors];
     const dayChanges = drift.filter((change) => change.dayPrecision);
     if (replayTimestamp(source) && drift.length) {
-      errors.push("Recorded dates differ from the cited archive. Maintainer review is required.");
+      errors.push(
+        "Recorded dates differ from the cited archive. Resolve the discrepancy against the source before applying the change.",
+      );
     }
     if (dayChanges.length !== drift.length)
       errors.push(
-        "Vendor date changed at month/year precision. Maintainer review is required before choosing a rule date.",
+        "Vendor date changed at month/year precision. A day-precision source is needed before choosing a rule date.",
       );
     let status: string = item.result;
     let retry = false;

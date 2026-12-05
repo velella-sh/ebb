@@ -23,7 +23,7 @@ Ebb uses structured labels to categorize and route work efficiently for human ma
 ## Lanes
 
 - `lane:free-agent`: Self-contained task suitable for any contributor or autonomous agent without specialized domain context.
-- `lane:strong-agent`: Requires advanced reasoning, architectural consistency, or maintainer review.
+- `lane:strong-agent`: Requires advanced reasoning, architectural consistency, or detailed evidence verification.
 - `lane:maintainer`: Actions restricted to core maintainers (e.g. credential provisioning, upstream publishing).
 
 ## Sizes

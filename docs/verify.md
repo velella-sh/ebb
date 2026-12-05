@@ -99,7 +99,7 @@ The machine-readable reports give a per-registry breakdown for the [baseline](ht
 
 Every rule records an explicit maintainer audit trail under `provenance`:
 
-- `reviewer`: The GitHub handle of the maintainer who verified the evidence against upstream documentation.
+- `reviewer`: The GitHub or automation handle that verified the evidence against upstream documentation.
 - `reviewedAt`: The date the rule was verified.
 - `observedAt`: The date the upstream event was published or observed.
 

@@ -34,13 +34,13 @@ For npm, the published package metadata must identify the GitHub repository and 
 
 1. **Discovery.** The importer reads the declaration at the commit for the latest published package release. It checks the standalone file and the applicable manifest when both exist.
 2. **Validation.** Ebb checks the component identity, dates, and version ranges. Conflicting forms or invalid declarations do not produce new rules. A declaration with only a CLE link is recorded in the draft notes.
-3. **Review.** Dated milestones can produce draft rules with the declaration file as evidence. If a candidate rule overlaps reviewed vendor evidence, the importer holds it for a maintainer to review. A maintainer decides which changes to merge.
+3. **Review.** Dated milestones can produce draft rules with the declaration file as evidence. If a candidate rule overlaps reviewed vendor evidence, the importer reports the conflict. Source evidence determines which changes to merge.
 4. **Release.** Approved rules become available in a later [signed data release](https://velella.sh/ebb/data/). A submission alone does not set a publication date. When enabled, the weekly crawler opens a draft pull request for changes that need review.
 
 ## Reviewed projects
 
 The directory shows reviewed entries from the source revision of the signed data release used to build this site. Each row links to the exact declaration commit and the project's badge.
 
-## Maintainer candidate review
+## Verifying candidates
 
-The [candidate inventory](https://github.com/velella-sh/ebb/blob/main/tools/declared/candidates.json) records where projects publish their lifecycle policies. A policy alone does not establish a declaration. Record actual outreach in the [request ledger](https://github.com/velella-sh/ebb/blob/main/metrics/declare-outreach.json) with the project repository, request URL, date and state. The weekly tracker reads the recorded requests. A merged upstream pull request triggers an Ebb review before a maintainer adds the project and its repository ID to the crawler.
+The [candidate inventory](https://github.com/velella-sh/ebb/blob/main/tools/declared/candidates.json) records where projects publish their lifecycle policies. A policy alone does not establish a declaration. Record actual outreach in the [request ledger](https://github.com/velella-sh/ebb/blob/main/metrics/declare-outreach.json) with the project repository, request URL, date and state. The weekly tracker reads the recorded requests. After the upstream change merges, verify the published declaration before adding the project and its repository ID to the crawler.

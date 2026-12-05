@@ -15,8 +15,8 @@ A [locator](https://github.com/velella-sh/ebb/blob/main/tools/vendor-drift/locat
 - An HTML table locator reads the date column for an exact release label under the expected headers.
 - A text locator scans for a unique phrase anchored to the release. Ambiguous phrases and dates are reported for review.
 
-Each run computes the visible content fingerprint and compares it with the previous run. The first run of the month extracts dates again even on unchanged pages. Comparisons use the precision of the vendor's statement. A disagreement at month or year precision goes to a maintainer for review.
+Each run computes the visible content fingerprint and compares it with the previous run. The first run of the month extracts dates again even on unchanged pages. Comparisons use the precision of the vendor's statement. A disagreement at month or year precision needs day-precision source evidence before the deadline can change.
 
-A draft pull request lists the rule IDs, recorded and observed dates, the words or value extracted from the source, and a fresh verified archive. Dates and calendar sequence changes are proposed in a separate branch. The maintainer verifies the changes and records review metadata before merging. The job summary also records sources that need review, including sources with missing headers or ambiguous dates.
+A draft pull request lists the rule IDs, recorded and observed dates, the words or value extracted from the source, and a fresh verified archive. Dates and calendar sequence changes are proposed in a separate branch. Record the source verification and passing checks before merging. The job summary also records sources that need review, including sources with missing headers or ambiguous dates.
 
 See the [vendor drift workflow runs](https://github.com/velella-sh/ebb/actions/workflows/vendor-drift.yml?query=event%3Aschedule+branch%3Amain) for the public job summaries and links to any draft changes.

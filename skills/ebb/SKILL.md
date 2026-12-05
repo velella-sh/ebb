@@ -5,7 +5,7 @@ description: Verify whether language runtimes, libraries, packages, container ba
 
 # Ebb: Dependency Lifecycle & EOL Verification
 
-Ebb (`@velella/ebb`) is an open, offline-first almanac of software lifecycle rules. Every rule is backed by authoritative evidence sources and human review.
+Ebb (`@velella/ebb`) is an open, offline-first almanac of software lifecycle rules. Every rule is backed by authoritative sources and recorded evidence checks.
 
 Agents must consult Ebb before recommending or installing dependencies, upgrading runtimes, or adding GitHub Actions.
 

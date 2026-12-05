@@ -7,7 +7,7 @@ permalink: /sources/
 
 # Evidence Sources and Provenance
 
-Every decision and date recorded in Ebb traces directly back to authoritative vendor documentation, release notes, or security announcements. `sourcesOf(ruleId, options?)` inspects the evidence behind any registered lifecycle rule, including Wayback Machine archives, source health status, and maintainer review dates.
+Every decision and date recorded in Ebb traces directly back to authoritative vendor documentation, release notes, or security announcements. `sourcesOf(ruleId, options?)` inspects the evidence behind any registered lifecycle rule, including Wayback Machine archives, source health status, and evidence verification dates.
 
 ```ts
 import { sourcesOf } from "@velella/ebb";

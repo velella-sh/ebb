@@ -101,7 +101,7 @@ export async function triageProduct(body: string, read: ReadEvidence = readEvide
     source ? `Use this authoritative URL as the source input: <${source.href.replaceAll(">", "%3E")}>.` : "",
     date ? `Confirm the date (${date}) applies to the target release before entering it.` : "",
     "",
-    "Use `npm run new-rule` in a clone and enter the VERS range, event and date from the vendor evidence. A maintainer still reviews the claim.",
+    "Use `npm run new-rule` in a clone and enter the VERS range, event and date from the vendor evidence. Verify the claim against the cited source before adding the rule.",
   ];
   return { comment: lines.join("\n"), dated: date !== undefined };
 }

@@ -113,7 +113,7 @@ test("the pull-request body states the draft status, the counts, and the review 
   assert.ok(
     body.startsWith("Drafts from the `node-schedule` importer for `registry/nodejs.json`, observed 2026-10-15."),
   );
-  assert.match(body, /These are \*\*drafts\*\*\. .* Nothing is merged until a maintainer has checked it\./);
+  assert.match(body, /These are \*\*drafts\*\*\. .* Verify the evidence before promoting rules to the registry\./);
   assert.match(body, /^## Summary\n\n1 added, 3 changed, 1 removed, 0 unchanged\.$/m);
   assert.match(body, /^## Evidence$/m);
   assert.match(body, /^## Skipped or undecided$/m);

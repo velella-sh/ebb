@@ -65,13 +65,13 @@ const checkTool = /^[^@\s]+@(?:v?[0-9]+(?:[.][0-9]+)*(?:[-+][A-Za-z0-9.-]+)*|[0-
 export interface Provenance {
   /** Date the evidence was last seen at its source (YYYY-MM-DD). */
   observedAt: string;
-  /** Date a maintainer last reviewed the rule against its sources (YYYY-MM-DD). */
+  /** Date the rule was last checked against its sources (YYYY-MM-DD). */
   reviewedAt: string;
-  /** Name of the reviewer, when recorded. */
+  /** Identity of the person or automation that verified the evidence. */
   reviewer: string;
   /** How the rule was created or maintained. */
   method: ProvenanceMethod;
-  /** List of all reviewers who approved the rule. */
+  /** Identities that verified the evidence. */
   reviewers?: string[];
   /** Importer that drafted the rule, when one did. */
   importer?: string;
