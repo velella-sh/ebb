@@ -1,6 +1,7 @@
-import { CONFIDENCE_LEVELS, isOfficialSource, type RuleConfidence } from "../../src/confidence.js";
+import { CONFIDENCE_LEVELS, type RuleConfidence } from "../../src/confidence.js";
 import { isIsoDate, type RegistryV2Rule } from "../../src/registry.js";
 import type { RuleLintIssue } from "../../src/rule-lint.js";
+import { officialDocument } from "../source-independence.js";
 import type { RuleChange, RuleCheck } from "./index.js";
 
 type ConfidenceEvidence = {
@@ -22,14 +23,6 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 
 function hasText(value: unknown): value is string {
   return typeof value === "string" && value.trim().length > 0;
-}
-
-/** Official-document identity for comparing cited evidence. Same-page variants count once. */
-export function officialDocument(url: unknown): string | undefined {
-  if (typeof url !== "string" || !isOfficialSource(url)) return undefined;
-  const parsed = new URL(url);
-  if (parsed.protocol !== "https:" || parsed.username || parsed.password) return undefined;
-  return parsed.origin + parsed.pathname.replace(/\/+$/, "");
 }
 
 function humanReview(provenance: Record<string, unknown>): boolean {

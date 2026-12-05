@@ -23,8 +23,7 @@ const FLAG_DOCUMENTATION = new Set([
   "https://packaging.python.org/en/latest/specifications/project-status-markers",
 ]);
 
-function sourceUrl(source: unknown): URL | undefined {
-  const value = typeof source === "object" && source !== null && "url" in source ? source.url : undefined;
+function citationUrl(value: unknown): URL | undefined {
   if (typeof value !== "string") return undefined;
   try {
     const url = new URL(value);
@@ -64,16 +63,29 @@ function documentKey(url: URL): string {
   return `${url.origin}${path}`;
 }
 
+function officialDocumentKey(url: URL): string | undefined {
+  if (!isOfficialSource(url.href)) return undefined;
+  const document = documentKey(url);
+  return FLAG_DOCUMENTATION.has(document) ? undefined : document;
+}
+
+/** Identity of an official document that can independently support a rule. */
+export function officialDocument(value: unknown): string | undefined {
+  const url = citationUrl(value);
+  return url ? officialDocumentKey(url) : undefined;
+}
+
 export function evidenceCoverage(sources: unknown): { independent: number; citesAggregator: boolean } {
   const documents = new Set<string>();
   let citesAggregator = false;
   if (Array.isArray(sources)) {
     for (const source of sources) {
-      const url = sourceUrl(source);
+      const value = typeof source === "object" && source !== null && "url" in source ? source.url : undefined;
+      const url = citationUrl(value);
       if (!url) continue;
       if (isAggregator(url)) citesAggregator = true;
-      const document = documentKey(url);
-      if (isOfficialSource(url.href) && !FLAG_DOCUMENTATION.has(document)) documents.add(document);
+      const document = officialDocumentKey(url);
+      if (document !== undefined) documents.add(document);
     }
   }
   return { independent: documents.size, citesAggregator };

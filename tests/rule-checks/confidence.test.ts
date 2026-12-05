@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 
-import checkConfidence, { allowedConfidence, officialDocument } from "../../tools/rule-checks/confidence.js";
+import { officialDocument } from "../../tools/source-independence.js";
+import checkConfidence, { allowedConfidence } from "../../tools/rule-checks/confidence.js";
 import { runRuleChecks } from "../../tools/rule-checks/index.js";
 
 const sources = [
@@ -98,6 +99,18 @@ test("the rule runner requires explicit confidence on additions, caps existing r
     }).issues,
     [],
   );
+});
+
+test("shared registry views cannot raise confidence as independent evidence", () => {
+  const mirrored = {
+    ...confirmed,
+    sources: [
+      { url: "https://www.npmjs.com/package/request", pointer: "/latest/end" },
+      { url: "https://registry.npmjs.org/request/latest" },
+    ],
+    singleSource: { reason: "second-source-unavailable", note: "The second URL shows the same registry notice." },
+  };
+  assert.equal(allowedConfidence(mirrored).level, "likely");
 });
 
 test("the changed-rule runner loads the confidence check for a newly added rule", async () => {
