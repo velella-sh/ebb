@@ -292,8 +292,11 @@ A replacement must be named by the author and resolve to its own non-deprecated 
 The maintainer confirms each draft's archive and review evidence before applying it.
 
 The [coverage snapshot](https://github.com/velella-sh/ebb/blob/main/metrics/coverage/go-module-deprecated.json)
-separates the ranking size from the number of modules whose metadata was examined. This keeps incomplete
-metadata reads out of the verified coverage denominator.
+records the outcome for all 3,000 ranked modules in the December 5, 2026 capture. The Go proxy supplied
+matching metadata for 2,969 modules. The report lists 24 declared module-path mismatches and seven names
+without the namespace required by the [Go Package URL definition](https://github.com/package-url/purl-spec/blob/main/types/golang-definition.json).
+It records 46 deprecations, 22 with named replacements, and 151 modules with retractions. The bundled
+registry covers three deprecations. Every reported retraction still needs a reviewed rule.
 
 The [ranked Go workflow](https://github.com/velella-sh/ebb/actions/workflows/go-selection.yml)
 requires `EBB_GO_RANKED=true` on the default branch. The monthly run captures a refreshed ranking and the
