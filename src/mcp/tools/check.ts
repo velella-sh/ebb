@@ -1,5 +1,6 @@
+import { EbbError } from "../../errors.js";
 import { asOf, check } from "../../index.js";
-import { formatCheckResult } from "../format.js";
+import { formatCheckResult, toolError } from "../format.js";
 import { canonicalRuleUrl } from "../../site-routes.js";
 import type { McpTool, McpToolResult } from "../types.js";
 import { isIsoDate } from "../../registry.js";
@@ -96,15 +97,7 @@ export const checkTool: McpTool = {
   handler: (args: Record<string, unknown>): McpToolResult => {
     const purlArg = typeof args.purl === "string" ? args.purl : "";
     if (!purlArg.trim()) {
-      return {
-        content: [
-          {
-            type: "text",
-            text: "Error: 'purl' parameter is required and must not be empty.",
-          },
-        ],
-        isError: true,
-      };
+      return toolError(new EbbError("invalid-purl", "'purl' parameter is required and must not be empty."));
     }
 
     const explicitVersion = typeof args.version === "string" ? args.version : undefined;
@@ -112,29 +105,18 @@ export const checkTool: McpTool = {
       typeof args.as_of === "string" ? args.as_of.trim() : typeof args.asOf === "string" ? args.asOf.trim() : undefined;
 
     if (asOfArg !== undefined && !isIsoDate(asOfArg)) {
-      return {
-        content: [
-          {
-            type: "text",
-            text: `Error: 'as_of' must be a valid date (YYYY-MM-DD), got "${asOfArg}".`,
-          },
-        ],
-        isError: true,
-      };
+      return toolError(new EbbError("invalid-date", `'as_of' must be a valid date (YYYY-MM-DD), got "${asOfArg}".`));
     }
 
     const { purl, version } = extractPurlAndVersion(purlArg, explicitVersion);
 
     if (!version) {
-      return {
-        content: [
-          {
-            type: "text",
-            text: `Error: A version is required to check "${purl}". Provide it in the PURL (e.g. "${purl}@<version>") or pass the "version" argument.`,
-          },
-        ],
-        isError: true,
-      };
+      return toolError(
+        new EbbError(
+          "invalid-version",
+          `A version is required to check "${purl}". Provide it in the PURL (e.g. "${purl}@<version>") or pass the "version" argument.`,
+        ),
+      );
     }
 
     try {
@@ -201,16 +183,7 @@ export const checkTool: McpTool = {
         isError: false,
       };
     } catch (err) {
-      const message = err instanceof Error ? err.message : String(err);
-      return {
-        content: [
-          {
-            type: "text",
-            text: `Error checking package: ${message}`,
-          },
-        ],
-        isError: true,
-      };
+      return toolError(err);
     }
   },
 };

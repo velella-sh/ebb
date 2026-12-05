@@ -100,6 +100,7 @@ const res = check("pkg:npm/request", "2.88.2");
 
 Run directly without installing via `npx`:
 
+<!-- example: exit 1 -->
 :::terminal
 $ npx @velella/ebb check pkg\:npm/request@2.88.2
 ✖ pkg\:npm/request@2.88.2: deprecated
@@ -114,13 +115,13 @@ $ npx @velella/ebb check pkg\:npm/request@2.88.2
 
 ```bash
 # Check with custom output formatting (markdown, json, or text)
-npx @velella/ebb check node 18.20.4 --format markdown
+npx @velella/ebb check node 18.20.4 --format markdown # exit 1
 
 # Batch check a CycloneDX SBOM file
-npx @velella/ebb check-all bom.json --fail-on deprecated
+npx @velella/ebb check-all bom.json --fail-on deprecated # exit 1
 
 # Pipe a list of Package URLs from stdin
-cat purls.txt | npx @velella/ebb check-all
+cat purls.txt | npx @velella/ebb check-all # exit 1
 
 # Discover suggested replacements
 npx @velella/ebb replacement pkg:npm/node-sass 9.0.0
@@ -179,6 +180,7 @@ $ curl -sSL https://velella.sh/ebb/api/v1/upcoming.json | jq .
 
 ### Programmatic TypeScript Client
 
+<!-- example: network fetches records from the public static API -->
 ```ts
 import { fetchComponent } from "@velella/ebb/api";
 
@@ -190,7 +192,7 @@ console.log(doc?.rules[0]?.replacement); // "String.prototype.padStart()"
 
 ## 5. GitHub Action Quickstart
 
-Gate CI builds against unsupported and deprecated dependencies using the official GitHub Action:
+The Ebb Action checks a CycloneDX SBOM against bundled lifecycle rules. A tagged Action downloads its matching npm release and needs Node.js 22 or later. If your repository does not already produce an SBOM, generate one with Syft before the check.
 
 ```yaml
 # .github/workflows/lifecycle.yml
@@ -201,12 +203,21 @@ jobs:
   audit:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Audit SBOM Lifecycle
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Generate the SBOM
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
+        with:
+          format: cyclonedx-json
+          output-file: bom.json
+          upload-artifact: false
+          upload-release-assets: false
+      - name: Audit the SBOM
         uses: velella-sh/ebb@v0
         with:
-          input: 'bom.json'
-          fail-on: 'deprecated'
+          file: bom.json
+          fail-on: deprecated
 ```
 
 ---

@@ -19,7 +19,11 @@
           "purl": { "$ref": "#/$defs/purl" },
           "canonical": { "$ref": "#/$defs/purl" },
           "cpe": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^cpe:(?:/|2\\.3:)" } },
-          "endoflife": { "type": "string", "pattern": "^[a-z0-9][a-z0-9.-]*$" },
+          "endoflife": {
+            "description": "Product ID from the weekly endoflife.date identifier refresh when a published PURL uniquely matches the rule or reviewed canonical PURL by type, namespace and name under the PURL type's case rules, ignoring version, qualifiers and subpath, with no inference from a product name, CPE or vendor namespace and no lifecycle fields imported.",
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9.-]*$"
+          },
           "source": { "$ref": "#/$defs/source" },
           "endoflifeSource": { "$ref": "#/$defs/source" },
           "checkedAt": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }

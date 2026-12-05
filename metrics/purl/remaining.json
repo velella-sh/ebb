@@ -1,0 +1,2168 @@
+[
+  {
+    "purl": "pkg:generic/alpine",
+    "rules": 5,
+    "reasonClass": "operating-system-distribution",
+    "reason": "The scope is a base distribution or build-file feature. Published Docker/OCI images and distribution packages have separate identities.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/amazon-eks",
+    "rules": 11,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/amzn",
+    "rules": 3,
+    "reasonClass": "operating-system-distribution",
+    "reason": "The scope is a base distribution or build-file feature. Published Docker/OCI images and distribution packages have separate identities.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/android/targetSdk",
+    "rules": 1,
+    "reasonClass": "feature-or-setting",
+    "reason": "This row names a feature, API or configurable platform requirement within a project. The project repository does not identify the individual feature.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/aws-aurora/mysql",
+    "rules": 2,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/aws-aurora/postgresql",
+    "rules": 4,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/aws-elasticache/redis",
+    "rules": 3,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/aws-lambda-runtime/dotnet10",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/aws-lambda-runtime/dotnet5.0",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/aws-lambda-runtime/dotnet6",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/aws-lambda-runtime/dotnet7",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/aws-lambda-runtime/dotnet8",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/aws-lambda-runtime/dotnet9",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/aws-lambda-runtime/dotnetcore1.0",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/aws-lambda-runtime/dotnetcore2.0",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/aws-lambda-runtime/dotnetcore2.1",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/aws-lambda-runtime/dotnetcore3.1",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/aws-lambda-runtime/go1.x",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/aws-lambda-runtime/java11",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/aws-lambda-runtime/java11.al2023",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/aws-lambda-runtime/java17",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/aws-lambda-runtime/java17.al2023",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/aws-lambda-runtime/java21",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/aws-lambda-runtime/java25",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/aws-lambda-runtime/java8",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/aws-lambda-runtime/java8.al2",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/aws-lambda-runtime/java8.al2023",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/aws-lambda-runtime/nodejs",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/aws-lambda-runtime/nodejs10.x",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/aws-lambda-runtime/nodejs12.x",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/aws-lambda-runtime/nodejs14.x",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/aws-lambda-runtime/nodejs16.x",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/aws-lambda-runtime/nodejs18.x",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/aws-lambda-runtime/nodejs20.x",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/aws-lambda-runtime/nodejs22.x",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/aws-lambda-runtime/nodejs24.x",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/aws-lambda-runtime/nodejs4.3",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/aws-lambda-runtime/nodejs4.3-edge",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/aws-lambda-runtime/nodejs6.10",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/aws-lambda-runtime/nodejs8.10",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/aws-lambda-runtime/provided",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/aws-lambda-runtime/provided.al2",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/aws-lambda-runtime/provided.al2023",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/aws-lambda-runtime/python2.7",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/aws-lambda-runtime/python3.10",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/aws-lambda-runtime/python3.11",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/aws-lambda-runtime/python3.12",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/aws-lambda-runtime/python3.13",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/aws-lambda-runtime/python3.14",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/aws-lambda-runtime/python3.6",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/aws-lambda-runtime/python3.7",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/aws-lambda-runtime/python3.8",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/aws-lambda-runtime/python3.9",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/aws-lambda-runtime/ruby2.5",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/aws-lambda-runtime/ruby2.7",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/aws-lambda-runtime/ruby3.2",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/aws-lambda-runtime/ruby3.3",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/aws-lambda-runtime/ruby3.4",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/aws-lambda-runtime/ruby4.0",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/aws-rds/mysql",
+    "rules": 2,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/aws-rds/postgres",
+    "rules": 8,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/azure-aks",
+    "rules": 7,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/azure-app-service/dotnet",
+    "rules": 4,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/azure-app-service/dotnet-isolated",
+    "rules": 2,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/azure-app-service/java",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/azure-app-service/node",
+    "rules": 4,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/azure-app-service/php",
+    "rules": 3,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/azure-app-service/python",
+    "rules": 2,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/azure-database-mysql",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/azure-database-postgresql",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/azure-functions",
+    "rules": 2,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/azure-kubernetes-service",
+    "rules": 6,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/azure-pipelines/macos-image",
+    "rules": 2,
+    "reasonClass": "managed-service",
+    "reason": "This is a hosted runner image selector. The matching Docker or OCI image artifact and namespace have not been established.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/azure-pipelines/ubuntu-image",
+    "rules": 2,
+    "reasonClass": "managed-service",
+    "reason": "This is a hosted runner image selector. The matching Docker or OCI image artifact and namespace have not been established.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/azure-pipelines/windows-image",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "This is a hosted runner image selector. The matching Docker or OCI image artifact and namespace have not been established.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/centos",
+    "rules": 1,
+    "reasonClass": "operating-system-distribution",
+    "reason": "The scope is a base distribution or build-file feature. Published Docker/OCI images and distribution packages have separate identities.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/cmake",
+    "rules": 2,
+    "reasonClass": "rejected-repository-candidate",
+    "reason": "Kitware hosts development on GitLab and identifies its GitHub repository as a mirror.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json",
+      "https://gitlab.kitware.com/cmake/cmake",
+      "https://github.com/Kitware/CMake/tree/v3.9.0"
+    ]
+  },
+  {
+    "purl": "pkg:generic/cmake-generator/visual-studio-12-2013",
+    "rules": 1,
+    "reasonClass": "feature-or-setting",
+    "reason": "This row names a feature, API or configurable platform requirement within a project. The project repository does not identify the individual feature.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/cmake-module/cmake-find-frameworks",
+    "rules": 1,
+    "reasonClass": "feature-or-setting",
+    "reason": "This row names a feature, API or configurable platform requirement within a project. The project repository does not identify the individual feature.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/cmake-module/find-gdal",
+    "rules": 1,
+    "reasonClass": "feature-or-setting",
+    "reason": "This row names a feature, API or configurable platform requirement within a project. The project repository does not identify the individual feature.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/dart",
+    "rules": 14,
+    "reasonClass": "rejected-repository-candidate",
+    "reason": "The GitHub repository tracks issues and mirrors SDK code. The contribution guide routes all source changes to the Gerrit repository at dart.googlesource.com.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json",
+      "https://github.com/dart-lang/sdk/blob/main/CONTRIBUTING.md",
+      "https://github.com/dart-lang/sdk/tree/3.12.0"
+    ]
+  },
+  {
+    "purl": "pkg:generic/debian",
+    "rules": 5,
+    "reasonClass": "operating-system-distribution",
+    "reason": "The scope is a base distribution or build-file feature. Published Docker/OCI images and distribution packages have separate identities.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/dockerfile",
+    "rules": 2,
+    "reasonClass": "feature-or-setting",
+    "reason": "The scope is a base distribution or build-file feature. Published Docker/OCI images and distribution packages have separate identities.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/dotnet",
+    "rules": 16,
+    "reasonClass": "rejected-repository-candidate",
+    "reason": "The unified runtime repository covers .NET 5 and later. The rules also cover .NET Core 1.0 through 3.1, whose runtime and framework were released from other repositories.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json",
+      "https://github.com/dotnet/runtime",
+      "https://github.com/dotnet/runtime/tree/v8.0.0"
+    ]
+  },
+  {
+    "purl": "pkg:generic/github-actions/add-path",
+    "rules": 1,
+    "reasonClass": "feature-or-setting",
+    "reason": "This row names a feature, API or configurable platform requirement within a project. The project repository does not identify the individual feature.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/github-actions/save-state",
+    "rules": 1,
+    "reasonClass": "feature-or-setting",
+    "reason": "This row names a feature, API or configurable platform requirement within a project. The project repository does not identify the individual feature.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/github-actions/set-env",
+    "rules": 1,
+    "reasonClass": "feature-or-setting",
+    "reason": "This row names a feature, API or configurable platform requirement within a project. The project repository does not identify the individual feature.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/github-actions/set-output",
+    "rules": 1,
+    "reasonClass": "feature-or-setting",
+    "reason": "This row names a feature, API or configurable platform requirement within a project. The project repository does not identify the individual feature.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/golang",
+    "rules": 8,
+    "reasonClass": "rejected-repository-candidate",
+    "reason": "The Go project names go.googlesource.com/go as canonical and describes the GitHub repository as a mirror.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json",
+      "https://github.com/golang/go#the-go-programming-language",
+      "https://github.com/golang/go/tree/go1.25.0"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-appengine-runtime/go111",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-appengine-runtime/go112",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-appengine-runtime/go113",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-appengine-runtime/go114",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-appengine-runtime/go115",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-appengine-runtime/go116",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-appengine-runtime/go118",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-appengine-runtime/go119",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-appengine-runtime/go120",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-appengine-runtime/go121",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-appengine-runtime/go122",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-appengine-runtime/go123",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-appengine-runtime/java11",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-appengine-runtime/java8",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-appengine-runtime/nodejs10",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-appengine-runtime/nodejs12",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-appengine-runtime/nodejs14",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-appengine-runtime/nodejs16",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-appengine-runtime/nodejs18",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-appengine-runtime/nodejs20",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-appengine-runtime/nodejs8",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-appengine-runtime/php55",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-appengine-runtime/php72",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-appengine-runtime/php73",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-appengine-runtime/php74",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-appengine-runtime/php81",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-appengine-runtime/python27",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-appengine-runtime/python310",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-appengine-runtime/python37",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-appengine-runtime/python38",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-appengine-runtime/python39",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-appengine-runtime/ruby25",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-appengine-runtime/ruby26",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-appengine-runtime/ruby27",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-appengine-runtime/ruby30",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-appengine-runtime/ruby32",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-cloud-functions-runtime/dotnet3",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-cloud-functions-runtime/dotnet6",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-cloud-functions-runtime/go111",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-cloud-functions-runtime/go113",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-cloud-functions-runtime/go116",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-cloud-functions-runtime/go118",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-cloud-functions-runtime/go119",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-cloud-functions-runtime/go120",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-cloud-functions-runtime/go121",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-cloud-functions-runtime/go122",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-cloud-functions-runtime/go123",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-cloud-functions-runtime/go124",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-cloud-functions-runtime/go125",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-cloud-functions-runtime/java11",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-cloud-functions-runtime/nodejs10",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-cloud-functions-runtime/nodejs12",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-cloud-functions-runtime/nodejs14",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-cloud-functions-runtime/nodejs16",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-cloud-functions-runtime/nodejs18",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-cloud-functions-runtime/nodejs20",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-cloud-functions-runtime/nodejs6",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-cloud-functions-runtime/nodejs8",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-cloud-functions-runtime/php74",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-cloud-functions-runtime/php81",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-cloud-functions-runtime/python310",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-cloud-functions-runtime/python37",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-cloud-functions-runtime/python38",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-cloud-functions-runtime/python39",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-cloud-functions-runtime/ruby26",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-cloud-functions-runtime/ruby27",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-cloud-functions-runtime/ruby30",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-cloud-functions-runtime/ruby32",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-cloud-sql-mysql",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-cloud-sql-postgresql",
+    "rules": 2,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-gke",
+    "rules": 5,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-kubernetes-engine",
+    "rules": 5,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/helm-repository/incubator",
+    "rules": 1,
+    "reasonClass": "feature-or-setting",
+    "reason": "This row identifies a repository of charts. No individual chart identity or source mapping is represented by this rule.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/helm-repository/stable",
+    "rules": 1,
+    "reasonClass": "feature-or-setting",
+    "reason": "This row identifies a repository of charts. No individual chart identity or source mapping is represented by this rule.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/ios",
+    "rules": 1,
+    "reasonClass": "operating-system-distribution",
+    "reason": "The inventory identifies an upstream product scope; a matching package or repository identity has not been established.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/java",
+    "rules": 7,
+    "reasonClass": "rejected-repository-candidate",
+    "reason": "The rules cover JDK support from multiple vendors. The OpenJDK development repository has its own build and GA tag conventions and does not identify those supported distributions.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json",
+      "https://openjdk.org/projects/jdk/",
+      "https://github.com/openjdk/jdk/tree/jdk-26-ga"
+    ]
+  },
+  {
+    "purl": "pkg:generic/kubernetes/admissionregistration.k8s.io/MutatingWebhookConfiguration",
+    "rules": 1,
+    "reasonClass": "kubernetes-api-kind",
+    "reason": "This row names a feature, API or configurable platform requirement within a project. The project repository does not identify the individual feature.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/kubernetes/admissionregistration.k8s.io/ValidatingWebhookConfiguration",
+    "rules": 1,
+    "reasonClass": "kubernetes-api-kind",
+    "reason": "This row names a feature, API or configurable platform requirement within a project. The project repository does not identify the individual feature.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/kubernetes/apiextensions.k8s.io/CustomResourceDefinition",
+    "rules": 1,
+    "reasonClass": "kubernetes-api-kind",
+    "reason": "This row names a feature, API or configurable platform requirement within a project. The project repository does not identify the individual feature.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/kubernetes/apiregistration.k8s.io/APIService",
+    "rules": 1,
+    "reasonClass": "kubernetes-api-kind",
+    "reason": "This row names a feature, API or configurable platform requirement within a project. The project repository does not identify the individual feature.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/kubernetes/apps/DaemonSet",
+    "rules": 1,
+    "reasonClass": "kubernetes-api-kind",
+    "reason": "This row names a feature, API or configurable platform requirement within a project. The project repository does not identify the individual feature.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/kubernetes/apps/Deployment",
+    "rules": 2,
+    "reasonClass": "kubernetes-api-kind",
+    "reason": "This row names a feature, API or configurable platform requirement within a project. The project repository does not identify the individual feature.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/kubernetes/apps/ReplicaSet",
+    "rules": 2,
+    "reasonClass": "kubernetes-api-kind",
+    "reason": "This row names a feature, API or configurable platform requirement within a project. The project repository does not identify the individual feature.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/kubernetes/apps/StatefulSet",
+    "rules": 2,
+    "reasonClass": "kubernetes-api-kind",
+    "reason": "This row names a feature, API or configurable platform requirement within a project. The project repository does not identify the individual feature.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/kubernetes/authentication.k8s.io/TokenReview",
+    "rules": 1,
+    "reasonClass": "kubernetes-api-kind",
+    "reason": "This row names a feature, API or configurable platform requirement within a project. The project repository does not identify the individual feature.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/kubernetes/authorization.k8s.io/LocalSubjectAccessReview",
+    "rules": 1,
+    "reasonClass": "kubernetes-api-kind",
+    "reason": "This row names a feature, API or configurable platform requirement within a project. The project repository does not identify the individual feature.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/kubernetes/authorization.k8s.io/SelfSubjectAccessReview",
+    "rules": 1,
+    "reasonClass": "kubernetes-api-kind",
+    "reason": "This row names a feature, API or configurable platform requirement within a project. The project repository does not identify the individual feature.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/kubernetes/authorization.k8s.io/SelfSubjectRulesReview",
+    "rules": 1,
+    "reasonClass": "kubernetes-api-kind",
+    "reason": "This row names a feature, API or configurable platform requirement within a project. The project repository does not identify the individual feature.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/kubernetes/authorization.k8s.io/SubjectAccessReview",
+    "rules": 1,
+    "reasonClass": "kubernetes-api-kind",
+    "reason": "This row names a feature, API or configurable platform requirement within a project. The project repository does not identify the individual feature.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/kubernetes/autoscaling/HorizontalPodAutoscaler",
+    "rules": 2,
+    "reasonClass": "kubernetes-api-kind",
+    "reason": "This row names a feature, API or configurable platform requirement within a project. The project repository does not identify the individual feature.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/kubernetes/batch/CronJob",
+    "rules": 1,
+    "reasonClass": "kubernetes-api-kind",
+    "reason": "This row names a feature, API or configurable platform requirement within a project. The project repository does not identify the individual feature.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/kubernetes/certificates.k8s.io/CertificateSigningRequest",
+    "rules": 1,
+    "reasonClass": "kubernetes-api-kind",
+    "reason": "This row names a feature, API or configurable platform requirement within a project. The project repository does not identify the individual feature.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/kubernetes/coordination.k8s.io/Lease",
+    "rules": 1,
+    "reasonClass": "kubernetes-api-kind",
+    "reason": "This row names a feature, API or configurable platform requirement within a project. The project repository does not identify the individual feature.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/kubernetes/discovery.k8s.io/EndpointSlice",
+    "rules": 1,
+    "reasonClass": "kubernetes-api-kind",
+    "reason": "This row names a feature, API or configurable platform requirement within a project. The project repository does not identify the individual feature.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/kubernetes/events.k8s.io/Event",
+    "rules": 1,
+    "reasonClass": "kubernetes-api-kind",
+    "reason": "This row names a feature, API or configurable platform requirement within a project. The project repository does not identify the individual feature.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/kubernetes/extensions/DaemonSet",
+    "rules": 1,
+    "reasonClass": "kubernetes-api-kind",
+    "reason": "This row names a feature, API or configurable platform requirement within a project. The project repository does not identify the individual feature.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/kubernetes/extensions/Deployment",
+    "rules": 1,
+    "reasonClass": "kubernetes-api-kind",
+    "reason": "This row names a feature, API or configurable platform requirement within a project. The project repository does not identify the individual feature.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/kubernetes/extensions/Ingress",
+    "rules": 1,
+    "reasonClass": "kubernetes-api-kind",
+    "reason": "This row names a feature, API or configurable platform requirement within a project. The project repository does not identify the individual feature.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/kubernetes/extensions/NetworkPolicy",
+    "rules": 1,
+    "reasonClass": "kubernetes-api-kind",
+    "reason": "This row names a feature, API or configurable platform requirement within a project. The project repository does not identify the individual feature.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/kubernetes/extensions/PodSecurityPolicy",
+    "rules": 1,
+    "reasonClass": "kubernetes-api-kind",
+    "reason": "This row names a feature, API or configurable platform requirement within a project. The project repository does not identify the individual feature.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/kubernetes/extensions/ReplicaSet",
+    "rules": 1,
+    "reasonClass": "kubernetes-api-kind",
+    "reason": "This row names a feature, API or configurable platform requirement within a project. The project repository does not identify the individual feature.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/kubernetes/flowcontrol.apiserver.k8s.io/FlowSchema",
+    "rules": 3,
+    "reasonClass": "kubernetes-api-kind",
+    "reason": "This row names a feature, API or configurable platform requirement within a project. The project repository does not identify the individual feature.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/kubernetes/flowcontrol.apiserver.k8s.io/PriorityLevelConfiguration",
+    "rules": 3,
+    "reasonClass": "kubernetes-api-kind",
+    "reason": "This row names a feature, API or configurable platform requirement within a project. The project repository does not identify the individual feature.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/kubernetes/networking.k8s.io/Ingress",
+    "rules": 1,
+    "reasonClass": "kubernetes-api-kind",
+    "reason": "This row names a feature, API or configurable platform requirement within a project. The project repository does not identify the individual feature.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/kubernetes/networking.k8s.io/IngressClass",
+    "rules": 1,
+    "reasonClass": "kubernetes-api-kind",
+    "reason": "This row names a feature, API or configurable platform requirement within a project. The project repository does not identify the individual feature.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/kubernetes/node.k8s.io/RuntimeClass",
+    "rules": 1,
+    "reasonClass": "kubernetes-api-kind",
+    "reason": "This row names a feature, API or configurable platform requirement within a project. The project repository does not identify the individual feature.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/kubernetes/policy/PodDisruptionBudget",
+    "rules": 1,
+    "reasonClass": "kubernetes-api-kind",
+    "reason": "This row names a feature, API or configurable platform requirement within a project. The project repository does not identify the individual feature.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/kubernetes/policy/PodSecurityPolicy",
+    "rules": 1,
+    "reasonClass": "kubernetes-api-kind",
+    "reason": "This row names a feature, API or configurable platform requirement within a project. The project repository does not identify the individual feature.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/kubernetes/rbac.authorization.k8s.io/ClusterRole",
+    "rules": 1,
+    "reasonClass": "kubernetes-api-kind",
+    "reason": "This row names a feature, API or configurable platform requirement within a project. The project repository does not identify the individual feature.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/kubernetes/rbac.authorization.k8s.io/ClusterRoleBinding",
+    "rules": 1,
+    "reasonClass": "kubernetes-api-kind",
+    "reason": "This row names a feature, API or configurable platform requirement within a project. The project repository does not identify the individual feature.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/kubernetes/rbac.authorization.k8s.io/Role",
+    "rules": 1,
+    "reasonClass": "kubernetes-api-kind",
+    "reason": "This row names a feature, API or configurable platform requirement within a project. The project repository does not identify the individual feature.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/kubernetes/rbac.authorization.k8s.io/RoleBinding",
+    "rules": 1,
+    "reasonClass": "kubernetes-api-kind",
+    "reason": "This row names a feature, API or configurable platform requirement within a project. The project repository does not identify the individual feature.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/kubernetes/scheduling.k8s.io/PriorityClass",
+    "rules": 1,
+    "reasonClass": "kubernetes-api-kind",
+    "reason": "This row names a feature, API or configurable platform requirement within a project. The project repository does not identify the individual feature.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/kubernetes/storage.k8s.io/CSIDriver",
+    "rules": 1,
+    "reasonClass": "kubernetes-api-kind",
+    "reason": "This row names a feature, API or configurable platform requirement within a project. The project repository does not identify the individual feature.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/kubernetes/storage.k8s.io/CSINode",
+    "rules": 1,
+    "reasonClass": "kubernetes-api-kind",
+    "reason": "This row names a feature, API or configurable platform requirement within a project. The project repository does not identify the individual feature.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/kubernetes/storage.k8s.io/CSIStorageCapacity",
+    "rules": 1,
+    "reasonClass": "kubernetes-api-kind",
+    "reason": "This row names a feature, API or configurable platform requirement within a project. The project repository does not identify the individual feature.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/kubernetes/storage.k8s.io/StorageClass",
+    "rules": 1,
+    "reasonClass": "kubernetes-api-kind",
+    "reason": "This row names a feature, API or configurable platform requirement within a project. The project repository does not identify the individual feature.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/kubernetes/storage.k8s.io/VolumeAttachment",
+    "rules": 1,
+    "reasonClass": "kubernetes-api-kind",
+    "reason": "This row names a feature, API or configurable platform requirement within a project. The project repository does not identify the individual feature.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/linux",
+    "rules": 6,
+    "reasonClass": "operating-system-distribution",
+    "reason": "The inventory identifies an upstream product scope; a matching package or repository identity has not been established.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/linux-cip",
+    "rules": 5,
+    "reasonClass": "operating-system-distribution",
+    "reason": "The inventory identifies an upstream product scope; a matching package or repository identity has not been established.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/minio",
+    "rules": 1,
+    "reasonClass": "rejected-repository-candidate",
+    "reason": "MinIO tags use dates and times, which cannot be compared using the existing semantic-version scheme.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json",
+      "https://github.com/minio/minio",
+      "https://github.com/minio/minio/tree/RELEASE.2025-10-15T17-29-55Z"
+    ]
+  },
+  {
+    "purl": "pkg:generic/minio-community-binary",
+    "rules": 1,
+    "reasonClass": "rejected-repository-candidate",
+    "reason": "The inventory identifies an upstream product scope; a matching package or repository identity has not been established.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/mongodb",
+    "rules": 16,
+    "reasonClass": "rejected-repository-candidate",
+    "reason": "The repository is for MongoDB Server, but its r-prefixed tags cannot be supplied directly to the semantic-version matcher.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json",
+      "https://github.com/mongodb/mongo",
+      "https://github.com/mongodb/mongo/tree/r8.2.0"
+    ]
+  },
+  {
+    "purl": "pkg:generic/mysql",
+    "rules": 2,
+    "reasonClass": "rejected-repository-candidate",
+    "reason": "Oracle identifies this as the MySQL Server source, but repository tags include a mysql- prefix the semantic-version matcher cannot compare.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json",
+      "https://dev.mysql.com/doc/mysql-installation-excerpt/8.0/en/installing-development-tree.html",
+      "https://github.com/mysql/mysql-server/tree/mysql-8.0.43"
+    ]
+  },
+  {
+    "purl": "pkg:generic/odoo",
+    "rules": 1,
+    "reasonClass": "rejected-repository-candidate",
+    "reason": "Odoo documents versioned branches rather than release tags for the Community repository. The rules use a semantic-version range.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json",
+      "https://www.odoo.com/documentation/19.0/administration/on_premise/source.html",
+      "https://github.com/odoo/odoo/tags"
+    ]
+  },
+  {
+    "purl": "pkg:generic/odoo-enterprise",
+    "rules": 4,
+    "reasonClass": "rejected-repository-candidate",
+    "reason": "The inventory identifies an upstream product scope; a matching package or repository identity has not been established.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/php",
+    "rules": 15,
+    "reasonClass": "rejected-repository-candidate",
+    "reason": "PHP lists this as its source repository, but php-prefixed tags cannot be supplied directly to the semantic-version matcher.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json",
+      "https://www.php.net/git.php",
+      "https://github.com/php/php-src/tree/php-8.2.0"
+    ]
+  },
+  {
+    "purl": "pkg:generic/postgresql",
+    "rules": 6,
+    "reasonClass": "rejected-repository-candidate",
+    "reason": "PostgreSQL hosts the official repository on its infrastructure and labels the GitHub repository a mirror. Its REL tags also differ from the rule versions.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json",
+      "https://www.postgresql.org/docs/current/git.html",
+      "https://github.com/postgres/postgres/tree/REL_15_0"
+    ]
+  },
+  {
+    "purl": "pkg:generic/rhel",
+    "rules": 2,
+    "reasonClass": "operating-system-distribution",
+    "reason": "The scope is a base distribution or build-file feature. Published Docker/OCI images and distribution packages have separate identities.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/scala",
+    "rules": 2,
+    "reasonClass": "rejected-repository-candidate",
+    "reason": "Scala 2 and Scala 3 have separate source repositories. The generic rules include releases from both.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json",
+      "https://scala-lang.org/development/",
+      "https://github.com/scala/scala/tree/v2.11.12"
+    ]
+  },
+  {
+    "purl": "pkg:generic/sles",
+    "rules": 1,
+    "reasonClass": "operating-system-distribution",
+    "reason": "The scope is a base distribution or build-file feature. Published Docker/OCI images and distribution packages have separate identities.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/ubuntu",
+    "rules": 3,
+    "reasonClass": "operating-system-distribution",
+    "reason": "The scope is a base distribution or build-file feature. Published Docker/OCI images and distribution packages have separate identities.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/xcode",
+    "rules": 2,
+    "reasonClass": "rejected-repository-candidate",
+    "reason": "The inventory identifies an upstream product scope; a matching package or repository identity has not been established.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  }
+]

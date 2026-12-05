@@ -1,0 +1,145 @@
+{
+  "measuredAt": "2026-12-05",
+  "top": [
+    {
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+      "datedRuleCitations": 52,
+      "hasLocator": true,
+      "observation": "The page now links deprecated runtimes from a separate policy document. Current table rows are watched."
+    },
+    {
+      "url": "https://kubernetes.io/docs/reference/using-api/deprecation-guide/",
+      "datedRuleCitations": 50,
+      "hasLocator": false,
+      "observation": "The migration guide names Kubernetes removal releases without calendar dates. Matching release announcements supply the dates."
+    },
+    {
+      "url": "https://cloud.google.com/appengine/docs/standard/lifecycle/support-schedule",
+      "datedRuleCitations": 36,
+      "hasLocator": true
+    },
+    {
+      "url": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+      "datedRuleCitations": 34,
+      "hasLocator": true
+    },
+    {
+      "url": "https://cloud.google.com/functions/docs/runtime-support",
+      "datedRuleCitations": 29,
+      "hasLocator": true
+    },
+    {
+      "url": "https://kubernetes.io/blog/2021/08/04/kubernetes-1-22-release-announcement/",
+      "datedRuleCitations": 23,
+      "hasLocator": true
+    },
+    {
+      "url": "https://www.djangoproject.com/download/#supported-versions",
+      "datedRuleCitations": 22,
+      "hasLocator": true
+    },
+    {
+      "url": "https://docs.djangoproject.com/en/5.2/howto/upgrade-version/",
+      "datedRuleCitations": 20,
+      "hasLocator": false,
+      "observation": "Upgrade instructions link to the supported-versions table without a dated historical schedule."
+    },
+    {
+      "url": "https://docs.djangoproject.com/en/5.2/releases/5.2/",
+      "datedRuleCitations": 20,
+      "hasLocator": false,
+      "observation": "The 5.2 release notes do not contain the historical dates for the cited Django lines. Use the supported-versions table."
+    },
+    {
+      "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+      "datedRuleCitations": 20,
+      "hasLocator": true
+    },
+    {
+      "url": "https://developer.hashicorp.com/terraform/install",
+      "datedRuleCitations": 16,
+      "hasLocator": false,
+      "observation": "The installer lists available versions. It does not publish per-line end dates."
+    },
+    {
+      "url": "https://endoflife.date/mongodb",
+      "datedRuleCitations": 16,
+      "hasLocator": false,
+      "observation": "This is a secondary lifecycle inventory. Automated vendor proposals require primary evidence."
+    },
+    {
+      "url": "https://support.hashicorp.com/hc/en-us/articles/360021185113",
+      "datedRuleCitations": 16,
+      "hasLocator": false,
+      "observation": "The cited link resolved to an IBM support page without a per-line Terraform release-end timetable."
+    },
+    {
+      "url": "https://www.mongodb.com/docs/manual/release-notes/8.0-upgrade-replica-set/",
+      "datedRuleCitations": 16,
+      "hasLocator": false,
+      "observation": "This is a migration procedure specific to MongoDB 8.0. It does not list support dates for the cited ranges."
+    },
+    {
+      "url": "https://www.mongodb.com/docs/mongodb-versions/",
+      "datedRuleCitations": 16,
+      "hasLocator": false,
+      "observation": "This is an upgrade-path guide rather than a dated support schedule."
+    },
+    {
+      "url": "https://www.mongodb.com/legal/support-policy",
+      "datedRuleCitations": 16,
+      "hasLocator": false,
+      "observation": "The static policy page links its lifecycle schedules separately. It supplies no unambiguous date per cited MongoDB line."
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/app-service/language-support-policy",
+      "datedRuleCitations": 15,
+      "hasLocator": true,
+      "observation": "Only the App Service Java 7 date is stated in this document with a release-specific time anchor."
+    },
+    {
+      "url": "https://spring.io/projects/spring-boot#support",
+      "datedRuleCitations": 15,
+      "hasLocator": false,
+      "observation": "The support tab does not expose a static dated schedule. Its data is published separately by the Spring API."
+    },
+    {
+      "url": "https://www.php.net/supported-versions.php",
+      "datedRuleCitations": 15,
+      "hasLocator": true
+    },
+    {
+      "url": "https://www.ruby-lang.org/en/downloads/branches/",
+      "datedRuleCitations": 15,
+      "hasLocator": true
+    },
+    {
+      "url": "https://dart.dev/changelog",
+      "datedRuleCitations": 14,
+      "hasLocator": true
+    },
+    {
+      "url": "https://dart.dev/security",
+      "datedRuleCitations": 14,
+      "hasLocator": false,
+      "observation": "The policy is the required text guard for the dated Dart release entries. It has no dated release rows."
+    },
+    {
+      "url": "https://www.php.net/eol.php",
+      "datedRuleCitations": 14,
+      "hasLocator": true
+    },
+    {
+      "url": "https://devguide.python.org/versions/",
+      "datedRuleCitations": 12,
+      "hasLocator": true
+    },
+    {
+      "url": "https://dotnetcli.blob.core.windows.net/dotnet/release-metadata/releases-index.json",
+      "datedRuleCitations": 12,
+      "hasLocator": false,
+      "observation": "The official .NET support table provides stable version-keyed dates. The redundant feed uses a mutable list."
+    }
+  ],
+  "distinctDatedRules": 353
+}

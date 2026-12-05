@@ -1,0 +1,123 @@
+[
+  {
+    "product": "ruby",
+    "cycle": "2.5",
+    "field": "eol",
+    "ebb": "2021-04-05",
+    "upstream": "2021-03-31",
+    "verdict": "endoflife.date wrong",
+    "vendor": "https://www.ruby-lang.org/en/downloads/branches/",
+    "archive": "https://raw.githubusercontent.com/ruby/www.ruby-lang.org/c3364cff1483b42e2f7ca6c90576b7c554b74dff/_data/branches.yml",
+    "explanation": "Ruby’s branch lifecycle lists the Ebb date in its EOL column, following the end-of-life announcement."
+  },
+  {
+    "product": "ruby",
+    "cycle": "2.6",
+    "field": "eol",
+    "ebb": "2022-04-12",
+    "upstream": "2022-03-31",
+    "verdict": "endoflife.date wrong",
+    "vendor": "https://www.ruby-lang.org/en/downloads/branches/",
+    "archive": "https://raw.githubusercontent.com/ruby/www.ruby-lang.org/c3364cff1483b42e2f7ca6c90576b7c554b74dff/_data/branches.yml",
+    "explanation": "Ruby’s branch lifecycle lists the Ebb date in its EOL column, following the end-of-life announcement."
+  },
+  {
+    "product": "ruby",
+    "cycle": "3.2",
+    "field": "eol",
+    "ebb": "2026-04-01",
+    "upstream": "2026-03-31",
+    "verdict": "endoflife.date wrong",
+    "vendor": "https://www.ruby-lang.org/en/downloads/branches/",
+    "archive": "https://raw.githubusercontent.com/ruby/www.ruby-lang.org/c3364cff1483b42e2f7ca6c90576b7c554b74dff/_data/branches.yml",
+    "explanation": "Ruby’s branch lifecycle lists the Ebb date in its EOL column, following the end-of-life announcement."
+  },
+  {
+    "product": "spring-boot",
+    "cycle": "1.5",
+    "field": "extendedSupport",
+    "ebb": "2020-11-30",
+    "upstream": "2020-11-06",
+    "verdict": "endoflife.date wrong",
+    "vendor": "https://api.spring.io/projects/spring-boot/generations/1.5.x",
+    "archive": "https://raw.githubusercontent.com/velella-sh/ebb/main/metrics/accuracy/evidence/spring-boot-1.5.json",
+    "explanation": "Spring’s generation API publishes the Ebb date as its commercial support end."
+  },
+  {
+    "product": "spring-boot",
+    "cycle": "2.0",
+    "field": "extendedSupport",
+    "ebb": "2020-06-30",
+    "upstream": "2020-06-01",
+    "verdict": "endoflife.date wrong",
+    "vendor": "https://api.spring.io/projects/spring-boot/generations/2.0.x",
+    "archive": "https://raw.githubusercontent.com/velella-sh/ebb/main/metrics/accuracy/evidence/spring-boot-2.0.json",
+    "explanation": "Spring’s generation API publishes the Ebb date as its commercial support end."
+  },
+  {
+    "product": "spring-boot",
+    "cycle": "2.1",
+    "field": "extendedSupport",
+    "ebb": "2021-01-31",
+    "upstream": "2021-01-30",
+    "verdict": "endoflife.date wrong",
+    "vendor": "https://api.spring.io/projects/spring-boot/generations/2.1.x",
+    "archive": "https://raw.githubusercontent.com/velella-sh/ebb/main/metrics/accuracy/evidence/spring-boot-2.1.json",
+    "explanation": "Spring’s generation API publishes the Ebb date as its commercial support end."
+  },
+  {
+    "product": "spring-boot",
+    "cycle": "2.2",
+    "field": "extendedSupport",
+    "ebb": "2022-01-31",
+    "upstream": "2022-01-16",
+    "verdict": "endoflife.date wrong",
+    "vendor": "https://api.spring.io/projects/spring-boot/generations/2.2.x",
+    "archive": "https://raw.githubusercontent.com/velella-sh/ebb/main/metrics/accuracy/evidence/spring-boot-2.2.json",
+    "explanation": "Spring’s generation API publishes the Ebb date as its commercial support end."
+  },
+  {
+    "product": "spring-boot",
+    "cycle": "2.3",
+    "field": "extendedSupport",
+    "ebb": "2022-08-31",
+    "upstream": "2022-08-20",
+    "verdict": "endoflife.date wrong",
+    "vendor": "https://api.spring.io/projects/spring-boot/generations/2.3.x",
+    "archive": "https://raw.githubusercontent.com/velella-sh/ebb/main/metrics/accuracy/evidence/spring-boot-2.3.json",
+    "explanation": "Spring’s generation API publishes the Ebb date as its commercial support end."
+  },
+  {
+    "product": "spring-boot",
+    "cycle": "2.4",
+    "field": "extendedSupport",
+    "ebb": "2023-02-28",
+    "upstream": "2023-02-23",
+    "verdict": "endoflife.date wrong",
+    "vendor": "https://api.spring.io/projects/spring-boot/generations/2.4.x",
+    "archive": "https://raw.githubusercontent.com/velella-sh/ebb/main/metrics/accuracy/evidence/spring-boot-2.4.json",
+    "explanation": "Spring’s generation API publishes the Ebb date as its commercial support end."
+  },
+  {
+    "product": "spring-boot",
+    "cycle": "2.5",
+    "field": "extendedSupport",
+    "ebb": "2023-08-31",
+    "upstream": "2023-08-24",
+    "verdict": "endoflife.date wrong",
+    "vendor": "https://api.spring.io/projects/spring-boot/generations/2.5.x",
+    "archive": "https://raw.githubusercontent.com/velella-sh/ebb/main/metrics/accuracy/evidence/spring-boot-2.5.json",
+    "explanation": "Spring’s generation API publishes the Ebb date as its commercial support end."
+  },
+  {
+    "product": "spring-boot",
+    "cycle": "2.6",
+    "field": "extendedSupport",
+    "ebb": "2024-02-29",
+    "upstream": "2024-02-24",
+    "verdict": "endoflife.date wrong",
+    "vendor": "https://api.spring.io/projects/spring-boot/generations/2.6.x",
+    "archive": "https://raw.githubusercontent.com/velella-sh/ebb/main/metrics/accuracy/evidence/spring-boot-2.6.json",
+    "explanation": "Spring’s generation API publishes the Ebb date as its commercial support end."
+  }
+]

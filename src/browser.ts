@@ -9,6 +9,8 @@
 import {
   type CheckEvent,
   type CheckMatch,
+  type CheckOptions,
+  checkReferenceDay,
   type CheckResult,
   type CheckStatus,
   check as checkImpl,
@@ -19,7 +21,7 @@ import { setDataLoader } from "./data/load.js";
 // Ensure bundled in-memory data loader is active by default in browser/edge
 setDataLoader(createBundledLoader());
 
-export type { CheckEvent, CheckMatch, CheckResult, CheckStatus };
+export type { CheckEvent, CheckMatch, CheckOptions, CheckResult, CheckStatus };
 
 export {
   type CreateEbbOptions,
@@ -64,8 +66,14 @@ export {
 /**
  * Judges a package at `version` against the active lifecycle rules without network access.
  */
-export function check(purlOrName: string, version: string, asOf?: string): CheckResult {
-  return checkImpl(purlOrName, version, asOf);
+export function check(purlOrName: string, version: string, options?: CheckOptions): CheckResult;
+/**
+ * Judges a package using a positional UTC reference day.
+ * @deprecated Use `check(purlOrName, version, { asOf })` instead.
+ */
+export function check(purlOrName: string, version: string, asOf?: string): CheckResult;
+export function check(purlOrName: string, version: string, options?: CheckOptions | string): CheckResult {
+  return checkImpl(purlOrName, version, checkReferenceDay(options));
 }
 
 export {

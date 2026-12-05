@@ -49,6 +49,7 @@ Maintainers and contributors can review automated heal pull requests with the fo
 ## Example Heal Reports
 
 ### Example: Relocated Source
+<!-- example: output source-heal.v1.schema.json -->
 ```json
 {
   "schemaVersion": "ebb.source-heal.v1",
@@ -69,6 +70,7 @@ Maintainers and contributors can review automated heal pull requests with the fo
 ```
 
 ### Example: Archived Copy Found
+<!-- example: output source-heal.v1.schema.json -->
 ```json
 {
   "schemaVersion": "ebb.source-heal.v1",
@@ -89,6 +91,7 @@ Maintainers and contributors can review automated heal pull requests with the fo
 ```
 
 ### Example: Rejected Candidate / Unhealed
+<!-- example: output source-heal.v1.schema.json -->
 ```json
 {
   "schemaVersion": "ebb.source-heal.v1",
@@ -102,3 +105,9 @@ Maintainers and contributors can review automated heal pull requests with the fo
   "decision": "unresolved"
 }
 ```
+
+## Archive coverage
+
+The December 5, 2026 baseline had 1,662 evidence source rows. Of those, 1,292 had synthetic Wayback URLs and 370 lacked an archive URL. The coverage report counts confirmed references in the rule data, including each rule that reuses a source. Run `node dist/tools/archive-sources.js --report` after building Ebb to see the current counts.
+
+The weekly archive workflow looks up existing captures and requests a new capture when the index reports none. Each run processes a bounded batch and proposes confirmed captures in one pull request. The workflow report lists URLs it could not verify and captures more than 30 days from the source's recorded access date.

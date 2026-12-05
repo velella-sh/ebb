@@ -18,7 +18,7 @@ The server speaks stdio JSON-RPC 2.0, runs offline, and adds no runtime dependen
 Print a ready-to-paste snippet for your agent (does not write config files):
 
 ```bash
-npx -y @velella/ebb mcp --print-config <agent>
+npx -y @velella/ebb mcp --print-config claude-code
 ```
 
 Supported agents: `claude-code`, `cursor`, `codex`, `gemini`, `vscode`, `windsurf`, `zed`.
@@ -39,6 +39,7 @@ Snippets below are generated from `ebb mcp --print-config <agent>` (copyable bod
 
 :::code-tabs{labels='["Claude Code","Cursor","Codex","Gemini CLI","VS Code","Windsurf","Zed"]'}
 <!-- mcp-print-config:claude-code -->
+<!-- example: illustrative requires an installed Claude Code client -->
 ```bash
 claude mcp add ebb -- npx -y @velella/ebb mcp
 ```
@@ -67,6 +68,7 @@ args = ["-y","@velella/ebb","mcp"]
 ```
 <!-- /mcp-print-config:codex -->
 <!-- mcp-print-config:gemini -->
+<!-- example: illustrative requires an installed Gemini CLI client -->
 ```bash
 gemini mcp add ebb -- npx -y @velella/ebb mcp
 ```
@@ -209,16 +211,16 @@ Call before installing or auditing multiple packages or dependencies in batch. C
     }
   }
   ```
-- **Example answer**:
+- **Example answer (abridged)**:
   ```json
   {
     "summary": { "total": 2, "byStatus": { "deprecated": 2 } },
     "dataVersion": "0.3.0",
     "results": [
-      { "status": "deprecated", "version": "2.88.2", "matches": [...] },
-      { "status": "deprecated", "version": "1.3.0", "matches": [...] }
+      { "status": "deprecated", "version": "2.88.2", "matches": [] },
+      { "status": "deprecated", "version": "1.3.0", "matches": [] }
     ],
-    "provenance": { "sources": [...], "reviewers": [...] }
+    "provenance": { "sources": [], "reviewers": [] }
   }
   ```
 
@@ -237,7 +239,7 @@ Call before running an install command. Parses package manager commands (npm, pn
     }
   }
   ```
-- **Example answer**:
+- **Example answer (abridged)**:
   ```json
   {
     "command": "npm install request@2.88.2 express@4.18.2",
@@ -246,7 +248,7 @@ Call before running an install command. Parses package manager commands (npm, pn
       { "purl": "pkg:npm/express", "version": "4.18.2" }
     ],
     "summary": { "total": 2, "byStatus": { "deprecated": 1, "ok": 1 } },
-    "results": [...]
+    "results": []
   }
   ```
 
@@ -269,7 +271,7 @@ Call to compare two lifecycle data versions, dates, files, or active data and in
     }
   }
   ```
-- **Example answer**:
+- **Example answer (abridged)**:
   ```json
   {
     "from": "cached version 2026.10.16",
@@ -282,10 +284,10 @@ Call to compare two lifecycle data versions, dates, files, or active data and in
       "removed": [],
       "renamed": [{"from": "npm.old.rule", "to": "npm.new.rule"}]
     },
-    "added": [...],
-    "changed": [...],
+    "added": [],
+    "changed": [],
     "removed": [],
-    "renamed": [...]
+    "renamed": []
   }
   ```
 
@@ -293,7 +295,7 @@ Call to compare two lifecycle data versions, dates, files, or active data and in
 Call before choosing a runtime or a major version. Returns known release lines, the recommended line, and whether coverage is complete.
 
 - **Parameters**:
-  - `purl` *(string, required)*: Package URL or product name (e.g. `node`, `python`, `pkg:generic/nodejs`).
+  - `purl` *(string, required)*: Package URL or product name (e.g. `node`, `python`, `pkg:github/nodejs/node`).
   - `as_of` *(string, optional)*: Reference date `YYYY-MM-DD`. When set, the system clock is not read.
 - **Example call**:
   ```json
@@ -476,6 +478,7 @@ ebb requires Node.js >=22. This process is running v18.20.0. Please upgrade Node
 
 **Fix:** Prefer a temporary cache (does not wipe your whole npm cache):
 
+<!-- example: network installs from npm using a fresh cache -->
 ```bash
 NPM_CONFIG_CACHE=$(mktemp -d) npx -y @velella/ebb mcp --self-test
 ```
@@ -506,10 +509,12 @@ Fix the install or data bundle before debugging agent wiring.
 Do **not** run this against an unpublished version. After `@velella/ebb` is on npm:
 
 1. Empty-cache self-test (unpinned latest):
+   <!-- example: network installs from npm using a fresh cache -->
    ```bash
    NPM_CONFIG_CACHE=$(mktemp -d) npx -y @velella/ebb mcp --self-test
    ```
 2. Empty-cache stdio handshake (unpinned):
+   <!-- example: network installs from npm using a fresh cache -->
    ```bash
    CACHE=$(mktemp -d)
    NPM_CONFIG_CACHE="$CACHE" npx -y @velella/ebb mcp

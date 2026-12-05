@@ -154,7 +154,7 @@ describe("iCalendar validation", () => {
       );
       for (const file of feeds) parseICalendar(await readFile(join(tempDir, "calendar", file), "utf8"));
 
-      const docs = await readFile("docs/calendar.md", "utf8");
+      const docs = await readFile("docs/upcoming.md", "utf8");
       const urls = [...docs.matchAll(/https:\/\/velella\.sh\/ebb\/api\/v1\/(calendar\/[^\s)]+\.ics)/g)].map(
         (match) => match[1]!,
       );

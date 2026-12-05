@@ -19,6 +19,7 @@ Ebb does not modify or drop any scanner findings; it extracts package identifier
 
 Install the pre-packaged Trivy plugin and run it against any container image:
 
+<!-- example: network runs an external scanner with its own image or database download -->
 ```bash
 # Install plugin from release asset archive
 trivy plugin install https://github.com/velella-sh/ebb/releases/download/v0.2.1/ebb-trivy-plugin.tar.gz
@@ -31,6 +32,7 @@ trivy ebb image alpine:3.14
 
 Pipe Grype's JSON output directly into Ebb:
 
+<!-- example: network runs an external scanner with its own image or database download -->
 ```bash
 # Scan image with Grype and bridge to Ebb
 grype alpine:3.14 -o json | ebb bridge grype -
@@ -38,6 +40,7 @@ grype alpine:3.14 -o json | ebb bridge grype -
 
 For a comprehensive inventory scan including packages without known CVEs, generate a Syft document:
 
+<!-- example: network runs an external scanner with its own image or database download -->
 ```bash
 # Full inventory lifecycle evaluation with Syft and Grype
 syft alpine:3.14 -o json | ebb bridge grype -

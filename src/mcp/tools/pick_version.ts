@@ -1,3 +1,5 @@
+import { toolError } from "../format.js";
+import { EbbError } from "../../errors.js";
 import { supportedVersions } from "../../index.js";
 import type { SupportedVersionsResult } from "../../pick-version.js";
 import type { McpTool, McpToolResult } from "../types.js";
@@ -51,18 +53,12 @@ export const pickVersionTool: McpTool = {
   handler: (args: Record<string, unknown>): McpToolResult => {
     const purlArg = typeof args.purl === "string" ? args.purl.trim() : "";
     if (!purlArg) {
-      return {
-        content: [{ type: "text", text: "Error: 'purl' parameter is required and must not be empty." }],
-        isError: true,
-      };
+      return toolError(new EbbError("invalid-purl", "'purl' parameter is required and must not be empty."));
     }
 
     const asOf = args.as_of;
     if (asOf !== undefined && typeof asOf !== "string") {
-      return {
-        content: [{ type: "text", text: "Error: 'as_of' must be a date string (YYYY-MM-DD)." }],
-        isError: true,
-      };
+      return toolError(new EbbError("invalid-date", "'as_of' must be a date string (YYYY-MM-DD)."));
     }
     try {
       const result = supportedVersions(purlArg, asOf === undefined ? undefined : { asOf });
@@ -85,11 +81,7 @@ export const pickVersionTool: McpTool = {
         isError: false,
       };
     } catch (err) {
-      const message = err instanceof Error ? err.message : String(err);
-      return {
-        content: [{ type: "text", text: `Error choosing a version: ${message}` }],
-        isError: true,
-      };
+      return toolError(err);
     }
   },
 };

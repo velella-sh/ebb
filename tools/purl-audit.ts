@@ -11,10 +11,18 @@ const githubDefinition =
 const typeIndex =
   "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json";
 const serviceProposal = "https://github.com/package-url/purl-spec/discussions/878";
+const candidatesPath = "metrics/purl/candidates.json";
+const aliasesPath = "registry/aliases.json";
+// Registered types as listed at the pinned type-index revision above.
+const registeredTypes = new Set(
+  "alpm apk bazel bitbucket bitnami brew cargo chrome-extension cocoapods composer conan conda cpan cran deb docker gem git github golang hackage hex huggingface julia luarocks maven mlflow npm nuget oci opam otp pypi pub qpkg rpm swid swift vscode-extension vcpkg yocto".split(
+    " ",
+  ),
+);
 const variantsPath = "registry/tables/image-variants.json";
 
 // These are project-level GitHub release candidates, each tied to its upstream repository.
-const repositories: ReadonlyMap<string, string> = new Map([
+const existingRepositories: ReadonlyMap<string, string> = new Map([
   ["bun", "oven-sh/bun"],
   ["deno", "denoland/deno"],
   ["elixir", "elixir-lang/elixir"],
@@ -48,7 +56,54 @@ const managedServices: ReadonlySet<string> = new Set([
   "google-kubernetes-engine",
 ]);
 
-type RuleInput = Pick<RegistryV2Rule, "purl" | "ecosystem" | "sources">;
+type RuleInput = Pick<RegistryV2Rule, "purl" | "ecosystem" | "sources"> & { id?: string };
+
+interface RepositoryReview {
+  purl: string;
+  canonical: string | null;
+  project: string;
+  tags: string;
+  checkedAt: string;
+  reason: string;
+}
+
+export function readRepositoryReviews(root: string, commit?: string): RepositoryReview[] {
+  const contents = commit
+    ? git(root, "ls-tree", commit, "--", candidatesPath) && git(root, "show", `${commit}:${candidatesPath}`)
+    : existsSync(join(root, candidatesPath)) && readFileSync(join(root, candidatesPath), "utf8");
+  return contents ? (JSON.parse(contents) as RepositoryReview[]) : [];
+}
+
+interface CanonicalAlias {
+  canonical: string;
+  source: string;
+  references: string[];
+  reason: string;
+}
+
+export function canonicalRepositories(reviews: readonly RepositoryReview[] = []): Map<string, CanonicalAlias> {
+  const repositories = new Map(
+    Array.from(existingRepositories, ([name, repository]) => [
+      `pkg:generic/${name}`,
+      {
+        canonical: purlIdentity(`pkg:github/${repository}`),
+        source: githubDefinition,
+        references: [githubDefinition, `https://github.com/${repository}`],
+        reason: "Upstream repository with a reviewed equivalent release version scheme.",
+      },
+    ]),
+  );
+  for (const review of reviews) {
+    if (!review.canonical) continue;
+    repositories.set(review.purl, {
+      canonical: review.canonical,
+      source: review.project,
+      references: [githubDefinition, review.project, review.tags],
+      reason: review.reason,
+    });
+  }
+  return repositories;
+}
 interface Classification {
   class: "registered-type" | "proposed-type" | "no-confirmed-type";
   candidate: string | null;
@@ -58,16 +113,20 @@ interface Classification {
 
 const lexical = (a: string, b: string): number => (a < b ? -1 : Number(a > b));
 
-function classify(purl: string, ecosystems: readonly string[]): Classification {
+function classify(
+  purl: string,
+  ecosystems: readonly string[],
+  repositories: ReadonlyMap<string, CanonicalAlias>,
+  reviews: ReadonlyMap<string, RepositoryReview>,
+): Classification {
   const component = purl.slice("pkg:generic/".length);
-  const repository = repositories.get(component);
+  const repository = repositories.get(purl);
   if (repository) {
     return {
       class: "registered-type",
-      candidate: purlIdentity(`pkg:github/${repository}`),
-      reason:
-        "Repository-level candidate for the upstream project. Release versions and distribution variants need separate equivalence evidence.",
-      references: [githubDefinition, `https://github.com/${repository}`],
+      candidate: repository.canonical,
+      reason: repository.reason,
+      references: repository.references,
     };
   }
 
@@ -78,6 +137,16 @@ function classify(purl: string, ecosystems: readonly string[]): Classification {
       reason:
         "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
       references: [serviceProposal, typeIndex],
+    };
+  }
+
+  const rejected = reviews.get(purl);
+  if (rejected) {
+    return {
+      class: "no-confirmed-type",
+      candidate: null,
+      reason: rejected.reason,
+      references: [typeIndex, rejected.project, rejected.tags],
     };
   }
 
@@ -112,7 +181,14 @@ interface ImageVariant {
   baseOs: { purl: string };
 }
 
-export function auditGenericPurls(rules: readonly RuleInput[], variants: readonly ImageVariant[] = []) {
+export function auditGenericPurls(
+  rules: readonly RuleInput[],
+  variants: readonly ImageVariant[] = [],
+  reviews: readonly RepositoryReview[] = [],
+  publishedAliases: ReadonlySet<string> = new Set(),
+) {
+  const repositories = canonicalRepositories(reviews);
+  const reviewByPurl = new Map(reviews.map((review) => [review.purl, review]));
   const imagesByBase = new Map<string, Set<string>>();
   for (const { imagePurl, baseOs } of variants) {
     const images = imagesByBase.get(baseOs.purl) ?? new Set<string>();
@@ -120,9 +196,15 @@ export function auditGenericPurls(rules: readonly RuleInput[], variants: readonl
     imagesByBase.set(baseOs.purl, images);
   }
   const identities = new Map<string, { ecosystems: Map<string, number>; sources: Set<string> }>();
+  let storedRegisteredRules = 0;
+  let aliasedRules = 0;
   for (const rule of rules) {
     const parsed = parsePurl(rule.purl);
-    if (parsed.type !== "generic") continue;
+    if (parsed.type !== "generic") {
+      if (registeredTypes.has(parsed.type)) storedRegisteredRules += 1;
+      continue;
+    }
+    if (publishedAliases.has(purlIdentity(parsed))) aliasedRules += 1;
     const purl = purlIdentity(parsed);
     const row = identities.get(purl) ?? { ecosystems: new Map<string, number>(), sources: new Set<string>() };
     row.ecosystems.set(rule.ecosystem, (row.ecosystems.get(rule.ecosystem) ?? 0) + 1);
@@ -142,12 +224,33 @@ export function auditGenericPurls(rules: readonly RuleInput[], variants: readonl
         ...classify(
           purl,
           ecosystems.map(({ ecosystem }) => ecosystem),
+          repositories,
+          reviewByPurl,
         ),
         sources: [...row.sources].sort(lexical),
         imagePurls: [...(imagesByBase.get(purl) ?? [])].sort(lexical),
       };
     });
+  const classes = {
+    "registered-type": { identities: 0, rules: 0 },
+    "proposed-type": { identities: 0, rules: 0 },
+    "no-confirmed-type": { identities: 0, rules: 0 },
+  };
+  for (const row of rows) {
+    const counts = classes[row.class];
+    counts.identities += 1;
+    counts.rules += row.rules;
+  }
+  const reachableRules = storedRegisteredRules + aliasedRules;
   return {
+    totalRules: rules.length,
+    classes,
+    reachability: {
+      storedRegisteredRules,
+      aliasedRules,
+      reachableRules,
+      percent: rules.length ? Math.round((1000 * reachableRules) / rules.length) / 10 : 0,
+    },
     distinctGenericPurls: rows.length,
     rulesWithGenericPurl: rows.reduce((total, row) => total + row.rules, 0),
     rows,
@@ -165,7 +268,7 @@ function schemaRules(contents: string, path: string): RuleInput[] {
   return document.rules;
 }
 
-function loadAudit(root: string, ref?: string) {
+function loadAudit(root: string, ref?: string, checkedAt?: string) {
   const commit = ref
     ? git(root, "rev-parse", "--verify", "--end-of-options", `${ref}^{commit}`)
     : git(root, "rev-parse", "HEAD");
@@ -190,9 +293,22 @@ function loadAudit(root: string, ref?: string) {
         }
       ).rows
     : [];
-  const report = auditGenericPurls(rules, variants);
+  const aliasContents = ref
+    ? paths.includes(aliasesPath) && git(root, "show", `${commit}:${aliasesPath}`)
+    : existsSync(join(root, aliasesPath)) && readFileSync(join(root, aliasesPath), "utf8");
+  const aliases = aliasContents
+    ? (JSON.parse(aliasContents) as { aliases: { purl: string; canonical?: string }[] }).aliases
+    : [];
+  const publishedAliases = new Map(
+    aliases.flatMap(({ purl, canonical }) =>
+      canonical && registeredTypes.has(parsePurl(canonical).type) ? [[purl, canonical] as const] : [],
+    ),
+  );
+  const publishedIdentities = new Set(publishedAliases.keys());
+  const reviews = readRepositoryReviews(root, ref ? commit : undefined);
+  const report = auditGenericPurls(rules, variants, reviews, publishedIdentities);
   return {
-    snapshot: { source: ref ? "git-commit" : "working-tree", commit },
+    snapshot: { source: ref ? "git-commit" : "working-tree", commit, checkedAt },
     imageVariants: {
       path: variantsPath,
       status: variantsPresent ? "reviewed" : "unavailable",
@@ -200,10 +316,65 @@ function loadAudit(root: string, ref?: string) {
       followup: "https://github.com/velella-sh/ebb/issues/749",
     },
     ...report,
+    migration: migrationRules(rules, publishedAliases),
+    remaining: () => remainingIdentities(report.rows, publishedIdentities),
   };
 }
 
-function markdown(audit: ReturnType<typeof loadAudit>): string {
+function migrationRules(rules: readonly RuleInput[], publishedAliases: ReadonlyMap<string, string>) {
+  const idsByPurl = new Map<string, string[]>();
+  for (const { id, purl } of rules) {
+    if (!id || !publishedAliases.has(purl)) continue;
+    const ids = idsByPurl.get(purl) ?? [];
+    ids.push(id);
+    idsByPurl.set(purl, ids);
+  }
+  return [...idsByPurl]
+    .sort(([a], [b]) => lexical(a, b))
+    .map(([purl, ids]) => ({ purl, canonical: publishedAliases.get(purl)!, ids: ids.sort(lexical) }));
+}
+
+export function migrationMarkdown(entries: ReturnType<typeof migrationRules>): string {
+  return entries
+    .map(({ purl, canonical, ids }) =>
+      [`### \`${purl}\``, "", `Canonical PURL \`${canonical}\`.`, "", ...ids.map((id) => `- \`${id}\``)].join("\n"),
+    )
+    .join("\n\n");
+}
+
+type AuditRow = ReturnType<typeof auditGenericPurls>["rows"][number];
+
+export function remainingIdentities(rows: readonly AuditRow[], publishedAliases: ReadonlySet<string>) {
+  return rows.flatMap((row) => {
+    if (publishedAliases.has(row.purl)) return [];
+    const key = row.purl.slice("pkg:generic/".length);
+    const ecosystem = row.ecosystems[0]?.ecosystem;
+    let reasonClass: string;
+    if (row.class === "proposed-type" || ecosystem === "ci-images") {
+      reasonClass = "managed-service";
+    } else if (key.startsWith("kubernetes/")) {
+      reasonClass = "kubernetes-api-kind";
+    } else if (
+      key === "linux" ||
+      key === "linux-cip" ||
+      key === "ios" ||
+      (ecosystem === "container" && key !== "dockerfile")
+    ) {
+      reasonClass = "operating-system-distribution";
+    } else if (/^(android\/|cmake-(generator|module)\/|dockerfile$|github-actions\/|helm-repository\/)/u.test(key)) {
+      reasonClass = "feature-or-setting";
+    } else if (row.references.length > 1 || /^(minio-community-binary|odoo-enterprise|xcode)$/u.test(key)) {
+      reasonClass = "rejected-repository-candidate";
+    } else {
+      throw new Error(`No remaining-identity reason was reviewed for ${row.purl}.`);
+    }
+    const references =
+      reasonClass === "managed-service" ? [...new Set([serviceProposal, ...row.references])] : row.references;
+    return [{ purl: row.purl, rules: row.rules, reasonClass, reason: row.reason, references }];
+  });
+}
+
+function markdown(audit: Omit<ReturnType<typeof loadAudit>, "migration" | "remaining">): string {
   const header = [
     "# Generic PURL audit",
     "",
@@ -223,9 +394,24 @@ function markdown(audit: ReturnType<typeof loadAudit>): string {
 }
 
 function main(args: string[]) {
-  const { values } = parseArgs({ args, options: { ref: { type: "string" }, json: { type: "boolean" } } });
-  const audit = loadAudit(process.cwd(), values.ref);
-  console.log(values.json ? JSON.stringify(audit, null, 2) : markdown(audit));
+  const { values } = parseArgs({
+    args,
+    options: {
+      ref: { type: "string" },
+      json: { type: "boolean" },
+      summary: { type: "boolean" },
+      "checked-at": { type: "string" },
+      "migration-md": { type: "boolean" },
+      remaining: { type: "boolean" },
+    },
+  });
+  const { migration, remaining, ...audit } = loadAudit(process.cwd(), values.ref, values["checked-at"]);
+  if (values["migration-md"]) console.log(migrationMarkdown(migration));
+  else if (values.remaining) console.log(JSON.stringify(remaining(), null, 2));
+  else if (values.summary) {
+    const { rows: _rows, ...summary } = audit;
+    console.log(JSON.stringify(summary, null, 2));
+  } else console.log(values.json ? JSON.stringify(audit, null, 2) : markdown(audit));
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {

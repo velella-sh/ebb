@@ -14,35 +14,61 @@ import { versContains } from "./vers.js";
 
 export { UpcomingError as RecentError };
 
+/** One lifecycle event within the requested recent window. */
 export interface RecentItem {
+  /** Identifier of the matching registry rule. */
   readonly ruleId: string;
+  /** Package URL of the affected component. */
   readonly purl: string;
+  /** Registry ecosystem containing the rule. */
   readonly ecosystem: string;
+  /** Lifecycle event recorded by the rule. */
   readonly event: LifecycleEvent;
+  /** Human-readable name of the lifecycle transition. */
   readonly title: string;
+  /** Severity assigned to the lifecycle event. */
   readonly severity: Severity;
+  /** UTC calendar day of the lifecycle event. */
   readonly deadline: string;
+  /** Number of UTC calendar days between the event and the reference day. */
   readonly daysAgo: number;
+  /** Whether the recorded deadline is estimated. */
   readonly estimated: boolean;
+  /** Recommended replacement, when the rule provides one. */
   readonly replacement: string | null;
+  /** Evidence cited by the registry rule. */
   readonly sources: EvidenceSource[];
+  /** UTC calendar day the rule was last reviewed. */
   readonly reviewedAt: string | null;
+  /** Precision of the announced date, when reported separately. */
   readonly datePrecision?: "day" | "month" | undefined;
 }
 
+/** Filters and reference day for the recent lifecycle query. */
 export interface RecentOptions {
+  /** Window ending on the reference day. */
   readonly within?: string | number | undefined;
+  /** Restrict results to one or more registry ecosystems. */
   readonly ecosystem?: string | readonly string[] | undefined;
+  /** Restrict results to the supplied package URLs. */
   readonly purls?: readonly string[] | undefined;
+  /** UTC calendar day at which the recent window ends. */
   readonly asOf?: string | undefined;
+  /** Custom rules used in place of the active dataset. */
   readonly rules?: readonly RegistryV2Rule[] | undefined;
 }
 
+/** Result of the recent lifecycle query. */
 export interface RecentResult {
+  /** UTC reference day used by the query. */
   readonly asOf: string;
+  /** Normalized duration of the recent window. */
   readonly within: string;
+  /** First UTC calendar day of the recent window. */
   readonly since: string;
+  /** Number of events returned in items. */
   readonly count: number;
+  /** Lifecycle events in the recent window. */
   readonly items: RecentItem[];
 }
 

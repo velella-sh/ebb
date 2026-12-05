@@ -31,7 +31,7 @@ const sbom = {
     { name: "request", version: "2.88.2", purl: "pkg:npm/request@2.88.2" },
     { name: "node-sass", version: "9.0.0", purl: "pkg:npm/node-sass@9.0.0" },
     { name: "dotnet", version: "9.0.0", purl: "pkg:generic/dotnet@9.0.0" },
-    { name: "nodejs", version: "22.12.0", purl: "pkg:generic/nodejs@22.12.0" },
+    { name: "nodejs", version: "22.12.0", purl: "pkg:github/nodejs/node@22.12.0" },
     { name: "request", version: "2.88.2", purl: "pkg:npm/request@2.88.2" },
     { name: "broken-purl", version: "1.0.0", purl: "pkg:" },
     { name: "express", purl: "pkg:npm/express" },
@@ -101,6 +101,7 @@ Notice what happens in that run:
 
 Every valid entry in `results` has the schema documented in [Result model](result-model.md):
 
+<!-- example: output result.v1.schema.json -->
 ```json
 {
   "schemaVersion": 1,

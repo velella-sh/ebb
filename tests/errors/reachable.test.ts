@@ -159,7 +159,7 @@ describe("error codes reachable", () => {
 
   it("docsLink returns correct anchor link for each code", () => {
     for (const code of EBB_ERROR_CODES) {
-      assert.equal(docsLink(code), `https://github.com/velella-sh/ebb/blob/main/docs/ERRORS.md#${code}`);
+      assert.equal(docsLink(code), `https://velella.sh/ebb/errors/#${code}`);
     }
   });
 

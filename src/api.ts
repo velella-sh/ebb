@@ -169,7 +169,10 @@ async function fetchWithRetry(url: string, options?: FetchRuleOptions): Promise<
 
   const fetchFn = options?.fetch ?? globalThis.fetch;
   if (typeof fetchFn !== "function") {
-    throw new Error("No global fetch available. Pass a custom fetch implementation in options.fetch.");
+    throw new EbbError(
+      "data-unavailable",
+      "No global fetch available. Pass a custom fetch implementation in options.fetch.",
+    );
   }
 
   const timeoutMs = options?.timeout ?? 5000;
@@ -208,7 +211,10 @@ async function fetchWithRetry(url: string, options?: FetchRuleOptions): Promise<
     return null;
   }
   if (!response.ok) {
-    throw new Error(`Failed to fetch static API component at ${url}: HTTP ${response.status} ${response.statusText}`);
+    throw new EbbError(
+      "data-unavailable",
+      `Failed to fetch static API component at ${url}: HTTP ${response.status} ${response.statusText}`,
+    );
   }
 
   return response;

@@ -1,0 +1,53 @@
+{
+  "result": [
+    {
+      "name": "kotlin",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/JetBrains/kotlin"
+        }
+      ]
+    },
+    {
+      "name": "nodejs",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:docker/library/node"
+        }
+      ]
+    },
+    {
+      "name": "python",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:generic/python"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/python/cpython"
+        }
+      ]
+    },
+    {
+      "name": "varnish",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:docker/library/varnish"
+        }
+      ]
+    },
+    {
+      "name": "vinyl-cache",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:docker/library/varnish"
+        }
+      ]
+    }
+  ]
+}

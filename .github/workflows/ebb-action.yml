@@ -4,6 +4,16 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
+    inputs:
+      release:
+        description: Published Ebb version to test from the v0 ref
+        type: string
+        default: '0.2.2'
+      canary-run:
+        description: Run ID of a canary on the same commit, for the three source reports
+        type: string
+        required: true
 
 permissions:
   contents: read
@@ -49,3 +59,160 @@ jobs:
           purls: |
             pkg:npm/request@2.88.2
           fail-on: none
+
+  public-tags:
+    name: Public Ebb action tags (no checkout)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Record runner and start time
+        id: start
+        run: |
+          echo "start=$(date +%s)" >> "$GITHUB_OUTPUT"
+          node --version
+
+      - name: Run moving major tag
+        id: moving
+        continue-on-error: true
+        uses: velella-sh/ebb@v0
+        with:
+          purls: pkg:npm/request@2.88.2
+          fail-on: none
+
+      - name: Record moving tag elapsed time
+        id: moving-time
+        run: |
+          elapsed=$(( $(date +%s) - START ))
+          echo "elapsed=$elapsed" >> "$GITHUB_OUTPUT"
+          echo "start=$(date +%s)" >> "$GITHUB_OUTPUT"
+        env:
+          START: ${{ steps.start.outputs.start }}
+
+      - name: Run legacy immutable tag
+        id: legacy
+        continue-on-error: true
+        uses: velella-sh/ebb@v0.2.1
+        with:
+          purls: pkg:npm/request@2.88.2
+          fail-on: none
+
+      - name: Record tag outcomes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MOVING_OUTCOME: ${{ steps.moving.outcome }}
+          MOVING_TIME: ${{ steps.moving-time.outputs.elapsed }}
+          LEGACY_OUTCOME: ${{ steps.legacy.outcome }}
+          LEGACY_START: ${{ steps.moving-time.outputs.start }}
+        run: |
+          {
+            echo "### Public Ebb Action tags"
+            echo
+            echo "Runner Node: $(node --version)"
+            echo
+            echo '| Ref | Outcome | Seconds |'
+            echo '| --- | --- | --- |'
+            echo "| v0 | $MOVING_OUTCOME | $MOVING_TIME |"
+            echo "| v0.2.1 | $LEGACY_OUTCOME | $(( $(date +%s) - LEGACY_START )) |"
+          } >> "$GITHUB_STEP_SUMMARY"
+          moving="$(gh api repos/velella-sh/ebb/commits/v0 --jq .sha)"
+          legacy="$(gh api repos/velella-sh/ebb/commits/v0.2.1 --jq .sha)"
+          if [[ "$moving" != "$legacy" ]]; then
+            test "$MOVING_OUTCOME" = success
+          fi
+
+  outside-plan:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      repositories: ${{ steps.entries.outputs.repositories }}
+    steps:
+      - name: Confirm released ref and comparison run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.release }}
+          CANARY_RUN: ${{ inputs.canary-run }}
+        run: |
+          sha=$(gh api "repos/$GITHUB_REPOSITORY/commits/v$VERSION" --jq .sha)
+          major=$(gh api "repos/$GITHUB_REPOSITORY/commits/v0" --jq .sha)
+          gh release view "v$VERSION" --repo "$GITHUB_REPOSITORY" --json isDraft --jq '.isDraft' | grep -Fxq false
+          test "$sha" = "$major"
+          canary=$(gh run view "$CANARY_RUN" --repo "$GITHUB_REPOSITORY" --json headSha --jq .headSha)
+          test "$sha" = "$canary"
+          test "$sha" = "$GITHUB_SHA"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Choose three pinned sources
+        id: entries
+        run: |
+          value=$(jq -c '[.[] | select(.owner + "/" + .name |
+            IN("apache/maven", "encode/httpx", "go-chi/chi"))]' .github/action-canary/repos.json)
+          jq -e 'length == 3' <<< "$value"
+          echo "repositories=$value" >> "$GITHUB_OUTPUT"
+
+  outside-release:
+    name: Public v0 on ${{ matrix.entry.owner }}/${{ matrix.entry.name }}
+    needs: outside-plan
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    strategy:
+      fail-fast: false
+      matrix:
+        entry: ${{ fromJSON(needs.outside-plan.outputs.repositories) }}
+    steps:
+      - name: Check out the pinned source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ matrix.entry.owner }}/${{ matrix.entry.name }}
+          ref: ${{ matrix.entry.sha }}
+          path: source
+          persist-credentials: false
+      - name: Build CycloneDX SBOM
+        env:
+          SYFT_GOLANG_USE_PACKAGES_LIB: 'false'
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
+        with:
+          path: source
+          output-file: outside.cdx.json
+          format: cyclonedx-json
+          upload-artifact: false
+          upload-release-assets: false
+      - name: Record start time
+        id: start
+        run: echo "ms=$(date +%s%3N)" >> "$GITHUB_OUTPUT"
+      - name: Run Ebb from the released v0 tag
+        id: check
+        continue-on-error: true
+        uses: velella-sh/ebb@v0
+        with:
+          file: outside.cdx.json
+          fail-on: end-of-life
+      - name: Compare with the matching canary
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CANARY_RUN: ${{ inputs.canary-run }}
+          REPORT: ${{ steps.check.outputs.report }}
+          OUTCOME: ${{ steps.check.outcome }}
+          START: ${{ steps.start.outputs.ms }}
+          SOURCE: ${{ matrix.entry.owner }}/${{ matrix.entry.name }}
+          ARTIFACT: ${{ matrix.entry.owner }}--${{ matrix.entry.name }}
+        run: |
+          elapsed=$(( $(date +%s%3N) - START ))
+          gh run download "$CANARY_RUN" --repo "$GITHUB_REPOSITORY" --name "canary-$ARTIFACT" --dir comparison
+          actual=$(jq -Sc '{exitCode, components, statuses, summaryFormatVersion}' <<< "$REPORT")
+          expected=$(jq -Sc '{exitCode, components, statuses, summaryFormatVersion}' "comparison/$ARTIFACT.json")
+          test "$actual" = "$expected"
+          jq -e --arg outcome "$OUTCOME" '(.exitCode == 0 and $outcome == "success") or
+            (.exitCode == 1 and $outcome == "failure")' <<< "$REPORT"
+          {
+            echo "### Released Action compared with the source canary"
+            echo
+            echo "Source: $SOURCE"
+            echo "Action runtime: $elapsed ms (source canary: $(jq '.actionMs' "comparison/$ARTIFACT.json") ms)"
+            echo "Summary bytes: $(jq '.summaryBytes' <<< "$REPORT") (source canary: $(jq '.summaryBytes' "comparison/$ARTIFACT.json"))"
+            printf 'Matched counts, exit status, and summary layout: %s.\n' "$actual"
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -1,3 +1,5 @@
+import { toolError } from "../format.js";
+import { EbbError } from "../../errors.js";
 import { sourcesOf } from "../../index.js";
 import type { McpTool, McpToolResult } from "../types.js";
 import { isIsoDate } from "../../registry.js";
@@ -43,30 +45,17 @@ export const sourcesTool: McpTool = {
   handler: (args: Record<string, unknown>): McpToolResult => {
     const ruleId = typeof args.ruleId === "string" ? args.ruleId.trim() : "";
     if (!ruleId) {
-      return {
-        content: [
-          {
-            type: "text",
-            text: "Error: Missing required parameter 'ruleId'.",
-          },
-        ],
-        isError: true,
-      };
+      return toolError(
+        new EbbError("rule-not-found", "Missing required parameter 'ruleId'."),
+        "Pass a rule ID returned by ebb rules.",
+      );
     }
 
     const asOfArg =
       typeof args.as_of === "string" ? args.as_of.trim() : typeof args.asOf === "string" ? args.asOf.trim() : undefined;
 
     if (asOfArg !== undefined && !isIsoDate(asOfArg)) {
-      return {
-        content: [
-          {
-            type: "text",
-            text: `Error: 'as_of' must be a valid date (YYYY-MM-DD), got "${asOfArg}".`,
-          },
-        ],
-        isError: true,
-      };
+      return toolError(new EbbError("invalid-date", `'as_of' must be a valid date (YYYY-MM-DD), got "${asOfArg}".`));
     }
 
     try {
@@ -82,16 +71,7 @@ export const sourcesTool: McpTool = {
         isError: false,
       };
     } catch (err) {
-      const message = err instanceof Error ? err.message : String(err);
-      return {
-        content: [
-          {
-            type: "text",
-            text: `Error: ${message}`,
-          },
-        ],
-        isError: true,
-      };
+      return toolError(err);
     }
   },
 };

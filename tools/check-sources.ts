@@ -23,6 +23,7 @@ const execFileAsync = promisify(execFile);
 import { REGISTRY_V2_SCHEMA_VERSION, staleRules, validateRegistryV2 } from "../src/registry.js";
 import type { RegistryV2, RegistryV2Rule, StaleRule } from "../src/registry.js";
 import { containsDate } from "./source-date.js";
+import { contentFingerprint } from "./vendor-drift/content.js";
 
 export const SOURCE_CHECK_SCHEMA = "ebb.source-check.v1" as const;
 export const SOURCE_LOCK_SCHEMA = "ebb.source-lock.v1" as const;
@@ -41,6 +42,7 @@ export interface LockEntry {
   finalUrl: string;
   title: string | null;
   checkedAt: string;
+  contentHash?: string;
   status?:
     | "ok"
     | "unreachable"
@@ -51,6 +53,7 @@ export interface LockEntry {
     | "date-changed"
     | "archived-only";
   archiveUrl?: string;
+  archivedAt?: string;
   firstFailedAt?: string | undefined;
 }
 
@@ -84,6 +87,7 @@ export interface SourceReport {
   "date-missing"?: { url: string; ruleIds: string[]; deadline: string }[];
   "date-changed"?: { url: string; ruleIds: string[]; expected: string; actual: string | null; pointer?: string }[];
   "archived-only"?: { url: string; archiveUrl: string; reason: string; ruleIds: string[] }[];
+  "content-changed"?: { url: string; before: string; after: string; ruleIds: string[] }[];
 }
 
 export type FailCategory = "stale" | "changed" | "unreachable" | "date-missing" | "date-changed" | "archived-only";
@@ -287,6 +291,7 @@ export async function checkSources(
     "date-missing": dateMissing,
     "date-changed": dateChanged,
     "archived-only": archivedOnly,
+    "content-changed": [],
   };
 
   for (const url of urls) {
@@ -373,6 +378,13 @@ export async function checkSources(
     if (!recorded) {
       report.unrecorded.push({ url, ruleIds: ids(url) });
       continue;
+    }
+
+    if (recorded.contentHash && observation.contentSnippet) {
+      const after = contentFingerprint(observation.contentSnippet);
+      if (recorded.contentHash !== after) {
+        report["content-changed"]!.push({ url, before: recorded.contentHash, after, ruleIds: ids(url) });
+      }
     }
 
     const reasons: ChangeReason[] = [];
@@ -483,12 +495,17 @@ export function updatedLock(
         else if (isDateMissing) status = "date-missing";
         else status = "ok";
       }
+      const contentHash = observation.contentSnippet
+        ? contentFingerprint(observation.contentSnippet)
+        : existing?.contentHash;
       sources[url] = {
         finalUrl: observation.finalUrl,
         title: observation.title,
         checkedAt: now.toISOString().slice(0, 10),
         ...(existing?.status !== undefined || report !== undefined ? { status } : {}),
         ...(existing?.archiveUrl ? { archiveUrl: existing.archiveUrl } : {}),
+        ...(existing?.archivedAt ? { archivedAt: existing.archivedAt } : {}),
+        ...(contentHash ? { contentHash } : {}),
       };
     } else if (existing) {
       sources[url] = existing;
@@ -522,6 +539,7 @@ export function renderSummary(report: SourceReport): string {
     `| Date changed in structured source | ${report["date-changed"]?.length ?? 0} |`,
     `| Blocked by a bot challenge (not verifiable) | ${report.blocked.length} |`,
     `| Not recorded yet | ${report.unrecorded.length} |`,
+    `| Content fingerprint changed (informational) | ${report["content-changed"]?.length ?? 0} |`,
     "",
   ];
   const section = (title: string, items: string[]) => {
@@ -547,6 +565,10 @@ export function renderSummary(report: SourceReport): string {
       (entry) =>
         `- ${entry.url} (${entry.reasons.join(", ")}) → ${entry.current.finalUrl}; rules: ${entry.ruleIds.map((id) => `\`${id}\``).join(", ")}`,
     ),
+  );
+  section(
+    "Content fingerprints changed",
+    (report["content-changed"] ?? []).map(({ url }) => `- ${url}`),
   );
   section(
     "Unreachable sources",
@@ -651,6 +673,7 @@ export async function fetchObservation(
   includeSnippet = false,
   token?: string | undefined,
   fetchFn: typeof fetch = fetch,
+  maxTextLength = 262_144,
 ): Promise<SourceObservation> {
   if (normalizeGitHubBlobUrl(url)) {
     const ghObs = await fetchGitHubFileViaApi(url, token, fetchFn);
@@ -677,7 +700,7 @@ export async function fetchObservation(
       const reader = response.body?.getReader();
       if (reader) {
         const decoder = new TextDecoder();
-        while (head.length < 262_144) {
+        while (head.length < maxTextLength) {
           const { done, value } = await reader.read();
           if (done) break;
           head += decoder.decode(value, { stream: true });

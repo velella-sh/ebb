@@ -4,6 +4,16 @@ description: The open almanac of software end-of-life.
 lang: en
 url: https://velella.sh
 base: /ebb
+redirects:
+  /browser/: "/runtimes/#browser"
+  /bun/: "/runtimes/#bun"
+  /calendar/: "/upcoming/#subscribable-calendar"
+  /coverage-inventories/: /coverage/
+  /deadlines/: "/upcoming/#deadlines-by-month"
+  /deno/: "/runtimes/#deno-and-jsr"
+  /edge/: "/runtimes/#edge-and-workers"
+  /stale/: "/freshness/#stale-rule-review"
+  /trust/: /verify/
 outputs:
   sitemap: true
   page-json: true

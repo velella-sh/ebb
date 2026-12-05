@@ -41,6 +41,7 @@ Ebb 0.2.0 establishes the stable Core API, zero runtime dependencies, multi-runt
 ### 1. Update Imports to the Root Package
 
 :::code-tabs{labels='["Before (0.1.x)", "After (0.2.0)"]'}
+<!-- example: illustrative shows subpaths from Ebb 0.1.x -->
 ```ts
 import { check } from "@velella/ebb/check.js";
 import { bundledRules } from "@velella/ebb/bundled-rules.js";
@@ -55,6 +56,7 @@ import { check, checkAll, replacementFor, rulesFor } from "@velella/ebb";
 ### 2. Evaluating a Single Component
 
 :::code-tabs{labels='["Before (0.1.x)", "After (0.2.0)"]'}
+<!-- example: illustrative shows the Ebb 0.1.x result shape -->
 ```ts
 const result = check("pkg:npm/left-pad", "1.3.0");
 // Return shape was untyped and lacked schemaVersion
@@ -76,6 +78,7 @@ if (result.status !== "ok") {
 ### 3. Migrating Batch Lookups to `checkAll`
 
 :::code-tabs{labels='["Before (Individual Loops)", "After (checkAll)"]'}
+<!-- example: illustrative uses the caller’s preexisting packages array and Ebb 0.1.x API -->
 ```ts
 // Iterating individually caused repeated identity resolution
 const results = packages.map(pkg => check(pkg.purl, pkg.version));
@@ -99,10 +102,12 @@ console.log(`Evaluated ${summary.total} components: ${summary.byStatus.deprecate
 If your application verified Ebb bundle signatures, you no longer need any external Sigstore packages installed in your dependencies.
 
 :::code-tabs{labels='["Before (0.1.x)", "After (0.2.0)"]'}
+<!-- example: illustrative shows the Ebb 0.1.x signature-verification import -->
 ```ts
 // Required sigstore and @sigstore/* peer dependencies
 import { verifyDataBundle } from "@velella/ebb";
 ```
+<!-- example: illustrative requires bundle bytes, detached signature, and verifier options from the caller -->
 ```ts
 import { verifyArtifactSignature, verifyDataBundle } from "@velella/ebb/verify";
 

@@ -45,7 +45,11 @@ test("all authored vectors validate and cite every matching, event and predictio
       const ecosystem = rules[0]?.ecosystem ?? "npm";
       const document = { schemaVersion: registry.schemaVersion, ecosystem, rules };
       assert.ok(validateDocument(document), JSON.stringify(validateDocument.errors));
-      assert.deepEqual(await checkProducer(document, today), [], id);
+      const reviewedThrough = rules.reduce(
+        (day, { provenance }) => (provenance.reviewedAt > day ? provenance.reviewedAt : day),
+        today,
+      );
+      assert.deepEqual(await checkProducer(document, reviewedThrough), [], id);
     }
   }
   assert.equal(validate([{ id: "missing-fields" }]), false);

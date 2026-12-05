@@ -1,0 +1,104 @@
+name: Refresh endoflife.date aliases
+
+on:
+  schedule:
+    - cron: "31 8 * * 2"
+  workflow_dispatch:
+    inputs:
+      recorded_response:
+        description: Path to a recorded products response for tests in a fork
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: endoflife-aliases-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+      - run: npm ci
+      - run: npm run build --silent
+      - name: Compare aliases with the recorded registry
+        id: compare
+        env:
+          RECORDED_RESPONSE: ${{ inputs.recorded_response }}
+        run: |
+          set -euo pipefail
+          today=$(date -u +%F)
+          snapshot=tools/coverage/endoflife-products.json
+          args=()
+          if [ -n "$RECORDED_RESPONSE" ]; then
+            if [ "$GITHUB_REPOSITORY" = "velella-sh/ebb" ]; then
+              echo "Recorded response tests must run in a fork." >&2
+              exit 1
+            fi
+            today=$(jq -er .checkedAt "$snapshot")
+            args+=(--input "$RECORDED_RESPONSE")
+          fi
+          node dist/tools/purl-aliases-endoflife.js --checked-at "$today" "${args[@]}" \
+            --output "$RUNNER_TEMP/aliases.json" --products-output "$RUNNER_TEMP/products.json" \
+            2>"$RUNNER_TEMP/alias-notes.txt"
+          cat "$RUNNER_TEMP/alias-notes.txt"
+          jq -S 'del(.aliases[].checkedAt)' registry/aliases.json > "$RUNNER_TEMP/committed-mappings.json"
+          jq -S 'del(.aliases[].checkedAt)' "$RUNNER_TEMP/aliases.json" > "$RUNNER_TEMP/latest-mappings.json"
+          recorded=$(jq -er .checkedAt "$snapshot")
+          if cmp -s "$RUNNER_TEMP/committed-mappings.json" "$RUNNER_TEMP/latest-mappings.json" &&
+            [ "${recorded:0:7}" = "${today:0:7}" ]; then
+            echo "Alias mappings are unchanged this month."
+            exit 0
+          fi
+          cp "$RUNNER_TEMP/aliases.json" registry/aliases.json
+          cp "$RUNNER_TEMP/products.json" "$snapshot"
+          node_modules/.bin/biome format --write registry/aliases.json "$snapshot"
+          git add registry/aliases.json "$snapshot"
+          if ! git diff --cached --quiet; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Open or update the alias pull request
+        if: steps.compare.outputs.changed == 'true' && (github.ref == 'refs/heads/main' || inputs.recorded_response != '')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RECORDED_RESPONSE: ${{ inputs.recorded_response }}
+        run: |
+          set -euo pipefail
+          branch=automation/endoflife-aliases
+          if [ -n "$RECORDED_RESPONSE" ]; then branch=automation/endoflife-aliases-fixture; fi
+          ref="refs/heads/$branch"
+          remote=$(git ls-remote --refs origin "$ref")
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          title="data: refresh endoflife.date product identifiers"
+          git commit -m "$title"
+          git push --force-with-lease="$ref:${remote%%$'\t'*}" origin "HEAD:$ref"
+
+          body="$RUNNER_TEMP/alias-pr-body.md"
+          {
+            echo "Refresh package identity joins from the published endoflife.date product identifiers."
+            echo
+            echo "Source: https://endoflife.date/api/v1/products/full"
+            echo "Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            if [ -s "$RUNNER_TEMP/alias-notes.txt" ]; then
+              echo
+              echo 'Ambiguous or removed mappings:'
+              sed 's/^/    /' "$RUNNER_TEMP/alias-notes.txt"
+            fi
+          } > "$body"
+          pr=$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$branch" --base "$GITHUB_REF_NAME" \
+            --json number,isCrossRepository --jq '.[] | select(.isCrossRepository | not) | .number')
+          if [ -n "$pr" ]; then
+            gh pr edit "$pr" --repo "$GITHUB_REPOSITORY" --body-file "$body"
+          else
+            gh pr create --repo "$GITHUB_REPOSITORY" --head "$branch" --base "$GITHUB_REF_NAME" \
+              --title "$title" --body-file "$body"
+          fi

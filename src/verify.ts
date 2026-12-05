@@ -1,3 +1,4 @@
+import { EbbError } from "./errors.js";
 /**
  * Artifact and data bundle cryptographic verification for Ebb.
  * Operates with zero runtime dependencies using standard node:crypto.
@@ -65,7 +66,7 @@ export function verify(
       typeof bundle.signature === "string" ? bundle.signature : Buffer.from(bundle.signature).toString("utf8");
   } else {
     if (!signature) {
-      throw new Error("Missing required signature for bundle verification.");
+      throw new EbbError("data-update-failed", "Missing required signature for bundle verification.");
     }
     bundleBytes = typeof bundle === "string" ? Buffer.from(bundle, "utf8") : (bundle as Uint8Array);
     signatureJson = typeof signature === "string" ? signature : Buffer.from(signature).toString("utf8");

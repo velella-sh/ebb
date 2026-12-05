@@ -1,0 +1,240 @@
+{
+  "angular": {
+    "purl": "pkg:npm/%40angular/core",
+    "policy": "https://angular.dev/reference/releases",
+    "fields": {
+      "eol": ["end-of-life", "scheduled-end-of-life"],
+      "support": ["end-of-active-support"]
+    },
+    "reason": "End of LTS is end of official support; the active-support cutoff is a separate phase."
+  },
+  "apache-couchdb": {
+    "purl": "pkg:docker/library/couchdb",
+    "policy": "https://docs.couchdb.org/en/stable/cve/index.html",
+    "fields": {},
+    "reason": "The cited security list does not define the historical end of each upstream release line."
+  },
+  "bun": {
+    "purl": "pkg:generic/bun",
+    "policy": "https://github.com/oven-sh/bun/releases",
+    "fields": {},
+    "reason": "The cited release list does not define a dated support policy."
+  },
+  "caddy": {
+    "purl": "pkg:docker/library/caddy",
+    "policy": "https://github.com/caddyserver/caddy/security",
+    "fields": {},
+    "reason": "The cited security policy does not provide equivalent version-line deadline definitions."
+  },
+  "clickhouse": {
+    "purl": "pkg:docker/library/clickhouse",
+    "policy": "https://clickhouse.com/docs/resources/support-center/knowledge-base/setup-installation/production#how-to-choose-between-clickhouse-releases",
+    "fields": {},
+    "reason": "Ebb has image rules, while the indexed dates cover server releases and release channels."
+  },
+  "couchbase-server": {
+    "purl": "pkg:docker/library/couchbase",
+    "policy": "https://www.couchbase.com/support-policy/enterprise-software/",
+    "fields": {},
+    "reason": "Product support depends on the Couchbase edition; Ebb has image rules."
+  },
+  "deno": {
+    "purl": "pkg:generic/deno",
+    "policy": "https://docs.deno.com/runtime/fundamentals/stability_and_releases/",
+    "fields": {},
+    "reason": "The policy describes release channels; equivalence of the historical deadlines has not been established."
+  },
+  "django": {
+    "purl": "pkg:pypi/django",
+    "policy": "https://www.djangoproject.com/download/#supported-versions",
+    "fields": {
+      "eol": ["end-of-life", "scheduled-end-of-life"],
+      "support": ["end-of-active-support"]
+    },
+    "reason": "End of extended support is the last supported date; the mainstream cutoff ends active support."
+  },
+  "drupal": {
+    "purl": "pkg:docker/library/drupal",
+    "policy": "https://www.drupal.org/about/core/policies/core-release-cycles/schedule",
+    "fields": {},
+    "reason": "Ebb tracks the image, while the cited lifecycle is for Drupal core and its support phases."
+  },
+  "elixir": {
+    "purl": "pkg:generic/elixir",
+    "policy": "https://elixir.hexdocs.pm/compatibility-and-deprecations.html",
+    "fields": {},
+    "reason": "The policy distinguishes platform compatibility and security support; the recorded Ebb event alignment is unverified."
+  },
+  "eslint": {
+    "purl": "pkg:npm/eslint",
+    "policy": "https://eslint.org/version-support/",
+    "fields": {
+      "eol": ["end-of-life", "scheduled-end-of-life"],
+      "support": ["end-of-active-support"]
+    },
+    "reason": "End of maintenance ends upstream support; active support ends when a line enters maintenance."
+  },
+  "go": {
+    "purl": "pkg:docker/library/golang",
+    "policy": "https://go.dev/doc/devel/release#policy",
+    "fields": {},
+    "reason": "The identifier registry joins the official Go image; the Go policy defines maintenance of the Go runtime."
+  },
+  "kubernetes": {
+    "purl": "pkg:generic/kubernetes",
+    "policy": "https://kubernetes.io/releases/patch-releases/",
+    "fields": {
+      "eol": ["end-of-life", "scheduled-end-of-life"],
+      "support": ["end-of-active-support"]
+    },
+    "reason": "End of maintenance ends the patch release series; transition to maintenance ends the standard period."
+  },
+  "laravel": {
+    "purl": "pkg:composer/laravel/framework",
+    "policy": "https://laravel.com/php/docs/13.x/releases#support-policy",
+    "fields": {
+      "eol": ["end-of-life", "scheduled-end-of-life", "end-of-support"],
+      "support": ["end-of-active-support"]
+    },
+    "reason": "Security-fix cutoff ends support; bug-fix cutoff ends active support."
+  },
+  "log4j": {
+    "purl": "pkg:maven/log4j/log4j",
+    "policy": "https://logging.apache.org/security.html",
+    "fields": {},
+    "reason": "Historical Log4j component and release-family definitions require review before matching dates."
+  },
+  "mariadb": {
+    "purl": "pkg:docker/library/mariadb",
+    "policy": "https://mariadb.org/about/#maintenance-policy",
+    "fields": {},
+    "reason": "Ebb tracks an image, while the policy distinguishes MariaDB distribution and extended support channels."
+  },
+  "mysql": {
+    "purl": "pkg:generic/mysql",
+    "policy": "https://www.oracle.com/us/support/library/lifetime-support-technology-069183.pdf",
+    "fields": {},
+    "reason": "The policy uses Oracle Premier, Extended and Sustaining Support; a generic support end does not identify a phase."
+  },
+  "nextjs": {
+    "purl": "pkg:npm/next",
+    "policy": "https://nextjs.org/support-policy",
+    "fields": {},
+    "reason": "The vendor defines Active and Maintenance LTS, but historical alignment with Ebb dates is unverified."
+  },
+  "nodejs": {
+    "purl": "pkg:generic/nodejs",
+    "policy": "https://nodejs.org/en/about/previous-releases",
+    "fields": {
+      "eol": ["end-of-life", "scheduled-end-of-life"],
+      "support": ["end-of-active-support"]
+    },
+    "reason": "EOL is the last supported point of the major line; Maintenance LTS starts after Active LTS."
+  },
+  "php": {
+    "purl": "pkg:generic/php",
+    "policy": "https://www.php.net/supported-versions.php",
+    "fields": {
+      "eol": ["end-of-life", "scheduled-end-of-life"],
+      "support": ["end-of-active-support"]
+    },
+    "reason": "End of security support is EOL; the end of active support is separate."
+  },
+  "phpmyadmin": {
+    "purl": "pkg:docker/library/phpmyadmin",
+    "policy": "https://www.phpmyadmin.net/downloads/#versions",
+    "fields": {},
+    "reason": "Ebb tracks the official image; the linked dates describe the application release branches."
+  },
+  "postgresql": {
+    "purl": "pkg:generic/postgresql",
+    "policy": "https://www.postgresql.org/support/versioning/",
+    "fields": {
+      "eol": ["end-of-life", "scheduled-end-of-life"]
+    },
+    "reason": "Final release is the end of community support for that major line."
+  },
+  "powershell": {
+    "purl": "pkg:generic/powershell",
+    "policy": "https://learn.microsoft.com/powershell/scripting/install/powershell-support-lifecycle",
+    "fields": {},
+    "reason": "Support varies with .NET and platform; equivalence of the indexed and Ebb milestones has not been established."
+  },
+  "protractor": {
+    "purl": "pkg:npm/protractor",
+    "policy": null,
+    "fields": {},
+    "reason": "No vendor release policy is listed by the upstream index."
+  },
+  "python": {
+    "purl": "pkg:generic/python",
+    "policy": "https://devguide.python.org/versions/",
+    "fields": {
+      "eol": ["end-of-life", "scheduled-end-of-life"],
+      "support": ["end-of-active-support"]
+    },
+    "reason": "End of life ends security maintenance; transition to security-only ends bug-fix support."
+  },
+  "rails": {
+    "purl": "pkg:gem/rails",
+    "policy": "https://rubyonrails.org/maintenance",
+    "fields": {
+      "eol": ["end-of-life", "scheduled-end-of-life"],
+      "support": ["end-of-active-support"]
+    },
+    "reason": "End of security maintenance is end of support; end of bug-fix maintenance ends active support."
+  },
+  "react-native": {
+    "purl": "pkg:npm/react-native",
+    "policy": "https://github.com/reactwg/react-native-releases/blob/main/docs/support.md",
+    "fields": {},
+    "reason": "The policy distinguishes supported and unsupported release statuses; equivalence of dated milestones is unverified."
+  },
+  "redis": {
+    "purl": "pkg:generic/redis",
+    "policy": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
+    "fields": {},
+    "reason": "Upstream Redis versions and editions have distinct support windows; the generic Ebb rule alignment is unverified."
+  },
+  "ruby": {
+    "purl": "pkg:generic/ruby",
+    "policy": "https://www.ruby-lang.org/en/downloads/branches/",
+    "fields": {
+      "eol": ["end-of-life", "scheduled-end-of-life"]
+    },
+    "reason": "The branch lifecycle distinguishes EOL from security and normal maintenance."
+  },
+  "spring-boot": {
+    "purl": "pkg:maven/org.springframework.boot/spring-boot",
+    "policy": "https://spring.io/projects/spring-boot#support",
+    "fields": {
+      "eol": ["end-of-support"],
+      "extendedSupport": ["end-of-extended-support"]
+    },
+    "reason": "Open-source support and enterprise support end on separately published dates."
+  },
+  "terraform": {
+    "purl": "pkg:generic/terraform",
+    "policy": "https://support.hashicorp.com/hc/en-us/articles/360021185113-Support-Period-and-End-of-Life-EOL-Policy",
+    "fields": {},
+    "reason": "The vendor policy distinguishes Terraform editions and release channels; alignment with historical cycle values is unverified."
+  },
+  "traefik": {
+    "purl": "pkg:docker/library/traefik",
+    "policy": "https://doc.traefik.io/traefik/deprecation/releases",
+    "fields": {},
+    "reason": "Ebb tracks the official image and the policy covers support for Traefik Proxy releases."
+  },
+  "vue": {
+    "purl": "pkg:npm/vue",
+    "policy": "https://vuejs.org/about/releases.html",
+    "fields": {},
+    "reason": "The policy distinguishes current versions, Vue 2 EOL and paid extended support; dated milestone alignment is unverified."
+  },
+  "zookeeper": {
+    "purl": "pkg:docker/library/zookeeper",
+    "policy": "https://zookeeper.apache.org/releases/",
+    "fields": {},
+    "reason": "Ebb tracks the official image; the upstream lifecycle labels are for project releases."
+  }
+}

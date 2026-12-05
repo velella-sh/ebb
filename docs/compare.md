@@ -55,7 +55,7 @@ Honest engineering requires recognizing where other tools are superior:
 
 Ebb focuses on what automated tooling, CI pipelines, and AI coding agents need:
 
-1. **Standardized PURLs and VERS ranges**: Query `pkg:npm/request@2.88.2` or `pkg:generic/nodejs@20.18.0` without translating into custom product slugs.
+1. **Standardized PURLs and VERS ranges**: Query `pkg:npm/request@2.88.2` or `pkg:github/nodejs/node@20.18.0` without translating into custom product slugs.
 2. **Zero-dependency, offline speed**: The library executes in microseconds without network round-trips.
 3. **Structured migration guidance**: Every deprecated rule suggests replacements and concrete migration steps.
 4. **Agent guardrails**: Built-in MCP server (`npx -y @velella/ebb mcp`) and skills to prevent LLMs from generating deprecated code.

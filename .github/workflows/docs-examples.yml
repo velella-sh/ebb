@@ -1,0 +1,62 @@
+name: Documentation examples
+
+on:
+  pull_request:
+    paths:
+      - README.md
+      - action/README.md
+      - validate/README.md
+      - docs/**
+      - src/**
+      - schemas/**
+      - "llms*.txt"
+      - registry/**
+      - tools/docs-examples/**
+      - tests/docs-examples/**
+      - tests/docs-commands.test.ts
+      - package.json
+      - package-lock.json
+      - .github/workflows/docs-examples.yml
+  push:
+    branches: [main]
+    tags: ["v[0-9]*"]
+  workflow_dispatch:
+    inputs:
+      published_version:
+        description: Exact npm version to verify against README examples
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-examples-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  docs-examples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm run build
+      - name: Check examples against the packed package
+        if: github.event_name != 'workflow_dispatch'
+        run: node dist/tools/docs-examples/check.js
+      - name: Verify the exact published npm version
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          EBB_DOCS_PUBLISHED_VERSION: ${{ inputs.published_version }}
+        run: node dist/tools/docs-examples/check.js --readme --published "$EBB_DOCS_PUBLISHED_VERSION"
+      - name: Verify Action tags
+        if: always() && github.event_name != 'workflow_dispatch'
+        env:
+          EBB_DOCS_GITHUB_TOKEN: ${{ github.token }}
+        run: node --test dist/tests/docs-examples/refs.test.js

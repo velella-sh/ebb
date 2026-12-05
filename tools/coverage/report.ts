@@ -8,13 +8,21 @@ import { confidenceOf } from "../../src/confidence.js";
 import { purlIdentity } from "../../src/purl.js";
 import { DEFAULT_MAX_REVIEW_AGE_DAYS, isIsoDate, type RegistryV2Rule } from "../../src/registry.js";
 import { type LockEntry, SOURCE_LOCK_SCHEMA } from "../check-sources.js";
+import type { AliasEntry } from "../purl-aliases-endoflife.js";
 import { readSiteRelease, type SiteReleaseInput } from "../site-data/release.js";
 import { readSiteReleaseLog } from "../site-data/releases.js";
 import { compareText, markdownText } from "../successors-audit.js";
 import { renderCoverageCard } from "./card.js";
+import { endoflifeOverlap, renderEndoflifeOverlap } from "./eoldate-overlap.js";
 import { buildGaps, gapKinds, type ProductRequest, renderGaps, type SourceHealth } from "./gaps.js";
 import { archiveWeeks, type CoverageWeek, loadWeeks, weekOf } from "./history.js";
 import { type ExpectedRuntime, loadExpectedRuntimes } from "./runtimes.js";
+import {
+  newestTopPackages,
+  renderTopPackages,
+  TOP_PACKAGES_DIRECTORY,
+  type TopPackageMetrics,
+} from "./top-packages.js";
 
 type Observation = Pick<LockEntry, "checkedAt" | "status" | "archiveUrl"> & { archivedAt?: string };
 interface Inputs {
@@ -28,6 +36,8 @@ interface Inputs {
   freshness: Readonly<Record<string, number>>;
   sourceLock: Readonly<Record<string, Observation>>;
   requests?: readonly ProductRequest[] | undefined;
+  overlap?: ReturnType<typeof endoflifeOverlap>;
+  topPackages?: TopPackageMetrics;
 }
 
 const countBy = (values: readonly string[]) =>
@@ -89,6 +99,7 @@ export function buildCoverage(input: Inputs) {
     freshness: input.freshness,
     sources: states,
     requests: input.requests,
+    topPackages: input.topPackages,
   });
   const totals = summarize(rules, asOf, states);
   const grouped = new Map<string, RegistryV2Rule[]>();
@@ -115,6 +126,8 @@ export function buildCoverage(input: Inputs) {
     totals,
     ecosystems,
     gaps,
+    ...(input.overlap ? { overlap: input.overlap } : {}),
+    ...(input.topPackages ? { topPackages: input.topPackages } : {}),
   };
 }
 
@@ -137,7 +150,10 @@ export function renderCoverage(report: Coverage, history: readonly CoverageWeek[
     `Evidence comprises ${totals.sources} unique primary URLs. Archived evidence was recorded for ${totals.archivedSources} of them. ${totals.reviewsWithDates} rules have a dated review at this reference date.`,
     "",
     ...gapKinds
-      .filter((kind) => kind !== "requested-product" || requestsAvailable)
+      .filter(
+        (kind) =>
+          (kind !== "requested-product" || requestsAvailable) && (kind !== "flagged-top-package" || report.topPackages),
+      )
       .map((kind) => `- ${kind}: ${report.gaps.entries.filter((entry) => entry.kind === kind).length}`),
     "",
     ...(requestsAvailable ? [] : ["Open product requests were unavailable for this build.", ""]),
@@ -152,6 +168,8 @@ export function renderCoverage(report: Coverage, history: readonly CoverageWeek[
         `| ${markdownText(row.ecosystem)} | ${row.components} | ${row.rules} | ${pairs(row.byEvent)} | ${row.futureDated} | ${pairs(row.byConfidence)} | ${row.medianReviewDays ?? "—"} (${row.reviewsWithDates}) | ${pairs(row.bySourceStatus)} | ${row.archivedSources} / ${row.sources} |`,
     ),
     "",
+    ...(report.overlap ? renderEndoflifeOverlap(report.overlap) : []),
+    ...(report.topPackages ? renderTopPackages(report.topPackages) : []),
     "## Recorded weekly trend",
     "",
     "| Week (UTC) | Data version | Rules | Components | Recorded gaps | Product requests |",
@@ -175,12 +193,15 @@ async function loadCoverageInputs(
   checkout: string,
   requestsFile?: string,
 ): Promise<Inputs> {
-  const [rules, log, bundle, lock, runtimes] = await Promise.all([
+  const [rules, log, bundle, lock, runtimes, aliases, products, topPackages] = await Promise.all([
     readSiteRelease(input),
     readSiteReleaseLog(input),
     readFile(input.bundlePath),
     readFile(join(root, "registry/sources.lock.json")),
     loadExpectedRuntimes(),
+    readFile(join(root, "registry/aliases.json"), "utf8"),
+    readFile(join(root, "tools/coverage/endoflife-products.json"), "utf8"),
+    newestTopPackages(join(root, TOP_PACKAGES_DIRECTORY), asOf),
   ]);
   if (sha(bundle) !== input.sha256 || !log.at(-1) || log.at(-1)!.createdAt.slice(0, 10) > asOf) {
     throw new Error("Coverage needs explicitly pinned, signed data no later than the UTC reference date.");
@@ -222,6 +243,8 @@ async function loadCoverageInputs(
     freshness,
     sourceLock: sourceLock.sources,
     requests,
+    overlap: endoflifeOverlap(JSON.parse(products), (JSON.parse(aliases) as { aliases: AliasEntry[] }).aliases, rules),
+    ...(topPackages ? { topPackages } : {}),
   };
 }
 
@@ -296,9 +319,13 @@ async function main(args: string[]) {
       report,
       weeks.filter((item) => item.week <= report.headline.week),
     ),
-    renderGaps(report.gaps, asOf, version),
+    renderGaps(report.gaps, asOf, version, report.topPackages),
   ];
-  const card = renderCoverageCard(report.headline, await readFile(join(root, "docs/brand/mark-light.svg"), "utf8"));
+  const card = renderCoverageCard(
+    report.headline,
+    await readFile(join(root, "docs/brand/mark-light.svg"), "utf8"),
+    report.topPackages,
+  );
   await Promise.all([
     writeFile(join(out, "coverage-report.json"), jsonify(report)),
     writeFile(join(out, "coverage-report.md"), coverage),

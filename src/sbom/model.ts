@@ -1,3 +1,4 @@
+import { EbbError } from "../errors.js";
 import { check } from "../check.js";
 import { resolveCandidateRules } from "../check-core.js";
 import type { ReplacementItem } from "../domain.js";
@@ -34,7 +35,8 @@ export function isRecord(value: unknown): value is JsonRecord {
 
 export function records(value: unknown, name: string): JsonRecord[] {
   if (value === undefined) return [];
-  if (!Array.isArray(value) || !value.every(isRecord)) throw new Error(`Invalid SBOM ${name}: expected objects.`);
+  if (!Array.isArray(value) || !value.every(isRecord))
+    throw new EbbError("data-unavailable", `Invalid SBOM ${name}: expected objects.`);
   return value;
 }
 

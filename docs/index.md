@@ -23,7 +23,7 @@ features:
   - title: Trust and verification
     description: Every rule cites an authoritative source, and every data bundle is signed and checked.
     icon: check
-    url: /trust/
+    url: /verify/
 ---
 
 ## The Ebb Lifecycle Format

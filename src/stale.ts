@@ -30,6 +30,7 @@ export const STALE_ISSUE_LABELS = ["good first issue", "type: task", "area: data
 
 const MS_PER_DAY = 86_400_000;
 
+/** Filters and age thresholds for reviewing evidence freshness. */
 export interface StaleOptions {
   /**
    * Review-age threshold that overrides every registry's `freshness.maxReviewAgeDays`.
@@ -55,30 +56,46 @@ export interface StaleOptions {
   readonly soonWithin?: string | number | undefined;
 }
 
+/** One rule whose evidence is stale or will soon need review. */
 export interface StaleFinding {
+  /** Stable identifier of the registry rule. */
   readonly ruleId: string;
+  /** Registry ecosystem containing the rule. */
   readonly ecosystem: string;
+  /** Short description of the lifecycle claim. */
   readonly title: string;
+  /** UTC calendar day the rule was last reviewed. */
   readonly reviewedAt: string;
+  /** Reviewer named in the rule provenance. */
   readonly reviewer: string;
+  /** Whole UTC days since the rule was reviewed. */
   readonly ageDays: number;
+  /** Maximum review age in days that applies to this rule. */
   readonly maxReviewAgeDays: number;
   /**
    * Whole UTC days until the rule becomes stale.
    * `0` means it became stale on `asOf`; negative means it has been stale longer.
    */
   readonly daysUntilStale: number;
+  /** Package URL of the affected component. */
   readonly purl: string;
 }
 
+/** Summary of evidence freshness across the selected rules. */
 export interface StaleResult {
+  /** Schema version of the freshness result. */
   readonly schemaVersion: typeof STALE_SCHEMA_VERSION;
+  /** UTC calendar day used to evaluate review age. */
   readonly asOf: string;
   /** Threshold used when `olderThan` was set; otherwise null. */
   readonly olderThan: string | null;
+  /** Normalized window for reviews that are due soon. */
   readonly soonWithin: string;
+  /** Rules that already need review. */
   readonly stale: readonly StaleFinding[];
+  /** Rules that will need review within the configured window. */
   readonly staleSoon: readonly StaleFinding[];
+  /** Counts of evaluated, stale, and soon-due rules. */
   readonly counts: {
     readonly stale: number;
     readonly staleSoon: number;

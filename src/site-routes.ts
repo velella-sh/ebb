@@ -1,3 +1,4 @@
+import { EbbError } from "./errors.js";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -32,7 +33,7 @@ export const routeIdsDigest = (ids: readonly string[]) => createHash("sha256").u
 
 export function unpackRuleRoutes(packed: PackedRoutes, baseline: readonly string[]): Map<string, string> {
   if (routeIdsDigest(baseline) !== packed.baseline)
-    throw new Error("Ebb's bundled rule route catalogue does not match its dictionary.");
+    throw new EbbError("internal", "Ebb's bundled rule route catalogue does not match its dictionary.");
   const excluded = new Set(packed.excluded);
   return new Map(
     [...baseline.filter((id) => !excluded.has(id)), ...packed.additional].map((id) => [

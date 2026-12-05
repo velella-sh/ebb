@@ -53,9 +53,11 @@ export interface ActiveData {
   readSync(path: string): unknown;
 }
 
+/** Options for selecting the local lifecycle dataset. */
 export interface DataSourceOptions {
   /** Directory holding downloaded data; see {@link defaultCacheDirectory}. */
   cacheDirectory?: string;
+  /** Reader version used to check bundle compatibility. */
   ebbVersion?: string;
   /**
    * Use exactly this data: a bundle version such as `2026.10.01` that is in the cache, or `bundled` for the data
@@ -63,7 +65,9 @@ export interface DataSourceOptions {
    * fallback, so a CI run that pins its data either uses it or stops.
    */
   pinnedVersion?: string;
+  /** Policy identifying acceptable signers for verified bundles. */
   signerPolicy?: SignerPolicy;
+  /** Trusted root used when verifying signatures. */
   trustedRoot?: Parameters<typeof verifyArtifactSignature>[3];
   /**
    * Replaces the signature check. Only tests use this, to exercise everything after the signature (format,

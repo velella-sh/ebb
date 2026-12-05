@@ -7,7 +7,7 @@
 // @public
 export function asOf(date: string, options?: AsOfOptions): AsOfClient;
 
-// @public (undocumented)
+// @public
 export interface AsOfClient {
     readonly asOf: string;
     check(purlOrName: string, version: string): CheckResult;
@@ -19,28 +19,28 @@ export interface AsOfClient {
     upcoming(options?: Omit<UpcomingOptions, "asOf">): UpcomingResult;
 }
 
-// @public (undocumented)
+// @public
 export interface AsOfOptions {
     readonly rules?: readonly Rule[] | undefined;
 }
 
 // @public
+export function check(purlOrName: string, version: string, options?: CheckOptions): CheckResult;
+
+// @public @deprecated
 export function check(purlOrName: string, version: string, asOf?: string): CheckResult;
 
 // @public
-export function checkAll(items: Iterable<CheckAllItem>): CheckAllResult;
+export function checkAll(items: Iterable<CheckAllItem>, options?: CheckOptions): CheckAllResult;
 
 // @public
 export type CheckAllEntry = CheckResult | CheckAllError;
 
 // @public
 export interface CheckAllError {
-    // (undocumented)
     readonly code: CheckAllErrorCode;
     readonly index: number;
-    // (undocumented)
     readonly message: string;
-    // (undocumented)
     readonly status: "error";
 }
 
@@ -49,17 +49,13 @@ export type CheckAllErrorCode = EbbErrorCode | "unknown-product" | "ambiguous-pr
 
 // @public
 export interface CheckAllItem {
-    // (undocumented)
     readonly purl: string;
-    // (undocumented)
     readonly version: string;
 }
 
 // @public
 export interface CheckAllResult {
-    // (undocumented)
     results: CheckAllEntry[];
-    // (undocumented)
     summary: CheckAllSummary;
 }
 
@@ -78,6 +74,11 @@ export type CheckEvent = ResultEvent;
 export type CheckMatch = ResultMatch;
 
 // @public
+export interface CheckOptions {
+    asOf?: string;
+}
+
+// @public
 export type CheckResult = Result;
 
 // @public
@@ -86,35 +87,27 @@ export type CheckStatus = ResultStatus;
 // @public
 export function createEbb(options: CreateEbbOptions): EbbInstance;
 
-// @public (undocumented)
+// @public
 export interface CreateEbbOptions {
     asOf?: string;
     ecosystems: readonly EcosystemInput[];
 }
 
-// @public (undocumented)
+// @public
 export interface DataBundle {
-    // (undocumented)
     files: Record<string, Record<string, unknown>>;
     // Warning: (ae-forgotten-export) The symbol "DataBundleManifest" needs to be exported by the entry point index.d.ts
-    //
-    // (undocumented)
     manifest: DataBundleManifest;
 }
 
-// @public (undocumented)
+// @public
 export interface DataSourceOptions {
     cacheDirectory?: string;
-    // (undocumented)
     ebbVersion?: string;
     pinnedVersion?: string;
     // Warning: (ae-forgotten-export) The symbol "SignerPolicy" needs to be exported by the entry point index.d.ts
-    //
-    // (undocumented)
     signerPolicy?: SignerPolicy;
     // Warning: (ae-forgotten-export) The symbol "verifyArtifactSignature" needs to be exported by the entry point index.d.ts
-    //
-    // (undocumented)
     trustedRoot?: Parameters<typeof verifyArtifactSignature>[3];
     // Warning: (ae-forgotten-export) The symbol "VerifiedSigner" needs to be exported by the entry point index.d.ts
     verifySignature?: (bytes: Uint8Array, signatureJson: string) => VerifiedSigner;
@@ -122,11 +115,13 @@ export interface DataSourceOptions {
 
 // Warning: (ae-forgotten-export) The symbol "EBB_ERROR_CODES" needs to be exported by the entry point index.d.ts
 //
-// @public (undocumented)
+// @public
 export type EbbErrorCode = (typeof EBB_ERROR_CODES)[number];
 
-// @public (undocumented)
+// @public
 export interface EbbInstance {
+    check(purlOrName: string, version: string, options?: CheckOptions): CheckResult;
+    // @deprecated
     check(purlOrName: string, version: string, asOf?: string): CheckResult;
     checkAll(items: Iterable<CheckAllItem>): CheckAllResult;
     readonly loadedEcosystems: readonly string[];
@@ -134,182 +129,126 @@ export interface EbbInstance {
     rulesFor(purl: string, options?: RulesForOptions): Rule[];
 }
 
-// @public (undocumented)
+// @public
 export interface EcosystemDataInput {
     // Warning: (ae-forgotten-export) The symbol "RegistryV2" needs to be exported by the entry point index.d.ts
-    //
-    // (undocumented)
     data?: RegistryV2;
-    // (undocumented)
     ecosystem?: string;
-    // (undocumented)
     rules: readonly RegistryV2Rule[];
 }
 
-// @public (undocumented)
+// @public
 export type EcosystemInput = string | EcosystemDataInput | readonly RegistryV2Rule[];
 
 // @public
 export interface EvidenceSource {
-    // (undocumented)
     accessedAt?: string;
-    // (undocumented)
     archivedAt?: string;
-    // (undocumented)
     archiveUrl?: string;
-    // (undocumented)
     pointer?: string;
-    // (undocumented)
     title: string;
-    // (undocumented)
     url: string;
 }
 
 // Warning: (ae-forgotten-export) The symbol "lifecycleEvents" needs to be exported by the entry point index.d.ts
 //
-// @public (undocumented)
+// @public
 export type LifecycleEvent = (typeof lifecycleEvents)[number];
 
 // @public
 export function preload(ecosystems?: readonly string[]): Promise<void>;
 
-// @public (undocumented)
+// @public
 export interface Provenance {
     importer?: string;
     importerVersion?: string;
     method: ProvenanceMethod;
     observedAt: string;
     reviewedAt: string;
-    // (undocumented)
     reviewer: string;
     reviewers?: string[];
 }
 
 // Warning: (ae-forgotten-export) The symbol "provenanceMethods" needs to be exported by the entry point index.d.ts
 //
-// @public (undocumented)
+// @public
 export type ProvenanceMethod = (typeof provenanceMethods)[number];
 
 // @public
 export function recent(options?: RecentOptions): RecentResult;
 
-// @public (undocumented)
+// @public
 export interface RecentItem {
-    // (undocumented)
     readonly datePrecision?: "day" | "month" | undefined;
-    // (undocumented)
     readonly daysAgo: number;
-    // (undocumented)
     readonly deadline: string;
-    // (undocumented)
     readonly ecosystem: string;
-    // (undocumented)
     readonly estimated: boolean;
-    // (undocumented)
     readonly event: LifecycleEvent;
-    // (undocumented)
     readonly purl: string;
-    // (undocumented)
     readonly replacement: string | null;
-    // (undocumented)
     readonly reviewedAt: string | null;
-    // (undocumented)
     readonly ruleId: string;
-    // (undocumented)
     readonly severity: Severity;
-    // (undocumented)
     readonly sources: EvidenceSource[];
-    // (undocumented)
     readonly title: string;
 }
 
-// @public (undocumented)
+// @public
 export interface RecentOptions {
-    // (undocumented)
     readonly asOf?: string | undefined;
-    // (undocumented)
     readonly ecosystem?: string | readonly string[] | undefined;
-    // (undocumented)
     readonly purls?: readonly string[] | undefined;
-    // (undocumented)
     readonly rules?: readonly RegistryV2Rule[] | undefined;
-    // (undocumented)
     readonly within?: string | number | undefined;
 }
 
-// @public (undocumented)
+// @public
 export interface RecentResult {
-    // (undocumented)
     readonly asOf: string;
-    // (undocumented)
     readonly count: number;
-    // (undocumented)
     readonly items: RecentItem[];
-    // (undocumented)
     readonly since: string;
-    // (undocumented)
     readonly within: string;
 }
 
-// @public (undocumented)
+// @public
 export interface RegistryV2Rule {
     [extension: `x-${string}`]: Record<string, unknown>;
     confidence?: RuleConfidence;
     confidenceNote?: string;
-    // (undocumented)
     deadline?: string;
-    // (undocumented)
     ecosystem: string;
-    // (undocumented)
     event: LifecycleEvent;
-    // (undocumented)
     id: string;
     // Warning: (ae-forgotten-export) The symbol "MigrationGuidance" needs to be exported by the entry point index.d.ts
-    //
-    // (undocumented)
     migration?: MigrationGuidance;
-    // (undocumented)
     provenance: Provenance;
-    // (undocumented)
     purl: string;
     renamedFrom?: string;
-    // (undocumented)
     replacement?: string;
     replacements?: ReplacementItem[];
     // Warning: (ae-forgotten-export) The symbol "ReplacementRequirements" needs to be exported by the entry point index.d.ts
     requires?: ReplacementRequirements;
-    // (undocumented)
     severity: Severity;
     sourceCheckedAt?: string;
-    // (undocumented)
     sources: EvidenceSource[];
     sourceStatus?: string;
-    // (undocumented)
     summary: string;
-    // (undocumented)
     title: string;
     url?: string;
     // Warning: (ae-forgotten-export) The symbol "UsageMatcher" needs to be exported by the entry point index.d.ts
-    //
-    // (undocumented)
     usage?: UsageMatcher[];
-    // (undocumented)
     vers: string;
 }
 
 // @public
 export interface ReleaseLine {
-    // (undocumented)
     readonly endDate: string | null;
-    // (undocumented)
     readonly event: LifecycleEvent;
-    // (undocumented)
     readonly id: string;
-    // (undocumented)
     readonly ruleId: string;
-    // (undocumented)
     readonly status: ReleaseLineStatus;
-    // (undocumented)
     readonly vers: string;
 }
 
@@ -321,15 +260,10 @@ export function replacementFor(purl: string, version: string): string | null;
 
 // @public
 export interface ReplacementItem {
-    // (undocumented)
     kind: ReplacementKind;
-    // (undocumented)
     name: string;
-    // (undocumented)
     note?: string;
-    // (undocumented)
     purl: string;
-    // (undocumented)
     vers?: string;
 }
 
@@ -339,7 +273,7 @@ export type ReplacementKind = "successor" | "alternative" | "upgrade";
 // @public
 export function replacementsFor(purl: string, version: string): ReplacementItem[];
 
-// @public
+// @public @deprecated
 export interface Result {
     asOf?: string;
     extendedSupportUntil?: string;
@@ -350,10 +284,10 @@ export interface Result {
     version: string;
 }
 
-// @public
+// @public @deprecated
 export type ResultEvent = Exclude<ResultStatus, "ok">;
 
-// @public
+// @public @deprecated
 export interface ResultMatch {
     confidence?: RuleConfidence;
     date: string | null;
@@ -370,7 +304,7 @@ export interface ResultMatch {
 
 // Warning: (ae-forgotten-export) The symbol "resultStatuses" needs to be exported by the entry point index.d.ts
 //
-// @public
+// @public @deprecated
 export type ResultStatus = (typeof resultStatuses)[number];
 
 // @public
@@ -387,14 +321,13 @@ export function rulesFor(purl: string, options?: RulesForOptions): Rule[];
 
 // @public
 export interface RulesForOptions {
-    // (undocumented)
     event?: RuleEvent | undefined;
 }
 
 // @public
 export type Severity = "info" | "low" | "medium" | "high" | "critical";
 
-// @public (undocumented)
+// @public
 export interface SourceEntry {
     readonly accessedAt?: string | undefined;
     readonly archivedAt?: string | undefined;
@@ -405,79 +338,58 @@ export interface SourceEntry {
     readonly url: string;
 }
 
-// @public (undocumented)
+// @public
 export type SourceHealthStatus = "ok" | "unreachable" | "changed" | "blocked" | "unrecorded" | "unknown";
 
 // @public
 export function sourcesOf(ruleId: string, options?: SourcesOfOptions): SourcesOfResult;
 
-// @public (undocumented)
+// @public
 export interface SourcesOfOptions {
     readonly asOf?: string | undefined;
     readonly registries?: readonly RegistryV2[] | undefined;
     readonly rules?: readonly RegistryV2Rule[] | undefined;
 }
 
-// @public (undocumented)
+// @public
 export interface SourcesOfResult {
-    // (undocumented)
     readonly deadline?: string | undefined;
-    // (undocumented)
     readonly ecosystem: string;
-    // (undocumented)
     readonly event: LifecycleEvent;
     readonly importer?: string | undefined;
     readonly importerVersion?: string | undefined;
     readonly method?: ProvenanceMethod | undefined;
-    // (undocumented)
     readonly observedAt: string;
     readonly provenance?: Provenance | undefined;
-    // (undocumented)
     readonly purl: string;
-    // (undocumented)
     readonly replacement?: string | undefined;
-    // (undocumented)
     readonly reviewedAt: string;
-    // (undocumented)
     readonly reviewer: string;
     readonly reviewers?: readonly string[] | undefined;
-    // (undocumented)
     readonly ruleId: string;
-    // (undocumented)
     readonly severity: Severity;
-    // (undocumented)
     readonly sources: readonly SourceEntry[];
-    // (undocumented)
     readonly summary: string;
-    // (undocumented)
     readonly title: string;
 }
 
 // @public
 export function stale(options?: StaleOptions): StaleResult;
 
-// @public (undocumented)
+// @public
 export interface StaleFinding {
-    // (undocumented)
     readonly ageDays: number;
     readonly daysUntilStale: number;
-    // (undocumented)
     readonly ecosystem: string;
-    // (undocumented)
     readonly maxReviewAgeDays: number;
-    // (undocumented)
     readonly purl: string;
-    // (undocumented)
     readonly reviewedAt: string;
-    // (undocumented)
     readonly reviewer: string;
-    // (undocumented)
     readonly ruleId: string;
-    // (undocumented)
     readonly title: string;
 }
 
-// @public (undocumented)
+// @public
 export interface StaleOptions {
     readonly asOf?: string | undefined;
     readonly clock?: (() => Date) | undefined;
@@ -488,11 +400,9 @@ export interface StaleOptions {
     readonly soonWithin?: string | number | undefined;
 }
 
-// @public (undocumented)
+// @public
 export interface StaleResult {
-    // (undocumented)
     readonly asOf: string;
-    // (undocumented)
     readonly counts: {
         readonly stale: number;
         readonly staleSoon: number;
@@ -501,21 +411,16 @@ export interface StaleResult {
     };
     readonly olderThan: string | null;
     // Warning: (ae-forgotten-export) The symbol "STALE_SCHEMA_VERSION" needs to be exported by the entry point index.d.ts
-    //
-    // (undocumented)
     readonly schemaVersion: typeof STALE_SCHEMA_VERSION;
-    // (undocumented)
     readonly soonWithin: string;
-    // (undocumented)
     readonly stale: readonly StaleFinding[];
-    // (undocumented)
     readonly staleSoon: readonly StaleFinding[];
 }
 
 // @public
 export function supportedVersions(purlOrName: string, options?: SupportedVersionsOptions): SupportedVersionsResult;
 
-// @public (undocumented)
+// @public
 export interface SupportedVersionsOptions {
     readonly asOf?: string | undefined;
     readonly rules?: readonly RegistryV2Rule[] | undefined;
@@ -523,23 +428,19 @@ export interface SupportedVersionsOptions {
 
 // @public
 export interface SupportedVersionsResult {
-    // (undocumented)
     readonly asOf: string;
     readonly complete: boolean;
-    // (undocumented)
     readonly lines: readonly ReleaseLine[];
-    // (undocumented)
     readonly notes: readonly string[];
     readonly purl: string | null;
     readonly reason: string;
-    // (undocumented)
     readonly recommendation: VersionRecommendation | null;
 }
 
 // @public
 export function toICal(options?: ToICalOptions): string;
 
-// @public (undocumented)
+// @public
 export interface ToICalOptions {
     readonly asOf?: string | undefined;
     readonly baseUrl?: string | undefined;
@@ -554,35 +455,24 @@ export interface ToICalOptions {
 // @public
 export function upcoming(options?: UpcomingOptions): UpcomingResult;
 
-// @public (undocumented)
+// @public
 export interface UpcomingItem {
     readonly datePrecision?: "day" | "month";
-    // (undocumented)
     readonly daysLeft: number;
     readonly deadline: string;
-    // (undocumented)
     readonly ecosystem: string;
-    // (undocumented)
     readonly estimated: boolean;
-    // (undocumented)
     readonly event: LifecycleEvent;
-    // (undocumented)
     readonly purl: string;
-    // (undocumented)
     readonly replacement: string | null;
-    // (undocumented)
     readonly reviewedAt: string | null;
-    // (undocumented)
     readonly ruleId: string;
-    // (undocumented)
     readonly severity: Severity;
-    // (undocumented)
     readonly sources: EvidenceSource[];
-    // (undocumented)
     readonly title: string;
 }
 
-// @public (undocumented)
+// @public
 export interface UpcomingOptions {
     readonly asOf?: string | undefined;
     readonly ecosystem?: string | readonly string[] | undefined;
@@ -591,25 +481,18 @@ export interface UpcomingOptions {
     readonly within?: string | number | undefined;
 }
 
-// @public (undocumented)
+// @public
 export interface UpcomingResult {
-    // (undocumented)
     readonly asOf: string;
-    // (undocumented)
     readonly count: number;
-    // (undocumented)
     readonly items: UpcomingItem[];
-    // (undocumented)
     readonly until: string;
-    // (undocumented)
     readonly within: string;
 }
 
 // @public
 export interface VersionRecommendation {
-    // (undocumented)
     readonly lineId: string;
-    // (undocumented)
     readonly reason: string;
 }
 

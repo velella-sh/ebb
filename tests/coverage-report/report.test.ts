@@ -4,6 +4,7 @@ import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promis
 import { tmpdir } from "node:os";
 import { delimiter, join } from "node:path";
 import { test } from "node:test";
+import { endoflifeOverlap } from "../../tools/coverage/eoldate-overlap.js";
 import { archiveWeeks, type CoverageWeek, loadWeeks } from "../../tools/coverage/history.js";
 import { buildCoverage, renderCoverage } from "../../tools/coverage/report.js";
 import { asOf, dataVersion, newSource, oldSource, rule } from "./fixture.js";
@@ -134,4 +135,23 @@ esac
       assert.deepEqual(await readdir(inputs), ["requests.json"], "discard incomplete history");
     }
   }
+});
+
+test("coverage renders the recorded endoflife.date overlap and counts distinct products per type", async () => {
+  const snapshot = JSON.parse(await readFile("tests/fixtures/endoflife-full/products.json", "utf8"));
+  const cpe: string[] = [];
+  const checkedAt = "2026-12-05";
+  const aliases = [
+    { purl: "pkg:docker/library/node", endoflife: "nodejs", source: "https://endoflife.date/nodejs", cpe, checkedAt },
+    { purl: "pkg:generic/python", endoflife: "python", source: "https://endoflife.date/python", cpe, checkedAt },
+    { purl: "pkg:generic/other", endoflife: "kotlin", source: "https://endoflife.date/kotlin", cpe, checkedAt },
+  ];
+  snapshot.checkedAt = checkedAt;
+  const overlap = endoflifeOverlap(snapshot, aliases, aliases.slice(0, 2));
+  assert.deepEqual(overlap, { checkedAt, total: 5, mapped: 2, unmapped: { docker: 2, github: 1 } });
+  const body = renderCoverage(buildCoverage({ ...args, overlap }), []);
+  assert.match(body, /Ebb maps \*\*2 of 5\*\* endoflife\.date products with a published PURL\./u);
+  assert.match(body, /The response was recorded on 2026-12-05\./u);
+  assert.match(body, /\| PURL type \| Unmapped products \|\n\| --- \| ---: \|\n\| docker \| 2 \|\n\| github \| 1 \|/u);
+  assert.match(body, /Products without a published PURL cannot be mapped\./u);
 });

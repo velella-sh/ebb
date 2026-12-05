@@ -1,0 +1,5940 @@
+{
+  "checkedAt": "2026-12-05",
+  "result": [
+    {
+      "name": "adonisjs",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/adonisjs/core"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:npm/%40adonisjs/core"
+        }
+      ]
+    },
+    {
+      "name": "akeneo-pim",
+      "identifiers": [
+        {
+          "type": "cpe",
+          "id": "cpe:/a:akeneo:product_information_management"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:akeneo:product_information_management"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/akeneo/pim-community-dev"
+        }
+      ]
+    },
+    {
+      "name": "alibaba-dragonwell",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:docker/alibabadragonwell/dragonwell"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/aliyun/java-1.8.0-alibaba-dragonwell?repository_url=http://mirrors.aliyun.com/alinux/2.1903/plus/x86_64/"
+        }
+      ]
+    },
+    {
+      "name": "alpine-linux",
+      "identifiers": [
+        {
+          "type": "cpe",
+          "id": "cpe:/o:alpinelinux:alpine_linux"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:o:alpinelinux:alpine_linux"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:swid/alpine?tag_id=alpine"
+        }
+      ]
+    },
+    {
+      "name": "amazon-cdk",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:npm/aws-cdk"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:golang/github.com/aws/aws-cdk-go/awscdk/v2"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/aws/aws-cdk-go"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:amazon:aws_cloud_development_kit"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:amazon:aws_cloud_development_kit"
+        }
+      ]
+    },
+    {
+      "name": "amazon-corretto",
+      "identifiers": [
+        {
+          "type": "cpe",
+          "id": "cpe:/a:amazon:corretto"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:amazon:corretto"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/library/amazoncorretto"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/corretto/corretto-27"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/corretto/corretto-26"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/corretto/corretto-25"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/corretto/corretto-24"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/corretto/corretto-23"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/corretto/corretto-22"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/corretto/corretto-21"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/corretto/corretto-20"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/corretto/corretto-19"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/corretto/corretto-18"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/corretto/corretto-17"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/corretto/corretto-11"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/corretto/corretto-8"
+        }
+      ]
+    },
+    {
+      "name": "amazon-linux",
+      "identifiers": [
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:o:amazon:linux"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:o:amazon:amazon_linux"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/o:amazon:linux"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/o:amazon:amazon_linux"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/library/amazonlinux"
+        }
+      ]
+    },
+    {
+      "name": "angular",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:npm/%40angular/core"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/angular/angular"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:angular:angular"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:angular:angular"
+        }
+      ]
+    },
+    {
+      "name": "angularjs",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:npm/angular"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/angular/angular.js"
+        }
+      ]
+    },
+    {
+      "name": "ansible",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:pypi/ansible"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/debian/ansible"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:apk/alpine/ansible"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/ansible/ansible"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:redhat:ansible"
+        }
+      ]
+    },
+    {
+      "name": "ant",
+      "identifiers": [
+        {
+          "type": "cpe",
+          "id": "cpe:/a:apache:ant"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:apache:ant"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/debian/ant"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/ubuntu/ant"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/apache/ant"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.apache.ant/ant"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/fedora/ant"
+        }
+      ]
+    },
+    {
+      "name": "apache-activemq",
+      "identifiers": [
+        {
+          "type": "cpe",
+          "id": "cpe:/a:apache:activemq"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:apache:activemq"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.apache.activemq/activemq-broker"
+        }
+      ]
+    },
+    {
+      "name": "apache-airflow",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:docker/apache/airflow"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/bitnami/airflow"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:oci/airflow?repository_url=cgr.dev/chainguard"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:pypi/apache-airflow"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:apache:airflow"
+        }
+      ]
+    },
+    {
+      "name": "apache-artemis",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/apache/artemis"
+        }
+      ]
+    },
+    {
+      "name": "apache-camel",
+      "identifiers": [
+        {
+          "type": "cpe",
+          "id": "cpe:/a:apache:camel"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:apache:camel"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/apache/camel"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/apache/camel"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.apache.camel/camel"
+        }
+      ]
+    },
+    {
+      "name": "apache-cassandra",
+      "identifiers": [
+        {
+          "type": "cpe",
+          "id": "cpe:/a:apache:cassandra"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:apache:cassandra"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/apache/cassandra"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.apache.cassandra/apache-cassandra"
+        }
+      ]
+    },
+    {
+      "name": "apache-celeborn",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/apache/celeborn"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:apache:celeborn"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:apache:celeborn"
+        }
+      ]
+    },
+    {
+      "name": "apache-couchdb",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/apache/couchdb"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/apache/couchdb"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/library/couchdb"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/bitnami/couchdb"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/rapidfort/couchdb-official"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:apache:couchdb"
+        }
+      ]
+    },
+    {
+      "name": "apache-flink",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/apache/flink"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/library/flink"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/apache/flink"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:apache:flink"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:apache:flink"
+        }
+      ]
+    },
+    {
+      "name": "apache-groovy",
+      "identifiers": [
+        {
+          "type": "cpe",
+          "id": "cpe:/a:apache:groovy"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:apache:groovy"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.apache.groovy/groovy"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.codehaus.groovy/groovy"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.codehaus.groovy/groovy-all"
+        }
+      ]
+    },
+    {
+      "name": "apache-hadoop",
+      "identifiers": [
+        {
+          "type": "cpe",
+          "id": "cpe:/a:apache:hadoop"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:apache:hadoop"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:cloudera:hadoop"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:cloudera:hadoop"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/apache/hadoop"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/apache/hadoop"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.apache.hadoop/hadoop-core"
+        }
+      ]
+    },
+    {
+      "name": "apache-http-server",
+      "identifiers": [
+        {
+          "type": "cpe",
+          "id": "cpe:/a:apache:http_server"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:apache:http_server"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/apache/httpd"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/fedora/httpd"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/redhat/httpd"
+        }
+      ]
+    },
+    {
+      "name": "apache-kafka",
+      "identifiers": [
+        {
+          "type": "cpe",
+          "id": "cpe:/a:apache:kafka"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:apache:kafka"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/apache/kafka"
+        }
+      ]
+    },
+    {
+      "name": "apache-maven",
+      "identifiers": [
+        {
+          "type": "cpe",
+          "id": "cpe:/a:apache:maven"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:apache:maven"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:apache:maven_shared_utils"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:apache:maven_shared_utils"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/debian/maven"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/ubuntu/maven"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/apache/maven"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.apache.maven/maven"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/opensuse/maven"
+        }
+      ]
+    },
+    {
+      "name": "apache-nifi",
+      "identifiers": [
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:apache:nifi"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/apache/nifi"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/apache/nifi"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.apache.nifi/nifi"
+        }
+      ]
+    },
+    {
+      "name": "apache-spark",
+      "identifiers": [
+        {
+          "type": "cpe",
+          "id": "cpe:/a:apache:spark"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:apache:spark"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/apache/spark"
+        }
+      ]
+    },
+    {
+      "name": "apache-struts",
+      "identifiers": [
+        {
+          "type": "cpe",
+          "id": "cpe:/a:apache:struts"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:apache:struts"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.apache.struts/struts2-core"
+        }
+      ]
+    },
+    {
+      "name": "api-platform",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:composer/api-platform/core"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/api-platform/core"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:api-platform:core"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:api-platform:core"
+        }
+      ]
+    },
+    {
+      "name": "argo-cd",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:docker/argoproj/argocd"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:oci/argocd?repository_url=quay.io/argoproj"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:oci/argocd?repository_url=ghcr.io/argoproj"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/argoproj/argo-cd"
+        }
+      ]
+    },
+    {
+      "name": "argo-workflows",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/argoproj/argo-workflows"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/argoproj/argocli"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/argoproj/workflow-controller"
+        }
+      ]
+    },
+    {
+      "name": "authentik",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/goauthentik/authentik"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/authentik/server"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:goauthentik:authentik"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:goauthentik:authentik"
+        }
+      ]
+    },
+    {
+      "name": "bazel",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/bazelbuild/bazel"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:oci/bazel?repository_url=cgr.dev/chainguard"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:google:bazel"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:google:bazel"
+        }
+      ]
+    },
+    {
+      "name": "behat",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:composer/behat/behat"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/behat/behat"
+        }
+      ]
+    },
+    {
+      "name": "bellsoft-liberica",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:docker/bellsoft/liberica-openjdk-alpine"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/bellsoft/liberica-openjre-alpine"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/bellsoft/liberica-openjdk-alpine-musl"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/bellsoft/liberica-openjre-alpine-musl"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/bellsoft/liberica-openjdk-debian"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/bellsoft/liberica-openjre-debian"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/bellsoft/liberica-openjdk-centos"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/bellsoft/liberica-openjre-centos"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:oci/liberica-openjdk-alpine?repository_url=ghcr.io/bell-sw"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:oci/liberica-openjre-alpine?repository_url=ghcr.io/bell-sw"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:oci/liberica-openjdk-alpine-musl?repository_url=ghcr.io/bell-sw"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:oci/liberica-openjre-alpine-musl?repository_url=ghcr.io/bell-sw"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:oci/liberica-openjdk-debian?repository_url=ghcr.io/bell-sw"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:oci/liberica-openjre-debian?repository_url=ghcr.io/bell-sw"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:oci/liberica-openjdk-centos?repository_url=ghcr.io/bell-sw"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:oci/liberica-openjre-centos?repository_url=ghcr.io/bell-sw"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:scoop/liberica-jdk"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:scoop/liberica-lts-jdk"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:scoop/liberica-lite-jdk"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:scoop/liberica-lite-lts-jdk"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:scoop/liberica-full-jdk"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:scoop/liberica-full-lts-jdk"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:scoop/liberica-jre"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:scoop/liberica-lts-jre"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:scoop/liberica-full-jre"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:scoop/liberica-full-lts-jre"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:scoop/liberica8-jre"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:scoop/liberica8-jdk"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:scoop/liberica8-full-jre"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:scoop/liberica8-full-jdk"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:scoop/liberica11-jre"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:scoop/liberica11-jdk"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:scoop/liberica11-full-jre"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:scoop/liberica11-full-jdk"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:scoop/liberica11-lite-jdk"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:scoop/liberica12-jre"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:scoop/liberica12-jdk"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:scoop/liberica12-lite-jdk"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:scoop/liberica13-jre"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:scoop/liberica13-jdk"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:scoop/liberica13-full-jre"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:scoop/liberica13-full-jdk"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:scoop/liberica13-lite-jdk"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:scoop/liberica14-jre"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:scoop/liberica14-jdk"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:scoop/liberica14-full-jre"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:scoop/liberica14-full-jdk"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:scoop/liberica14-lite-jdk"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:scoop/liberica15-jre"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:scoop/liberica15-jdk"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:scoop/liberica15-full-jre"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:scoop/liberica15-lite-jdk"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:scoop/liberica15-full-jdk"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:scoop/liberica16-jre"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:scoop/liberica16-jdk"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:scoop/liberica16-full-jre"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:scoop/liberica16-full-jdk"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:scoop/liberica16-lite-jdk"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:scoop/liberica17-jre"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:scoop/liberica17-jdk"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:scoop/liberica17-full-jre"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:scoop/liberica17-full-jdk"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:scoop/liberica17-lite-jdk"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:chocolatey/liberica11jdk"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:chocolatey/liberica11jdkfull"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:chocolatey/liberica11jre"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:chocolatey/liberica11jrefull"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:chocolatey/liberica17jdk"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:chocolatey/liberica17jdkfull"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:chocolatey/liberica17jdklite"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:chocolatey/liberica17jre"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:chocolatey/liberica17jrefull"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:chocolatey/liberica21jdk"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:chocolatey/liberica21jdkfull"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:chocolatey/liberica21jdklite"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:chocolatey/liberica21jre"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:chocolatey/liberica21jrefull"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:chocolatey/liberica8jdk"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:chocolatey/liberica8jre"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:chocolatey/libericajdk"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:chocolatey/libericajdkfull"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:chocolatey/libericajdklite"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:chocolatey/libericajre"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:chocolatey/libericajrefull"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:winget/BellSoft.LibericaJDK.8"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:winget/BellSoft.LibericaJDK.11"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:winget/BellSoft.LibericaJDK.14"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:winget/BellSoft.LibericaJDK.15"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:winget/BellSoft.LibericaJDK.16"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:winget/BellSoft.LibericaJDK.17"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:winget/BellSoft.LibericaJDK.18"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:winget/BellSoft.LibericaJDK.19"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:apk/alpine/bellsoft-java11?repository_url=https://apk.bell-sw.com/main"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:apk/alpine/bellsoft-java11-lite?repository_url=https://apk.bell-sw.com/main"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:apk/alpine/bellsoft-java11-runtime?repository_url=https://apk.bell-sw.com/main"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:apk/alpine/bellsoft-java11-runtime-lite?repository_url=https://apk.bell-sw.com/main"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:apk/alpine/bellsoft-java15?repository_url=https://apk.bell-sw.com/main"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:apk/alpine/bellsoft-java15-lite?repository_url=https://apk.bell-sw.com/main"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:apk/alpine/bellsoft-java15-runtime?repository_url=https://apk.bell-sw.com/main"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:apk/alpine/bellsoft-java16?repository_url=https://apk.bell-sw.com/main"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:apk/alpine/bellsoft-java16-lite?repository_url=https://apk.bell-sw.com/main"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:apk/alpine/bellsoft-java16-runtime?repository_url=https://apk.bell-sw.com/main"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:apk/alpine/bellsoft-java16-runtime-lite?repository_url=https://apk.bell-sw.com/main"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:apk/alpine/bellsoft-java17?repository_url=https://apk.bell-sw.com/main"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:apk/alpine/bellsoft-java17-lite?repository_url=https://apk.bell-sw.com/main"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:apk/alpine/bellsoft-java17-runtime?repository_url=https://apk.bell-sw.com/main"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:apk/alpine/bellsoft-java17-runtime-lite?repository_url=https://apk.bell-sw.com/main"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:apk/alpine/bellsoft-java18?repository_url=https://apk.bell-sw.com/main"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:apk/alpine/bellsoft-java18-lite?repository_url=https://apk.bell-sw.com/main"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:apk/alpine/bellsoft-java18-runtime?repository_url=https://apk.bell-sw.com/main"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:apk/alpine/bellsoft-java18-runtime-lite?repository_url=https://apk.bell-sw.com/main"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:apk/alpine/bellsoft-java19?repository_url=https://apk.bell-sw.com/main"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:apk/alpine/bellsoft-java19-lite?repository_url=https://apk.bell-sw.com/main"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:apk/alpine/bellsoft-java19-runtime?repository_url=https://apk.bell-sw.com/main"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:apk/alpine/bellsoft-java19-runtime-lite?repository_url=https://apk.bell-sw.com/main"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:apk/alpine/bellsoft-java20?repository_url=https://apk.bell-sw.com/main"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:apk/alpine/bellsoft-java20-lite?repository_url=https://apk.bell-sw.com/main"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:apk/alpine/bellsoft-java20-runtime?repository_url=https://apk.bell-sw.com/main"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:apk/alpine/bellsoft-java20-runtime-lite?repository_url=https://apk.bell-sw.com/main"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:apk/alpine/bellsoft-java21?repository_url=https://apk.bell-sw.com/main"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:apk/alpine/bellsoft-java21-lite?repository_url=https://apk.bell-sw.com/main"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:apk/alpine/bellsoft-java21-runtime?repository_url=https://apk.bell-sw.com/main"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:apk/alpine/bellsoft-java21-runtime-lite?repository_url=https://apk.bell-sw.com/main"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:apk/alpine/bellsoft-java22?repository_url=https://apk.bell-sw.com/main"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:apk/alpine/bellsoft-java22-lite?repository_url=https://apk.bell-sw.com/main"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:apk/alpine/bellsoft-java22-runtime?repository_url=https://apk.bell-sw.com/main"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:apk/alpine/bellsoft-java22-runtime-lite?repository_url=https://apk.bell-sw.com/main"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:apk/alpine/bellsoft-java23?repository_url=https://apk.bell-sw.com/main"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:apk/alpine/bellsoft-java23-lite?repository_url=https://apk.bell-sw.com/main"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:apk/alpine/bellsoft-java23-runtime?repository_url=https://apk.bell-sw.com/main"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:apk/alpine/bellsoft-java23-runtime-lite?repository_url=https://apk.bell-sw.com/main"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:apk/alpine/bellsoft-java8?repository_url=https://apk.bell-sw.com/main"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:apk/alpine/bellsoft-java8-lite?repository_url=https://apk.bell-sw.com/main"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:apk/alpine/bellsoft-java8-runtime?repository_url=https://apk.bell-sw.com/main"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:apk/alpine/bellsoft-java8-runtime-lite?repository_url=https://apk.bell-sw.com/main"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/bellsoft-java11?repository_url=https://yum.bell-sw.com"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/bellsoft-java11-full?repository_url=https://yum.bell-sw.com"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/bellsoft-java11-lite?repository_url=https://yum.bell-sw.com"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/bellsoft-java11-runtime?repository_url=https://yum.bell-sw.com"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/bellsoft-java11-runtime-full?repository_url=https://yum.bell-sw.com"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/bellsoft-java12?repository_url=https://yum.bell-sw.com"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/bellsoft-java12-lite?repository_url=https://yum.bell-sw.com"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/bellsoft-java13?repository_url=https://yum.bell-sw.com"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/bellsoft-java13-full?repository_url=https://yum.bell-sw.com"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/bellsoft-java13-lite?repository_url=https://yum.bell-sw.com"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/bellsoft-java13-runtime?repository_url=https://yum.bell-sw.com"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/bellsoft-java13-runtime-full?repository_url=https://yum.bell-sw.com"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/bellsoft-java14?repository_url=https://yum.bell-sw.com"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/bellsoft-java14-full?repository_url=https://yum.bell-sw.com"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/bellsoft-java14-lite?repository_url=https://yum.bell-sw.com"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/bellsoft-java14-runtime?repository_url=https://yum.bell-sw.com"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/bellsoft-java14-runtime-full?repository_url=https://yum.bell-sw.com"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/bellsoft-java15?repository_url=https://yum.bell-sw.com"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/bellsoft-java15-full?repository_url=https://yum.bell-sw.com"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/bellsoft-java15-lite?repository_url=https://yum.bell-sw.com"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/bellsoft-java15-runtime?repository_url=https://yum.bell-sw.com"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/bellsoft-java15-runtime-full?repository_url=https://yum.bell-sw.com"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/bellsoft-java16?repository_url=https://yum.bell-sw.com"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/bellsoft-java16-full?repository_url=https://yum.bell-sw.com"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/bellsoft-java16-lite?repository_url=https://yum.bell-sw.com"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/bellsoft-java16-runtime?repository_url=https://yum.bell-sw.com"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/bellsoft-java16-runtime-full?repository_url=https://yum.bell-sw.com"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/bellsoft-java17?repository_url=https://yum.bell-sw.com"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/bellsoft-java17-full?repository_url=https://yum.bell-sw.com"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/bellsoft-java17-lite?repository_url=https://yum.bell-sw.com"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/bellsoft-java17-runtime?repository_url=https://yum.bell-sw.com"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/bellsoft-java17-runtime-full?repository_url=https://yum.bell-sw.com"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/bellsoft-java18?repository_url=https://yum.bell-sw.com"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/bellsoft-java18-full?repository_url=https://yum.bell-sw.com"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/bellsoft-java18-lite?repository_url=https://yum.bell-sw.com"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/bellsoft-java18-runtime?repository_url=https://yum.bell-sw.com"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/bellsoft-java18-runtime-full?repository_url=https://yum.bell-sw.com"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/bellsoft-java19?repository_url=https://yum.bell-sw.com"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/bellsoft-java19-full?repository_url=https://yum.bell-sw.com"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/bellsoft-java19-lite?repository_url=https://yum.bell-sw.com"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/bellsoft-java19-runtime?repository_url=https://yum.bell-sw.com"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/bellsoft-java19-runtime-full?repository_url=https://yum.bell-sw.com"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/bellsoft-java20?repository_url=https://yum.bell-sw.com"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/bellsoft-java20-full?repository_url=https://yum.bell-sw.com"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/bellsoft-java20-lite?repository_url=https://yum.bell-sw.com"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/bellsoft-java20-runtime?repository_url=https://yum.bell-sw.com"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/bellsoft-java20-runtime-full?repository_url=https://yum.bell-sw.com"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/bellsoft-java21?repository_url=https://yum.bell-sw.com"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/bellsoft-java21-full?repository_url=https://yum.bell-sw.com"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/bellsoft-java21-lite?repository_url=https://yum.bell-sw.com"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/bellsoft-java21-runtime?repository_url=https://yum.bell-sw.com"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/bellsoft-java21-runtime-full?repository_url=https://yum.bell-sw.com"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/bellsoft-java22?repository_url=https://yum.bell-sw.com"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/bellsoft-java22-full?repository_url=https://yum.bell-sw.com"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/bellsoft-java22-lite?repository_url=https://yum.bell-sw.com"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/bellsoft-java22-runtime?repository_url=https://yum.bell-sw.com"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/bellsoft-java22-runtime-full?repository_url=https://yum.bell-sw.com"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/bellsoft-java23?repository_url=https://yum.bell-sw.com"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/bellsoft-java23-full?repository_url=https://yum.bell-sw.com"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/bellsoft-java23-lite?repository_url=https://yum.bell-sw.com"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/bellsoft-java23-runtime?repository_url=https://yum.bell-sw.com"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/bellsoft-java23-runtime-full?repository_url=https://yum.bell-sw.com"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/bellsoft-java8?repository_url=https://yum.bell-sw.com"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/bellsoft-java8-full?repository_url=https://yum.bell-sw.com"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/bellsoft-java8-lite?repository_url=https://yum.bell-sw.com"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/bellsoft-java8-runtime?repository_url=https://yum.bell-sw.com"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/bellsoft-java8-runtime-full?repository_url=https://yum.bell-sw.com"
+        }
+      ]
+    },
+    {
+      "name": "bind-9",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:docker/internetsystemsconsortium/bind9"
+        }
+      ]
+    },
+    {
+      "name": "bootstrap",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:npm/bootstrap"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:nuget/bootstrap"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:gem/bootstrap"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:composer/twbs/bootstrap"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/twbs/bootstrap"
+        }
+      ]
+    },
+    {
+      "name": "bun",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:docker/oven/bun"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/oven-sh/bun"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:brew/oven-sh/bun/bun"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:npm/bun"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:scoop/bun"
+        }
+      ]
+    },
+    {
+      "name": "cachet",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:composer/cachethq/cachet"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/cachethq/cachet"
+        }
+      ]
+    },
+    {
+      "name": "caddy",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:alpm/caddy"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:apk/alpine/caddy"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:brew/caddy"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:chocolatey/caddy"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/debian/caddy"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/ubuntu/caddy"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/library/caddy"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/caddyserver/caddy"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:golang/github.com/caddyserver/caddy/v2"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:oci/caddy?repository_url=quay.io/repository/caddy"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/fedora/caddy"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:scoop/caddy"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:caddyserver:caddy"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:caddyserver:caddy"
+        }
+      ]
+    },
+    {
+      "name": "calico",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/projectcalico/calico"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/calico/cni"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:projectcalico:calico"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:projectcalico:calico"
+        }
+      ]
+    },
+    {
+      "name": "ceph",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/ceph/ceph"
+        }
+      ]
+    },
+    {
+      "name": "cfengine",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:brew/cfengine"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:gnu:cfengine"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:gnu:cfengine"
+        }
+      ]
+    },
+    {
+      "name": "checkmk",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/Checkmk/checkmk"
+        }
+      ]
+    },
+    {
+      "name": "cilium",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/cilium/cilium"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/cilium/cilium"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:cilium:cilium"
+        }
+      ]
+    },
+    {
+      "name": "clear-linux",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:docker/library/clearlinux"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/o:intel:clear-linux-os"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:o:intel:clear-linux-os"
+        }
+      ]
+    },
+    {
+      "name": "clickhouse",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/ClickHouse/ClickHouse"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/library/clickhouse"
+        }
+      ]
+    },
+    {
+      "name": "cnspec",
+      "identifiers": [
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:cnspec:cnspec"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/mondoohq/cnspec"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/mondoo/cnspec"
+        }
+      ]
+    },
+    {
+      "name": "coder",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/coder/coder"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:generic/coder"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:oci/coder?repository_url=ghcr.io/coder"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:winget/Coder.Coder"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:coder:coder"
+        }
+      ]
+    },
+    {
+      "name": "composer",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:composer/composer/composer"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/library/composer"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/composer/composer"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:getcomposer:composer"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:getcomposer:composer"
+        }
+      ]
+    },
+    {
+      "name": "concrete-cms",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:composer/concrete5/core"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/fehrenbacher/concrete5"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/concretecms/concretecms"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:concretecms:concrete_cms"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:concretecms:concrete_cms"
+        }
+      ]
+    },
+    {
+      "name": "consul",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:docker/library/consul"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/hashicorp/consul"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:golang/github.com/hashicorp/consul"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:hashicorp:consul"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:hashicorp:consul"
+        }
+      ]
+    },
+    {
+      "name": "contour",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/projectcontour/contour"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/projectcontour/contour"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/bitnami/contour"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:oci/contour?repository_url=ghcr.io/projectcontour"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:projectcontour:contour"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:projectcontour:contour"
+        }
+      ]
+    },
+    {
+      "name": "couchbase-server",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:docker/library/couchbase"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/couchbase/server"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:couchbase:couchbase_server"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:couchbase:couchbase_server"
+        }
+      ]
+    },
+    {
+      "name": "deno",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:brew/deno"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:cargo/deno"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/denoland/deno"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/denoland/deno"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:npm/deno"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:oci/deno?repository_url=ghcr.io/denoland"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:deno:deno"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:deno:deno"
+        }
+      ]
+    },
+    {
+      "name": "discourse",
+      "identifiers": [
+        {
+          "type": "cpe",
+          "id": "cpe:/a:discourse:discourse"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:discourse:discourse"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/bitnami/discourse"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/discourse/base"
+        }
+      ]
+    },
+    {
+      "name": "django",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/django/django"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:pypi/django"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:djangoproject:django"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:djangoproject:django"
+        }
+      ]
+    },
+    {
+      "name": "dotnet",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:nuget/Microsoft.NETCore.App"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:nuget/Microsoft.NETCore.App.Runtime.win-x64"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:nuget/Microsoft.NETCore.App.Runtime.win-x86"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:nuget/Microsoft.NETCore.App.Runtime.win-arm"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:nuget/Microsoft.NETCore.App.Runtime.win-arm64"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:nuget/Microsoft.NETCore.App.Runtime.osx-x64"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:nuget/Microsoft.NETCore.App.Runtime.osx-arm64"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:nuget/Microsoft.NETCore.App.Runtime.linux-x64"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:nuget/Microsoft.NETCore.App.Runtime.linux-arm64"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:nuget/Microsoft.NETCore.App.Runtime.linux-arm"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:nuget/Microsoft.NETCore.App.Runtime.linux-musl-x64"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:nuget/Microsoft.NETCore.App.Runtime.linux-musl-arm64"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:nuget/Microsoft.NETCore.App.Runtime.linux-musl-arm"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:nuget/Microsoft.NETCore.App.Runtime.linux-bionic-x64"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:nuget/Microsoft.NETCore.App.Runtime.linux-bionic-arm64"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/redhat/dotnet-sdk-8.0"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/redhat/dotnet-sdk-7.0"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/redhat/dotnet-sdk-6.0"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/redhat/dotnet-sdk-5.0"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/redhat/dotnet-sdk-3.1"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/redhat/dotnet-sdk-3.0"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/redhat/dotnet-sdk-2.1"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:microsoft:.net"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:microsoft:.net"
+        }
+      ]
+    },
+    {
+      "name": "dropwizard",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:maven/io.dropwizard/dropwizard-core"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/dropwizard/dropwizard"
+        }
+      ]
+    },
+    {
+      "name": "drupal",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:composer/drupal/core"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/bitnami/drupal"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/library/drupal"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/drupal/core"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:drupal:drupal"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:drupal:drupal"
+        }
+      ]
+    },
+    {
+      "name": "drush",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:composer/drush/drush"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/drush-ops/drush"
+        }
+      ]
+    },
+    {
+      "name": "eclipse-jetty",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.eclipse.jetty/jetty-server"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:eclipse:jetty"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:eclipse:jetty"
+        }
+      ]
+    },
+    {
+      "name": "elasticsearch",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:deb/debian/elasticsearch"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/ubuntu/elasticsearch"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/amzn/elasticsearch"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/redhat/elasticsearch"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/centos/elasticsearch"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/elastic/elasticsearch"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.elasticsearch/elasticsearch"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:elastic:elasticsearch"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:elastic:elasticsearch"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:elasticsearch:elasticsearch"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:elasticsearch:elasticsearch"
+        }
+      ]
+    },
+    {
+      "name": "elixir",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:docker/library/elixir"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/elixir-lang/elixir"
+        }
+      ]
+    },
+    {
+      "name": "emberjs",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/emberjs/ember.js"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:npm/ember-source"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:emberjs:ember.js"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:emberjs:ember.js"
+        }
+      ]
+    },
+    {
+      "name": "envoy",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:docker/envoyproxy/envoy"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/envoyproxy/envoy-alpine"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/envoyproxy/envoy-alpine-debug"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/envoyproxy/envoy-distroless"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/bitnami/envoy"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/rapidfort/envoy-official"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/hashicorp/envoy-fips"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/envoyproxy/envoy"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:golang/github.com/envoyproxy/envoy"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:oci/envoy?repository_url=cgr.dev/chainguard"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:oci/envoy-fips?repository_url=cgr.dev/chainguard"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:envoyproxy:envoy"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:envoyproxy:envoy"
+        }
+      ]
+    },
+    {
+      "name": "eslint",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/eslint/eslint"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:npm/eslint"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:openjsf:eslint"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:openjsf:eslint"
+        }
+      ]
+    },
+    {
+      "name": "etcd",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:docker/bitnami/etcd"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:oci/etcd?repository_url=quay.io/repository/coreos"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:oci/etcd?repository_url=gcr.io/etcd-development"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/etcd-io/etcd"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:golang/github.com/etcd-io/etcd"
+        }
+      ]
+    },
+    {
+      "name": "express",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/expressjs/express"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:npm/express"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:openjsf:express"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:openjsf:express"
+        }
+      ]
+    },
+    {
+      "name": "external-dns",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/kubernetes-sigs/external-dns"
+        }
+      ]
+    },
+    {
+      "name": "ffmpeg",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:brew/ffmpeg"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/debian/ffmpeg"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/ubuntu/ffmpeg"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/ffmpeg/ffmpeg"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/fedora/ffmpeg"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:ffmpeg:ffmpeg"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:ffmpeg:ffmpeg"
+        }
+      ]
+    },
+    {
+      "name": "firefox",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:apk/alpine/firefox"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/debian/firefox-esr"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:generic/firefox"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:mozilla:firefox"
+        }
+      ]
+    },
+    {
+      "name": "fluent-bit",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/fluent/fluent-bit"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/fluent/fluent-bit"
+        }
+      ]
+    },
+    {
+      "name": "font-awesome",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/fortawesome/font-awesome"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:npm/%40fortawesome/fontawesome-svg-core"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:fontawesome:font_awesome"
+        }
+      ]
+    },
+    {
+      "name": "foundationdb",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/apple/foundationdb"
+        }
+      ]
+    },
+    {
+      "name": "gatekeeper",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/open-policy-agent/gatekeeper"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/openpolicyagent/gatekeeper"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:oci/gatekeeper?repository_url=cgr.dev/chainguard"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:openpolicyagent:gatekeeper"
+        }
+      ]
+    },
+    {
+      "name": "geoserver",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/geoserver/geoserver"
+        }
+      ]
+    },
+    {
+      "name": "gerrit",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:docker/gerritcodereview/gerrit"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:google:gerrit"
+        }
+      ]
+    },
+    {
+      "name": "git",
+      "identifiers": [
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:git-scm:git"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:git:git"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:generic/git"
+        }
+      ]
+    },
+    {
+      "name": "gitlab-runner",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:docker/gitlab/gitlab-runner"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:gitlab:runner"
+        }
+      ]
+    },
+    {
+      "name": "gleam",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/gleam-lang/gleam"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:oci/gleam?repository_url=ghcr.io/gleam-lang"
+        }
+      ]
+    },
+    {
+      "name": "go",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:generic/go"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/library/golang"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/circleci/golang"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/cimg/go"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/bitnami/golang"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:brew/go"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:golang:go"
+        }
+      ]
+    },
+    {
+      "name": "goaccess",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:docker/allinurl/goaccess"
+        }
+      ]
+    },
+    {
+      "name": "gorilla",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/gorilla/context"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/gorilla/csrf"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/gorilla/css"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/gorilla/handlers"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/gorilla/mux"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/gorilla/pat"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/gorilla/rpc"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/gorilla/schema"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/gorilla/securecookie"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/gorilla/sessions"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/gorilla/websocket"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:golang/github.com/gorilla/context"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:golang/github.com/gorilla/csrf"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:golang/github.com/gorilla/css"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:golang/github.com/gorilla/handlers"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:golang/github.com/gorilla/mux"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:golang/github.com/gorilla/pat"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:golang/github.com/gorilla/rpc"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:golang/github.com/gorilla/schema"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:golang/github.com/gorilla/securecookie"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:golang/github.com/gorilla/sessions"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:golang/github.com/gorilla/websocket"
+        }
+      ]
+    },
+    {
+      "name": "grafana",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/grafana/grafana"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:golang/github.com/grafana/grafana"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:grafana:grafana"
+        }
+      ]
+    },
+    {
+      "name": "grafana-loki",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/grafana/loki"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/grafana/loki"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/ubuntu/loki"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/bitnami/grafana-loki"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:oci/loki?repository_url=cgr.dev/chainguard"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:grafana:loki"
+        }
+      ]
+    },
+    {
+      "name": "grails",
+      "identifiers": [
+        {
+          "type": "cpe",
+          "id": "cpe:/a:apache:grails"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:apache:grails"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.apache.grails/grails"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:grails:grails"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:grails:grails"
+        }
+      ]
+    },
+    {
+      "name": "grumphp",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:composer/phpro/grumphp"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/phpro/grumphp"
+        }
+      ]
+    },
+    {
+      "name": "grunt",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/gruntjs/grunt"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:npm/grunt"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:gruntjs:grunt"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:gruntjs:grunt"
+        }
+      ]
+    },
+    {
+      "name": "guzzle",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:composer/guzzlehttp/guzzle"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/guzzle/guzzle"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:guzzlephp:guzzle"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:guzzlephp:guzzle"
+        }
+      ]
+    },
+    {
+      "name": "haproxy",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:generic/haproxy"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/debian/haproxy"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/ubuntu/haproxy"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/amzn/haproxy"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/redhat/haproxy"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/centos/haproxy"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:apk/alpine/haproxy"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:haproxy:haproxy"
+        }
+      ]
+    },
+    {
+      "name": "haproxy-ingress",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/jcmoraisjr/haproxy-ingress"
+        }
+      ]
+    },
+    {
+      "name": "harbor",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/goharbor/harbor"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/goharbor/harbor-core"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/goharbor/harbor-exporter"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/goharbor/harbor-jobservice"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/goharbor/harbor-portal"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/goharbor/harbor-registryctl"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/goharbor/registry-photon"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/bitnami/harbor-registry"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/bitnami/harbor-core"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/bitnami/harbor-exporter"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/bitnami/harbor-jobservice"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/bitnami/harbor-portal"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/bitnami/harbor-registryctl"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:oci/harbor-core?repository_url=cgr.dev/chainguard"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:oci/harbor-jobservice?repository_url=cgr.dev/chainguard"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:oci/harbor-portal?repository_url=cgr.dev/chainguard"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:oci/harbor-registry?repository_url=cgr.dev/chainguard"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:oci/harbor-registryctl?repository_url=cgr.dev/chainguard"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:oci/harbor-core-fips?repository_url=cgr.dev/chainguard"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:oci/harbor-jobservice-fips?repository_url=cgr.dev/chainguard"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:oci/harbor-portal-fips?repository_url=cgr.dev/chainguard"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:oci/harbor-registry-fips?repository_url=cgr.dev/chainguard"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:oci/harbor-registryctl-fips?repository_url=cgr.dev/chainguard"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:oci/harbor-core?repository_url=quay.io/goharbor"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:oci/harbor-portal?repository_url=quay.io/goharbor"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:oci/harbor-jobservice?repository_url=quay.io/goharbor"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:linuxfoundation:harbor"
+        }
+      ]
+    },
+    {
+      "name": "hibernate-orm",
+      "identifiers": [
+        {
+          "type": "cpe",
+          "id": "cpe:/a:hibernate:hibernate_orm"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:hibernate:hibernate_orm"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.hibernate.orm/hibernate-core"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.hibernate/hibernate-core"
+        }
+      ]
+    },
+    {
+      "name": "icinga",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:docker/icinga/icinga2"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/Icinga/icinga2"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/Icinga/icinga-core"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:chocolatey/icinga2"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:icinga:icinga"
+        }
+      ]
+    },
+    {
+      "name": "icinga-web",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:docker/icinga/icingaweb2"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/Icinga/icingaweb2"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/Icinga/icinga-web"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:icinga:icinga_web_2"
+        }
+      ]
+    },
+    {
+      "name": "ionic",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/ionic-team/ionic-framework"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:npm/%40ionic/core"
+        }
+      ]
+    },
+    {
+      "name": "isc-dhcp",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:docker/networkboot/dhcpd"
+        }
+      ]
+    },
+    {
+      "name": "istio",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:brew/istioctl"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/istio/base"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/istio/pilot"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/istio/distroless"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/istio/install-cni"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/istio/app"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/istio/proxyv2"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/istio/operator"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/istio/istio"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:istio:istio"
+        }
+      ]
+    },
+    {
+      "name": "jquery",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/jquery/jquery"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.webjars/jquery"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:npm/jquery"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:nuget/jQuery"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:jquery:jquery"
+        }
+      ]
+    },
+    {
+      "name": "jquery-ui",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/jquery/jquery-ui"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.webjars/jquery-ui"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:npm/jquery-ui"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:nuget/jQuery.UI.Combined"
+        }
+      ]
+    },
+    {
+      "name": "jreleaser",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:apk/alpine/jreleaser"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:brew/jreleaser"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:chocolatey/jreleaser"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/jreleaser/jreleaser"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/jreleaser/jreleaser-alpine"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/jreleaser/jreleaser-slim"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/jreleaser/jreleaser-ubi"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.jreleaser/jreleaser"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/fedora/jreleaser"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:scoop/jreleaser"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:winget/JReleaser.jreleaser"
+        }
+      ]
+    },
+    {
+      "name": "jruby",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/jruby/jruby"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.jruby/jruby"
+        }
+      ]
+    },
+    {
+      "name": "karpenter",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/kubernetes-sigs/karpenter"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:oci/karpenter?repository_url=public.ecr.aws/karpenter"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:oci/karpenter?repository_url=dhi.io"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:oci/karpenter?repository_url=cgr.dev/chainguard"
+        }
+      ]
+    },
+    {
+      "name": "keda",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/kedacore/keda"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:oci/keda-admission-webhooks?repository_url=ghcr.io/kedacore"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:oci/keda-metrics-apiserver?repository_url=ghcr.io/kedacore"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:oci/keda?repository_url=ghcr.io/kedacore"
+        }
+      ]
+    },
+    {
+      "name": "keycloak",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/keycloak/keycloak"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.keycloak/keycloak-core"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:redhat:keycloak"
+        }
+      ]
+    },
+    {
+      "name": "kiali",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:docker/kiali/kiali"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/kiali/kiali"
+        }
+      ]
+    },
+    {
+      "name": "knative",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/knative/serving"
+        }
+      ]
+    },
+    {
+      "name": "kong-gateway",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/Kong/kong"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:konghq:kong_gateway"
+        }
+      ]
+    },
+    {
+      "name": "kotlin",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/JetBrains/kotlin"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:jetbrains:kotlin"
+        }
+      ]
+    },
+    {
+      "name": "kubernetes",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/kubernetes/kubernetes"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:kubernetes:kubernetes"
+        }
+      ]
+    },
+    {
+      "name": "kubernetes-csi-node-driver-registrar",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:oci/csi-node-driver-registrar?repository_url=k8s.gcr.io/sig-storage"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/kubernetes-csi/node-driver-registrar"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:golang/github.com/kubernetes-csi/node-driver-registrar"
+        }
+      ]
+    },
+    {
+      "name": "kubernetes-node-feature-discovery",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/kubernetes-sigs/node-feature-discovery"
+        }
+      ]
+    },
+    {
+      "name": "kyverno",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/kyverno/kyverno"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/nirmata/kyverno"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:oci/kyverno?repository_url=cgr.dev/chainguard"
+        }
+      ]
+    },
+    {
+      "name": "laravel",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:composer/laravel/framework"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/bitnami/laravel"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/laravel/framework"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:laravel:laravel"
+        }
+      ]
+    },
+    {
+      "name": "liquibase-secure",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:maven/com.liquibase/liquibase-commercial"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.liquibase/liquibase-commercial"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/liquibase/liquibase-secure"
+        }
+      ]
+    },
+    {
+      "name": "livewire",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:composer/livewire/livewire"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/livewire/livewire"
+        }
+      ]
+    },
+    {
+      "name": "log4j",
+      "identifiers": [
+        {
+          "type": "cpe",
+          "id": "cpe:/a:apache:log4j"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:apache:log4j"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.apache.logging.log4j/log4j-core"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/log4j/log4j"
+        }
+      ]
+    },
+    {
+      "name": "longhorn",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/longhorn/longhorn"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:linuxfoundation:longhorn"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:linuxfoundation:longhorn"
+        }
+      ]
+    },
+    {
+      "name": "mariadb",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:apk/alpine/mariadb"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/debian/mariadb"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/ubuntu/mariadb"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/library/mariadb"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/bitnami/mariadb"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/bitnami/mariadb-galera"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:brew/mariadb"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/amzn/mariadb-server"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/redhat/mariadb-server"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/centos/mariadb-server"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/opensuse/mariadb"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:mariadb:mariadb"
+        }
+      ]
+    },
+    {
+      "name": "mastodon",
+      "identifiers": [
+        {
+          "type": "cpe",
+          "id": "cpe:/a:joinmastodon:mastodon"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:joinmastodon:mastodon"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/bitnami/mastodon"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/tootsuite/mastodon"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/linuxserver/mastodon"
+        }
+      ]
+    },
+    {
+      "name": "matomo",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:docker/library/matomo"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/bitnami/matomo"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/matomo-org/matomo"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:matomo:matomo"
+        }
+      ]
+    },
+    {
+      "name": "mautic",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/mautic/mautic/"
+        }
+      ]
+    },
+    {
+      "name": "memcached",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:generic/memcached"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/ubuntu/memcached"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/debian/memcached"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/amzn/memcached"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/redhat/memcached"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/centos/memcached"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/library/memcached"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:memcached:memcached"
+        }
+      ]
+    },
+    {
+      "name": "metabase",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/metabase/metabase"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/metabase/metabase"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:metabase:metabase"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:metabase:metabase"
+        }
+      ]
+    },
+    {
+      "name": "micronaut",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/micronaut-projects/micronaut-core"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/io.micronaut/micronaut-core"
+        }
+      ]
+    },
+    {
+      "name": "mongodb",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:deb/debian/mongodb"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/ubuntu/mongodb"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/amzn/mongodb-org-server"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/redhat/mongodb-org-server"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/centos/mongodb-org-server"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/amzn/mongodb-enterprise-server"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/redhat/mongodb-enterprise-server"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/centos/mongodb-enterprise-server"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:mongodb:mongodb"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:mongodb-org-server:mongodb-org-server"
+        }
+      ]
+    },
+    {
+      "name": "mysql",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:generic/mysql"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/library/mysql"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/ubuntu/mysql-server"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/debian/mysql"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:winget/Oracle.MySQL"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:chocolatey/mysql"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:oracle:mysql"
+        }
+      ]
+    },
+    {
+      "name": "neo4j",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/neo4j/neo4j"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:neo4j:neo4j"
+        }
+      ]
+    },
+    {
+      "name": "neos",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:composer/neos/neos"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:neos:neos_cms"
+        }
+      ]
+    },
+    {
+      "name": "nestjs",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:npm/%40nestjs/core"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/nestjs/nest"
+        }
+      ]
+    },
+    {
+      "name": "nextjs",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:npm/next"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/vercel/next.js"
+        }
+      ]
+    },
+    {
+      "name": "nexus",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/sonatype/nexus-public"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:sonatype:nexus_repository_manager"
+        }
+      ]
+    },
+    {
+      "name": "nginx",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:generic/nginx"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/debian/nginx"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/ubuntu/nginx"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/amzn/nginx"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/redhat/nginx"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/centos/nginx"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:apk/alpine/nginx"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/opensuse/nginx"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/nginx/nginx"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:f5:nginx"
+        }
+      ]
+    },
+    {
+      "name": "nix",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:docker/nixos/nix"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/NixOS/nix"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:nixos:nix"
+        }
+      ]
+    },
+    {
+      "name": "nodejs",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:generic/node"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/circleci/node"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/library/node"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/cimg/node"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/bitnami/node"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/redhat/nodejs"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/redhat/nodejs24"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:nodejs:node.js"
+        }
+      ]
+    },
+    {
+      "name": "numpy",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:pypi/numpy"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/numpy/numpy"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:numpy:numpy"
+        }
+      ]
+    },
+    {
+      "name": "nuxt",
+      "identifiers": [
+        {
+          "type": "cpe",
+          "id": "cpe:/a:nuxt:framework"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:nuxt:framework"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:npm/nuxt"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/nuxt/nuxt"
+        }
+      ]
+    },
+    {
+      "name": "nvm",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/nvm-sh/nvm"
+        }
+      ]
+    },
+    {
+      "name": "oniguruma",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/kkos/oniguruma"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/debian/libonig"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/ubuntu/libonig"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/fedora/oniguruma"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:apk/alpine/oniguruma"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:apk/alpine/oniguruma-dev"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:alpm/arch/oniguruma"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:oniguruma_project:oniguruma"
+        }
+      ]
+    },
+    {
+      "name": "openbao",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/openbao/openbao"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/openbao/openbao"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/openbao/openbao-ubi"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:oci/openbao?repository_url=ghcr.io/openbao"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:oci/openbao-ubi?repository_url=ghcr.io/openbao"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:oci/openbao?repository_url=quay.io/openbao"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:oci/openbao-ubi?repository_url=quay.io/openbao"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:brew/openbao"
+        }
+      ]
+    },
+    {
+      "name": "opensearch",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:docker/opensearchproject/opensearch"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:amazon:opensearch"
+        }
+      ]
+    },
+    {
+      "name": "opentofu",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/opentofu/opentofu"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:oci/opentofu?repository_url=ghcr.io/opentofu"
+        }
+      ]
+    },
+    {
+      "name": "openvpn",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:deb/debian/openvpn"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/ubuntu/openvpn"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/openvpn/openvpn"
+        }
+      ]
+    },
+    {
+      "name": "openwrt",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/openwrt/openwrt"
+        }
+      ]
+    },
+    {
+      "name": "oracle-linux",
+      "identifiers": [
+        {
+          "type": "cpe",
+          "id": "cpe:/o:oracle:linux"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:o:oracle:linux"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:oci/oraclelinux?repository_url=container-registry.oracle.com/ords/ocr/ba/os"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:oci/oraclelinux?repository_url=ghcr.io/oracle"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/library/oraclelinux"
+        }
+      ]
+    },
+    {
+      "name": "otobo",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:docker/rotheross/otobo"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/rotheross/otobo"
+        }
+      ]
+    },
+    {
+      "name": "ovirt",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/ovirt/ovirt-engine"
+        }
+      ]
+    },
+    {
+      "name": "perl",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:apk/alpine/perl"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/debian/perl"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/debian/perl-base"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:generic/perl"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:perl:perl"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:perl:perl"
+        }
+      ]
+    },
+    {
+      "name": "phoenix-framework",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:hex/phoenix"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/phoenixframework/phoenix"
+        }
+      ]
+    },
+    {
+      "name": "php",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:deb/ubuntu/php"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/debian/php"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:generic/php"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:generic/php-cli"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:generic/php-fpm"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:php:php"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:php:php"
+        }
+      ]
+    },
+    {
+      "name": "phpmyadmin",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:apk/alpine/phpmyadmin"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:composer/phpmyadmin/phpmyadmin"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/debian/phpmyadmin"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/ubuntu/phpmyadmin"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/phpmyadmin/phpmyadmin"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/redhat/phpmyadmin"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/centos/phpmyadmin"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/library/phpmyadmin"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:phpmyadmin:phpmyadmin"
+        }
+      ]
+    },
+    {
+      "name": "plesk",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:docker/plesk/plesk"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:plesk:plesk"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:plesk:plesk"
+        }
+      ]
+    },
+    {
+      "name": "pnpm",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:brew/pnpm"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/pnpm/pnpm"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:npm/pnpm"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:oci/pnpm?repository_url=ghcr.io/pnpm"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:pnpm:pnpm"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:pnpm:pnpm"
+        }
+      ]
+    },
+    {
+      "name": "postgresql",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:generic/postgresql"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/library/postgres"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/ubuntu/postgresql"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:postgresql:postgresql"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:postgresql:postgresql"
+        }
+      ]
+    },
+    {
+      "name": "powershell",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/powershell/powershell"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:microsoft:powershell"
+        }
+      ]
+    },
+    {
+      "name": "prometheus",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:docker/prom/prometheus"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/bitnami/prometheus"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/rapidfort/prometheus-official"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:oci/prometheus?repository_url=quay.io/repository/prometheus"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:oci/prometheus?repository_url=cgr.dev/chainguard"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/prometheus/prometheus"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:golang/github.com/prometheus/prometheus"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:prometheus:prometheus"
+        }
+      ]
+    },
+    {
+      "name": "protractor",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:npm/protractor"
+        }
+      ]
+    },
+    {
+      "name": "proxmox-backup-server",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/proxmox/proxmox-backup"
+        }
+      ]
+    },
+    {
+      "name": "proxmox-datacenter-manager",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/proxmox/proxmox-datacenter-manager"
+        }
+      ]
+    },
+    {
+      "name": "proxmox-mail-gateway",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/proxmox/pmg-api"
+        }
+      ]
+    },
+    {
+      "name": "python",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:generic/python"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/ubuntu/python"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/ubuntu/python3.15"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/ubuntu/python3.14"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/ubuntu/python3.13"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/ubuntu/python3.12"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/ubuntu/python3.11"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/ubuntu/python3.10"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/ubuntu/python3.9"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/ubuntu/python3.8"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/ubuntu/python3.7"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/ubuntu/python3.6"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/ubuntu/python3.5"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/ubuntu/python3.4"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/ubuntu/python3.3"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/ubuntu/python3.2"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/ubuntu/python3.1"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/ubuntu/python3.0"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/ubuntu/python2.7"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/ubuntu/python2.6"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/ubuntu/python2.5"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/ubuntu/python2.4"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/ubuntu/python2.3"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/ubuntu/python2.2"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/ubuntu/python2.1"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/debian/python"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/debian/python3.15"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/debian/python3.14"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/debian/python3.13"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/debian/python3.11"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/debian/python3.9"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/debian/python3.7"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/debian/python3.5"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/debian/python3.4"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/debian/python3.2"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/debian/python3.1"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/debian/python2.7"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/debian/python2.6"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/debian/python2.5"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/debian/python2.4"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/debian/python2.3"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/debian/python2.2"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/debian/python2.1"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/debian/python1.5"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/fedora/python3.15"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/fedora/python3.14"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/fedora/python3.13"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/fedora/python3.12"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/fedora/python3.11"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/fedora/python3.10"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/fedora/python3.9"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/fedora/python3.8"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/fedora/python3.6"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/fedora/python3.5"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/amzn/python"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/amzn/python2"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/amzn/python3"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/redhat/python"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/redhat/python2"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/redhat/python3"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/redhat/python27"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/redhat/python38"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/redhat/python39"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/redhat/python3.11"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/redhat/python3.12"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/centos/python"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/centos/python2"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/centos/python3"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/library/python"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/circleci/python"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/bitnami/python"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/python/cpython"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:python:python"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:python:python"
+        }
+      ]
+    },
+    {
+      "name": "quarkus-framework",
+      "identifiers": [
+        {
+          "type": "cpe",
+          "id": "cpe:/a:quarkus:quarkus"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:quarkus:quarkus"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/io.quarkus.platform/quarkus-bom"
+        }
+      ]
+    },
+    {
+      "name": "quasar",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:npm/quasar"
+        }
+      ]
+    },
+    {
+      "name": "rails",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:gem/rails"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/rails/rails"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:rubyonrails:rails"
+        }
+      ]
+    },
+    {
+      "name": "rancher",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:docker/rancher/rancher"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:suse:rancher"
+        }
+      ]
+    },
+    {
+      "name": "react",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/facebook/react"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:npm/react"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:facebook:react"
+        }
+      ]
+    },
+    {
+      "name": "react-native",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/facebook/react-native"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:npm/react-native"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:facebook:react-native"
+        }
+      ]
+    },
+    {
+      "name": "redhat-build-of-openjdk",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:rpm/redhat/java-1.6.0-openjdk"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/redhat/java-1.7.0-openjdk"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/redhat/java-1.7.0-openjdk-headless"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/redhat/java-1.8.0-openjdk"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/redhat/java-1.8.0-openjdk-debug"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/redhat/java-1.8.0-openjdk-headless"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/redhat/java-1.8.0-openjdk-headless-debug"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/redhat/java-11-openjdk"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/redhat/java-11-openjdk-debug"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/redhat/java-11-openjdk-headless-debug"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/redhat/java-1.6.0-openjdk-devel"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/redhat/java-1.7.0-openjdk-devel"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/redhat/java-1.8.0-openjdk-devel"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/redhat/java-1.8.0-openjdk-devel-debug"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/redhat/java-11-openjdk-devel"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/redhat/java-11-openjdk-devel-debug"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/redhat/java-17-openjdk"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/redhat/java-17-openjdk-devel"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/redhat/java-17-openjdk-headless"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/redhat/java-17-openjdk-headless-devel"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/redhat/java-21-openjdk"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/redhat/java-21-openjdk-devel"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/redhat/java-21-openjdk-headless"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/redhat/java-21-openjdk-headless-devel"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/redhat/java-25-openjdk"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/redhat/java-25-openjdk-devel"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/redhat/java-25-openjdk-headless"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/redhat/java-25-openjdk-headless-devel"
+        }
+      ]
+    },
+    {
+      "name": "redis",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:generic/redis"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/ubuntu/redis"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/debian/redis"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/amzn/redis"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/redhat/redis"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/centos/redis"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/library/redis"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/redislabs/redis"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/bitnami/redis"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/circleci/redis"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/cimg/redis"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/ubuntu/redis"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:brew/redis/redis"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:redis:redis"
+        }
+      ]
+    },
+    {
+      "name": "renovate",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:npm/renovate"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/renovate/renovate"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:oci/renovate?repository_url=ghcr.io/renovatebot"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:brew/renovate"
+        }
+      ]
+    },
+    {
+      "name": "robo",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:composer/consolidation/robo"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/consolidation/robo"
+        }
+      ]
+    },
+    {
+      "name": "rocket-chat",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:docker/library/rocket.chat"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/rocketchat/rocket.chat"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/RocketChat/Rocket.Chat"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:rocket.chat:rocket.chat"
+        }
+      ]
+    },
+    {
+      "name": "ros",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/ros/ros"
+        }
+      ]
+    },
+    {
+      "name": "ruby",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:alpm/arch/ruby"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:brew/ruby"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/library/ruby"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:generic/ruby"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/fedora/ruby"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/redhat/ruby"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/centos/ruby"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:ruby-lang:ruby"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:ruby-lang:ruby"
+        }
+      ]
+    },
+    {
+      "name": "salt",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:oci/docker-salt-master?repository_url=ghcr.io/cdalvaro"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/saltstack/salt"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:saltstack:salt"
+        }
+      ]
+    },
+    {
+      "name": "samba",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/samba-team/samba"
+        }
+      ]
+    },
+    {
+      "name": "silverstripe",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:composer/silverstripe/cms"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/silverstripe/silverstripe-installer"
+        }
+      ]
+    },
+    {
+      "name": "sourcegraph",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:docker/sourcegraph/sg"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:sourcegraph:sourcegraph"
+        }
+      ]
+    },
+    {
+      "name": "spring-boot",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.springframework.boot/spring-boot"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.springframework.boot/spring-boot-starter"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.springframework.boot/spring-boot-starter-web"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.springframework.boot/spring-boot-starter-data-jpa"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.springframework.boot/spring-boot-starter-jdbc"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.springframework.boot/spring-boot-starter-data-mongodb"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.springframework.boot/spring-boot-starter-security"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.springframework.boot/spring-boot-starter-test"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.springframework.boot/spring-boot-starter-thymeleaf"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.springframework.boot/spring-boot-starter-amqp"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.springframework.boot/spring-boot-starter-websocket"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.springframework.boot/spring-boot-starter-actuator"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.springframework.boot/spring-boot-starter-undertow"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.springframework.boot/spring-boot-autoconfigure"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.springframework.boot/spring-boot-actuator-autoconfigure"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.springframework.boot/spring-boot-starter-webflux"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.springframework.boot/spring-boot-starter-aop"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.springframework.boot/spring-boot-starter-logging"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.springframework.boot/spring-boot-starter-batch"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.springframework.boot/spring-boot-starter-log4j2"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.springframework.boot/spring-boot-starter-validation"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/spring-projects/spring-boot"
+        }
+      ]
+    },
+    {
+      "name": "spring-cloud",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/spring-cloud/spring-cloud-release"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.springframework.cloud/spring-cloud-dependencies"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.springframework.cloud/spring-cloud-commons"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.springframework.cloud/spring-cloud-config"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.springframework.cloud/spring-cloud-gateway"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.springframework.cloud/spring-cloud-netflix"
+        }
+      ]
+    },
+    {
+      "name": "spring-framework",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/spring-projects/spring-framework"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.springframework/spring-core"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.springframework/spring-aop"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.springframework/spring-beans"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.springframework/spring-context"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.springframework/spring-expression"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.springframework/spring-jdbc"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.springframework/spring-jms"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.springframework/spring-messaging"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.springframework/spring-orm"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.springframework/spring-oxm"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.springframework/spring-tx"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.springframework/spring-web"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.springframework/spring-webmvc"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.springframework/spring-websocket"
+        }
+      ]
+    },
+    {
+      "name": "spring-security",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/spring-projects/spring-security"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.springframework.security/spring-security-core"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.springframework.security/spring-security-web"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.springframework.security/spring-security-config"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.springframework.security/spring-security-oauth2-core"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.springframework.security/spring-security-oauth2-client"
+        }
+      ]
+    },
+    {
+      "name": "sqlite",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:generic/sqlite"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:apk/alpine/sqlite"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/sqlite/sqlite"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:sqlite:sqlite"
+        }
+      ]
+    },
+    {
+      "name": "squid",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:deb/debian/squid"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/ubuntu/squid"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/amzn/squid"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/redhat/squid"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/centos/squid"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:apk/alpine/squid"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:squid-cache:squid"
+        }
+      ]
+    },
+    {
+      "name": "statamic",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:composer/statamic/cms"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/statamic/cms"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:statamic:statamic"
+        }
+      ]
+    },
+    {
+      "name": "strapi",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/strapi/strapi"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:npm/%40strapi/strapi"
+        }
+      ]
+    },
+    {
+      "name": "svelte",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:npm/svelte"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/sveltejs/svelte"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:svelte:svelte"
+        }
+      ]
+    },
+    {
+      "name": "sylius",
+      "identifiers": [
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:sylius:sylius"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:sylius:sylius"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:composer/sylius/sylius"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/sylius/sylius"
+        }
+      ]
+    },
+    {
+      "name": "tailwind-css",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/tailwindlabs/tailwindcss"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:npm/tailwindcss"
+        }
+      ]
+    },
+    {
+      "name": "tarteaucitron",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/AmauriC/tarteaucitron.js"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:npm/tarteaucitronjs"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:amauri:tarteaucitronjs"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:amauri:tarteaucitronjs"
+        }
+      ]
+    },
+    {
+      "name": "teleport",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/gravitational/teleport"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:goteleport:teleport"
+        }
+      ]
+    },
+    {
+      "name": "terraform",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/hashicorp/terraform"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:generic/terraform"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:hashicorp:terraform"
+        }
+      ]
+    },
+    {
+      "name": "tomcat",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.apache.tomcat/tomcat"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/apache/tomcat"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:apache:tomcat"
+        }
+      ]
+    },
+    {
+      "name": "traefik",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:brew/traefik"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/traefik/traefik"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:generic/traefik"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/library/traefik"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:traefik:traefik"
+        }
+      ]
+    },
+    {
+      "name": "twig",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:composer/twig/twig"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/twigphp/Twig"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:symfony:twig"
+        }
+      ]
+    },
+    {
+      "name": "typo3",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:composer/typo3/cms"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:typo3:typo3"
+        }
+      ]
+    },
+    {
+      "name": "unity",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:chocolatey/unity"
+        }
+      ]
+    },
+    {
+      "name": "unrealircd",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:docker/bbriggs/unrealircd"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:unrealircd:unrealircd"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:unrealircd:unrealircd"
+        }
+      ]
+    },
+    {
+      "name": "valkey",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/valkey-io/valkey"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/valkey/valkey"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:lfprojects:valkey"
+        }
+      ]
+    },
+    {
+      "name": "varnish",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:brew/varnish"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/library/varnish"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:varnish_cache_project:varnish_cache"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:varnish_cache_project:varnish_cache"
+        }
+      ]
+    },
+    {
+      "name": "vinyl-cache",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:brew/varnish"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/library/varnish"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:varnish_cache_project:varnish_cache"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:varnish_cache_project:varnish_cache"
+        }
+      ]
+    },
+    {
+      "name": "vitess",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/vitessio/vitess"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/vitess/lite"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:linuxfoundation:vitess"
+        }
+      ]
+    },
+    {
+      "name": "vue",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:npm/vue"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/vuejs/vue"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/vuejs/core"
+        }
+      ]
+    },
+    {
+      "name": "vuetify",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:npm/vuetify"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:vuetifyjs:vuetify"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:vuetifyjs:vuetify"
+        }
+      ]
+    },
+    {
+      "name": "wagtail",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:pypi/wagtail"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:torchbox:wagtail"
+        }
+      ]
+    },
+    {
+      "name": "windows-nano-server",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:docker/microsoft/windows-nanoserver"
+        }
+      ]
+    },
+    {
+      "name": "wireshark",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:docker/linuxserver/wireshark"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/linuxserver/wireshark?repository_url=lscr.io"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:winget/WiresharkFoundation.Wireshark"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:chocolatey/wireshark"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:wireshark:wireshark"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:wireshark:wireshark"
+        }
+      ]
+    },
+    {
+      "name": "wordpress",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:docker/library/wordpress"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/bitnami/wordpress"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/bitnami/wordpress-nginx"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:wordpress:wordpress"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:wordpress:wordpress"
+        }
+      ]
+    },
+    {
+      "name": "yarn",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/yarnpkg/berry"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/yarnpkg/yarn"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:npm/yarn"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:yarnpkg:yarn"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:yarnpkg:yarn"
+        }
+      ]
+    },
+    {
+      "name": "zabbix",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:brew/zabbix"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/zabbix/zabbix"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:zabbix:zabbix"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:zabbix:zabbix"
+        }
+      ]
+    },
+    {
+      "name": "zookeeper",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.apache.zookeeper/zookeeper"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/apache/zookeeper"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/library/zookeeper"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/debian/zookeeper"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:apache:zookeeper"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:apache:zookeeper"
+        }
+      ]
+    }
+  ]
+}

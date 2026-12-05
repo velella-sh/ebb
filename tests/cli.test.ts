@@ -701,11 +701,14 @@ describe("CLI --offline flag (offline-3)", () => {
     assert.ok(parsed);
   });
 
-  it("stops update --offline and prints exactly one line on stderr", async () => {
+  it("stops update --offline and prints the cause, fix and docs on stderr", async () => {
     const mock = createMockIo();
     const code = await runCli(["update", "--offline"], mock.io);
     assert.equal(code, 1);
-    assert.equal(mock.stderr, "Ebb is running in offline mode; network request stopped.\n");
+    assert.match(
+      mock.stderr,
+      /^Error: .*offline mode.*\nFix: .+\nDocs: https:\/\/velella\.sh\/ebb\/errors\/#offline\n$/,
+    );
   });
 });
 

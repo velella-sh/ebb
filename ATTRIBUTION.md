@@ -29,6 +29,10 @@ The rules are compiled from:
 
 The facts those sources state remain subject to their own terms. CC BY 4.0 covers Ebb's selection, arrangement, normalization, and original text, not the upstream material it describes. Product and project names are trademarks of their owners, and this dataset implies no affiliation with or endorsement by them.
 
+## Lifecycle date benchmark
+
+The comparison under `metrics/accuracy/` retains selected product and release fields from [endoflife.date](https://endoflife.date/), copyright 2020 endoflife.date contributors, under its [MIT license](https://github.com/endoflife-date/endoflife.date/blob/master/LICENSE). The upstream fields are normalized for comparison and kept separate from Ebb’s rule data.
+
 ## Site share cards
 
 The cards use Manrope Regular from [The Manrope Project](https://github.com/googlefonts/manrope/tree/468c0dbe38efa331b80bfe9448256abe27be44c3) under the [SIL Open Font License 1.1](docs/_templates/social/OFL-Manrope.txt).

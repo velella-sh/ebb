@@ -1,3 +1,4 @@
+import { writeCliError } from "./errors.js";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { RELEASE_LOG_SCHEMA, type ReleaseLogEntry, verifyReleaseLog } from "../data-release-log.js";
@@ -31,9 +32,12 @@ export function runReleaseLog(options: ReleaseLogCliOptions, io: ReleaseLogIo): 
   try {
     text = readFileSync(logPath, "utf8");
   } catch (err) {
-    const msg = err instanceof Error ? err.message : String(err);
-    io.stderr.write(`Error: Failed to read release log: ${msg}\n`);
-    return 1;
+    return writeCliError(io.stderr, err, {
+      json: options.format === "json",
+      exit: 1,
+      context: "Failed to read release log",
+      remedy: "Check that the local release log is readable.",
+    });
   }
 
   if (!text.trim()) {
@@ -49,9 +53,12 @@ export function runReleaseLog(options: ReleaseLogCliOptions, io: ReleaseLogIo): 
   try {
     entries = verifyReleaseLog(text);
   } catch (err) {
-    const msg = err instanceof Error ? err.message : String(err);
-    io.stderr.write(`Error: Invalid release log: ${msg}\n`);
-    return 1;
+    return writeCliError(io.stderr, err, {
+      json: options.format === "json",
+      exit: 1,
+      context: "Invalid release log",
+      remedy: "Restore the local release log from a verified data release.",
+    });
   }
 
   if (options.format === "json") {

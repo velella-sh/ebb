@@ -35,10 +35,16 @@ inputs:
     required: false
     default: 'false'
 
+outputs:
+  report:
+    description: 'JSON with the CLI duration, Action exit code, verdict counts and job summary size'
+    value: ${{ steps.check.outputs.report }}
+
 runs:
   using: 'composite'
   steps:
     - name: Run Ebb Lifecycle Check
+      id: check
       shell: bash
       env:
         INPUT_PURLS: ${{ inputs.purls }}
@@ -48,6 +54,7 @@ runs:
         INPUT_AS_OF: ${{ inputs.as-of }}
         INPUT_FAIL_ON: ${{ inputs.fail-on }}
         INPUT_NO_HINT: ${{ inputs.no-hint }}
+        EBB_ACTION_REF: ${{ github.action_ref }}
         ACTION_PATH: ${{ github.action_path }}
       run: |
         node "${ACTION_PATH}/action/main.js"

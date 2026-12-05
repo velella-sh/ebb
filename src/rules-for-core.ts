@@ -15,6 +15,7 @@ export type RuleEvent = LifecycleEvent;
 
 /** Filter options accepted by {@link rulesFor}. */
 export interface RulesForOptions {
+  /** Restrict the results to this lifecycle event. */
   event?: RuleEvent | undefined;
 }
 
@@ -90,9 +91,9 @@ function validateEventFilter(event: RuleEvent | undefined): RuleEvent | undefine
 /**
  * Returns every active lifecycle rule whose component matches `purl`, sorted by version range
  * start (oldest first, ties broken by rule id), or `[]` when none exist.
- * Pass `{ event }` to keep only rules with that {@link LifecycleEvent}; unknown events throw
- * {@link RulesForError}. Normalises `purl` with `src/purl.ts` before lookup; invalid PURLs
- * throw {@link PurlError}. Uses the cached active-data index shared with `check` (offline, synchronous).
+ * Pass `{ event }` to keep only rules with that {@link LifecycleEvent}. Uses the cached
+ * active-data index shared with `check` (offline, synchronous).
+ * @throws RulesForError for an unknown event, or PurlError for an invalid PURL.
  */
 export function rulesFor(purl: string, options?: RulesForOptions): Rule[] {
   const identity = purlIdentity(parsePurl(normalizePurl(purl)));

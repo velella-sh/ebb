@@ -54,13 +54,13 @@ test("every field in result.v1.schema.json has a docs section with a valid JSON 
 
   const groups = [
     {
-      parent: "## Field reference: `Result`",
+      parent: "## Field reference: `CheckResult`",
       fields: Object.keys(schema.properties),
       experimental: new Set(["asOf", "extendedSupportUntil"]),
       hasTag: true,
     },
     {
-      parent: "## Field reference: `ResultMatch`",
+      parent: "## Field reference: `CheckMatch`",
       fields: Object.keys(schema.$defs.match.properties),
       experimental: new Set(["daysLeft", "datePrecision", "replacements"]),
       hasTag: true,

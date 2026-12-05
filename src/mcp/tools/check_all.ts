@@ -1,5 +1,6 @@
+import { EbbError } from "../../errors.js";
 import { asOf, checkAll, type CheckAllItem } from "../../index.js";
-import { formatCheckAllResult } from "../format.js";
+import { formatCheckAllResult, toolError } from "../format.js";
 import type { McpTool, McpToolResult } from "../types.js";
 import { extractPurlAndVersion } from "./check.js";
 import { isIsoDate } from "../../registry.js";
@@ -99,30 +100,19 @@ export const checkAllTool: McpTool = {
   handler: (args: Record<string, unknown>): McpToolResult => {
     const rawList = Array.isArray(args.items) ? args.items : Array.isArray(args.purls) ? args.purls : null;
     if (!rawList) {
-      return {
-        content: [
-          {
-            type: "text",
-            text: "Error: 'items' or 'purls' parameter is required and must be an array of package URLs or items.",
-          },
-        ],
-        isError: true,
-      };
+      return toolError(
+        new EbbError(
+          "invalid-purl",
+          "'items' or 'purls' parameter is required and must be an array of package URLs or items.",
+        ),
+      );
     }
 
     const asOfArg =
       typeof args.as_of === "string" ? args.as_of.trim() : typeof args.asOf === "string" ? args.asOf.trim() : undefined;
 
     if (asOfArg !== undefined && !isIsoDate(asOfArg)) {
-      return {
-        content: [
-          {
-            type: "text",
-            text: `Error: 'as_of' must be a valid date (YYYY-MM-DD), got "${asOfArg}".`,
-          },
-        ],
-        isError: true,
-      };
+      return toolError(new EbbError("invalid-date", `'as_of' must be a valid date (YYYY-MM-DD), got "${asOfArg}".`));
     }
 
     try {
@@ -141,16 +131,7 @@ export const checkAllTool: McpTool = {
         isError: false,
       };
     } catch (err) {
-      const message = err instanceof Error ? err.message : String(err);
-      return {
-        content: [
-          {
-            type: "text",
-            text: `Error during batch check: ${message}`,
-          },
-        ],
-        isError: true,
-      };
+      return toolError(err);
     }
   },
 };

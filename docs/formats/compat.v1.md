@@ -5,6 +5,8 @@ layout: doc
 permalink: /formats/compat.v1/
 ---
 
+See the [component data specification](../spec/component-data.md#runtime-support) for the normative requirements.
+
 A compatibility table supplies version-range evidence for a relationship between components. Ebb publishes each `registry/tables/<name>.compat.json` at `/ebb/api/v1/compat/<name>.json`. Use the [compatibility table schema](https://velella.sh/ebb/api/v1/schemas/compat.v1.schema.json) to validate the JSON shape.
 
 ## Table and rows
@@ -36,6 +38,7 @@ For a first-supporting query, use exact subject versions and inclusive lower bou
 
 A Django compatibility row with a patch boundary from the project's installation FAQ.
 
+<!-- example: output compat.v1.schema.json#/$defs/row -->
 ```json
 {
   "subject": "pkg:pypi/django",
@@ -54,6 +57,7 @@ A Django compatibility row with a patch boundary from the project's installation
 
 An npm declaration applies only to the listed releases.
 
+<!-- example: output compat.v1.schema.json#/$defs/row -->
 ```json
 {
   "subject": "pkg:npm/%40npmcli/move-file",
@@ -72,6 +76,7 @@ An npm declaration applies only to the listed releases.
 
 Build tools can reuse the format. For example, the Android Gradle Plugin compatibility table documents Gradle 8.7 as the minimum for AGP 8.5.
 
+<!-- example: output compat.v1.schema.json#/$defs/row -->
 ```json
 {
   "subject": "pkg:generic/android/agp",

@@ -35,8 +35,19 @@ function registryText(summary = "The package is deprecated.", deadline?: string,
           deadline,
           ...(sequence === undefined ? {} : { "x-ical": { sequence } }),
           replacement: "Native fetch",
-          sources: [{ title: "Deprecation notice", url: "https://example.com/request", accessedAt: "2026-01-01" }],
-          provenance: { observedAt: "2026-01-01", reviewedAt: "2026-01-02", reviewer: "test", method: "manual" },
+          sources: [
+            {
+              title: "Deprecation notice",
+              url: "https://example.com/request",
+              accessedAt: "2026-01-01",
+            },
+          ],
+          provenance: {
+            observedAt: "2026-01-01",
+            reviewedAt: "2026-01-02",
+            reviewer: "test",
+            method: "manual",
+          },
         },
       ],
     },
@@ -130,7 +141,10 @@ test("changed paths select registry files and case files and ignore everything e
     "README.md",
     "src/rule-lint.ts",
   ]);
-  assert.deepEqual(result, { files: ["registry/npm.json", "registry/python.json"], cases: false });
+  assert.deepEqual(result, {
+    files: ["registry/npm.json", "registry/python.json"],
+    cases: false,
+  });
   assert.equal(classifyChangedPaths(["cases/npm.json"]).cases, true);
 });
 
@@ -140,7 +154,14 @@ test("a new, changed, or reordered rule is reported; an unchanged or deleted one
   assert.deepEqual(changedRuleIds(registryText(), REORDERED), []);
   assert.deepEqual(changedRuleIds(registryText(), registryText()), []);
   assert.deepEqual(
-    changedRuleIds(registryText(), JSON.stringify({ schemaVersion: "ebb.registry.v2", ecosystem: "npm", rules: [] })),
+    changedRuleIds(
+      registryText(),
+      JSON.stringify({
+        schemaVersion: "ebb.registry.v2",
+        ecosystem: "npm",
+        rules: [],
+      }),
+    ),
     [],
   );
 });
@@ -250,6 +271,21 @@ test("a pull request that touches no rule reports that nothing changed", async (
   }
 });
 
+test("--base checks new sources while --all treats all rules as unchanged", async () => {
+  const { root, base } = await repository();
+  try {
+    const added = registryText().replace("https://example.com/request", "https://example.com/other");
+    await writeFile(join(root, "registry", "npm.json"), added);
+    await commit(root, "change source URL");
+    const result = await runChangedRules({ root, base });
+    assert.equal(result.passed, false);
+    assert.match(renderChangedRulesText(result), /New source .* needs a real archiveUrl and archivedAt/);
+    assert.equal((await runChangedRules({ root })).passed, true);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
 test("--all lints every registry and checks every case", async () => {
   const { root } = await repository();
   try {
@@ -316,6 +352,8 @@ test("the rules workflow runs on pushes to main and on pull requests for rule an
     "cases/**",
     "src/rule-lint.ts",
     "tools/changed-rules.ts",
+    "tools/rule-checks/**",
+    "tools/archive-reference.ts",
     "tools/rule-cases.ts",
     ".github/workflows/rules.yml",
   ]) {

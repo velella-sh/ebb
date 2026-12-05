@@ -1,3 +1,5 @@
+import { toolError } from "../format.js";
+import { EbbError } from "../../errors.js";
 import { firstSupporting, supports } from "../../compat.js";
 import type { McpTool, McpToolResult } from "../types.js";
 
@@ -37,7 +39,8 @@ export const runtimeSupportTool: McpTool = {
         !runtimeVersion ||
         (version !== undefined && (typeof version !== "string" || !version))
       ) {
-        throw new Error(
+        throw new EbbError(
+          "invalid-purl",
           "purl, runtimePurl, and runtimeVersion must be non-empty strings, as must version when supplied.",
         );
       }
@@ -51,10 +54,7 @@ export const runtimeSupportTool: McpTool = {
         isError: false,
       };
     } catch (error) {
-      return {
-        content: [{ type: "text", text: error instanceof Error ? error.message : String(error) }],
-        isError: true,
-      };
+      return toolError(error);
     }
   },
 };

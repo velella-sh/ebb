@@ -34,7 +34,7 @@ The linked purl-spec, Dependency-Track, and Renovate issues were open with four,
 
 The [registry snapshot](https://github.com/velella-sh/ebb/tree/25507d104e311a702e2328de5c688100400fa62a/registry) has 50 rules covering 36 GitHub Action repository identities that could use a `githubactions` type if its final definition covers those artifacts. Four additional rules describe workflow commands such as `set-output` and use generic PURLs. Ebb stores the action identity separately from the affected VERS range. For example, the `actions/checkout` rule stores `pkg:github/actions/checkout` and `vers:semver/<5.0.0` separately.
 
-The same audit found 84 generic identities across 279 rules with no confirmed artifact type.
+The 2026-12-03 snapshot audit found 84 generic identities across 279 rules with no confirmed artifact type.
 
 | Scope | Identities | Rules |
 | --- | ---: | ---: |

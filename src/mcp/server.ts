@@ -1,3 +1,5 @@
+import { toolError } from "./format.js";
+import { EbbError } from "../errors.js";
 import type {
   JsonRpcNotification,
   JsonRpcRequest,
@@ -192,20 +194,17 @@ export class McpServer {
         return this.handleResourceRead(params);
       }
       default: {
-        const error = new Error(`Method not found: ${method}`);
-        // biome-ignore lint/suspicious/noExplicitAny: error code attachment
-        (error as any).code = -32601;
-        throw error;
+        throw new EbbError("internal", `Method not found: ${method}`);
       }
     }
   }
 
   private async handleToolCall(rawParams: unknown): Promise<unknown> {
     if (typeof rawParams !== "object" || rawParams === null) {
-      return {
-        content: [{ type: "text", text: "Error: params must be an object with name and arguments" }],
-        isError: true,
-      };
+      return toolError(
+        new EbbError("internal", "params must be an object with name and arguments"),
+        "Call tools/list and follow the selected tool's input schema.",
+      );
     }
 
     const { name, arguments: toolArgs } = rawParams as {
@@ -214,38 +213,42 @@ export class McpServer {
     };
 
     if (typeof name !== "string") {
-      return {
-        content: [{ type: "text", text: "Error: tool name must be a string" }],
-        isError: true,
-      };
+      return toolError(
+        new EbbError("internal", "tool name must be a string"),
+        "Call tools/list and follow the selected tool's input schema.",
+      );
     }
 
     const tool = this.tools.get(name);
     if (!tool) {
-      return {
-        content: [{ type: "text", text: `Error: Unknown tool "${name}"` }],
-        isError: true,
-      };
+      return toolError(
+        new EbbError("internal", `Unknown tool "${name}"`),
+        "Call tools/list and follow the selected tool's input schema.",
+      );
     }
 
     const args = typeof toolArgs === "object" && toolArgs !== null ? (toolArgs as Record<string, unknown>) : {};
 
-    return await tool.handler(args);
+    try {
+      return await tool.handler(args);
+    } catch (error) {
+      return toolError(error);
+    }
   }
 
   private async handleResourceRead(rawParams: unknown): Promise<unknown> {
     if (typeof rawParams !== "object" || rawParams === null) {
-      throw new Error("Invalid params: expected object with uri");
+      throw new EbbError("internal", "Invalid params: expected object with uri");
     }
 
     const { uri } = rawParams as { uri?: unknown };
     if (typeof uri !== "string") {
-      throw new Error("Invalid params: uri must be a string");
+      throw new EbbError("internal", "Invalid params: uri must be a string");
     }
 
     const resource = this.getResource(uri);
     if (!resource) {
-      throw new Error(`Resource not found: ${uri}`);
+      throw new EbbError("internal", `Resource not found: ${uri}`);
     }
 
     return await resource.handler(uri);

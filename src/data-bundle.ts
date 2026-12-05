@@ -51,8 +51,11 @@ export interface DataBundleManifest {
   files: DataBundleFile[];
 }
 
+/** Manifest and files of one distributable lifecycle dataset. */
 export interface DataBundle {
+  /** Metadata and digests for the dataset files. */
   manifest: DataBundleManifest;
+  /** Dataset contents keyed by their manifest paths. */
   files: Record<string, Record<string, unknown>>;
 }
 

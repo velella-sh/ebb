@@ -1,3 +1,5 @@
+import { EbbError } from "../errors.js";
+import { writeCliError } from "./errors.js";
 import { existsSync, readdirSync, readFileSync, rmSync, statSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import { join, relative, resolve } from "node:path";
@@ -104,8 +106,15 @@ export function runCache(options: CacheCliOptions, io: CacheIo): number {
   if (subcommand === "clear") {
     const isExplicit = Boolean(options.cacheDirectory || process.env.EBB_DATA_DIR);
     if (!looksLikeEbbCache(cache, isExplicit)) {
-      io.stderr.write(`Error: Refusing to clear cache: "${cache}" does not look like an Ebb cache directory.\n`);
-      return 2;
+      return writeCliError(
+        io.stderr,
+        new EbbError("internal", `Refusing to clear cache: "${cache}" does not look like an Ebb cache directory.`),
+        {
+          json: options.format === "json",
+          exit: 2,
+          remedy: "Set EBB_DATA_DIR to the Ebb cache you intend to clear.",
+        },
+      );
     }
 
     const dataDir = join(cache, "data");
@@ -142,8 +151,12 @@ export function runCache(options: CacheCliOptions, io: CacheIo): number {
 
       rmSync(dataDir, { recursive: true, force: true });
     } catch (err) {
-      io.stderr.write(`Error: Failed to clear cache directory "${cache}": ${(err as Error).message}\n`);
-      return 1;
+      return writeCliError(io.stderr, err, {
+        json: options.format === "json",
+        exit: 1,
+        context: `Failed to clear cache directory "${cache}"`,
+        remedy: "Check the cache directory permissions.",
+      });
     }
 
     const description = removedItems.length > 0 ? removedItems.join(", ") : "all cached data";
@@ -228,6 +241,9 @@ export function runCache(options: CacheCliOptions, io: CacheIo): number {
     return 0;
   }
 
-  io.stderr.write(`Unknown cache subcommand "${subcommand}". Use "path", "info", or "clear".\n`);
-  return 2;
+  return writeCliError(io.stderr, new EbbError("internal", `Unknown cache subcommand "${subcommand}".`), {
+    json: options.format === "json",
+    exit: 2,
+    remedy: 'Use "path", "info", or "clear".',
+  });
 }

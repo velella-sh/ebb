@@ -1,3 +1,4 @@
+import { EbbError } from "../errors.js";
 import { parsePurl, purlIdentity } from "../purl.js";
 import { isIsoDate, SCHEMES_BY_PURL_TYPE } from "../registry.js";
 import { parseVers, validateVersVersions, versContains, versionScheme, type VersRange } from "../vers.js";
@@ -38,7 +39,7 @@ export function declarationSemantics(doc: Declaration): Issue[] {
   let type: string | undefined;
   try {
     const component = parsePurl(doc.component);
-    if (purlIdentity(component) !== doc.component) throw new Error("noncanonical component");
+    if (purlIdentity(component) !== doc.component) throw new EbbError("invalid-version", "noncanonical component");
     type = component.type;
   } catch {
     add("01", "/component", "use a canonical, unversioned PURL without qualifiers or subpath");
@@ -54,7 +55,8 @@ export function declarationSemantics(doc: Declaration): Issue[] {
       const parsed = parseVers(line.versions);
       validateVersVersions(parsed);
       const allowed = type && Object.hasOwn(SCHEMES_BY_PURL_TYPE, type) ? SCHEMES_BY_PURL_TYPE[type] : undefined;
-      if (allowed && !allowed.includes(parsed.scheme)) throw new Error(`use ${allowed.join(" or ")} for pkg:${type}`);
+      if (allowed && !allowed.includes(parsed.scheme))
+        throw new EbbError("invalid-version", `use ${allowed.join(" or ")} for pkg:${type}`);
       range = parsed;
     } catch (error) {
       add("02", `${path}/versions`, (error as Error).message);
@@ -75,7 +77,7 @@ export function declarationSemantics(doc: Declaration): Issue[] {
       if (line.released) {
         try {
           scheme.compare(line.released.version, line.released.version);
-          if (!versContains(range, line.released.version)) throw new Error("outside range");
+          if (!versContains(range, line.released.version)) throw new EbbError("invalid-version", "outside range");
         } catch {
           add("02", `${path}/released/version`, "use a released version within this line's range");
         }

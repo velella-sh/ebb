@@ -4,6 +4,8 @@ permalink: /formats/prediction.v1/
 description: The machine-readable format for lifecycle estimates and their evidence.
 ---
 
+See the [predictions specification](../spec/predictions.md) for the normative requirements.
+
 A prediction is a planning estimate for a specific Package URL and release-line VERS range. Show the word **predicted**, the range, and the confidence beside every estimate. Prefer announced dates as soon as they exist. Predictions never change status, recommendations, exit codes, or the authoritative [result model](../result-model.md).
 
 | Field | Meaning |
@@ -18,6 +20,7 @@ A prediction is a planning estimate for a specific Package URL and release-line 
 
 ## Policy example
 
+<!-- example: output prediction.v1.schema.json -->
 ```json
 {
   "purl": "pkg:generic/golang",
@@ -37,6 +40,7 @@ A prediction is a planning estimate for a specific Package URL and release-line 
 
 ## Cadence example
 
+<!-- example: output prediction.v1.schema.json -->
 ```json
 {
   "purl": "pkg:generic/ruby",

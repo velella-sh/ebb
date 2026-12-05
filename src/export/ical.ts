@@ -13,6 +13,7 @@ import { addDays, upcoming, type UpcomingItem } from "../upcoming.js";
 const UID_DOMAIN = "velella.sh";
 const OCTET_LIMIT = 75;
 
+/** Selects the lifecycle events and output metadata for an iCalendar export. */
 export interface ToICalOptions {
   /** Ecosystem name or names. Uses the same filter as `upcoming`. */
   readonly ecosystem?: string | readonly string[] | undefined;

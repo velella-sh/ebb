@@ -14,6 +14,8 @@ import { lintRuleFiles, renderRuleLintText } from "../src/rule-lint.js";
 import type { RuleLintIssue, RuleLintResult } from "../src/rule-lint.js";
 import { checkCases, renderCaseFailure } from "./rule-cases.js";
 import type { RuleCaseResult } from "./rule-cases.js";
+import { runRuleChecks } from "./rule-checks/index.js";
+import type { RuleChange, RuleDocument } from "./rule-checks/index.js";
 
 /** Generated files that live beside the rule registries but are not rule registries. */
 const GENERATED_REGISTRY_FILES = new Set(["registry/sources.lock.json", "registry/github-actions-shas.json"]);
@@ -77,21 +79,23 @@ function parseRegistry(text: string): RegistryText | undefined {
     return undefined;
   }
   if (!isRecord(parsed)) return { schemaVersion: undefined, rules: undefined };
-  return { schemaVersion: parsed.schemaVersion, rules: Array.isArray(parsed.rules) ? parsed.rules : undefined };
+  return {
+    schemaVersion: parsed.schemaVersion,
+    rules: Array.isArray(parsed.rules) ? parsed.rules : undefined,
+  };
 }
 
 function isRuleRegistry(parsed: RegistryText | undefined): parsed is RegistryText & { rules: unknown[] } {
   return parsed !== undefined && parsed.schemaVersion === REGISTRY_V2_SCHEMA_VERSION && parsed.rules !== undefined;
 }
 
-function ruleFingerprints(text: string): Map<string, string> {
-  const fingerprints = new Map<string, string>();
-  const parsed = parseRegistry(text);
-  if (!isRuleRegistry(parsed)) return fingerprints;
+function ruleDocuments(parsed: RegistryText | undefined): Map<string, RuleDocument> {
+  const documents = new Map<string, RuleDocument>();
+  if (!isRuleRegistry(parsed)) return documents;
   for (const rule of parsed.rules) {
-    if (isRecord(rule) && typeof rule.id === "string") fingerprints.set(rule.id, fingerprint(rule));
+    if (isRecord(rule) && typeof rule.id === "string") documents.set(rule.id, rule as RuleDocument);
   }
-  return fingerprints;
+  return documents;
 }
 
 /**
@@ -126,12 +130,21 @@ export function classifyChangedPaths(paths: readonly string[]): ChangedPaths {
  * returned: there is nothing left to lint or test. An unreadable new file yields no ids; lint reports it.
  */
 export function changedRuleIds(beforeText: string | undefined, afterText: string): string[] {
-  const before = beforeText === undefined ? new Map<string, string>() : ruleFingerprints(beforeText);
-  const after = ruleFingerprints(afterText);
-  if (after.size === 0) return [];
-  const changed: string[] = [];
-  for (const [id, fingerprint] of after) if (before.get(id) !== fingerprint) changed.push(id);
-  return changed.sort((left, right) => left.localeCompare(right));
+  return changedDocuments(beforeText, parseRegistry(afterText))
+    .map(({ rule }) => rule.id)
+    .sort((left, right) => left.localeCompare(right));
+}
+
+function changedDocuments(
+  beforeText: string | undefined,
+  after: RegistryText | undefined,
+): Array<Pick<RuleChange, "rule" | "before">> {
+  const previous = ruleDocuments(beforeText === undefined ? undefined : parseRegistry(beforeText));
+  return [...ruleDocuments(after).values()].flatMap((rule) => {
+    const before = previous.get(rule.id);
+    if (before !== undefined && fingerprint(before) === fingerprint(rule)) return [];
+    return [{ rule, before }];
+  });
 }
 
 function sequence(rule: UnknownRecord): number {
@@ -218,29 +231,47 @@ export async function runChangedRules(options: ChangedRulesOptions): Promise<Cha
   const files: string[] = [];
   const revisions: RuleLintIssue[] = [];
   const changed = new Set<string>();
+  const checks: RuleChange[] = [];
   for (const path of candidates) {
     if (!existsSync(join(root, path))) continue; // A deleted registry file has no rules left to check.
     const head = await readFile(join(root, path), "utf8");
     const parsed = parseRegistry(head);
     if (parsed !== undefined && !isRuleRegistry(parsed)) continue; // Locks and other generated files.
     files.push(path);
-    if (base !== undefined && isRuleRegistry(parsed)) {
+    if (!isRuleRegistry(parsed)) continue;
+    if (base === undefined) {
+      for (const rule of ruleDocuments(parsed).values()) checks.push({ file: path, rule, before: rule });
+    } else {
       const before = baseText(base, path, root);
-      for (const id of changedRuleIds(before, head)) changed.add(id);
+      for (const change of changedDocuments(before, parsed)) {
+        changed.add(change.rule.id);
+        checks.push({ file: path, ...change });
+      }
       revisions.push(...calendarRevisionIssues(before, parsed, path));
     }
   }
 
   const rules = [...changed].sort((left, right) => left.localeCompare(right));
   const lint = await lintRuleFiles(files.map((path) => join(root, path)));
-  lint.issues.push(...revisions);
+  const ruleChecks = await runRuleChecks(checks);
+  lint.issues.push(...revisions, ...ruleChecks.issues);
+  lint.warnings.push(...ruleChecks.warnings);
   if (base !== undefined)
     lint.warnings = lint.warnings.filter(({ ruleId }) => ruleId !== undefined && changed.has(ruleId));
   const cases = await checkCases(root, base === undefined || casesChanged ? undefined : changed);
   const passed = lint.issues.length === 0 && cases.failures.length === 0;
-  const result: ChangedRulesResult = { base: base ?? ALL, files, rules, lint, cases, passed };
+  const result: ChangedRulesResult = {
+    base: base ?? ALL,
+    files,
+    rules,
+    lint,
+    cases,
+    passed,
+  };
   if (options.summaryPath !== undefined)
-    await writeFile(options.summaryPath, renderChangedRulesSummary(result), { flag: "a" });
+    await writeFile(options.summaryPath, renderChangedRulesSummary(result), {
+      flag: "a",
+    });
   return result;
 }
 

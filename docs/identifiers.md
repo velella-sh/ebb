@@ -17,19 +17,42 @@ An image identified by Docker or OCI has its own lifecycle. The image variant ta
 
 ## Reviewed aliases
 
-The [published alias table](https://velella.sh/ebb/api/v1/aliases.json) maps canonical repository PURLs to their legacy Ebb keys. `check()` and `checkAll()` mark a match resolved through the table with `matchedVia: "alias"`. `rulesFor()` returns the original stored rules. All three compare the version using the original rule's VERS. An existing exact PURL takes precedence when the active data contains both identities.
+The [published alias table](https://velella.sh/ebb/api/v1/aliases.json) pairs canonical repository PURLs with their legacy Ebb keys. Lookup follows either direction when the requested identity has no exact stored rule. `check()` and `checkAll()` mark a match resolved through the table with `matchedVia: "alias"`. `rulesFor()` returns the original stored rules. All three compare the version using the original rule's VERS. An existing exact PURL takes precedence when the active data contains both identities.
 
-CPE and endoflife.date IDs are identifiers for joining metadata. Ebb records them with the evidence URL and review day only where endoflife.date reports the same unversioned PURL verbatim. Each legacy or reviewed canonical PURL may identify at most one product in that source. Ebb does not translate a CPE, product name or vendor namespace into a rule key. Lifecycle dates come from Ebb rule evidence. [Alias schema](https://velella.sh/ebb/api/v1/schemas/aliases.v1.schema.json) · [endoflife.date API](https://endoflife.date/docs/api/v1/)
+### endoflife.date product mappings
+
+Ebb joins a rule or its reviewed canonical PURL to an endoflife.date product only when that product publishes the same PURL identity. The identity consists of type, namespace and name under the PURL type’s case rules. Versions, qualifiers and subpaths are ignored.
+
+If one identity identifies multiple products, Ebb reports the ambiguity and records no product for that identity. Ebb never derives a PURL from a product name, CPE or vendor namespace. CPEs are recorded only as metadata alongside a verified PURL join. Ebb imports identifiers and their evidence URL and review day. All lifecycle fields come from Ebb rule evidence. A weekly CI job refreshes the mapping. [Alias schema](https://velella.sh/ebb/api/v1/schemas/aliases.v1.schema.json) · [endoflife.date API](https://endoflife.date/docs/api/v1/)
 
 ## Audit the registry
 
-The 26 November 2026 audit snapshot has 229 generic identifiers and 575 rule rows. The current checkout reports 236 identifiers and 611 rows. It identifies 11 registered repository aliases, 141 managed-service selectors awaiting a type and 84 identifiers without a confirmed type. The report lists each excluded identity, its reason, the original rule sources in JSON and any independently identified images.
+The audit counts stored rules and generic rules reachable through a reviewed registered PURL alias.
+
+| Snapshot | Generic rule rows | Reachable rules | Reachable share |
+| --- | ---: | ---: | ---: |
+| December baseline | 620 | 447 / 922 | 48.5% |
+| 0.2.2 with aliases | 620 | 530 / 922 | 57.5% |
+| After the planned 0.2.4 switch | 392 | 530 / 922 | 57.5% |
+
+The reachable share is below 60% because the review retains generic keys for repository mirrors, release tags incompatible with the existing VERS scheme, and identities that refer to distributions, hosted services or features. Switching the stored key for already reachable rules leaves the reachable share unchanged.
+
+| Reason to keep a generic identity | Identities | Rule rows |
+| --- | ---: | ---: |
+| Managed service awaiting a registered type | 144 | 201 |
+| Operating system distribution | 10 | 32 |
+| Kubernetes API kind | 42 | 50 |
+| Feature or setting inside a project | 11 | 12 |
+| Rejected repository candidate | 15 | 97 |
+
+[Baseline](https://github.com/velella-sh/ebb/blob/main/metrics/purl/baseline-2026-12.json) · [0.2.2 result](https://github.com/velella-sh/ebb/blob/main/metrics/purl/after-0.2.2.json) · [Remaining generic identities](https://github.com/velella-sh/ebb/blob/main/metrics/purl/remaining.json)
 
 ```sh
 npm run build
 node dist/tools/purl-audit.js
 node dist/tools/purl-audit.js --ref 862a418 --json
-node dist/tools/purl-aliases-endoflife.js --checked-at 2026-12-02 --output registry/aliases.json --runtime-output src/purl-alias-data.ts
+node dist/tools/purl-audit.js --remaining
+node dist/tools/purl-audit.js --migration-md
 ```
 
 Pass `--input <file>` to reproduce the alias table using a saved response from the upstream `/api/v1/products/full` endpoint. See the [migration note](https://velella.sh/ebb/migration-canonical-purls/) for affected rule IDs and release policy.

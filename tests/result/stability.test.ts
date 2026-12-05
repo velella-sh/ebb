@@ -80,8 +80,8 @@ test("every Result and ResultMatch field has a matching @stable or @experimental
   assert.ok(resultFields && resultFields.size > 0, "Result interface must declare fields");
   assert.ok(matchFields && matchFields.size > 0, "ResultMatch interface must declare fields");
 
-  const docResult = docTableTags(markdown, "## `check` → `Result` (`CheckResult`)");
-  const docMatch = docTableTags(markdown, "### `ResultMatch` (`CheckMatch`)");
+  const docResult = docTableTags(markdown, "## `check` → `CheckResult`");
+  const docMatch = docTableTags(markdown, "### `CheckMatch`");
 
   assert.deepEqual([...docResult.entries()], [...resultFields.entries()]);
   assert.deepEqual([...docMatch.entries()], [...matchFields.entries()]);

@@ -1,0 +1,498 @@
+{
+  "library": {
+    "invalid-purl": {
+      "code": "invalid-purl",
+      "message": "Invalid PURL type \"1npm\".",
+      "fix": "Supply a valid package URL such as \"pkg:npm/request\".",
+      "docs": "https://velella.sh/ebb/errors/#invalid-purl"
+    },
+    "invalid-version": {
+      "code": "invalid-version",
+      "message": "Invalid semver version \"bad-version\".",
+      "fix": "Supply a version in the scheme used by the package, either separately or in the PURL.",
+      "docs": "https://velella.sh/ebb/errors/#invalid-version"
+    },
+    "invalid-data-version": {
+      "code": "invalid-data-version",
+      "message": "\"January\" is not a data version. Use a version such as 2026.10.01, or \"bundled\".",
+      "fix": "Supply a published data version such as 2026.12.04 or omit it to use the latest.",
+      "docs": "https://velella.sh/ebb/errors/#invalid-data-version"
+    },
+    "data-unavailable": {
+      "code": "data-unavailable",
+      "message": "Lifecycle data 9999.99.99 is pinned but is not in <cache>.",
+      "fix": "Use the bundled data or run ebb update to populate the local cache.",
+      "docs": "https://velella.sh/ebb/errors/#data-unavailable"
+    },
+    "invalid-date": {
+      "code": "invalid-date",
+      "message": "\"2026-02-29\" is not a date (YYYY-MM-DD).",
+      "fix": "Supply a real UTC calendar date in YYYY-MM-DD format.",
+      "docs": "https://velella.sh/ebb/errors/#invalid-date"
+    },
+    "package-file-not-found": {
+      "code": "package-file-not-found",
+      "message": "Ebb package file not found: missing.json",
+      "fix": "Check the file path and reinstall @velella/ebb if bundled files are missing.",
+      "docs": "https://velella.sh/ebb/errors/#package-file-not-found"
+    },
+    "rule-not-found": {
+      "code": "rule-not-found",
+      "message": "Rule \"missing.test.rule\" not found in registered lifecycle rules.",
+      "fix": "Use ebb rules with the package identifier to find the registered rule ID.",
+      "docs": "https://velella.sh/ebb/errors/#rule-not-found"
+    },
+    "internal": {
+      "code": "internal",
+      "message": "missing test-fixture",
+      "fix": "Report the error at https://github.com/velella-sh/ebb/issues/new.",
+      "docs": "https://velella.sh/ebb/errors/#internal"
+    },
+    "offline": {
+      "code": "offline",
+      "message": "Cannot update data: Ebb is running in offline mode (EBB_OFFLINE=1). Network requests are disabled.",
+      "fix": "Unset EBB_OFFLINE or remove the --offline flag, or update from a local file using --from <bundle>.",
+      "docs": "https://velella.sh/ebb/errors/#offline"
+    },
+    "data-update-failed": {
+      "code": "data-update-failed",
+      "message": "Cannot roll back: active data is bundled (0.2.1), not a downloaded update.",
+      "fix": "Check the update source or signature and retry.",
+      "docs": "https://velella.sh/ebb/errors/#data-update-failed"
+    },
+    "no-network": {
+      "code": "no-network",
+      "message": "Could not download the release list: Network is unreachable or connection failed (ECONNREFUSED). ECONNREFUSED",
+      "fix": "Check your internet connection or use 'ebb update --from <bundle>' for air-gapped updates.",
+      "docs": "https://velella.sh/ebb/errors/#no-network"
+    },
+    "dns-failure": {
+      "code": "dns-failure",
+      "message": "Could not download the release list: DNS resolution failed (ENOTFOUND). ENOTFOUND",
+      "fix": "Check your DNS settings, verify the hostname in EBB_RELEASES_URL or EBB_DATA_URL, or use a local mirror.",
+      "docs": "https://velella.sh/ebb/errors/#dns-failure"
+    },
+    "proxy-error": {
+      "code": "proxy-error",
+      "message": "Could not download the release list: HTTP 407 Proxy Authentication Required.",
+      "fix": "Verify your HTTP_PROXY, HTTPS_PROXY, or ALL_PROXY configuration and credentials.",
+      "docs": "https://velella.sh/ebb/errors/#proxy-error"
+    },
+    "rate-limited": {
+      "code": "rate-limited",
+      "message": "Could not download the release list: HTTP 429 rate limit exceeded.",
+      "fix": "Wait before retrying, configure a GitHub token, or use a custom mirror with EBB_RELEASES_URL.",
+      "docs": "https://velella.sh/ebb/errors/#rate-limited"
+    },
+    "cache-read-only": {
+      "code": "cache-read-only",
+      "message": "Cache directory \"<cache>\" is read-only. Cannot write updates to this directory.",
+      "fix": "Set EBB_DATA_DIR to a writable cache directory.",
+      "docs": "https://velella.sh/ebb/errors/#cache-read-only"
+    }
+  },
+  "cli": {
+    "invalid-purl": {
+      "exit": 2,
+      "text": "Error: Invalid PURL type \"1npm\".\nFix: Supply a valid package URL such as \"pkg:npm/request\".\nDocs: https://velella.sh/ebb/errors/#invalid-purl",
+      "json": {
+        "code": "invalid-purl",
+        "message": "Invalid PURL type \"1npm\".",
+        "fix": "Supply a valid package URL such as \"pkg:npm/request\".",
+        "docs": "https://velella.sh/ebb/errors/#invalid-purl"
+      }
+    },
+    "invalid-version": {
+      "exit": 2,
+      "text": "Error: Invalid PEP 440 version \"bad-version\".\nFix: Supply a version in the scheme used by the package, either separately or in the PURL.\nDocs: https://velella.sh/ebb/errors/#invalid-version",
+      "json": {
+        "code": "invalid-version",
+        "message": "Invalid PEP 440 version \"bad-version\".",
+        "fix": "Supply a version in the scheme used by the package, either separately or in the PURL.",
+        "docs": "https://velella.sh/ebb/errors/#invalid-version"
+      }
+    },
+    "invalid-data-version": {
+      "exit": 1,
+      "text": "Error: \"January\" is not a data version. Use a version such as 2026.10.01.\nFix: Supply a published data version such as 2026.12.04 or omit it to use the latest.\nDocs: https://velella.sh/ebb/errors/#invalid-data-version",
+      "json": {
+        "ok": false,
+        "error": "\"January\" is not a data version. Use a version such as 2026.10.01.",
+        "code": "invalid-data-version",
+        "message": "\"January\" is not a data version. Use a version such as 2026.10.01.",
+        "fix": "Supply a published data version such as 2026.12.04 or omit it to use the latest.",
+        "docs": "https://velella.sh/ebb/errors/#invalid-data-version"
+      }
+    },
+    "data-unavailable": {
+      "exit": 2,
+      "text": "Error: Diff failed: Data version \"9999.99.99\" was not found in cache (<cache>/data/9999.99.99) or bundled releases.\nFix: Use the bundled data or run ebb update to populate the local cache.\nDocs: https://velella.sh/ebb/errors/#data-unavailable",
+      "json": {
+        "ok": false,
+        "error": "Diff failed: Data version \"9999.99.99\" was not found in cache (<cache>/data/9999.99.99) or bundled releases.",
+        "code": "data-unavailable",
+        "message": "Diff failed: Data version \"9999.99.99\" was not found in cache (<cache>/data/9999.99.99) or bundled releases.",
+        "fix": "Use the bundled data or run ebb update to populate the local cache.",
+        "docs": "https://velella.sh/ebb/errors/#data-unavailable"
+      }
+    },
+    "invalid-date": {
+      "exit": 2,
+      "text": "Error: \"2026-02-29\" is not a date (YYYY-MM-DD).\nFix: Supply a real UTC calendar date in YYYY-MM-DD format.\nDocs: https://velella.sh/ebb/errors/#invalid-date",
+      "json": {
+        "code": "invalid-date",
+        "message": "\"2026-02-29\" is not a date (YYYY-MM-DD).",
+        "fix": "Supply a real UTC calendar date in YYYY-MM-DD format.",
+        "docs": "https://velella.sh/ebb/errors/#invalid-date"
+      }
+    },
+    "package-file-not-found": {
+      "exit": 2,
+      "text": "Error: Reading file \"<cache>/missing-input.json\": ENOENT: no such file or directory, open '<cache>/missing-input.json'\nFix: Check the file path, permissions, and contents.\nDocs: https://velella.sh/ebb/errors/#package-file-not-found",
+      "json": {
+        "code": "package-file-not-found",
+        "message": "Reading file \"<cache>/missing-input.json\": ENOENT: no such file or directory, open '<cache>/missing-input.json'",
+        "fix": "Check the file path, permissions, and contents.",
+        "docs": "https://velella.sh/ebb/errors/#package-file-not-found"
+      }
+    },
+    "rule-not-found": {
+      "exit": 2,
+      "text": "Error: Rule \"missing.test.rule\" not found in registered lifecycle rules.\nFix: Use ebb rules with the package identifier to find the registered rule ID.\nDocs: https://velella.sh/ebb/errors/#rule-not-found",
+      "json": {
+        "code": "rule-not-found",
+        "message": "Rule \"missing.test.rule\" not found in registered lifecycle rules.",
+        "fix": "Use ebb rules with the package identifier to find the registered rule ID.",
+        "docs": "https://velella.sh/ebb/errors/#rule-not-found"
+      }
+    },
+    "internal": {
+      "exit": 2,
+      "text": "Error: Unknown command \"unknown-command\".\nFix: Run \"ebb --help\" for usage.\nDocs: https://velella.sh/ebb/errors/#internal",
+      "json": {
+        "code": "internal",
+        "message": "Unknown command \"unknown-command\".",
+        "fix": "Run \"ebb --help\" for usage.",
+        "docs": "https://velella.sh/ebb/errors/#internal"
+      }
+    },
+    "offline": {
+      "exit": 1,
+      "text": "Error: Cannot update data: Ebb is running in offline mode (EBB_OFFLINE=1). Network requests are disabled.\nFix: Unset EBB_OFFLINE or remove the --offline flag, or update from a local file using --from <bundle>.\nDocs: https://velella.sh/ebb/errors/#offline",
+      "json": {
+        "code": "offline",
+        "message": "Cannot update data: Ebb is running in offline mode (EBB_OFFLINE=1). Network requests are disabled.",
+        "fix": "Unset EBB_OFFLINE or remove the --offline flag, or update from a local file using --from <bundle>.",
+        "docs": "https://velella.sh/ebb/errors/#offline"
+      }
+    },
+    "data-update-failed": {
+      "exit": 1,
+      "text": "Error: Cannot roll back: active data is bundled (0.2.1), not a downloaded update.\nFix: Check the update source or signature and retry.\nDocs: https://velella.sh/ebb/errors/#data-update-failed",
+      "json": {
+        "ok": false,
+        "error": "Cannot roll back: active data is bundled (0.2.1), not a downloaded update.",
+        "code": "data-update-failed",
+        "message": "Cannot roll back: active data is bundled (0.2.1), not a downloaded update.",
+        "fix": "Check the update source or signature and retry.",
+        "docs": "https://velella.sh/ebb/errors/#data-update-failed"
+      }
+    },
+    "no-network": {
+      "exit": 1,
+      "text": "Error: Could not download the release list: Network is unreachable or connection failed (ECONNREFUSED). ECONNREFUSED\nFix: Check your internet connection or use 'ebb update --from <bundle>' for air-gapped updates.\nDocs: https://velella.sh/ebb/errors/#no-network",
+      "json": {
+        "ok": false,
+        "error": "Could not download the release list: Network is unreachable or connection failed (ECONNREFUSED). ECONNREFUSED",
+        "code": "no-network",
+        "message": "Could not download the release list: Network is unreachable or connection failed (ECONNREFUSED). ECONNREFUSED",
+        "fix": "Check your internet connection or use 'ebb update --from <bundle>' for air-gapped updates.",
+        "docs": "https://velella.sh/ebb/errors/#no-network"
+      }
+    },
+    "dns-failure": {
+      "exit": 1,
+      "text": "Error: Could not download the release list: DNS resolution failed (ENOTFOUND). ENOTFOUND\nFix: Check your DNS settings, verify the hostname in EBB_RELEASES_URL or EBB_DATA_URL, or use a local mirror.\nDocs: https://velella.sh/ebb/errors/#dns-failure",
+      "json": {
+        "ok": false,
+        "error": "Could not download the release list: DNS resolution failed (ENOTFOUND). ENOTFOUND",
+        "code": "dns-failure",
+        "message": "Could not download the release list: DNS resolution failed (ENOTFOUND). ENOTFOUND",
+        "fix": "Check your DNS settings, verify the hostname in EBB_RELEASES_URL or EBB_DATA_URL, or use a local mirror.",
+        "docs": "https://velella.sh/ebb/errors/#dns-failure"
+      }
+    },
+    "proxy-error": {
+      "exit": 1,
+      "text": "Error: Could not download the release list: HTTP 407 Proxy Authentication Required.\nFix: Verify your HTTP_PROXY, HTTPS_PROXY, or ALL_PROXY configuration and credentials.\nDocs: https://velella.sh/ebb/errors/#proxy-error",
+      "json": {
+        "ok": false,
+        "error": "Could not download the release list: HTTP 407 Proxy Authentication Required.",
+        "code": "proxy-error",
+        "message": "Could not download the release list: HTTP 407 Proxy Authentication Required.",
+        "fix": "Verify your HTTP_PROXY, HTTPS_PROXY, or ALL_PROXY configuration and credentials.",
+        "docs": "https://velella.sh/ebb/errors/#proxy-error"
+      }
+    },
+    "rate-limited": {
+      "exit": 1,
+      "text": "Error: Could not download the release list: HTTP 429 rate limit exceeded.\nFix: Wait before retrying, configure a GitHub token, or use a custom mirror with EBB_RELEASES_URL.\nDocs: https://velella.sh/ebb/errors/#rate-limited",
+      "json": {
+        "ok": false,
+        "error": "Could not download the release list: HTTP 429 rate limit exceeded.",
+        "code": "rate-limited",
+        "message": "Could not download the release list: HTTP 429 rate limit exceeded.",
+        "fix": "Wait before retrying, configure a GitHub token, or use a custom mirror with EBB_RELEASES_URL.",
+        "docs": "https://velella.sh/ebb/errors/#rate-limited"
+      }
+    },
+    "cache-read-only": {
+      "exit": 1,
+      "text": "Error: Cache directory \"<cache>\" is read-only. Cannot write updates to this directory.\nFix: Set EBB_DATA_DIR to a writable cache directory.\nDocs: https://velella.sh/ebb/errors/#cache-read-only",
+      "json": {
+        "ok": false,
+        "error": "Cache directory \"<cache>\" is read-only. Cannot write updates to this directory.",
+        "code": "cache-read-only",
+        "message": "Cache directory \"<cache>\" is read-only. Cannot write updates to this directory.",
+        "fix": "Set EBB_DATA_DIR to a writable cache directory.",
+        "docs": "https://velella.sh/ebb/errors/#cache-read-only"
+      }
+    }
+  },
+  "mcp": {
+    "check/invalid-purl": {
+      "text": "Error: Invalid PURL type \"1npm\".\nFix: Supply a valid package URL such as \"pkg:npm/request\".\nDocs: https://velella.sh/ebb/errors/#invalid-purl",
+      "json": {
+        "code": "invalid-purl",
+        "message": "Invalid PURL type \"1npm\".",
+        "fix": "Supply a valid package URL such as \"pkg:npm/request\".",
+        "docs": "https://velella.sh/ebb/errors/#invalid-purl"
+      }
+    },
+    "check/invalid-version": {
+      "text": "Error: Invalid PEP 440 version \"bad-version\".\nFix: Supply a version in the scheme used by the package, either separately or in the PURL.\nDocs: https://velella.sh/ebb/errors/#invalid-version",
+      "json": {
+        "code": "invalid-version",
+        "message": "Invalid PEP 440 version \"bad-version\".",
+        "fix": "Supply a version in the scheme used by the package, either separately or in the PURL.",
+        "docs": "https://velella.sh/ebb/errors/#invalid-version"
+      }
+    },
+    "check/invalid-date": {
+      "text": "Error: 'as_of' must be a valid date (YYYY-MM-DD), got \"2026-02-29\".\nFix: Supply a real UTC calendar date in YYYY-MM-DD format.\nDocs: https://velella.sh/ebb/errors/#invalid-date",
+      "json": {
+        "code": "invalid-date",
+        "message": "'as_of' must be a valid date (YYYY-MM-DD), got \"2026-02-29\".",
+        "fix": "Supply a real UTC calendar date in YYYY-MM-DD format.",
+        "docs": "https://velella.sh/ebb/errors/#invalid-date"
+      }
+    },
+    "check_all/invalid-purl": {
+      "text": "Error: 'items' or 'purls' parameter is required and must be an array of package URLs or items.\nFix: Supply a valid package URL such as \"pkg:npm/request\".\nDocs: https://velella.sh/ebb/errors/#invalid-purl",
+      "json": {
+        "code": "invalid-purl",
+        "message": "'items' or 'purls' parameter is required and must be an array of package URLs or items.",
+        "fix": "Supply a valid package URL such as \"pkg:npm/request\".",
+        "docs": "https://velella.sh/ebb/errors/#invalid-purl"
+      }
+    },
+    "check_all/invalid-date": {
+      "text": "Error: 'as_of' must be a valid date (YYYY-MM-DD), got \"2026-02-29\".\nFix: Supply a real UTC calendar date in YYYY-MM-DD format.\nDocs: https://velella.sh/ebb/errors/#invalid-date",
+      "json": {
+        "code": "invalid-date",
+        "message": "'as_of' must be a valid date (YYYY-MM-DD), got \"2026-02-29\".",
+        "fix": "Supply a real UTC calendar date in YYYY-MM-DD format.",
+        "docs": "https://velella.sh/ebb/errors/#invalid-date"
+      }
+    },
+    "check_install/internal": {
+      "text": "Error: 'command' parameter is required and must not be empty.\nFix: Pass a supported package-manager install command.\nDocs: https://velella.sh/ebb/errors/#internal",
+      "json": {
+        "code": "internal",
+        "message": "'command' parameter is required and must not be empty.",
+        "fix": "Pass a supported package-manager install command.",
+        "docs": "https://velella.sh/ebb/errors/#internal"
+      }
+    },
+    "check_install/invalid-date": {
+      "text": "Error: 'as_of' must be a valid date (YYYY-MM-DD), got \"2026-02-29\".\nFix: Supply a real UTC calendar date in YYYY-MM-DD format.\nDocs: https://velella.sh/ebb/errors/#invalid-date",
+      "json": {
+        "code": "invalid-date",
+        "message": "'as_of' must be a valid date (YYYY-MM-DD), got \"2026-02-29\".",
+        "fix": "Supply a real UTC calendar date in YYYY-MM-DD format.",
+        "docs": "https://velella.sh/ebb/errors/#invalid-date"
+      }
+    },
+    "diff/data-unavailable": {
+      "text": "Error: Data version \"9999.99.99\" was not found in cache (<cache>/data/9999.99.99) or bundled releases.\nFix: Use the bundled data or run ebb update to populate the local cache.\nDocs: https://velella.sh/ebb/errors/#data-unavailable",
+      "json": {
+        "code": "data-unavailable",
+        "message": "Data version \"9999.99.99\" was not found in cache (<cache>/data/9999.99.99) or bundled releases.",
+        "fix": "Use the bundled data or run ebb update to populate the local cache.",
+        "docs": "https://velella.sh/ebb/errors/#data-unavailable"
+      }
+    },
+    "pick_version/invalid-purl": {
+      "text": "Error: Invalid PURL type \"1npm\".\nFix: Supply a valid package URL such as \"pkg:npm/request\".\nDocs: https://velella.sh/ebb/errors/#invalid-purl",
+      "json": {
+        "code": "invalid-purl",
+        "message": "Invalid PURL type \"1npm\".",
+        "fix": "Supply a valid package URL such as \"pkg:npm/request\".",
+        "docs": "https://velella.sh/ebb/errors/#invalid-purl"
+      }
+    },
+    "pick_version/invalid-date": {
+      "text": "Error: \"2026-02-29\" is not a date (YYYY-MM-DD).\nFix: Supply a real UTC calendar date in YYYY-MM-DD format.\nDocs: https://velella.sh/ebb/errors/#invalid-date",
+      "json": {
+        "code": "invalid-date",
+        "message": "\"2026-02-29\" is not a date (YYYY-MM-DD).",
+        "fix": "Supply a real UTC calendar date in YYYY-MM-DD format.",
+        "docs": "https://velella.sh/ebb/errors/#invalid-date"
+      }
+    },
+    "predict_eol/invalid-purl": {
+      "text": "Error: Invalid PURL type \"1npm\".\nFix: Supply a valid package URL such as \"pkg:npm/request\".\nDocs: https://velella.sh/ebb/errors/#invalid-purl",
+      "json": {
+        "code": "invalid-purl",
+        "message": "Invalid PURL type \"1npm\".",
+        "fix": "Supply a valid package URL such as \"pkg:npm/request\".",
+        "docs": "https://velella.sh/ebb/errors/#invalid-purl"
+      }
+    },
+    "predict_eol/invalid-version": {
+      "text": "Error: Invalid semver version \"bad-version\".\nFix: Supply a version in the scheme used by the package, either separately or in the PURL.\nDocs: https://velella.sh/ebb/errors/#invalid-version",
+      "json": {
+        "code": "invalid-version",
+        "message": "Invalid semver version \"bad-version\".",
+        "fix": "Supply a version in the scheme used by the package, either separately or in the PURL.",
+        "docs": "https://velella.sh/ebb/errors/#invalid-version"
+      }
+    },
+    "replacement_for/invalid-purl": {
+      "text": "Error: Invalid PURL type \"1npm\".\nFix: Supply a valid package URL such as \"pkg:npm/request\".\nDocs: https://velella.sh/ebb/errors/#invalid-purl",
+      "json": {
+        "code": "invalid-purl",
+        "message": "Invalid PURL type \"1npm\".",
+        "fix": "Supply a valid package URL such as \"pkg:npm/request\".",
+        "docs": "https://velella.sh/ebb/errors/#invalid-purl"
+      }
+    },
+    "replacement_for/invalid-version": {
+      "text": "Error: Invalid PEP 440 version \"bad-version\".\nFix: Supply a version in the scheme used by the package, either separately or in the PURL.\nDocs: https://velella.sh/ebb/errors/#invalid-version",
+      "json": {
+        "code": "invalid-version",
+        "message": "Invalid PEP 440 version \"bad-version\".",
+        "fix": "Supply a version in the scheme used by the package, either separately or in the PURL.",
+        "docs": "https://velella.sh/ebb/errors/#invalid-version"
+      }
+    },
+    "runtime_support/invalid-purl": {
+      "text": "Error: Invalid PURL type \"1npm\".\nFix: Supply a valid package URL such as \"pkg:npm/request\".\nDocs: https://velella.sh/ebb/errors/#invalid-purl",
+      "json": {
+        "code": "invalid-purl",
+        "message": "Invalid PURL type \"1npm\".",
+        "fix": "Supply a valid package URL such as \"pkg:npm/request\".",
+        "docs": "https://velella.sh/ebb/errors/#invalid-purl"
+      }
+    },
+    "runtime_support/invalid-version": {
+      "text": "Error: Invalid PEP 440 version \"bad-version\".\nFix: Supply a version in the scheme used by the package, either separately or in the PURL.\nDocs: https://velella.sh/ebb/errors/#invalid-version",
+      "json": {
+        "code": "invalid-version",
+        "message": "Invalid PEP 440 version \"bad-version\".",
+        "fix": "Supply a version in the scheme used by the package, either separately or in the PURL.",
+        "docs": "https://velella.sh/ebb/errors/#invalid-version"
+      }
+    },
+    "sources_of/rule-not-found": {
+      "text": "Error: Rule \"missing.test.rule\" not found in registered lifecycle rules.\nFix: Use ebb rules with the package identifier to find the registered rule ID.\nDocs: https://velella.sh/ebb/errors/#rule-not-found",
+      "json": {
+        "code": "rule-not-found",
+        "message": "Rule \"missing.test.rule\" not found in registered lifecycle rules.",
+        "fix": "Use ebb rules with the package identifier to find the registered rule ID.",
+        "docs": "https://velella.sh/ebb/errors/#rule-not-found"
+      }
+    },
+    "sources_of/invalid-date": {
+      "text": "Error: 'as_of' must be a valid date (YYYY-MM-DD), got \"2026-02-29\".\nFix: Supply a real UTC calendar date in YYYY-MM-DD format.\nDocs: https://velella.sh/ebb/errors/#invalid-date",
+      "json": {
+        "code": "invalid-date",
+        "message": "'as_of' must be a valid date (YYYY-MM-DD), got \"2026-02-29\".",
+        "fix": "Supply a real UTC calendar date in YYYY-MM-DD format.",
+        "docs": "https://velella.sh/ebb/errors/#invalid-date"
+      }
+    },
+    "upcoming/invalid-purl": {
+      "text": "Error: Invalid PURL type \"1npm\".\nFix: Supply a valid package URL such as \"pkg:npm/request\".\nDocs: https://velella.sh/ebb/errors/#invalid-purl",
+      "json": {
+        "code": "invalid-purl",
+        "message": "Invalid PURL type \"1npm\".",
+        "fix": "Supply a valid package URL such as \"pkg:npm/request\".",
+        "docs": "https://velella.sh/ebb/errors/#invalid-purl"
+      }
+    },
+    "upcoming/invalid-date": {
+      "text": "Error: 'as_of' must be a valid date (YYYY-MM-DD), got \"2026-02-29\".\nFix: Supply a real UTC calendar date in YYYY-MM-DD format.\nDocs: https://velella.sh/ebb/errors/#invalid-date",
+      "json": {
+        "code": "invalid-date",
+        "message": "'as_of' must be a valid date (YYYY-MM-DD), got \"2026-02-29\".",
+        "fix": "Supply a real UTC calendar date in YYYY-MM-DD format.",
+        "docs": "https://velella.sh/ebb/errors/#invalid-date"
+      }
+    },
+    "missing_tool/internal": {
+      "text": "Error: Unknown tool \"missing_tool\"\nFix: Call tools/list and follow the selected tool's input schema.\nDocs: https://velella.sh/ebb/errors/#internal",
+      "json": {
+        "code": "internal",
+        "message": "Unknown tool \"missing_tool\"",
+        "fix": "Call tools/list and follow the selected tool's input schema.",
+        "docs": "https://velella.sh/ebb/errors/#internal"
+      }
+    },
+    "check/data-unavailable": {
+      "text": "Error: The configured data loader does not support synchronous loading for ecosystem \"npm\". Call await preload([\"npm\"]) or await loadEcosystem(\"npm\") before calling check().\nFix: Use the bundled data or run ebb update to populate the local cache.\nDocs: https://velella.sh/ebb/errors/#data-unavailable",
+      "json": {
+        "code": "data-unavailable",
+        "message": "The configured data loader does not support synchronous loading for ecosystem \"npm\". Call await preload([\"npm\"]) or await loadEcosystem(\"npm\") before calling check().",
+        "fix": "Use the bundled data or run ebb update to populate the local cache.",
+        "docs": "https://velella.sh/ebb/errors/#data-unavailable"
+      }
+    },
+    "pick_version/data-unavailable": {
+      "text": "Error: The configured data loader does not support synchronous loading for ecosystem \"npm\". Call await preload([\"npm\"]) or await loadEcosystem(\"npm\") before calling check().\nFix: Use the bundled data or run ebb update to populate the local cache.\nDocs: https://velella.sh/ebb/errors/#data-unavailable",
+      "json": {
+        "code": "data-unavailable",
+        "message": "The configured data loader does not support synchronous loading for ecosystem \"npm\". Call await preload([\"npm\"]) or await loadEcosystem(\"npm\") before calling check().",
+        "fix": "Use the bundled data or run ebb update to populate the local cache.",
+        "docs": "https://velella.sh/ebb/errors/#data-unavailable"
+      }
+    },
+    "predict_eol/data-unavailable": {
+      "text": "Error: The configured data loader does not support synchronous loading for ecosystem \"go\". Call await preload([\"go\"]) or await loadEcosystem(\"go\") before calling check().\nFix: Use the bundled data or run ebb update to populate the local cache.\nDocs: https://velella.sh/ebb/errors/#data-unavailable",
+      "json": {
+        "code": "data-unavailable",
+        "message": "The configured data loader does not support synchronous loading for ecosystem \"go\". Call await preload([\"go\"]) or await loadEcosystem(\"go\") before calling check().",
+        "fix": "Use the bundled data or run ebb update to populate the local cache.",
+        "docs": "https://velella.sh/ebb/errors/#data-unavailable"
+      }
+    },
+    "replacement_for/data-unavailable": {
+      "text": "Error: The configured data loader does not support synchronous loading for ecosystem \"npm\". Call await preload([\"npm\"]) or await loadEcosystem(\"npm\") before calling check().\nFix: Use the bundled data or run ebb update to populate the local cache.\nDocs: https://velella.sh/ebb/errors/#data-unavailable",
+      "json": {
+        "code": "data-unavailable",
+        "message": "The configured data loader does not support synchronous loading for ecosystem \"npm\". Call await preload([\"npm\"]) or await loadEcosystem(\"npm\") before calling check().",
+        "fix": "Use the bundled data or run ebb update to populate the local cache.",
+        "docs": "https://velella.sh/ebb/errors/#data-unavailable"
+      }
+    },
+    "upcoming/data-unavailable": {
+      "text": "Error: The configured data loader does not support synchronous loading for ecosystem \"android\". Call await preload([\"android\"]) or await loadEcosystem(\"android\") before calling check().\nFix: Use the bundled data or run ebb update to populate the local cache.\nDocs: https://velella.sh/ebb/errors/#data-unavailable",
+      "json": {
+        "code": "data-unavailable",
+        "message": "The configured data loader does not support synchronous loading for ecosystem \"android\". Call await preload([\"android\"]) or await loadEcosystem(\"android\") before calling check().",
+        "fix": "Use the bundled data or run ebb update to populate the local cache.",
+        "docs": "https://velella.sh/ebb/errors/#data-unavailable"
+      }
+    }
+  }
+}

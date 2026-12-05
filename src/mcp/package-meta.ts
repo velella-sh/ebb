@@ -1,3 +1,4 @@
+import { EbbError } from "../errors.js";
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
@@ -23,7 +24,7 @@ export function readInstalledPackageMeta(fromUrl: string = import.meta.url): Ins
   }
   const pkg = JSON.parse(readFileSync(pkgPath, "utf8")) as { name?: string; version?: string };
   if (typeof pkg.name !== "string" || typeof pkg.version !== "string") {
-    throw new Error(`Invalid package metadata at ${pkgPath}`);
+    throw new EbbError("package-file-not-found", `Invalid package metadata at ${pkgPath}`);
   }
   return { name: pkg.name, version: pkg.version };
 }

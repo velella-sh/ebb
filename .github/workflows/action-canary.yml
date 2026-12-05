@@ -1,0 +1,225 @@
+name: Ebb Action canary
+
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+    - cron: '37 6 1 * *'
+  workflow_dispatch:
+    inputs:
+      force-failure:
+        description: Simulate an unreadable SBOM in the first canary job
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: action-canary-${{ github.ref }}-${{ github.event.schedule || github.event_name }}
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    if: github.event.schedule != '37 6 1 * *'
+    runs-on: ubuntu-latest
+    outputs:
+      repositories: ${{ steps.matrix.outputs.repositories }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: matrix
+        env:
+          FORCE_FAILURE: ${{ inputs.force-failure }}
+        run: |
+          filter='.'
+          if [[ "$FORCE_FAILURE" == true ]]; then
+            filter='.[0:1]'
+          fi
+          echo "repositories=$(jq -c "$filter" .github/action-canary/repos.json)" >> "$GITHUB_OUTPUT"
+
+  scan:
+    name: Scan ${{ matrix.entry.owner }}/${{ matrix.entry.name }}
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        entry: ${{ fromJSON(needs.plan.outputs.repositories) }}
+    steps:
+      - name: Check out the Ebb workflow revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: ebb
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: Build this Ebb revision
+        working-directory: ebb
+        run: |
+          npm ci
+          npm run build
+      - name: Start source checkout timer
+        id: checkout-start
+        run: echo "ms=$(date +%s%3N)" >> "$GITHUB_OUTPUT"
+      - name: Check out pinned source without executing it
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ matrix.entry.owner }}/${{ matrix.entry.name }}
+          ref: ${{ matrix.entry.sha }}
+          path: source
+          persist-credentials: false
+      - name: Record checkout time and start SBOM timer
+        id: sbom-start
+        env:
+          CHECKOUT_START: ${{ steps.checkout-start.outputs.ms }}
+        run: |
+          now=$(date +%s%3N)
+          echo "checkout_ms=$((now - CHECKOUT_START))" >> "$GITHUB_OUTPUT"
+          echo "ms=$now" >> "$GITHUB_OUTPUT"
+      - name: Build CycloneDX SBOM
+        env:
+          SYFT_GOLANG_USE_PACKAGES_LIB: 'false'
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
+        with:
+          path: source
+          format: cyclonedx-json
+          output-file: canary.cdx.json
+          upload-artifact: false
+          upload-release-assets: false
+      - name: Record versioned base images from the source Dockerfile
+        if: contains(matrix.entry.ecosystems, 'docker')
+        run: node ebb/.github/action-canary/docker-bases.mjs source/Dockerfile canary.cdx.json
+      - name: Record SBOM time and start Action timer
+        id: action-start
+        env:
+          SBOM_START: ${{ steps.sbom-start.outputs.ms }}
+        run: |
+          now=$(date +%s%3N)
+          echo "sbom_ms=$((now - SBOM_START))" >> "$GITHUB_OUTPUT"
+          echo "ms=$now" >> "$GITHUB_OUTPUT"
+      - name: Check the SBOM with this Ebb revision
+        id: check
+        continue-on-error: true
+        uses: ./ebb
+        with:
+          file: ${{ inputs.force-failure && 'canary-missing.cdx.json' || 'canary.cdx.json' }}
+          fail-on: end-of-life
+      - name: Record outcomes
+        if: ${{ !cancelled() }}
+        env:
+          CANARY_REPOSITORY: ${{ matrix.entry.owner }}/${{ matrix.entry.name }}
+          CANARY_REPORT: ${{ matrix.entry.owner }}--${{ matrix.entry.name }}.json
+          ACTION_OUTCOME: ${{ steps.check.outcome }}
+          ACTION_REPORT: ${{ steps.check.outputs.report }}
+          CHECKOUT_MS: ${{ steps.sbom-start.outputs.checkout_ms }}
+          SBOM_MS: ${{ steps.action-start.outputs.sbom_ms }}
+          ACTION_START: ${{ steps.action-start.outputs.ms }}
+        run: |
+          if [[ -n "$ACTION_START" ]]; then
+            export ACTION_MS=$(( $(date +%s%3N) - ACTION_START ))
+          fi
+          node ebb/.github/action-canary/report.mjs collect "$CANARY_REPORT"
+      - name: Upload outcome
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: canary-${{ matrix.entry.owner }}--${{ matrix.entry.name }}
+          path: ${{ matrix.entry.owner }}--${{ matrix.entry.name }}.json
+          if-no-files-found: error
+          retention-days: 30
+
+  report:
+    needs: [plan, scan]
+    if: ${{ !cancelled() && needs.plan.result == 'success' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        continue-on-error: true
+        with:
+          pattern: canary-*
+          path: canary-reports
+          merge-multiple: true
+          skip-decompress: false
+      - name: Summarize metrics
+        id: summary
+        env:
+          REPOSITORIES: ${{ needs.plan.outputs.repositories }}
+        run: |
+          printf '%s\n' "$REPOSITORIES" > canary-repositories.json
+          count=$(node .github/action-canary/report.mjs summary canary-repositories.json canary-reports)
+          echo "failures=$count" >> "$GITHUB_OUTPUT"
+          cat canary-summary.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Record execution failures in the canary issue
+        if: >-
+          steps.summary.outputs.failures != '0' &&
+          (github.event_name == 'schedule' ||
+          (github.event_name == 'workflow_dispatch' && (github.ref == 'refs/heads/main' || inputs.force-failure)))
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          printf '\n[Workflow run](%s/%s/actions/runs/%s)\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" >> canary-summary.md
+          if ! gh label list --search action-canary --json name --jq '.[].name' | grep -Fxq action-canary; then
+            gh label create action-canary --color FF9E32 --description 'GitHub Action canary execution failures'
+          fi
+          number=$(gh issue list --state open --label action-canary --json number --jq '.[0].number // empty')
+          if [[ -n "$number" ]]; then
+            gh issue edit "$number" --body-file canary-summary.md
+          else
+            gh issue create --label action-canary --title 'GitHub Action canary needs attention' --body-file canary-summary.md
+          fi
+      - name: Fail the canary on execution errors
+        env:
+          FAILURES: ${{ steps.summary.outputs.failures }}
+        run: test "$FAILURES" = 0
+
+  refresh:
+    if: github.event_name == 'schedule' && github.event.schedule == '37 6 1 * *'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Open a PR for changed source pins
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          file=.github/action-canary/repos.json
+          cp "$file" "$RUNNER_TEMP/canary-repos.json"
+          while IFS=$'\t' read -r repo old; do
+            new=$(gh api "repos/$repo/commits/HEAD" --jq .sha)
+            if [[ "$new" != "$old" ]]; then
+              jq --arg repo "$repo" --arg sha "$new" 'map(if (.owner + "/" + .name) == $repo
+                  then .sha = $sha | .expectedVerdicts = "unknown" else . end)' \
+                "$RUNNER_TEMP/canary-repos.json" > "$RUNNER_TEMP/canary-next.json"
+              mv "$RUNNER_TEMP/canary-next.json" "$RUNNER_TEMP/canary-repos.json"
+            fi
+          done < <(jq -r '.[] | [(.owner + "/" + .name), .sha] | @tsv' "$file")
+          cp "$RUNNER_TEMP/canary-repos.json" "$file"
+          if git diff --quiet -- "$file"; then
+            exit 0
+          fi
+          branch="chore/action-canary-$(date -u +%Y-%m)"
+          if ! git ls-remote --exit-code origin "refs/heads/$branch" >/dev/null; then
+            git switch -c "$branch"
+            git add "$file"
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m 'Advance Action canary source pins'
+            git push -u origin "$branch"
+          fi
+          prs=$(gh pr list --head "$branch" --state all --json number --jq length)
+          if [[ "$prs" == 0 ]]; then
+            gh pr create --draft --head "$branch" --base main --title 'Advance Action canary source pins' \
+              --body 'Refresh the pinned public source commits. Run the canary to measure verdicts for the updated source revisions.'
+          fi

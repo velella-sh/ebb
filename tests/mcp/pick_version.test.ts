@@ -63,7 +63,8 @@ describe("MCP pick_version tool", () => {
       const result = await call({ purl: "node", as_of });
       assert.equal(result.isError, true);
       assert.match(result.content[0]?.text ?? "", /date/);
-      assert.equal(result.structuredContent, undefined);
+      assert.equal(result.structuredContent?.code, "invalid-date");
+      assert.equal(result.structuredContent?.docs, "https://velella.sh/ebb/errors/#invalid-date");
     }
   });
 

@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { auditGenericPurls } from "../tools/purl-audit.js";
+import { auditGenericPurls, readRepositoryReviews, remainingIdentities } from "../tools/purl-audit.js";
 
 const row = (purl: string, ecosystem: string, url = "https://vendor.example.com/support") => ({
   purl,
@@ -48,4 +50,48 @@ test("keeps a registered project candidate distinct from a feature or hosted run
   assert.equal(byPurl.get("pkg:generic/github-actions/set-output")?.candidate, null);
   assert.equal(byPurl.get("pkg:generic/azure-pipelines/windows-image")?.class, "no-confirmed-type");
   assert.equal(byPurl.get("pkg:generic/aws-unknown-tool")?.class, "no-confirmed-type");
+});
+
+test("uses source reviews for candidates and counts only published registered aliases as reachable", () => {
+  const reviews = readRepositoryReviews(process.cwd());
+  assert.equal(reviews.length, 15);
+  assert.equal(new Set(reviews.map(({ purl }) => purl)).size, reviews.length);
+  const published = new Set(["pkg:generic/python"]);
+  const report = auditGenericPurls(
+    [
+      row("pkg:generic/python", "python"),
+      row("pkg:generic/postgresql", "database"),
+      row("pkg:generic/helm", "kubernetes"),
+      row("pkg:pypi/django", "python"),
+      row("pkg:unregistered/thing", "npm"),
+    ],
+    [],
+    reviews,
+    published,
+  );
+  assert.equal(report.rows.find(({ purl }) => purl === "pkg:generic/python")?.candidate, "pkg:github/python/cpython");
+  const rejected = report.rows.find(({ purl }) => purl === "pkg:generic/postgresql");
+  assert.equal(rejected?.candidate, null);
+  assert.match(rejected?.reason ?? "", /mirror/u);
+  assert.deepEqual(report.classes["registered-type"], { identities: 2, rules: 2 });
+  assert.deepEqual(report.reachability, { storedRegisteredRules: 1, aliasedRules: 1, reachableRules: 2, percent: 40 });
+});
+
+test("remaining identity inventory requires a reviewed reason for each row", () => {
+  const report = auditGenericPurls([row("pkg:generic/amazon-eks", "kubernetes")]);
+  assert.deepEqual(
+    remainingIdentities(report.rows, new Set()).map(({ reasonClass }) => reasonClass),
+    ["managed-service"],
+  );
+  const unknown = auditGenericPurls([row("pkg:generic/unreviewed-product", "kubernetes")]);
+  assert.throws(() => remainingIdentities(unknown.rows, new Set()), /No remaining-identity reason/);
+});
+
+test("the published migration note and remaining inventory match the audit", () => {
+  const audit = (option: string) =>
+    execFileSync(process.execPath, ["dist/tools/purl-audit.js", option], { encoding: "utf8" });
+  const heading = "## Rules eligible for migration\n\n";
+  const migration = readFileSync("docs/MIGRATION-canonical-purls.md", "utf8");
+  assert.equal(migration.slice(migration.indexOf(heading) + heading.length), audit("--migration-md"));
+  assert.deepEqual(JSON.parse(readFileSync("metrics/purl/remaining.json", "utf8")), JSON.parse(audit("--remaining")));
 });

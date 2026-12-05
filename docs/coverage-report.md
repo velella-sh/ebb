@@ -9,6 +9,14 @@ See the [coverage gaps](https://velella.sh/ebb/gaps/) for evidence-backed work a
 
 The [coverage inventories](https://velella.sh/ebb/coverage-inventories/) record primary evidence, support-policy gaps and proposed batches for the next review.
 
+## How top-package coverage is measured
+
+Each monthly measurement checks the first 1,000 distinct normalized names in each ranking. npm uses a pinned [public npm download ranking](https://github.com/ConorsCode/open-dependency-risk/blob/main/data/README.md). The source ranks a candidate pool from npm search and a curated seed list using npm’s weekly download counts. The reported coverage describes that sample. PyPI uses the pinned [30-day download export](https://github.com/hugovk/top-pypi-packages) documented in the [coverage inventories](https://velella.sh/ebb/coverage-inventories/). Each ranking snapshot records its source revision, fetch time and SHA-256. The two ranking dates can differ from the flag-check date.
+
+npm counts a package as flagged when its official `latest` manifest has a nonempty `deprecated` notice. PyPI counts projects marked `archived`, `deprecated` or `quarantined` by the official Simple API and uses the latest version exposed by PyPI for the range check. A flagged package is covered when an Ebb rule matches its PURL identity and version. A flagged project without an exposed release remains in the denominator without a demonstrated match. The report lists packages without a verified flag response separately. Download volume, release age and repository activity supply no lifecycle flags.
+
+The coverage percentage is the covered count divided by the flagged count. It is unavailable when the sample has no flags. The snapshots and observations are recorded in [the metrics directory](https://github.com/velella-sh/ebb/tree/main/metrics/top-packages).
+
 <!-- coverage:begin -->
 
 Week of 2026-11-30 · Reference date 2026-12-04 UTC · [Signed data 2026.11.11](https://github.com/velella-sh/ebb/releases/tag/data-v2026.11.11)
@@ -54,6 +62,36 @@ Source lock SHA-256 `2e46bb766e03bc9a3233b7b1f3f347bc7d81e39a015cc33a7b2b860a4b1
 | shell | 1 | 7 | end-of-life 7 | 0 | likely 7 | 43 (7) | ok 1 | 1 / 1 |
 | swift | 2 | 3 | end-of-support 3 | 0 | likely 3 | 46 (3) | ok 3 | 3 / 3 |
 | terraform | 4 | 33 | deprecated 1, end-of-life 7, end-of-support 24, removed 1 | 0 | likely 33 | 39 (33) | ok 17, unknown 12 | 17 / 29 |
+
+## endoflife.date identifier overlap
+
+Ebb maps **34 of 211** endoflife.date products with a published PURL. The response was recorded on 2026-12-05.
+
+Products without a published PURL cannot be mapped. An unmapped product appears once under each PURL type it publishes.
+
+| PURL type | Unmapped products |
+| --- | ---: |
+| alpm | 1 |
+| apk | 10 |
+| brew | 10 |
+| chocolatey | 5 |
+| composer | 17 |
+| deb | 14 |
+| docker | 63 |
+| gem | 1 |
+| generic | 8 |
+| github | 127 |
+| golang | 8 |
+| hex | 1 |
+| maven | 27 |
+| npm | 23 |
+| nuget | 4 |
+| oci | 23 |
+| pypi | 4 |
+| rpm | 16 |
+| scoop | 2 |
+| swid | 1 |
+| winget | 4 |
 
 ## Recorded weekly trend
 
