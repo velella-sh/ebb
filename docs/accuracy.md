@@ -40,42 +40,277 @@ Ebb bundled data 2026.12.04 · endoflife.date fetched 2026-12-05T00:06:21.327Z
 
 ### Results by product
 
-| Product | Agree | Agree at coarser precision | Differ | Missing in Ebb | Missing in endoflife.date | Not comparable |
+#### angular
+
+| Date field | Agree | Agree at coarser precision | Differ | Missing in Ebb | Missing in endoflife.date | Not comparable |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| angular | 0 | 0 | 0 | 28 | 0 | 14 |
-| apache-couchdb | 0 | 0 | 0 | 0 | 0 | 33 |
-| bun | 0 | 0 | 0 | 0 | 0 | 3 |
-| caddy | 0 | 0 | 0 | 0 | 0 | 6 |
-| clickhouse | 0 | 0 | 0 | 0 | 0 | 69 |
-| couchbase-server | 0 | 0 | 0 | 0 | 0 | 66 |
-| deno | 0 | 0 | 0 | 0 | 0 | 33 |
-| django | 0 | 0 | 0 | 46 | 0 | 23 |
-| drupal | 0 | 0 | 0 | 0 | 0 | 63 |
-| elixir | 0 | 0 | 0 | 0 | 0 | 51 |
-| eslint | 0 | 0 | 0 | 18 | 0 | 12 |
-| go | 0 | 0 | 0 | 0 | 0 | 78 |
-| kubernetes | 8 | 0 | 0 | 34 | 0 | 24 |
-| laravel | 2 | 0 | 0 | 18 | 0 | 10 |
-| log4j | 0 | 0 | 0 | 0 | 0 | 12 |
-| mariadb | 0 | 0 | 0 | 0 | 0 | 93 |
-| mysql | 0 | 0 | 0 | 0 | 0 | 69 |
-| nextjs | 0 | 0 | 0 | 0 | 0 | 24 |
-| nodejs | 9 | 0 | 0 | 37 | 1 | 34 |
-| php | 14 | 0 | 0 | 34 | 0 | 24 |
-| phpmyadmin | 0 | 0 | 0 | 0 | 0 | 39 |
-| postgresql | 6 | 0 | 0 | 24 | 0 | 69 |
-| powershell | 0 | 0 | 0 | 0 | 0 | 33 |
-| protractor | 0 | 0 | 0 | 0 | 0 | 21 |
-| python | 13 | 5 | 0 | 15 | 1 | 38 |
-| rails | 4 | 0 | 0 | 18 | 0 | 11 |
-| react-native | 0 | 0 | 0 | 0 | 0 | 87 |
-| redis | 0 | 0 | 0 | 0 | 0 | 39 |
-| ruby | 7 | 0 | 3 | 6 | 1 | 34 |
-| spring-boot | 8 | 0 | 8 | 20 | 0 | 18 |
-| terraform | 0 | 0 | 0 | 0 | 0 | 54 |
-| traefik | 0 | 0 | 0 | 0 | 0 | 66 |
-| vue | 0 | 0 | 0 | 0 | 0 | 45 |
-| zookeeper | 0 | 0 | 0 | 0 | 0 | 18 |
+| eol | 0 | 0 | 0 | 14 | 0 | 0 |
+| support | 0 | 0 | 0 | 14 | 0 | 0 |
+| extendedSupport | 0 | 0 | 0 | 0 | 0 | 14 |
+
+#### apache-couchdb
+
+| Date field | Agree | Agree at coarser precision | Differ | Missing in Ebb | Missing in endoflife.date | Not comparable |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| eol | 0 | 0 | 0 | 0 | 0 | 11 |
+| support | 0 | 0 | 0 | 0 | 0 | 11 |
+| extendedSupport | 0 | 0 | 0 | 0 | 0 | 11 |
+
+#### bun
+
+| Date field | Agree | Agree at coarser precision | Differ | Missing in Ebb | Missing in endoflife.date | Not comparable |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| eol | 0 | 0 | 0 | 0 | 0 | 1 |
+| support | 0 | 0 | 0 | 0 | 0 | 1 |
+| extendedSupport | 0 | 0 | 0 | 0 | 0 | 1 |
+
+#### caddy
+
+| Date field | Agree | Agree at coarser precision | Differ | Missing in Ebb | Missing in endoflife.date | Not comparable |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| eol | 0 | 0 | 0 | 0 | 0 | 2 |
+| support | 0 | 0 | 0 | 0 | 0 | 2 |
+| extendedSupport | 0 | 0 | 0 | 0 | 0 | 2 |
+
+#### clickhouse
+
+| Date field | Agree | Agree at coarser precision | Differ | Missing in Ebb | Missing in endoflife.date | Not comparable |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| eol | 0 | 0 | 0 | 0 | 0 | 23 |
+| support | 0 | 0 | 0 | 0 | 0 | 23 |
+| extendedSupport | 0 | 0 | 0 | 0 | 0 | 23 |
+
+#### couchbase-server
+
+| Date field | Agree | Agree at coarser precision | Differ | Missing in Ebb | Missing in endoflife.date | Not comparable |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| eol | 0 | 0 | 0 | 0 | 0 | 22 |
+| support | 0 | 0 | 0 | 0 | 0 | 22 |
+| extendedSupport | 0 | 0 | 0 | 0 | 0 | 22 |
+
+#### deno
+
+| Date field | Agree | Agree at coarser precision | Differ | Missing in Ebb | Missing in endoflife.date | Not comparable |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| eol | 0 | 0 | 0 | 0 | 0 | 11 |
+| support | 0 | 0 | 0 | 0 | 0 | 11 |
+| extendedSupport | 0 | 0 | 0 | 0 | 0 | 11 |
+
+#### django
+
+| Date field | Agree | Agree at coarser precision | Differ | Missing in Ebb | Missing in endoflife.date | Not comparable |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| eol | 0 | 0 | 0 | 23 | 0 | 0 |
+| support | 0 | 0 | 0 | 23 | 0 | 0 |
+| extendedSupport | 0 | 0 | 0 | 0 | 0 | 23 |
+
+#### drupal
+
+| Date field | Agree | Agree at coarser precision | Differ | Missing in Ebb | Missing in endoflife.date | Not comparable |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| eol | 0 | 0 | 0 | 0 | 0 | 21 |
+| support | 0 | 0 | 0 | 0 | 0 | 21 |
+| extendedSupport | 0 | 0 | 0 | 0 | 0 | 21 |
+
+#### elixir
+
+| Date field | Agree | Agree at coarser precision | Differ | Missing in Ebb | Missing in endoflife.date | Not comparable |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| eol | 0 | 0 | 0 | 0 | 0 | 17 |
+| support | 0 | 0 | 0 | 0 | 0 | 17 |
+| extendedSupport | 0 | 0 | 0 | 0 | 0 | 17 |
+
+#### eslint
+
+| Date field | Agree | Agree at coarser precision | Differ | Missing in Ebb | Missing in endoflife.date | Not comparable |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| eol | 0 | 0 | 0 | 9 | 0 | 1 |
+| support | 0 | 0 | 0 | 9 | 0 | 1 |
+| extendedSupport | 0 | 0 | 0 | 0 | 0 | 10 |
+
+#### go
+
+| Date field | Agree | Agree at coarser precision | Differ | Missing in Ebb | Missing in endoflife.date | Not comparable |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| eol | 0 | 0 | 0 | 0 | 0 | 26 |
+| support | 0 | 0 | 0 | 0 | 0 | 26 |
+| extendedSupport | 0 | 0 | 0 | 0 | 0 | 26 |
+
+#### kubernetes
+
+| Date field | Agree | Agree at coarser precision | Differ | Missing in Ebb | Missing in endoflife.date | Not comparable |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| eol | 8 | 0 | 0 | 14 | 0 | 0 |
+| support | 0 | 0 | 0 | 20 | 0 | 2 |
+| extendedSupport | 0 | 0 | 0 | 0 | 0 | 22 |
+
+#### laravel
+
+| Date field | Agree | Agree at coarser precision | Differ | Missing in Ebb | Missing in endoflife.date | Not comparable |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| eol | 2 | 0 | 0 | 8 | 0 | 0 |
+| support | 0 | 0 | 0 | 10 | 0 | 0 |
+| extendedSupport | 0 | 0 | 0 | 0 | 0 | 10 |
+
+#### log4j
+
+| Date field | Agree | Agree at coarser precision | Differ | Missing in Ebb | Missing in endoflife.date | Not comparable |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| eol | 0 | 0 | 0 | 0 | 0 | 4 |
+| support | 0 | 0 | 0 | 0 | 0 | 4 |
+| extendedSupport | 0 | 0 | 0 | 0 | 0 | 4 |
+
+#### mariadb
+
+| Date field | Agree | Agree at coarser precision | Differ | Missing in Ebb | Missing in endoflife.date | Not comparable |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| eol | 0 | 0 | 0 | 0 | 0 | 31 |
+| support | 0 | 0 | 0 | 0 | 0 | 31 |
+| extendedSupport | 0 | 0 | 0 | 0 | 0 | 31 |
+
+#### mysql
+
+| Date field | Agree | Agree at coarser precision | Differ | Missing in Ebb | Missing in endoflife.date | Not comparable |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| eol | 0 | 0 | 0 | 0 | 0 | 23 |
+| support | 0 | 0 | 0 | 0 | 0 | 23 |
+| extendedSupport | 0 | 0 | 0 | 0 | 0 | 23 |
+
+#### nextjs
+
+| Date field | Agree | Agree at coarser precision | Differ | Missing in Ebb | Missing in endoflife.date | Not comparable |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| eol | 0 | 0 | 0 | 0 | 0 | 8 |
+| support | 0 | 0 | 0 | 0 | 0 | 8 |
+| extendedSupport | 0 | 0 | 0 | 0 | 0 | 8 |
+
+#### nodejs
+
+| Date field | Agree | Agree at coarser precision | Differ | Missing in Ebb | Missing in endoflife.date | Not comparable |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| eol | 9 | 0 | 0 | 14 | 1 | 3 |
+| support | 0 | 0 | 0 | 23 | 0 | 4 |
+| extendedSupport | 0 | 0 | 0 | 0 | 0 | 27 |
+
+#### php
+
+| Date field | Agree | Agree at coarser precision | Differ | Missing in Ebb | Missing in endoflife.date | Not comparable |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| eol | 10 | 0 | 0 | 14 | 0 | 0 |
+| support | 4 | 0 | 0 | 20 | 0 | 0 |
+| extendedSupport | 0 | 0 | 0 | 0 | 0 | 24 |
+
+#### phpmyadmin
+
+| Date field | Agree | Agree at coarser precision | Differ | Missing in Ebb | Missing in endoflife.date | Not comparable |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| eol | 0 | 0 | 0 | 0 | 0 | 13 |
+| support | 0 | 0 | 0 | 0 | 0 | 13 |
+| extendedSupport | 0 | 0 | 0 | 0 | 0 | 13 |
+
+#### postgresql
+
+| Date field | Agree | Agree at coarser precision | Differ | Missing in Ebb | Missing in endoflife.date | Not comparable |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| eol | 6 | 0 | 0 | 24 | 0 | 3 |
+| support | 0 | 0 | 0 | 0 | 0 | 33 |
+| extendedSupport | 0 | 0 | 0 | 0 | 0 | 33 |
+
+#### powershell
+
+| Date field | Agree | Agree at coarser precision | Differ | Missing in Ebb | Missing in endoflife.date | Not comparable |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| eol | 0 | 0 | 0 | 0 | 0 | 11 |
+| support | 0 | 0 | 0 | 0 | 0 | 11 |
+| extendedSupport | 0 | 0 | 0 | 0 | 0 | 11 |
+
+#### protractor
+
+| Date field | Agree | Agree at coarser precision | Differ | Missing in Ebb | Missing in endoflife.date | Not comparable |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| eol | 0 | 0 | 0 | 0 | 0 | 7 |
+| support | 0 | 0 | 0 | 0 | 0 | 7 |
+| extendedSupport | 0 | 0 | 0 | 0 | 0 | 7 |
+
+#### python
+
+| Date field | Agree | Agree at coarser precision | Differ | Missing in Ebb | Missing in endoflife.date | Not comparable |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| eol | 13 | 5 | 0 | 5 | 1 | 0 |
+| support | 0 | 0 | 0 | 10 | 0 | 14 |
+| extendedSupport | 0 | 0 | 0 | 0 | 0 | 24 |
+
+#### rails
+
+| Date field | Agree | Agree at coarser precision | Differ | Missing in Ebb | Missing in endoflife.date | Not comparable |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| eol | 2 | 0 | 0 | 9 | 0 | 0 |
+| support | 2 | 0 | 0 | 9 | 0 | 0 |
+| extendedSupport | 0 | 0 | 0 | 0 | 0 | 11 |
+
+#### react-native
+
+| Date field | Agree | Agree at coarser precision | Differ | Missing in Ebb | Missing in endoflife.date | Not comparable |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| eol | 0 | 0 | 0 | 0 | 0 | 29 |
+| support | 0 | 0 | 0 | 0 | 0 | 29 |
+| extendedSupport | 0 | 0 | 0 | 0 | 0 | 29 |
+
+#### redis
+
+| Date field | Agree | Agree at coarser precision | Differ | Missing in Ebb | Missing in endoflife.date | Not comparable |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| eol | 0 | 0 | 0 | 0 | 0 | 13 |
+| support | 0 | 0 | 0 | 0 | 0 | 13 |
+| extendedSupport | 0 | 0 | 0 | 0 | 0 | 13 |
+
+#### ruby
+
+| Date field | Agree | Agree at coarser precision | Differ | Missing in Ebb | Missing in endoflife.date | Not comparable |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| eol | 7 | 0 | 3 | 6 | 1 | 0 |
+| support | 0 | 0 | 0 | 0 | 0 | 17 |
+| extendedSupport | 0 | 0 | 0 | 0 | 0 | 17 |
+
+#### spring-boot
+
+| Date field | Agree | Agree at coarser precision | Differ | Missing in Ebb | Missing in endoflife.date | Not comparable |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| eol | 1 | 0 | 0 | 17 | 0 | 0 |
+| support | 0 | 0 | 0 | 0 | 0 | 18 |
+| extendedSupport | 7 | 0 | 8 | 3 | 0 | 0 |
+
+#### terraform
+
+| Date field | Agree | Agree at coarser precision | Differ | Missing in Ebb | Missing in endoflife.date | Not comparable |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| eol | 0 | 0 | 0 | 0 | 0 | 18 |
+| support | 0 | 0 | 0 | 0 | 0 | 18 |
+| extendedSupport | 0 | 0 | 0 | 0 | 0 | 18 |
+
+#### traefik
+
+| Date field | Agree | Agree at coarser precision | Differ | Missing in Ebb | Missing in endoflife.date | Not comparable |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| eol | 0 | 0 | 0 | 0 | 0 | 22 |
+| support | 0 | 0 | 0 | 0 | 0 | 22 |
+| extendedSupport | 0 | 0 | 0 | 0 | 0 | 22 |
+
+#### vue
+
+| Date field | Agree | Agree at coarser precision | Differ | Missing in Ebb | Missing in endoflife.date | Not comparable |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| eol | 0 | 0 | 0 | 0 | 0 | 15 |
+| support | 0 | 0 | 0 | 0 | 0 | 15 |
+| extendedSupport | 0 | 0 | 0 | 0 | 0 | 15 |
+
+#### zookeeper
+
+| Date field | Agree | Agree at coarser precision | Differ | Missing in Ebb | Missing in endoflife.date | Not comparable |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| eol | 0 | 0 | 0 | 0 | 0 | 6 |
+| support | 0 | 0 | 0 | 0 | 0 | 6 |
+| extendedSupport | 0 | 0 | 0 | 0 | 0 | 6 |
 
 ### Disagreements
 

@@ -1,4 +1,4 @@
-import { deadlineForVersion, type LifecycleEvent, type RegistryV2Rule } from "../../src/registry.js";
+import { isIsoDate, type LifecycleEvent, type RegistryV2Rule } from "../../src/registry.js";
 import { releaseLineFromVers } from "../../src/rule-versions.js";
 import { rulesFor } from "../../src/rules-for.js";
 import { getCompiledVers, versContains } from "../../src/vers/index.js";
@@ -36,7 +36,9 @@ function ruleDate(rule: RegistryV2Rule, cycle: Cycle, preferred?: string): strin
   const versions = candidateVersions(cycle, preferred, range.scheme);
   const line = releaseLineFromVers(rule.vers)?.id.replace(/\.x$/u, "");
   // An aggregate deadline says nothing about an individual line without a line-specific date.
-  if (!rule["x-release-line-deadlines"] && line !== cycle.name) return undefined;
+  const lineDeadlines = rule["x-release-line-deadlines"];
+  const date = lineDeadlines ? lineDeadlines[cycle.name] : line === cycle.name ? rule.deadline : undefined;
+  if (!isIsoDate(date)) return undefined;
   for (const version of versions) {
     const label = version.replace(/^v/u, "");
     if (label !== cycle.name && !label.startsWith(`${cycle.name}.`)) continue;
@@ -47,8 +49,6 @@ function ruleDate(rule: RegistryV2Rule, cycle: Cycle, preferred?: string): strin
       if ((error as Error).name !== "VersError") throw error;
       continue;
     }
-    const date = deadlineForVersion(rule, version);
-    if (!date) continue;
     for (const [key, value] of Object.entries(rule)) {
       if (!key.startsWith("x-") || typeof value !== "object" || value === null) continue;
       const month = (value as Record<string, unknown>).endOfLifeMonth;

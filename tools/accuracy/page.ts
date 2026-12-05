@@ -2,6 +2,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { basename } from "node:path";
 import { pathToFileURL } from "node:url";
 import { outcomes, type Report, summarize } from "./compare.js";
+import { fields } from "./fetch.js";
 
 export interface Judgment {
   product: string;
@@ -41,13 +42,20 @@ export function renderPage(page: string, report: Report, raw: string, triage: Ju
     "",
     "### Results by product",
     "",
-    `| Product | ${title.join(" | ")} |`,
-    `| --- | ${outcomes.map(() => "---:").join(" | ")} |`,
-    ...report.products.map((product) => {
-      const byProduct = summarize(report.rows.filter((row) => row.product === product)).counts;
-      return `| ${product} | ${outcomes.map((outcome) => byProduct[outcome]).join(" | ")} |`;
+    ...report.products.flatMap((product) => {
+      const byProduct = report.rows.filter((row) => row.product === product);
+      return [
+        `#### ${product}`,
+        "",
+        `| Date field | ${title.join(" | ")} |`,
+        `| --- | ${outcomes.map(() => "---:").join(" | ")} |`,
+        ...fields.map((field) => {
+          const { counts } = summarize(byProduct.filter((row) => row.field === field));
+          return `| ${field} | ${outcomes.map((outcome) => counts[outcome]).join(" | ")} |`;
+        }),
+        "",
+      ];
     }),
-    "",
     "### Disagreements",
     "",
     ...report.rows
