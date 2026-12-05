@@ -39,10 +39,10 @@ Type `ebb validate lifecycle.json`
 Enter
 Sleep 2s
 
-Type `ebb conformance consumer --schemes semver,npm,pep440,pypi --profiles "$profiles" --report python.json -- python conformance_adapter.py`
+Type `ebb conformance consumer --vectors released-vectors.json --schemes semver,npm,pep440,pypi --profiles "$profiles" --report python.json -- python conformance_adapter.py`
 Enter
 Sleep 2s
 
-Type `ebb conformance consumer --schemes semver,npm,golang,pep440,pypi --profiles "$profiles" --report go.json -- ./ebb-conformance`
+Type `ebb conformance consumer --vectors released-vectors.json --schemes semver,npm,golang,pep440,pypi --profiles "$profiles" --report go.json -- ./ebb-conformance`
 Enter
 Sleep 3s

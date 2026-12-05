@@ -1,0 +1,332 @@
+[
+  {
+    "id": "one-successor",
+    "spec": [
+      "ELF-RULE-03"
+    ],
+    "profiles": [
+      "replacements"
+    ],
+    "rules": [
+      {
+        "id": "example.original",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/ebb-conformance-fixture",
+        "vers": "vers:npm/*",
+        "event": "end-of-life",
+        "title": "Synthetic rule",
+        "summary": "Fixture for lifecycle conformance.",
+        "severity": "low",
+        "sources": [
+          {
+            "title": "Fixture evidence",
+            "url": "https://example.test/policy",
+            "accessedAt": "2024-01-01"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2024-01-01",
+          "reviewedAt": "2024-01-01",
+          "reviewer": "fixture",
+          "method": "manual"
+        },
+        "replacements": [
+          {
+            "purl": "pkg:npm/ebb-conformance-successor",
+            "name": "successor",
+            "kind": "successor"
+          }
+        ]
+      }
+    ],
+    "query": {
+      "purl": "pkg:npm/ebb-conformance-fixture",
+      "version": "1.5.0",
+      "asOf": "2025-08-01"
+    },
+    "expected": {
+      "status": "affected",
+      "event": "end-of-life",
+      "deadline": null,
+      "matchedRuleIds": [
+        "example.original"
+      ],
+      "replacements": [
+        {
+          "purl": "pkg:npm/ebb-conformance-successor",
+          "kind": "successor"
+        }
+      ]
+    }
+  },
+  {
+    "id": "upgrade-before-alternative",
+    "spec": [
+      "ELF-RULE-03"
+    ],
+    "profiles": [
+      "replacements"
+    ],
+    "rules": [
+      {
+        "id": "example.original",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/ebb-conformance-fixture",
+        "vers": "vers:npm/*",
+        "event": "end-of-life",
+        "title": "Synthetic rule",
+        "summary": "Fixture for lifecycle conformance.",
+        "severity": "low",
+        "sources": [
+          {
+            "title": "Fixture evidence",
+            "url": "https://example.test/policy",
+            "accessedAt": "2024-01-01"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2024-01-01",
+          "reviewedAt": "2024-01-01",
+          "reviewer": "fixture",
+          "method": "manual"
+        },
+        "replacements": [
+          {
+            "purl": "pkg:npm/ebb-conformance-revised",
+            "name": "revised",
+            "kind": "upgrade"
+          },
+          {
+            "purl": "pkg:npm/ebb-conformance-other",
+            "name": "other",
+            "kind": "alternative"
+          }
+        ]
+      }
+    ],
+    "query": {
+      "purl": "pkg:npm/ebb-conformance-fixture",
+      "version": "1.5.0",
+      "asOf": "2025-08-01"
+    },
+    "expected": {
+      "status": "affected",
+      "event": "end-of-life",
+      "deadline": null,
+      "matchedRuleIds": [
+        "example.original"
+      ],
+      "replacements": [
+        {
+          "purl": "pkg:npm/ebb-conformance-revised",
+          "kind": "upgrade"
+        },
+        {
+          "purl": "pkg:npm/ebb-conformance-other",
+          "kind": "alternative"
+        }
+      ]
+    }
+  },
+  {
+    "id": "replacement-chain-direct-edge",
+    "spec": [
+      "ELF-RULE-03"
+    ],
+    "profiles": [
+      "replacements"
+    ],
+    "rules": [
+      {
+        "id": "example.original",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/ebb-conformance-fixture",
+        "vers": "vers:npm/*",
+        "event": "end-of-life",
+        "title": "Synthetic rule",
+        "summary": "Fixture for lifecycle conformance.",
+        "severity": "low",
+        "sources": [
+          {
+            "title": "Fixture evidence",
+            "url": "https://example.test/policy",
+            "accessedAt": "2024-01-01"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2024-01-01",
+          "reviewedAt": "2024-01-01",
+          "reviewer": "fixture",
+          "method": "manual"
+        },
+        "replacements": [
+          {
+            "purl": "pkg:npm/ebb-conformance-successor",
+            "name": "successor",
+            "kind": "successor"
+          }
+        ]
+      },
+      {
+        "id": "example.successor",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/ebb-conformance-successor",
+        "vers": "vers:npm/*",
+        "event": "end-of-life",
+        "title": "Synthetic rule",
+        "summary": "Fixture for lifecycle conformance.",
+        "severity": "low",
+        "sources": [
+          {
+            "title": "Fixture evidence",
+            "url": "https://example.test/policy",
+            "accessedAt": "2024-01-01"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2024-01-01",
+          "reviewedAt": "2024-01-01",
+          "reviewer": "fixture",
+          "method": "manual"
+        },
+        "replacements": [
+          {
+            "purl": "pkg:npm/ebb-conformance-third",
+            "name": "third",
+            "kind": "successor"
+          }
+        ]
+      }
+    ],
+    "query": {
+      "purl": "pkg:npm/ebb-conformance-fixture",
+      "version": "1.5.0",
+      "asOf": "2025-08-01"
+    },
+    "expected": {
+      "status": "affected",
+      "event": "end-of-life",
+      "deadline": null,
+      "matchedRuleIds": [
+        "example.original"
+      ],
+      "replacements": [
+        {
+          "purl": "pkg:npm/ebb-conformance-successor",
+          "kind": "successor"
+        }
+      ]
+    }
+  },
+  {
+    "id": "replacement-target-version-range",
+    "spec": [
+      "ELF-RULE-03"
+    ],
+    "profiles": [
+      "replacements"
+    ],
+    "rules": [
+      {
+        "id": "example.original",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/ebb-conformance-fixture",
+        "vers": "vers:npm/*",
+        "event": "end-of-life",
+        "title": "Synthetic rule",
+        "summary": "Fixture for lifecycle conformance.",
+        "severity": "low",
+        "sources": [
+          {
+            "title": "Fixture evidence",
+            "url": "https://example.test/policy",
+            "accessedAt": "2024-01-01"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2024-01-01",
+          "reviewedAt": "2024-01-01",
+          "reviewer": "fixture",
+          "method": "manual"
+        },
+        "replacements": [
+          {
+            "purl": "pkg:npm/ebb-conformance-successor",
+            "name": "successor",
+            "kind": "successor",
+            "vers": "vers:npm/>=2.0.0|<3.0.0"
+          }
+        ]
+      }
+    ],
+    "query": {
+      "purl": "pkg:npm/ebb-conformance-fixture",
+      "version": "1.5.0",
+      "asOf": "2025-08-01"
+    },
+    "expected": {
+      "status": "affected",
+      "event": "end-of-life",
+      "deadline": null,
+      "matchedRuleIds": [
+        "example.original"
+      ],
+      "replacements": [
+        {
+          "purl": "pkg:npm/ebb-conformance-successor",
+          "kind": "successor",
+          "vers": "vers:npm/>=2.0.0|<3.0.0"
+        }
+      ]
+    }
+  },
+  {
+    "id": "no-structured-replacement",
+    "spec": [
+      "ELF-RULE-03"
+    ],
+    "profiles": [
+      "replacements"
+    ],
+    "rules": [
+      {
+        "id": "example.original",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/ebb-conformance-fixture",
+        "vers": "vers:npm/*",
+        "event": "end-of-life",
+        "title": "Synthetic rule",
+        "summary": "Fixture for lifecycle conformance.",
+        "severity": "low",
+        "sources": [
+          {
+            "title": "Fixture evidence",
+            "url": "https://example.test/policy",
+            "accessedAt": "2024-01-01"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2024-01-01",
+          "reviewedAt": "2024-01-01",
+          "reviewer": "fixture",
+          "method": "manual"
+        },
+        "replacements": []
+      }
+    ],
+    "query": {
+      "purl": "pkg:npm/ebb-conformance-fixture",
+      "version": "1.5.0",
+      "asOf": "2025-08-01"
+    },
+    "expected": {
+      "status": "affected",
+      "event": "end-of-life",
+      "deadline": null,
+      "matchedRuleIds": [
+        "example.original"
+      ],
+      "replacements": []
+    }
+  }
+]

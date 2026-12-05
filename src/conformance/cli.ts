@@ -49,7 +49,7 @@ export async function runConformance(
     });
     const paths = values.vectors
       ? [values.vectors]
-      : ["matching", "events", "predictions", "aliases"].map((name) =>
+      : ["matching", "events", "predictions", "aliases", "vers-edges", "dates", "replacements"].map((name) =>
           findPackageFileSync(`conformance/vectors/${name}.json`, import.meta.url),
         );
     const vectors: Vector[] = [];

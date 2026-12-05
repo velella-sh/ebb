@@ -1,0 +1,1050 @@
+[
+  {
+    "id": "semver-lower-prerelease-before",
+    "spec": [
+      "ELF-MATCH-02",
+      "ELF-MATCH-03"
+    ],
+    "schemes": [
+      "semver"
+    ],
+    "versSpec": "https://github.com/package-url/vers-spec/blob/v1.2.1/docs/specification/standard/Clause-5-VERS-Specification.md#5331-comparators",
+    "rules": [
+      {
+        "id": "example.ended",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/ebb-conformance-fixture",
+        "vers": "vers:semver/>=1.0.0-rc.2|<2.0.0-rc.2",
+        "event": "end-of-life",
+        "title": "Synthetic rule",
+        "summary": "Fixture for lifecycle conformance.",
+        "severity": "low",
+        "sources": [
+          {
+            "title": "Fixture evidence",
+            "url": "https://example.test/policy",
+            "accessedAt": "2024-01-01"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2024-01-01",
+          "reviewedAt": "2024-01-01",
+          "reviewer": "fixture",
+          "method": "manual"
+        }
+      }
+    ],
+    "query": {
+      "purl": "pkg:npm/ebb-conformance-fixture",
+      "version": "1.0.0-rc.1",
+      "asOf": "2025-08-01"
+    },
+    "expected": {
+      "status": "no-match",
+      "event": null,
+      "deadline": null,
+      "matchedRuleIds": []
+    }
+  },
+  {
+    "id": "semver-lower-prerelease-equal",
+    "spec": [
+      "ELF-MATCH-02"
+    ],
+    "schemes": [
+      "semver"
+    ],
+    "versSpec": "https://github.com/package-url/vers-spec/blob/v1.2.1/docs/specification/standard/Clause-5-VERS-Specification.md#5331-comparators",
+    "rules": [
+      {
+        "id": "example.ended",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/ebb-conformance-fixture",
+        "vers": "vers:semver/>=1.0.0-rc.2|<2.0.0-rc.2",
+        "event": "end-of-life",
+        "title": "Synthetic rule",
+        "summary": "Fixture for lifecycle conformance.",
+        "severity": "low",
+        "sources": [
+          {
+            "title": "Fixture evidence",
+            "url": "https://example.test/policy",
+            "accessedAt": "2024-01-01"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2024-01-01",
+          "reviewedAt": "2024-01-01",
+          "reviewer": "fixture",
+          "method": "manual"
+        }
+      }
+    ],
+    "query": {
+      "purl": "pkg:npm/ebb-conformance-fixture",
+      "version": "1.0.0-rc.2",
+      "asOf": "2025-08-01"
+    },
+    "expected": {
+      "status": "affected",
+      "event": "end-of-life",
+      "deadline": null,
+      "matchedRuleIds": [
+        "example.ended"
+      ]
+    }
+  },
+  {
+    "id": "semver-upper-prerelease-before",
+    "spec": [
+      "ELF-MATCH-02"
+    ],
+    "schemes": [
+      "semver"
+    ],
+    "versSpec": "https://github.com/package-url/vers-spec/blob/v1.2.1/docs/specification/standard/Clause-5-VERS-Specification.md#5331-comparators",
+    "rules": [
+      {
+        "id": "example.ended",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/ebb-conformance-fixture",
+        "vers": "vers:semver/>=1.0.0-rc.2|<2.0.0-rc.2",
+        "event": "end-of-life",
+        "title": "Synthetic rule",
+        "summary": "Fixture for lifecycle conformance.",
+        "severity": "low",
+        "sources": [
+          {
+            "title": "Fixture evidence",
+            "url": "https://example.test/policy",
+            "accessedAt": "2024-01-01"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2024-01-01",
+          "reviewedAt": "2024-01-01",
+          "reviewer": "fixture",
+          "method": "manual"
+        }
+      }
+    ],
+    "query": {
+      "purl": "pkg:npm/ebb-conformance-fixture",
+      "version": "2.0.0-rc.1",
+      "asOf": "2025-08-01"
+    },
+    "expected": {
+      "status": "affected",
+      "event": "end-of-life",
+      "deadline": null,
+      "matchedRuleIds": [
+        "example.ended"
+      ]
+    }
+  },
+  {
+    "id": "semver-upper-prerelease-equal",
+    "spec": [
+      "ELF-MATCH-02",
+      "ELF-MATCH-03"
+    ],
+    "schemes": [
+      "semver"
+    ],
+    "versSpec": "https://github.com/package-url/vers-spec/blob/v1.2.1/docs/specification/standard/Clause-5-VERS-Specification.md#5331-comparators",
+    "rules": [
+      {
+        "id": "example.ended",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/ebb-conformance-fixture",
+        "vers": "vers:semver/>=1.0.0-rc.2|<2.0.0-rc.2",
+        "event": "end-of-life",
+        "title": "Synthetic rule",
+        "summary": "Fixture for lifecycle conformance.",
+        "severity": "low",
+        "sources": [
+          {
+            "title": "Fixture evidence",
+            "url": "https://example.test/policy",
+            "accessedAt": "2024-01-01"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2024-01-01",
+          "reviewedAt": "2024-01-01",
+          "reviewer": "fixture",
+          "method": "manual"
+        }
+      }
+    ],
+    "query": {
+      "purl": "pkg:npm/ebb-conformance-fixture",
+      "version": "2.0.0-rc.2",
+      "asOf": "2025-08-01"
+    },
+    "expected": {
+      "status": "no-match",
+      "event": null,
+      "deadline": null,
+      "matchedRuleIds": []
+    }
+  },
+  {
+    "id": "semver-build-metadata-equality",
+    "spec": [
+      "ELF-MATCH-02"
+    ],
+    "schemes": [
+      "semver"
+    ],
+    "versSpec": "https://github.com/package-url/vers-spec/blob/v1.2.1/docs/specification/standard/Clause-5-VERS-Specification.md#5332-version",
+    "rules": [
+      {
+        "id": "example.ended",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/ebb-conformance-fixture",
+        "vers": "vers:semver/1.2.3",
+        "event": "end-of-life",
+        "title": "Synthetic rule",
+        "summary": "Fixture for lifecycle conformance.",
+        "severity": "low",
+        "sources": [
+          {
+            "title": "Fixture evidence",
+            "url": "https://example.test/policy",
+            "accessedAt": "2024-01-01"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2024-01-01",
+          "reviewedAt": "2024-01-01",
+          "reviewer": "fixture",
+          "method": "manual"
+        }
+      }
+    ],
+    "query": {
+      "purl": "pkg:npm/ebb-conformance-fixture",
+      "version": "1.2.3+build.9",
+      "asOf": "2025-08-01"
+    },
+    "expected": {
+      "status": "affected",
+      "event": "end-of-life",
+      "deadline": null,
+      "matchedRuleIds": [
+        "example.ended"
+      ]
+    }
+  },
+  {
+    "id": "semver-excluded-interior",
+    "spec": [
+      "ELF-MATCH-02",
+      "ELF-MATCH-03"
+    ],
+    "schemes": [
+      "semver"
+    ],
+    "versSpec": "https://github.com/package-url/vers-spec/blob/v1.2.1/docs/specification/standard/Clause-5-VERS-Specification.md#5331-comparators",
+    "rules": [
+      {
+        "id": "example.ended",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/ebb-conformance-fixture",
+        "vers": "vers:semver/>=1.0.0|!=1.1.0|<2.0.0",
+        "event": "end-of-life",
+        "title": "Synthetic rule",
+        "summary": "Fixture for lifecycle conformance.",
+        "severity": "low",
+        "sources": [
+          {
+            "title": "Fixture evidence",
+            "url": "https://example.test/policy",
+            "accessedAt": "2024-01-01"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2024-01-01",
+          "reviewedAt": "2024-01-01",
+          "reviewer": "fixture",
+          "method": "manual"
+        }
+      }
+    ],
+    "query": {
+      "purl": "pkg:npm/ebb-conformance-fixture",
+      "version": "1.1.0",
+      "asOf": "2025-08-01"
+    },
+    "expected": {
+      "status": "no-match",
+      "event": null,
+      "deadline": null,
+      "matchedRuleIds": []
+    }
+  },
+  {
+    "id": "semver-included-next-to-exclusion",
+    "spec": [
+      "ELF-MATCH-02"
+    ],
+    "schemes": [
+      "semver"
+    ],
+    "versSpec": "https://github.com/package-url/vers-spec/blob/v1.2.1/docs/specification/standard/Clause-5-VERS-Specification.md#5331-comparators",
+    "rules": [
+      {
+        "id": "example.ended",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/ebb-conformance-fixture",
+        "vers": "vers:semver/>=1.0.0|!=1.1.0|<2.0.0",
+        "event": "end-of-life",
+        "title": "Synthetic rule",
+        "summary": "Fixture for lifecycle conformance.",
+        "severity": "low",
+        "sources": [
+          {
+            "title": "Fixture evidence",
+            "url": "https://example.test/policy",
+            "accessedAt": "2024-01-01"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2024-01-01",
+          "reviewedAt": "2024-01-01",
+          "reviewer": "fixture",
+          "method": "manual"
+        }
+      }
+    ],
+    "query": {
+      "purl": "pkg:npm/ebb-conformance-fixture",
+      "version": "1.1.1",
+      "asOf": "2025-08-01"
+    },
+    "expected": {
+      "status": "affected",
+      "event": "end-of-life",
+      "deadline": null,
+      "matchedRuleIds": [
+        "example.ended"
+      ]
+    }
+  },
+  {
+    "id": "semver-wildcard-prerelease",
+    "spec": [
+      "ELF-MATCH-02"
+    ],
+    "schemes": [
+      "semver"
+    ],
+    "versSpec": "https://github.com/package-url/vers-spec/blob/v1.2.1/docs/specification/standard/Clause-5-VERS-Specification.md#5331-comparators",
+    "rules": [
+      {
+        "id": "example.ended",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/ebb-conformance-fixture",
+        "vers": "vers:semver/*",
+        "event": "end-of-life",
+        "title": "Synthetic rule",
+        "summary": "Fixture for lifecycle conformance.",
+        "severity": "low",
+        "sources": [
+          {
+            "title": "Fixture evidence",
+            "url": "https://example.test/policy",
+            "accessedAt": "2024-01-01"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2024-01-01",
+          "reviewedAt": "2024-01-01",
+          "reviewer": "fixture",
+          "method": "manual"
+        }
+      }
+    ],
+    "query": {
+      "purl": "pkg:npm/ebb-conformance-fixture",
+      "version": "10.0.0-rc.1",
+      "asOf": "2025-08-01"
+    },
+    "expected": {
+      "status": "affected",
+      "event": "end-of-life",
+      "deadline": null,
+      "matchedRuleIds": [
+        "example.ended"
+      ]
+    }
+  },
+  {
+    "id": "semver-first-disjoint-interval",
+    "spec": [
+      "ELF-MATCH-02"
+    ],
+    "schemes": [
+      "semver"
+    ],
+    "versSpec": "https://github.com/package-url/vers-spec/blob/v1.2.1/docs/specification/standard/Clause-5-VERS-Specification.md#5331-comparators",
+    "rules": [
+      {
+        "id": "example.ended",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/ebb-conformance-fixture",
+        "vers": "vers:semver/>=1.0.0|<2.0.0|>=3.0.0|<4.0.0",
+        "event": "end-of-life",
+        "title": "Synthetic rule",
+        "summary": "Fixture for lifecycle conformance.",
+        "severity": "low",
+        "sources": [
+          {
+            "title": "Fixture evidence",
+            "url": "https://example.test/policy",
+            "accessedAt": "2024-01-01"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2024-01-01",
+          "reviewedAt": "2024-01-01",
+          "reviewer": "fixture",
+          "method": "manual"
+        }
+      }
+    ],
+    "query": {
+      "purl": "pkg:npm/ebb-conformance-fixture",
+      "version": "1.5.0",
+      "asOf": "2025-08-01"
+    },
+    "expected": {
+      "status": "affected",
+      "event": "end-of-life",
+      "deadline": null,
+      "matchedRuleIds": [
+        "example.ended"
+      ]
+    }
+  },
+  {
+    "id": "semver-outside-disjoint-intervals",
+    "spec": [
+      "ELF-MATCH-02",
+      "ELF-MATCH-03"
+    ],
+    "schemes": [
+      "semver"
+    ],
+    "versSpec": "https://github.com/package-url/vers-spec/blob/v1.2.1/docs/specification/standard/Clause-5-VERS-Specification.md#5331-comparators",
+    "rules": [
+      {
+        "id": "example.ended",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/ebb-conformance-fixture",
+        "vers": "vers:semver/>=1.0.0|<2.0.0|>=3.0.0|<4.0.0",
+        "event": "end-of-life",
+        "title": "Synthetic rule",
+        "summary": "Fixture for lifecycle conformance.",
+        "severity": "low",
+        "sources": [
+          {
+            "title": "Fixture evidence",
+            "url": "https://example.test/policy",
+            "accessedAt": "2024-01-01"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2024-01-01",
+          "reviewedAt": "2024-01-01",
+          "reviewer": "fixture",
+          "method": "manual"
+        }
+      }
+    ],
+    "query": {
+      "purl": "pkg:npm/ebb-conformance-fixture",
+      "version": "2.5.0",
+      "asOf": "2025-08-01"
+    },
+    "expected": {
+      "status": "no-match",
+      "event": null,
+      "deadline": null,
+      "matchedRuleIds": []
+    }
+  },
+  {
+    "id": "semver-second-disjoint-interval",
+    "spec": [
+      "ELF-MATCH-02"
+    ],
+    "schemes": [
+      "semver"
+    ],
+    "versSpec": "https://github.com/package-url/vers-spec/blob/v1.2.1/docs/specification/standard/Clause-5-VERS-Specification.md#5331-comparators",
+    "rules": [
+      {
+        "id": "example.ended",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/ebb-conformance-fixture",
+        "vers": "vers:semver/>=1.0.0|<2.0.0|>=3.0.0|<4.0.0",
+        "event": "end-of-life",
+        "title": "Synthetic rule",
+        "summary": "Fixture for lifecycle conformance.",
+        "severity": "low",
+        "sources": [
+          {
+            "title": "Fixture evidence",
+            "url": "https://example.test/policy",
+            "accessedAt": "2024-01-01"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2024-01-01",
+          "reviewedAt": "2024-01-01",
+          "reviewer": "fixture",
+          "method": "manual"
+        }
+      }
+    ],
+    "query": {
+      "purl": "pkg:npm/ebb-conformance-fixture",
+      "version": "3.5.0",
+      "asOf": "2025-08-01"
+    },
+    "expected": {
+      "status": "affected",
+      "event": "end-of-life",
+      "deadline": null,
+      "matchedRuleIds": [
+        "example.ended"
+      ]
+    }
+  },
+  {
+    "id": "pep440-epoch-outranks-release",
+    "spec": [
+      "ELF-MATCH-02"
+    ],
+    "schemes": [
+      "pypi"
+    ],
+    "versSpec": "https://github.com/package-url/vers-spec/blob/v1.2.1/docs/specification/standard/Clause-5-VERS-Specification.md#5331-comparators",
+    "rules": [
+      {
+        "id": "example.ended",
+        "ecosystem": "python",
+        "purl": "pkg:pypi/ebb-conformance-fixture",
+        "vers": "vers:pypi/>=1%211.0|<2%211.0",
+        "event": "end-of-life",
+        "title": "Synthetic rule",
+        "summary": "Fixture for lifecycle conformance.",
+        "severity": "low",
+        "sources": [
+          {
+            "title": "Fixture evidence",
+            "url": "https://example.test/policy",
+            "accessedAt": "2024-01-01"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2024-01-01",
+          "reviewedAt": "2024-01-01",
+          "reviewer": "fixture",
+          "method": "manual"
+        }
+      }
+    ],
+    "query": {
+      "purl": "pkg:pypi/ebb-conformance-fixture",
+      "version": "1!1.1",
+      "asOf": "2025-08-01"
+    },
+    "expected": {
+      "status": "affected",
+      "event": "end-of-life",
+      "deadline": null,
+      "matchedRuleIds": [
+        "example.ended"
+      ]
+    }
+  },
+  {
+    "id": "pep440-previous-epoch-outside",
+    "spec": [
+      "ELF-MATCH-02",
+      "ELF-MATCH-03"
+    ],
+    "schemes": [
+      "pypi"
+    ],
+    "versSpec": "https://github.com/package-url/vers-spec/blob/v1.2.1/docs/specification/standard/Clause-5-VERS-Specification.md#5331-comparators",
+    "rules": [
+      {
+        "id": "example.ended",
+        "ecosystem": "python",
+        "purl": "pkg:pypi/ebb-conformance-fixture",
+        "vers": "vers:pypi/>=1%211.0|<2%211.0",
+        "event": "end-of-life",
+        "title": "Synthetic rule",
+        "summary": "Fixture for lifecycle conformance.",
+        "severity": "low",
+        "sources": [
+          {
+            "title": "Fixture evidence",
+            "url": "https://example.test/policy",
+            "accessedAt": "2024-01-01"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2024-01-01",
+          "reviewedAt": "2024-01-01",
+          "reviewer": "fixture",
+          "method": "manual"
+        }
+      }
+    ],
+    "query": {
+      "purl": "pkg:pypi/ebb-conformance-fixture",
+      "version": "99.0",
+      "asOf": "2025-08-01"
+    },
+    "expected": {
+      "status": "no-match",
+      "event": null,
+      "deadline": null,
+      "matchedRuleIds": []
+    }
+  },
+  {
+    "id": "pep440-local-exact-match",
+    "spec": [
+      "ELF-MATCH-02"
+    ],
+    "schemes": [
+      "pypi"
+    ],
+    "versSpec": "https://github.com/package-url/vers-spec/blob/v1.2.1/docs/specification/standard/Clause-5-VERS-Specification.md#5332-version",
+    "rules": [
+      {
+        "id": "example.ended",
+        "ecosystem": "python",
+        "purl": "pkg:pypi/ebb-conformance-fixture",
+        "vers": "vers:pypi/1.2+local.1",
+        "event": "end-of-life",
+        "title": "Synthetic rule",
+        "summary": "Fixture for lifecycle conformance.",
+        "severity": "low",
+        "sources": [
+          {
+            "title": "Fixture evidence",
+            "url": "https://example.test/policy",
+            "accessedAt": "2024-01-01"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2024-01-01",
+          "reviewedAt": "2024-01-01",
+          "reviewer": "fixture",
+          "method": "manual"
+        }
+      }
+    ],
+    "query": {
+      "purl": "pkg:pypi/ebb-conformance-fixture",
+      "version": "1.2+LOCAL.1",
+      "asOf": "2025-08-01"
+    },
+    "expected": {
+      "status": "affected",
+      "event": "end-of-life",
+      "deadline": null,
+      "matchedRuleIds": [
+        "example.ended"
+      ]
+    }
+  },
+  {
+    "id": "pep440-local-different",
+    "spec": [
+      "ELF-MATCH-02",
+      "ELF-MATCH-03"
+    ],
+    "schemes": [
+      "pypi"
+    ],
+    "versSpec": "https://github.com/package-url/vers-spec/blob/v1.2.1/docs/specification/standard/Clause-5-VERS-Specification.md#5332-version",
+    "rules": [
+      {
+        "id": "example.ended",
+        "ecosystem": "python",
+        "purl": "pkg:pypi/ebb-conformance-fixture",
+        "vers": "vers:pypi/1.2+local.1",
+        "event": "end-of-life",
+        "title": "Synthetic rule",
+        "summary": "Fixture for lifecycle conformance.",
+        "severity": "low",
+        "sources": [
+          {
+            "title": "Fixture evidence",
+            "url": "https://example.test/policy",
+            "accessedAt": "2024-01-01"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2024-01-01",
+          "reviewedAt": "2024-01-01",
+          "reviewer": "fixture",
+          "method": "manual"
+        }
+      }
+    ],
+    "query": {
+      "purl": "pkg:pypi/ebb-conformance-fixture",
+      "version": "1.2+local.2",
+      "asOf": "2025-08-01"
+    },
+    "expected": {
+      "status": "no-match",
+      "event": null,
+      "deadline": null,
+      "matchedRuleIds": []
+    }
+  },
+  {
+    "id": "pep440-prerelease-before-final",
+    "spec": [
+      "ELF-MATCH-02"
+    ],
+    "schemes": [
+      "pypi"
+    ],
+    "versSpec": "https://github.com/package-url/vers-spec/blob/v1.2.1/docs/specification/standard/Clause-5-VERS-Specification.md#5331-comparators",
+    "rules": [
+      {
+        "id": "example.ended",
+        "ecosystem": "python",
+        "purl": "pkg:pypi/ebb-conformance-fixture",
+        "vers": "vers:pypi/>=1.0rc1|<1.0",
+        "event": "end-of-life",
+        "title": "Synthetic rule",
+        "summary": "Fixture for lifecycle conformance.",
+        "severity": "low",
+        "sources": [
+          {
+            "title": "Fixture evidence",
+            "url": "https://example.test/policy",
+            "accessedAt": "2024-01-01"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2024-01-01",
+          "reviewedAt": "2024-01-01",
+          "reviewer": "fixture",
+          "method": "manual"
+        }
+      }
+    ],
+    "query": {
+      "purl": "pkg:pypi/ebb-conformance-fixture",
+      "version": "1.0rc2",
+      "asOf": "2025-08-01"
+    },
+    "expected": {
+      "status": "affected",
+      "event": "end-of-life",
+      "deadline": null,
+      "matchedRuleIds": [
+        "example.ended"
+      ]
+    }
+  },
+  {
+    "id": "pep440-final-outside-prerelease-range",
+    "spec": [
+      "ELF-MATCH-02",
+      "ELF-MATCH-03"
+    ],
+    "schemes": [
+      "pypi"
+    ],
+    "versSpec": "https://github.com/package-url/vers-spec/blob/v1.2.1/docs/specification/standard/Clause-5-VERS-Specification.md#5331-comparators",
+    "rules": [
+      {
+        "id": "example.ended",
+        "ecosystem": "python",
+        "purl": "pkg:pypi/ebb-conformance-fixture",
+        "vers": "vers:pypi/>=1.0rc1|<1.0",
+        "event": "end-of-life",
+        "title": "Synthetic rule",
+        "summary": "Fixture for lifecycle conformance.",
+        "severity": "low",
+        "sources": [
+          {
+            "title": "Fixture evidence",
+            "url": "https://example.test/policy",
+            "accessedAt": "2024-01-01"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2024-01-01",
+          "reviewedAt": "2024-01-01",
+          "reviewer": "fixture",
+          "method": "manual"
+        }
+      }
+    ],
+    "query": {
+      "purl": "pkg:pypi/ebb-conformance-fixture",
+      "version": "1.0",
+      "asOf": "2025-08-01"
+    },
+    "expected": {
+      "status": "no-match",
+      "event": null,
+      "deadline": null,
+      "matchedRuleIds": []
+    }
+  },
+  {
+    "id": "golang-module-v-prefix",
+    "spec": [
+      "ELF-MATCH-02"
+    ],
+    "schemes": [
+      "golang"
+    ],
+    "versSpec": "https://github.com/package-url/vers-spec/blob/v1.2.1/docs/specification/standard/Clause-5-VERS-Specification.md#532-type",
+    "rules": [
+      {
+        "id": "example.ended",
+        "ecosystem": "go",
+        "purl": "pkg:golang/example.test/fixture",
+        "vers": "vers:golang/>=v1.2.0|<v1.3.0",
+        "event": "end-of-life",
+        "title": "Synthetic rule",
+        "summary": "Fixture for lifecycle conformance.",
+        "severity": "low",
+        "sources": [
+          {
+            "title": "Fixture evidence",
+            "url": "https://example.test/policy",
+            "accessedAt": "2024-01-01"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2024-01-01",
+          "reviewedAt": "2024-01-01",
+          "reviewer": "fixture",
+          "method": "manual"
+        }
+      }
+    ],
+    "query": {
+      "purl": "pkg:golang/example.test/fixture",
+      "version": "v1.2.5",
+      "asOf": "2025-08-01"
+    },
+    "expected": {
+      "status": "affected",
+      "event": "end-of-life",
+      "deadline": null,
+      "matchedRuleIds": [
+        "example.ended"
+      ]
+    }
+  },
+  {
+    "id": "golang-runtime-without-v-prefix",
+    "spec": [
+      "ELF-MATCH-02"
+    ],
+    "schemes": [
+      "golang"
+    ],
+    "versSpec": "https://github.com/package-url/vers-spec/blob/v1.2.1/docs/specification/standard/Clause-5-VERS-Specification.md#532-type",
+    "rules": [
+      {
+        "id": "example.ended",
+        "ecosystem": "go",
+        "purl": "pkg:generic/ebb-conformance-go",
+        "vers": "vers:golang/>=1.25.0|<1.26.0",
+        "event": "end-of-life",
+        "title": "Synthetic rule",
+        "summary": "Fixture for lifecycle conformance.",
+        "severity": "low",
+        "sources": [
+          {
+            "title": "Fixture evidence",
+            "url": "https://example.test/policy",
+            "accessedAt": "2024-01-01"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2024-01-01",
+          "reviewedAt": "2024-01-01",
+          "reviewer": "fixture",
+          "method": "manual"
+        }
+      }
+    ],
+    "query": {
+      "purl": "pkg:generic/ebb-conformance-go",
+      "version": "1.25.4",
+      "asOf": "2025-08-01"
+    },
+    "expected": {
+      "status": "affected",
+      "event": "end-of-life",
+      "deadline": null,
+      "matchedRuleIds": [
+        "example.ended"
+      ]
+    }
+  },
+  {
+    "id": "maven-qualifier-before-release",
+    "spec": [
+      "ELF-MATCH-02"
+    ],
+    "schemes": [
+      "maven"
+    ],
+    "versSpec": "https://github.com/package-url/vers-spec/blob/v1.2.1/docs/specification/standard/Clause-5-VERS-Specification.md#5331-comparators",
+    "rules": [
+      {
+        "id": "example.ended",
+        "ecosystem": "java",
+        "purl": "pkg:maven/test.example/fixture",
+        "vers": "vers:maven/>=1.0-alpha1|<1.0",
+        "event": "end-of-life",
+        "title": "Synthetic rule",
+        "summary": "Fixture for lifecycle conformance.",
+        "severity": "low",
+        "sources": [
+          {
+            "title": "Fixture evidence",
+            "url": "https://example.test/policy",
+            "accessedAt": "2024-01-01"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2024-01-01",
+          "reviewedAt": "2024-01-01",
+          "reviewer": "fixture",
+          "method": "manual"
+        }
+      }
+    ],
+    "query": {
+      "purl": "pkg:maven/test.example/fixture",
+      "version": "1.0-rc1",
+      "asOf": "2025-08-01"
+    },
+    "expected": {
+      "status": "affected",
+      "event": "end-of-life",
+      "deadline": null,
+      "matchedRuleIds": [
+        "example.ended"
+      ]
+    }
+  },
+  {
+    "id": "maven-release-after-qualifiers",
+    "spec": [
+      "ELF-MATCH-02",
+      "ELF-MATCH-03"
+    ],
+    "schemes": [
+      "maven"
+    ],
+    "versSpec": "https://github.com/package-url/vers-spec/blob/v1.2.1/docs/specification/standard/Clause-5-VERS-Specification.md#5331-comparators",
+    "rules": [
+      {
+        "id": "example.ended",
+        "ecosystem": "java",
+        "purl": "pkg:maven/test.example/fixture",
+        "vers": "vers:maven/>=1.0-alpha1|<1.0",
+        "event": "end-of-life",
+        "title": "Synthetic rule",
+        "summary": "Fixture for lifecycle conformance.",
+        "severity": "low",
+        "sources": [
+          {
+            "title": "Fixture evidence",
+            "url": "https://example.test/policy",
+            "accessedAt": "2024-01-01"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2024-01-01",
+          "reviewedAt": "2024-01-01",
+          "reviewer": "fixture",
+          "method": "manual"
+        }
+      }
+    ],
+    "query": {
+      "purl": "pkg:maven/test.example/fixture",
+      "version": "1.0",
+      "asOf": "2025-08-01"
+    },
+    "expected": {
+      "status": "no-match",
+      "event": null,
+      "deadline": null,
+      "matchedRuleIds": []
+    }
+  },
+  {
+    "id": "maven-service-pack-after-release",
+    "spec": [
+      "ELF-MATCH-02"
+    ],
+    "schemes": [
+      "maven"
+    ],
+    "versSpec": "https://github.com/package-url/vers-spec/blob/v1.2.1/docs/specification/standard/Clause-5-VERS-Specification.md#5331-comparators",
+    "rules": [
+      {
+        "id": "example.ended",
+        "ecosystem": "java",
+        "purl": "pkg:maven/test.example/fixture",
+        "vers": "vers:maven/>1.0",
+        "event": "end-of-life",
+        "title": "Synthetic rule",
+        "summary": "Fixture for lifecycle conformance.",
+        "severity": "low",
+        "sources": [
+          {
+            "title": "Fixture evidence",
+            "url": "https://example.test/policy",
+            "accessedAt": "2024-01-01"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2024-01-01",
+          "reviewedAt": "2024-01-01",
+          "reviewer": "fixture",
+          "method": "manual"
+        }
+      }
+    ],
+    "query": {
+      "purl": "pkg:maven/test.example/fixture",
+      "version": "1.0-sp1",
+      "asOf": "2025-08-01"
+    },
+    "expected": {
+      "status": "affected",
+      "event": "end-of-life",
+      "deadline": null,
+      "matchedRuleIds": [
+        "example.ended"
+      ]
+    }
+  }
+]

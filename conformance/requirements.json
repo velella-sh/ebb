@@ -656,6 +656,30 @@
       ],
       "vectors": [
         {
+          "file": "conformance/vectors/dates.json",
+          "id": "undated-end-of-life"
+        },
+        {
+          "file": "conformance/vectors/dates.json",
+          "id": "undated-end-of-support"
+        },
+        {
+          "file": "conformance/vectors/dates.json",
+          "id": "undated-removal"
+        },
+        {
+          "file": "conformance/vectors/dates.json",
+          "id": "undated-primary-before-lower-event"
+        },
+        {
+          "file": "conformance/vectors/dates.json",
+          "id": "earlier-known-date-within-same-event"
+        },
+        {
+          "file": "conformance/vectors/dates.json",
+          "id": "historical-undated-end-of-life"
+        },
+        {
           "file": "conformance/vectors/events.json",
           "id": "deprecated"
         },
@@ -726,6 +750,26 @@
       ],
       "vectors": [
         {
+          "file": "conformance/vectors/dates.json",
+          "id": "historical-deadline-day-inclusive"
+        },
+        {
+          "file": "conformance/vectors/dates.json",
+          "id": "historical-day-before-deadline"
+        },
+        {
+          "file": "conformance/vectors/dates.json",
+          "id": "historical-evaluation-on-leap-day"
+        },
+        {
+          "file": "conformance/vectors/dates.json",
+          "id": "historical-observation-day-inclusive"
+        },
+        {
+          "file": "conformance/vectors/dates.json",
+          "id": "snapshot-deadline-day-preserves-event"
+        },
+        {
           "file": "conformance/vectors/events.json",
           "id": "scheduled-end-of-life"
         },
@@ -764,6 +808,14 @@
         }
       ],
       "vectors": [
+        {
+          "file": "conformance/vectors/dates.json",
+          "id": "undated-primary-before-lower-event"
+        },
+        {
+          "file": "conformance/vectors/dates.json",
+          "id": "earlier-known-date-within-same-event"
+        },
         {
           "file": "conformance/vectors/events.json",
           "id": "multiple-events"
@@ -1037,6 +1089,94 @@
         {
           "file": "conformance/vectors/matching.json",
           "id": "unparseable-version"
+        },
+        {
+          "file": "conformance/vectors/vers-edges.json",
+          "id": "semver-lower-prerelease-before"
+        },
+        {
+          "file": "conformance/vectors/vers-edges.json",
+          "id": "semver-lower-prerelease-equal"
+        },
+        {
+          "file": "conformance/vectors/vers-edges.json",
+          "id": "semver-upper-prerelease-before"
+        },
+        {
+          "file": "conformance/vectors/vers-edges.json",
+          "id": "semver-upper-prerelease-equal"
+        },
+        {
+          "file": "conformance/vectors/vers-edges.json",
+          "id": "semver-build-metadata-equality"
+        },
+        {
+          "file": "conformance/vectors/vers-edges.json",
+          "id": "semver-excluded-interior"
+        },
+        {
+          "file": "conformance/vectors/vers-edges.json",
+          "id": "semver-included-next-to-exclusion"
+        },
+        {
+          "file": "conformance/vectors/vers-edges.json",
+          "id": "semver-wildcard-prerelease"
+        },
+        {
+          "file": "conformance/vectors/vers-edges.json",
+          "id": "semver-first-disjoint-interval"
+        },
+        {
+          "file": "conformance/vectors/vers-edges.json",
+          "id": "semver-outside-disjoint-intervals"
+        },
+        {
+          "file": "conformance/vectors/vers-edges.json",
+          "id": "semver-second-disjoint-interval"
+        },
+        {
+          "file": "conformance/vectors/vers-edges.json",
+          "id": "pep440-epoch-outranks-release"
+        },
+        {
+          "file": "conformance/vectors/vers-edges.json",
+          "id": "pep440-previous-epoch-outside"
+        },
+        {
+          "file": "conformance/vectors/vers-edges.json",
+          "id": "pep440-local-exact-match"
+        },
+        {
+          "file": "conformance/vectors/vers-edges.json",
+          "id": "pep440-local-different"
+        },
+        {
+          "file": "conformance/vectors/vers-edges.json",
+          "id": "pep440-prerelease-before-final"
+        },
+        {
+          "file": "conformance/vectors/vers-edges.json",
+          "id": "pep440-final-outside-prerelease-range"
+        },
+        {
+          "file": "conformance/vectors/vers-edges.json",
+          "id": "golang-module-v-prefix"
+        },
+        {
+          "file": "conformance/vectors/vers-edges.json",
+          "id": "golang-runtime-without-v-prefix"
+        },
+        {
+          "file": "conformance/vectors/vers-edges.json",
+          "id": "maven-qualifier-before-release"
+        },
+        {
+          "file": "conformance/vectors/vers-edges.json",
+          "id": "maven-release-after-qualifiers"
+        },
+        {
+          "file": "conformance/vectors/vers-edges.json",
+          "id": "maven-service-pack-after-release"
         }
       ],
       "tests": []
@@ -1079,6 +1219,38 @@
         {
           "file": "conformance/vectors/matching.json",
           "id": "upper-bound-exclusive"
+        },
+        {
+          "file": "conformance/vectors/vers-edges.json",
+          "id": "semver-lower-prerelease-before"
+        },
+        {
+          "file": "conformance/vectors/vers-edges.json",
+          "id": "semver-upper-prerelease-equal"
+        },
+        {
+          "file": "conformance/vectors/vers-edges.json",
+          "id": "semver-excluded-interior"
+        },
+        {
+          "file": "conformance/vectors/vers-edges.json",
+          "id": "semver-outside-disjoint-intervals"
+        },
+        {
+          "file": "conformance/vectors/vers-edges.json",
+          "id": "pep440-previous-epoch-outside"
+        },
+        {
+          "file": "conformance/vectors/vers-edges.json",
+          "id": "pep440-local-different"
+        },
+        {
+          "file": "conformance/vectors/vers-edges.json",
+          "id": "pep440-final-outside-prerelease-range"
+        },
+        {
+          "file": "conformance/vectors/vers-edges.json",
+          "id": "maven-release-after-qualifiers"
         }
       ],
       "tests": []
@@ -1158,6 +1330,42 @@
       ],
       "vectors": [
         {
+          "file": "conformance/vectors/dates.json",
+          "id": "historical-undated-end-of-life"
+        },
+        {
+          "file": "conformance/vectors/dates.json",
+          "id": "historical-deadline-day-inclusive"
+        },
+        {
+          "file": "conformance/vectors/dates.json",
+          "id": "historical-day-before-deadline"
+        },
+        {
+          "file": "conformance/vectors/dates.json",
+          "id": "historical-evaluation-on-leap-day"
+        },
+        {
+          "file": "conformance/vectors/dates.json",
+          "id": "historical-observation-day-inclusive"
+        },
+        {
+          "file": "conformance/vectors/dates.json",
+          "id": "snapshot-deadline-day-preserves-event"
+        },
+        {
+          "file": "conformance/vectors/dates.json",
+          "id": "historical-impossible-calendar-day"
+        },
+        {
+          "file": "conformance/vectors/dates.json",
+          "id": "historical-as-of-z-timestamp"
+        },
+        {
+          "file": "conformance/vectors/dates.json",
+          "id": "historical-as-of-offset-timestamp"
+        },
+        {
           "file": "conformance/vectors/matching.json",
           "id": "hidden-observation"
         },
@@ -1229,6 +1437,26 @@
         {
           "file": "conformance/vectors/aliases.json",
           "id": "eoldate-name-only-unmapped"
+        },
+        {
+          "file": "conformance/vectors/aliases.json",
+          "id": "alias-with-no-stored-rule"
+        },
+        {
+          "file": "conformance/vectors/aliases.json",
+          "id": "alias-prefers-direct-rule"
+        },
+        {
+          "file": "conformance/vectors/aliases.json",
+          "id": "alias-mixed-case-query"
+        },
+        {
+          "file": "conformance/vectors/aliases.json",
+          "id": "alias-percent-encoded-query"
+        },
+        {
+          "file": "conformance/vectors/aliases.json",
+          "id": "alias-stored-range-does-not-match"
         }
       ],
       "tests": []
@@ -1444,6 +1672,26 @@
         {
           "file": "conformance/vectors/producer.json",
           "id": "producer-replacement-must-be-versionless"
+        },
+        {
+          "file": "conformance/vectors/replacements.json",
+          "id": "one-successor"
+        },
+        {
+          "file": "conformance/vectors/replacements.json",
+          "id": "upgrade-before-alternative"
+        },
+        {
+          "file": "conformance/vectors/replacements.json",
+          "id": "replacement-chain-direct-edge"
+        },
+        {
+          "file": "conformance/vectors/replacements.json",
+          "id": "replacement-target-version-range"
+        },
+        {
+          "file": "conformance/vectors/replacements.json",
+          "id": "no-structured-replacement"
         }
       ],
       "tests": []

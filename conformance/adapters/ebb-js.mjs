@@ -6,10 +6,11 @@ import { predictionForVersion } from "@velella/ebb/predict";
 import { lifecycleEventPrecedence, REGISTRY_V2_SCHEMA_VERSION } from "@velella/ebb/registry";
 import { VersError } from "@velella/ebb/vers";
 
-function answer({ rules, query, predictions, aliases }) {
+function answer({ rules, query, predictions, aliases, profiles }) {
   const identity = purlIdentity(normalizePurl(query.purl));
   const legacy = aliases?.find(({ canonical }) => canonical === identity)?.purl;
   const storedIdentity = rules.some(({ purl }) => purl === identity) ? identity : (legacy ?? identity);
+  const wantsReplacements = profiles?.includes("replacements");
   const visible = rules.filter(
     (rule) => rule.purl === storedIdentity && (!query.historical || rule.provenance.observedAt <= query.asOf),
   );
@@ -21,8 +22,8 @@ function answer({ rules, query, predictions, aliases }) {
 
   try {
     const result = query.historical
-      ? asOf(query.asOf, { rules }).check(identity, query.version)
-      : check(identity, query.version, query.asOf);
+      ? asOf(query.asOf, { rules }).check(storedIdentity, query.version)
+      : check(storedIdentity, query.version, query.asOf);
     const matchesById = new Map(result.matches.map((match) => [match.ruleId, match]));
     const matched = visible.filter((rule) => matchesById.has(rule.id));
     const event = (rule) => {
@@ -42,20 +43,27 @@ function answer({ rules, query, predictions, aliases }) {
       deadline: first?.deadline ?? null,
       matchedRuleIds: matched.map(({ id }) => id),
     };
-    if (first && matchesById.get(first.id)?.matchedVia === "alias") response.matchedVia = "alias";
+    if (first && storedIdentity !== identity) response.matchedVia = "alias";
+    if (wantsReplacements) {
+      response.replacements = (matchesById.get(first?.id)?.replacements ?? []).map(({ purl, kind, vers }) =>
+        vers === undefined ? { purl, kind } : { purl, kind, vers },
+      );
+    }
     if (predictions !== undefined) {
       const prediction = predictionForVersion(predictions.filter((record) => record.purl === identity), visible, query.version);
       response.prediction = prediction ? { kind: "predicted", ...prediction.predictedEnd, confidence: prediction.confidence } : null;
     }
     return response;
   } catch (error) {
-    if (!(error instanceof VersError)) throw error;
+    const invalidDate = error?.code === "invalid-date";
+    if (!invalidDate && !(error instanceof VersError)) throw error;
     return {
-      status: "invalid-version",
+      status: invalidDate ? "invalid-date" : "invalid-version",
       event: null,
       deadline: null,
       matchedRuleIds: [],
       ...(predictions === undefined ? {} : { prediction: null }),
+      ...(wantsReplacements ? { replacements: [] } : {}),
     };
   }
 }
