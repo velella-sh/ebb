@@ -118,6 +118,20 @@ Some registries have no list of what is deprecated (pub.dev, npm, and PyPI expos
 
 Set the repository variable `EBB_PACKAGIST_RANKED` to `true` to enable the weekly Packagist draft and monthly selection proposal. A manual selection refresh produces a read-only artifact. Packagist orders the selection by weekly downloads. The stored count for the last package is the lifetime count returned on that row. The [coverage file](https://github.com/velella-sh/ebb/blob/main/metrics/coverage/packagist-abandoned.json) counts package-wide deprecation and exact structured successors from the committed snapshot.
 
+Prepare ranked Packagist drafts and look up their archive captures before registry review. The archive command only updates the pending draft file. Its progress file lets the lookup resume without repeating successful requests. The [first review sample](https://github.com/velella-sh/ebb/blob/main/importer-drafts/php-2-review-sample.json) records seven pairs of captures.
+
+```sh
+npm run build --silent
+node dist/tools/importers/run.js php-2 --out /tmp/ebb-packagist-drafts.json
+node dist/tools/archive-sources.js --backfill --draft /tmp/ebb-packagist-drafts.json \
+  --max-sources 50 --max-requests 50 --progress /tmp/ebb-packagist-archives.json \
+  --out /tmp/ebb-packagist-archive-report.json
+```
+
+Completed sources drop out of the next batch. Use `--offset` to skip sources the report lists as unresolved. Use `--submit` for missing captures and inspect the replayed package page and Composer metadata before recording an archive check as passing. Keep proposals in download rank order. Record the human reviewer and validated trail when promoting them. If a reviewed entry already exists, preserve its rule ID and stronger dated evidence.
+
+Run `node dist/tools/coverage/packagist-abandoned.js metrics/coverage/packagist-abandoned.json` after promotion to measure coverage from the registry. Test the candidate tarball and then the published release against Swiftmailer, Doctrine Annotations, Symfony Debug, and three newly promoted packages.
+
 The weekly Action retirement drafts and monthly selection refresh require the repository variable `EBB_ACTION_RETIREMENTS` to equal `true`. Enable them after the archive, confidence, and review requirements are in place and the initial rules are approved. The [Action selection workflow](https://github.com/velella-sh/ebb/actions/workflows/actions-top.yml) refreshes the 100-star threshold across GitHub's `github-actions`, `github-action`, and `actions` topics and opens a selection-only draft pull request. The runtime registry and inventory continue to supply reviewed Actions below the threshold. A repository archive maps to `end-of-life` for all versions without a deadline. Finish the archive capture and the review trail before accepting a draft. The [archive and runner coverage report](https://github.com/velella-sh/ebb/blob/main/metrics/coverage/actions-archived.json) counts only committed registry rules. A matching runner label or a source conflict is recorded even after GitHub removes the label from its live README. To regenerate it, run `node dist/tools/coverage/actions-archived.js` after building.
 
 - `github-actions-runtime` relies on a small table of retired Node.js runtimes in `tools/importers/github-actions.ts`. Each row is a dated fact with the GitHub post that states it. Add a row, with its source, when GitHub retires another runtime.
