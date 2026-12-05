@@ -91,17 +91,20 @@ test("coverage counts only package-wide deprecation and the exact declared succe
   });
 });
 
-test("weekly imports still include php-2, and the monthly manual refresh is read-only", async () => {
+test("weekly Packagist drafts and scheduled refresh writes require explicit opt-in", async () => {
   const [weekly, monthly] = await Promise.all([
     readFile(".github/workflows/importers.yml", "utf8"),
     readFile(".github/workflows/packagist-selection.yml", "utf8"),
   ]);
   assert.match(weekly, /\{ importer: php-2, ecosystem: php \}/);
-  assert.match(monthly, /workflow_dispatch:/);
+  const generate = weekly.split("id: generate")[1]?.split("env:")[0];
+  const propose = weekly.split("name: Open or update the pull request")[1]?.split("env:")[0];
+  for (const guard of [generate, propose]) {
+    assert.match(guard ?? "", /matrix\.importer != 'php-2' \|\| vars\.EBB_PACKAGIST_RANKED == 'true'/);
+  }
+  assert.match(monthly, /if: github\.event_name == 'workflow_dispatch' \|\| vars\.EBB_PACKAGIST_RANKED == 'true'/);
+  const monthlyPublish = monthly.split("\n  propose:")[1]?.split("needs: refresh")[0];
+  assert.match(monthlyPublish ?? "", /github\.event_name == 'schedule'\s+&& vars\.EBB_PACKAGIST_RANKED == 'true'/);
   assert.match(monthly, /contents: read/);
-  assert.match(
-    monthly,
-    /if: github\.event_name == 'schedule' && github\.ref_name == github\.event\.repository\.default_branch/,
-  );
   assert.match(monthly, /gh pr create --head "\$branch" --base "\$DEFAULT_BRANCH"/);
 });

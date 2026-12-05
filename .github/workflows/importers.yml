@@ -98,7 +98,9 @@ jobs:
           restore-keys: pypi-status-v1-${{ matrix.importer }}-
       - name: Draft rules from the source
         id: generate
-        if: env.EBB_ACTION_RETIREMENTS_DISABLED != 'true'
+        if: >-
+          env.EBB_ACTION_RETIREMENTS_DISABLED != 'true'
+          && (matrix.importer != 'php-2' || vars.EBB_PACKAGIST_RANKED == 'true')
         env:
           IMPORTER: ${{ matrix.importer }}
           GH_TOKEN: ${{ matrix.importer == 'actions-archived' && github.token || '' }}
@@ -214,7 +216,8 @@ jobs:
       - name: Open or update the pull request
         if: >-
           steps.fetch.outcome == 'success'
-          && ((!startsWith(matrix.importer, 'pypi-') && !contains(fromJSON('["actions-archived","runner-images"]'), matrix.importer))
+          && (matrix.importer != 'php-2' || vars.EBB_PACKAGIST_RANKED == 'true')
+          && ((!startsWith(matrix.importer, 'pypi-') && !contains(fromJSON('["actions-archived","runner-images","php-2"]'), matrix.importer))
           || github.ref == format('refs/heads/{0}', github.event.repository.default_branch))
         env:
           GH_TOKEN: ${{ github.token }}
@@ -225,6 +228,10 @@ jobs:
           branch="importers/${IMPORTER}"
           pr_args=()
           if [[ "$IMPORTER" == pypi-* && "$PYPI_RANKED" == true ]]; then
+            branch="$branch-ranked"
+            pr_args+=(--draft)
+          fi
+          if [[ "$IMPORTER" == php-2 ]]; then
             branch="$branch-ranked"
             pr_args+=(--draft)
           fi
@@ -319,6 +326,7 @@ jobs:
       - name: Open good first issues for unreviewed candidates
         if: >-
           steps.fetch.outcome == 'success'
+          && matrix.importer != 'php-2'
           && (matrix.importer != 'pypi-status' || vars.EBB_PYPI_RANKED != 'true')
         env:
           GH_TOKEN: ${{ github.token }}
