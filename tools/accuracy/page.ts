@@ -18,7 +18,11 @@ export interface Judgment {
 
 const start = "<!-- accuracy-results:start -->";
 const end = "<!-- accuracy-results:end -->";
-const link = (url: string | null) => (url ? `[vendor](<${url}>)` : "Unavailable");
+function link(url: string | null, label = "vendor"): string {
+  if (!url) return "Unavailable";
+  const href = new URL(url).href.replaceAll("(", "%28").replaceAll(")", "%29");
+  return `[${label}](${href})`;
+}
 const rate = (count: number, total: number) => (total ? `${((count / total) * 100).toFixed(1)}%` : "Unavailable");
 
 export function renderPage(page: string, report: Report, raw: string, triage: Judgment[]): string {
@@ -73,8 +77,8 @@ export function renderPage(page: string, report: Report, raw: string, triage: Ju
         const urls = [row.ebb[0]!.sources[0]?.url ?? row.ebbPolicy, row.upstreamPolicy].filter(
           (url, i, all) => all.indexOf(url) === i,
         );
-        const evidence = urls.map(link).join(" · ");
-        return `- **${row.product} ${row.cycle}, ${row.field}** — Ebb ${ebb}, endoflife.date ${row.upstream}. ${judgment ? `${judgment.verdict}. ${judgment.explanation} [Decision source](<${judgment.vendor}>)${judgment.archive ? ` · [Archive](<${judgment.archive}>)` : ""}.` : "Awaiting vendor review."} ${evidence}`;
+        const evidence = urls.map((url) => link(url)).join(" · ");
+        return `- **${row.product} ${row.cycle}, ${row.field}** — Ebb ${ebb}, endoflife.date ${row.upstream}. ${judgment ? `${judgment.verdict}. ${judgment.explanation} ${link(judgment.vendor, "Decision source")}${judgment.archive ? ` · ${link(judgment.archive, "Archive")}` : ""}.` : "Awaiting vendor review."} ${evidence}`;
       }),
   ];
   if (!page.includes(start) || !page.includes(end)) throw new Error("Missing accuracy result markers");
