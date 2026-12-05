@@ -23,7 +23,7 @@ export function packageDeclarations(root: string): Record<string, string> {
   return Object.fromEntries(
     entryPoints.map((entry) => [
       entry,
-      resolve(root, exports[entry]?.types ?? exports["./*"]!.types.replace("*", entry.slice(2))),
+      resolve(root, exports[entry]?.types ?? exports["./*"]!.types.replaceAll("*", () => entry.slice(2))),
     ]),
   );
 }
