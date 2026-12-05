@@ -6,7 +6,7 @@ import { test } from "node:test";
 import { packRelease } from "../../tools/pack-minify.js";
 import { packageTarball } from "../package-tarball.js";
 
-test("packing preserves JSON values, the signed prediction bytes, and the CLI shebang", () => {
+test("packing preserves JSON values, signed prediction bytes, and executable entry points", () => {
   const directory = mkdtempSync(`${tmpdir()}/ebb-staging-test-`);
   try {
     const cliBeforePack = readFileSync("dist/src/cli.js", "utf8");
@@ -15,6 +15,11 @@ test("packing preserves JSON values, the signed prediction bytes, and the CLI sh
     assert.ok(Buffer.byteLength(shippedCli) < Buffer.byteLength(cliBeforePack));
     assert.match(shippedCli, /^#!\/usr\/bin\/env node\n/u);
     assert.equal(readFileSync("dist/src/cli.js", "utf8"), cliBeforePack);
+    const mcpModule = "dist/src/mcp/tools/replacement.js";
+    const mcpBeforePack = readFileSync(mcpModule, "utf8");
+    const shippedMcpModule = execFileSync("tar", ["-xOzf", tarball, `package/${mcpModule}`], { encoding: "utf8" });
+    assert.ok(Buffer.byteLength(shippedMcpModule) < Buffer.byteLength(mcpBeforePack));
+    assert.equal(readFileSync(mcpModule, "utf8"), mcpBeforePack);
     const files = execFileSync("tar", ["-tzf", tarball], { encoding: "utf8" }).trim().split("\n");
     const registries = files.filter((path) => /^package\/registry\/(?:tables\/)?[^/]+\.json$/u.test(path));
     assert.ok(registries.length >= 30);
