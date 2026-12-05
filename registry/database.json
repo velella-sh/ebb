@@ -5796,12 +5796,6 @@
             "tool": "curl@8.7.1"
           },
           {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-05",
-            "tool": "node@22.23.1"
-          },
-          {
             "check": "source-reachable",
             "result": "pass",
             "at": "2026-12-06",
@@ -5812,10 +5806,29 @@
             "result": "pass",
             "at": "2026-12-06",
             "tool": "claude-code-webfetch@2026.12.06"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "ebb-lint-rules@0.2.1"
           }
         ]
       },
-      "confidenceNote": "One official document supports the claim; no second independent official source is recorded."
+      "confidenceNote": "One official document supports the claim; no second independent official source is recorded.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-aurora/postgresql",
+          "name": "Aurora PostgreSQL 16",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=16.0.0|<17.0.0",
+          "note": "Check the vendor's supported upgrade path and back up data before a major upgrade."
+        }
+      ],
+      "singleSource": {
+        "reason": "second-source-unavailable",
+        "note": "Only the vendor's own support page documents this; no second independent official document was found."
+      }
     },
     {
       "id": "database.aurora-15-extended",
@@ -5853,12 +5866,6 @@
             "tool": "curl@8.7.1"
           },
           {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-05",
-            "tool": "node@22.23.1"
-          },
-          {
             "check": "source-reachable",
             "result": "pass",
             "at": "2026-12-06",
@@ -5869,10 +5876,29 @@
             "result": "pass",
             "at": "2026-12-06",
             "tool": "claude-code-webfetch@2026.12.06"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "ebb-lint-rules@0.2.1"
           }
         ]
       },
-      "confidenceNote": "One official document supports the claim; no second independent official source is recorded."
+      "confidenceNote": "One official document supports the claim; no second independent official source is recorded.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-aurora/postgresql",
+          "name": "Aurora PostgreSQL 16",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=16.0.0|<17.0.0",
+          "note": "Check the vendor's supported upgrade path and back up data before a major upgrade."
+        }
+      ],
+      "singleSource": {
+        "reason": "second-source-unavailable",
+        "note": "Only the vendor's own support page documents this; no second independent official document was found."
+      }
     },
     {
       "id": "database.azure-postgresql-14-standard",
@@ -5910,12 +5936,6 @@
             "tool": "curl@8.7.1"
           },
           {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-05",
-            "tool": "node@22.23.1"
-          },
-          {
             "check": "source-reachable",
             "result": "pass",
             "at": "2026-12-06",
@@ -5926,10 +5946,29 @@
             "result": "pass",
             "at": "2026-12-06",
             "tool": "claude-code-webfetch@2026.12.06"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "ebb-lint-rules@0.2.1"
           }
         ]
       },
-      "confidenceNote": "One official document supports the claim; no second independent official source is recorded."
+      "confidenceNote": "One official document supports the claim; no second independent official source is recorded.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/azure-database-postgresql",
+          "name": "Azure PostgreSQL 15",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=15.0.0|<16.0.0",
+          "note": "Check the vendor's supported upgrade path and back up data before a major upgrade."
+        }
+      ],
+      "singleSource": {
+        "reason": "second-source-unavailable",
+        "note": "Only the vendor's own support page documents this; no second independent official document was found."
+      }
     },
     {
       "id": "database.azure-postgresql-14-extended",
@@ -5967,12 +6006,6 @@
             "tool": "curl@8.7.1"
           },
           {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-05",
-            "tool": "node@22.23.1"
-          },
-          {
             "check": "source-reachable",
             "result": "pass",
             "at": "2026-12-06",
@@ -5983,10 +6016,29 @@
             "result": "pass",
             "at": "2026-12-06",
             "tool": "claude-code-webfetch@2026.12.06"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "ebb-lint-rules@0.2.1"
           }
         ]
       },
-      "confidenceNote": "One official document supports the claim; no second independent official source is recorded."
+      "confidenceNote": "One official document supports the claim; no second independent official source is recorded.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/azure-database-postgresql",
+          "name": "Azure PostgreSQL 15",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=15.0.0|<16.0.0",
+          "note": "Check the vendor's supported upgrade path and back up data before a major upgrade."
+        }
+      ],
+      "singleSource": {
+        "reason": "second-source-unavailable",
+        "note": "Only the vendor's own support page documents this; no second independent official document was found."
+      }
     },
     {
       "id": "database.cloud-sql-postgresql-14-extended-start",
@@ -6024,12 +6076,6 @@
             "tool": "curl@8.7.1"
           },
           {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-05",
-            "tool": "node@22.23.1"
-          },
-          {
             "check": "source-reachable",
             "result": "pass",
             "at": "2026-12-06",
@@ -6040,10 +6086,29 @@
             "result": "pass",
             "at": "2026-12-06",
             "tool": "claude-code-webfetch@2026.12.06"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "ebb-lint-rules@0.2.1"
           }
         ]
       },
-      "confidenceNote": "One official document supports the claim; no second independent official source is recorded."
+      "confidenceNote": "One official document supports the claim; no second independent official source is recorded.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/google-cloud-sql-postgresql",
+          "name": "Cloud SQL PostgreSQL 15",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=15.0.0|<16.0.0",
+          "note": "Check the vendor's supported upgrade path and back up data before a major upgrade."
+        }
+      ],
+      "singleSource": {
+        "reason": "second-source-unavailable",
+        "note": "Only the vendor's own support page documents this; no second independent official document was found."
+      }
     },
     {
       "id": "database.cloud-sql-postgresql-14-deprecation",
@@ -6081,12 +6146,6 @@
             "tool": "curl@8.7.1"
           },
           {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-05",
-            "tool": "node@22.23.1"
-          },
-          {
             "check": "source-reachable",
             "result": "pass",
             "at": "2026-12-06",
@@ -6097,10 +6156,29 @@
             "result": "pass",
             "at": "2026-12-06",
             "tool": "claude-code-webfetch@2026.12.06"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "ebb-lint-rules@0.2.1"
           }
         ]
       },
-      "confidenceNote": "One official document supports the claim; no second independent official source is recorded."
+      "confidenceNote": "One official document supports the claim; no second independent official source is recorded.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/google-cloud-sql-postgresql",
+          "name": "Cloud SQL PostgreSQL 15",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=15.0.0|<16.0.0",
+          "note": "Check the vendor's supported upgrade path and back up data before a major upgrade."
+        }
+      ],
+      "singleSource": {
+        "reason": "second-source-unavailable",
+        "note": "Only the vendor's own support page documents this; no second independent official document was found."
+      }
     },
     {
       "id": "database.mariadb-community-10.6",
@@ -6138,12 +6216,6 @@
             "tool": "curl@8.7.1"
           },
           {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-05",
-            "tool": "node@22.23.1"
-          },
-          {
             "check": "source-reachable",
             "result": "pass",
             "at": "2026-12-06",
@@ -6154,10 +6226,29 @@
             "result": "pass",
             "at": "2026-12-06",
             "tool": "claude-code-webfetch@2026.12.06"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "ebb-lint-rules@0.2.1"
           }
         ]
       },
-      "confidenceNote": "One official document supports the claim; no second independent official source is recorded."
+      "confidenceNote": "One official document supports the claim; no second independent official source is recorded.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/mariadb",
+          "name": "MariaDB 10.11",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=10.11.0|<10.12.0-0",
+          "note": "Check the vendor's supported upgrade path and back up data before a major upgrade."
+        }
+      ],
+      "singleSource": {
+        "reason": "second-source-unavailable",
+        "note": "Only the vendor's own support page documents this; no second independent official document was found."
+      }
     },
     {
       "id": "database.mariadb-community-10.11",
@@ -6195,12 +6286,6 @@
             "tool": "curl@8.7.1"
           },
           {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-05",
-            "tool": "node@22.23.1"
-          },
-          {
             "check": "source-reachable",
             "result": "pass",
             "at": "2026-12-06",
@@ -6211,10 +6296,29 @@
             "result": "pass",
             "at": "2026-12-06",
             "tool": "claude-code-webfetch@2026.12.06"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "ebb-lint-rules@0.2.1"
           }
         ]
       },
-      "confidenceNote": "One official document supports the claim; no second independent official source is recorded."
+      "confidenceNote": "One official document supports the claim; no second independent official source is recorded.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/mariadb",
+          "name": "MariaDB 11.4",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=11.4.0|<11.5.0-0",
+          "note": "Check the vendor's supported upgrade path and back up data before a major upgrade."
+        }
+      ],
+      "singleSource": {
+        "reason": "second-source-unavailable",
+        "note": "Only the vendor's own support page documents this; no second independent official document was found."
+      }
     },
     {
       "id": "database.mariadb-community-11.4",
@@ -6252,12 +6356,6 @@
             "tool": "curl@8.7.1"
           },
           {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-05",
-            "tool": "node@22.23.1"
-          },
-          {
             "check": "source-reachable",
             "result": "pass",
             "at": "2026-12-06",
@@ -6268,10 +6366,29 @@
             "result": "pass",
             "at": "2026-12-06",
             "tool": "claude-code-webfetch@2026.12.06"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "ebb-lint-rules@0.2.1"
           }
         ]
       },
-      "confidenceNote": "One official document supports the claim; no second independent official source is recorded."
+      "confidenceNote": "One official document supports the claim; no second independent official source is recorded.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/mariadb",
+          "name": "MariaDB 11.8",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=11.8.0|<11.9.0-0",
+          "note": "Check the vendor's supported upgrade path and back up data before a major upgrade."
+        }
+      ],
+      "singleSource": {
+        "reason": "second-source-unavailable",
+        "note": "Only the vendor's own support page documents this; no second independent official document was found."
+      }
     },
     {
       "id": "database.mariadb-community-11.8",
@@ -6309,12 +6426,6 @@
             "tool": "curl@8.7.1"
           },
           {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-05",
-            "tool": "node@22.23.1"
-          },
-          {
             "check": "source-reachable",
             "result": "pass",
             "at": "2026-12-06",
@@ -6325,10 +6436,29 @@
             "result": "pass",
             "at": "2026-12-06",
             "tool": "claude-code-webfetch@2026.12.06"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "ebb-lint-rules@0.2.1"
           }
         ]
       },
-      "confidenceNote": "One official document supports the claim; no second independent official source is recorded."
+      "confidenceNote": "One official document supports the claim; no second independent official source is recorded.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/mariadb",
+          "name": "MariaDB 12 and later",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=12.0.0",
+          "note": "Check the vendor's supported upgrade path and back up data before a major upgrade."
+        }
+      ],
+      "singleSource": {
+        "reason": "second-source-unavailable",
+        "note": "Only the vendor's own support page documents this; no second independent official document was found."
+      }
     }
   ]
 }
