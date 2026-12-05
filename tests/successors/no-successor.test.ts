@@ -27,7 +27,7 @@ test("library, CLI, and MCP preserve candidates and share the explicit absence d
     provenance: { observedAt: "2025-01-01", reviewedAt: "2025-01-01", reviewer: "fixture", method: "manual" },
     noSuccessor: marker,
   };
-  const existing = replacementFor("pkg:npm/node-sass", "9.0.0");
+  const existing: ReturnType<typeof replacementFor> = replacementFor("pkg:npm/node-sass", "9.0.0");
   assert.equal(existing, "pkg:npm/sass");
   assert.deepEqual(replacementFor("pkg:npm/node-sass", "9.0.0", { details: true }), {
     replacement: existing,

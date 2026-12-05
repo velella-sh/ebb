@@ -92,6 +92,8 @@ export interface ReplacementDetails {
   noSuccessor?: NoSuccessor;
 }
 
+/** Returns guidance, structured candidates, and the vendor's documented absence when requested. */
+export function replacementFor(purl: string, version: string, options: { details: true }): ReplacementDetails;
 /**
  * Returns the replacement named by the highest-precedence matching lifecycle rule for
  * `purl` at `version`, or `null` when no matching rule provides a replacement.
@@ -101,8 +103,6 @@ export interface ReplacementDetails {
  * Delegates rule resolution, ordering, and version matching to {@link check}.
  */
 export function replacementFor(purl: string, version: string): string | null;
-/** Returns guidance, structured candidates, and the vendor's documented absence when requested. */
-export function replacementFor(purl: string, version: string, options: { details: true }): ReplacementDetails;
 export function replacementFor(
   purl: string,
   version: string,
