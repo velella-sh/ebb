@@ -9,17 +9,17 @@ The December 5, 2026 registry baseline contains 922 rules. The audit classifies 
 
 | Deadline evidence | Baseline | After source review |
 | --- | ---: | ---: |
-| Vendor date | 603 | 789 |
+| Vendor date | 603 | 786 |
 | Vendor explicitly states no date is set | 0 | 0 |
 | Vendor notice gives no date | 0 | 97 |
 | [Version-anchored review](/rules/#version-anchored) | 143 | 0 |
-| [End date to research](/rules/#end-date-to-research) | 101 | 36 |
+| [End date to research](/rules/#end-date-to-research) | 101 | 39 |
 | [Likely no vendor date](/rules/#likely-no-vendor-date) | 75 | 0 |
 
-The reviewed corpus records 186 more vendor dates than the baseline, including Node.js and Python standard
+The reviewed corpus records 183 more vendor dates than the baseline, including Node.js and Python standard
 library changes, package releases, and Java feature-release cutoffs. The audit separately counts
-97 undated notices. There are 36 entries awaiting evidence, including 15 deprecations, one removal,
-15 end-of-life events, and 5 end-of-support events.
+97 undated notices. There are 39 entries awaiting evidence, including 16 deprecations, one removal,
+16 end-of-life events, and 6 end-of-support events.
 
 The three review classes prioritize source checks. An absence marker records the result of a source check and
 stays outside the dated total. Per-line dates on grouped rules have their own evidence and do not supply a

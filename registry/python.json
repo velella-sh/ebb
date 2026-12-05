@@ -586,14 +586,18 @@
           "archivedAt": "2026-10-16"
         },
         {
-          "title": "Setuptools history: merge with Distribute in 0.7",
+          "title": "Setuptools merge history",
           "url": "https://setuptools.pypa.io/en/latest/history.html",
-          "accessedAt": "2026-12-05"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261105164024/https://setuptools.pypa.io/en/latest/history.html",
+          "archivedAt": "2026-11-05"
         },
         {
-          "title": "PyPI Distribute 0.7.3 legacy wrapper release",
+          "title": "PyPI Distribute 0.7.3",
           "url": "https://pypi.org/pypi/distribute/0.7.3/json",
-          "accessedAt": "2026-12-05"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20241017113030/https://pypi.org/pypi/distribute/0.7.3/json",
+          "archivedAt": "2024-10-17"
         }
       ],
       "provenance": {
@@ -691,12 +695,16 @@
         {
           "title": "PyCQA: the final pep8 release and rename warning",
           "url": "https://github.com/PyCQA/pycodestyle/releases/tag/1.7.1",
-          "accessedAt": "2026-12-05"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20251220215317/https://github.com/PyCQA/pycodestyle/releases/tag/1.7.1",
+          "archivedAt": "2025-12-20"
         },
         {
           "title": "PyPI release metadata: pep8 1.7.1",
           "url": "https://pypi.org/pypi/pep8/1.7.1/json",
-          "accessedAt": "2026-12-05"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20241017183000/https://pypi.org/pypi/pep8/1.7.1/json",
+          "archivedAt": "2024-10-17"
         }
       ],
       "provenance": {
@@ -1098,9 +1106,11 @@
           "accessedAt": "2026-11-28"
         },
         {
-          "title": "Celery 4.0.0 documentation: deprecated projects",
+          "title": "Celery 4.0.0 deprecated projects",
           "url": "https://docs.celeryq.dev/en/v4.0.0/contributing.html#deprecated",
-          "accessedAt": "2026-12-05"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/celery/celery/751c509fe4ccf538fddd12bef541e10e219ebd28/docs/contributing.rst",
+          "archivedAt": "2016-11-04"
         }
       ],
       "provenance": {
@@ -2042,16 +2052,11 @@
           "archivedAt": "2026-10-16"
         },
         {
-          "title": "asyncio-gateway 1.0.0 publisher release: old distribution retired",
+          "title": "asyncio-gateway 1.0.0 rename",
           "url": "https://github.com/ajyadav013/asyncio-gateway/releases/tag/v1.0.0",
           "accessedAt": "2026-12-05",
           "archiveUrl": "https://raw.githubusercontent.com/ajyadav013/asyncio-gateway/11d6e26c4c3893f84983d5c8375dd713b8233113/CHANGELOG.md",
           "archivedAt": "2026-08-19"
-        },
-        {
-          "title": "PyPI asyncio-gateway 1.0.0 release metadata",
-          "url": "https://pypi.org/pypi/asyncio-gateway/1.0.0/json",
-          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
@@ -2227,20 +2232,14 @@
           "accessedAt": "2026-10-16",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://pypi.org/project/apisec-surface/",
           "archivedAt": "2026-10-16"
-        },
-        {
-          "title": "PyPI release metadata: apisec-surface 0.1.13 rename",
-          "url": "https://pypi.org/pypi/apisec-surface/0.1.13/json",
-          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-10-16",
+        "reviewer": "arminazimi",
         "reviewers": [
-          "arminazimi",
-          "codex-agent"
+          "arminazimi"
         ],
         "method": "manual",
         "checks": [
@@ -2249,12 +2248,6 @@
             "result": "pass",
             "at": "2026-12-05",
             "tool": "review-trail@cee2d49"
-          },
-          {
-            "check": "date-on-source",
-            "result": "pass",
-            "at": "2026-12-05",
-            "tool": "manual-source-review@1"
           }
         ]
       },
@@ -2289,8 +2282,7 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "The publisher identifies 0.1.13 as the rename release, dated by its PyPI files. Human review pending.",
-      "deadline": "2026-10-07"
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "python.package.ghops.eol",
@@ -2905,20 +2897,14 @@
           "accessedAt": "2026-10-16",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://pypi.org/project/headroom-cli/",
           "archivedAt": "2026-10-16"
-        },
-        {
-          "title": "PyPI release metadata: headroom-cli 0.1.4 final notice",
-          "url": "https://pypi.org/pypi/headroom-cli/0.1.4/json",
-          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-10-16",
+        "reviewer": "arminazimi",
         "reviewers": [
-          "arminazimi",
-          "codex-agent"
+          "arminazimi"
         ],
         "method": "manual",
         "checks": [
@@ -2927,12 +2913,6 @@
             "result": "pass",
             "at": "2026-12-05",
             "tool": "review-trail@cee2d49"
-          },
-          {
-            "check": "date-on-source",
-            "result": "pass",
-            "at": "2026-12-05",
-            "tool": "manual-source-review@1"
           }
         ]
       },
@@ -2967,8 +2947,7 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "The publisher identifies 0.1.4 as the final, notice-only release; PyPI dates that release. Human review pending.",
-      "deadline": "2026-08-07"
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "python.package.agentops-toolkit.eol",
@@ -2989,16 +2968,11 @@
           "archivedAt": "2026-10-16"
         },
         {
-          "title": "Azure AgentOps v0.3.0 release: distribution rename and tombstones",
+          "title": "Azure AgentOps v0.3.0 rename",
           "url": "https://github.com/Azure/agentops/releases/tag/v0.3.0",
           "accessedAt": "2026-12-05",
           "archiveUrl": "https://raw.githubusercontent.com/Azure/agentops/d851677b1948e11f1a52dd3b6f21de38a066a049/CHANGELOG.md",
           "archivedAt": "2026-05-29"
-        },
-        {
-          "title": "PyPI release metadata: agentops-toolkit 0.3.1 tombstone",
-          "url": "https://pypi.org/pypi/agentops-toolkit/0.3.1/json",
-          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
