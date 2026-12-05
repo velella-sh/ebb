@@ -338,6 +338,16 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -B "$branch"
           git add "importer-drafts/${artifact}.json"
+          if [[ "$IMPORTER" == pypi-* ]] && git diff --cached --quiet; then
+            # The draft can match main while the registry still differs.
+            review="importer-drafts/${artifact}-review.md"
+            {
+              printf '[Workflow run](%s/%s/actions/runs/%s/attempts/%s)\n\n' \
+                "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+              cat body.md
+            } > "$review"
+            git add "$review"
+          fi
           if git diff --cached --quiet; then
             echo "The drafts match what is already proposed."
             exit 0
