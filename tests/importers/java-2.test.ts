@@ -54,7 +54,10 @@ test("reviewed rules match their drafts", async () => {
   const registry = JSON.parse(await readFile(resolve("registry/java.json"), "utf8")) as RegistryV2;
   const drafts = await execute(mavenRelocationImporter, { replay: recording });
   const diff = diffDrafts(drafts, registry, await loadAcknowledged());
-  assert.deepEqual(diff.acknowledged, ["java.maven.mysql.mysql-connector-java.relocated"]);
+  assert.deepEqual(diff.acknowledged, [
+    "java.maven.mysql.mysql-connector-java.relocated",
+    "java.maven.org.hibernate.hibernate-entitymanager.relocated",
+  ]);
   assert.deepEqual(diff.changed, []);
   assert.deepEqual(diff.removed, []);
   assert.equal(diff.added.length, 0);

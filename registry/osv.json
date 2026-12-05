@@ -15,17 +15,18 @@
         {
           "title": "GHSA-p8p7-x288-28g6",
           "url": "https://osv.dev/vulnerability/GHSA-p8p7-x288-28g6",
-          "accessedAt": "2026-10-27",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261027000000/https://osv.dev/vulnerability/GHSA-p8p7-x288-28g6",
           "archivedAt": "2026-10-27"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-27",
-        "reviewedAt": "2026-10-27",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "osv",
@@ -51,7 +52,16 @@
         "ruleId": "npm.package.request.deprecated"
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://osv.dev/vulnerability/GHSA-p8p7-x288-28g6"
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://osv.dev/vulnerability/GHSA-p8p7-x288-28g6",
+        "checkedAt": "2026-12-06"
+      }
     },
     {
       "id": "osv.pypi.pycrypto",
@@ -66,7 +76,7 @@
         {
           "title": "GHSA-6528-wvf6-f6qg",
           "url": "https://osv.dev/vulnerability/GHSA-6528-wvf6-f6qg",
-          "accessedAt": "2026-10-27",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261027000000/https://osv.dev/vulnerability/GHSA-6528-wvf6-f6qg",
           "archivedAt": "2026-10-27"
         },
@@ -87,10 +97,11 @@
       ],
       "provenance": {
         "observedAt": "2026-10-27",
-        "reviewedAt": "2026-10-27",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "osv",
@@ -112,7 +123,16 @@
         "ruleId": "python.package.pycrypto.obsolete"
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://osv.dev/vulnerability/GHSA-6528-wvf6-f6qg"
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://osv.dev/vulnerability/GHSA-6528-wvf6-f6qg",
+        "checkedAt": "2026-12-06"
+      }
     }
   ]
 }

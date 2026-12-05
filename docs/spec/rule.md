@@ -79,18 +79,19 @@ This valid rule example uses the registry’s `npm.package.left-pad.deprecated` 
     {
       "title": "left-pad registry deprecation notice",
       "url": "https://registry.npmjs.org/left-pad",
-      "accessedAt": "2026-12-05",
+      "accessedAt": "2026-12-06",
       "archiveUrl": "https://web.archive.org/web/20261019193007/https://registry.npmjs.org/left-pad",
       "archivedAt": "2026-10-19"
     }
   ],
   "provenance": {
     "observedAt": "2026-10-13",
-    "reviewedAt": "2026-12-05",
-    "reviewer": "codex-agent",
+    "reviewedAt": "2026-12-06",
+    "reviewer": "claude-agent",
     "reviewers": [
       "arminazimi",
-      "codex-agent"
+      "codex-agent",
+      "claude-agent"
     ],
     "method": "manual",
     "checks": [

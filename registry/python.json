@@ -2229,17 +2229,23 @@
         {
           "title": "apisec-surface rename notice",
           "url": "https://pypi.org/project/apisec-surface/",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://pypi.org/project/apisec-surface/",
           "archivedAt": "2026-10-16"
+        },
+        {
+          "title": "apisec-surface release history (PyPI JSON API; 0.1.13 uploaded 2026-10-07)",
+          "url": "https://pypi.org/pypi/apisec-surface/json",
+          "accessedAt": "2026-12-06"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -2282,7 +2288,8 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
+      "deadline": "2026-10-07"
     },
     {
       "id": "python.package.ghops.eol",
@@ -2647,18 +2654,19 @@
         {
           "title": "llama-index-experimental lifecycle notice",
           "url": "https://pypi.org/project/llama-index-experimental/",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://pypi.org/project/llama-index-experimental/",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -2699,6 +2707,10 @@
         "reason": "vendor-gives-no-date",
         "source": "https://pypi.org/project/llama-index-experimental/",
         "checkedAt": "2026-12-05"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://pypi.org/project/llama-index-experimental/"
       }
     },
     {
@@ -2894,17 +2906,18 @@
         {
           "title": "headroom-cli rename and migration notice",
           "url": "https://pypi.org/project/headroom-cli/",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://pypi.org/project/headroom-cli/",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -2947,7 +2960,12 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/project/headroom-cli/",
+        "checkedAt": "2026-12-06"
+      }
     },
     {
       "id": "python.package.agentops-toolkit.eol",
@@ -3913,7 +3931,7 @@
         {
           "title": "argparse on PyPI",
           "url": "https://pypi.org/project/argparse/",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261020000000/https://pypi.org/project/argparse/",
           "archivedAt": "2026-10-20"
         },
@@ -3934,11 +3952,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-20",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -3983,7 +4002,15 @@
         "reason": "vendor-gives-no-date",
         "source": "https://pypi.org/simple/argparse/",
         "checkedAt": "2026-12-05"
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/python-stdlib/argparse",
+          "name": "argparse",
+          "kind": "successor",
+          "note": "The PyPI README states that argparse is maintained within the Python standard library as of Python 2.7 and 3.2."
+        }
+      ]
     },
     {
       "id": "python.package.enum.archived",
@@ -3998,7 +4025,7 @@
         {
           "title": "enum on PyPI",
           "url": "https://pypi.org/project/enum/",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261020000000/https://pypi.org/project/enum/",
           "archivedAt": "2026-10-20"
         },
@@ -4019,11 +4046,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-20",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -4068,7 +4096,21 @@
         "reason": "vendor-gives-no-date",
         "source": "https://pypi.org/simple/enum/",
         "checkedAt": "2026-12-05"
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/python-stdlib/enum",
+          "name": "enum",
+          "kind": "successor",
+          "note": "The PyPI README states that the standard-library enum module supersedes this package."
+        },
+        {
+          "purl": "pkg:pypi/enum34",
+          "name": "enum34",
+          "kind": "alternative",
+          "note": "Named in the PyPI README as the backport of the standard-library enum for older Python versions."
+        }
+      ]
     },
     {
       "id": "python.package.google-cloud.archived",
@@ -4083,7 +4125,7 @@
         {
           "title": "google-cloud on PyPI",
           "url": "https://pypi.org/project/google-cloud/",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261020000000/https://pypi.org/project/google-cloud/",
           "archivedAt": "2026-10-20"
         },
@@ -4104,11 +4146,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-20",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -4153,7 +4196,15 @@
         "reason": "vendor-gives-no-date",
         "source": "https://pypi.org/simple/google-cloud/",
         "checkedAt": "2026-12-05"
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:github/googlecloudplatform/google-cloud-python",
+          "name": "product-specific google-cloud-* packages",
+          "kind": "successor",
+          "note": "The PyPI README says to install the product-specific google-cloud-* packages your application needs."
+        }
+      ]
     },
     {
       "id": "python.package.pathlib.archived",
@@ -4168,7 +4219,7 @@
         {
           "title": "pathlib on PyPI",
           "url": "https://pypi.org/project/pathlib/",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261020000000/https://pypi.org/project/pathlib/",
           "archivedAt": "2026-10-20"
         },
@@ -4189,11 +4240,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-20",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -4238,7 +4290,21 @@
         "reason": "vendor-gives-no-date",
         "source": "https://pypi.org/simple/pathlib/",
         "checkedAt": "2026-12-05"
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/python-stdlib/pathlib",
+          "name": "pathlib",
+          "kind": "successor",
+          "note": "The PyPI README states that pathlib is part of the standard library since Python 3.4."
+        },
+        {
+          "purl": "pkg:pypi/pathlib2",
+          "name": "pathlib2",
+          "kind": "alternative",
+          "note": "Named in the PyPI README as the maintained project to use instead of this backport."
+        }
+      ]
     },
     {
       "id": "python.package.pil.archived",
@@ -4253,7 +4319,7 @@
         {
           "title": "PIL on PyPI",
           "url": "https://pypi.org/project/pil/",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261020000000/https://pypi.org/project/pil/",
           "archivedAt": "2026-10-20"
         },
@@ -4274,11 +4340,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-20",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -4323,6 +4390,10 @@
         "reason": "vendor-gives-no-date",
         "source": "https://pypi.org/simple/pil/",
         "checkedAt": "2026-12-05"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://pypi.org/project/pil/"
       }
     },
     {
@@ -4338,7 +4409,7 @@
         {
           "title": "typing on PyPI",
           "url": "https://pypi.org/project/typing/",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261020000000/https://pypi.org/project/typing/",
           "archivedAt": "2026-10-20"
         },
@@ -4359,11 +4430,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-20",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -4408,7 +4480,15 @@
         "reason": "vendor-gives-no-date",
         "source": "https://pypi.org/simple/typing/",
         "checkedAt": "2026-12-05"
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/python-stdlib/typing",
+          "name": "typing",
+          "kind": "successor",
+          "note": "The PyPI README states that the typing module lives in the standard library since Python 3.5."
+        }
+      ]
     },
     {
       "id": "python.package.django-1.3.eol",
@@ -7115,7 +7195,7 @@
         {
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3/whatsnew/3.12.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/whatsnew/3.12.rst",
           "archivedAt": "2023-10-02"
         },
@@ -7136,11 +7216,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -7182,7 +7263,15 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2023-10-02"
+      "deadline": "2023-10-02",
+      "replacements": [
+        {
+          "purl": "pkg:generic/python-stdlib/datetime",
+          "name": "datetime.datetime.now(tz=datetime.UTC)",
+          "kind": "successor",
+          "note": "Timezone-aware replacement named in What's New in Python 3.12."
+        }
+      ]
     },
     {
       "id": "python.symbol.datetime.utcfromtimestamp",
@@ -7198,7 +7287,7 @@
         {
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3/whatsnew/3.12.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/whatsnew/3.12.rst",
           "archivedAt": "2023-10-02"
         },
@@ -7219,11 +7308,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -7265,7 +7355,15 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2023-10-02"
+      "deadline": "2023-10-02",
+      "replacements": [
+        {
+          "purl": "pkg:generic/python-stdlib/datetime",
+          "name": "datetime.datetime.fromtimestamp(timestamp, tz=datetime.UTC)",
+          "kind": "successor",
+          "note": "Timezone-aware replacement named in What's New in Python 3.12."
+        }
+      ]
     },
     {
       "id": "python.symbol.asyncio.get-event-loop",
@@ -7281,7 +7379,7 @@
         {
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3.12/whatsnew/3.12.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261123203506/https://docs.python.org/3.12/whatsnew/3.12.html",
           "archivedAt": "2026-11-23"
         },
@@ -7291,15 +7389,23 @@
           "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261124193511/https://peps.python.org/pep-0693/",
           "archivedAt": "2026-11-24"
+        },
+        {
+          "title": "asyncio event loop documentation",
+          "url": "https://docs.python.org/3/library/asyncio-eventloop.html",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261203214203/https://docs.python.org/3/library/asyncio-eventloop.html",
+          "archivedAt": "2026-12-03"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -7341,7 +7447,21 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2023-10-02"
+      "deadline": "2023-10-02",
+      "replacements": [
+        {
+          "purl": "pkg:generic/python-stdlib/asyncio",
+          "name": "asyncio.get_running_loop()",
+          "kind": "alternative",
+          "note": "Preferred inside coroutines and callbacks per the asyncio event loop documentation."
+        },
+        {
+          "purl": "pkg:generic/python-stdlib/asyncio",
+          "name": "asyncio.run()",
+          "kind": "alternative",
+          "note": "Higher-level entry point named in the asyncio event loop documentation."
+        }
+      ]
     },
     {
       "id": "python.symbol.asyncio.child-watcher",
@@ -7357,14 +7477,14 @@
         {
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3/whatsnew/3.12.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/whatsnew/3.12.rst",
           "archivedAt": "2023-10-02"
         },
         {
           "title": "Python deprecations: pending removal in 3.14",
           "url": "https://docs.python.org/3/deprecations/pending-removal-in-3.14.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261022095515/https://docs.python.org/3/deprecations/pending-removal-in-3.14.html",
           "archivedAt": "2026-10-22"
         },
@@ -7378,11 +7498,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -7431,7 +7552,11 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2023-10-02"
+      "deadline": "2023-10-02",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://docs.python.org/3/whatsnew/3.12.html"
+      }
     },
     {
       "id": "python.symbol.pkgutil.find-loader",
@@ -7447,14 +7572,14 @@
         {
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3/whatsnew/3.12.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/whatsnew/3.12.rst",
           "archivedAt": "2023-10-02"
         },
         {
           "title": "Python deprecations: pending removal in 3.14",
           "url": "https://docs.python.org/3/deprecations/pending-removal-in-3.14.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261022095515/https://docs.python.org/3/deprecations/pending-removal-in-3.14.html",
           "archivedAt": "2026-10-22"
         },
@@ -7468,11 +7593,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -7521,7 +7647,14 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2023-10-02"
+      "deadline": "2023-10-02",
+      "replacements": [
+        {
+          "purl": "pkg:generic/python-stdlib/importlib.util",
+          "name": "importlib.util.find_spec()",
+          "kind": "successor"
+        }
+      ]
     },
     {
       "id": "python.symbol.pty.master-open",
@@ -7537,14 +7670,14 @@
         {
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3/whatsnew/3.12.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/whatsnew/3.12.rst",
           "archivedAt": "2023-10-02"
         },
         {
           "title": "Python deprecations: pending removal in 3.14",
           "url": "https://docs.python.org/3/deprecations/pending-removal-in-3.14.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261022095515/https://docs.python.org/3/deprecations/pending-removal-in-3.14.html",
           "archivedAt": "2026-10-22"
         },
@@ -7558,11 +7691,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -7611,7 +7745,14 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2023-10-02"
+      "deadline": "2023-10-02",
+      "replacements": [
+        {
+          "purl": "pkg:generic/python-stdlib/pty",
+          "name": "pty.openpty()",
+          "kind": "successor"
+        }
+      ]
     },
     {
       "id": "python.symbol.shutil.rmtree-onerror",
@@ -7627,7 +7768,7 @@
         {
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3.12/whatsnew/3.12.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261123203506/https://docs.python.org/3.12/whatsnew/3.12.html",
           "archivedAt": "2026-11-23"
         },
@@ -7641,11 +7782,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -7689,7 +7831,15 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2023-10-02"
+      "deadline": "2023-10-02",
+      "replacements": [
+        {
+          "purl": "pkg:generic/python-stdlib/shutil",
+          "name": "shutil.rmtree(onexc=...)",
+          "kind": "successor",
+          "note": "The onexc argument is an error handler that receives the exception instance instead of a (type, value, traceback) triplet."
+        }
+      ]
     },
     {
       "id": "python.symbol.locale.getdefaultlocale",
@@ -7705,7 +7855,7 @@
         {
           "title": "What's New in Python 3.11",
           "url": "https://docs.python.org/3/whatsnew/3.11.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/deaf509e8fc6e0363bd6f26d52ad42f976ec42f2/Doc/whatsnew/3.11.rst",
           "archivedAt": "2022-10-24"
         },
@@ -7719,11 +7869,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -7765,7 +7916,24 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2022-10-24"
+      "deadline": "2022-10-24",
+      "replacements": [
+        {
+          "purl": "pkg:generic/python-stdlib/locale",
+          "name": "locale.setlocale()",
+          "kind": "alternative"
+        },
+        {
+          "purl": "pkg:generic/python-stdlib/locale",
+          "name": "locale.getpreferredencoding(False)",
+          "kind": "alternative"
+        },
+        {
+          "purl": "pkg:generic/python-stdlib/locale",
+          "name": "locale.getlocale()",
+          "kind": "alternative"
+        }
+      ]
     },
     {
       "id": "python.symbol.ast.constant-nodes",
@@ -7781,7 +7949,7 @@
         {
           "title": "Python deprecations: pending removal in 3.14",
           "url": "https://docs.python.org/3/deprecations/pending-removal-in-3.14.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261022095515/https://docs.python.org/3/deprecations/pending-removal-in-3.14.html",
           "archivedAt": "2026-10-22"
         },
@@ -7809,11 +7977,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -7883,7 +8052,14 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2019-10-14"
+      "deadline": "2019-10-14",
+      "replacements": [
+        {
+          "purl": "pkg:generic/python-stdlib/ast",
+          "name": "ast.Constant",
+          "kind": "successor"
+        }
+      ]
     },
     {
       "id": "python.symbol.unittest.make-suite",
@@ -7899,14 +8075,14 @@
         {
           "title": "What's New in Python 3.13",
           "url": "https://docs.python.org/3/whatsnew/3.13.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/60403a5409ff2c3f3b07dd2ca91a7a3e096839c7/Doc/whatsnew/3.13.rst",
           "archivedAt": "2024-10-07"
         },
         {
           "title": "What's New in Python 3.11",
           "url": "https://docs.python.org/3/whatsnew/3.11.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261021000000/https://docs.python.org/3/whatsnew/3.11.html",
           "archivedAt": "2026-10-21"
         },
@@ -7920,11 +8096,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -7980,7 +8157,24 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2024-10-07"
+      "deadline": "2024-10-07",
+      "replacements": [
+        {
+          "purl": "pkg:generic/python-stdlib/unittest",
+          "name": "unittest.TestLoader.loadTestsFromTestCase()",
+          "kind": "successor"
+        },
+        {
+          "purl": "pkg:generic/python-stdlib/unittest",
+          "name": "unittest.TestLoader.loadTestsFromModule()",
+          "kind": "successor"
+        },
+        {
+          "purl": "pkg:generic/python-stdlib/unittest",
+          "name": "unittest.TestLoader.getTestCaseNames()",
+          "kind": "successor"
+        }
+      ]
     },
     {
       "id": "python.symbol.imp.find-module",
@@ -7996,7 +8190,7 @@
         {
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3/whatsnew/3.12.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/whatsnew/3.12.rst",
           "archivedAt": "2023-10-02"
         },
@@ -8017,11 +8211,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -8063,7 +8258,15 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2023-10-02"
+      "deadline": "2023-10-02",
+      "replacements": [
+        {
+          "purl": "pkg:generic/python-stdlib/importlib.util",
+          "name": "importlib.util.find_spec()",
+          "kind": "successor",
+          "note": "From the imp-to-importlib correspondence table in What's New in Python 3.12."
+        }
+      ]
     },
     {
       "id": "python.symbol.imp.load-module",
@@ -8079,7 +8282,7 @@
         {
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3/whatsnew/3.12.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/whatsnew/3.12.rst",
           "archivedAt": "2023-10-02"
         },
@@ -8100,11 +8303,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -8146,7 +8350,15 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2023-10-02"
+      "deadline": "2023-10-02",
+      "replacements": [
+        {
+          "purl": "pkg:generic/python-stdlib/importlib",
+          "name": "importlib.import_module()",
+          "kind": "successor",
+          "note": "From the imp-to-importlib correspondence table in What's New in Python 3.12."
+        }
+      ]
     },
     {
       "id": "python.symbol.imp.new-module",
@@ -8162,7 +8374,7 @@
         {
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3/whatsnew/3.12.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/whatsnew/3.12.rst",
           "archivedAt": "2023-10-02"
         },
@@ -8183,11 +8395,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -8229,7 +8442,15 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2023-10-02"
+      "deadline": "2023-10-02",
+      "replacements": [
+        {
+          "purl": "pkg:generic/python-stdlib/types",
+          "name": "types.ModuleType(name)",
+          "kind": "successor",
+          "note": "From the imp-to-importlib correspondence table in What's New in Python 3.12."
+        }
+      ]
     },
     {
       "id": "python.symbol.imp.reload",
@@ -8245,7 +8466,7 @@
         {
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3/whatsnew/3.12.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/whatsnew/3.12.rst",
           "archivedAt": "2023-10-02"
         },
@@ -8266,11 +8487,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -8312,7 +8534,15 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2023-10-02"
+      "deadline": "2023-10-02",
+      "replacements": [
+        {
+          "purl": "pkg:generic/python-stdlib/importlib",
+          "name": "importlib.reload()",
+          "kind": "successor",
+          "note": "From the imp-to-importlib correspondence table in What's New in Python 3.12."
+        }
+      ]
     },
     {
       "id": "python.symbol.imp.cache-from-source",
@@ -8328,7 +8558,7 @@
         {
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3/whatsnew/3.12.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/whatsnew/3.12.rst",
           "archivedAt": "2023-10-02"
         },
@@ -8349,11 +8579,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -8395,7 +8626,15 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2023-10-02"
+      "deadline": "2023-10-02",
+      "replacements": [
+        {
+          "purl": "pkg:generic/python-stdlib/importlib.util",
+          "name": "importlib.util.cache_from_source()",
+          "kind": "successor",
+          "note": "From the imp-to-importlib correspondence table in What's New in Python 3.12."
+        }
+      ]
     },
     {
       "id": "python.symbol.imp.get-magic",
@@ -8411,7 +8650,7 @@
         {
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3/whatsnew/3.12.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/whatsnew/3.12.rst",
           "archivedAt": "2023-10-02"
         },
@@ -8432,11 +8671,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -8478,7 +8718,15 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2023-10-02"
+      "deadline": "2023-10-02",
+      "replacements": [
+        {
+          "purl": "pkg:generic/python-stdlib/importlib.util",
+          "name": "importlib.util.MAGIC_NUMBER",
+          "kind": "successor",
+          "note": "From the imp-to-importlib correspondence table in What's New in Python 3.12."
+        }
+      ]
     },
     {
       "id": "python.symbol.imp.get-suffixes",
@@ -8494,7 +8742,7 @@
         {
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3/whatsnew/3.12.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/whatsnew/3.12.rst",
           "archivedAt": "2023-10-02"
         },
@@ -8515,11 +8763,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -8561,7 +8810,25 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2023-10-02"
+      "deadline": "2023-10-02",
+      "replacements": [
+        {
+          "purl": "pkg:generic/python-stdlib/importlib.machinery",
+          "name": "importlib.machinery.SOURCE_SUFFIXES",
+          "kind": "successor",
+          "note": "From the imp-to-importlib correspondence table in What's New in Python 3.12."
+        },
+        {
+          "purl": "pkg:generic/python-stdlib/importlib.machinery",
+          "name": "importlib.machinery.EXTENSION_SUFFIXES",
+          "kind": "successor"
+        },
+        {
+          "purl": "pkg:generic/python-stdlib/importlib.machinery",
+          "name": "importlib.machinery.BYTECODE_SUFFIXES",
+          "kind": "successor"
+        }
+      ]
     },
     {
       "id": "python.symbol.imp.get-tag",
@@ -8577,7 +8844,7 @@
         {
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3/whatsnew/3.12.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/whatsnew/3.12.rst",
           "archivedAt": "2023-10-02"
         },
@@ -8598,11 +8865,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -8644,7 +8912,15 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2023-10-02"
+      "deadline": "2023-10-02",
+      "replacements": [
+        {
+          "purl": "pkg:generic/python-stdlib/sys",
+          "name": "sys.implementation.cache_tag",
+          "kind": "successor",
+          "note": "From the imp-to-importlib correspondence table in What's New in Python 3.12."
+        }
+      ]
     },
     {
       "id": "python.symbol.imp.source-from-cache",
@@ -8660,7 +8936,7 @@
         {
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3/whatsnew/3.12.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/whatsnew/3.12.rst",
           "archivedAt": "2023-10-02"
         },
@@ -8681,11 +8957,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -8727,7 +9004,15 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2023-10-02"
+      "deadline": "2023-10-02",
+      "replacements": [
+        {
+          "purl": "pkg:generic/python-stdlib/importlib.util",
+          "name": "importlib.util.source_from_cache()",
+          "kind": "successor",
+          "note": "From the imp-to-importlib correspondence table in What's New in Python 3.12."
+        }
+      ]
     },
     {
       "id": "python.symbol.imp.load-source",
@@ -8743,7 +9028,7 @@
         {
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3/whatsnew/3.12.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/whatsnew/3.12.rst",
           "archivedAt": "2023-10-02"
         },
@@ -8764,11 +9049,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -8810,7 +9096,20 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2023-10-02"
+      "deadline": "2023-10-02",
+      "replacements": [
+        {
+          "purl": "pkg:generic/python-stdlib/importlib.machinery",
+          "name": "importlib.machinery.SourceFileLoader",
+          "kind": "successor",
+          "note": "What's New in Python 3.12 gives a replacement function built from SourceFileLoader and importlib.util.spec_from_file_location()."
+        },
+        {
+          "purl": "pkg:generic/python-stdlib/importlib.util",
+          "name": "importlib.util.spec_from_file_location()",
+          "kind": "successor"
+        }
+      ]
     },
     {
       "id": "python.symbol.importlib.util.set-package",
@@ -8825,7 +9124,7 @@
         {
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3.12/whatsnew/3.12.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261123203506/https://docs.python.org/3.12/whatsnew/3.12.html",
           "archivedAt": "2026-11-23"
         },
@@ -8839,11 +9138,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -8885,7 +9185,11 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2023-10-02"
+      "deadline": "2023-10-02",
+      "noSuccessor": {
+        "reason": "removed-without-replacement",
+        "source": "https://docs.python.org/3.12/whatsnew/3.12.html"
+      }
     },
     {
       "id": "python.symbol.importlib.util.set-loader",
@@ -8900,7 +9204,7 @@
         {
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3.12/whatsnew/3.12.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261123203506/https://docs.python.org/3.12/whatsnew/3.12.html",
           "archivedAt": "2026-11-23"
         },
@@ -8914,11 +9218,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -8960,7 +9265,11 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2023-10-02"
+      "deadline": "2023-10-02",
+      "noSuccessor": {
+        "reason": "removed-without-replacement",
+        "source": "https://docs.python.org/3.12/whatsnew/3.12.html"
+      }
     },
     {
       "id": "python.symbol.importlib.util.module-for-loader",
@@ -8975,7 +9284,7 @@
         {
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3.12/whatsnew/3.12.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261123203506/https://docs.python.org/3.12/whatsnew/3.12.html",
           "archivedAt": "2026-11-23"
         },
@@ -8989,11 +9298,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -9035,7 +9345,11 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2023-10-02"
+      "deadline": "2023-10-02",
+      "noSuccessor": {
+        "reason": "removed-without-replacement",
+        "source": "https://docs.python.org/3.12/whatsnew/3.12.html"
+      }
     },
     {
       "id": "python.symbol.locale.format",
@@ -9051,7 +9365,7 @@
         {
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3/whatsnew/3.12.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/whatsnew/3.12.rst",
           "archivedAt": "2023-10-02"
         },
@@ -9072,11 +9386,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -9118,7 +9433,14 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2023-10-02"
+      "deadline": "2023-10-02",
+      "replacements": [
+        {
+          "purl": "pkg:generic/python-stdlib/locale",
+          "name": "locale.format_string()",
+          "kind": "successor"
+        }
+      ]
     },
     {
       "id": "python.symbol.ssl.wrap-socket",
@@ -9134,7 +9456,7 @@
         {
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3.12/whatsnew/3.12.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261123203506/https://docs.python.org/3.12/whatsnew/3.12.html",
           "archivedAt": "2026-11-23"
         },
@@ -9148,11 +9470,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -9194,7 +9517,15 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2023-10-02"
+      "deadline": "2023-10-02",
+      "replacements": [
+        {
+          "purl": "pkg:generic/python-stdlib/ssl",
+          "name": "ssl.SSLContext.wrap_socket()",
+          "kind": "successor",
+          "note": "Create an ssl.SSLContext and call its wrap_socket method."
+        }
+      ]
     },
     {
       "id": "python.symbol.ssl.match-hostname",
@@ -9209,7 +9540,7 @@
         {
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3.12/whatsnew/3.12.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261123203506/https://docs.python.org/3.12/whatsnew/3.12.html",
           "archivedAt": "2026-11-23"
         },
@@ -9223,11 +9554,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -9269,7 +9601,11 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2023-10-02"
+      "deadline": "2023-10-02",
+      "noSuccessor": {
+        "reason": "removed-without-replacement",
+        "source": "https://docs.python.org/3.12/whatsnew/3.12.html"
+      }
     },
     {
       "id": "python.symbol.ssl.rand-pseudo-bytes",
@@ -9285,7 +9621,7 @@
         {
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3.12/whatsnew/3.12.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261123203506/https://docs.python.org/3.12/whatsnew/3.12.html",
           "archivedAt": "2026-11-23"
         },
@@ -9299,11 +9635,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -9345,7 +9682,19 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2023-10-02"
+      "deadline": "2023-10-02",
+      "replacements": [
+        {
+          "purl": "pkg:generic/python-stdlib/os",
+          "name": "os.urandom()",
+          "kind": "alternative"
+        },
+        {
+          "purl": "pkg:generic/python-stdlib/ssl",
+          "name": "ssl.RAND_bytes()",
+          "kind": "alternative"
+        }
+      ]
     },
     {
       "id": "python.symbol.sqlite3.enable-shared-cache",
@@ -9361,7 +9710,7 @@
         {
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3/whatsnew/3.12.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/whatsnew/3.12.rst",
           "archivedAt": "2023-10-02"
         },
@@ -9382,11 +9731,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -9428,7 +9778,14 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2023-10-02"
+      "deadline": "2023-10-02",
+      "replacements": [
+        {
+          "purl": "pkg:generic/python-stdlib/sqlite3",
+          "name": "sqlite3.connect() in URI mode with the cache=shared query parameter",
+          "kind": "successor"
+        }
+      ]
     },
     {
       "id": "python.symbol.sqlite3.optimizedunicode",
@@ -9444,7 +9801,7 @@
         {
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3/whatsnew/3.12.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/whatsnew/3.12.rst",
           "archivedAt": "2023-10-02"
         },
@@ -9465,11 +9822,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -9511,7 +9869,15 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2023-10-02"
+      "deadline": "2023-10-02",
+      "replacements": [
+        {
+          "purl": "pkg:generic/python-stdlib/builtins",
+          "name": "str",
+          "kind": "successor",
+          "note": "str is the default text factory."
+        }
+      ]
     },
     {
       "id": "python.symbol.io.openwrapper",
@@ -9527,7 +9893,7 @@
         {
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3.12/whatsnew/3.12.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261123203506/https://docs.python.org/3.12/whatsnew/3.12.html",
           "archivedAt": "2026-11-23"
         },
@@ -9541,11 +9907,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -9587,7 +9954,14 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2023-10-02"
+      "deadline": "2023-10-02",
+      "replacements": [
+        {
+          "purl": "pkg:generic/python-stdlib/builtins",
+          "name": "open()",
+          "kind": "successor"
+        }
+      ]
     },
     {
       "id": "python.symbol.configparser.safeconfigparser",
@@ -9603,7 +9977,7 @@
         {
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3.12/whatsnew/3.12.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261123203506/https://docs.python.org/3.12/whatsnew/3.12.html",
           "archivedAt": "2026-11-23"
         },
@@ -9617,11 +9991,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -9663,7 +10038,14 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2023-10-02"
+      "deadline": "2023-10-02",
+      "replacements": [
+        {
+          "purl": "pkg:generic/python-stdlib/configparser",
+          "name": "configparser.ConfigParser",
+          "kind": "successor"
+        }
+      ]
     },
     {
       "id": "python.symbol.locale.resetlocale",
@@ -9679,7 +10061,7 @@
         {
           "title": "What's New in Python 3.13",
           "url": "https://docs.python.org/3/whatsnew/3.13.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/60403a5409ff2c3f3b07dd2ca91a7a3e096839c7/Doc/whatsnew/3.13.rst",
           "archivedAt": "2024-10-07"
         },
@@ -9700,11 +10082,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -9746,7 +10129,14 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2024-10-07"
+      "deadline": "2024-10-07",
+      "replacements": [
+        {
+          "purl": "pkg:generic/python-stdlib/locale",
+          "name": "locale.setlocale(locale.LC_ALL, \"\")",
+          "kind": "successor"
+        }
+      ]
     },
     {
       "id": "python.symbol.webbrowser.macosx",
@@ -9762,7 +10152,7 @@
         {
           "title": "What's New in Python 3.13",
           "url": "https://docs.python.org/3/whatsnew/3.13.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/60403a5409ff2c3f3b07dd2ca91a7a3e096839c7/Doc/whatsnew/3.13.rst",
           "archivedAt": "2024-10-07"
         },
@@ -9783,11 +10173,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -9829,7 +10220,14 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2024-10-07"
+      "deadline": "2024-10-07",
+      "replacements": [
+        {
+          "purl": "pkg:generic/python-stdlib/webbrowser",
+          "name": "webbrowser.MacOSXOSAScript",
+          "kind": "successor"
+        }
+      ]
     },
     {
       "id": "python.symbol.urllib.request.urlopen-cafile",
@@ -9845,7 +10243,7 @@
         {
           "title": "What's New in Python 3.13",
           "url": "https://docs.python.org/3/whatsnew/3.13.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/60403a5409ff2c3f3b07dd2ca91a7a3e096839c7/Doc/whatsnew/3.13.rst",
           "archivedAt": "2024-10-07"
         },
@@ -9866,11 +10264,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -9929,7 +10328,15 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2024-10-07"
+      "deadline": "2024-10-07",
+      "replacements": [
+        {
+          "purl": "pkg:generic/python-stdlib/urllib.request",
+          "name": "urllib.request.urlopen(context=ssl.SSLContext)",
+          "kind": "successor",
+          "note": "Load CA certificates with ssl.SSLContext.load_verify_locations() or ssl.create_default_context()."
+        }
+      ]
     },
     {
       "id": "python.symbol.typing.bytestring",
@@ -9945,7 +10352,7 @@
         {
           "title": "Python deprecations: pending removal in 3.17",
           "url": "https://docs.python.org/3/deprecations/pending-removal-in-3.17.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261021000000/https://docs.python.org/3/deprecations/pending-removal-in-3.17.html",
           "archivedAt": "2026-10-21"
         },
@@ -9973,11 +10380,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -10019,7 +10427,15 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2020-10-05"
+      "deadline": "2020-10-05",
+      "replacements": [
+        {
+          "purl": "pkg:generic/python-stdlib/collections.abc",
+          "name": "collections.abc.Buffer",
+          "kind": "successor",
+          "note": "In annotations, an explicit union such as bytes | bytearray | memoryview is also named."
+        }
+      ]
     },
     {
       "id": "python.symbol.platform.java-ver",
@@ -10034,14 +10450,14 @@
         {
           "title": "What's New in Python 3.13",
           "url": "https://docs.python.org/3/whatsnew/3.13.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/60403a5409ff2c3f3b07dd2ca91a7a3e096839c7/Doc/whatsnew/3.13.rst",
           "archivedAt": "2024-10-07"
         },
         {
           "title": "Python deprecations: pending removal in 3.15",
           "url": "https://docs.python.org/3/deprecations/pending-removal-in-3.15.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261022095515/https://docs.python.org/3/deprecations/pending-removal-in-3.15.html",
           "archivedAt": "2026-10-22"
         },
@@ -10055,11 +10471,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -10101,7 +10518,11 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2024-10-07"
+      "deadline": "2024-10-07",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://docs.python.org/3/whatsnew/3.13.html"
+      }
     },
     {
       "id": "python.symbol.ctypes.setpointertype",
@@ -10116,14 +10537,14 @@
         {
           "title": "What's New in Python 3.13",
           "url": "https://docs.python.org/3/whatsnew/3.13.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/60403a5409ff2c3f3b07dd2ca91a7a3e096839c7/Doc/whatsnew/3.13.rst",
           "archivedAt": "2024-10-07"
         },
         {
           "title": "Python deprecations: pending removal in 3.15",
           "url": "https://docs.python.org/3/deprecations/pending-removal-in-3.15.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261022095515/https://docs.python.org/3/deprecations/pending-removal-in-3.15.html",
           "archivedAt": "2026-10-22"
         },
@@ -10137,11 +10558,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -10183,7 +10605,11 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2024-10-07"
+      "deadline": "2024-10-07",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://docs.python.org/3/whatsnew/3.13.html"
+      }
     },
     {
       "id": "python.symbol.glob.glob0",
@@ -10199,7 +10625,7 @@
         {
           "title": "What's New in Python 3.13",
           "url": "https://docs.python.org/3/whatsnew/3.13.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/60403a5409ff2c3f3b07dd2ca91a7a3e096839c7/Doc/whatsnew/3.13.rst",
           "archivedAt": "2024-10-07"
         },
@@ -10220,11 +10646,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -10273,7 +10700,15 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2024-10-07"
+      "deadline": "2024-10-07",
+      "replacements": [
+        {
+          "purl": "pkg:generic/python-stdlib/glob",
+          "name": "glob.glob(root_dir=...)",
+          "kind": "successor",
+          "note": "Pass a path-like object specifying the root directory to root_dir."
+        }
+      ]
     },
     {
       "id": "python.symbol.http.server.cgihttprequesthandler",
@@ -10288,14 +10723,14 @@
         {
           "title": "What's New in Python 3.13",
           "url": "https://docs.python.org/3/whatsnew/3.13.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/60403a5409ff2c3f3b07dd2ca91a7a3e096839c7/Doc/whatsnew/3.13.rst",
           "archivedAt": "2024-10-07"
         },
         {
           "title": "Python deprecations: pending removal in 3.15",
           "url": "https://docs.python.org/3/deprecations/pending-removal-in-3.15.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261022095515/https://docs.python.org/3/deprecations/pending-removal-in-3.15.html",
           "archivedAt": "2026-10-22"
         },
@@ -10309,11 +10744,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -10355,7 +10791,11 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2024-10-07"
+      "deadline": "2024-10-07",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://docs.python.org/3/deprecations/pending-removal-in-3.15.html"
+      }
     },
     {
       "id": "python.symbol.sys.enablelegacywindowsfsencoding",
@@ -10371,14 +10811,14 @@
         {
           "title": "What's New in Python 3.13",
           "url": "https://docs.python.org/3/whatsnew/3.13.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/60403a5409ff2c3f3b07dd2ca91a7a3e096839c7/Doc/whatsnew/3.13.rst",
           "archivedAt": "2024-10-07"
         },
         {
           "title": "Python deprecations: pending removal in 3.16",
           "url": "https://docs.python.org/3/deprecations/pending-removal-in-3.16.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261021000000/https://docs.python.org/3/deprecations/pending-removal-in-3.16.html",
           "archivedAt": "2026-10-21"
         },
@@ -10392,11 +10832,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -10438,7 +10879,14 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2024-10-07"
+      "deadline": "2024-10-07",
+      "replacements": [
+        {
+          "purl": "pkg:generic/python-env/PYTHONLEGACYWINDOWSFSENCODING",
+          "name": "PYTHONLEGACYWINDOWSFSENCODING environment variable",
+          "kind": "successor"
+        }
+      ]
     },
     {
       "id": "python.symbol.typing.no-type-check-decorator",
@@ -10453,14 +10901,14 @@
         {
           "title": "What's New in Python 3.13",
           "url": "https://docs.python.org/3/whatsnew/3.13.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/60403a5409ff2c3f3b07dd2ca91a7a3e096839c7/Doc/whatsnew/3.13.rst",
           "archivedAt": "2024-10-07"
         },
         {
           "title": "Python deprecations: pending removal in 3.15",
           "url": "https://docs.python.org/3/deprecations/pending-removal-in-3.15.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261022095515/https://docs.python.org/3/deprecations/pending-removal-in-3.15.html",
           "archivedAt": "2026-10-22"
         },
@@ -10474,11 +10922,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -10520,7 +10969,11 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2024-10-07"
+      "deadline": "2024-10-07",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://docs.python.org/3/whatsnew/3.13.html"
+      }
     },
     {
       "id": "python.symbol.sysconfig.expand-makefile-vars",
@@ -10536,7 +10989,7 @@
         {
           "title": "Python deprecations: pending removal in 3.16",
           "url": "https://docs.python.org/3/deprecations/pending-removal-in-3.16.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/39afd290ae2b086bc1e7c560229164ead22cd9c4/Doc/deprecations/pending-removal-in-3.16.rst",
           "archivedAt": "2025-05-02"
         },
@@ -10557,11 +11010,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -10603,7 +11057,15 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2025-10-07"
+      "deadline": "2025-10-07",
+      "replacements": [
+        {
+          "purl": "pkg:generic/python-stdlib/sysconfig",
+          "name": "sysconfig.get_paths(vars=...)",
+          "kind": "successor",
+          "note": "Use the vars argument of sysconfig.get_paths()."
+        }
+      ]
     },
     {
       "id": "python.module.distutils.removed",
@@ -10714,14 +11176,14 @@
         {
           "title": "PEP 594 — Removing dead batteries from the standard library",
           "url": "https://peps.python.org/pep-0594/",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0594.rst",
           "archivedAt": "2026-12-01"
         },
         {
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3/whatsnew/3.12.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/whatsnew/3.12.rst",
           "archivedAt": "2023-10-02"
         },
@@ -10735,11 +11197,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-30",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -10785,7 +11248,14 @@
       },
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2023-10-02"
+      "deadline": "2023-10-02",
+      "replacements": [
+        {
+          "purl": "pkg:generic/python-stdlib/asyncio",
+          "name": "asyncio",
+          "kind": "successor"
+        }
+      ]
     },
     {
       "id": "python.module.asyncore.removed",
@@ -10801,14 +11271,14 @@
         {
           "title": "PEP 594 — Removing dead batteries from the standard library",
           "url": "https://peps.python.org/pep-0594/",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0594.rst",
           "archivedAt": "2026-12-01"
         },
         {
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3/whatsnew/3.12.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/whatsnew/3.12.rst",
           "archivedAt": "2023-10-02"
         },
@@ -10822,11 +11292,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-30",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -10872,7 +11343,14 @@
       },
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2023-10-02"
+      "deadline": "2023-10-02",
+      "replacements": [
+        {
+          "purl": "pkg:generic/python-stdlib/asyncio",
+          "name": "asyncio",
+          "kind": "successor"
+        }
+      ]
     },
     {
       "id": "python.module.smtpd.removed",
@@ -10982,7 +11460,7 @@
         {
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3/whatsnew/3.12.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/whatsnew/3.12.rst",
           "archivedAt": "2023-10-02"
         },
@@ -11003,11 +11481,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-30",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -11053,7 +11532,14 @@
       },
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2023-10-02"
+      "deadline": "2023-10-02",
+      "replacements": [
+        {
+          "purl": "pkg:generic/python-stdlib/importlib",
+          "name": "importlib",
+          "kind": "successor"
+        }
+      ]
     },
     {
       "id": "python.module.aifc.removed",
@@ -11933,14 +12419,14 @@
         {
           "title": "PEP 594 — Removing dead batteries from the standard library",
           "url": "https://peps.python.org/pep-0594/",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://raw.githubusercontent.com/python/peps/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0594.rst",
           "archivedAt": "2026-12-01"
         },
         {
           "title": "What's New in Python 3.13",
           "url": "https://docs.python.org/3/whatsnew/3.13.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/60403a5409ff2c3f3b07dd2ca91a7a3e096839c7/Doc/whatsnew/3.13.rst",
           "archivedAt": "2024-10-07"
         },
@@ -11954,11 +12440,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-30",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -12004,7 +12491,11 @@
       },
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2024-10-07"
+      "deadline": "2024-10-07",
+      "noSuccessor": {
+        "reason": "removed-without-replacement",
+        "source": "https://peps.python.org/pep-0594/"
+      }
     },
     {
       "id": "python.module.nntplib.removed",
@@ -12990,7 +13481,7 @@
         {
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3/whatsnew/3.12.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/whatsnew/3.12.rst",
           "archivedAt": "2023-10-02"
         },
@@ -13004,11 +13495,12 @@
       ],
       "provenance": {
         "observedAt": "2026-11-02",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -13171,7 +13663,15 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2023-10-02"
+      "deadline": "2023-10-02",
+      "replacements": [
+        {
+          "purl": "pkg:generic/python-stdlib/unittest",
+          "name": "unittest.TestCase current assert methods",
+          "kind": "successor",
+          "note": "The current method names (assertEqual(), assertNotEqual(), assertTrue(), assertFalse(), assertAlmostEqual(), assertNotAlmostEqual(), assertRegex(), assertNotRegex(), assertRaises()); assertDictContainsSubset() has no replacement."
+        }
+      ]
     },
     {
       "id": "python.package.avro-python3.deprecated",

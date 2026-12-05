@@ -1027,7 +1027,7 @@
         {
           "title": "Node.js deprecations: DEP0034 fs.exists",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -1041,11 +1041,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -1100,7 +1101,19 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2015-01-14"
+      "deadline": "2015-01-14",
+      "replacements": [
+        {
+          "purl": "pkg:generic/nodejs/fs.stat",
+          "name": "fs.stat()",
+          "kind": "alternative"
+        },
+        {
+          "purl": "pkg:generic/nodejs/fs.access",
+          "name": "fs.access()",
+          "kind": "alternative"
+        }
+      ]
     },
     {
       "id": "nodejs.symbol.buffer.constructor",
@@ -1116,7 +1129,7 @@
         {
           "title": "Node.js deprecations: DEP0005 Buffer() constructor",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -1130,11 +1143,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -1199,7 +1213,32 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2018-04-24"
+      "deadline": "2018-04-24",
+      "replacements": [
+        {
+          "purl": "pkg:generic/nodejs/buffer.Buffer.alloc",
+          "name": "Buffer.alloc()",
+          "kind": "alternative",
+          "note": "Creates a Buffer with initialized memory"
+        },
+        {
+          "purl": "pkg:generic/nodejs/buffer.Buffer.allocUnsafe",
+          "name": "Buffer.allocUnsafe()",
+          "kind": "alternative",
+          "note": "Creates a Buffer with uninitialized memory"
+        },
+        {
+          "purl": "pkg:generic/nodejs/buffer.Buffer.allocUnsafeSlow",
+          "name": "Buffer.allocUnsafeSlow()",
+          "kind": "alternative",
+          "note": "Creates a Buffer with uninitialized memory"
+        },
+        {
+          "purl": "pkg:generic/nodejs/buffer.Buffer.from",
+          "name": "Buffer.from()",
+          "kind": "alternative"
+        }
+      ]
     },
     {
       "id": "nodejs.symbol.util.isarray",
@@ -1215,7 +1254,7 @@
         {
           "title": "Node.js deprecations: DEP0044 util.isArray",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -1229,11 +1268,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -1288,7 +1328,14 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2015-09-08"
+      "deadline": "2015-09-08",
+      "replacements": [
+        {
+          "purl": "pkg:generic/ecmascript/Array.isArray",
+          "name": "Array.isArray()",
+          "kind": "alternative"
+        }
+      ]
     },
     {
       "id": "nodejs.symbol.util.extend",
@@ -1304,7 +1351,7 @@
         {
           "title": "Node.js deprecations: DEP0060 util._extend",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -1318,11 +1365,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -1377,7 +1425,15 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2016-04-26"
+      "deadline": "2016-04-26",
+      "replacements": [
+        {
+          "purl": "pkg:generic/ecmascript/Object.assign",
+          "name": "Object.assign()",
+          "kind": "alternative",
+          "note": "target = Object.assign(target, source)"
+        }
+      ]
     },
     {
       "id": "nodejs.symbol.util.isstring",
@@ -1393,7 +1449,7 @@
         {
           "title": "Node.js deprecations: DEP0045 to DEP0058 util.is* functions",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -1407,11 +1463,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -1466,7 +1523,14 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2024-10-16"
+      "deadline": "2024-10-16",
+      "replacements": [
+        {
+          "purl": "pkg:generic/ecmascript/typeof",
+          "name": "typeof arg === 'string'",
+          "kind": "alternative"
+        }
+      ]
     },
     {
       "id": "nodejs.symbol.url.parse",
@@ -1482,7 +1546,7 @@
         {
           "title": "Node.js deprecations: DEP0169 url.parse",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://raw.githubusercontent.com/nodejs/node/f14cd3aa7bf9ca8df2cc5b8bb14beb0f335b1d93/doc/api/deprecations.md",
           "archivedAt": "2026-10-13"
         },
@@ -1503,11 +1567,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -1562,7 +1627,14 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2022-10-17"
+      "deadline": "2022-10-17",
+      "replacements": [
+        {
+          "purl": "pkg:generic/nodejs/url.URL",
+          "name": "WHATWG URL API (new URL())",
+          "kind": "alternative"
+        }
+      ]
     },
     {
       "id": "nodejs.symbol.crypto.createcipher",
@@ -1578,7 +1650,7 @@
         {
           "title": "Node.js deprecations: DEP0106 crypto.createCipher",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -1592,11 +1664,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -1665,7 +1738,31 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2024-04-24"
+      "deadline": "2024-04-24",
+      "replacements": [
+        {
+          "purl": "pkg:generic/nodejs/crypto.createCipheriv",
+          "name": "crypto.createCipheriv()",
+          "kind": "alternative"
+        },
+        {
+          "purl": "pkg:generic/nodejs/crypto.createDecipheriv",
+          "name": "crypto.createDecipheriv()",
+          "kind": "alternative"
+        },
+        {
+          "purl": "pkg:generic/nodejs/crypto.scrypt",
+          "name": "crypto.scrypt()",
+          "kind": "alternative",
+          "note": "Derive the key with random salts"
+        },
+        {
+          "purl": "pkg:generic/nodejs/crypto.pbkdf2",
+          "name": "crypto.pbkdf2()",
+          "kind": "alternative",
+          "note": "Derive the key with random salts"
+        }
+      ]
     },
     {
       "id": "nodejs.symbol.process.binding",
@@ -1681,7 +1778,7 @@
         {
           "title": "Node.js deprecations: DEP0111 process.binding",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -1695,11 +1792,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -1752,7 +1850,11 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2018-08-15"
+      "deadline": "2018-08-15",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://nodejs.org/api/deprecations.html"
+      }
     },
     {
       "id": "nodejs.symbol.fs.rmdir-recursive",
@@ -1768,7 +1870,7 @@
         {
           "title": "Node.js deprecations: DEP0147 fs.rmdir recursive",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -1782,11 +1884,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -1863,7 +1966,24 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2025-10-15"
+      "deadline": "2025-10-15",
+      "replacements": [
+        {
+          "purl": "pkg:generic/nodejs/fs.rm",
+          "name": "fs.rm(path, { recursive: true, force: true })",
+          "kind": "alternative"
+        },
+        {
+          "purl": "pkg:generic/nodejs/fs.rmSync",
+          "name": "fs.rmSync(path, { recursive: true, force: true })",
+          "kind": "alternative"
+        },
+        {
+          "purl": "pkg:generic/nodejs/fs.promises.rm",
+          "name": "fs.promises.rm(path, { recursive: true, force: true })",
+          "kind": "alternative"
+        }
+      ]
     },
     {
       "id": "nodejs.symbol.tls.createsecurepair",
@@ -1968,7 +2088,7 @@
         {
           "title": "Node.js deprecations: DEP0045",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -1982,11 +2102,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -2041,7 +2162,14 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2024-10-16"
+      "deadline": "2024-10-16",
+      "replacements": [
+        {
+          "purl": "pkg:generic/ecmascript/typeof",
+          "name": "typeof arg === 'boolean'",
+          "kind": "alternative"
+        }
+      ]
     },
     {
       "id": "nodejs.symbol.util.isbuffer",
@@ -2057,7 +2185,7 @@
         {
           "title": "Node.js deprecations: DEP0046",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -2071,11 +2199,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -2130,7 +2259,14 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2024-10-16"
+      "deadline": "2024-10-16",
+      "replacements": [
+        {
+          "purl": "pkg:generic/nodejs/buffer.Buffer.isBuffer",
+          "name": "Buffer.isBuffer()",
+          "kind": "alternative"
+        }
+      ]
     },
     {
       "id": "nodejs.symbol.util.isdate",
@@ -2146,7 +2282,7 @@
         {
           "title": "Node.js deprecations: DEP0047",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -2160,11 +2296,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -2219,7 +2356,14 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2024-10-16"
+      "deadline": "2024-10-16",
+      "replacements": [
+        {
+          "purl": "pkg:generic/ecmascript/instanceof",
+          "name": "arg instanceof Date",
+          "kind": "alternative"
+        }
+      ]
     },
     {
       "id": "nodejs.symbol.util.iserror",
@@ -2235,7 +2379,7 @@
         {
           "title": "Node.js deprecations: DEP0048",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -2249,11 +2393,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -2308,7 +2453,14 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2024-10-16"
+      "deadline": "2024-10-16",
+      "replacements": [
+        {
+          "purl": "pkg:generic/ecmascript/Error.isError",
+          "name": "Error.isError(arg)",
+          "kind": "alternative"
+        }
+      ]
     },
     {
       "id": "nodejs.symbol.util.isfunction",
@@ -2324,7 +2476,7 @@
         {
           "title": "Node.js deprecations: DEP0049",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -2338,11 +2490,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -2397,7 +2550,14 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2024-10-16"
+      "deadline": "2024-10-16",
+      "replacements": [
+        {
+          "purl": "pkg:generic/ecmascript/typeof",
+          "name": "typeof arg === 'function'",
+          "kind": "alternative"
+        }
+      ]
     },
     {
       "id": "nodejs.symbol.util.isnull",
@@ -2413,7 +2573,7 @@
         {
           "title": "Node.js deprecations: DEP0050",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -2427,11 +2587,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -2486,7 +2647,14 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2024-10-16"
+      "deadline": "2024-10-16",
+      "replacements": [
+        {
+          "purl": "pkg:generic/ecmascript/strict-equality",
+          "name": "arg === null",
+          "kind": "alternative"
+        }
+      ]
     },
     {
       "id": "nodejs.symbol.util.isnullorundefined",
@@ -2502,7 +2670,7 @@
         {
           "title": "Node.js deprecations: DEP0051",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -2516,11 +2684,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -2575,7 +2744,14 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2024-10-16"
+      "deadline": "2024-10-16",
+      "replacements": [
+        {
+          "purl": "pkg:generic/ecmascript/strict-equality",
+          "name": "arg === null || arg === undefined",
+          "kind": "alternative"
+        }
+      ]
     },
     {
       "id": "nodejs.symbol.util.isnumber",
@@ -2591,7 +2767,7 @@
         {
           "title": "Node.js deprecations: DEP0052",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -2605,11 +2781,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -2664,7 +2841,14 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2024-10-16"
+      "deadline": "2024-10-16",
+      "replacements": [
+        {
+          "purl": "pkg:generic/ecmascript/typeof",
+          "name": "typeof arg === 'number'",
+          "kind": "alternative"
+        }
+      ]
     },
     {
       "id": "nodejs.symbol.util.isobject",
@@ -2680,7 +2864,7 @@
         {
           "title": "Node.js deprecations: DEP0053",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -2694,11 +2878,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -2753,7 +2938,14 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2024-10-16"
+      "deadline": "2024-10-16",
+      "replacements": [
+        {
+          "purl": "pkg:generic/ecmascript/typeof",
+          "name": "arg && typeof arg === 'object'",
+          "kind": "alternative"
+        }
+      ]
     },
     {
       "id": "nodejs.symbol.util.isprimitive",
@@ -2769,7 +2961,7 @@
         {
           "title": "Node.js deprecations: DEP0054",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -2783,11 +2975,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -2842,7 +3035,14 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2024-10-16"
+      "deadline": "2024-10-16",
+      "replacements": [
+        {
+          "purl": "pkg:generic/ecmascript/Object",
+          "name": "Object(arg) !== arg",
+          "kind": "alternative"
+        }
+      ]
     },
     {
       "id": "nodejs.symbol.util.isregexp",
@@ -2858,7 +3058,7 @@
         {
           "title": "Node.js deprecations: DEP0055",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -2872,11 +3072,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -2931,7 +3132,14 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2024-10-16"
+      "deadline": "2024-10-16",
+      "replacements": [
+        {
+          "purl": "pkg:generic/ecmascript/instanceof",
+          "name": "arg instanceof RegExp",
+          "kind": "alternative"
+        }
+      ]
     },
     {
       "id": "nodejs.symbol.util.issymbol",
@@ -2947,7 +3155,7 @@
         {
           "title": "Node.js deprecations: DEP0057",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -2961,11 +3169,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -3020,7 +3229,14 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2024-10-16"
+      "deadline": "2024-10-16",
+      "replacements": [
+        {
+          "purl": "pkg:generic/ecmascript/typeof",
+          "name": "typeof arg === 'symbol'",
+          "kind": "alternative"
+        }
+      ]
     },
     {
       "id": "nodejs.symbol.util.isundefined",
@@ -3036,7 +3252,7 @@
         {
           "title": "Node.js deprecations: DEP0058",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -3050,11 +3266,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -3109,7 +3326,14 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2024-10-16"
+      "deadline": "2024-10-16",
+      "replacements": [
+        {
+          "purl": "pkg:generic/ecmascript/strict-equality",
+          "name": "arg === undefined",
+          "kind": "alternative"
+        }
+      ]
     },
     {
       "id": "nodejs.symbol.util.log",
@@ -3125,7 +3349,7 @@
         {
           "title": "Node.js deprecations: DEP0059",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -3139,11 +3363,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -3198,7 +3423,14 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2024-10-16"
+      "deadline": "2024-10-16",
+      "replacements": [
+        {
+          "purl": "pkg:generic/nodejs/console.log",
+          "name": "console.log(new Date().toLocaleString(), message)",
+          "kind": "alternative"
+        }
+      ]
     },
     {
       "id": "nodejs.symbol.util.print",
@@ -3214,7 +3446,7 @@
         {
           "title": "Node.js deprecations: DEP0026",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -3228,11 +3460,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -3287,7 +3520,14 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2019-04-23"
+      "deadline": "2019-04-23",
+      "replacements": [
+        {
+          "purl": "pkg:generic/nodejs/console.log",
+          "name": "console.log()",
+          "kind": "alternative"
+        }
+      ]
     },
     {
       "id": "nodejs.symbol.util.puts",
@@ -3303,7 +3543,7 @@
         {
           "title": "Node.js deprecations: DEP0027",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -3317,11 +3557,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -3376,7 +3617,14 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2019-04-23"
+      "deadline": "2019-04-23",
+      "replacements": [
+        {
+          "purl": "pkg:generic/nodejs/console.log",
+          "name": "console.log()",
+          "kind": "alternative"
+        }
+      ]
     },
     {
       "id": "nodejs.symbol.util.debug",
@@ -3392,7 +3640,7 @@
         {
           "title": "Node.js deprecations: DEP0028",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -3406,11 +3654,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -3465,7 +3714,14 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2019-04-23"
+      "deadline": "2019-04-23",
+      "replacements": [
+        {
+          "purl": "pkg:generic/nodejs/console.error",
+          "name": "console.error()",
+          "kind": "alternative"
+        }
+      ]
     },
     {
       "id": "nodejs.symbol.util.error",
@@ -3481,7 +3737,7 @@
         {
           "title": "Node.js deprecations: DEP0029",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -3495,11 +3751,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -3554,7 +3811,14 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2019-04-23"
+      "deadline": "2019-04-23",
+      "replacements": [
+        {
+          "purl": "pkg:generic/nodejs/console.error",
+          "name": "console.error()",
+          "kind": "alternative"
+        }
+      ]
     },
     {
       "id": "nodejs.symbol.slowbuffer",
@@ -3570,7 +3834,7 @@
         {
           "title": "Node.js deprecations: DEP0030",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -3584,11 +3848,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -3657,7 +3922,14 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2025-10-15"
+      "deadline": "2025-10-15",
+      "replacements": [
+        {
+          "purl": "pkg:generic/nodejs/buffer.Buffer.allocUnsafeSlow",
+          "name": "Buffer.allocUnsafeSlow(size)",
+          "kind": "alternative"
+        }
+      ]
     },
     {
       "id": "nodejs.symbol.os.tmpdir",
@@ -3673,7 +3945,7 @@
         {
           "title": "Node.js deprecations: DEP0022",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -3687,11 +3959,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -3746,7 +4019,15 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2020-04-21"
+      "deadline": "2020-04-21",
+      "replacements": [
+        {
+          "purl": "pkg:generic/nodejs/os.tmpdir",
+          "name": "os.tmpdir()",
+          "kind": "successor",
+          "note": "Lowercase rename of os.tmpDir()"
+        }
+      ]
     },
     {
       "id": "nodejs.symbol.os.getnetworkinterfaces",
@@ -3762,7 +4043,7 @@
         {
           "title": "Node.js deprecations: DEP0023",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -3776,11 +4057,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -3835,7 +4117,14 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2019-04-23"
+      "deadline": "2019-04-23",
+      "replacements": [
+        {
+          "purl": "pkg:generic/nodejs/os.networkInterfaces",
+          "name": "os.networkInterfaces()",
+          "kind": "alternative"
+        }
+      ]
     },
     {
       "id": "nodejs.symbol.crypto.createcredentials",
@@ -3851,7 +4140,7 @@
         {
           "title": "Node.js deprecations: DEP0010",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -3865,11 +4154,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -3924,7 +4214,14 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2018-10-23"
+      "deadline": "2018-10-23",
+      "replacements": [
+        {
+          "purl": "pkg:generic/nodejs/tls.createSecureContext",
+          "name": "tls.createSecureContext()",
+          "kind": "alternative"
+        }
+      ]
     },
     {
       "id": "nodejs.symbol.crypto.credentials",
@@ -3940,7 +4237,7 @@
         {
           "title": "Node.js deprecations: DEP0011",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -3954,11 +4251,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -4013,7 +4311,14 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2018-10-23"
+      "deadline": "2018-10-23",
+      "replacements": [
+        {
+          "purl": "pkg:generic/nodejs/tls.SecureContext",
+          "name": "tls.SecureContext",
+          "kind": "alternative"
+        }
+      ]
     },
     {
       "id": "nodejs.symbol.crypto.prng",
@@ -4029,7 +4334,7 @@
         {
           "title": "Node.js deprecations: DEP0115",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -4043,11 +4348,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -4130,7 +4436,14 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2018-10-23"
+      "deadline": "2018-10-23",
+      "replacements": [
+        {
+          "purl": "pkg:generic/nodejs/crypto.randomBytes",
+          "name": "crypto.randomBytes()",
+          "kind": "alternative"
+        }
+      ]
     },
     {
       "id": "nodejs.symbol.crypto.fips",
@@ -4146,7 +4459,7 @@
         {
           "title": "Node.js deprecations: DEP0093",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -4160,11 +4473,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -4219,7 +4533,19 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2018-04-24"
+      "deadline": "2018-04-24",
+      "replacements": [
+        {
+          "purl": "pkg:generic/nodejs/crypto.setFips",
+          "name": "crypto.setFips()",
+          "kind": "alternative"
+        },
+        {
+          "purl": "pkg:generic/nodejs/crypto.getFips",
+          "name": "crypto.getFips()",
+          "kind": "alternative"
+        }
+      ]
     },
     {
       "id": "nodejs.symbol.crypto.default-encoding",
@@ -4234,7 +4560,7 @@
         {
           "title": "Node.js deprecations: DEP0091",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -4248,11 +4574,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -4307,7 +4634,11 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2023-04-17"
+      "deadline": "2023-04-17",
+      "noSuccessor": {
+        "reason": "removed-without-replacement",
+        "source": "https://nodejs.org/api/deprecations.html"
+      }
     },
     {
       "id": "nodejs.symbol.process.assert",
@@ -4323,7 +4654,7 @@
         {
           "title": "Node.js deprecations: DEP0100",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -4337,11 +4668,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -4394,7 +4726,14 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2024-10-16"
+      "deadline": "2024-10-16",
+      "replacements": [
+        {
+          "purl": "pkg:generic/nodejs/assert",
+          "name": "assert module",
+          "kind": "alternative"
+        }
+      ]
     },
     {
       "id": "nodejs.symbol.module.createrequirefrompath",
@@ -4410,7 +4749,7 @@
         {
           "title": "Node.js deprecations: DEP0130",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -4424,11 +4763,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -4483,7 +4823,14 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2021-04-20"
+      "deadline": "2021-04-20",
+      "replacements": [
+        {
+          "purl": "pkg:generic/nodejs/module.createRequire",
+          "name": "module.createRequire()",
+          "kind": "successor"
+        }
+      ]
     },
     {
       "id": "nodejs.symbol.process.mainmodule",
@@ -4499,7 +4846,7 @@
         {
           "title": "Node.js deprecations: DEP0138",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -4513,11 +4860,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -4570,7 +4918,14 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2020-04-21"
+      "deadline": "2020-04-21",
+      "replacements": [
+        {
+          "purl": "pkg:generic/nodejs/require.main",
+          "name": "require.main",
+          "kind": "alternative"
+        }
+      ]
     },
     {
       "id": "nodejs.symbol.module.parent",
@@ -4586,7 +4941,7 @@
         {
           "title": "Node.js deprecations: DEP0144",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -4600,11 +4955,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -4657,7 +5013,21 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2020-07-20"
+      "deadline": "2020-07-20",
+      "replacements": [
+        {
+          "purl": "pkg:generic/nodejs/require.main",
+          "name": "require.main === module",
+          "kind": "alternative",
+          "note": "Check whether the current file is the entry point"
+        },
+        {
+          "purl": "pkg:generic/nodejs/require.cache",
+          "name": "require.cache with module.children",
+          "kind": "alternative",
+          "note": "Find the modules that required the current one"
+        }
+      ]
     },
     {
       "id": "nodejs.symbol.process.getactive",
@@ -4673,7 +5043,7 @@
         {
           "title": "Node.js deprecations: DEP0161",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -4687,11 +5057,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -4756,7 +5127,14 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2022-02-22"
+      "deadline": "2022-02-22",
+      "replacements": [
+        {
+          "purl": "pkg:generic/nodejs/process.getActiveResourcesInfo",
+          "name": "process.getActiveResourcesInfo()",
+          "kind": "alternative"
+        }
+      ]
     },
     {
       "id": "nodejs.symbol.process.tickcallback",
@@ -4771,7 +5149,7 @@
         {
           "title": "Node.js deprecations: DEP0134",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -4785,11 +5163,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -4842,7 +5221,11 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2019-10-11"
+      "deadline": "2019-10-11",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://nodejs.org/api/deprecations.html"
+      }
     },
     {
       "id": "nodejs.symbol.util.tousvstring",
@@ -4858,7 +5241,7 @@
         {
           "title": "Node.js deprecations: DEP0175",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -4872,11 +5255,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -4931,7 +5315,14 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2023-09-28"
+      "deadline": "2023-09-28",
+      "replacements": [
+        {
+          "purl": "pkg:generic/ecmascript/String.prototype.toWellFormed",
+          "name": "String.prototype.toWellFormed",
+          "kind": "alternative"
+        }
+      ]
     },
     {
       "id": "nodejs.symbol.util.types.isnativeerror",
@@ -4947,7 +5338,7 @@
         {
           "title": "Node.js deprecations: DEP0197",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -4961,11 +5352,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -5020,7 +5412,14 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2025-06-09"
+      "deadline": "2025-06-09",
+      "replacements": [
+        {
+          "purl": "pkg:generic/ecmascript/Error.isError",
+          "name": "Error.isError()",
+          "kind": "alternative"
+        }
+      ]
     },
     {
       "id": "nodejs.symbol.fs.access-constants",
@@ -5036,7 +5435,7 @@
         {
           "title": "Node.js deprecations: DEP0176",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -5050,11 +5449,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -5151,7 +5551,19 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2025-10-15"
+      "deadline": "2025-10-15",
+      "replacements": [
+        {
+          "purl": "pkg:generic/nodejs/fs.constants",
+          "name": "fs.constants",
+          "kind": "alternative"
+        },
+        {
+          "purl": "pkg:generic/nodejs/fs.promises.constants",
+          "name": "fs.promises.constants",
+          "kind": "alternative"
+        }
+      ]
     },
     {
       "id": "nodejs.symbol.timers.enroll",
@@ -5167,7 +5579,7 @@
         {
           "title": "Node.js deprecations: DEP0095",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -5181,11 +5593,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -5240,7 +5653,19 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2025-05-06"
+      "deadline": "2025-05-06",
+      "replacements": [
+        {
+          "purl": "pkg:generic/nodejs/timers.setTimeout",
+          "name": "setTimeout()",
+          "kind": "alternative"
+        },
+        {
+          "purl": "pkg:generic/nodejs/timers.setInterval",
+          "name": "setInterval()",
+          "kind": "alternative"
+        }
+      ]
     },
     {
       "id": "nodejs.symbol.timers.unenroll",
@@ -5256,7 +5681,7 @@
         {
           "title": "Node.js deprecations: DEP0096",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -5270,11 +5695,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -5329,7 +5755,19 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2025-05-06"
+      "deadline": "2025-05-06",
+      "replacements": [
+        {
+          "purl": "pkg:generic/nodejs/timers.clearTimeout",
+          "name": "clearTimeout()",
+          "kind": "alternative"
+        },
+        {
+          "purl": "pkg:generic/nodejs/timers.clearInterval",
+          "name": "clearInterval()",
+          "kind": "alternative"
+        }
+      ]
     },
     {
       "id": "nodejs.symbol.timers.active",
@@ -5345,7 +5783,7 @@
         {
           "title": "Node.js deprecations: DEP0126",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -5359,11 +5797,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -5418,7 +5857,20 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2025-05-06"
+      "deadline": "2025-05-06",
+      "replacements": [
+        {
+          "purl": "pkg:generic/nodejs/timers.Timeout.refresh",
+          "name": "timeout.refresh()",
+          "kind": "alternative"
+        },
+        {
+          "purl": "pkg:generic/nodejs/timers.Timeout.ref",
+          "name": "timeout.ref()",
+          "kind": "alternative",
+          "note": "If re-referencing the timeout is necessary"
+        }
+      ]
     },
     {
       "id": "nodejs.symbol.timers.unrefactive",
@@ -5434,7 +5886,7 @@
         {
           "title": "Node.js deprecations: DEP0127",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -5448,11 +5900,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -5507,7 +5960,20 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2025-05-06"
+      "deadline": "2025-05-06",
+      "replacements": [
+        {
+          "purl": "pkg:generic/nodejs/timers.Timeout.refresh",
+          "name": "timeout.refresh()",
+          "kind": "alternative"
+        },
+        {
+          "purl": "pkg:generic/nodejs/timers.Timeout.unref",
+          "name": "timeout.unref()",
+          "kind": "alternative",
+          "note": "If unreferencing the timeout is necessary"
+        }
+      ]
     },
     {
       "id": "nodejs.symbol.child-process.customfds",
@@ -5523,7 +5989,7 @@
         {
           "title": "Node.js deprecations: DEP0006",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -5537,11 +6003,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -5618,7 +6085,15 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2019-04-23"
+      "deadline": "2019-04-23",
+      "replacements": [
+        {
+          "purl": "pkg:generic/nodejs/child_process.spawn",
+          "name": "options.stdio",
+          "kind": "alternative",
+          "note": "Use the options.stdio option of spawn(), fork() and exec()"
+        }
+      ]
     },
     {
       "id": "nodejs.symbol.vm.script.producecacheddata",
@@ -5634,7 +6109,7 @@
         {
           "title": "Node.js deprecations: DEP0110",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -5648,11 +6123,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -5711,7 +6187,14 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2018-07-04"
+      "deadline": "2018-07-04",
+      "replacements": [
+        {
+          "purl": "pkg:generic/nodejs/vm.Script.createCachedData",
+          "name": "script.createCachedData()",
+          "kind": "alternative"
+        }
+      ]
     },
     {
       "id": "nodejs.symbol.crypto.rsa-pss-options",
@@ -5727,7 +6210,7 @@
         {
           "title": "Node.js deprecations: DEP0154",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -5741,11 +6224,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -5858,7 +6342,15 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2025-10-15"
+      "deadline": "2025-10-15",
+      "replacements": [
+        {
+          "purl": "pkg:generic/nodejs/crypto.generateKeyPair",
+          "name": "hashAlgorithm and mgf1HashAlgorithm options",
+          "kind": "successor",
+          "note": "Use hashAlgorithm instead of hash and mgf1HashAlgorithm instead of mgf1Hash"
+        }
+      ]
     },
     {
       "id": "nodejs.symbol.crypto.hash",
@@ -5874,7 +6366,7 @@
         {
           "title": "Node.js deprecations: DEP0179",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -5888,11 +6380,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -5961,7 +6454,14 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2024-04-24"
+      "deadline": "2024-04-24",
+      "replacements": [
+        {
+          "purl": "pkg:generic/nodejs/crypto.createHash",
+          "name": "crypto.createHash()",
+          "kind": "alternative"
+        }
+      ]
     },
     {
       "id": "nodejs.symbol.crypto.hmac",
@@ -5977,7 +6477,7 @@
         {
           "title": "Node.js deprecations: DEP0181",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -5991,11 +6491,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -6064,7 +6565,14 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2024-04-24"
+      "deadline": "2024-04-24",
+      "replacements": [
+        {
+          "purl": "pkg:generic/nodejs/crypto.createHmac",
+          "name": "crypto.createHmac()",
+          "kind": "alternative"
+        }
+      ]
     },
     {
       "id": "nodejs.symbol.fs.stats",
@@ -6079,7 +6587,7 @@
         {
           "title": "Node.js deprecations: DEP0180",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -6093,11 +6601,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -6166,7 +6675,11 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2024-04-24"
+      "deadline": "2024-04-24",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://nodejs.org/api/deprecations.html"
+      }
     },
     {
       "id": "nodejs.symbol.crypto.certificate",
@@ -6182,7 +6695,7 @@
         {
           "title": "Node.js deprecations: DEP0146",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -6196,11 +6709,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -6255,7 +6769,14 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2020-08-27"
+      "deadline": "2020-08-27",
+      "replacements": [
+        {
+          "purl": "pkg:generic/nodejs/crypto.Certificate",
+          "name": "static methods of crypto.Certificate",
+          "kind": "alternative"
+        }
+      ]
     },
     {
       "id": "nodejs.symbol.assert.calltracker",
@@ -6270,7 +6791,7 @@
         {
           "title": "Node.js deprecations: DEP0173",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -6284,11 +6805,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -6343,7 +6865,11 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2025-10-15"
+      "deadline": "2025-10-15",
+      "noSuccessor": {
+        "reason": "removed-without-replacement",
+        "source": "https://nodejs.org/api/deprecations.html"
+      }
     },
     {
       "id": "nodejs.symbol.module.register",
@@ -6359,7 +6885,7 @@
         {
           "title": "Node.js deprecations: DEP0205",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -6373,11 +6899,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -6432,7 +6959,14 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2026-03-31"
+      "deadline": "2026-03-31",
+      "replacements": [
+        {
+          "purl": "pkg:generic/nodejs/module.registerHooks",
+          "name": "module.registerHooks()",
+          "kind": "alternative"
+        }
+      ]
     },
     {
       "id": "nodejs.symbol.path.makelong",
@@ -6448,7 +6982,7 @@
         {
           "title": "Node.js deprecations: DEP0080",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -6462,11 +6996,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -6521,7 +7056,15 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2017-10-31"
+      "deadline": "2017-10-31",
+      "replacements": [
+        {
+          "purl": "pkg:generic/nodejs/path.toNamespacedPath",
+          "name": "path.toNamespacedPath()",
+          "kind": "successor",
+          "note": "Identical public method"
+        }
+      ]
     },
     {
       "id": "nodejs.symbol.async-hooks.currentid",
@@ -6537,7 +7080,7 @@
         {
           "title": "Node.js deprecations: DEP0070",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -6551,11 +7094,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -6610,7 +7154,14 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2017-10-31"
+      "deadline": "2017-10-31",
+      "replacements": [
+        {
+          "purl": "pkg:generic/nodejs/async_hooks.executionAsyncId",
+          "name": "async_hooks.executionAsyncId()",
+          "kind": "successor"
+        }
+      ]
     },
     {
       "id": "nodejs.symbol.async-hooks.triggerid",
@@ -6626,7 +7177,7 @@
         {
           "title": "Node.js deprecations: DEP0071",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -6640,11 +7191,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -6699,7 +7251,14 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2017-10-31"
+      "deadline": "2017-10-31",
+      "replacements": [
+        {
+          "purl": "pkg:generic/nodejs/async_hooks.triggerAsyncId",
+          "name": "async_hooks.triggerAsyncId()",
+          "kind": "successor"
+        }
+      ]
     },
     {
       "id": "nodejs.symbol.tls.convertnpnprotocols",
@@ -6714,7 +7273,7 @@
         {
           "title": "Node.js deprecations: DEP0107",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -6728,11 +7287,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -6787,7 +7347,11 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2018-10-23"
+      "deadline": "2018-10-23",
+      "noSuccessor": {
+        "reason": "removed-without-replacement",
+        "source": "https://nodejs.org/api/deprecations.html"
+      }
     },
     {
       "id": "nodejs.symbol.tls.parsecertstring",
@@ -6802,7 +7366,7 @@
         {
           "title": "Node.js deprecations: DEP0076",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -6816,11 +7380,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -6875,7 +7440,11 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2022-04-18"
+      "deadline": "2022-04-18",
+      "noSuccessor": {
+        "reason": "removed-without-replacement",
+        "source": "https://nodejs.org/api/deprecations.html"
+      }
     },
     {
       "id": "nodejs.symbol.tls.cryptostream",
@@ -6891,7 +7460,7 @@
         {
           "title": "Node.js deprecations: DEP0042",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -6905,11 +7474,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -6964,7 +7534,14 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2018-04-24"
+      "deadline": "2018-04-24",
+      "replacements": [
+        {
+          "purl": "pkg:generic/nodejs/tls.TLSSocket",
+          "name": "tls.TLSSocket",
+          "kind": "alternative"
+        }
+      ]
     },
     {
       "id": "nodejs.symbol.tls.securepair",
@@ -6980,7 +7557,7 @@
         {
           "title": "Node.js deprecations: DEP0043",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -6994,11 +7571,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -7053,7 +7631,14 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2025-05-06"
+      "deadline": "2025-05-06",
+      "replacements": [
+        {
+          "purl": "pkg:generic/nodejs/tls.TLSSocket",
+          "name": "tls.TLSSocket",
+          "kind": "alternative"
+        }
+      ]
     },
     {
       "id": "nodejs.symbol.net.setsimultaneousaccepts",
@@ -7068,7 +7653,7 @@
         {
           "title": "Node.js deprecations: DEP0121",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -7082,11 +7667,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -7141,7 +7727,11 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2025-05-06"
+      "deadline": "2025-05-06",
+      "noSuccessor": {
+        "reason": "removed-without-replacement",
+        "source": "https://nodejs.org/api/deprecations.html"
+      }
     },
     {
       "id": "nodejs.symbol.intl.v8breakiterator",
@@ -7157,7 +7747,7 @@
         {
           "title": "Node.js deprecations: DEP0017",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -7171,11 +7761,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -7228,7 +7819,14 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2017-10-31"
+      "deadline": "2017-10-31",
+      "replacements": [
+        {
+          "purl": "pkg:generic/ecmascript/Intl.Segmenter",
+          "name": "Intl.Segmenter",
+          "kind": "alternative"
+        }
+      ]
     },
     {
       "id": "nodejs.symbol.vm.runindebugcontext",
@@ -7243,7 +7841,7 @@
         {
           "title": "Node.js deprecations: DEP0069",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -7257,11 +7855,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -7316,7 +7915,11 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2018-04-24"
+      "deadline": "2018-04-24",
+      "noSuccessor": {
+        "reason": "removed-without-replacement",
+        "source": "https://nodejs.org/api/deprecations.html"
+      }
     },
     {
       "id": "nodejs.symbol.fs.lchmod",
@@ -7331,7 +7934,7 @@
         {
           "title": "Node.js deprecations: DEP0035",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -7345,11 +7948,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -7418,7 +8022,11 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2011-08-26"
+      "deadline": "2011-08-26",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://nodejs.org/api/deprecations.html"
+      }
     },
     {
       "id": "nodejs.symbol.require.extensions",
@@ -7433,7 +8041,7 @@
         {
           "title": "Node.js deprecations: DEP0039",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -7447,11 +8055,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -7504,7 +8113,11 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2013-05-14"
+      "deadline": "2013-05-14",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://nodejs.org/api/deprecations.html"
+      }
     },
     {
       "id": "nodejs.symbol.repl.builtinmodules",
@@ -7520,7 +8133,7 @@
         {
           "title": "Node.js deprecations: DEP0191",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -7534,11 +8147,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -7593,7 +8207,14 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2025-05-06"
+      "deadline": "2025-05-06",
+      "replacements": [
+        {
+          "purl": "pkg:generic/nodejs/module.builtinModules",
+          "name": "require('node:module').builtinModules",
+          "kind": "alternative"
+        }
+      ]
     },
     {
       "id": "nodejs.symbol.repl.builtinlibs",
@@ -7609,7 +8230,7 @@
         {
           "title": "Node.js deprecations: DEP0142",
           "url": "https://nodejs.org/api/deprecations.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261118180944/https://nodejs.org/api/deprecations.html",
           "archivedAt": "2026-11-18"
         },
@@ -7623,11 +8244,12 @@
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -7682,7 +8304,14 @@
       ],
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2020-05-19"
+      "deadline": "2020-05-19",
+      "replacements": [
+        {
+          "purl": "pkg:generic/nodejs/module.builtinModules",
+          "name": "require('node:module').builtinModules",
+          "kind": "alternative"
+        }
+      ]
     },
     {
       "id": "nodejs.runtime.eol-22",
