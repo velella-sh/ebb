@@ -2248,17 +2248,18 @@
         {
           "title": "mondobrain maintenance and replacement notice",
           "url": "https://pypi.org/project/mondobrain/",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://pypi.org/project/mondobrain/",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -2314,7 +2315,12 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "The publisher’s reason on all yanked files confirms end of maintenance and gives no date. Human review pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/project/mondobrain/",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "python.package.vsscale.deprecated",
@@ -3732,31 +3738,32 @@
         {
           "title": "argparse on PyPI",
           "url": "https://pypi.org/project/argparse/",
-          "accessedAt": "2026-10-20",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261020000000/https://pypi.org/project/argparse/",
           "archivedAt": "2026-10-20"
         },
         {
           "title": "argparse project status (PyPI Simple API)",
           "url": "https://pypi.org/simple/argparse/",
-          "accessedAt": "2026-10-20",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261020000000/https://pypi.org/simple/argparse/",
           "archivedAt": "2026-10-20"
         },
         {
           "title": "Project status markers (PEP 792)",
           "url": "https://packaging.python.org/specifications/project-status-markers/",
-          "accessedAt": "2026-10-20",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261020000000/https://packaging.python.org/specifications/project-status-markers/",
           "archivedAt": "2026-10-20"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-20",
-        "reviewedAt": "2026-10-20",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -3796,7 +3803,12 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "PyPI provides the archived project status without an effective date. Human review pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/simple/argparse/",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "python.package.enum.archived",
@@ -3811,31 +3823,32 @@
         {
           "title": "enum on PyPI",
           "url": "https://pypi.org/project/enum/",
-          "accessedAt": "2026-10-20",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261020000000/https://pypi.org/project/enum/",
           "archivedAt": "2026-10-20"
         },
         {
           "title": "enum project status (PyPI Simple API)",
           "url": "https://pypi.org/simple/enum/",
-          "accessedAt": "2026-10-20",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261020000000/https://pypi.org/simple/enum/",
           "archivedAt": "2026-10-20"
         },
         {
           "title": "Project status markers (PEP 792)",
           "url": "https://packaging.python.org/specifications/project-status-markers/",
-          "accessedAt": "2026-10-20",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261020000000/https://packaging.python.org/specifications/project-status-markers/",
           "archivedAt": "2026-10-20"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-20",
-        "reviewedAt": "2026-10-20",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -3875,7 +3888,12 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "PyPI provides the archived project status without an effective date. Human review pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/simple/enum/",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "python.package.google-cloud.archived",
@@ -3890,31 +3908,32 @@
         {
           "title": "google-cloud on PyPI",
           "url": "https://pypi.org/project/google-cloud/",
-          "accessedAt": "2026-10-20",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261020000000/https://pypi.org/project/google-cloud/",
           "archivedAt": "2026-10-20"
         },
         {
           "title": "google-cloud project status (PyPI Simple API)",
           "url": "https://pypi.org/simple/google-cloud/",
-          "accessedAt": "2026-10-20",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261020000000/https://pypi.org/simple/google-cloud/",
           "archivedAt": "2026-10-20"
         },
         {
           "title": "Project status markers (PEP 792)",
           "url": "https://packaging.python.org/specifications/project-status-markers/",
-          "accessedAt": "2026-10-20",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261020000000/https://packaging.python.org/specifications/project-status-markers/",
           "archivedAt": "2026-10-20"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-20",
-        "reviewedAt": "2026-10-20",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -3954,7 +3973,12 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "PyPI provides the archived project status without an effective date. Human review pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/simple/google-cloud/",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "python.package.pathlib.archived",
@@ -3969,31 +3993,32 @@
         {
           "title": "pathlib on PyPI",
           "url": "https://pypi.org/project/pathlib/",
-          "accessedAt": "2026-10-20",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261020000000/https://pypi.org/project/pathlib/",
           "archivedAt": "2026-10-20"
         },
         {
           "title": "pathlib project status (PyPI Simple API)",
           "url": "https://pypi.org/simple/pathlib/",
-          "accessedAt": "2026-10-20",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261020000000/https://pypi.org/simple/pathlib/",
           "archivedAt": "2026-10-20"
         },
         {
           "title": "Project status markers (PEP 792)",
           "url": "https://packaging.python.org/specifications/project-status-markers/",
-          "accessedAt": "2026-10-20",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261020000000/https://packaging.python.org/specifications/project-status-markers/",
           "archivedAt": "2026-10-20"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-20",
-        "reviewedAt": "2026-10-20",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -4033,7 +4058,12 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "PyPI provides the archived project status without an effective date. Human review pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/simple/pathlib/",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "python.package.pil.archived",
@@ -4048,31 +4078,32 @@
         {
           "title": "PIL on PyPI",
           "url": "https://pypi.org/project/pil/",
-          "accessedAt": "2026-10-20",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261020000000/https://pypi.org/project/pil/",
           "archivedAt": "2026-10-20"
         },
         {
           "title": "PIL project status (PyPI Simple API)",
           "url": "https://pypi.org/simple/pil/",
-          "accessedAt": "2026-10-20",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261020000000/https://pypi.org/simple/pil/",
           "archivedAt": "2026-10-20"
         },
         {
           "title": "Project status markers (PEP 792)",
           "url": "https://packaging.python.org/specifications/project-status-markers/",
-          "accessedAt": "2026-10-20",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261020000000/https://packaging.python.org/specifications/project-status-markers/",
           "archivedAt": "2026-10-20"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-20",
-        "reviewedAt": "2026-10-20",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -4112,7 +4143,12 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "PyPI provides the archived project status without an effective date. Human review pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/simple/pil/",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "python.package.typing.archived",
@@ -4127,31 +4163,32 @@
         {
           "title": "typing on PyPI",
           "url": "https://pypi.org/project/typing/",
-          "accessedAt": "2026-10-20",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261020000000/https://pypi.org/project/typing/",
           "archivedAt": "2026-10-20"
         },
         {
           "title": "typing project status (PyPI Simple API)",
           "url": "https://pypi.org/simple/typing/",
-          "accessedAt": "2026-10-20",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261020000000/https://pypi.org/simple/typing/",
           "archivedAt": "2026-10-20"
         },
         {
           "title": "Project status markers (PEP 792)",
           "url": "https://packaging.python.org/specifications/project-status-markers/",
-          "accessedAt": "2026-10-20",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261020000000/https://packaging.python.org/specifications/project-status-markers/",
           "archivedAt": "2026-10-20"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-20",
-        "reviewedAt": "2026-10-20",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -4191,7 +4228,12 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "PyPI provides the archived project status without an effective date. Human review pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/simple/typing/",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "python.package.django-1.3.eol",

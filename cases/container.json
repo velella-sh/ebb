@@ -354,6 +354,16 @@
       "purl": "pkg:generic/centos",
       "version": "9.0.0",
       "rules": []
+    },
+    {
+      "purl": "pkg:generic/dockerfile",
+      "version": "1.13.0",
+      "rules": ["container.dockerfile.legacy-env-format", "container.dockerfile.maintainer"]
+    },
+    {
+      "purl": "pkg:generic/dockerfile-tool",
+      "version": "1.13.0",
+      "rules": []
     }
   ]
 }
