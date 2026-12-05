@@ -62,87 +62,62 @@
       },
       "1.25": {
         "removed": 19,
-        "covered": 0
+        "covered": 19
       },
       "1.26": {
         "removed": 17,
-        "covered": 0
+        "covered": 17
       },
       "1.27": {
         "removed": 14,
-        "covered": 0
+        "covered": 14
       },
       "1.28": {
         "removed": 16,
-        "covered": 0
+        "covered": 16
       },
       "1.29": {
         "removed": 14,
-        "covered": 0
+        "covered": 14
       },
       "1.30": {
         "removed": 12,
-        "covered": 0
+        "covered": 12
       },
       "1.31": {
         "removed": 17,
-        "covered": 0
+        "covered": 17
       },
       "1.32": {
         "removed": 15,
-        "covered": 0
+        "covered": 15
       },
       "1.33": {
         "removed": 16,
-        "covered": 0
+        "covered": 16
       },
       "1.34": {
         "removed": 2,
-        "covered": 0
+        "covered": 2
       },
       "1.35": {
         "removed": 5,
-        "covered": 0
+        "covered": 5
       },
       "1.36": {
         "removed": 4,
-        "covered": 0
+        "covered": 4
       },
       "1.37": {
         "removed": 3,
-        "covered": 0
+        "covered": 3
       }
     },
     "gaps": [
       {
-        "name": "APIListChunking",
-        "release": "1.33",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "APIPriorityAndFairness",
-        "release": "1.31",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "APISelfSubjectReview",
-        "release": "1.30",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
         "name": "Accelerators",
         "release": "1.12",
         "reason": "Removed before Kubernetes 1.25"
-      },
-      {
-        "name": "AdmissionWebhookMatchConditions",
-        "release": "1.33",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "AdvancedAuditing",
-        "release": "1.28",
-        "reason": "No registry rule covers the verified removal date and range"
       },
       {
         "name": "AffinityInAnnotations",
@@ -150,34 +125,9 @@
         "reason": "Removed before Kubernetes 1.25"
       },
       {
-        "name": "AggregatedDiscoveryEndpoint",
-        "release": "1.33",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
         "name": "AllowExtTrafficLocalEndpoints",
         "release": "1.10",
         "reason": "Removed before Kubernetes 1.25"
-      },
-      {
-        "name": "AllowInsecureBackendProxy",
-        "release": "1.26",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "AllowServiceLBStatusOnNonLB",
-        "release": "1.35",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "AppArmor",
-        "release": "1.33",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "AppArmorFields",
-        "release": "1.33",
-        "reason": "No registry rule covers the verified removal date and range"
       },
       {
         "name": "AttachVolumeLimit",
@@ -200,11 +150,6 @@
         "reason": "Removed before Kubernetes 1.25"
       },
       {
-        "name": "CPUManager",
-        "release": "1.33",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
         "name": "CRIContainerLogRotation",
         "release": "1.23",
         "reason": "Removed before Kubernetes 1.25"
@@ -220,29 +165,9 @@
         "reason": "Removed before Kubernetes 1.25"
       },
       {
-        "name": "CSIInlineVolume",
-        "release": "1.27",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "CSIMigration",
-        "release": "1.27",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "CSIMigrationAWS",
-        "release": "1.27",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
         "name": "CSIMigrationAWSComplete",
         "release": "1.22",
         "reason": "Removed before Kubernetes 1.25"
-      },
-      {
-        "name": "CSIMigrationAzureDisk",
-        "release": "1.27",
-        "reason": "No registry rule covers the verified removal date and range"
       },
       {
         "name": "CSIMigrationAzureDiskComplete",
@@ -250,19 +175,9 @@
         "reason": "Removed before Kubernetes 1.25"
       },
       {
-        "name": "CSIMigrationAzureFile",
-        "release": "1.30",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
         "name": "CSIMigrationAzureFileComplete",
         "release": "1.22",
         "reason": "Removed before Kubernetes 1.25"
-      },
-      {
-        "name": "CSIMigrationGCE",
-        "release": "1.28",
-        "reason": "No registry rule covers the verified removal date and range"
       },
       {
         "name": "CSIMigrationGCEComplete",
@@ -270,39 +185,14 @@
         "reason": "Removed before Kubernetes 1.25"
       },
       {
-        "name": "CSIMigrationOpenStack",
-        "release": "1.26",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
         "name": "CSIMigrationOpenStackComplete",
         "release": "1.22",
         "reason": "Removed before Kubernetes 1.25"
       },
       {
-        "name": "CSIMigrationPortworx",
-        "release": "1.36",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "CSIMigrationRBD",
-        "release": "1.31",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "CSIMigrationvSphere",
-        "release": "1.29",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
         "name": "CSIMigrationvSphereComplete",
         "release": "1.23",
         "reason": "Removed before Kubernetes 1.25"
-      },
-      {
-        "name": "CSINodeExpandSecret",
-        "release": "1.31",
-        "reason": "No registry rule covers the verified removal date and range"
       },
       {
         "name": "CSINodeInfo",
@@ -315,59 +205,9 @@
         "reason": "Removed before Kubernetes 1.25"
       },
       {
-        "name": "CSIServiceAccountToken",
-        "release": "1.25",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "CSIStorageCapacity",
-        "release": "1.28",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "CSIVolumeFSGroupPolicy",
-        "release": "1.26",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "CSRDuration",
-        "release": "1.26",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "CloudDualStackNodeIPs",
-        "release": "1.32",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "ComponentSLIs",
-        "release": "1.35",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "ConfigurableFSGroupPolicy",
-        "release": "1.26",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "ConsistentHTTPGetHandlers",
-        "release": "1.31",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "ControllerManagerLeaderMigration",
-        "release": "1.27",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
         "name": "CronJobControllerV2",
         "release": "1.24",
         "reason": "Removed before Kubernetes 1.25"
-      },
-      {
-        "name": "CronJobTimeZone",
-        "release": "1.29",
-        "reason": "No registry rule covers the verified removal date and range"
       },
       {
         "name": "CustomPodDNS",
@@ -395,84 +235,14 @@
         "reason": "Removed before Kubernetes 1.25"
       },
       {
-        "name": "CustomResourceValidationExpressions",
-        "release": "1.31",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
         "name": "CustomResourceWebhookConversion",
         "release": "1.19",
         "reason": "Removed before Kubernetes 1.25"
       },
       {
-        "name": "DRAControlPlaneController",
-        "release": "1.32",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "DaemonSetUpdateSurge",
-        "release": "1.27",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "DefaultHostNetworkHostPortsInPodTemplates",
-        "release": "1.31",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "DefaultPodTopologySpread",
-        "release": "1.26",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "DelegateFSGroupToCSIDriver",
-        "release": "1.28",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "DevicePluginCDIDevices",
-        "release": "1.34",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "DevicePlugins",
-        "release": "1.28",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "DisableAcceleratorUsageMetrics",
-        "release": "1.28",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "DisableCloudProviders",
-        "release": "1.33",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "DisableKubeletCloudCredentialProviders",
-        "release": "1.33",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "DownwardAPIHugePages",
-        "release": "1.29",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "DryRun",
-        "release": "1.28",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
         "name": "DynamicAuditing",
         "release": "1.20",
         "reason": "Removed before Kubernetes 1.25"
-      },
-      {
-        "name": "DynamicKubeletConfig",
-        "release": "1.26",
-        "reason": "No registry rule covers the verified removal date and range"
       },
       {
         "name": "DynamicProvisioningScheduling",
@@ -482,11 +252,6 @@
         "name": "DynamicVolumeProvisioning",
         "release": "1.13",
         "reason": "Removed before Kubernetes 1.25"
-      },
-      {
-        "name": "EfficientWatchResumption",
-        "release": "1.33",
-        "reason": "No registry rule covers the verified removal date and range"
       },
       {
         "name": "EnableAggregatedDiscoveryTimeout",
@@ -499,64 +264,14 @@
         "reason": "Removed before Kubernetes 1.25"
       },
       {
-        "name": "EndpointSlice",
-        "release": "1.25",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "EndpointSliceNodeName",
-        "release": "1.25",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "EndpointSliceProxying",
-        "release": "1.25",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "EndpointSliceTerminatingCondition",
-        "release": "1.28",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "EphemeralContainers",
-        "release": "1.27",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
         "name": "EvenPodsSpread",
         "release": "1.22",
         "reason": "Removed before Kubernetes 1.25"
       },
       {
-        "name": "ExpandCSIVolumes",
-        "release": "1.27",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "ExpandInUsePersistentVolumes",
-        "release": "1.27",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "ExpandPersistentVolumes",
-        "release": "1.27",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "ExpandedDNSConfig",
-        "release": "1.30",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
         "name": "ExperimentalCriticalPodAnnotation",
         "release": "1.17",
         "reason": "Removed before Kubernetes 1.25"
-      },
-      {
-        "name": "ExperimentalHostUserNamespaceDefaulting",
-        "release": "1.30",
-        "reason": "No registry rule covers the verified removal date and range"
       },
       {
         "name": "ExternalPolicyForExternalIP",
@@ -569,36 +284,6 @@
         "reason": "Removed before Kubernetes 1.25"
       },
       {
-        "name": "GRPCContainerProbe",
-        "release": "1.29",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "GangScheduling",
-        "release": "1.37",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "GenericEphemeralVolume",
-        "release": "1.25",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "HPAContainerMetrics",
-        "release": "1.32",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "HonorPVReclaimPolicy",
-        "release": "1.36",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "HugePageStorageMediumSize",
-        "release": "1.25",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
         "name": "HugePages",
         "release": "1.17",
         "reason": "Removed before Kubernetes 1.25"
@@ -609,114 +294,9 @@
         "reason": "Removed before Kubernetes 1.25"
       },
       {
-        "name": "IPTablesOwnershipCleanup",
-        "release": "1.30",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "IPv6DualStack",
-        "release": "1.25",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "IdentifyPodOS",
-        "release": "1.27",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "ImmutableEphemeralVolumes",
-        "release": "1.25",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "InTreePluginAWSUnregister",
-        "release": "1.31",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "InTreePluginAzureDiskUnregister",
-        "release": "1.31",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "InTreePluginAzureFileUnregister",
-        "release": "1.31",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "InTreePluginGCEUnregister",
-        "release": "1.31",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "InTreePluginOpenStackUnregister",
-        "release": "1.31",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "InTreePluginPortworxUnregister",
-        "release": "1.36",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "InTreePluginRBDUnregister",
-        "release": "1.31",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "InTreePluginvSphereUnregister",
-        "release": "1.31",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "IndexedJob",
-        "release": "1.26",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "IngressClassNamespacedParams",
-        "release": "1.25",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
         "name": "Initializers",
         "release": "1.15",
         "reason": "Removed before Kubernetes 1.25"
-      },
-      {
-        "name": "JobMutableNodeSchedulingDirectives",
-        "release": "1.29",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "JobPodFailurePolicy",
-        "release": "1.33",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "JobReadyPods",
-        "release": "1.31",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "JobTrackingWithFinalizers",
-        "release": "1.29",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "KMSv2",
-        "release": "1.32",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "KMSv2KDF",
-        "release": "1.32",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "KubeProxyDrainingTerminatingNodes",
-        "release": "1.33",
-        "reason": "No registry rule covers the verified removal date and range"
       },
       {
         "name": "KubeletConfigFile",
@@ -724,69 +304,14 @@
         "reason": "Removed before Kubernetes 1.25"
       },
       {
-        "name": "KubeletCredentialProviders",
-        "release": "1.29",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
         "name": "KubeletPluginsWatcher",
         "release": "1.17",
         "reason": "Removed before Kubernetes 1.25"
       },
       {
-        "name": "KubeletPodResources",
-        "release": "1.30",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "KubeletPodResourcesGetAllocatable",
-        "release": "1.30",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
         "name": "LegacyNodeRoleBehavior",
         "release": "1.23",
         "reason": "Removed before Kubernetes 1.25"
-      },
-      {
-        "name": "LegacyServiceAccountTokenCleanUp",
-        "release": "1.32",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "LegacyServiceAccountTokenNoAutoGeneration",
-        "release": "1.29",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "LegacyServiceAccountTokenTracking",
-        "release": "1.30",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "LoadBalancerIPMode",
-        "release": "1.35",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "LocalStorageCapacityIsolation",
-        "release": "1.27",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "MinDomainsInPodTopologySpread",
-        "release": "1.32",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "MinimizeIPTablesRestore",
-        "release": "1.30",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "MixedProtocolLBService",
-        "release": "1.28",
-        "reason": "No registry rule covers the verified removal date and range"
       },
       {
         "name": "MountContainers",
@@ -799,29 +324,9 @@
         "reason": "Removed before Kubernetes 1.25"
       },
       {
-        "name": "MultiCIDRRangeAllocator",
-        "release": "1.29",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
         "name": "NamespaceDefaultLabelName",
         "release": "1.24",
         "reason": "Removed before Kubernetes 1.25"
-      },
-      {
-        "name": "NetworkPolicyEndPort",
-        "release": "1.27",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "NetworkPolicyStatus",
-        "release": "1.28",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "NewVolumeManagerReconstruction",
-        "release": "1.32",
-        "reason": "No registry rule covers the verified removal date and range"
       },
       {
         "name": "NodeDisruptionExclusion",
@@ -834,26 +339,6 @@
         "reason": "Removed before Kubernetes 1.25"
       },
       {
-        "name": "NodeOutOfServiceVolumeDetach",
-        "release": "1.32",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "NonPreemptingPriority",
-        "release": "1.26",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "OpenAPIV3",
-        "release": "1.29",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "PDBUnhealthyPodEvictionPolicy",
-        "release": "1.33",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
         "name": "PVCProtection",
         "release": "1.11",
         "reason": "Removed before Kubernetes 1.25"
@@ -862,41 +347,6 @@
         "name": "PersistentLocalVolumes",
         "release": "1.17",
         "reason": "Removed before Kubernetes 1.25"
-      },
-      {
-        "name": "PersistentVolumeLastPhaseTransitionTime",
-        "release": "1.33",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "PodAffinityNamespaceSelector",
-        "release": "1.26",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "PodDisruptionBudget",
-        "release": "1.26",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "PodDisruptionConditions",
-        "release": "1.34",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "PodHasNetworkCondition",
-        "release": "1.28",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "PodHostIPs",
-        "release": "1.32",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "PodOverhead",
-        "release": "1.26",
-        "reason": "No registry rule covers the verified removal date and range"
       },
       {
         "name": "PodPriority",
@@ -909,54 +359,14 @@
         "reason": "Removed before Kubernetes 1.25"
       },
       {
-        "name": "PodSecurity",
-        "release": "1.28",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
         "name": "PodShareProcessNamespace",
         "release": "1.20",
         "reason": "Removed before Kubernetes 1.25"
       },
       {
-        "name": "PreferNominatedNode",
-        "release": "1.26",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "ProbeTerminationGracePeriod",
-        "release": "1.29",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "ProxyTerminatingEndpoints",
-        "release": "1.30",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
         "name": "ReadOnlyAPIDataVolumes",
         "release": "1.11",
         "reason": "Removed before Kubernetes 1.25"
-      },
-      {
-        "name": "ReadWriteOncePod",
-        "release": "1.31",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "RelaxedDNSSearchValidation",
-        "release": "1.37",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "RemainingItemCount",
-        "release": "1.33",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "RemoveSelfLink",
-        "release": "1.30",
-        "reason": "No registry rule covers the verified removal date and range"
       },
       {
         "name": "RequestManagement",
@@ -974,11 +384,6 @@
         "reason": "Removed before Kubernetes 1.25"
       },
       {
-        "name": "RetroactiveDefaultStorageClass",
-        "release": "1.29",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
         "name": "RootCAConfigMap",
         "release": "1.23",
         "reason": "Removed before Kubernetes 1.25"
@@ -994,11 +399,6 @@
         "reason": "Removed before Kubernetes 1.25"
       },
       {
-        "name": "RuntimeClass",
-        "release": "1.25",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
         "name": "SCTPSupport",
         "release": "1.23",
         "reason": "Removed before Kubernetes 1.25"
@@ -1007,31 +407,6 @@
         "name": "ScheduleDaemonSetPods",
         "release": "1.19",
         "reason": "Removed before Kubernetes 1.25"
-      },
-      {
-        "name": "SeccompDefault",
-        "release": "1.29",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "SecurityContextDeny",
-        "release": "1.30",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "SelectorIndex",
-        "release": "1.26",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "ServerSideApply",
-        "release": "1.32",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "ServerSideFieldValidation",
-        "release": "1.32",
-        "reason": "No registry rule covers the verified removal date and range"
       },
       {
         "name": "ServiceAccountIssuerDiscovery",
@@ -1044,26 +419,6 @@
         "reason": "Removed before Kubernetes 1.25"
       },
       {
-        "name": "ServiceIPStaticSubrange",
-        "release": "1.28",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "ServiceInternalTrafficPolicy",
-        "release": "1.28",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "ServiceLBNodePortControl",
-        "release": "1.26",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "ServiceLoadBalancerClass",
-        "release": "1.26",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
         "name": "ServiceLoadBalancerFinalizer",
         "release": "1.21",
         "reason": "Removed before Kubernetes 1.25"
@@ -1074,54 +429,14 @@
         "reason": "Removed before Kubernetes 1.25"
       },
       {
-        "name": "ServiceNodePortStaticSubrange",
-        "release": "1.31",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
         "name": "ServiceTopology",
         "release": "1.23",
         "reason": "Removed before Kubernetes 1.25"
       },
       {
-        "name": "SetHostnameAsFQDN",
-        "release": "1.25",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "SizeMemoryBackedVolumes",
-        "release": "1.35",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "SkipReadOnlyValidationGCE",
-        "release": "1.31",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "StableLoadBalancerNodeSet",
-        "release": "1.32",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
         "name": "StartupProbe",
         "release": "1.24",
         "reason": "Removed before Kubernetes 1.25"
-      },
-      {
-        "name": "StatefulSetMinReadySeconds",
-        "release": "1.27",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "StorageObjectInUseProtection",
-        "release": "1.25",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "StreamingProxyRedirects",
-        "release": "1.25",
-        "reason": "No registry rule covers the verified removal date and range"
       },
       {
         "name": "SupportIPVSProxyMode",
@@ -1139,19 +454,9 @@
         "reason": "Removed before Kubernetes 1.25"
       },
       {
-        "name": "SuspendJob",
-        "release": "1.26",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
         "name": "Sysctls",
         "release": "1.23",
         "reason": "Removed before Kubernetes 1.25"
-      },
-      {
-        "name": "TTLAfterFinished",
-        "release": "1.25",
-        "reason": "No registry rule covers the verified removal date and range"
       },
       {
         "name": "TaintBasedEvictions",
@@ -1174,41 +479,6 @@
         "reason": "Removed before Kubernetes 1.25"
       },
       {
-        "name": "TopologyAwareHints",
-        "release": "1.36",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "TopologyManager",
-        "release": "1.29",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "UserNamespacesPodSecurityStandards",
-        "release": "1.35",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "UserNamespacesStatelessPodsSupport",
-        "release": "1.28",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "ValidateProxyRedirects",
-        "release": "1.25",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "ValidatingAdmissionPolicy",
-        "release": "1.32",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "VolumeCapacityPriority",
-        "release": "1.33",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
         "name": "VolumePVCDataSource",
         "release": "1.22",
         "reason": "Removed before Kubernetes 1.25"
@@ -1224,54 +494,14 @@
         "reason": "Removed before Kubernetes 1.25"
       },
       {
-        "name": "VolumeSubpath",
-        "release": "1.25",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "VolumeSubpathEnvExpansion",
-        "release": "1.25",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "WarningHeaders",
-        "release": "1.25",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "WatchBookmark",
-        "release": "1.33",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "WindowsEndpointSliceProxying",
-        "release": "1.25",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
         "name": "WindowsGMSA",
         "release": "1.19",
         "reason": "Removed before Kubernetes 1.25"
       },
       {
-        "name": "WindowsHostProcessContainers",
-        "release": "1.28",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
         "name": "WindowsRunAsUserName",
         "release": "1.21",
         "reason": "Removed before Kubernetes 1.25"
-      },
-      {
-        "name": "WorkloadAwarePreemption",
-        "release": "1.37",
-        "reason": "No registry rule covers the verified removal date and range"
-      },
-      {
-        "name": "ZeroLimitedNominalConcurrencyShares",
-        "release": "1.32",
-        "reason": "No registry rule covers the verified removal date and range"
       }
     ]
   },
@@ -1280,7 +510,7 @@
     "observed": 228,
     "chartWideDeprecated": 27,
     "olderOnly": 2,
-    "covered": 0,
+    "covered": 17,
     "gaps": [
       {
         "chart": "cert-manager/cert-manager",
@@ -1295,67 +525,11 @@
         "reason": "Registry coverage does not match the publisher's flagged chart versions"
       },
       {
-        "chart": "argo/argo",
-        "reason": "Registry coverage does not match the publisher's flagged chart versions"
-      },
-      {
         "chart": "argo/argocd-applicationset",
         "reason": "Registry coverage does not match the publisher's flagged chart versions"
       },
       {
-        "chart": "grafana/grafana",
-        "reason": "Registry coverage does not match the publisher's flagged chart versions"
-      },
-      {
-        "chart": "grafana/loki-stack",
-        "reason": "Registry coverage does not match the publisher's flagged chart versions"
-      },
-      {
-        "chart": "grafana/promtail",
-        "reason": "Registry coverage does not match the publisher's flagged chart versions"
-      },
-      {
-        "chart": "grafana/tempo",
-        "reason": "Registry coverage does not match the publisher's flagged chart versions"
-      },
-      {
-        "chart": "grafana/k8s-monitoring",
-        "reason": "Registry coverage does not match the publisher's flagged chart versions"
-      },
-      {
-        "chart": "grafana/tempo-distributed",
-        "reason": "Registry coverage does not match the publisher's flagged chart versions"
-      },
-      {
-        "chart": "grafana/loki-distributed",
-        "reason": "Registry coverage does not match the publisher's flagged chart versions"
-      },
-      {
-        "chart": "grafana/lgtm-distributed",
-        "reason": "Registry coverage does not match the publisher's flagged chart versions"
-      },
-      {
-        "chart": "grafana/grafana-agent-operator",
-        "reason": "Registry coverage does not match the publisher's flagged chart versions"
-      },
-      {
-        "chart": "bitnami/kubeapps",
-        "reason": "Registry coverage does not match the publisher's flagged chart versions"
-      },
-      {
-        "chart": "bitnami/spring-cloud-dataflow",
-        "reason": "Registry coverage does not match the publisher's flagged chart versions"
-      },
-      {
         "chart": "bitnami/dokuwiki",
-        "reason": "Registry coverage does not match the publisher's flagged chart versions"
-      },
-      {
-        "chart": "bitnami/owncloud",
-        "reason": "Registry coverage does not match the publisher's flagged chart versions"
-      },
-      {
-        "chart": "bitnami/mediawiki",
         "reason": "Registry coverage does not match the publisher's flagged chart versions"
       },
       {
@@ -1364,10 +538,6 @@
       },
       {
         "chart": "bitnami/joomla",
-        "reason": "Registry coverage does not match the publisher's flagged chart versions"
-      },
-      {
-        "chart": "bitnami/prestashop",
         "reason": "Registry coverage does not match the publisher's flagged chart versions"
       },
       {
@@ -1553,10 +723,6 @@
       {
         "chart": "artifact-hub/artifact-hub",
         "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "community-charts/kserve",
-        "reason": "Registry coverage does not match the publisher's flagged chart versions"
       },
       {
         "chart": "mojo2600/pihole",
@@ -1961,10 +1127,6 @@
       {
         "chart": "ananace-charts/netbox",
         "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "stevehipwell/istio-operator",
-        "reason": "Registry coverage does not match the publisher's flagged chart versions"
       },
       {
         "chart": "stevehipwell/jira-software",

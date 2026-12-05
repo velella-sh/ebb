@@ -226,7 +226,7 @@ export function helmDeprecatedImporter(
           severity: "medium",
           confidence: "likely",
           confidenceNote:
-            "The publisher index records the affected chart versions. The draft awaits maintainer and archive review.",
+            "The publisher index records the affected chart versions. Human review is required for confirmed confidence.",
           noDeadline: { reason: "vendor-gives-no-date", source: url, checkedAt: isoDate(context.now) },
           title: `${repository}/${name} Helm chart ${latest ? "is deprecated" : "has deprecated versions"}`,
           summary: latest
