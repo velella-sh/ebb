@@ -65,6 +65,7 @@ test("the built audit reports the old and current reference-day forms on the roo
     [
       ["options.asOf", false],
       ["asOf", true],
+      ["options.asOf", false],
     ],
   );
 });

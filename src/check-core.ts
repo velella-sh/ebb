@@ -43,6 +43,20 @@ export type CheckMatch = ResultMatch;
 /** Lifecycle status, matching rules, and the original version string. */
 export type CheckResult = Result;
 
+/** An answer for a component whose version is unknown. */
+export interface VersionlessCheckResult {
+  /** A proven lifecycle verdict, a request for a version, or no component rules. */
+  status: Exclude<CheckStatus, "ok"> | "version-dependent" | "no-data";
+  /** Null because neither the caller nor the PURL supplies a version. */
+  version: null;
+  /** Confirmed matches whose rules cover every version. */
+  matches: CheckMatch[];
+  /** Possible rules when a version is required to resolve the verdict. */
+  candidateRuleIds?: string[];
+  /** UTC reference day, when supplied. */
+  asOf?: string;
+}
+
 /** Options for evaluating components against the current lifecycle rules. */
 export interface CheckOptions {
   /** UTC calendar day (YYYY-MM-DD) for deadline countdowns. */
@@ -52,6 +66,12 @@ export interface CheckOptions {
 /** @internal Resolve the old positional day and the options object to the same input. */
 export function checkReferenceDay(options?: CheckOptions | string): string | undefined {
   return typeof options === "object" && options !== null ? options.asOf : options;
+}
+
+/** @internal Only resolve an embedded version when no explicit version was supplied. */
+export function versionForCheck(purlOrName: string, version?: string): string | undefined {
+  if (version !== undefined || !purlOrName.toLowerCase().startsWith("pkg:")) return version;
+  return parsePurl(normalizePurl(purlOrName)).version;
 }
 
 /**
@@ -220,11 +240,10 @@ function endOfLifeMonthFromRule(rule: RegistryV2Rule): string | undefined {
 
 function toCheckMatch(
   rule: RegistryV2Rule,
-  version: string,
+  date: string | null,
   asOf: string | undefined,
   matchedVia?: "alias",
 ): CheckMatch {
-  const date = deadlineForVersion(rule, version) ?? null;
   const endOfLifeMonth = endOfLifeMonthFromRule(rule);
   const match: CheckMatch = {
     ruleId: rule.id,
@@ -272,6 +291,26 @@ export function orderMatches(matches: readonly CheckMatch[]): CheckMatch[] {
     .map(({ match }) => match);
 }
 
+/** @internal Check only universal component rules when no version can be evaluated. */
+export function checkWithoutVersion(
+  candidates: readonly RegistryV2Rule[],
+  asOf: string | undefined,
+  matchedVia?: "alias",
+): VersionlessCheckResult {
+  const context = { version: null, ...(asOf !== undefined ? { asOf } : {}) };
+  const matches = orderMatches(
+    candidates
+      .filter((rule) => getCompiledVers(rule).all)
+      .map((rule) =>
+        toCheckMatch(rule, rule["x-release-line-deadlines"] ? null : (rule.deadline ?? null), asOf, matchedVia),
+      ),
+  );
+  const status = statusFromMatches(matches);
+  if (status !== "ok") return { ...context, status, matches };
+  if (candidates.length === 0) return { ...context, status: "no-data", matches };
+  return { ...context, status: "version-dependent", matches, candidateRuleIds: candidates.map((rule) => rule.id) };
+}
+
 /**
  * Judges a package at `version` against the active lifecycle rules. Offline; no network.
  * Synchronous: reads active data via {@link getActiveDataSync}, so the first call can block
@@ -288,15 +327,22 @@ export function orderMatches(matches: readonly CheckMatch[]): CheckMatch[] {
  * always `null`, and `asOf` is omitted from the result). An invalid `asOf` throws.
  * @deprecated Import `check` from `@velella/ebb` instead. Subpath imports will be removed in 1.0.
  */
-export function check(purlOrName: string, version: string, asOf?: string): CheckResult {
+export function check(purlOrName: string, version: string, asOf?: string): CheckResult;
+/** @deprecated Import `check` from `@velella/ebb` instead. Subpath imports will be removed in 1.0. */
+export function check(purlOrName: string, version?: string, asOf?: string): CheckResult | VersionlessCheckResult;
+export function check(purlOrName: string, versionInput?: string, asOf?: string): CheckResult | VersionlessCheckResult {
   // Validate asOf even when no rule matches, so callers never see an unchecked day.
   if (asOf !== undefined) daysUntil(null, asOf);
   const { rules: candidates, matchedVia } = checkCandidates(purlOrName);
+  const version = versionForCheck(purlOrName, versionInput);
+  if (version === undefined) return checkWithoutVersion(candidates, asOf, matchedVia);
   const normalised = requireVersionInput(version);
   const matchingRules = candidates.filter((rule) => ruleMatchesVersion(rule, version, normalised));
   const extRule = matchingRules.find((rule) => rule.event === "end-of-extended-support");
   const extendedSupportUntil = extRule?.deadline;
-  const matches = orderMatches(matchingRules.map((rule) => toCheckMatch(rule, normalised, asOf, matchedVia)));
+  const matches = orderMatches(
+    matchingRules.map((rule) => toCheckMatch(rule, deadlineForVersion(rule, normalised) ?? null, asOf, matchedVia)),
+  );
   let status = statusFromMatches(matches);
   if (extendedSupportUntil) {
     if (asOf !== undefined) {

@@ -13,6 +13,7 @@ import {
   checkReferenceDay,
   type CheckResult,
   type CheckStatus,
+  type VersionlessCheckResult,
   check as checkImpl,
 } from "./check-core.js";
 import { createBundledLoader } from "./data/bundled-loader.js";
@@ -21,7 +22,7 @@ import { setDataLoader } from "./data/load.js";
 // Ensure bundled in-memory data loader is active by default in browser/edge
 setDataLoader(createBundledLoader());
 
-export type { CheckEvent, CheckMatch, CheckOptions, CheckResult, CheckStatus };
+export type { CheckEvent, CheckMatch, CheckOptions, CheckResult, CheckStatus, VersionlessCheckResult };
 
 export {
   type CreateEbbOptions,
@@ -72,7 +73,17 @@ export function check(purlOrName: string, version: string, options?: CheckOption
  * @deprecated Use `check(purlOrName, version, { asOf })` instead.
  */
 export function check(purlOrName: string, version: string, asOf?: string): CheckResult;
-export function check(purlOrName: string, version: string, options?: CheckOptions | string): CheckResult {
+/** Uses the PURL's version if present, or checks rules that cover every version. */
+export function check(
+  purlOrName: string,
+  version?: string,
+  options?: CheckOptions,
+): CheckResult | VersionlessCheckResult;
+export function check(
+  purlOrName: string,
+  version?: string,
+  options?: CheckOptions | string,
+): CheckResult | VersionlessCheckResult {
   return checkImpl(purlOrName, version, checkReferenceDay(options));
 }
 

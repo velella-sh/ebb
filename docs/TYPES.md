@@ -24,6 +24,10 @@ export interface CheckResult {
 }
 ```
 
+### `VersionlessCheckResult`
+
+Returned when neither the caller nor the PURL supplies a version. The `version` field is `null`. A lifecycle verdict includes only universally applicable rules in `matches`. The `version-dependent` verdict includes `candidateRuleIds` with an empty `matches` array. The `no-data` verdict indicates that no component rules are available. The optional `asOf` field is the UTC reference day.
+
 ### `CheckStatus`
 Primary verdict union for a checked component:
 ```ts
@@ -132,6 +136,7 @@ Scoped instance interface returned by `createEbb`:
 export interface EbbInstance {
   readonly loadedEcosystems: readonly string[];
   check(purlOrName: string, version: string, asOf?: string): CheckResult;
+  check(purlOrName: string, version?: string, options?: CheckOptions): CheckResult | VersionlessCheckResult;
   checkAll(items: Iterable<CheckAllItem>): CheckAllResult;
   replacementFor(purl: string, version: string): string | null;
   rulesFor(purl: string, options?: RulesForOptions): Rule[];

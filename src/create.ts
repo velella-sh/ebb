@@ -11,9 +11,12 @@ import {
   checkReferenceDay,
   type CheckResult,
   type CheckStatus,
+  type VersionlessCheckResult,
+  checkWithoutVersion,
   normalizeVersionInput,
   orderMatches,
   ruleMatchesVersion,
+  versionForCheck,
 } from "./check-core.js";
 import { type CheckAllItem, type CheckAllResult, checkAllWith } from "./check-all-core.js";
 import { formatReplacement } from "./replacement-core.js";
@@ -72,6 +75,8 @@ export interface EbbInstance {
    * @deprecated Use `check(purlOrName, version, { asOf })` instead.
    */
   check(purlOrName: string, version: string, asOf?: string): CheckResult;
+  /** Uses the PURL's version if present, or checks rules that cover every version. */
+  check(purlOrName: string, version?: string, options?: CheckOptions): CheckResult | VersionlessCheckResult;
   /** Judges an iterable of components against this instance's rules. */
   checkAll(items: Iterable<CheckAllItem>): CheckAllResult;
   /** Returns the recommended replacement component for a deprecated package, or null. */
@@ -180,10 +185,22 @@ export function createEbb(options: CreateEbbOptions): EbbInstance {
     return { rules: [] };
   }
 
-  function instanceCheck(purlOrName: string, version: string, checkOptions?: CheckOptions | string): CheckResult {
+  function instanceCheck(purlOrName: string, version: string, checkOptions?: CheckOptions | string): CheckResult;
+  function instanceCheck(
+    purlOrName: string,
+    version?: string,
+    checkOptions?: CheckOptions,
+  ): CheckResult | VersionlessCheckResult;
+  function instanceCheck(
+    purlOrName: string,
+    versionInput?: string,
+    checkOptions?: CheckOptions | string,
+  ): CheckResult | VersionlessCheckResult {
     const effectiveAsOf = checkReferenceDay(checkOptions) ?? options.asOf;
     if (effectiveAsOf !== undefined) daysUntil(null, effectiveAsOf);
     const { rules: candidates, matchedVia } = candidatesFor(purlOrName);
+    const version = versionForCheck(purlOrName, versionInput);
+    if (version === undefined) return checkWithoutVersion(candidates, effectiveAsOf, matchedVia);
     const normalised = normalizeVersionInput(version);
     if (!normalised) throw new VersError(`Invalid version "${version}".`);
 

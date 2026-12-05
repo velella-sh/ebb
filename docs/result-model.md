@@ -5,7 +5,7 @@ layout: doc
 permalink: /result-model/
 ---
 
-Every `check(purlOrName, version, options?)` call and [`fromLookupProduct`](https://github.com/velella-sh/ebb/blob/main/src/result-compat.ts) conversion returns a `CheckResult` conforming to [`schemas/result.v1.schema.json`](https://github.com/velella-sh/ebb/blob/main/schemas/result.v1.schema.json) (JSON Schema draft `2020-12`). Types live in [`src/result.ts`](https://github.com/velella-sh/ebb/blob/main/src/result.ts), [`src/check.ts`](https://github.com/velella-sh/ebb/blob/main/src/check.ts), and [`src/domain.ts`](https://github.com/velella-sh/ebb/blob/main/src/domain.ts).
+Checking a known version and converting with [`fromLookupProduct`](https://github.com/velella-sh/ebb/blob/main/src/result-compat.ts) both return a `CheckResult` conforming to [`schemas/result.v1.schema.json`](https://github.com/velella-sh/ebb/blob/main/schemas/result.v1.schema.json) (JSON Schema draft `2020-12`). A call without an explicit or embedded version instead returns a [`VersionlessCheckResult`](TYPES.md#versionlesscheckresult), whose `version` is `null`. This form is a library response separate from the versioned JSON result. Types live in [`src/result.ts`](https://github.com/velella-sh/ebb/blob/main/src/result.ts), [`src/check.ts`](https://github.com/velella-sh/ebb/blob/main/src/check.ts), and [`src/domain.ts`](https://github.com/velella-sh/ebb/blob/main/src/domain.ts).
 
 The four legacy type aliases are `Result` → `CheckResult`, `ResultMatch` → `CheckMatch`, `ResultEvent` → `CheckEvent`, and `ResultStatus` → `CheckStatus`.
 

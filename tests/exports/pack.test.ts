@@ -139,6 +139,15 @@ const affectedPins = forecast.groups.flatMap(({ events }) =>
 assert.deepEqual(affectedPins, [["lazygit", "2025-11-01"]]);
 
 const browser = await import("@velella/ebb/browser");
+const scopedCheck = root.createEbb({ ecosystems: ["npm", "github-actions"] }).check;
+for (const evaluate of [root.check, browser.check, scopedCheck]) {
+  const checkout = "pkg:github/actions/checkout";
+  assert.deepEqual(evaluate(checkout + "@4.0.0"), evaluate(checkout, "4.0.0"));
+  assert.equal(evaluate(checkout + "@4.0.0", "5.0.0").status, "ok");
+  assert.equal(evaluate("pkg:npm/request").status, "deprecated");
+  assert.equal(evaluate(checkout).status, "version-dependent");
+  assert.equal(evaluate("pkg:npm/ebb-versionless-test-unknown").status, "no-data");
+}
 for (const { purl, version, rules } of ${JSON.stringify(infrastructureCases)}) {
   for (const api of [root, browser]) {
     assert.deepEqual(api.check(purl, version).matches.map(({ ruleId }) => ruleId).sort(), rules.toSorted());
