@@ -66,8 +66,7 @@ test("library, CLI, and MCP preserve candidates and share the explicit absence d
     const json = JSON.parse(await invoke(["replacement", component, version, "--json"]));
     assert.deepEqual(json, { purl: component, version, ...details });
     const text = await invoke(["replacement", component, version]);
-    assert.match(text, /the vendor names no successor/iu);
-    assert.ok(text.includes(source));
+    assert.equal(text, `The vendor names no successor for ${component}@${version}.\n  Source: ${source}\n`);
 
     const mcp = await replacementForTool.handler({ purl: component, version });
     assert.equal(mcp.isError, false);
