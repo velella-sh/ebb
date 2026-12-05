@@ -143,7 +143,7 @@ node dist/tools/cutoff-report.js --monthly-input paths.json \
 ```
 
 This writes the history JSON, updated index, monthly page and card to the
-output directory. It only reads local recordings and checks the raw file
-digests recorded in the report. The synthetic preview workflow exercises
+output directory. It only reads local recordings and includes each raw
+file’s SHA-256 digest in the report. The synthetic preview workflow exercises
 the signer without recording replies, spending credits, or creating a
 release.
