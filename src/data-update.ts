@@ -11,6 +11,7 @@ import {
   type RollbackCheckTarget,
 } from "./data-bundle.js";
 import { extendsReleaseLog, ReleaseLogError, verifyReleaseLog } from "./data-release-log.js";
+import { DataSignatureError } from "./data-signature.js";
 import {
   ACTIVE_FILE,
   BUNDLE_FILE,
@@ -18,6 +19,7 @@ import {
   defaultCacheDirectory,
   resolveActiveData,
   SIGNATURE_FILE,
+  verifyDataArtifact,
   verifyDataBundle,
 } from "./data-source.js";
 import type { DataSourceOptions, VerifiedDataBundle } from "./data-source.js";
@@ -39,6 +41,9 @@ const MAXIMUM_SIGNATURE_BYTES = 1024 * 1024;
 const MAXIMUM_LISTING_BYTES = 4 * 1024 * 1024;
 const REQUEST_TIMEOUT_MS = 30_000;
 const KEEP_VERSIONS = 3;
+const RELEASE_LOG_FILE = "release-log.jsonl";
+const RELEASE_LOG_SIGNATURE_FILE = `${RELEASE_LOG_FILE}.sigstore.json`;
+const VERIFIED_RELEASE_LOG_FILE = "release-log.verified.json";
 const TAG_PATTERN = /^data-v(\d{4}\.\d{2}\.\d{2}(?:\.\d+)?(?:-[a-zA-Z0-9.]+)?)$/;
 
 export class DataUpdateError extends EbbError {
@@ -111,6 +116,7 @@ type LatestRelease = {
   bundleUrl: string;
   signatureUrl: string;
   releaseLogUrl?: string | undefined;
+  releaseLogSignatureUrl?: string | undefined;
 };
 
 interface Release {
@@ -299,13 +305,15 @@ export function latestDataRelease(
     const bundle = release.assets?.find((asset) => asset.name === `ebb-data-${version}.json`);
     const signature = release.assets?.find((asset) => asset.name === `ebb-data-${version}.json.sigstore.json`);
     if (!bundle || !signature) continue;
-    const releaseLog = release.assets?.find((asset) => asset.name === "release-log.jsonl");
+    const releaseLog = release.assets?.find((asset) => asset.name === RELEASE_LOG_FILE);
+    const releaseLogSignature = release.assets?.find((asset) => asset.name === RELEASE_LOG_SIGNATURE_FILE);
     if (!best || compareBundleVersions(version, best.version) > 0) {
       best = {
         version,
         bundleUrl: bundle.browser_download_url,
         signatureUrl: signature.browser_download_url,
         releaseLogUrl: releaseLog?.browser_download_url,
+        ...(releaseLogSignature ? { releaseLogSignatureUrl: releaseLogSignature.browser_download_url } : {}),
       };
     }
   }
@@ -402,7 +410,7 @@ interface PendingUpdate {
   signer: DataUpdateResult["signer"];
   rules: DataUpdateResult["rules"];
   cache: string;
-  releaseLogText?: string | undefined;
+  releaseLog?: AuthenticatedReleaseLog | undefined;
   releasesEtag?: string | undefined;
 }
 
@@ -557,9 +565,74 @@ function assertNotRollback(
   }
 }
 
-/** Decides what the verified bundle changes on disk, and reports it. Nothing is written when it is already current. */
+interface AuthenticatedReleaseLog {
+  text: string;
+  signature: string;
+}
+
+function authenticateReleaseLog(
+  bytes: Uint8Array,
+  signature: string,
+  options: DataSourceOptions,
+): AuthenticatedReleaseLog {
+  try {
+    verifyDataArtifact(bytes, signature, options);
+  } catch (error) {
+    if (error instanceof DataSignatureError)
+      throw new ReleaseLogError(`Could not authenticate release log: ${error.message}`);
+    throw error;
+  }
+
+  let text: string;
+  try {
+    text = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(bytes);
+  } catch {
+    throw new ReleaseLogError("The authenticated release log is not valid UTF-8.");
+  }
+  verifyReleaseLog(text);
+  return { text, signature };
+}
+
+async function readOptionalFile(path: string): Promise<Buffer | undefined> {
+  try {
+    return await readFile(path);
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return undefined;
+    throw error;
+  }
+}
+
+async function assertHistoryContinues(cache: string, incoming: AuthenticatedReleaseLog, options: DataSourceOptions) {
+  const path = join(cache, "data", VERIFIED_RELEASE_LOG_FILE);
+  const bytes = await readOptionalFile(path);
+  if (!bytes) return;
+
+  let previous: Partial<AuthenticatedReleaseLog> | null;
+  try {
+    previous = JSON.parse(bytes.toString("utf8")) as Partial<AuthenticatedReleaseLog> | null;
+  } catch {
+    throw new ReleaseLogError("The cached verified release log record is not valid JSON.");
+  }
+  if (typeof previous?.text !== "string" || typeof previous.signature !== "string") {
+    throw new ReleaseLogError("The cached verified release log record is incomplete.");
+  }
+
+  const verified = authenticateReleaseLog(Buffer.from(previous.text), previous.signature, options);
+  if (!extendsReleaseLog(verified.text, incoming.text)) {
+    throw new ReleaseLogError("The authenticated release log does not extend the verified cached release log.");
+  }
+}
+
+async function writeVerifiedHistory(cache: string, history: AuthenticatedReleaseLog): Promise<void> {
+  const data = join(cache, "data");
+  // Keep the readable log for existing CLI consumers. Only the atomic authenticated pair is a trust baseline.
+  await writeAtomically(join(data, RELEASE_LOG_FILE), history.text);
+  await writeAtomically(join(data, VERIFIED_RELEASE_LOG_FILE), JSON.stringify(history));
+}
+
+/** Decides what the verified bundle changes on disk, and reports it. An unchanged bundle can still refresh its verified history. */
 async function applyUpdate(pending: PendingUpdate, options: DataUpdateOptions): Promise<DataUpdateResult> {
-  const { bytes, signature, bundle, signer, rules, cache, releasesEtag, releaseLogText } = pending;
+  const { bytes, signature, bundle, signer, rules, cache, releasesEtag, releaseLog } = pending;
   await assertCacheWritable(cache);
 
   try {
@@ -572,12 +645,14 @@ async function applyUpdate(pending: PendingUpdate, options: DataUpdateOptions): 
         const sequence = schemaVersion === DATA_BUNDLE_V2_SCHEMA_VERSION ? bundle.manifest.sequence : undefined;
         const directory = cachedBundleDirectory(cache, version);
         const summary = computeRuleDeltaSummary(rules);
+        if (releaseLog) await assertHistoryContinues(cache, releaseLog, options);
 
         if (
           current.source === "cache" &&
           current.contentDigest === contentDigest &&
           (options.version !== undefined || sequence === undefined || sequence === currentBefore.sequence)
         ) {
+          if (releaseLog) await writeVerifiedHistory(cache, releaseLog);
           if (releasesEtag) {
             try {
               await writeAtomically(join(cache, "data", RELEASES_ETAG_FILE), `${releasesEtag}\n`);
@@ -639,10 +714,8 @@ async function applyUpdate(pending: PendingUpdate, options: DataUpdateOptions): 
         }
 
         await stageBundle(directory, bytes, signature);
+        if (releaseLog) await writeVerifiedHistory(cache, releaseLog);
         await writeAtomically(join(cache, "data", ACTIVE_FILE), `${JSON.stringify({ version })}\n`);
-        if (releaseLogText) {
-          await writeAtomically(join(cache, "data", "release-log.jsonl"), releaseLogText);
-        }
         if (releasesEtag) {
           try {
             await writeAtomically(join(cache, "data", RELEASES_ETAG_FILE), `${releasesEtag}\n`);
@@ -770,16 +843,13 @@ export async function update(options: DataUpdateOptions = {}): Promise<DataUpdat
       options,
     );
 
-    const localLogPath = join(dirname(bundlePath), "release-log.jsonl");
-    let fromReleaseLogText: string | undefined;
-    try {
-      fromReleaseLogText = await readFile(localLogPath, "utf8");
-      if (fromReleaseLogText.trim()) {
-        verifyReleaseLog(fromReleaseLogText);
-      }
-    } catch (err) {
-      if (err instanceof ReleaseLogError) throw err;
-      // file absence is fine for local bundle update
+    let releaseLog: AuthenticatedReleaseLog | undefined;
+    if (options.version === undefined) {
+      const [log, logSignature] = await Promise.all([
+        readOptionalFile(join(dirname(bundlePath), RELEASE_LOG_FILE)),
+        readOptionalFile(join(dirname(bundlePath), RELEASE_LOG_SIGNATURE_FILE)),
+      ]);
+      if (log && logSignature) releaseLog = authenticateReleaseLog(log, logSignature.toString("utf8"), options);
     }
 
     return applyUpdate(
@@ -791,7 +861,7 @@ export async function update(options: DataUpdateOptions = {}): Promise<DataUpdat
         signer: verified.signer,
         rules: await ruleChanges(before, verified.bundle.files),
         cache,
-        releaseLogText: fromReleaseLogText,
+        releaseLog,
       },
       options,
     );
@@ -875,30 +945,18 @@ export async function update(options: DataUpdateOptions = {}): Promise<DataUpdat
   const signature = Buffer.from(sigDl.bytes).toString("utf8");
   const verified = verifyRelease(latest, bytes, signature, options);
 
-  let releaseLogText: string | undefined;
-  if (latest.releaseLogUrl) {
-    const logDl = await download(
-      latest.releaseLogUrl,
-      MAXIMUM_BUNDLE_BYTES,
-      `the release log of ${latest.version}`,
-      request,
-    );
-    releaseLogText = Buffer.from(logDl.bytes).toString("utf8");
-    verifyReleaseLog(releaseLogText);
-    const existingLogPath = join(cache, "data", "release-log.jsonl");
-    try {
-      const existingLog = await readFile(existingLogPath, "utf8");
-      if (existingLog.trim()) {
-        if (!extendsReleaseLog(existingLog, releaseLogText)) {
-          throw new ReleaseLogError(
-            "Downloaded release log does not extend local release log: a past release was changed or removed.",
-          );
-        }
-      }
-    } catch (err) {
-      if (err instanceof ReleaseLogError) throw err;
-      // non-existent local log is fine
-    }
+  let releaseLog: AuthenticatedReleaseLog | undefined;
+  if (options.version === undefined && latest.releaseLogUrl && latest.releaseLogSignatureUrl) {
+    const [log, logSignature] = await Promise.all([
+      download(latest.releaseLogUrl, MAXIMUM_BUNDLE_BYTES, `the release log of ${latest.version}`, request),
+      download(
+        latest.releaseLogSignatureUrl,
+        MAXIMUM_SIGNATURE_BYTES,
+        `the release log signature of ${latest.version}`,
+        request,
+      ),
+    ]);
+    releaseLog = authenticateReleaseLog(log.bytes, Buffer.from(logSignature.bytes).toString("utf8"), options);
   }
 
   return applyUpdate(
@@ -910,7 +968,7 @@ export async function update(options: DataUpdateOptions = {}): Promise<DataUpdat
       signer: verified.signer,
       rules: await ruleChanges(before, verified.bundle.files),
       cache,
-      releaseLogText,
+      releaseLog,
       releasesEtag: latestResult.etag,
     },
     options,

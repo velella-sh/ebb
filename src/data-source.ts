@@ -122,6 +122,26 @@ export interface VerifiedDataBundle {
   signer: VerifiedSigner;
 }
 
+/** @internal Verify a detached data artifact with the reader's configured signer policy. */
+export function verifyDataArtifact(
+  bytes: Uint8Array,
+  signatureJson: string,
+  options: DataSourceOptions,
+  uncompressed?: Uint8Array,
+): VerifiedSigner {
+  const verifySignature = options.verifySignature ?? configured.verifySignature;
+  if (verifySignature) return verifySignature(bytes, signatureJson);
+
+  try {
+    return verifyArtifactSignature(bytes, signatureJson, options.signerPolicy, options.trustedRoot);
+  } catch (error) {
+    if (uncompressed && error instanceof DataSignatureError && error.message.includes("digest mismatch")) {
+      return verifyArtifactSignature(uncompressed, signatureJson, options.signerPolicy, options.trustedRoot);
+    }
+    throw error;
+  }
+}
+
 /**
  * Verifies a downloaded bundle and refuses it unless everything holds: the signature (checked on the exact bytes,
  * before they are trusted enough to parse), the format, compatibility with this Ebb release, completeness, and the
@@ -145,20 +165,7 @@ export function verifyDataBundle(
 
   let signer: VerifiedSigner;
   try {
-    const verifySig = options.verifySignature ?? configured.verifySignature;
-    if (verifySig) {
-      signer = verifySig(bytes, signatureJson);
-    } else {
-      try {
-        signer = verifyArtifactSignature(bytes, signatureJson, options.signerPolicy, options.trustedRoot);
-      } catch (err) {
-        if (isGzip && err instanceof DataSignatureError && err.message.includes("digest mismatch")) {
-          signer = verifyArtifactSignature(rawBytes, signatureJson, options.signerPolicy, options.trustedRoot);
-        } else {
-          throw err;
-        }
-      }
-    }
+    signer = verifyDataArtifact(bytes, signatureJson, options, isGzip ? rawBytes : undefined);
   } catch (error) {
     if (error instanceof DataSignatureError) throw new DataBundleError(error.message);
     throw error;

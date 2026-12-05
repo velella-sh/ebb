@@ -6,7 +6,8 @@ import type { AddressInfo } from "node:net";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { after, before, test } from "node:test";
-import { buildDataBundle, canonicalJson, serializeDataBundle } from "../src/data-bundle.js";
+import { buildDataBundle, canonicalJson, type DataBundle, serializeDataBundle, sha256Hex } from "../src/data-bundle.js";
+import { appendReleaseLog, ReleaseLogError } from "../src/data-release-log.js";
 import { DataSignatureError } from "../src/data-signature.js";
 import { configureActiveData, resolveActiveData, resolveActiveDataSync } from "../src/data-source.js";
 import { DATA_STATUS_SCHEMA_VERSION, dataInfoFrom, dataStatusFrom, getDataStatus } from "../src/data-status.js";
@@ -1107,7 +1108,6 @@ test("update() reads releases from EBB_RELEASES_URL mirror and rejects re-signed
 });
 
 test("release-log-2: rejects update when release-log is tampered and leaves cache untouched", async () => {
-  const { appendReleaseLog, ReleaseLogError } = await import("../src/data-release-log.js");
   const bundle = await buildDataBundle({
     root: fixtureRepo,
     createdAt: "2099-09-01T00:00:00Z",
@@ -1152,6 +1152,7 @@ test("release-log-2: rejects update when release-log is tampered and leaves cach
         { name: `ebb-data-${version}.json`, browser_download_url: `${baseUrl}/bundle.json` },
         { name: `ebb-data-${version}.json.sigstore.json`, browser_download_url: `${baseUrl}/sig.json` },
         { name: "release-log.jsonl", browser_download_url: `${baseUrl}/release-log.jsonl` },
+        { name: "release-log.jsonl.sigstore.json", browser_download_url: `${baseUrl}/release-log.jsonl.sigstore.json` },
       ],
     },
   ];
@@ -1167,6 +1168,7 @@ test("release-log-2: rejects update when release-log is tampered and leaves cach
       [`${baseUrl}/bundle.json`]: () => new Response(serialized),
       [`${baseUrl}/sig.json`]: () => new Response("{}"),
       [`${baseUrl}/release-log.jsonl`]: () => new Response(tamperedLog),
+      [`${baseUrl}/release-log.jsonl.sigstore.json`]: () => new Response("{}"),
     };
 
     await assert.rejects(
@@ -1185,6 +1187,118 @@ test("release-log-2: rejects update when release-log is tampered and leaves cach
     const files = existsSync(join(cache, "data")) ? await readdir(join(cache, "data")) : [];
     assert.deepEqual(files, [], `Cache must remain untouched on ${scenario}`);
   }
+});
+
+test("ELF-DIST-04: verified updates only install authenticated history that extends the cache", async () => {
+  const cacheDirectory = await mkdtemp(join(workspace, "verified-history-"));
+  const data = join(cacheDirectory, "data");
+  const readablePath = join(data, "release-log.jsonl");
+  const verifiedPath = join(data, "release-log.verified.json");
+  const baseUrl = "https://example.com";
+  const releasesUrl = `${baseUrl}/releases.json`;
+  await mkdir(data);
+  await writeFile(readablePath, "old unsigned local history");
+
+  const buildBundle = (root: string, day: string) =>
+    buildDataBundle({ root, createdAt: `${day}T00:00:00Z`, minimumEbbVersion: "0.0.1" });
+  const first = await buildBundle(fixtureRepo, "2099-06-01");
+  const second = await buildBundle(mutatedRepo, "2099-06-02");
+  const third = await buildBundle(fixtureRepo, "2099-06-03");
+  const fourth = await buildBundle(mutatedRepo, "2099-06-04");
+  const extend = (log: string, bundle: DataBundle) =>
+    appendReleaseLog(log, {
+      version: bundle.manifest.version,
+      createdAt: bundle.manifest.createdAt,
+      contentDigest: bundle.manifest.contentDigest,
+      bundleSha256: `sha256:${sha256Hex(serializeDataBundle(bundle))}`,
+    });
+  const firstLog = extend("", first);
+  const extendedLog = extend(extend(firstLog, second), third);
+  const alternateLog = extend(firstLog, fourth);
+  const historySignature = (bytes: string | Uint8Array) => `test-history:${sha256Hex(bytes)}`;
+  const authenticate = (bytes: Uint8Array, signature: string) => {
+    if (signature !== "test-bundle" && signature !== historySignature(bytes)) {
+      throw new DataSignatureError("invalid test signature");
+    }
+    return SIGNER;
+  };
+
+  function updateFromRelease(bundle: DataBundle, log: string, signature?: string, pin?: string) {
+    const version = bundle.manifest.version;
+    const releases = releasesFor(version, baseUrl);
+    const assets = releases[0]!.assets;
+    assets.push({ name: "release-log.jsonl", browser_download_url: `${baseUrl}/log` });
+    if (signature !== undefined)
+      assets.push({ name: "release-log.jsonl.sigstore.json", browser_download_url: `${baseUrl}/log-sig` });
+    return update({
+      cacheDirectory,
+      releasesUrl,
+      verifySignature: authenticate,
+      ...(pin === undefined ? {} : { version: pin }),
+      fetch: mockFetch({
+        [releasesUrl]: () => new Response(JSON.stringify(releases)),
+        [`${baseUrl}/bundle-${version}.json`]: () => new Response(serializeDataBundle(bundle)),
+        [`${baseUrl}/bundle-${version}.sigstore.json`]: () => new Response("test-bundle"),
+        [`${baseUrl}/log`]: () => new Response(log),
+        ...(signature === undefined ? {} : { [`${baseUrl}/log-sig`]: () => new Response(signature) }),
+      }),
+    });
+  }
+
+  assert.equal((await updateFromRelease(first, firstLog, historySignature(firstLog))).status, "updated");
+  assert.equal(await readFile(readablePath, "utf8"), firstLog);
+  const verifiedFirst = await readFile(verifiedPath, "utf8");
+  assert.deepEqual(JSON.parse(verifiedFirst), { text: firstLog, signature: historySignature(firstLog) });
+
+  assert.equal((await updateFromRelease(second, "unsigned optional history")).status, "updated");
+  assert.equal(await readFile(verifiedPath, "utf8"), verifiedFirst);
+  assert.equal(await readFile(readablePath, "utf8"), firstLog);
+
+  await assert.rejects(() => updateFromRelease(third, extendedLog, "invalid"), /authenticate release log/u);
+  const disconnected = extend("", third);
+  await assert.rejects(
+    () => updateFromRelease(third, disconnected, historySignature(disconnected)),
+    /does not extend the verified cached release log/u,
+  );
+  const readActive = () => resolveActiveData({ cacheDirectory, verifySignature: authenticate });
+  assert.equal((await readActive()).info.version, second.manifest.version);
+  assert.equal(await readFile(verifiedPath, "utf8"), verifiedFirst);
+
+  // The competing histories share the same prefix; only the one installed first may become the new baseline.
+  const results = await Promise.allSettled([
+    updateFromRelease(third, extendedLog, historySignature(extendedLog)),
+    updateFromRelease(fourth, alternateLog, historySignature(alternateLog)),
+  ]);
+  assert.equal(results.filter(({ status }) => status === "fulfilled").length, 1);
+  const refused = results.find((result) => result.status === "rejected");
+  assert.match(refused?.reason?.message, /does not extend the verified cached release log/u);
+  const active = await readActive();
+  const installed = active.info.version === third.manifest.version ? extendedLog : alternateLog;
+  assert.equal(await readFile(readablePath, "utf8"), installed);
+  const winningHistory = await readFile(verifiedPath, "utf8");
+  assert.deepEqual(JSON.parse(winningHistory), { text: installed, signature: historySignature(installed) });
+
+  const older = active.info.version === third.manifest.version ? second : first;
+  const pinned = await updateFromRelease(older, firstLog, historySignature(firstLog), older.manifest.version);
+  assert.equal(pinned.status, "downloaded");
+  assert.equal((await readActive()).info.version, active.info.version);
+  assert.equal(await readFile(verifiedPath, "utf8"), winningHistory);
+
+  const localDirectory = await mkdtemp(join(workspace, "signed-history-local-"));
+  const localBundle = active.info.version === third.manifest.version ? third : second;
+  const from = join(localDirectory, "bundle.json");
+  const historyPath = join(localDirectory, "release-log.jsonl");
+  await writeFile(from, serializeDataBundle(localBundle));
+  await writeFile(`${from}.sigstore.json`, "test-bundle");
+  await writeFile(historyPath, installed);
+  const local = () => update({ cacheDirectory, from, verifySignature: authenticate, offline: true });
+  assert.equal((await local()).status, "up-to-date");
+  assert.equal(await readFile(verifiedPath, "utf8"), winningHistory);
+  await writeFile(`${historyPath}.sigstore.json`, "invalid");
+  await assert.rejects(local, /authenticate release log/u);
+  await writeFile(`${historyPath}.sigstore.json`, historySignature(installed));
+  assert.equal((await local()).status, "up-to-date");
+  assert.equal(await readFile(verifiedPath, "utf8"), winningHistory);
 });
 
 test("writeAtomically: interrupted write leaves previous data intact and cleans up temp files (cache-3)", async () => {

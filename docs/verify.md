@@ -233,7 +233,7 @@ You can follow data releases in four ways:
 3. **CLI [`ebb release-log`](/cli#ebb-release-log-options)**: Inspect local release history and digests.
 4. **Static API [`/releases.json`](/static-api)**: Machine-readable release listing with change counts.
 
-During `updateData()`, downloaded release logs are verified before being accepted into cache. Any alteration, removal, or reordering of prior releases fails the update and leaves local data intact.
+The updater accepts optional release history when the log and its detached signature are both present. It verifies the signature and checks that the log extends the last authenticated copy in the cache. An invalid signature or a changed, removed, or reordered entry leaves the active data intact. The independently signed data bundle can still be used when the optional history is absent.
 
 The release workflow downloads the previous release's log, refuses one that does not verify, appends the new bundle, and requires the result to extend the old log before signing it.
 
