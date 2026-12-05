@@ -7,7 +7,7 @@
 //
 // This is maintainer tooling and scheduled CI. Scans never use importers or the network.
 
-import { writeFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 
 import { REGISTRY_V2_SCHEMA_VERSION, isIsoDate, registryV2Issues } from "../../src/registry.js";
@@ -263,6 +263,23 @@ export async function main(argv: string[]): Promise<number> {
     const { packages } = await readPypiSelection(values.get("--pypi-selection"));
     const names = [...PYPI_CANDIDATES, ...packages.map(({ name }) => name)];
     importer = id === "pypi-status" ? pypiStatus(names) : pypiInactive(names);
+  }
+  const nugetSelectionPath = values.get("--nuget-selection");
+  if (nugetSelectionPath) {
+    if (id !== "dotnet-2") throw new ImporterError("--nuget-selection is only supported by dotnet-2.");
+    const { parseNugetSelection, NUGET_TOP_COUNT } = await import("./selection/nuget-top.js");
+    const { nugetDeprecationImporterFor } = await import("./dotnet-2.js");
+    const selection = parseNugetSelection(JSON.parse(await readFile(nugetSelectionPath, "utf8")));
+    if (selection.packages.length === NUGET_TOP_COUNT) {
+      importer = nugetDeprecationImporterFor(selection.packages.map(({ id }) => id));
+    } else {
+      importer = nugetDeprecationImporterFor(
+        [],
+        [
+          `NuGet selection has ${selection.packages.length}/${NUGET_TOP_COUNT} names. Scanning explicit seeds only until the ranking is complete.`,
+        ],
+      );
+    }
   }
   const drafts = await execute(importer, {
     ...(values.has("--pypi-cache") ? { pypiCache: values.get("--pypi-cache")! } : {}),
