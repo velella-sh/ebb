@@ -27,9 +27,9 @@
       "sha256": "4fd26ae04c1798068a48d2941989ab85c263b5eb3cd3edabbf6a7dd9f9a055ce"
     },
     {
-      "repository": "elastic",
-      "url": "https://helm.elastic.co/index.yaml",
-      "sha256": "45650dab2c4e50c9a808cce86aab506b15d46a579b2dcd7ef51e35b78b5b9457"
+      "repository": "bitnami",
+      "url": "https://repo.broadcom.com/bitnami-files/index.yaml",
+      "sha256": "07b73db5376293b2a59a2cb3084795985c5c9c56b5dcaaaac29eab675292557a"
     },
     {
       "repository": "hashicorp",
@@ -42,6 +42,21 @@
       "sha256": "ab4568211ca22afbfefcbd8ff1b3a91ae1d6ecf5a851dc4dbf1d3bc7a2afc952"
     },
     {
+      "repository": "elastic",
+      "url": "https://helm.elastic.co/index.yaml",
+      "sha256": "45650dab2c4e50c9a808cce86aab506b15d46a579b2dcd7ef51e35b78b5b9457"
+    },
+    {
+      "repository": "istio-official",
+      "url": "https://istio-release.storage.googleapis.com/charts/index.yaml",
+      "sha256": "a448228c5d44649462331055517de2f5f56dd640a962bdf35b37047fd307c22b"
+    },
+    {
+      "repository": "community-charts",
+      "url": "https://community-charts.github.io/helm-charts/index.yaml",
+      "sha256": "2211146de0ca8042ef21ca92af567b55641bcc3cb7c6e866de903a3113f71be6"
+    },
+    {
       "repository": "victoriametrics",
       "url": "https://victoriametrics.github.io/helm-charts/index.yaml",
       "sha256": "64479c109e743ac004f3075594cec1d8fa5e8d8656d890d2b186e79d747e2279"
@@ -50,6 +65,26 @@
       "repository": "atlassian-data-center",
       "url": "https://atlassian.github.io/data-center-helm-charts/index.yaml",
       "sha256": "08f8a18b62c15787b9daea2d9b9dc10b6dca66bbab9fafc6e35b127cac30375d"
+    },
+    {
+      "repository": "stevehipwell",
+      "url": "https://steve.hipwell.xyz/helm-charts/index.yaml",
+      "sha256": "57e3be2eac6d3dc3a0e82b84ea4fa1d60f07dd92dbc0c805bfa35949cfa05d40"
+    },
+    {
+      "repository": "deliveryhero",
+      "url": "https://raw.githubusercontent.com/deliveryhero/helm-charts/refs/heads/master/index.yaml",
+      "sha256": "4e34967f41d5cc26f9f48b811af3dfae7a5d175123f9cf6e6737dfa2ea14c74c"
+    },
+    {
+      "repository": "groundhog2k",
+      "url": "https://groundhog2k.github.io/helm-charts/index.yaml",
+      "sha256": "cce8a32ef9851dbfea2a54c867ed7654f7204ea35e540c0740607e99bcdaef0c"
+    },
+    {
+      "repository": "kubelauncher",
+      "url": "https://kubelauncher.github.io/charts/index.yaml",
+      "sha256": "244ae364212071265e300bc8bdc5de8625c44617f6367215222eceed2bb59bc0"
     }
   ],
   "observations": [
@@ -549,487 +584,885 @@
     {
       "repository": "bitnami",
       "name": "redis",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "28.3.18",
+        "deprecated": false,
+        "created": "2026-12-05T08:12:43.716563484Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "postgresql",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "18.12.31",
+        "deprecated": false,
+        "created": "2026-11-30T09:16:00.789100477Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "keycloak",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "25.2.0",
+        "deprecated": false,
+        "created": "2025-08-21T09:36:03.217976809Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "rabbitmq",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "16.0.14",
+        "deprecated": false,
+        "created": "2025-08-21T13:40:04.26928021Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "kafka",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "32.4.3",
+        "deprecated": false,
+        "created": "2025-08-26T03:21:03.846461817Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "external-dns",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "9.0.3",
+        "deprecated": false,
+        "created": "2025-08-13T18:05:38.121833225Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "mysql",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "14.0.3",
+        "deprecated": false,
+        "created": "2025-08-14T19:04:52.077230587Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "mongodb",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "20.0.24",
+        "deprecated": false,
+        "created": "2026-11-29T16:10:29.27194568Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "minio",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "17.0.21",
+        "deprecated": false,
+        "created": "2025-08-14T19:04:19.238666339Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "nginx",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "25.2.20",
+        "deprecated": false,
+        "created": "2026-11-29T16:10:39.43320344Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "thanos",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "17.3.1",
+        "deprecated": false,
+        "created": "2025-08-14T01:39:28.886372937Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "wordpress",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "34.2.13",
+        "deprecated": false,
+        "created": "2026-11-29T17:35:21.8429708Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "mariadb",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "28.1.10",
+        "deprecated": false,
+        "created": "2026-11-29T15:35:06.921422073Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "elasticsearch",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "22.1.6",
+        "deprecated": false,
+        "created": "2025-08-14T15:36:57.509677522Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "metrics-server",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "7.4.12",
+        "deprecated": false,
+        "created": "2025-08-14T18:06:05.827043156Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "redis-cluster",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "13.0.4",
+        "deprecated": false,
+        "created": "2025-08-23T08:37:03.428515278Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "postgresql-ha",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "16.3.2",
+        "deprecated": false,
+        "created": "2025-08-26T15:35:34.546402355Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "metallb",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "6.4.22",
+        "deprecated": false,
+        "created": "2025-08-14T18:05:54.931785604Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "spark",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "10.0.3",
+        "deprecated": false,
+        "created": "2025-08-08T12:49:57.852054361Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "grafana",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "12.1.8",
+        "deprecated": false,
+        "created": "2025-08-18T14:38:30.066360765Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "rabbitmq-cluster-operator",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "4.4.34",
+        "deprecated": false,
+        "created": "2025-08-21T14:37:05.73031464Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "etcd",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "12.0.18",
+        "deprecated": false,
+        "created": "2025-08-14T15:37:08.717026238Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "kubeapps",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "18.0.1",
+        "deprecated": true,
+        "created": "2025-05-09T00:13:57.761173528Z"
+      },
+      "affected": "all"
     },
     {
       "repository": "bitnami",
       "name": "nginx-ingress-controller",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "12.0.7",
+        "deprecated": false,
+        "created": "2025-08-14T02:38:35.809560949Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "kube-prometheus",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "11.3.10",
+        "deprecated": false,
+        "created": "2025-08-21T20:35:38.411205005Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "odoo",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "28.2.10",
+        "deprecated": false,
+        "created": "2025-08-08T12:47:29.969580481Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "zookeeper",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "13.8.7",
+        "deprecated": false,
+        "created": "2025-08-08T07:08:56.694468295Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "fluentd",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "7.2.5",
+        "deprecated": false,
+        "created": "2025-08-08T09:39:46.150915407Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "harbor",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "27.0.3",
+        "deprecated": false,
+        "created": "2025-08-14T17:05:27.519566985Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "influxdb",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "7.1.20",
+        "deprecated": false,
+        "created": "2025-08-28T06:05:17.31967084Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "kubernetes-event-exporter",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "3.6.3",
+        "deprecated": false,
+        "created": "2025-08-18T17:04:41.804458218Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "clickhouse",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "9.4.4",
+        "deprecated": false,
+        "created": "2025-08-27T12:45:09.763505564Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "ghost",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "25.0.4",
+        "deprecated": false,
+        "created": "2025-08-22T21:33:05.681333084Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "airflow",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "25.0.2",
+        "deprecated": false,
+        "created": "2025-08-21T03:20:00.91572711Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "mariadb-galera",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "16.0.1",
+        "deprecated": false,
+        "created": "2025-08-26T10:04:06.0305721Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "phpmyadmin",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "20.0.0",
+        "deprecated": false,
+        "created": "2025-08-18T16:40:26.926829099Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "cert-manager",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "1.5.14",
+        "deprecated": false,
+        "created": "2025-08-14T14:37:57.256877776Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "cassandra",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "12.3.11",
+        "deprecated": false,
+        "created": "2025-08-21T14:04:17.463829099Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "discourse",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "17.0.1",
+        "deprecated": false,
+        "created": "2025-08-25T21:03:44.370506913Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "common",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "2.41.0",
+        "deprecated": false,
+        "created": "2026-06-29T18:49:19.942184653Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "memcached",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "8.8.9",
+        "deprecated": false,
+        "created": "2026-11-29T15:35:18.294195526Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "valkey",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "7.0.0",
+        "deprecated": false,
+        "created": "2026-12-05T06:16:10.460055313Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "jenkins",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "13.6.17",
+        "deprecated": false,
+        "created": "2025-08-20T19:03:14.608269988Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "mongodb-sharded",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "9.4.12",
+        "deprecated": false,
+        "created": "2025-08-25T09:04:26.18387698Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "contour",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "21.1.4",
+        "deprecated": false,
+        "created": "2025-08-19T22:35:59.713657345Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "kibana",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "12.1.10",
+        "deprecated": false,
+        "created": "2025-08-21T11:03:40.766528903Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "argo-cd",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "11.0.0",
+        "deprecated": false,
+        "created": "2025-08-26T11:03:30.209796642Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "kube-state-metrics",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "5.1.0",
+        "deprecated": false,
+        "created": "2025-08-14T17:05:50.28381336Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "jupyterhub",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "10.0.5",
+        "deprecated": false,
+        "created": "2025-08-08T10:04:37.768955218Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "tomcat",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "13.6.46",
+        "deprecated": false,
+        "created": "2026-12-03T03:16:18.358330061Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "consul",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "11.4.32",
+        "deprecated": false,
+        "created": "2025-08-14T22:36:31.827707989Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "grafana-loki",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "6.0.6",
+        "deprecated": false,
+        "created": "2025-08-14T02:38:12.319599427Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "grafana-operator",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "4.9.37",
+        "deprecated": false,
+        "created": "2025-08-18T14:38:18.664899748Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "moodle",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "28.0.0",
+        "deprecated": false,
+        "created": "2025-08-18T22:04:14.688086462Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "redmine",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "34.0.0",
+        "deprecated": false,
+        "created": "2025-08-18T22:04:49.361735407Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "sealed-secrets",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "2.5.19",
+        "deprecated": false,
+        "created": "2025-08-18T10:14:15.059579674Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "drupal",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "23.0.0",
+        "deprecated": false,
+        "created": "2025-08-18T22:04:03.222879699Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "logstash",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "7.0.11",
+        "deprecated": false,
+        "created": "2025-08-13T10:04:49.270405215Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "matomo",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "11.0.0",
+        "deprecated": false,
+        "created": "2025-08-18T22:35:10.451471133Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "pytorch",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "5.10.12",
+        "deprecated": false,
+        "created": "2026-11-29T16:35:29.44013614Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "sonarqube",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "8.1.17",
+        "deprecated": false,
+        "created": "2025-08-26T03:21:15.267079634Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "apache",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "11.4.29",
+        "deprecated": false,
+        "created": "2025-08-18T20:03:51.350342849Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "oauth2-proxy",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "8.0.2",
+        "deprecated": false,
+        "created": "2025-08-19T09:35:34.675344902Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "prometheus",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "2.1.23",
+        "deprecated": false,
+        "created": "2025-08-14T20:04:54.88324873Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "schema-registry",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "26.0.5",
+        "deprecated": false,
+        "created": "2025-08-14T00:15:14.045071286Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "spring-cloud-dataflow",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "37.0.5",
+        "deprecated": true,
+        "created": "2025-06-09T12:06:06.278584287Z"
+      },
+      "affected": "all"
     },
     {
       "repository": "bitnami",
       "name": "dokuwiki",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "16.2.11",
+        "deprecated": true,
+        "created": "2024-08-05T10:45:21.62739924Z"
+      },
+      "affected": "all"
     },
     {
       "repository": "bitnami",
       "name": "fluent-bit",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "3.1.13",
+        "deprecated": false,
+        "created": "2025-08-15T07:04:19.966749263Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "owncloud",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "12.2.11",
+        "deprecated": true,
+        "created": "2023-01-13T12:22:39.796927194Z"
+      },
+      "affected": "all"
     },
     {
       "repository": "bitnami",
       "name": "kong",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "15.4.22",
+        "deprecated": false,
+        "created": "2025-08-27T18:38:45.739707898Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "mediawiki",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "21.0.5",
+        "deprecated": true,
+        "created": "2024-08-06T10:02:40.690661663Z"
+      },
+      "affected": "all"
     },
     {
       "repository": "bitnami",
       "name": "nats",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "9.0.28",
+        "deprecated": false,
+        "created": "2025-08-14T19:33:12.042829129Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "node-exporter",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "4.5.19",
+        "deprecated": false,
+        "created": "2025-08-14T19:33:36.98393214Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "supabase",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "5.3.6",
+        "deprecated": true,
+        "created": "2024-08-29T09:31:51.078944911Z"
+      },
+      "affected": "all"
     },
     {
       "repository": "bitnami",
       "name": "vault",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "1.9.0",
+        "deprecated": false,
+        "created": "2025-08-18T09:05:49.86967807Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "flink",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "2.0.7",
+        "deprecated": false,
+        "created": "2025-08-07T21:03:46.195560945Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "grafana-mimir",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "3.0.18",
+        "deprecated": false,
+        "created": "2025-08-15T00:15:20.014766175Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "mastodon",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "14.0.0",
+        "deprecated": false,
+        "created": "2025-08-11T10:39:45.968680306Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "mlflow",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "5.1.17",
+        "deprecated": false,
+        "created": "2025-08-27T19:33:07.221583907Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "solr",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "9.6.10",
+        "deprecated": false,
+        "created": "2025-08-08T12:49:32.795994986Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "apisix",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "6.0.0",
+        "deprecated": false,
+        "created": "2025-08-20T12:45:26.334799972Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "gitea",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "3.2.22",
+        "deprecated": false,
+        "created": "2025-08-13T22:03:56.888575032Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "grafana-tempo",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "4.0.17",
+        "deprecated": false,
+        "created": "2025-08-13T20:04:33.988742234Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "joomla",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "20.0.4",
+        "deprecated": true,
+        "created": "2024-08-05T09:59:20.223131402Z"
+      },
+      "affected": "all"
     },
     {
       "repository": "bitnami",
       "name": "keydb",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.5.22",
+        "deprecated": false,
+        "created": "2025-08-23T08:36:51.963952475Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "prestashop",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "22.0.5",
+        "deprecated": true,
+        "created": "2024-08-06T15:02:53.73974901Z"
+      },
+      "affected": "all"
     },
     {
       "repository": "bitnami",
       "name": "valkey-cluster",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "3.0.24",
+        "deprecated": false,
+        "created": "2025-08-23T08:37:14.808738365Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "argo-workflows",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "13.0.6",
+        "deprecated": false,
+        "created": "2025-08-13T22:35:43.441434022Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "aspnet-core",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "9.5.13",
+        "deprecated": false,
+        "created": "2026-11-29T14:09:45.15594879Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "haproxy",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "4.2.25",
+        "deprecated": false,
+        "created": "2026-11-29T15:08:49.157111112Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "magento",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "28.0.5",
+        "deprecated": true,
+        "created": "2024-09-16T09:02:10.555851908Z"
+      },
+      "affected": "all"
     },
     {
       "repository": "bitnami",
       "name": "opensearch",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "2.0.10",
+        "deprecated": false,
+        "created": "2025-08-20T07:34:28.446672285Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "parse",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "25.1.15",
+        "deprecated": false,
+        "created": "2025-08-08T12:47:42.807183621Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "flux",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "2.4.36",
+        "deprecated": false,
+        "created": "2025-08-13T18:41:34.202519033Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "milvus",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "16.0.1",
+        "deprecated": false,
+        "created": "2025-08-13T22:04:20.315857283Z"
+      }
     },
     {
       "repository": "bitnami",
       "name": "mxnet",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "3.5.2",
+        "deprecated": true,
+        "created": "2023-11-10T13:01:24.149090622Z"
+      },
+      "affected": "all"
     },
     {
       "repository": "bitnami",
       "name": "wildfly",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "25.0.0",
+        "deprecated": false,
+        "created": "2025-08-11T12:46:03.040122394Z"
+      }
     },
     {
       "repository": "traefik",
@@ -1343,32 +1776,56 @@
     {
       "repository": "istio-official",
       "name": "istiod",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "1.31.0-rc.0",
+        "deprecated": false,
+        "created": "2026-08-19T12:43:06.491753858Z"
+      }
     },
     {
       "repository": "istio-official",
       "name": "base",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "1.31.0-rc.0",
+        "deprecated": false,
+        "created": "2026-08-19T12:43:06.485802647Z"
+      }
     },
     {
       "repository": "istio-official",
       "name": "gateway",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "1.31.0-rc.0",
+        "deprecated": false,
+        "created": "2026-08-19T12:43:06.48883162Z"
+      }
     },
     {
       "repository": "istio-official",
       "name": "cni",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "1.31.0-rc.0",
+        "deprecated": false,
+        "created": "2026-08-19T12:43:06.487328217Z"
+      }
     },
     {
       "repository": "istio-official",
       "name": "ztunnel",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "1.31.0-rc.0",
+        "deprecated": false,
+        "created": "2026-08-19T12:43:06.49284875Z"
+      }
     },
     {
       "repository": "istio-official",
       "name": "ambient",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "1.31.0-rc.0",
+        "deprecated": false,
+        "created": "2026-08-19T12:43:06.503540255Z"
+      }
     },
     {
       "repository": "cloudnative-pg",
@@ -1478,42 +1935,75 @@
     {
       "repository": "community-charts",
       "name": "n8n",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "1.24.44",
+        "deprecated": false,
+        "created": "2026-11-30T03:07:58.831912279Z"
+      }
     },
     {
       "repository": "community-charts",
       "name": "mlflow",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "1.11.7",
+        "deprecated": false,
+        "created": "2026-09-06T02:56:17.311031973Z"
+      }
     },
     {
       "repository": "community-charts",
       "name": "cloudflared",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "2.2.20",
+        "deprecated": false,
+        "created": "2026-11-30T03:00:22.881434408Z"
+      }
     },
     {
       "repository": "community-charts",
       "name": "outline",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.9.5",
+        "deprecated": false,
+        "created": "2026-09-20T02:51:43.589259196Z"
+      }
     },
     {
       "repository": "community-charts",
       "name": "actualbudget",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "1.9.6",
+        "deprecated": false,
+        "created": "2026-11-30T02:54:13.777665111Z"
+      }
     },
     {
       "repository": "community-charts",
       "name": "pypiserver",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.1.9",
+        "deprecated": false,
+        "created": "2026-02-21T02:59:25.882827125Z"
+      }
     },
     {
       "repository": "community-charts",
       "name": "drone",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.1.5",
+        "deprecated": false,
+        "created": "2026-05-29T18:08:26.550370364Z"
+      }
     },
     {
       "repository": "community-charts",
       "name": "kserve",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "1.0.3",
+        "deprecated": true,
+        "created": "2025-06-09T20:20:42.995767821Z"
+      },
+      "affected": "all"
     },
     {
       "repository": "mojo2600",
@@ -1528,7 +2018,7 @@
     {
       "repository": "argo-cd-oci",
       "name": "argo-cd",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "descheduler",
@@ -1568,7 +2058,7 @@
     {
       "repository": "open-8gears",
       "name": "n8n",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "sonatype",
@@ -1588,12 +2078,12 @@
     {
       "repository": "dex",
       "name": "dex",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "renovate",
       "name": "renovate",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "uptime-kuma",
@@ -1693,7 +2183,7 @@
     {
       "repository": "forgejo-helm",
       "name": "forgejo",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "minio",
@@ -1905,12 +2395,12 @@
     {
       "repository": "backstage",
       "name": "backstage",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "cloudpirates-redis",
       "name": "redis",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "open-webui",
@@ -1965,12 +2455,12 @@
     {
       "repository": "immich",
       "name": "immich",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "strimzi-kafka-operator",
       "name": "strimzi-kafka-operator",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "atlassian-data-center",
@@ -2095,52 +2585,91 @@
     {
       "repository": "stevehipwell",
       "name": "nexus3",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "5.28.0",
+        "deprecated": false,
+        "created": "2026-11-30T18:35:13.460414493Z"
+      }
     },
     {
       "repository": "stevehipwell",
       "name": "plantuml",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "3.50.0",
+        "deprecated": false,
+        "created": "2026-11-30T13:16:01.83419923Z"
+      }
     },
     {
       "repository": "stevehipwell",
       "name": "istio-operator",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "2.16.7",
+        "deprecated": true,
+        "created": "2025-05-09T10:51:51.45580123Z"
+      },
+      "affected": "all"
     },
     {
       "repository": "stevehipwell",
       "name": "jira-software",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "5.12.6",
+        "deprecated": true,
+        "created": "2025-01-13T17:14:46.20260042Z"
+      },
+      "affected": "all"
     },
     {
       "repository": "stevehipwell",
       "name": "thanos",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "1.24.3",
+        "deprecated": false,
+        "created": "2026-11-23T15:31:14.588977187Z"
+      }
     },
     {
       "repository": "stevehipwell",
       "name": "confluence-server",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "5.7.1",
+        "deprecated": false,
+        "created": "2024-01-16T09:27:53.53757549Z"
+      },
+      "affected": [
+        "5.5.18"
+      ]
     },
     {
       "repository": "stevehipwell",
       "name": "fluentd-aggregator",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "5.8.1",
+        "deprecated": true,
+        "created": "2026-07-16T11:30:06.936556176Z"
+      },
+      "affected": "all"
     },
     {
       "repository": "stevehipwell",
       "name": "sonarqube",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "5.7.1",
+        "deprecated": true,
+        "created": "2025-01-03T17:49:37.95744467Z"
+      },
+      "affected": "all"
     },
     {
       "repository": "aws-karpenter",
       "name": "karpenter",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "cloudpirates-keycloak",
       "name": "keycloak",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "zabbix-community",
@@ -2210,42 +2739,66 @@
     {
       "repository": "deliveryhero",
       "name": "node-problem-detector",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "2.4.2",
+        "deprecated": false,
+        "created": "2026-11-06T08:50:33.987072416Z"
+      }
     },
     {
       "repository": "deliveryhero",
       "name": "locust",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "No unambiguous newest chart entry with a creation timestamp"
     },
     {
       "repository": "deliveryhero",
       "name": "node-local-dns",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "2.9.4",
+        "deprecated": false,
+        "created": "2026-11-06T08:50:33.986015665Z"
+      }
     },
     {
       "repository": "deliveryhero",
       "name": "cluster-overprovisioner",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.7.15",
+        "deprecated": false,
+        "created": "2026-11-23T10:27:55.761846774Z"
+      }
     },
     {
       "repository": "deliveryhero",
       "name": "kube-downscaler",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "No unambiguous newest chart entry with a creation timestamp"
     },
     {
       "repository": "deliveryhero",
       "name": "aws-ebs-csi-driver",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "2.17.4",
+        "deprecated": false,
+        "created": "2026-11-06T08:50:33.969149219Z"
+      }
     },
     {
       "repository": "deliveryhero",
       "name": "metabase",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.14.5",
+        "deprecated": false,
+        "created": "2026-11-06T08:50:33.984660674Z"
+      }
     },
     {
       "repository": "deliveryhero",
       "name": "k8s-resources",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.8.2",
+        "deprecated": false,
+        "created": "2026-11-06T08:50:33.978595368Z"
+      }
     },
     {
       "repository": "valkey",
@@ -2345,7 +2898,7 @@
     {
       "repository": "cloudpirates-postgres",
       "name": "postgres",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "redpanda-data",
@@ -2365,7 +2918,7 @@
     {
       "repository": "zammad",
       "name": "zammad",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "gatekeeper",
@@ -2545,7 +3098,7 @@
     {
       "repository": "cloudpirates-rabbitmq",
       "name": "rabbitmq",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "emberstack",
@@ -2615,7 +3168,7 @@
     {
       "repository": "codefresh-gitops-runtime",
       "name": "gitops-runtime",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "penpot",
@@ -2735,37 +3288,65 @@
     {
       "repository": "groundhog2k",
       "name": "postgres",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "1.6.10",
+        "deprecated": false,
+        "created": "2026-11-23T07:37:00.109608576Z"
+      }
     },
     {
       "repository": "groundhog2k",
       "name": "rabbitmq",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "2.3.11",
+        "deprecated": false,
+        "created": "2026-11-20T11:20:34.100507745Z"
+      }
     },
     {
       "repository": "groundhog2k",
       "name": "redis",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "2.5.2",
+        "deprecated": false,
+        "created": "2026-12-02T14:43:46.412319421Z"
+      }
     },
     {
       "repository": "groundhog2k",
       "name": "wordpress",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.16.9",
+        "deprecated": false,
+        "created": "2026-11-20T11:24:51.912494342Z"
+      }
     },
     {
       "repository": "groundhog2k",
       "name": "graylog",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.13.15",
+        "deprecated": false,
+        "created": "2026-12-04T10:55:39.331889047Z"
+      }
     },
     {
       "repository": "groundhog2k",
       "name": "nextcloud",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.22.10",
+        "deprecated": false,
+        "created": "2026-11-15T10:08:31.310321084Z"
+      }
     },
     {
       "repository": "groundhog2k",
       "name": "valkey",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "2.4.3",
+        "deprecated": false,
+        "created": "2026-12-02T19:19:03.051993072Z"
+      }
     },
     {
       "repository": "fission-charts",
@@ -2775,7 +3356,7 @@
     {
       "repository": "nginx-gateway-fabric",
       "name": "nginx-gateway-fabric",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "dragonfly",
@@ -2785,7 +3366,7 @@
     {
       "repository": "forgejo-runner",
       "name": "forgejo-runner",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "ygqygq2",
@@ -2835,7 +3416,7 @@
     {
       "repository": "cloudpirates-mariadb",
       "name": "mariadb",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "mattermost",
@@ -2935,7 +3516,7 @@
     {
       "repository": "cloudpirates-mongodb",
       "name": "mongodb",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "opensearch-operator",
@@ -3020,12 +3601,12 @@
     {
       "repository": "cloudpirates-minio",
       "name": "minio",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "cloudpirates-valkey",
       "name": "valkey",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "akhq",
@@ -3180,7 +3761,7 @@
     {
       "repository": "proxmox-csi",
       "name": "proxmox-csi-plugin",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "fairwinds-incubator",
@@ -3225,7 +3806,7 @@
     {
       "repository": "sftpgo",
       "name": "sftpgo",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "backube-helm-charts",
@@ -3245,7 +3826,7 @@
     {
       "repository": "dynatrace",
       "name": "dynatrace-operator",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "verwilst",
@@ -3355,7 +3936,7 @@
     {
       "repository": "nicklasfrahm-argocd",
       "name": "argocd",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "chatwoot",
@@ -3415,7 +3996,7 @@
     {
       "repository": "aws-karpenter-crd",
       "name": "karpenter-crd",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "neo4j-helm-charts",
@@ -3430,7 +4011,7 @@
     {
       "repository": "flux-operator",
       "name": "flux-operator",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "rimusz",
@@ -3455,7 +4036,7 @@
     {
       "repository": "kargo",
       "name": "kargo",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "redash",
@@ -3510,7 +4091,7 @@
     {
       "repository": "telepresence-oss",
       "name": "telepresence-oss",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "cert-manager-webhook-ovh",
@@ -3605,7 +4186,7 @@
     {
       "repository": "stalwart-mail",
       "name": "stalwart-mail",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "yugabyte",
@@ -3635,7 +4216,7 @@
     {
       "repository": "litellm",
       "name": "litellm-helm",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "localstack",
@@ -3685,7 +4266,7 @@
     {
       "repository": "vikunja",
       "name": "vikunja",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "amd-gpu-helm",
@@ -3750,12 +4331,12 @@
     {
       "repository": "mssql",
       "name": "mssql",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "netatlas",
       "name": "netatlas",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "oobeya",
@@ -3825,7 +4406,7 @@
     {
       "repository": "kube-prometheus-stack-oci",
       "name": "kube-prometheus-stack",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "kubescape",
@@ -3880,7 +4461,7 @@
     {
       "repository": "codefresh-onprem",
       "name": "codefresh",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "dash0-operator",
@@ -3890,7 +4471,7 @@
     {
       "repository": "element-server-suite-community",
       "name": "matrix-stack",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "piped-kubernetes",
@@ -3910,7 +4491,7 @@
     {
       "repository": "apicurio-registry-helm",
       "name": "apicurio-registry",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "avisto",
@@ -3935,7 +4516,7 @@
     {
       "repository": "cloudpirates-etcd",
       "name": "etcd",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "sinextra",
@@ -3950,72 +4531,128 @@
     {
       "repository": "kubelauncher",
       "name": "kafka",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.1.30",
+        "deprecated": false,
+        "created": "2026-11-26T15:43:08.806852757Z"
+      }
     },
     {
       "repository": "kubelauncher",
       "name": "memcached",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.1.35",
+        "deprecated": false,
+        "created": "2026-11-26T15:43:08.809184112Z"
+      }
     },
     {
       "repository": "kubelauncher",
       "name": "mysql",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.4.8",
+        "deprecated": false,
+        "created": "2026-11-26T15:43:08.812156663Z"
+      }
     },
     {
       "repository": "kubelauncher",
       "name": "postgresql",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.5.2",
+        "deprecated": false,
+        "created": "2026-11-26T15:43:08.813524366Z"
+      }
     },
     {
       "repository": "kubelauncher",
       "name": "cassandra",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.1.32",
+        "deprecated": false,
+        "created": "2026-11-26T15:43:08.805758335Z"
+      }
     },
     {
       "repository": "kubelauncher",
       "name": "etcd",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.4.9",
+        "deprecated": false,
+        "created": "2026-11-26T15:43:08.806290334Z"
+      }
     },
     {
       "repository": "kubelauncher",
       "name": "keycloak",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.5.3",
+        "deprecated": false,
+        "created": "2026-11-26T15:43:08.807488514Z"
+      }
     },
     {
       "repository": "kubelauncher",
       "name": "kubectl",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.3.2",
+        "deprecated": false,
+        "created": "2026-11-26T15:43:08.807910466Z"
+      }
     },
     {
       "repository": "kubelauncher",
       "name": "mariadb",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "1.0.2",
+        "deprecated": false,
+        "created": "2026-11-26T15:43:08.808707823Z"
+      }
     },
     {
       "repository": "kubelauncher",
       "name": "mongodb",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "1.0.0",
+        "deprecated": false,
+        "created": "2026-11-26T15:43:08.811254857Z"
+      }
     },
     {
       "repository": "kubelauncher",
       "name": "openldap",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.2.0",
+        "deprecated": false,
+        "created": "2026-11-26T15:43:08.812716855Z"
+      }
     },
     {
       "repository": "kubelauncher",
       "name": "rabbitmq",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.2.17",
+        "deprecated": false,
+        "created": "2026-11-26T15:43:08.814217663Z"
+      }
     },
     {
       "repository": "kubelauncher",
       "name": "redis",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.5.5",
+        "deprecated": false,
+        "created": "2026-11-26T15:43:08.815883366Z"
+      }
     },
     {
       "repository": "kubelauncher",
       "name": "zookeeper",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.2.13",
+        "deprecated": false,
+        "created": "2026-11-26T15:43:08.81679351Z"
+      }
     },
     {
       "repository": "jkroepke",
@@ -4040,17 +4677,17 @@
     {
       "repository": "cloudpirates-nginx",
       "name": "nginx",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "openclaw",
       "name": "openclaw",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "cloudpirates-rabbitmq-cluster-operator",
       "name": "rabbitmq-cluster-operator",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "pree-helm-charts",
@@ -4070,7 +4707,7 @@
     {
       "repository": "spegel",
       "name": "spegel",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "tokens-studio",
@@ -4090,7 +4727,7 @@
     {
       "repository": "cloudpirates-zookeeper",
       "name": "zookeeper",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "altinity-clickhouse-operator",
@@ -4125,12 +4762,12 @@
     {
       "repository": "multi-juicer",
       "name": "multi-juicer",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "nativelink",
       "name": "nativelink",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "prefapp-helm",
@@ -4165,7 +4802,7 @@
     {
       "repository": "codefresh-runner",
       "name": "cf-runtime",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "hivemq",
@@ -4180,7 +4817,7 @@
     {
       "repository": "zilla",
       "name": "zilla",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "cloudflare",
@@ -4235,7 +4872,7 @@
     {
       "repository": "m0nsterrr-homepage",
       "name": "homepage",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "rock8s",
@@ -4270,7 +4907,7 @@
     {
       "repository": "ntfy",
       "name": "ntfy",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "touk",
@@ -4295,7 +4932,7 @@
     {
       "repository": "cloudpirates-rustfs",
       "name": "rustfs",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "sealed-secrets",
@@ -4315,7 +4952,7 @@
     {
       "repository": "cloudpirates-timescaledb",
       "name": "timescaledb",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "fold",
@@ -4395,12 +5032,12 @@
     {
       "repository": "apowerb",
       "name": "apowerb-chart",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "appsemble",
       "name": "appsemble",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "connaisseur",
@@ -4445,7 +5082,7 @@
     {
       "repository": "n8n-io",
       "name": "n8n",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "nautobot",
@@ -4585,7 +5222,7 @@
     {
       "repository": "helm-charts-oci-proxy",
       "name": "helm-charts-oci-proxy",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "cf-common",
@@ -4640,7 +5277,7 @@
     {
       "repository": "paperless-ngx",
       "name": "paperless-ngx",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "ntppool",
@@ -4660,7 +5297,7 @@
     {
       "repository": "sops-operator",
       "name": "sops-operator",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "platform9-community",
@@ -4715,7 +5352,7 @@
     {
       "repository": "slybase-wordpress",
       "name": "wordpress",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "andrenarchy",
@@ -4770,7 +5407,7 @@
     {
       "repository": "envoy-gateway",
       "name": "gateway-helm",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "gaffer",
@@ -4885,7 +5522,7 @@
     {
       "repository": "beaverdeck",
       "name": "beaverdeck",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "projectcapsule",
@@ -4940,7 +5577,7 @@
     {
       "repository": "lightrun-helm-chart",
       "name": "lightrun-helm-chart",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "mercure",
@@ -4965,7 +5602,7 @@
     {
       "repository": "opencost-oci",
       "name": "opencost",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "redis-enterprise-operator-official",
@@ -4985,7 +5622,7 @@
     {
       "repository": "rhdh-chart",
       "name": "backstage",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "ckotzbauer",
@@ -5050,7 +5687,7 @@
     {
       "repository": "stackable-hbase-operator",
       "name": "hbase-operator",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "djjudas21",
@@ -5090,7 +5727,7 @@
     {
       "repository": "kerbernetes",
       "name": "kerbernetes",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "kor",
@@ -5115,7 +5752,7 @@
     {
       "repository": "cloudpirates-memcached",
       "name": "memcached",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "k8sonlab",
@@ -5125,12 +5762,12 @@
     {
       "repository": "nginx-ingress-chart",
       "name": "nginx-ingress",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "olm",
       "name": "olm",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "speedtest",
@@ -5215,7 +5852,7 @@
     {
       "repository": "vault-operator",
       "name": "vault-operator",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "sitewhere",
@@ -5350,7 +5987,7 @@
     {
       "repository": "servarr",
       "name": "servarr",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "OCI publisher has no HTTP Helm index in the selection"
     },
     {
       "repository": "snyk",

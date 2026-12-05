@@ -55,7 +55,7 @@ Do not remove a rule only because an importer stopped drafting it. A source can 
 
 ## The weekly run
 
-[`importers.yml`](https://github.com/velella-sh/ebb/blob/main/.github/workflows/importers.yml) runs every importer that has a registry file each Tuesday (and on manual dispatch), except importers whose source rejects automated fetches (`android-1`) and importers whose drafts nothing can use yet (`kubernetes-2` and `rust-2`), and the Terraform provider importers that run in the separate monthly schema workflow; see their rows below. For each one it drafts rules, compares them with the registry, and, only when they differ, opens or updates one pull request on the branch `importers/<importer-id>`. The pull request adds `importer-drafts/<importer-id>.json` and the evidence table from `pr-body.js`; it never edits `registry/`. A reviewer checks the evidence as described above and records their identity when promoting rules. Python has two importers, so it gets two pull requests.
+[`importers.yml`](https://github.com/velella-sh/ebb/blob/main/.github/workflows/importers.yml) runs every importer that has a registry file each Tuesday (and on manual dispatch), except importers whose source rejects automated fetches (`android-1`) and importers whose drafts nothing can use yet (`kubernetes-2` and `rust-2`), and the Terraform provider importers that run in the separate monthly schema workflow; see their rows below. For each one it drafts rules, compares them with the registry, and, only when they differ, opens or updates one pull request on the branch `importers/<importer-id>`. The pull request adds `importer-drafts/<importer-id>.json` and the evidence table from `pr-body.js`; it never edits `registry/`. Verify the evidence and record the reviewer when promoting a draft to the registry in a separate commit. Python has two importers, so it gets two pull requests.
 
 The drafting jobs have read-only permissions. Proposal jobs can push their draft branch and open a pull request. The candidate job can open issues and applies any requested labels that exist in the repository. It logs missing labels and keeps the candidate marker in the issue body for deduplication. The repository setting "Allow GitHub Actions to create and approve pull requests" must be on. Checks on pull requests opened with the default token start when a maintainer reopens the pull request or pushes to its branch.
 
@@ -188,15 +188,15 @@ The Helm selection uses Artifact Hub for chart names, repository URLs and star r
 These commands produce evidence files for local review. Stage the search responses in numeric offset order. Put independently checked publisher indexes in the input directory as `<repository>.yaml`.
 
 ```bash
-node dist/tools/importers/kubernetes-gates.js "$GATE_SOURCE_DIR" "$WEBSITE_COMMIT" tests/importers/recordings/k8s-helm-removals/kubernetes-gates.json
+node dist/tools/importers/kubernetes-gates.js "$GATE_SOURCE_DIR" "$WEBSITE_COMMIT" tests/importers/recordings/k8s-helm-removals/kubernetes-gates.json "$WEBSITE_COMMIT_UTC_DAY"
 node dist/tools/importers/selection/helm-top.js "$OBSERVED_DAY" tools/importers/selection/helm-top.json "${SEARCH_PAGES[@]}"
 node dist/tools/importers/helm-deprecated.js tools/importers/selection/helm-top.json "$PUBLISHER_INDEX_DIR" tests/importers/recordings/k8s-helm-removals/helm-deprecated.json
 node dist/tools/coverage/k8s-helm-removals.js
 ```
 
-Weekly gate and chart drafts require the same repository opt-in as the monthly selection proposal. The gate job reads the current upstream website commit. The chart job fetches each approved publisher index once. The monthly job reads all 17 ranked Artifact Hub pages and proposes only the selection file. The two weekly proposals use distinct importer branches. Review archive captures and pending provenance before copying a rule into the registry.
+Set the repository variable `EBB_K8S_HELM_REMOVALS` to `true` to enable weekly gate and chart drafts and the monthly selection proposal. To run just these two importers on the default branch, dispatch `importers.yml` with `k8s-helm-only=true`. The gate job reads the current upstream website commit, records immutable copies of the gate files, and includes the verified archives of release announcements. The chart job fetches each approved publisher index once. The monthly job reads all 17 ranked Artifact Hub pages and proposes only the selection file. The two weekly proposals use distinct importer branches. Review archive captures and pending provenance before copying a rule into the registry.
 
-The report covers 490 gate records and a ranked selection of 1,000 charts. Ten independently inspected publisher indexes yielded 82 chart observations, including 12 chart-wide flags and one older-version-only flag. Charts inaccessible through the reviewed publisher index remain itemized. The new locations were verified against the publishers’ own repositories. [AWS](https://github.com/aws/eks-charts) · [Atlassian](https://github.com/atlassian/data-center-helm-charts) · [HashiCorp](https://developer.hashicorp.com/vault/docs/deploy/kubernetes/helm/run) · [VictoriaMetrics](https://github.com/VictoriaMetrics/helm-charts)
+The report covers 490 gate records and a ranked selection of 1,000 charts. Seventeen independently inspected publisher indexes yielded 228 chart observations, including 27 chart-wide flags and two older-version-only flags. The registry includes 154 verified gate removals and 17 chart rules with verified archives. The coverage report lists the remaining entries and their gaps, including OCI charts with no HTTP index. The Bitnami and Steve Hipwell indexes resolve to separately checked publisher URLs. [Bitnami](https://docs.bitnami.com/kubernetes/faq/get-started/understand-charts-release-process/) · [Steve Hipwell](https://github.com/stevehipwell/helm-charts)
 
 The gate and chart consumers use `pkg:generic/kubernetes/feature-gate/APIListChunking` and `pkg:generic/helm-chart/grafana/loki-stack`, keeping feature and chart identities distinct from the host project repositories.
 
@@ -365,5 +365,5 @@ registry covers three deprecations. Every reported retraction still needs a revi
 The [ranked Go workflow](https://github.com/velella-sh/ebb/actions/workflows/go-selection.yml)
 requires `EBB_GO_RANKED=true` on the default branch. The monthly run captures a refreshed ranking and the
 weekly run reads the committed ranking. Both producers upload artifacts with read-only permissions. A separate
-job opens a selection-only or draft-only review PR. The bundled registry requires a recorded evidence review. The
+job opens a selection-only or draft-only review PR. The bundled registry requires verified evidence and recorded provenance. The
 weekly `go-2` freshness target is 30 days.

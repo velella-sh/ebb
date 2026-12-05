@@ -52,9 +52,10 @@ export function k8sHelmCoverage(gates: GateSnapshot, charts: HelmEvidence, rules
     const matches =
       affected === "all"
         ? candidates.some(({ vers }) => vers === "vers:semver/*")
-        : affected.every((version) => candidates.some(({ vers }) => versContains(vers, version)));
+        : affected.every((version) => candidates.some(({ vers }) => versContains(vers, version))) &&
+          !candidates.some(({ vers }) => versContains(vers, newest.version));
     if (matches) covered++;
-    else chartGaps.push({ chart, reason: "No registry rule covers the publisher's flagged chart versions" });
+    else chartGaps.push({ chart, reason: "Registry coverage does not match the publisher's flagged chart versions" });
   }
   return {
     websiteCommit: gates.websiteCommit,

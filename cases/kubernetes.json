@@ -619,6 +619,1666 @@
       "purl": "pkg:generic/google-gke",
       "version": "1.27.3",
       "rules": ["kubernetes.google-gke.1.29-and-older"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/AdmissionWebhookMatchConditions",
+      "version": "1.33.0",
+      "rules": ["kubernetes.feature-gate.admissionwebhookmatchconditions.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/AdmissionWebhookMatchConditions",
+      "version": "1.32.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/AdvancedAuditing",
+      "version": "1.28.0",
+      "rules": ["kubernetes.feature-gate.advancedauditing.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/AdvancedAuditing",
+      "version": "1.27.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/AggregatedDiscoveryEndpoint",
+      "version": "1.33.0",
+      "rules": ["kubernetes.feature-gate.aggregateddiscoveryendpoint.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/AggregatedDiscoveryEndpoint",
+      "version": "1.32.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/AllowInsecureBackendProxy",
+      "version": "1.26.0",
+      "rules": ["kubernetes.feature-gate.allowinsecurebackendproxy.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/AllowInsecureBackendProxy",
+      "version": "1.25.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/AllowServiceLBStatusOnNonLB",
+      "version": "1.35.0",
+      "rules": ["kubernetes.feature-gate.allowservicelbstatusonnonlb.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/AllowServiceLBStatusOnNonLB",
+      "version": "1.34.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/APIListChunking",
+      "version": "1.33.0",
+      "rules": ["kubernetes.feature-gate.apilistchunking.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/APIListChunking",
+      "version": "1.32.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/APIPriorityAndFairness",
+      "version": "1.31.0",
+      "rules": ["kubernetes.feature-gate.apipriorityandfairness.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/APIPriorityAndFairness",
+      "version": "1.30.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/APISelfSubjectReview",
+      "version": "1.30.0",
+      "rules": ["kubernetes.feature-gate.apiselfsubjectreview.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/APISelfSubjectReview",
+      "version": "1.29.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/AppArmor",
+      "version": "1.33.0",
+      "rules": ["kubernetes.feature-gate.apparmor.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/AppArmor",
+      "version": "1.32.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/AppArmorFields",
+      "version": "1.33.0",
+      "rules": ["kubernetes.feature-gate.apparmorfields.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/AppArmorFields",
+      "version": "1.32.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/CloudDualStackNodeIPs",
+      "version": "1.32.0",
+      "rules": ["kubernetes.feature-gate.clouddualstacknodeips.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/CloudDualStackNodeIPs",
+      "version": "1.31.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ComponentSLIs",
+      "version": "1.35.0",
+      "rules": ["kubernetes.feature-gate.componentslis.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ComponentSLIs",
+      "version": "1.34.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ConfigurableFSGroupPolicy",
+      "version": "1.26.0",
+      "rules": ["kubernetes.feature-gate.configurablefsgrouppolicy.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ConfigurableFSGroupPolicy",
+      "version": "1.25.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ConsistentHTTPGetHandlers",
+      "version": "1.31.0",
+      "rules": ["kubernetes.feature-gate.consistenthttpgethandlers.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ConsistentHTTPGetHandlers",
+      "version": "1.30.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ControllerManagerLeaderMigration",
+      "version": "1.27.0",
+      "rules": ["kubernetes.feature-gate.controllermanagerleadermigration.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ControllerManagerLeaderMigration",
+      "version": "1.26.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/CPUManager",
+      "version": "1.33.0",
+      "rules": ["kubernetes.feature-gate.cpumanager.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/CPUManager",
+      "version": "1.32.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/CronJobTimeZone",
+      "version": "1.29.0",
+      "rules": ["kubernetes.feature-gate.cronjobtimezone.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/CronJobTimeZone",
+      "version": "1.28.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/CSIInlineVolume",
+      "version": "1.27.0",
+      "rules": ["kubernetes.feature-gate.csiinlinevolume.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/CSIInlineVolume",
+      "version": "1.26.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/CSIMigration",
+      "version": "1.27.0",
+      "rules": ["kubernetes.feature-gate.csimigration.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/CSIMigration",
+      "version": "1.26.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/CSIMigrationAWS",
+      "version": "1.27.0",
+      "rules": ["kubernetes.feature-gate.csimigrationaws.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/CSIMigrationAWS",
+      "version": "1.26.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/CSIMigrationAzureDisk",
+      "version": "1.27.0",
+      "rules": ["kubernetes.feature-gate.csimigrationazuredisk.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/CSIMigrationAzureDisk",
+      "version": "1.26.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/CSIMigrationAzureFile",
+      "version": "1.30.0",
+      "rules": ["kubernetes.feature-gate.csimigrationazurefile.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/CSIMigrationAzureFile",
+      "version": "1.29.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/CSIMigrationGCE",
+      "version": "1.28.0",
+      "rules": ["kubernetes.feature-gate.csimigrationgce.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/CSIMigrationGCE",
+      "version": "1.27.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/CSIMigrationOpenStack",
+      "version": "1.26.0",
+      "rules": ["kubernetes.feature-gate.csimigrationopenstack.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/CSIMigrationOpenStack",
+      "version": "1.25.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/CSIMigrationPortworx",
+      "version": "1.36.0",
+      "rules": ["kubernetes.feature-gate.csimigrationportworx.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/CSIMigrationPortworx",
+      "version": "1.35.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/CSIMigrationRBD",
+      "version": "1.31.0",
+      "rules": ["kubernetes.feature-gate.csimigrationrbd.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/CSIMigrationRBD",
+      "version": "1.30.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/CSIMigrationvSphere",
+      "version": "1.29.0",
+      "rules": ["kubernetes.feature-gate.csimigrationvsphere.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/CSIMigrationvSphere",
+      "version": "1.28.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/CSINodeExpandSecret",
+      "version": "1.31.0",
+      "rules": ["kubernetes.feature-gate.csinodeexpandsecret.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/CSINodeExpandSecret",
+      "version": "1.30.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/CSIServiceAccountToken",
+      "version": "1.25.0",
+      "rules": ["kubernetes.feature-gate.csiserviceaccounttoken.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/CSIServiceAccountToken",
+      "version": "1.24.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/CSIStorageCapacity",
+      "version": "1.28.0",
+      "rules": ["kubernetes.feature-gate.csistoragecapacity.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/CSIStorageCapacity",
+      "version": "1.27.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/CSIVolumeFSGroupPolicy",
+      "version": "1.26.0",
+      "rules": ["kubernetes.feature-gate.csivolumefsgrouppolicy.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/CSIVolumeFSGroupPolicy",
+      "version": "1.25.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/CSRDuration",
+      "version": "1.26.0",
+      "rules": ["kubernetes.feature-gate.csrduration.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/CSRDuration",
+      "version": "1.25.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/CustomResourceValidationExpressions",
+      "version": "1.31.0",
+      "rules": ["kubernetes.feature-gate.customresourcevalidationexpressions.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/CustomResourceValidationExpressions",
+      "version": "1.30.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/DaemonSetUpdateSurge",
+      "version": "1.27.0",
+      "rules": ["kubernetes.feature-gate.daemonsetupdatesurge.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/DaemonSetUpdateSurge",
+      "version": "1.26.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/DefaultHostNetworkHostPortsInPodTemplates",
+      "version": "1.31.0",
+      "rules": ["kubernetes.feature-gate.defaulthostnetworkhostportsinpodtemplates.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/DefaultHostNetworkHostPortsInPodTemplates",
+      "version": "1.30.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/DefaultPodTopologySpread",
+      "version": "1.26.0",
+      "rules": ["kubernetes.feature-gate.defaultpodtopologyspread.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/DefaultPodTopologySpread",
+      "version": "1.25.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/DelegateFSGroupToCSIDriver",
+      "version": "1.28.0",
+      "rules": ["kubernetes.feature-gate.delegatefsgrouptocsidriver.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/DelegateFSGroupToCSIDriver",
+      "version": "1.27.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/DevicePluginCDIDevices",
+      "version": "1.34.0",
+      "rules": ["kubernetes.feature-gate.deviceplugincdidevices.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/DevicePluginCDIDevices",
+      "version": "1.33.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/DevicePlugins",
+      "version": "1.28.0",
+      "rules": ["kubernetes.feature-gate.deviceplugins.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/DevicePlugins",
+      "version": "1.27.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/DisableAcceleratorUsageMetrics",
+      "version": "1.28.0",
+      "rules": ["kubernetes.feature-gate.disableacceleratorusagemetrics.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/DisableAcceleratorUsageMetrics",
+      "version": "1.27.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/DisableCloudProviders",
+      "version": "1.33.0",
+      "rules": ["kubernetes.feature-gate.disablecloudproviders.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/DisableCloudProviders",
+      "version": "1.32.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/DisableKubeletCloudCredentialProviders",
+      "version": "1.33.0",
+      "rules": ["kubernetes.feature-gate.disablekubeletcloudcredentialproviders.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/DisableKubeletCloudCredentialProviders",
+      "version": "1.32.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/DownwardAPIHugePages",
+      "version": "1.29.0",
+      "rules": ["kubernetes.feature-gate.downwardapihugepages.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/DownwardAPIHugePages",
+      "version": "1.28.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/DRAControlPlaneController",
+      "version": "1.32.0",
+      "rules": ["kubernetes.feature-gate.dracontrolplanecontroller.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/DRAControlPlaneController",
+      "version": "1.31.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/DryRun",
+      "version": "1.28.0",
+      "rules": ["kubernetes.feature-gate.dryrun.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/DryRun",
+      "version": "1.27.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/DynamicKubeletConfig",
+      "version": "1.26.0",
+      "rules": ["kubernetes.feature-gate.dynamickubeletconfig.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/DynamicKubeletConfig",
+      "version": "1.25.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/EfficientWatchResumption",
+      "version": "1.33.0",
+      "rules": ["kubernetes.feature-gate.efficientwatchresumption.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/EfficientWatchResumption",
+      "version": "1.32.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/EndpointSlice",
+      "version": "1.25.0",
+      "rules": ["kubernetes.feature-gate.endpointslice.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/EndpointSlice",
+      "version": "1.24.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/EndpointSliceNodeName",
+      "version": "1.25.0",
+      "rules": ["kubernetes.feature-gate.endpointslicenodename.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/EndpointSliceNodeName",
+      "version": "1.24.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/EndpointSliceProxying",
+      "version": "1.25.0",
+      "rules": ["kubernetes.feature-gate.endpointsliceproxying.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/EndpointSliceProxying",
+      "version": "1.24.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/EndpointSliceTerminatingCondition",
+      "version": "1.28.0",
+      "rules": ["kubernetes.feature-gate.endpointsliceterminatingcondition.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/EndpointSliceTerminatingCondition",
+      "version": "1.27.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/EphemeralContainers",
+      "version": "1.27.0",
+      "rules": ["kubernetes.feature-gate.ephemeralcontainers.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/EphemeralContainers",
+      "version": "1.26.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ExpandCSIVolumes",
+      "version": "1.27.0",
+      "rules": ["kubernetes.feature-gate.expandcsivolumes.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ExpandCSIVolumes",
+      "version": "1.26.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ExpandedDNSConfig",
+      "version": "1.30.0",
+      "rules": ["kubernetes.feature-gate.expandeddnsconfig.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ExpandedDNSConfig",
+      "version": "1.29.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ExpandInUsePersistentVolumes",
+      "version": "1.27.0",
+      "rules": ["kubernetes.feature-gate.expandinusepersistentvolumes.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ExpandInUsePersistentVolumes",
+      "version": "1.26.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ExpandPersistentVolumes",
+      "version": "1.27.0",
+      "rules": ["kubernetes.feature-gate.expandpersistentvolumes.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ExpandPersistentVolumes",
+      "version": "1.26.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ExperimentalHostUserNamespaceDefaulting",
+      "version": "1.30.0",
+      "rules": ["kubernetes.feature-gate.experimentalhostusernamespacedefaulting.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ExperimentalHostUserNamespaceDefaulting",
+      "version": "1.29.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/GangScheduling",
+      "version": "1.37.0",
+      "rules": ["kubernetes.feature-gate.gangscheduling.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/GangScheduling",
+      "version": "1.36.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/GenericEphemeralVolume",
+      "version": "1.25.0",
+      "rules": ["kubernetes.feature-gate.genericephemeralvolume.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/GenericEphemeralVolume",
+      "version": "1.24.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/GRPCContainerProbe",
+      "version": "1.29.0",
+      "rules": ["kubernetes.feature-gate.grpccontainerprobe.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/GRPCContainerProbe",
+      "version": "1.28.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/HonorPVReclaimPolicy",
+      "version": "1.36.0",
+      "rules": ["kubernetes.feature-gate.honorpvreclaimpolicy.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/HonorPVReclaimPolicy",
+      "version": "1.35.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/HPAContainerMetrics",
+      "version": "1.32.0",
+      "rules": ["kubernetes.feature-gate.hpacontainermetrics.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/HPAContainerMetrics",
+      "version": "1.31.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/HugePageStorageMediumSize",
+      "version": "1.25.0",
+      "rules": ["kubernetes.feature-gate.hugepagestoragemediumsize.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/HugePageStorageMediumSize",
+      "version": "1.24.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/IdentifyPodOS",
+      "version": "1.27.0",
+      "rules": ["kubernetes.feature-gate.identifypodos.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/IdentifyPodOS",
+      "version": "1.26.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ImmutableEphemeralVolumes",
+      "version": "1.25.0",
+      "rules": ["kubernetes.feature-gate.immutableephemeralvolumes.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ImmutableEphemeralVolumes",
+      "version": "1.24.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/IndexedJob",
+      "version": "1.26.0",
+      "rules": ["kubernetes.feature-gate.indexedjob.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/IndexedJob",
+      "version": "1.25.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/IngressClassNamespacedParams",
+      "version": "1.25.0",
+      "rules": ["kubernetes.feature-gate.ingressclassnamespacedparams.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/IngressClassNamespacedParams",
+      "version": "1.24.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/InTreePluginAWSUnregister",
+      "version": "1.31.0",
+      "rules": ["kubernetes.feature-gate.intreepluginawsunregister.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/InTreePluginAWSUnregister",
+      "version": "1.30.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/InTreePluginAzureDiskUnregister",
+      "version": "1.31.0",
+      "rules": ["kubernetes.feature-gate.intreepluginazurediskunregister.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/InTreePluginAzureDiskUnregister",
+      "version": "1.30.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/InTreePluginAzureFileUnregister",
+      "version": "1.31.0",
+      "rules": ["kubernetes.feature-gate.intreepluginazurefileunregister.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/InTreePluginAzureFileUnregister",
+      "version": "1.30.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/InTreePluginGCEUnregister",
+      "version": "1.31.0",
+      "rules": ["kubernetes.feature-gate.intreeplugingceunregister.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/InTreePluginGCEUnregister",
+      "version": "1.30.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/InTreePluginOpenStackUnregister",
+      "version": "1.31.0",
+      "rules": ["kubernetes.feature-gate.intreepluginopenstackunregister.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/InTreePluginOpenStackUnregister",
+      "version": "1.30.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/InTreePluginPortworxUnregister",
+      "version": "1.36.0",
+      "rules": ["kubernetes.feature-gate.intreepluginportworxunregister.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/InTreePluginPortworxUnregister",
+      "version": "1.35.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/InTreePluginRBDUnregister",
+      "version": "1.31.0",
+      "rules": ["kubernetes.feature-gate.intreepluginrbdunregister.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/InTreePluginRBDUnregister",
+      "version": "1.30.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/InTreePluginvSphereUnregister",
+      "version": "1.31.0",
+      "rules": ["kubernetes.feature-gate.intreepluginvsphereunregister.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/InTreePluginvSphereUnregister",
+      "version": "1.30.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/IPTablesOwnershipCleanup",
+      "version": "1.30.0",
+      "rules": ["kubernetes.feature-gate.iptablesownershipcleanup.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/IPTablesOwnershipCleanup",
+      "version": "1.29.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/IPv6DualStack",
+      "version": "1.25.0",
+      "rules": ["kubernetes.feature-gate.ipv6dualstack.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/IPv6DualStack",
+      "version": "1.24.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/JobMutableNodeSchedulingDirectives",
+      "version": "1.29.0",
+      "rules": ["kubernetes.feature-gate.jobmutablenodeschedulingdirectives.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/JobMutableNodeSchedulingDirectives",
+      "version": "1.28.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/JobPodFailurePolicy",
+      "version": "1.33.0",
+      "rules": ["kubernetes.feature-gate.jobpodfailurepolicy.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/JobPodFailurePolicy",
+      "version": "1.32.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/JobReadyPods",
+      "version": "1.31.0",
+      "rules": ["kubernetes.feature-gate.jobreadypods.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/JobReadyPods",
+      "version": "1.30.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/JobTrackingWithFinalizers",
+      "version": "1.29.0",
+      "rules": ["kubernetes.feature-gate.jobtrackingwithfinalizers.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/JobTrackingWithFinalizers",
+      "version": "1.28.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/KMSv2",
+      "version": "1.32.0",
+      "rules": ["kubernetes.feature-gate.kmsv2.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/KMSv2",
+      "version": "1.31.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/KMSv2KDF",
+      "version": "1.32.0",
+      "rules": ["kubernetes.feature-gate.kmsv2kdf.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/KMSv2KDF",
+      "version": "1.31.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/KubeletCredentialProviders",
+      "version": "1.29.0",
+      "rules": ["kubernetes.feature-gate.kubeletcredentialproviders.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/KubeletCredentialProviders",
+      "version": "1.28.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/KubeletPodResources",
+      "version": "1.30.0",
+      "rules": ["kubernetes.feature-gate.kubeletpodresources.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/KubeletPodResources",
+      "version": "1.29.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/KubeletPodResourcesGetAllocatable",
+      "version": "1.30.0",
+      "rules": ["kubernetes.feature-gate.kubeletpodresourcesgetallocatable.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/KubeletPodResourcesGetAllocatable",
+      "version": "1.29.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/KubeProxyDrainingTerminatingNodes",
+      "version": "1.33.0",
+      "rules": ["kubernetes.feature-gate.kubeproxydrainingterminatingnodes.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/KubeProxyDrainingTerminatingNodes",
+      "version": "1.32.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/LegacyServiceAccountTokenCleanUp",
+      "version": "1.32.0",
+      "rules": ["kubernetes.feature-gate.legacyserviceaccounttokencleanup.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/LegacyServiceAccountTokenCleanUp",
+      "version": "1.31.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/LegacyServiceAccountTokenNoAutoGeneration",
+      "version": "1.29.0",
+      "rules": ["kubernetes.feature-gate.legacyserviceaccounttokennoautogeneration.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/LegacyServiceAccountTokenNoAutoGeneration",
+      "version": "1.28.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/LegacyServiceAccountTokenTracking",
+      "version": "1.30.0",
+      "rules": ["kubernetes.feature-gate.legacyserviceaccounttokentracking.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/LegacyServiceAccountTokenTracking",
+      "version": "1.29.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/LoadBalancerIPMode",
+      "version": "1.35.0",
+      "rules": ["kubernetes.feature-gate.loadbalanceripmode.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/LoadBalancerIPMode",
+      "version": "1.34.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/LocalStorageCapacityIsolation",
+      "version": "1.27.0",
+      "rules": ["kubernetes.feature-gate.localstoragecapacityisolation.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/LocalStorageCapacityIsolation",
+      "version": "1.26.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/MinDomainsInPodTopologySpread",
+      "version": "1.32.0",
+      "rules": ["kubernetes.feature-gate.mindomainsinpodtopologyspread.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/MinDomainsInPodTopologySpread",
+      "version": "1.31.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/MinimizeIPTablesRestore",
+      "version": "1.30.0",
+      "rules": ["kubernetes.feature-gate.minimizeiptablesrestore.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/MinimizeIPTablesRestore",
+      "version": "1.29.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/MixedProtocolLBService",
+      "version": "1.28.0",
+      "rules": ["kubernetes.feature-gate.mixedprotocollbservice.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/MixedProtocolLBService",
+      "version": "1.27.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/MultiCIDRRangeAllocator",
+      "version": "1.29.0",
+      "rules": ["kubernetes.feature-gate.multicidrrangeallocator.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/MultiCIDRRangeAllocator",
+      "version": "1.28.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/NetworkPolicyEndPort",
+      "version": "1.27.0",
+      "rules": ["kubernetes.feature-gate.networkpolicyendport.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/NetworkPolicyEndPort",
+      "version": "1.26.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/NetworkPolicyStatus",
+      "version": "1.28.0",
+      "rules": ["kubernetes.feature-gate.networkpolicystatus.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/NetworkPolicyStatus",
+      "version": "1.27.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/NewVolumeManagerReconstruction",
+      "version": "1.32.0",
+      "rules": ["kubernetes.feature-gate.newvolumemanagerreconstruction.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/NewVolumeManagerReconstruction",
+      "version": "1.31.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/NodeOutOfServiceVolumeDetach",
+      "version": "1.32.0",
+      "rules": ["kubernetes.feature-gate.nodeoutofservicevolumedetach.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/NodeOutOfServiceVolumeDetach",
+      "version": "1.31.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/NonPreemptingPriority",
+      "version": "1.26.0",
+      "rules": ["kubernetes.feature-gate.nonpreemptingpriority.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/NonPreemptingPriority",
+      "version": "1.25.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/OpenAPIV3",
+      "version": "1.29.0",
+      "rules": ["kubernetes.feature-gate.openapiv3.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/OpenAPIV3",
+      "version": "1.28.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/PDBUnhealthyPodEvictionPolicy",
+      "version": "1.33.0",
+      "rules": ["kubernetes.feature-gate.pdbunhealthypodevictionpolicy.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/PDBUnhealthyPodEvictionPolicy",
+      "version": "1.32.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/PersistentVolumeLastPhaseTransitionTime",
+      "version": "1.33.0",
+      "rules": ["kubernetes.feature-gate.persistentvolumelastphasetransitiontime.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/PersistentVolumeLastPhaseTransitionTime",
+      "version": "1.32.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/PodAffinityNamespaceSelector",
+      "version": "1.26.0",
+      "rules": ["kubernetes.feature-gate.podaffinitynamespaceselector.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/PodAffinityNamespaceSelector",
+      "version": "1.25.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/PodDisruptionBudget",
+      "version": "1.26.0",
+      "rules": ["kubernetes.feature-gate.poddisruptionbudget.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/PodDisruptionBudget",
+      "version": "1.25.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/PodDisruptionConditions",
+      "version": "1.34.0",
+      "rules": ["kubernetes.feature-gate.poddisruptionconditions.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/PodDisruptionConditions",
+      "version": "1.33.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/PodHasNetworkCondition",
+      "version": "1.28.0",
+      "rules": ["kubernetes.feature-gate.podhasnetworkcondition.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/PodHasNetworkCondition",
+      "version": "1.27.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/PodHostIPs",
+      "version": "1.32.0",
+      "rules": ["kubernetes.feature-gate.podhostips.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/PodHostIPs",
+      "version": "1.31.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/PodOverhead",
+      "version": "1.26.0",
+      "rules": ["kubernetes.feature-gate.podoverhead.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/PodOverhead",
+      "version": "1.25.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/PodSecurity",
+      "version": "1.28.0",
+      "rules": ["kubernetes.feature-gate.podsecurity.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/PodSecurity",
+      "version": "1.27.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/PreferNominatedNode",
+      "version": "1.26.0",
+      "rules": ["kubernetes.feature-gate.prefernominatednode.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/PreferNominatedNode",
+      "version": "1.25.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ProbeTerminationGracePeriod",
+      "version": "1.29.0",
+      "rules": ["kubernetes.feature-gate.probeterminationgraceperiod.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ProbeTerminationGracePeriod",
+      "version": "1.28.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ProxyTerminatingEndpoints",
+      "version": "1.30.0",
+      "rules": ["kubernetes.feature-gate.proxyterminatingendpoints.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ProxyTerminatingEndpoints",
+      "version": "1.29.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ReadWriteOncePod",
+      "version": "1.31.0",
+      "rules": ["kubernetes.feature-gate.readwriteoncepod.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ReadWriteOncePod",
+      "version": "1.30.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/RelaxedDNSSearchValidation",
+      "version": "1.37.0",
+      "rules": ["kubernetes.feature-gate.relaxeddnssearchvalidation.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/RelaxedDNSSearchValidation",
+      "version": "1.36.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/RemainingItemCount",
+      "version": "1.33.0",
+      "rules": ["kubernetes.feature-gate.remainingitemcount.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/RemainingItemCount",
+      "version": "1.32.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/RemoveSelfLink",
+      "version": "1.30.0",
+      "rules": ["kubernetes.feature-gate.removeselflink.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/RemoveSelfLink",
+      "version": "1.29.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/RetroactiveDefaultStorageClass",
+      "version": "1.29.0",
+      "rules": ["kubernetes.feature-gate.retroactivedefaultstorageclass.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/RetroactiveDefaultStorageClass",
+      "version": "1.28.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/RuntimeClass",
+      "version": "1.25.0",
+      "rules": ["kubernetes.feature-gate.runtimeclass.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/RuntimeClass",
+      "version": "1.24.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/SeccompDefault",
+      "version": "1.29.0",
+      "rules": ["kubernetes.feature-gate.seccompdefault.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/SeccompDefault",
+      "version": "1.28.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/SecurityContextDeny",
+      "version": "1.30.0",
+      "rules": ["kubernetes.feature-gate.securitycontextdeny.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/SecurityContextDeny",
+      "version": "1.29.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/SelectorIndex",
+      "version": "1.26.0",
+      "rules": ["kubernetes.feature-gate.selectorindex.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/SelectorIndex",
+      "version": "1.25.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ServerSideApply",
+      "version": "1.32.0",
+      "rules": ["kubernetes.feature-gate.serversideapply.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ServerSideApply",
+      "version": "1.31.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ServerSideFieldValidation",
+      "version": "1.32.0",
+      "rules": ["kubernetes.feature-gate.serversidefieldvalidation.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ServerSideFieldValidation",
+      "version": "1.31.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ServiceInternalTrafficPolicy",
+      "version": "1.28.0",
+      "rules": ["kubernetes.feature-gate.serviceinternaltrafficpolicy.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ServiceInternalTrafficPolicy",
+      "version": "1.27.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ServiceIPStaticSubrange",
+      "version": "1.28.0",
+      "rules": ["kubernetes.feature-gate.serviceipstaticsubrange.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ServiceIPStaticSubrange",
+      "version": "1.27.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ServiceLBNodePortControl",
+      "version": "1.26.0",
+      "rules": ["kubernetes.feature-gate.servicelbnodeportcontrol.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ServiceLBNodePortControl",
+      "version": "1.25.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ServiceLoadBalancerClass",
+      "version": "1.26.0",
+      "rules": ["kubernetes.feature-gate.serviceloadbalancerclass.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ServiceLoadBalancerClass",
+      "version": "1.25.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ServiceNodePortStaticSubrange",
+      "version": "1.31.0",
+      "rules": ["kubernetes.feature-gate.servicenodeportstaticsubrange.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ServiceNodePortStaticSubrange",
+      "version": "1.30.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/SetHostnameAsFQDN",
+      "version": "1.25.0",
+      "rules": ["kubernetes.feature-gate.sethostnameasfqdn.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/SetHostnameAsFQDN",
+      "version": "1.24.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/SizeMemoryBackedVolumes",
+      "version": "1.35.0",
+      "rules": ["kubernetes.feature-gate.sizememorybackedvolumes.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/SizeMemoryBackedVolumes",
+      "version": "1.34.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/SkipReadOnlyValidationGCE",
+      "version": "1.31.0",
+      "rules": ["kubernetes.feature-gate.skipreadonlyvalidationgce.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/SkipReadOnlyValidationGCE",
+      "version": "1.30.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/StableLoadBalancerNodeSet",
+      "version": "1.32.0",
+      "rules": ["kubernetes.feature-gate.stableloadbalancernodeset.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/StableLoadBalancerNodeSet",
+      "version": "1.31.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/StatefulSetMinReadySeconds",
+      "version": "1.27.0",
+      "rules": ["kubernetes.feature-gate.statefulsetminreadyseconds.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/StatefulSetMinReadySeconds",
+      "version": "1.26.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/StorageObjectInUseProtection",
+      "version": "1.25.0",
+      "rules": ["kubernetes.feature-gate.storageobjectinuseprotection.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/StorageObjectInUseProtection",
+      "version": "1.24.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/StreamingProxyRedirects",
+      "version": "1.25.0",
+      "rules": ["kubernetes.feature-gate.streamingproxyredirects.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/StreamingProxyRedirects",
+      "version": "1.24.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/SuspendJob",
+      "version": "1.26.0",
+      "rules": ["kubernetes.feature-gate.suspendjob.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/SuspendJob",
+      "version": "1.25.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/TopologyAwareHints",
+      "version": "1.36.0",
+      "rules": ["kubernetes.feature-gate.topologyawarehints.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/TopologyAwareHints",
+      "version": "1.35.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/TopologyManager",
+      "version": "1.29.0",
+      "rules": ["kubernetes.feature-gate.topologymanager.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/TopologyManager",
+      "version": "1.28.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/TTLAfterFinished",
+      "version": "1.25.0",
+      "rules": ["kubernetes.feature-gate.ttlafterfinished.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/TTLAfterFinished",
+      "version": "1.24.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/UserNamespacesPodSecurityStandards",
+      "version": "1.35.0",
+      "rules": ["kubernetes.feature-gate.usernamespacespodsecuritystandards.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/UserNamespacesPodSecurityStandards",
+      "version": "1.34.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/UserNamespacesStatelessPodsSupport",
+      "version": "1.28.0",
+      "rules": ["kubernetes.feature-gate.usernamespacesstatelesspodssupport.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/UserNamespacesStatelessPodsSupport",
+      "version": "1.27.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ValidateProxyRedirects",
+      "version": "1.25.0",
+      "rules": ["kubernetes.feature-gate.validateproxyredirects.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ValidateProxyRedirects",
+      "version": "1.24.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ValidatingAdmissionPolicy",
+      "version": "1.32.0",
+      "rules": ["kubernetes.feature-gate.validatingadmissionpolicy.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ValidatingAdmissionPolicy",
+      "version": "1.31.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/VolumeCapacityPriority",
+      "version": "1.33.0",
+      "rules": ["kubernetes.feature-gate.volumecapacitypriority.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/VolumeCapacityPriority",
+      "version": "1.32.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/VolumeSubpath",
+      "version": "1.25.0",
+      "rules": ["kubernetes.feature-gate.volumesubpath.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/VolumeSubpath",
+      "version": "1.24.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/VolumeSubpathEnvExpansion",
+      "version": "1.25.0",
+      "rules": ["kubernetes.feature-gate.volumesubpathenvexpansion.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/VolumeSubpathEnvExpansion",
+      "version": "1.24.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/WarningHeaders",
+      "version": "1.25.0",
+      "rules": ["kubernetes.feature-gate.warningheaders.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/WarningHeaders",
+      "version": "1.24.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/WatchBookmark",
+      "version": "1.33.0",
+      "rules": ["kubernetes.feature-gate.watchbookmark.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/WatchBookmark",
+      "version": "1.32.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/WindowsEndpointSliceProxying",
+      "version": "1.25.0",
+      "rules": ["kubernetes.feature-gate.windowsendpointsliceproxying.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/WindowsEndpointSliceProxying",
+      "version": "1.24.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/WindowsHostProcessContainers",
+      "version": "1.28.0",
+      "rules": ["kubernetes.feature-gate.windowshostprocesscontainers.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/WindowsHostProcessContainers",
+      "version": "1.27.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/WorkloadAwarePreemption",
+      "version": "1.37.0",
+      "rules": ["kubernetes.feature-gate.workloadawarepreemption.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/WorkloadAwarePreemption",
+      "version": "1.36.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ZeroLimitedNominalConcurrencyShares",
+      "version": "1.32.0",
+      "rules": ["kubernetes.feature-gate.zerolimitednominalconcurrencyshares.removed"]
+    },
+    {
+      "purl": "pkg:generic/kubernetes/feature-gate/ZeroLimitedNominalConcurrencyShares",
+      "version": "1.31.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/helm-chart/argo/argo",
+      "version": "1.0.0",
+      "rules": ["kubernetes.helm-chart.argo.argo.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/argo/argo-cd",
+      "version": "10.20.4",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/helm-chart/bitnami/kubeapps",
+      "version": "18.0.1",
+      "rules": ["kubernetes.helm-chart.bitnami.kubeapps.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/bitnami/redis",
+      "version": "28.3.18",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/helm-chart/bitnami/mediawiki",
+      "version": "21.0.5",
+      "rules": ["kubernetes.helm-chart.bitnami.mediawiki.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/bitnami/owncloud",
+      "version": "12.2.11",
+      "rules": ["kubernetes.helm-chart.bitnami.owncloud.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/bitnami/prestashop",
+      "version": "22.0.5",
+      "rules": ["kubernetes.helm-chart.bitnami.prestashop.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/bitnami/spring-cloud-dataflow",
+      "version": "37.0.5",
+      "rules": ["kubernetes.helm-chart.bitnami.spring-cloud-dataflow.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/community-charts/kserve",
+      "version": "1.0.3",
+      "rules": ["kubernetes.helm-chart.community-charts.kserve.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/community-charts/n8n",
+      "version": "1.24.44",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/helm-chart/grafana/grafana-agent-operator",
+      "version": "0.5.2",
+      "rules": ["kubernetes.helm-chart.grafana.grafana-agent-operator.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/grafana/loki",
+      "version": "7.7.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/helm-chart/grafana/grafana",
+      "version": "10.5.15",
+      "rules": ["kubernetes.helm-chart.grafana.grafana.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/grafana/k8s-monitoring",
+      "version": "2.0.46",
+      "rules": ["kubernetes.helm-chart.grafana.k8s-monitoring.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/grafana/k8s-monitoring",
+      "version": "1.6.54",
+      "rules": ["kubernetes.helm-chart.grafana.k8s-monitoring.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/grafana/k8s-monitoring",
+      "version": "4.6.2",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/helm-chart/grafana/lgtm-distributed",
+      "version": "3.0.1",
+      "rules": ["kubernetes.helm-chart.grafana.lgtm-distributed.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/grafana/loki-distributed",
+      "version": "0.80.6",
+      "rules": ["kubernetes.helm-chart.grafana.loki-distributed.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/grafana/loki-stack",
+      "version": "2.10.3",
+      "rules": ["kubernetes.helm-chart.grafana.loki-stack.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/grafana/promtail",
+      "version": "6.17.1",
+      "rules": ["kubernetes.helm-chart.grafana.promtail.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/grafana/tempo-distributed",
+      "version": "1.61.3",
+      "rules": ["kubernetes.helm-chart.grafana.tempo-distributed.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/grafana/tempo",
+      "version": "1.24.4",
+      "rules": ["kubernetes.helm-chart.grafana.tempo.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/stevehipwell/istio-operator",
+      "version": "2.16.7",
+      "rules": ["kubernetes.helm-chart.stevehipwell.istio-operator.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/stevehipwell/nexus3",
+      "version": "5.28.0",
+      "rules": []
     }
   ]
 }

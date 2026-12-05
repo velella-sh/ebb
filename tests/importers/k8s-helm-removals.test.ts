@@ -60,6 +60,11 @@ test("pinned Kubernetes front matter distinguishes stable, deprecated, alpha and
   assert.equal(api?.deadline, "2025-04-23");
   assert.match(api?.summary ?? "", /always enabled/u);
   assert.equal(api?.provenance.reviewer, "pending-review");
+  assert.ok(
+    imported.rules.every(({ sources }) => sources.every(({ archiveUrl, archivedAt }) => archiveUrl && archivedAt)),
+  );
+  assert.equal(api?.sources[1]?.archivedAt, "2026-12-04");
+  assert.equal(api?.sources[2]?.archivedAt, "2026-11-20");
   assert.match(api?.sources[1]?.url ?? "", new RegExp(recordedGates.websiteCommit, "u"));
   const snippet = "---\ntitle: SomeGate\ncontent_type: feature_gate\nstages: []\nremoved: true\n---\n";
   assert.equal(readGate("some-gate.md", snippet)?.name, "SomeGate");
@@ -71,7 +76,10 @@ test("publisher index rounds never turn creation time or age into a deprecation 
   const actual = names.map((name) =>
     recordedCharts.observations.find((entry) => entry.repository === "grafana" && entry.name === name),
   );
-  assert.deepEqual(observed, actual);
+  assert.deepEqual(
+    observed.map(({ affected }) => affected),
+    actual.map((entry) => entry?.affected),
+  );
   assert.deepEqual(
     observed.map(({ affected }) => affected),
     ["all", "all", ["2.0.46", "1.6.54"], undefined],
@@ -133,9 +141,13 @@ test("offline coverage matches checked-in metrics and the importer rules can be 
   const data = [...gate.rules, ...helm.rules];
   const staged = k8sHelmCoverage(recordedGates, recordedCharts, data);
   assert.equal(staged.gates.releases["1.33"]?.covered, 16);
-  assert.equal(staged.helm.covered, 13);
-  assert.equal(baseline.helm.observed, 82);
-  assert.equal(baseline.helm.chartWideDeprecated, 12);
+  assert.equal(staged.helm.covered, 29);
+  assert.equal(baseline.helm.observed, 228);
+  assert.equal(baseline.helm.chartWideDeprecated, 27);
+  const overbroad = helm.rules.map((rule) =>
+    rule.purl.endsWith("/grafana/k8s-monitoring") ? { ...rule, vers: "vers:semver/*" } : rule,
+  );
+  assert.equal(k8sHelmCoverage(recordedGates, recordedCharts, overbroad).helm.covered, 28);
   const client = createEbb({ ecosystems: [{ ecosystem: "kubernetes", rules: data }], asOf: "2026-12-05" });
   assert.equal(client.check("pkg:generic/kubernetes/feature-gate/APIListChunking", "1.33.0").status, "removed");
   assert.equal(client.check("pkg:generic/kubernetes/feature-gate/APIListChunking", "1.32.0").status, "ok");

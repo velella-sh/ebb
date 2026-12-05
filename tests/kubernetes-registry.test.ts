@@ -12,7 +12,9 @@ async function rules() {
 }
 
 function isApiRemoval(rule: RegistryV2Rule): boolean {
-  return rule.purl.startsWith("pkg:generic/kubernetes/");
+  return (
+    rule.purl.startsWith("pkg:generic/kubernetes/") && !rule.purl.startsWith("pkg:generic/kubernetes/feature-gate/")
+  );
 }
 
 function isHelmRepository(rule: RegistryV2Rule): boolean {

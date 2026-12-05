@@ -13,14 +13,31 @@ const APPROVED_PUBLISHERS = {
   argo: "https://argoproj.github.io/argo-helm",
   "atlassian-data-center": "https://atlassian.github.io/data-center-helm-charts",
   aws: "https://aws.github.io/eks-charts",
+  bitnami: "https://charts.bitnami.com/bitnami",
   "cert-manager": "https://charts.jetstack.io",
+  "community-charts": "https://community-charts.github.io/helm-charts",
+  deliveryhero: "https://raw.githubusercontent.com/deliveryhero/helm-charts/refs/heads/master/",
   elastic: "https://helm.elastic.co",
   grafana: "https://grafana.github.io/helm-charts",
+  groundhog2k: "https://groundhog2k.github.io/helm-charts/",
   hashicorp: "https://helm.releases.hashicorp.com",
   "ingress-nginx": "https://kubernetes.github.io/ingress-nginx",
+  "istio-official": "https://istio-release.storage.googleapis.com/charts",
+  kubelauncher: "https://kubelauncher.github.io/charts",
   "prometheus-community": "https://prometheus-community.github.io/helm-charts",
+  stevehipwell: "https://stevehipwell.github.io/helm-charts/",
   victoriametrics: "https://victoriametrics.github.io/helm-charts/",
 };
+
+// Publisher-confirmed index migrations. Never follow a cross-origin redirect from a discovered URL.
+const PUBLISHER_INDEXES: Readonly<Record<string, string>> = {
+  "https://charts.bitnami.com/bitnami": "https://repo.broadcom.com/bitnami-files/index.yaml",
+  "https://stevehipwell.github.io/helm-charts/": "https://steve.hipwell.xyz/helm-charts/index.yaml",
+};
+
+function indexUrl(publisher: string): string {
+  return PUBLISHER_INDEXES[publisher] ?? `${publisher.replace(/\/$/u, "")}/index.yaml`;
+}
 
 interface Release {
   version: string;
@@ -143,11 +160,17 @@ export async function collectHelmEvidence(
     const approved = Object.hasOwn(approvedPublishers, repository) ? approvedPublishers[repository] : undefined;
     if (!approved || approved !== selection.repositories[repository] || !approved.startsWith("https://")) {
       observations.push(
-        ...names.map((name) => ({ repository, name, reason: "Publisher index URL awaits verification" })),
+        ...names.map((name) => ({
+          repository,
+          name,
+          reason: selection.repositories[repository]?.startsWith("oci:")
+            ? "OCI publisher has no HTTP Helm index in the selection"
+            : "Publisher index URL awaits verification",
+        })),
       );
       continue;
     }
-    const url = `${approved.replace(/\/$/u, "")}/index.yaml`;
+    const url = indexUrl(approved);
     try {
       const text = await context.fetchText(url, { redirect: "same-origin" });
       const observed = readHelmIndex(repository, names, text);
@@ -174,7 +197,7 @@ export function helmDeprecatedImporter(
     typeof input === "function"
       ? Object.entries(APPROVED_PUBLISHERS).map(([repository, origin]) => ({
           repository,
-          url: `${origin.replace(/\/$/u, "")}/index.yaml`,
+          url: indexUrl(origin),
         }))
       : input.indexes;
   return {
@@ -203,7 +226,7 @@ export function helmDeprecatedImporter(
           severity: "medium",
           confidence: "likely",
           confidenceNote:
-            "The publisher index records the affected chart versions. The draft awaits maintainer and archive review.",
+            "The publisher index records the affected chart versions. Human review is required for confirmed confidence.",
           noDeadline: { reason: "vendor-gives-no-date", source: url, checkedAt: isoDate(context.now) },
           title: `${repository}/${name} Helm chart ${latest ? "is deprecated" : "has deprecated versions"}`,
           summary: latest
@@ -254,7 +277,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const urls = new Map(
     [...files].flatMap(([name, path]) => {
       const source = selection.repositories[name];
-      return source ? [[`${source.replace(/\/$/u, "")}/index.yaml`, path]] : [];
+      return source ? [[indexUrl(source), path]] : [];
     }),
   );
   const report = await collectHelmEvidence(selection, approved as Record<string, string>, {

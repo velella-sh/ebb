@@ -3,6 +3,8 @@ import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse } from "yaml";
+import { isIsoDate } from "../../src/registry.js";
+import { captureDay } from "../archive-reference.js";
 import { isoDate } from "./canonical.js";
 import { RELEASE_ANNOUNCEMENTS } from "./kubernetes-1.js";
 import { ImporterError, type DraftRule, type Importer } from "./types.js";
@@ -28,6 +30,29 @@ const RELEASES: Readonly<Record<string, ReleaseAnnouncement>> = {
   "1.37": { date: "2026-08-26", url: "https://kubernetes.io/blog/2026/08/26/kubernetes-v1-37-release/" },
 };
 
+// Exact replay timestamps verified against the release announcement URLs above.
+const RELEASE_CAPTURES: Readonly<Record<string, string>> = {
+  "1.25": "20260706020744",
+  "1.26": "20261126180704",
+  "1.27": "20261126180701",
+  "1.28": "20261126180644",
+  "1.29": "20261006075352",
+  "1.30": "20261009190917",
+  "1.31": "20261126180624",
+  "1.32": "20260917111651",
+  "1.33": "20261120120035",
+  "1.34": "20261119191844",
+  "1.35": "20261202140258",
+  "1.36": "20261011160640",
+  "1.37": "20261016153022",
+};
+
+function archive(url: string, timestamp: string | undefined) {
+  return timestamp
+    ? { archiveUrl: `https://web.archive.org/web/${timestamp}id_/${url}`, archivedAt: captureDay(timestamp) }
+    : {};
+}
+
 interface GateStage {
   stage: string;
   defaultValue: boolean;
@@ -43,6 +68,7 @@ interface GateEntry {
 }
 export interface GateSnapshot {
   websiteCommit: string;
+  websiteCommitDate?: string;
   gates: GateEntry[];
 }
 
@@ -65,8 +91,11 @@ export function readGate(file: string, text: string): GateEntry | undefined {
   return { name, file, sha256: createHash("sha256").update(text).digest("hex"), removed: doc.removed === true, stages };
 }
 
-export function readGateDirectory(directory: string, websiteCommit: string): GateSnapshot {
+export function readGateDirectory(directory: string, websiteCommit: string, websiteCommitDate?: string): GateSnapshot {
   if (!/^[a-f0-9]{40}$/u.test(websiteCommit)) throw new Error("Record a full Kubernetes website commit SHA.");
+  if (websiteCommitDate !== undefined && !isIsoDate(websiteCommitDate)) {
+    throw new Error("Record the website commit date as YYYY-MM-DD.");
+  }
   const gates = readdirSync(directory)
     .filter((file) => file.endsWith(".md"))
     .sort()
@@ -77,7 +106,7 @@ export function readGateDirectory(directory: string, websiteCommit: string): Gat
   if (!gates.length) throw new Error("No Kubernetes feature gate front matter in the selected directory.");
   if (new Set(gates.map(({ name }) => name.toLowerCase())).size !== gates.length)
     throw new Error("Duplicate feature gate identifier.");
-  return { websiteCommit, gates };
+  return { websiteCommit, ...(websiteCommitDate ? { websiteCommitDate } : {}), gates };
 }
 
 export function gateRemovals(snapshot: GateSnapshot) {
@@ -124,6 +153,7 @@ export function kubernetesGateImporter(snapshot?: GateSnapshot): Importer {
         const behavior = stable
           ? ` The graduated feature is always ${last.defaultValue ? "enabled" : "disabled"}.`
           : "";
+        const pinnedFile = `kubernetes/website/${snapshot.websiteCommit}/${GATE_FOLDER}/${file}`;
         rules.push({
           id: `kubernetes.feature-gate.${name.toLowerCase()}.removed`,
           ecosystem: "kubernetes",
@@ -133,21 +163,31 @@ export function kubernetesGateImporter(snapshot?: GateSnapshot): Importer {
           severity: "high",
           confidence: "likely",
           confidenceNote:
-            "Pinned Kubernetes front matter and release announcement establish the boundary. The draft awaits maintainer and archive review.",
+            "Pinned Kubernetes front matter and release publication establish the removal boundary. Human review is required for confirmed confidence.",
           deadline: announcement.date,
           title: `${name} feature gate was removed`,
           summary: `Kubernetes ${release} no longer recognizes the ${name} feature gate. Passing it to a component's feature-gates option fails startup.${behavior}`,
           sources: [
-            { title: "Removed Kubernetes feature gates", url: REMOVED_PAGE, accessedAt: isoDate(context.now) },
+            {
+              title: "Removed Kubernetes feature gates",
+              url: REMOVED_PAGE,
+              accessedAt: isoDate(context.now),
+              ...archive(REMOVED_PAGE, "20261023091207"),
+            },
             {
               title: `${name} pinned website front matter`,
               url: `https://github.com/kubernetes/website/blob/${snapshot.websiteCommit}/${GATE_FOLDER}/${file}`,
               accessedAt: isoDate(context.now),
+              ...(snapshot.websiteCommitDate && {
+                archiveUrl: `https://raw.githubusercontent.com/${pinnedFile}`,
+                archivedAt: snapshot.websiteCommitDate,
+              }),
             },
             {
               title: `Kubernetes ${release} release announcement`,
               url: announcement.url,
               accessedAt: isoDate(context.now),
+              ...archive(announcement.url, RELEASE_CAPTURES[release]),
             },
           ],
         });
@@ -158,9 +198,9 @@ export function kubernetesGateImporter(snapshot?: GateSnapshot): Importer {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const [directory, commit, output] = process.argv.slice(2);
+  const [directory, commit, output, commitDate] = process.argv.slice(2);
   if (!directory || !commit || !output)
-    throw new Error("Usage: kubernetes-gates <feature gate directory> <website commit> <output>");
-  const snapshot = readGateDirectory(directory, commit);
+    throw new Error("Usage: kubernetes-gates <feature gate directory> <website commit> <output> [UTC commit date]");
+  const snapshot = readGateDirectory(directory, commit, commitDate);
   writeFileSync(output, `${JSON.stringify(snapshot, null, 2)}\n`);
 }

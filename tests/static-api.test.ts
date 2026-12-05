@@ -64,14 +64,14 @@ test("static API generation produces valid files matching JSON schema and size b
     );
     assert.equal(JSON.parse(await readFile(join(declarationBadge, "unknown.json"), "utf8")).message, "unknown");
 
-    // Size budgets: index gzip < 50KB, search gzip < 25KB
+    const { indexGzip, searchGzip } = JSON.parse(await readFile("package.json", "utf8")).ebb.staticApiBudgets;
     assert.ok(
-      result.indexGzipBytes < 50 * 1024,
-      `index.json gzip size (${result.indexGzipBytes}) exceeded 50KB budget`,
+      result.indexGzipBytes <= indexGzip,
+      `index.json gzip size (${result.indexGzipBytes}) exceeded ${indexGzip} bytes`,
     );
     assert.ok(
-      result.searchGzipBytes < 25 * 1024,
-      `search-index.json gzip size (${result.searchGzipBytes}) exceeded 25KB budget`,
+      result.searchGzipBytes <= searchGzip,
+      `search-index.json gzip size (${result.searchGzipBytes}) exceeded ${searchGzip} bytes`,
     );
 
     const tablesDir = "registry/tables";
