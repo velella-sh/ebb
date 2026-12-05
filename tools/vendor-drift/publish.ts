@@ -26,10 +26,10 @@ async function openDraft(
   changes: readonly Drift[],
   capture: Capture,
   ruleRegistries: ReadonlyMap<string, string>,
+  base: string,
 ): Promise<string> {
   const short = documentKey(source);
-  const branch = `data/vendor-drift-${short}`;
-  const base = await gh(["repo", "view", "--json", "defaultBranchRef", "--jq", ".defaultBranchRef.name"]);
+  const branch = `data/vendor-drift-${short}-${capture.day}`;
   const temporary = await mkdtemp(join(tmpdir(), "ebb-vendor-drift-"));
   const tree = join(temporary, "tree");
   try {
@@ -52,8 +52,11 @@ async function openDraft(
       tree,
     );
     const remote = `refs/heads/${branch}`;
-    const existing = (await git(["ls-remote", "--heads", "origin", remote], tree)).stdout.trim().split(/\s/)[0];
-    await git(["push", `--force-with-lease=${remote}:${existing ?? ""}`, "origin", `HEAD:${remote}`], tree);
+    const existing = (await git(["ls-remote", "--heads", "origin", remote], tree)).stdout.trim();
+    if (existing) {
+      await git(["fetch", "origin", remote], tree);
+      await git(["diff", "--exit-code", "FETCH_HEAD", "HEAD"], tree);
+    } else await git(["push", "origin", `HEAD:${remote}`], tree);
     return await gh([
       "pr",
       "create",
@@ -76,6 +79,8 @@ async function openDraft(
 export async function publish(
   plan: { day: string; state: ScanState; results: ScanResult[] },
   statePath: string,
+  capture: typeof freshCapture = freshCapture,
+  baseBranch?: string,
 ): Promise<string> {
   const registries = await loadRegistries("registry");
   const rules = new Map(registries.flatMap(({ registry }) => registry.rules.map((rule) => [rule.id, rule])));
@@ -101,18 +106,28 @@ export async function publish(
     let status: string = item.result;
     let retry = false;
     if (dayChanges.length && drafts < MAX_PRS && errors.length === 0) {
-      const branch = `data/vendor-drift-${documentKey(source)}`;
-      const existing = JSON.parse(await gh(["pr", "list", "--state", "open", "--head", branch, "--json", "url"])) as {
-        url: string;
-      }[];
-      if (existing[0]) status = `[Draft already open](${existing[0].url})`;
+      const prefix = `data/vendor-drift-${documentKey(source)}-`;
+      const open = JSON.parse(
+        await gh(["pr", "list", "--state", "open", "--limit", "1000", "--json", "url,headRefName"]),
+      ) as { url: string; headRefName: string }[];
+      const existing = open.find(({ headRefName }) => headRefName.startsWith(prefix));
+      if (existing) status = `[Draft already open](${existing.url})`;
       else {
-        const archived = await freshCapture(source, plan.day);
+        const archived = await capture(source, plan.day);
+        const replay = archived && compare(archived.content, locators[source]!, rules);
         if (
           archived &&
-          normalizedChanges(compare(archived.content, locators[source]!, rules).drift) === normalizedChanges(drift)
+          replay &&
+          !replay.errors.length &&
+          normalizedChanges(replay.drift) === normalizedChanges(drift)
         ) {
-          status = `[Draft opened](${await openDraft(source, dayChanges, archived.capture, ruleRegistries)})`;
+          status = `[Draft opened](${await openDraft(
+            source,
+            dayChanges,
+            archived.capture,
+            ruleRegistries,
+            baseBranch ?? (await gh(["repo", "view", "--json", "defaultBranchRef", "--jq", ".defaultBranchRef.name"])),
+          )})`;
           drafts++;
         } else {
           errors.push("Fresh replay did not independently verify the observed date changes.");
