@@ -1,9 +1,18 @@
-import { CheckError, type CheckEvent, type CheckResult, type CheckStatus, check } from "./check-core.js";
+import {
+  CheckError,
+  type CheckEvent,
+  type CheckOptions,
+  type CheckResult,
+  type CheckStatus,
+  check,
+} from "./check-core.js";
 import { EbbError, type EbbErrorCode } from "./errors.js";
 
 /** One component to judge in a batch passed to {@link checkAll}. */
 export interface CheckAllItem {
+  /** Package URL of the component to evaluate. */
   readonly purl: string;
+  /** Component version to evaluate. */
   readonly version: string;
 }
 
@@ -12,10 +21,13 @@ export type CheckAllErrorCode = EbbErrorCode | "unknown-product" | "ambiguous-pr
 
 /** Positional error entry produced in {@link CheckAllResult.results} when checking one item fails. */
 export interface CheckAllError {
+  /** Discriminator for an item that could not be evaluated. */
   readonly status: "error";
   /** Zero-based position of the failing item in the input batch. */
   readonly index: number;
+  /** Machine-readable reason the item failed. */
   readonly code: CheckAllErrorCode;
+  /** Description of why the item could not be evaluated. */
   readonly message: string;
 }
 
@@ -41,7 +53,9 @@ export interface CheckAllSummary {
 
 /** Batch result returned by {@link checkAll}: positional entries paired with summary counts. */
 export interface CheckAllResult {
+  /** One lifecycle verdict or error entry per input position. */
   results: CheckAllEntry[];
+  /** Counts across all positions in the batch. */
   summary: CheckAllSummary;
 }
 
@@ -207,6 +221,7 @@ export function checkAllWith(
  * instead of failing the rest of the batch.
  * Offline and synchronous; never reads files outside {@link check}'s active data index.
  */
-export function checkAll(items: Iterable<CheckAllItem>): CheckAllResult {
-  return checkAllWith(items, check);
+export function checkAll(items: Iterable<CheckAllItem>, options?: CheckOptions): CheckAllResult {
+  const asOf = options?.asOf;
+  return checkAllWith(items, asOf === undefined ? check : (purl, version) => check(purl, version, asOf));
 }

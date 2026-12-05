@@ -237,7 +237,7 @@ export function loadEcosystemSync(ecosystem: string): readonly RegistryV2Rule[] 
 
 /**
  * Preloads ecosystem lifecycle data in memory for fast synchronous lookups.
- * In browser/worker environments using fetchLoader, call this during initialization.
+ * In browser/worker environments a custom loader can fetch data from the network during initialization.
  *
  * @param ecosystems - Optional list of ecosystem names to preload. If omitted, preloads all ecosystems.
  */

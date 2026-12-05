@@ -31,17 +31,28 @@ export class CheckError extends Error {
   }
 }
 
-/** A lifecycle verdict, or `ok` when no rule matches. Same values as {@link ResultStatus}. */
+/** A lifecycle verdict, or `ok` when no rule matches. */
 export type CheckStatus = ResultStatus;
 
-/** The event on a matching rule (every status except `ok`). Same values as {@link ResultEvent}. */
+/** The event on a matching rule, which is any verdict except `ok`. */
 export type CheckEvent = ResultEvent;
 
-/** One rule that matched. Same shape as {@link ResultMatch}. */
+/** One lifecycle rule that matches the component version. */
 export type CheckMatch = ResultMatch;
 
-/** Status, matches, and the version string the caller passed (not normalized). Same shape as {@link Result}. */
+/** Lifecycle status, matching rules, and the original version string. */
 export type CheckResult = Result;
+
+/** Options for evaluating components against the current lifecycle rules. */
+export interface CheckOptions {
+  /** UTC calendar day (YYYY-MM-DD) for deadline countdowns. */
+  asOf?: string;
+}
+
+/** @internal Resolve the old positional day and the options object to the same input. */
+export function checkReferenceDay(options?: CheckOptions | string): string | undefined {
+  return typeof options === "object" && options !== null ? options.asOf : options;
+}
 
 /**
  * Trims whitespace, drops a leading `v`, and strips build metadata (`+…`)

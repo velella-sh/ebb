@@ -555,6 +555,7 @@ export function diffRules(
 
 /**
  * Compares two data versions, bundle files, dates, or active data and returns what changed.
+ * Released versions may be fetched from the network.
  */
 export async function diff(from?: DiffTarget, to?: DiffTarget, options: DiffOptions = {}): Promise<DataDiffResult> {
   let effectiveFrom = from;

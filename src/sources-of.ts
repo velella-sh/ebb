@@ -19,8 +19,10 @@ import type { Severity } from "./domain.js";
 import { findPackageFileSync } from "./package-files.js";
 import { readFileSync } from "node:fs";
 
+/** Last recorded health classification of an evidence URL. */
 export type SourceHealthStatus = "ok" | "unreachable" | "changed" | "blocked" | "unrecorded" | "unknown";
 
+/** One evidence entry with its recorded health and archive information. */
 export interface SourceEntry {
   /** The title or description of the evidence source page. */
   readonly title: string;
@@ -38,6 +40,7 @@ export interface SourceEntry {
   readonly status: SourceHealthStatus;
 }
 
+/** Options for looking up the evidence recorded for a rule. */
 export interface SourcesOfOptions {
   /** Reference date (YYYY-MM-DD) for time-travel filtering. Rules observed after this date are hidden. */
   readonly asOf?: string | undefined;
@@ -47,19 +50,33 @@ export interface SourcesOfOptions {
   readonly registries?: readonly RegistryV2[] | undefined;
 }
 
+/** Evidence and review information for the requested lifecycle rule. */
 export interface SourcesOfResult {
+  /** Stable identifier of the registry rule. */
   readonly ruleId: string;
+  /** Registry ecosystem containing the rule. */
   readonly ecosystem: string;
+  /** Package URL of the affected component. */
   readonly purl: string;
+  /** Lifecycle event established by the cited evidence. */
   readonly event: LifecycleEvent;
+  /** Short description of the lifecycle claim. */
   readonly title: string;
+  /** Explanation of the lifecycle claim and its scope. */
   readonly summary: string;
+  /** Severity assigned to the lifecycle event. */
   readonly severity: Severity;
+  /** Name of the reviewer, or "unknown" when none is recorded. */
   readonly reviewer: string;
+  /** UTC calendar day the rule was last reviewed, or an empty string when unavailable. */
   readonly reviewedAt: string;
+  /** UTC calendar day that the rule was observed, or an empty string when unavailable. */
   readonly observedAt: string;
+  /** Evidence entries cited by the rule. */
   readonly sources: readonly SourceEntry[];
+  /** Announced deadline as a UTC calendar day, when known. */
   readonly deadline?: string | undefined;
+  /** Suggested replacement, when available. */
   readonly replacement?: string | undefined;
   /** Full provenance metadata if present. */
   readonly provenance?: Provenance | undefined;
@@ -220,6 +237,7 @@ function resolveArchivedAt(
 /**
  * Returns evidence sources, archive snapshot URLs, health status, and review provenance
  * for an individual lifecycle rule.
+ * @throws EbbError for an invalid or unknown rule ID or an invalid UTC reference day.
  */
 export function sourcesOf(ruleId: string, options: SourcesOfOptions = {}): SourcesOfResult {
   if (typeof ruleId !== "string" || !ruleId.trim()) {

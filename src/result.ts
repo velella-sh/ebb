@@ -13,13 +13,22 @@ export const RESULT_SCHEMA_VERSION = 1 as const;
 
 export const resultStatuses = ["ok", "deprecated", "unsupported", "end-of-life", "removed", "scheduled"] as const;
 
-/** A lifecycle verdict, or `ok` when no rule matches. */
+/**
+ * A lifecycle verdict, or `ok` when no rule matches.
+ * @deprecated Use CheckStatus from `@velella/ebb` instead.
+ */
 export type ResultStatus = (typeof resultStatuses)[number];
 
-/** The event on a matching rule (every status except `ok`). */
+/**
+ * The event on a matching rule (every status except `ok`).
+ * @deprecated Use CheckEvent from `@velella/ebb` instead.
+ */
 export type ResultEvent = Exclude<ResultStatus, "ok">;
 
-/** One rule that matched a checked component version. */
+/**
+ * One rule that matched a checked component version.
+ * @deprecated Use CheckMatch from `@velella/ebb` instead.
+ */
 export interface ResultMatch {
   /**
    * Id of the matching registry rule.
@@ -82,7 +91,10 @@ export interface ResultMatch {
   confidence?: RuleConfidence;
 }
 
-/** Result of judging one component version against the active lifecycle rules. */
+/**
+ * Result of judging one component version against the active lifecycle rules.
+ * @deprecated Use CheckResult from `@velella/ebb` instead.
+ */
 export interface Result {
   /**
    * Fixed version number of this result model (`1`).

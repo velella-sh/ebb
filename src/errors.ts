@@ -16,6 +16,7 @@ export const EBB_ERROR_CODES = [
   "rate-limited",
   "cache-read-only",
 ] as const;
+/** Machine-readable identifier for an Ebb error. */
 export type EbbErrorCode = (typeof EBB_ERROR_CODES)[number];
 
 /** Returns the documentation anchor link for a given Ebb error code. */

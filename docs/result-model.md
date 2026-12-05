@@ -1,28 +1,30 @@
 ---
 title: "Result model"
-description: "Field-by-field reference, JSON Schema v1, stability tags, and lookupProduct compatibility for Ebb's Result model."
+description: "Field-by-field reference, JSON Schema v1, stability tags, and lookupProduct compatibility for Ebb's result model."
 layout: doc
 permalink: /result-model/
 ---
 
-Every `check(purlOrName, version, asOf?)` call and [`fromLookupProduct`](https://github.com/velella-sh/ebb/blob/main/src/result-compat.ts) conversion returns a `Result` conforming to [`schemas/result.v1.schema.json`](https://github.com/velella-sh/ebb/blob/main/schemas/result.v1.schema.json) (JSON Schema draft `2020-12`). Types live in [`src/result.ts`](https://github.com/velella-sh/ebb/blob/main/src/result.ts), [`src/check.ts`](https://github.com/velella-sh/ebb/blob/main/src/check.ts), and [`src/domain.ts`](https://github.com/velella-sh/ebb/blob/main/src/domain.ts).
+Every `check(purlOrName, version, options?)` call and [`fromLookupProduct`](https://github.com/velella-sh/ebb/blob/main/src/result-compat.ts) conversion returns a `CheckResult` conforming to [`schemas/result.v1.schema.json`](https://github.com/velella-sh/ebb/blob/main/schemas/result.v1.schema.json) (JSON Schema draft `2020-12`). Types live in [`src/result.ts`](https://github.com/velella-sh/ebb/blob/main/src/result.ts), [`src/check.ts`](https://github.com/velella-sh/ebb/blob/main/src/check.ts), and [`src/domain.ts`](https://github.com/velella-sh/ebb/blob/main/src/domain.ts).
 
-Stability tags on `Result` and `ResultMatch` match the JSDoc annotations in `src/result.ts`:
+The four legacy type aliases are `Result` → `CheckResult`, `ResultMatch` → `CheckMatch`, `ResultEvent` → `CheckEvent`, and `ResultStatus` → `CheckStatus`.
+
+Stability tags on `CheckResult` and `CheckMatch` match the JSDoc annotations in `src/result.ts`:
 - `@stable`: additive-only contract through 1.0; field name and meaning will not change incompatibly.
 - `@experimental`: evolving behavior; field name, optionality, or semantics are not promised and may change before 1.0.
 
-## `check` → `Result` (`CheckResult`)
+## `check` → `CheckResult`
 
 | Field | Type | Stability | Meaning |
 | --- | --- | --- | --- |
 | `schemaVersion` | `1` | `@stable` | Fixed version number of this result model (`RESULT_SCHEMA_VERSION`). |
 | `status` | `"ok" \| "deprecated" \| "unsupported" \| "end-of-life" \| "removed" \| "scheduled"` | `@stable` | Primary verdict. `"ok"` when no rule matches; otherwise the most serious matching event (short names; see mapping below). |
-| `matches` | `ResultMatch[]` | `@stable` | Every matching rule, ordered by event seriousness then earliest date. Empty when `status` is `"ok"`. |
+| `matches` | `CheckMatch[]` | `@stable` | Every matching rule, ordered by event seriousness then earliest date. Empty when `status` is `"ok"`. |
 | `version` | `string` | `@stable` | The version argument exactly as passed to `check` (not normalised). |
 | `asOf` | `string` (optional) | `@experimental` | The day `daysLeft` is measured from (`YYYY-MM-DD`), when supplied. Omitted for the two-argument call. |
 | `extendedSupportUntil` | `string` (optional) | `@experimental` | Date (`YYYY-MM-DD`) when extended or commercial support ends, when the component has extended support. |
 
-### `ResultMatch` (`CheckMatch`)
+### `CheckMatch`
 
 | Field | Type | Stability | Meaning |
 | --- | --- | --- | --- |
@@ -40,7 +42,7 @@ Stability tags on `Result` and `ResultMatch` match the JSDoc annotations in `src
 
 ## Shared: `EvidenceSource`
 
-Defined in `src/domain.ts` and used by both `ResultMatch.sources` and `LookupFinding.sources`.
+Defined in `src/domain.ts` and used by both `CheckMatch.sources` and `LookupFinding.sources`.
 
 | Field | Type | Meaning |
 | --- | --- | --- |
@@ -94,7 +96,7 @@ Supported or unknown package with no matching rule (`check("pkg:github/nodejs/no
 }
 ```
 
-## Field reference: `Result`
+## Field reference: `CheckResult`
 
 ### `schemaVersion`
 
@@ -123,7 +125,7 @@ Example:
 ### `matches`
 
 - **Stability:** `@stable`
-- **Type:** `ResultMatch[]` (required)
+- **Type:** `CheckMatch[]` (required)
 - **Meaning:** Every active rule whose version range contains the input `version`, ordered by event seriousness first and earliest `date` second (undated rules sort after dated ones; ties preserve registry rule order). Empty (`[]`) when `status` is `"ok"`.
 
 Example:
@@ -165,7 +167,7 @@ Example:
 
 - **Stability:** `@experimental` (do not rely on this field name or shape as frozen before 1.0)
 - **Type:** `YYYY-MM-DD` `string` (optional)
-- **Meaning:** Present today when the caller passes an explicit `asOf` date string to `check` or `fromLookupProduct`, and omitted in the two-argument call. Never read from a system clock. Because `asOf` is `@experimental`, whether it remains optional on `Result`, changes name, or moves into another structure is not guaranteed across pre-1.0 releases.
+- **Meaning:** Present today when the caller passes `{ asOf }` to `check` or an explicit day to `fromLookupProduct`, and omitted in the two-argument call. Never read from a system clock. Because `asOf` is `@experimental`, whether it remains optional on `CheckResult`, changes name, or moves into another structure is not guaranteed across pre-1.0 releases.
 
 Example:
 
@@ -185,7 +187,7 @@ Example:
 "2029-06-30"
 ```
 
-## Field reference: `ResultMatch`
+## Field reference: `CheckMatch`
 
 ### `ruleId`
 
@@ -334,7 +336,7 @@ Example:
 
 ## Field reference: `EvidenceSource`
 
-Each entry in `ResultMatch.sources` matches `$defs.source` in `schemas/result.v1.schema.json`.
+Each entry in `CheckMatch.sources` matches `$defs.source` in `schemas/result.v1.schema.json`.
 
 ### `title`
 
@@ -406,7 +408,7 @@ Example:
 
 `check` shortens two registry events; `lookupProduct` keeps the registry names and uses `"supported"` / `"ok"` differently for "nothing matched":
 
-| Registry / `lookupProduct` status | `check` / `Result` status |
+| Registry / `lookupProduct` status | `check` / `CheckResult` status |
 | --- | --- |
 | `"supported"` (no match) | `"ok"` (no match) |
 | `"deprecated"` | `"deprecated"` |
@@ -419,7 +421,7 @@ Example:
 
 ## Legacy: `lookupProduct` → `LookupResult`
 
-[`lookupProduct`](https://github.com/velella-sh/ebb/blob/main/src/lookup.ts) stays available for existing callers (`schemaVersion: "ebb.lookup.v1"`). Use [`fromLookupProduct(old, asOf?)`](https://github.com/velella-sh/ebb/blob/main/src/result-compat.ts) to convert a versioned `LookupResult` into the v1 `Result` model above.
+[`lookupProduct`](https://github.com/velella-sh/ebb/blob/main/src/lookup.ts) stays available for existing callers (`schemaVersion: "ebb.lookup.v1"`). Use [`fromLookupProduct(old, asOf?)`](https://github.com/velella-sh/ebb/blob/main/src/result-compat.ts) to convert a versioned `LookupResult` into the v1 `CheckResult` model above.
 
 | Field | Type | Meaning |
 | --- | --- | --- |
@@ -433,7 +435,7 @@ Example:
 | `product.name` | `string` | Display name. |
 | `product.ecosystems` | `string[]` | Ecosystems that product appears in. |
 | `version` | `string` (optional) | Version as given; omitted when the caller did not pass one. |
-| `status` | `LifecycleEvent \| "supported"` | Primary verdict from findings, or `"supported"` when none match. Uses registry event names (not `Result`'s short forms). |
+| `status` | `LifecycleEvent \| "supported"` | Primary verdict from findings, or `"supported"` when none match. Uses registry event names (not `CheckResult`'s short forms). |
 | `deadline` | `string` (optional) | Earliest deadline among findings that have one; omitted when none do. |
 | `replacement` | `string` (optional) | Replacement from the primary finding; omitted when that finding has none. |
 | `findings` | `LookupFinding[]` | Matching rules (all product rules when no version; version-filtered otherwise), sorted by deadline then rule id. |

@@ -22,20 +22,29 @@ export type ReleaseLineStatus = "ended" | "ending" | "no-known-end";
 
 /** One release line taken from the rule that carries the most serious event for that line. */
 export interface ReleaseLine {
+  /** Stable identifier of the release line. */
   readonly id: string;
+  /** Version range that describes the release line. */
   readonly vers: string;
+  /** Support classification at the reference day. */
   readonly status: ReleaseLineStatus;
+  /** Support deadline as a UTC calendar day, or null when the deadline is unknown. */
   readonly endDate: string | null;
+  /** Registry rule that supplies the release-line evidence. */
   readonly ruleId: string;
+  /** Lifecycle event associated with the release line. */
   readonly event: LifecycleEvent;
 }
 
 /** The line Ebb would take, with the sentence that explains the choice. */
 export interface VersionRecommendation {
+  /** Identifier of the recommended release line. */
   readonly lineId: string;
+  /** Explanation of the version recommendation. */
   readonly reason: string;
 }
 
+/** Options for evaluating the supported release lines of a component. */
 export interface SupportedVersionsOptions {
   /** Reference day (`YYYY-MM-DD`). When omitted, the UTC calendar day is read once. */
   readonly asOf?: string | undefined;
@@ -47,8 +56,11 @@ export interface SupportedVersionsOptions {
 export interface SupportedVersionsResult {
   /** Canonical package URL, or null when a product name matches nothing. */
   readonly purl: string | null;
+  /** UTC calendar day used to evaluate support status. */
   readonly asOf: string;
+  /** Known release lines and their support status. */
   readonly lines: readonly ReleaseLine[];
+  /** Preferred release line and the reason it was selected. */
   readonly recommendation: VersionRecommendation | null;
   /** Why that line was chosen, or why none was. */
   readonly reason: string;
@@ -58,6 +70,7 @@ export interface SupportedVersionsResult {
    * rule does not by itself make this false.
    */
   readonly complete: boolean;
+  /** Notes describing limits or caveats in the recommendation. */
   readonly notes: readonly string[];
 }
 

@@ -7,6 +7,8 @@
 
 import {
   type CheckMatch,
+  type CheckOptions,
+  checkReferenceDay,
   type CheckResult,
   type CheckStatus,
   normalizeVersionInput,
@@ -32,14 +34,20 @@ import type { Rule, RulesForOptions } from "./rules-for-core.js";
 import { compileRulesVers, getCompiledVers } from "./vers/compile.js";
 import { VersError, versContains } from "./vers.js";
 
+/** Preloaded ecosystem data accepted by createEbb. */
 export interface EcosystemDataInput {
+  /** Ecosystem name used to report the loaded data, when supplied. */
   ecosystem?: string;
+  /** Lifecycle rules available in this ecosystem. */
   rules: readonly RegistryV2Rule[];
+  /** Full registry document, when available alongside the rules. */
   data?: RegistryV2;
 }
 
+/** An ecosystem name, preloaded ecosystem module, or array of lifecycle rules. */
 export type EcosystemInput = string | EcosystemDataInput | readonly RegistryV2Rule[];
 
+/** Configuration for building an offline lifecycle client. */
 export interface CreateEbbOptions {
   /**
    * The ecosystems to load.
@@ -52,10 +60,16 @@ export interface CreateEbbOptions {
   asOf?: string;
 }
 
+/** Offline query methods scoped to the ecosystems supplied to createEbb. */
 export interface EbbInstance {
   /** The ecosystems loaded in this instance. */
   readonly loadedEcosystems: readonly string[];
   /** Judges a package at `version` against this instance's rules. */
+  check(purlOrName: string, version: string, options?: CheckOptions): CheckResult;
+  /**
+   * Judges a package using a positional UTC reference day.
+   * @deprecated Use `check(purlOrName, version, { asOf })` instead.
+   */
   check(purlOrName: string, version: string, asOf?: string): CheckResult;
   /** Judges an iterable of components against this instance's rules. */
   checkAll(items: Iterable<CheckAllItem>): CheckAllResult;
@@ -165,8 +179,8 @@ export function createEbb(options: CreateEbbOptions): EbbInstance {
     return { rules: [] };
   }
 
-  function instanceCheck(purlOrName: string, version: string, asOf?: string): CheckResult {
-    const effectiveAsOf = asOf ?? options.asOf;
+  function instanceCheck(purlOrName: string, version: string, checkOptions?: CheckOptions | string): CheckResult {
+    const effectiveAsOf = checkReferenceDay(checkOptions) ?? options.asOf;
     if (effectiveAsOf !== undefined) daysUntil(null, effectiveAsOf);
     const { rules: candidates, matchedVia } = candidatesFor(purlOrName);
     const normalised = normalizeVersionInput(version);

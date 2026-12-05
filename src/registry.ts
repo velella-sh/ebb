@@ -28,6 +28,7 @@ export const lifecycleEvents = [
   "end-of-active-support",
   "end-of-extended-support",
 ] as const;
+/** Lifecycle event that a registry rule records. */
 export type LifecycleEvent = (typeof lifecycleEvents)[number];
 
 /**
@@ -45,13 +46,16 @@ export const lifecycleEventPrecedence: readonly LifecycleEvent[] = [
 ];
 
 export const provenanceMethods = ["manual", "imported", "upstream"] as const;
+/** Method used to establish a registry rule’s evidence. */
 export type ProvenanceMethod = (typeof provenanceMethods)[number];
 
+/** Review and observation metadata for a registry rule. */
 export interface Provenance {
   /** Date the evidence was last seen at its source (YYYY-MM-DD). */
   observedAt: string;
   /** Date a maintainer last reviewed the rule against its sources (YYYY-MM-DD). */
   reviewedAt: string;
+  /** Name of the reviewer, when recorded. */
   reviewer: string;
   /** How the rule was created or maintained. */
   method: ProvenanceMethod;
@@ -70,28 +74,43 @@ export function isCalendarSequence(value: unknown): value is number {
 
 export type { RuleConfidence, ReplacementItem, ReplacementKind };
 
+/** One versioned lifecycle claim and its supporting evidence. */
 export interface RegistryV2Rule {
+  /** Stable registry identifier for the rule. */
   id: string;
+  /** Registry ecosystem containing the rule. */
   ecosystem: string;
+  /** Package URL identifying the affected component. */
   purl: string;
+  /** VERS range identifying the affected versions. */
   vers: string;
+  /** Lifecycle event established by the evidence. */
   event: LifecycleEvent;
+  /** Short name of the lifecycle event as it applies to the component. */
   title: string;
+  /** Explanation of the lifecycle claim. */
   summary: string;
+  /** Severity assigned to the lifecycle event. */
   severity: Severity;
+  /** Suggested replacement or migration target, when known. */
   replacement?: string;
   /** Structured replacement targets. */
   replacements?: ReplacementItem[];
   /** Lowest runtime versions the replacement works on, such as `{ "node": "18.0.0" }`. */
   requires?: ReplacementRequirements;
+  /** Announced deadline as a UTC calendar day, when known. */
   deadline?: string;
   /** How far this rule can be trusted. */
   confidence?: RuleConfidence;
   /** Written explanation for the confidence level (required when tentative). */
   confidenceNote?: string;
+  /** Authoritative evidence for the lifecycle claim. */
   sources: EvidenceSource[];
+  /** Review and observation metadata supporting this rule. */
   provenance: Provenance;
+  /** Migration guidance attached to the rule, when available. */
   migration?: MigrationGuidance;
+  /** Usage metadata describing the affected component, when recorded. */
   usage?: UsageMatcher[];
   /** Previous rule ID if this rule was renamed. */
   renamedFrom?: string;

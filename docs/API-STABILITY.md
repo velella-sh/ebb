@@ -16,20 +16,20 @@ CI locks the root entry point (`"."` → [`src/index.ts`](https://github.com/vel
 
 What that check **does** enforce:
 
-- Every public runtime export (`check`, `checkAll`, `rulesFor`, `replacementFor`) and public type exported from `@velella/ebb`, plus their TypeScript signatures. Any unreviewed signature or export diff fails CI until `api/ebb.api.md` is updated in the same PR.
+- All 14 public runtime exports and public type exported from `@velella/ebb`, plus their TypeScript signatures. Any unreviewed signature or export diff fails CI until `api/ebb.api.md` is updated in the same PR.
 
 What that check **does not** promise:
 
 - **No subpaths are locked.** Nothing under `@velella/ebb/*` is checked by `api/ebb.api.md`. Tests verify that legacy `0.1.0` subpaths resolve and load, not that internal types or non-root exports stay unchanged.
 - **No CommonJS support.** `require("@velella/ebb")` maps to [`src/cjs-error.cts`](https://github.com/velella-sh/ebb/blob/main/src/cjs-error.cts) and throws an explicit ESM-only error directing callers to dynamic `import("@velella/ebb")`.
 - **Pre-`1.0` status.** While the package version is `0.x`, reviewed PRs can still update `api/ebb.api.md` when needed.
-- **Field-level `@experimental` tags.** Inside `Result` / `CheckResult` and `ResultMatch` / `CheckMatch`, `asOf` and `daysLeft` carry `@experimental` JSDoc tags (see [Result model](result-model.md)) and may still evolve before `1.0`; API Extractor records their TypeScript types, not their runtime invariants.
+- **Field-level `@experimental` tags.** Inside `CheckResult` and `CheckMatch`, `asOf` and `daysLeft` carry `@experimental` JSDoc tags (see [Result model](result-model.md)) and may still evolve before `1.0`; API Extractor records their TypeScript types, not their runtime invariants.
 
 ## Root and manifest entry points
 
 | Entry point | Classification | Locked by `api/ebb.api.md` | Exports & notes |
 | --- | --- | --- | --- |
-| `@velella/ebb` | Root public API (ESM only; `require` throws ESM-only error) | Yes | Runtime: `check`, `checkAll`, `createEbb`, `preload`, `rulesFor`, `replacementFor`. Types: `CheckAllEntry`, `CheckAllError`, `CheckAllErrorCode`, `CheckAllItem`, `CheckAllResult`, `CheckAllSummary`, `CheckEvent`, `CheckMatch`, `CheckResult`, `CheckStatus`, `CreateEbbOptions`, `EbbErrorCode`, `EbbInstance`, `EcosystemDataInput`, `EcosystemInput`, `EvidenceSource`, `Result`, `ResultEvent`, `ResultMatch`, `ResultStatus`, `Rule`, `RuleEvent`, `RulesForOptions`. |
+| `@velella/ebb` | Root public API (ESM only; `require` throws ESM-only error) | Yes | Runtime: `asOf`, `check`, `checkAll`, `createEbb`, `preload`, `recent`, `replacementFor`, `replacementsFor`, `rulesFor`, `sourcesOf`, `stale`, `supportedVersions`, `toICal`, `upcoming`. Public types are listed in the [API report](https://github.com/velella-sh/ebb/blob/main/api/ebb.api.md). |
 | `@velella/ebb/package.json` | Package metadata | No | Static JSON [`package.json`](https://github.com/velella-sh/ebb/blob/main/package.json) via `"./package.json"`. |
 | `@velella/ebb/verify` | Zero-dependency verification entry point | No | Runtime: `verifyDataBundle`, `verifyArtifactSignature`, `verifyReleaseLog`. Native `node:crypto` implementation. |
 | `@velella/ebb/create` | Factory entry point | No | Runtime: `createEbb`. Scoped instance factory. |
@@ -94,8 +94,61 @@ Every source module shipped in `0.1.0` resolves in `0.x` via `"./*"` so existing
 ## Deprecation rule before `1.0`
 
 1. **Keep `0.1.x` subpaths working during `0.x`.** Every `0.1.0` subpath above continues to resolve via `"./*"` and load from the packed npm tarball across `0.x` releases.
-2. **Surface `@deprecated` in editors.** TypeScript consumers importing legacy subpaths see `@deprecated` diagnostics pointing to `@velella/ebb`; imports from `@velella/ebb` itself produce none.
+2. **Surface `@deprecated` in editors.** TypeScript consumers importing legacy subpaths see `@deprecated` diagnostics pointing to `@velella/ebb`; current root forms produce none.
 3. **Remove `"./*"` in `1.0.0`.** Only intentionally exposed entry points (`"."` and `"./package.json"`, plus any explicitly promoted subpaths added with API coverage before release) remain in `1.0.0`. Internal modules and deprecated `0.1.x` subpaths will stop resolving directly at that major boundary.
+
+## Conventions
+
+- Use `purl` for component identity. `check` and `supportedVersions` use `purlOrName` because both also accept a product name.
+- Pass a reference day as an option, for example `{ asOf: "2026-04-01" }`. `checkAll` takes one reference day for the whole batch. Its items carry `purl` and `version`.
+- Use UTC calendar dates written as `YYYY-MM-DD`.
+- A single lookup returns `null` when it finds nothing. A list lookup returns an empty array.
+- Put arguments beyond identity and version in an options object.
+- Use `For` for an operation on a component, such as `replacementFor`, `replacementsFor`, and `predictionForVersion`. Use `Of` when an operation takes an identifier or a component and returns one of its properties, such as `sourcesOf`, `baseImageOf`, `requirementsOf`, and `codenamesOf`.
+- Only operations that may do network I/O use an asynchronous interface. Local queries are synchronous.
+- Document each public type and its members, and use one current name for each type. List any older names in the deprecation table.
+
+Build the declarations and run `node dist/tools/api-audit.js` for the Markdown inventory or add `--json` for structured output. The inventory includes experimental declarations, including the internal implementation of `supportedVersions` in `pick-version`; the root entry point remains the compatibility contract.
+
+## Lookup identity behavior
+
+| Function | Canonical PURL | Product name | Invalid PURL | Unknown PURL |
+| --- | --- | --- | --- | --- |
+| `check` | Matched verdict | Matched verdict | `PurlError` | OK verdict with no matches † |
+| `rulesFor` | Rules | `PurlError` | `PurlError` | Empty list |
+| `replacementFor` | Replacement | Replacement † | `PurlError` | `null` |
+| `replacementsFor` | Replacements | Replacements † | `PurlError` | Empty list |
+| `sourcesOf` | `EbbError` † | `EbbError` † | `EbbError` † | `EbbError` † |
+| `supportedVersions` | Result with release lines | Result with release lines | `PurlError` | Result with no release lines † |
+
+† The caller-facing exception is preserved during `0.x`. The table uses `pkg:npm/request`, `request`, `pkg:`, and an unknown npm package. `sourcesOf` accepts a rule ID such as `npm.package.request.deprecated`.
+
+## Changes planned for 1.0
+
+- `./image-variants codename: missing result` — use `null` for an unknown codename.
+- `./image-variants codename: identity name` — document the distinct family-and-name input explicitly with the 1.0 interface.
+- `. asOf: reference day` — review the positional day accepted by the historical-client factory.
+- `. check: positional arguments` and `. check: reference day` — remove the deprecated positional overload only at a compatible release boundary.
+- `. rulesFor: lookup suffix` — review the historical suffix for a lookup that only takes a package identity.
+- `. sourcesOf: identity name` — review how the interface denotes its rule identifier and missing rules.
+- `./compat firstSupporting: positional arguments` and `./compat supports: positional arguments` — move runtime filters into options if these interfaces are promoted.
+- `./predict predictionForVersion: positional arguments` — move the prediction collection into options if the interface is promoted.
+- `./verify verifyArtifactSignature: positional arguments` — review option grouping for explicit verification inputs.
+- Keep the existing result envelopes for `check` and `supportedVersions` through `0.x`. Review the conventions for no-match envelopes before 1.0.
+- Keep accepting product names in `replacementFor` and `replacementsFor`. Document this explicitly if these lookups adopt a uniform identity convention in 1.0.
+
+## Deprecated in 0.2.2
+
+Deprecated forms keep working through the release that deprecates them. A deprecation names its replacement and may be removed no earlier than the next release.
+
+| Old form | Replacement | Earliest removal |
+| --- | --- | --- |
+| `check(purlOrName, version, asOf)` | `check(purlOrName, version, { asOf })` | 1.0 |
+| `EbbInstance.check(purlOrName, version, asOf)` | `EbbInstance.check(purlOrName, version, { asOf })` | 1.0 |
+| `Result` | `CheckResult` | 1.0 |
+| `ResultMatch` | `CheckMatch` | 1.0 |
+| `ResultEvent` | `CheckEvent` | 1.0 |
+| `ResultStatus` | `CheckStatus` | 1.0 |
 
 ## Static JSON API (v1) stability promise
 

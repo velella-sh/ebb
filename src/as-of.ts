@@ -34,11 +34,13 @@ import type { LifecycleScan } from "./domain.js";
 
 const REACHED_SEVERITY = "high" as const;
 
+/** Selects the data used by a historical lifecycle client. */
 export interface AsOfOptions {
   /** Custom list of rules to inspect instead of reading active registry data. */
   readonly rules?: readonly Rule[] | undefined;
 }
 
+/** Lifecycle queries evaluated at one fixed UTC calendar day. */
 export interface AsOfClient {
   /** The reference date (YYYY-MM-DD) this client evaluates against. */
   readonly asOf: string;

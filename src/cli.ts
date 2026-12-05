@@ -22,7 +22,7 @@ import { verify, verifyArtifactSignature, type VerifiedSigner } from "./verify.j
 import type { CheckResult } from "./check.js";
 import type { RegistryV2Rule } from "./registry.js";
 import { statusFromMatches } from "./check-core.js";
-import { checkAllWith, type CheckAllItem, type CheckAllResult } from "./check-all.js";
+import type { CheckAllItem, CheckAllResult } from "./check-all.js";
 import {
   createColors,
   formatCheckAllMarkdown,
@@ -889,7 +889,7 @@ export async function runCli(
         }
       }
       const effectiveAsOf = asOf ?? (format === "openmetrics" ? new Date().toISOString().slice(0, 10) : undefined);
-      const rawOutcome = effectiveAsOf ? checkAllWith(items, (p, v) => check(p, v, effectiveAsOf)) : checkAll(items);
+      const rawOutcome = checkAll(items, effectiveAsOf ? { asOf: effectiveAsOf } : undefined);
       const outcome = filterCheckAllByMinConfidence(rawOutcome, minConfidence);
       const maxAgeArg = values["max-age"] ? Number.parseInt(values["max-age"] as string, 10) : undefined;
       const status = dataStatus({ now: asOf, maxAgeDays: maxAgeArg });

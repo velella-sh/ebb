@@ -5,6 +5,8 @@
 import {
   type CheckEvent,
   type CheckMatch,
+  type CheckOptions,
+  checkReferenceDay,
   type CheckResult,
   type CheckStatus,
   check as checkFromSubpath,
@@ -15,7 +17,7 @@ import { setNodeLoaderProvider } from "./data/load.js";
 // Connect active data resolver to the data loader subsystem in Node
 setNodeLoaderProvider(getActiveDataSync);
 
-export type { CheckEvent, CheckMatch, CheckResult, CheckStatus };
+export type { CheckEvent, CheckMatch, CheckOptions, CheckResult, CheckStatus };
 
 export {
   type CreateEbbOptions,
@@ -29,10 +31,18 @@ export { preload } from "./data/load.js";
 
 /**
  * Judges a package at `version` against the active lifecycle rules without network access.
+ * @throws PurlError for an invalid PURL; CheckError for an unknown or ambiguous name.
+ * @throws VersError for an invalid version; EbbError for an invalid UTC reference day.
  */
-export function check(purlOrName: string, version: string, asOf?: string): CheckResult {
-  // Keep `@deprecated` from the legacy `./check.js` subpath off the root entry point.
-  return checkFromSubpath(purlOrName, version, asOf);
+export function check(purlOrName: string, version: string, options?: CheckOptions): CheckResult;
+/**
+ * Judges a package using a positional UTC reference day.
+ * @throws PurlError, CheckError, VersError, or EbbError using the same validation as the options overload.
+ * @deprecated Use `check(purlOrName, version, { asOf })` instead.
+ */
+export function check(purlOrName: string, version: string, asOf?: string): CheckResult;
+export function check(purlOrName: string, version: string, options?: CheckOptions | string): CheckResult {
+  return checkFromSubpath(purlOrName, version, checkReferenceDay(options));
 }
 
 export {

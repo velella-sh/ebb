@@ -42,12 +42,19 @@ export class UpcomingError extends Error {
   }
 }
 
+/** One lifecycle deadline within the requested upcoming window. */
 export interface UpcomingItem {
+  /** Identifier of the matching registry rule. */
   readonly ruleId: string;
+  /** Package URL of the affected component. */
   readonly purl: string;
+  /** Registry ecosystem containing the rule. */
   readonly ecosystem: string;
+  /** Lifecycle event associated with the deadline. */
   readonly event: LifecycleEvent;
+  /** Human-readable name of the lifecycle transition. */
   readonly title: string;
+  /** Severity assigned to the lifecycle event. */
   readonly severity: Severity;
   /**
    * Announced deadline as `YYYY-MM-DD`. When {@link datePrecision} is `"month"`,
@@ -59,13 +66,19 @@ export interface UpcomingItem {
    * `x-*.endOfLifeMonth`; omitted for day-precision deadlines.
    */
   readonly datePrecision?: "day" | "month";
+  /** Whole UTC calendar days from the reference day to the deadline. */
   readonly daysLeft: number;
+  /** Whether the recorded deadline is estimated. */
   readonly estimated: boolean;
+  /** Recommended replacement, when the rule provides one. */
   readonly replacement: string | null;
+  /** Evidence cited by the registry rule. */
   readonly sources: EvidenceSource[];
+  /** UTC calendar day the rule was last reviewed. */
   readonly reviewedAt: string | null;
 }
 
+/** Filters and date options for the upcoming lifecycle query. */
 export interface UpcomingOptions {
   /**
    * Time window span, e.g. "30d", "90d", "2w", "3m", "1y", or number of days.
@@ -91,11 +104,17 @@ export interface UpcomingOptions {
   readonly rules?: readonly RegistryV2Rule[] | undefined;
 }
 
+/** Result of the upcoming lifecycle query. */
 export interface UpcomingResult {
+  /** UTC calendar day that starts the query window. */
   readonly asOf: string;
+  /** Normalized duration of the query window. */
   readonly within: string;
+  /** Last UTC calendar day of the query window. */
   readonly until: string;
+  /** Number of deadlines returned in items. */
   readonly count: number;
+  /** Lifecycle deadlines in the upcoming window. */
   readonly items: UpcomingItem[];
 }
 
