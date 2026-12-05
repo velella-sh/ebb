@@ -31,7 +31,7 @@ async function lineRelease(context: ImporterContext, minor: number): Promise<Lin
   const url = releaseUrl(minor);
   let payload: ReleasePayload;
   try {
-    payload = await fetchJson<ReleasePayload>(context, url, { accept: GITHUB_JSON });
+    payload = await fetchJson<ReleasePayload>(context, url, { accept: GITHUB_JSON, redirect: "same-origin" });
   } catch (error) {
     if (/HTTP 404/.test((error as Error).message)) return undefined;
     throw error;

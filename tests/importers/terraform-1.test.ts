@@ -22,7 +22,8 @@ interface Release {
 function github(releases: Release[], now = "2026-10-21"): ImporterContext {
   return {
     now: new Date(`${now}T12:00:00Z`),
-    async fetchText(url) {
+    async fetchText(url, options) {
+      assert.equal(options?.redirect, "same-origin");
       const match = /\/tags\/v1\.(\d+)\.0$/.exec(url);
       const release = match ? releases[Number(match[1])] : undefined;
       if (!release) throw new ImporterError(`GET ${url} failed: HTTP 404`);
