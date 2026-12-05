@@ -16,6 +16,17 @@ export type Locators = Record<string, Locator[]>;
 
 export function validateLocators(locators: Locators, rules: readonly RegistryV2Rule[]): void {
   const byId = new Map(rules.map((rule) => [rule.id, rule]));
+  for (const rule of rules) {
+    const sources = rule["x-release-line-sources"];
+    if (!sources) continue;
+    const lines = Object.keys(rule["x-release-line-deadlines"] ?? {});
+    if (
+      !lines.length ||
+      Object.keys(sources).length !== lines.length ||
+      lines.some((line) => !rule.sources.some(({ url }) => url === sources[line]))
+    )
+      throw new Error(`${rule.id} must map every dated release line to a cited source`);
+  }
   for (const [url, selectors] of Object.entries(locators)) {
     const source = new URL(url);
     if (source.protocol !== "https:" || source.username || source.password)
@@ -51,6 +62,9 @@ export function validateLocators(locators: Locators, rules: readonly RegistryV2R
             !rule.sources.some((evidence) => evidence.url === selector.policySource))
         )
           throw new Error(`${rule.id} is missing the cited support policy: ${selector.policySource}`);
+        const releaseLineSources = rule["x-release-line-sources"];
+        if (releaseLineSources && (target.releaseLine === undefined || releaseLineSources[target.releaseLine] !== url))
+          throw new Error(`${rule.id} release line ${target.releaseLine} is assigned to another source`);
         if (!target.line.trim()) throw new Error(`Missing source line for ${rule.id}`);
         const key = `${rule.id}:${target.releaseLine ?? ""}`;
         if (seen.has(key)) throw new Error(`Duplicate locator for ${key} on ${url}`);
@@ -72,8 +86,10 @@ export function datedCoverage(
   const rulesById = new Map(dated.map((rule) => [rule.id, rule]));
   const watchedRules = new Set<string>();
   const missingTargets: string[] = [];
+  const targetsBySource = new Map<string, Set<string>>();
   for (const [url, selectors] of Object.entries(locators)) {
     const targets = new Set<string>();
+    targetsBySource.set(url, targets);
     for (const selector of selectors) {
       for (const target of selector.targets) {
         const rule = rulesById.get(target.ruleId);
@@ -85,12 +101,22 @@ export function datedCoverage(
       }
     }
     for (const rule of dated) {
-      if (!rule.sources.some((source) => source.url === url)) continue;
+      if (rule["x-release-line-sources"] || !rule.sources.some((source) => source.url === url)) continue;
       const lines = Object.keys(rule["x-release-line-deadlines"] ?? {});
       const keys = (lines.length ? lines : [""]).map((line) => `${rule.id}:${line}`);
       if (keys.every((key) => targets.has(key))) watchedRules.add(rule.id);
       else missingTargets.push(...keys.filter((key) => !targets.has(key)).map((key) => `${url} ${key}`));
     }
+  }
+  for (const rule of dated) {
+    const sources = rule["x-release-line-sources"];
+    if (!sources) continue;
+    const uncovered = Object.entries(sources).flatMap(([line, url]) => {
+      const key = `${rule.id}:${line}`;
+      return typeof url === "string" && targetsBySource.get(url)?.has(key) ? [] : [`${url} ${key}`];
+    });
+    if (uncovered.length) missingTargets.push(...uncovered);
+    else watchedRules.add(rule.id);
   }
   return { datedRules: dated.length, watchedRules: [...watchedRules].sort(), missingTargets: missingTargets.sort() };
 }
