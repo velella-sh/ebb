@@ -88,10 +88,8 @@ export async function publish(
     registries.flatMap(({ name, registry }) => registry.rules.map(({ id }) => [id, name])),
   );
   const locators = JSON.parse(await readFile("tools/vendor-drift/locators.json", "utf8")) as Locators;
-  const openIssues = JSON.parse(
-    await gh(["issue", "list", "--state", "open", "--limit", "1000", "--json", "body,title"]),
-  ) as { body: string; title: string }[];
-  let issueCount = openIssues.filter(({ body }) => body.includes(ISSUE_MARKER)).length;
+  let openIssues: { body: string }[] | undefined;
+  let issueCount = 0;
   let drafts = 0;
   const hashes = { ...plan.state.hashes };
   const summary = ["## Vendor drift", "", "| Document | Result |", "| --- | --- |"];
@@ -137,6 +135,12 @@ export async function publish(
     } else if (dayChanges.length && errors.length === 0) retry = true;
     if (errors.length) {
       status = "Needs review";
+      if (!openIssues) {
+        openIssues = JSON.parse(
+          await gh(["issue", "list", "--state", "open", "--limit", "1000", "--json", "body"]),
+        ) as { body: string }[];
+        issueCount = openIssues.filter(({ body }) => body.includes(ISSUE_MARKER)).length;
+      }
       const marker = `${ISSUE_MARKER}${documentKey(source)} -->`;
       if (issueCount < MAX_ISSUES && !openIssues.some(({ body }) => body.includes(marker))) {
         const body = `${marker}\n\nSource <${source}>\n\n${errors.map((error) => `- ${error.replace(/[\r\n]/g, " ")}`).join("\n")}`;
