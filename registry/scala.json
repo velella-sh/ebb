@@ -219,6 +219,184 @@
       }
     },
     {
+      "id": "scala.runtime.scheduled-eol-3.3",
+      "ecosystem": "scala",
+      "purl": "pkg:generic/scala",
+      "vers": "vers:semver/>=3.3.0|<3.4.0",
+      "event": "scheduled-end-of-life",
+      "title": "Scala 3.3 LTS support is scheduled to end in September 2027",
+      "summary": "The Scala project plans to end support for the previous 3.3 LTS line in September 2027. The published support policy gives the month.",
+      "severity": "low",
+      "replacement": "Scala 3.9 LTS",
+      "replacements": [
+        {
+          "purl": "pkg:generic/scala",
+          "name": "Scala 3.9 LTS",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=3.9.0|<3.10.0",
+          "note": "The Scala project lists 3.9.x as an active LTS line."
+        }
+      ],
+      "deadline": "2027-09-30",
+      "sources": [
+        {
+          "title": "Scala development guarantees",
+          "url": "https://www.scala-lang.org/development/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/scala/scala-lang/12b1d5422ab4c4719998f5cd26d9b31c3bb5fa4d/development/index.md",
+          "archivedAt": "2026-11-26"
+        },
+        {
+          "title": "Scala 3.9 LTS released!",
+          "url": "https://www.scala-lang.org/news/3.9/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261021113721/https://www.scala-lang.org/news/3.9/",
+          "archivedAt": "2026-10-21"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "manual"
+      },
+      "migration": {
+        "constraints": [
+          "Confirm libraries and compiler plugins publish artifacts for the target Scala release.",
+          "Scala 3.9 requires JDK 17 or newer. Check the target JDK before migrating."
+        ],
+        "steps": [
+          {
+            "id": "update-scala-version",
+            "title": "Upgrade the Scala version",
+            "instructions": "Set scalaVersion in build.sbt or the equivalent toolchain declaration to a supported Scala release. Align the CI and local toolchains with it.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "sbt -Dsbt.supershell=false test",
+            "purpose": "Re-resolve dependencies and build and test using the target Scala release."
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The published policy states the planned month. This rule awaits maintainer review.",
+      "x-scala": {
+        "endOfLifeMonth": "2027-09"
+      }
+    },
+    {
+      "id": "scala.runtime.eos-3.4-3.8",
+      "ecosystem": "scala",
+      "purl": "pkg:generic/scala",
+      "vers": "vers:semver/>=3.4.0|<3.9.0",
+      "event": "end-of-support",
+      "title": "Scala 3.4–3.8 no longer receive patches",
+      "summary": "The Scala project limits non-LTS Scala 3 minor lines to patches until the next minor release. For each of these lines, the deadline uses the following minor’s public stable release. Scala 3.6.2 was the first stable 3.6 release. The Scala project announced 3.8 on January 22, 2026 after publishing defective 3.8.0 artifacts earlier that month.",
+      "severity": "high",
+      "replacement": "Scala 3.9 LTS",
+      "replacements": [
+        {
+          "purl": "pkg:generic/scala",
+          "name": "Scala 3.9 LTS",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=3.9.0|<3.10.0",
+          "note": "The Scala project lists 3.9.x as an active LTS line."
+        }
+      ],
+      "deadline": "2026-09-03",
+      "sources": [
+        {
+          "title": "Scala development guarantees",
+          "url": "https://www.scala-lang.org/development/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260810141406/https://www.scala-lang.org/development/",
+          "archivedAt": "2026-08-10"
+        },
+        {
+          "title": "Scala 3.5.0 release",
+          "url": "https://www.scala-lang.org/download/3.5.0.html",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261105010733/https://www.scala-lang.org/download/3.5.0.html",
+          "archivedAt": "2026-11-05"
+        },
+        {
+          "title": "Scala 3.6.2 release",
+          "url": "https://scala-lang.org/download/3.6.2.html",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261105010734/https://scala-lang.org/download/3.6.2.html",
+          "archivedAt": "2026-11-05"
+        },
+        {
+          "title": "Scala 3.7.0 release",
+          "url": "https://www.scala-lang.org/download/3.7.0.html",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261015012202/https://www.scala-lang.org/download/3.7.0.html",
+          "archivedAt": "2026-10-15"
+        },
+        {
+          "title": "Scala 3.8 released!",
+          "url": "https://www.scala-lang.org/news/3.8/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261023112916/https://www.scala-lang.org/news/3.8/",
+          "archivedAt": "2026-10-23"
+        },
+        {
+          "title": "Scala 3.9.0 release",
+          "url": "https://www.scala-lang.org/download/3.9.0.html",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261025095207/https://www.scala-lang.org/download/3.9.0.html",
+          "archivedAt": "2026-10-25"
+        },
+        {
+          "title": "Postmortem of scala/scala3#24994",
+          "url": "https://scala-lang.org/news/post-mortem-3.8.0.html",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "manual"
+      },
+      "migration": {
+        "constraints": [
+          "Confirm libraries and compiler plugins publish artifacts for the target Scala release."
+        ],
+        "steps": [
+          {
+            "id": "update-scala-version",
+            "title": "Upgrade the Scala version",
+            "instructions": "Set scalaVersion in build.sbt or the equivalent toolchain declaration to a supported Scala release. Align the CI and local toolchains with it.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "sbt -Dsbt.supershell=false test",
+            "purpose": "Re-resolve dependencies and build and test using the target Scala release."
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The published policy and stable release dates were checked. This rule awaits maintainer review.",
+      "x-release-line-deadlines": {
+        "3.4": "2024-08-22",
+        "3.5": "2024-12-10",
+        "3.6": "2025-05-07",
+        "3.7": "2026-01-22",
+        "3.8": "2026-09-03"
+      }
+    },
+    {
       "id": "scala.sbt.eol-0.13",
       "ecosystem": "scala",
       "purl": "pkg:generic/sbt",

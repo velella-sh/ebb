@@ -8,7 +8,7 @@
     {
       "purl": "pkg:generic/scala",
       "version": "3.3.0",
-      "rules": []
+      "rules": ["scala.runtime.scheduled-eol-3.3"]
     },
     {
       "purl": "pkg:generic/sbt",
@@ -34,6 +34,36 @@
       "purl": "pkg:generic/scala",
       "version": "3.2.0",
       "rules": ["scala.runtime.eos-3.0-3.2"]
+    },
+    {
+      "purl": "pkg:generic/scala",
+      "version": "3.4.0",
+      "rules": ["scala.runtime.eos-3.4-3.8"]
+    },
+    {
+      "purl": "pkg:generic/scala",
+      "version": "3.5.0",
+      "rules": ["scala.runtime.eos-3.4-3.8"]
+    },
+    {
+      "purl": "pkg:generic/scala",
+      "version": "3.6.2",
+      "rules": ["scala.runtime.eos-3.4-3.8"]
+    },
+    {
+      "purl": "pkg:generic/scala",
+      "version": "3.7.0",
+      "rules": ["scala.runtime.eos-3.4-3.8"]
+    },
+    {
+      "purl": "pkg:generic/scala",
+      "version": "3.8.4",
+      "rules": ["scala.runtime.eos-3.4-3.8"]
+    },
+    {
+      "purl": "pkg:generic/scala",
+      "version": "3.9.0",
+      "rules": []
     }
   ]
 }
