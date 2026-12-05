@@ -139,9 +139,9 @@ For example, the pinned [AWS v4 guide](https://github.com/hashicorp/terraform-pr
 
 The Kubernetes recorder reads English feature-gate front matter from a local checkout of a pinned website commit. It keeps the published gate name, final stage and version, and source-file digest. Older removals and ambiguous versions remain visible in the report. Drafts for removal in 1.25 or later use the release announcement date and the Kubernetes minor version as their lower bound.
 
-The Helm selection uses Artifact Hub for chart names, repository URLs and star rank. The publisher's `index.yaml` supplies the deprecation flag. A newest flagged entry applies to the whole chart under Helm's deprecation policy. Flags confined to older entries apply only to those exact versions. A chart entry's creation timestamp is discovery evidence and supplies no lifecycle deadline. An explicitly named active chart in the same repository can be a successor. [Helm chart deprecation policy](https://helm.sh/docs/v3/topics/charts/#deprecating-charts)
+The Helm selection uses Artifact Hub for chart names, repository URLs and star rank. The publisher's `index.yaml` supplies the deprecation flag. A newest flagged entry applies to the whole chart under Helm's deprecation policy. Flags confined to older entries apply only to those exact versions. The recorder keeps a chart entry's creation timestamp as discovery evidence. A deprecation deadline requires an explicit publisher date. An explicitly named active chart in the same repository can be a successor. [Helm chart deprecation policy](https://helm.sh/docs/v3/topics/charts/#deprecating-charts)
 
-These recorders write evidence files and leave registry and weekly publication unchanged. Stage the search response files in numeric offset order and only stage independently checked publisher indexes as `<repository>.yaml`.
+These commands produce evidence files for local review. Stage the search responses in numeric offset order. Put independently checked publisher indexes in the input directory as `<repository>.yaml`.
 
 ```bash
 node dist/tools/importers/kubernetes-gates.js "$GATE_SOURCE_DIR" "$WEBSITE_COMMIT" tests/importers/recordings/k8s-helm-removals/kubernetes-gates.json
