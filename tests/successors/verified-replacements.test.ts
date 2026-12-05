@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { check, replacementFor, replacementsFor } from "../../src/index.js";
+import { check, replacementFor, replacementsFor, rulesFor } from "../../src/index.js";
 import { versContains } from "../../src/vers.js";
 
 test("Debian 12 image and host rules offer the archived 13.x upgrade path", () => {
@@ -60,4 +60,25 @@ test("failure exposes active RustSec-listed alternatives and retains its advisor
     ["anyhow", "eyre", "snafu"].map((name) => [`pkg:cargo/${name}`, "alternative"]),
   );
   assert.deepEqual(check("pkg:cargo/anyhow", "1.0.105").matches, []);
+});
+
+test("Python removed-module targets and an explicit PEP 594 absence survive the bundled registry", () => {
+  const python = "pkg:generic/python";
+  const candidates = (version: string, module: string) =>
+    check(python, version).matches.find(({ ruleId }) => ruleId === `python.module.${module}.removed`);
+  assert.equal(candidates("3.11.14", "smtpd"), undefined);
+  assert.deepEqual(candidates("3.12.8", "smtpd")?.replacements, [
+    { purl: "pkg:pypi/aiosmtpd", name: "aiosmtpd", kind: "alternative" },
+  ]);
+  assert.equal(candidates("3.12.8", "nntplib"), undefined);
+  assert.deepEqual(candidates("3.13.5", "nntplib")?.replacements, [
+    { purl: "pkg:pypi/pynntp", name: "pynntp", kind: "alternative" },
+    { purl: "pkg:pypi/standard-nntplib", name: "standard-nntplib", kind: "alternative" },
+  ]);
+  assert.deepEqual(check("pkg:pypi/pynntp", "3.3.0").matches, []);
+  assert.equal(candidates("3.12.8", "msilib"), undefined);
+  assert.ok(candidates("3.13.5", "msilib"));
+  const msilib = rulesFor(python, { event: "removed" }).find(({ id }) => id === "python.module.msilib.removed");
+  assert.deepEqual(msilib?.noSuccessor, { reason: "vendor-names-none", source: "https://peps.python.org/pep-0594/" });
+  assert.ok(msilib?.sources.some(({ archiveUrl }) => archiveUrl?.endsWith("/peps/pep-0594.rst")));
 });

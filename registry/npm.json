@@ -1627,6 +1627,15 @@
       "title": "nomnom is deprecated",
       "summary": "npm states that nomnom is no longer supported.",
       "severity": "medium",
+      "replacement": "commander",
+      "replacements": [
+        {
+          "purl": "pkg:npm/commander",
+          "name": "Commander.js",
+          "kind": "alternative",
+          "note": "Select a Commander release supported by the project’s Node.js version."
+        }
+      ],
       "sources": [
         {
           "title": "nomnom package deprecation notice",
@@ -1638,14 +1647,21 @@
         {
           "title": "nomnom registry metadata",
           "url": "https://registry.npmjs.org/nomnom/latest",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/nomnom/latest",
           "archivedAt": "2026-10-16"
+        },
+        {
+          "title": "Nomnom README deprecation notice and recommendation",
+          "url": "https://github.com/harthur/nomnom/blob/master/README.md",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/harthur/nomnom/6110ac36f9d94b7b7a0799e70ace729872fb26eb/README.md",
+          "archivedAt": "2015-09-09"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
+        "reviewedAt": "2026-12-05",
         "reviewer": "arminazimi",
         "reviewers": [
           "arminazimi"
@@ -3205,25 +3221,29 @@
       "title": "npmlog is no longer supported",
       "summary": "npm states that the npmlog package is no longer supported.",
       "severity": "high",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://registry.npmjs.org/npmlog/latest"
+      },
       "sources": [
         {
           "title": "npmlog package deprecation notice",
           "url": "https://www.npmjs.com/package/npmlog",
-          "accessedAt": "2026-10-16",
-          "archiveUrl": "https://web.archive.org/web/20261016000000/https://www.npmjs.com/package/npmlog",
-          "archivedAt": "2026-10-16"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20250808015524/https://www.npmjs.com/package/npmlog",
+          "archivedAt": "2025-08-08"
         },
         {
           "title": "npmlog registry metadata",
           "url": "https://registry.npmjs.org/npmlog/latest",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/npmlog/latest",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
+        "reviewedAt": "2026-12-05",
         "reviewer": "arminazimi",
         "reviewers": [
           "arminazimi"
@@ -3365,25 +3385,29 @@
       "title": "gauge is no longer supported",
       "summary": "npm states that the gauge package is no longer supported.",
       "severity": "high",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://registry.npmjs.org/gauge/latest"
+      },
       "sources": [
         {
           "title": "gauge package deprecation notice",
           "url": "https://www.npmjs.com/package/gauge",
-          "accessedAt": "2026-10-16",
-          "archiveUrl": "https://web.archive.org/web/20261016000000/https://www.npmjs.com/package/gauge",
-          "archivedAt": "2026-10-16"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20250714192823/https://www.npmjs.com/package/gauge",
+          "archivedAt": "2025-07-14"
         },
         {
           "title": "gauge registry metadata",
           "url": "https://registry.npmjs.org/gauge/latest",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/gauge/latest",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
+        "reviewedAt": "2026-12-05",
         "reviewer": "arminazimi",
         "reviewers": [
           "arminazimi"
@@ -3445,25 +3469,29 @@
       "title": "osenv is no longer supported",
       "summary": "npm states that the osenv package is no longer supported.",
       "severity": "high",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://registry.npmjs.org/osenv/latest"
+      },
       "sources": [
         {
           "title": "osenv package deprecation notice",
           "url": "https://www.npmjs.com/package/osenv",
-          "accessedAt": "2026-10-16",
-          "archiveUrl": "https://web.archive.org/web/20261016000000/https://www.npmjs.com/package/osenv",
-          "archivedAt": "2026-10-16"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20250524204015/https://www.npmjs.com/package/osenv",
+          "archivedAt": "2025-05-24"
         },
         {
           "title": "osenv registry metadata",
           "url": "https://registry.npmjs.org/osenv/latest",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/osenv/latest",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
+        "reviewedAt": "2026-12-05",
         "reviewer": "arminazimi",
         "reviewers": [
           "arminazimi"
@@ -3701,25 +3729,29 @@
       "title": "figgy-pudding is no longer supported",
       "summary": "npm states that the figgy-pudding module is no longer supported.",
       "severity": "high",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://registry.npmjs.org/figgy-pudding/latest"
+      },
       "sources": [
         {
           "title": "figgy-pudding package deprecation notice",
           "url": "https://www.npmjs.com/package/figgy-pudding",
-          "accessedAt": "2026-10-16",
-          "archiveUrl": "https://web.archive.org/web/20261016000000/https://www.npmjs.com/package/figgy-pudding",
-          "archivedAt": "2026-10-16"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260915201951/https://www.npmjs.com/package/figgy-pudding",
+          "archivedAt": "2026-09-15"
         },
         {
           "title": "figgy-pudding registry metadata",
           "url": "https://registry.npmjs.org/figgy-pudding/latest",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/figgy-pudding/latest",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
+        "reviewedAt": "2026-12-05",
         "reviewer": "arminazimi",
         "reviewers": [
           "arminazimi"
@@ -3781,25 +3813,29 @@
       "title": "fstream is no longer supported",
       "summary": "npm states that the fstream package is no longer supported.",
       "severity": "high",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://registry.npmjs.org/fstream/latest"
+      },
       "sources": [
         {
           "title": "fstream package deprecation notice",
           "url": "https://www.npmjs.com/package/fstream",
-          "accessedAt": "2026-10-16",
-          "archiveUrl": "https://web.archive.org/web/20261016000000/https://www.npmjs.com/package/fstream",
-          "archivedAt": "2026-10-16"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20250914050336/https://www.npmjs.com/package/fstream",
+          "archivedAt": "2025-09-14"
         },
         {
           "title": "fstream registry metadata",
           "url": "https://registry.npmjs.org/fstream/latest",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/fstream/latest",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
+        "reviewedAt": "2026-12-05",
         "reviewer": "arminazimi",
         "reviewers": [
           "arminazimi"

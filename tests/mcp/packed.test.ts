@@ -212,6 +212,8 @@ describe("MCP packed tarball stdio", () => {
       const successorExamples = [
         ["pkg:npm/react-beautiful-dnd", "13.1.1", "pkg:npm/%40atlaskit/pragmatic-drag-and-drop", "successor"],
         ["pkg:pypi/pytest-runner", "6.0.0", "pkg:pypi/tox", "alternative"],
+        ["pkg:pypi/urllib3", "1.26.20", "pkg:pypi/urllib3", "upgrade"],
+        ["pkg:npm/nomnom", "1.8.1", "pkg:npm/commander", "alternative"],
         ["pkg:maven/mysql/mysql-connector-java", "8.0.33", "pkg:maven/com.mysql/mysql-connector-j", "successor"],
         ["pkg:generic/golang", "1.25.0", "pkg:generic/golang", "upgrade"],
         [
@@ -260,6 +262,42 @@ describe("MCP packed tarball stdio", () => {
           response.result.structuredContent.replacements.some((item) => item.purl === target && item.kind === kind),
         );
       }
+
+      const retired = "pkg:npm/npmlog";
+      const retiredVersion = "7.0.1";
+      const noSuccessor = { reason: "vendor-names-none", source: "https://registry.npmjs.org/npmlog/latest" };
+      const installedAbsence = JSON.parse(
+        execFileSync(
+          process.execPath,
+          [
+            "--input-type=module",
+            "-e",
+            'import { replacementFor } from "@velella/ebb"; console.log(JSON.stringify(replacementFor(process.argv[1], process.argv[2], { details: true })));',
+            retired,
+            retiredVersion,
+          ],
+          { cwd: appDir, encoding: "utf8" },
+        ),
+      );
+      assert.deepEqual(installedAbsence, { replacement: null, replacements: [], noSuccessor });
+      const expectedAbsence = { purl: retired, version: retiredVersion, ...installedAbsence };
+      assert.deepEqual(
+        JSON.parse(
+          execFileSync(binEbb, ["replacement", retired, retiredVersion, "--json"], { cwd: appDir, encoding: "utf8" }),
+        ),
+        expectedAbsence,
+      );
+      session.write({
+        jsonrpc: "2.0",
+        id: "vendor-absence",
+        method: "tools/call",
+        params: { name: "replacement_for", arguments: { purl: retired, version: retiredVersion } },
+      });
+      const absence = (await session.waitForResponse("vendor-absence")) as {
+        result: { isError: boolean; structuredContent: unknown };
+      };
+      assert.equal(absence.result.isError, false);
+      assert.deepEqual(absence.result.structuredContent, expectedAbsence);
 
       await session.finish();
       assert.ok(session.allResponses.length >= 2);
