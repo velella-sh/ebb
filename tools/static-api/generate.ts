@@ -624,7 +624,7 @@ export async function generateStaticApi(options: GenerateStaticApiOptions): Prom
     ...(predictionIndex ? { predictions: predictionIndex } : {}),
     ...Object.fromEntries(imageTableEntries.flat()),
   };
-  const indexJson = JSON.stringify(sortKeys(indexDoc), null, 2);
+  const indexJson = JSON.stringify(sortKeys(indexDoc));
   const indexGzip = gzipSync(Buffer.from(indexJson, "utf8"));
   await writeFile(join(outDir, "index.json"), indexJson, "utf8");
 
