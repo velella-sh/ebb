@@ -13671,6 +13671,95 @@
       ]
     },
     {
+      "id": "python.package.azure-graphrbac.archived",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/azure-graphrbac",
+      "vers": "vers:pypi/*",
+      "event": "end-of-life",
+      "title": "azure-graphrbac is archived on PyPI",
+      "summary": "PyPI marks azure-graphrbac as archived: the project does not expect to be updated in the future.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "azure-graphrbac on PyPI",
+          "url": "https://pypi.org/project/azure-graphrbac/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261205195002id_/https://pypi.org/project/azure-graphrbac/",
+          "archivedAt": "2026-12-05"
+        },
+        {
+          "title": "azure-graphrbac project status (PyPI Simple API)",
+          "url": "https://pypi.org/simple/azure-graphrbac/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261205195823id_/https://pypi.org/simple/azure-graphrbac/",
+          "archivedAt": "2026-12-05"
+        },
+        {
+          "title": "Project status markers (PEP 792)",
+          "url": "https://packaging.python.org/en/latest/specifications/project-status-markers/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261205194637id_/https://packaging.python.org/en/latest/specifications/project-status-markers/",
+          "archivedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "pypi-status",
+        "importerVersion": "1",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "registry-v2@2"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "pypi-source-review@1"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "wayback-replay@1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "pypi-source-review@1"
+          }
+        ]
+      },
+      "x-python": {
+        "kind": "package",
+        "package": "azure-graphrbac"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "PyPI is the sole publisher of this project status marker."
+      },
+      "confidence": "likely",
+      "confidenceNote": "PyPI marks the project archived and Microsoft names October 31, 2024 as the last day of maintenance.",
+      "deadline": "2024-10-31",
+      "replacements": [
+        {
+          "purl": "pkg:pypi/msgraph-sdk",
+          "name": "msgraph-sdk",
+          "kind": "successor",
+          "note": "Microsoft directs users to the Microsoft Graph Python SDK examples."
+        }
+      ]
+    },
+    {
       "id": "python.package.opentracing.archived",
       "ecosystem": "python",
       "purl": "pkg:pypi/opentracing",

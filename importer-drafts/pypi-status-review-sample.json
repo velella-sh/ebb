@@ -154,7 +154,9 @@
         {
           "title": "azure-applicationinsights project status (PyPI Simple API)",
           "url": "https://pypi.org/simple/azure-applicationinsights/",
-          "accessedAt": "2026-12-05"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261205195815id_/https://pypi.org/simple/azure-applicationinsights/",
+          "archivedAt": "2026-12-05"
         },
         {
           "title": "Project status markers (PEP 792)",
@@ -177,49 +179,6 @@
       "x-python": {
         "kind": "package",
         "package": "azure-applicationinsights"
-      }
-    },
-    {
-      "id": "python.package.azure-graphrbac.archived",
-      "ecosystem": "python",
-      "purl": "pkg:pypi/azure-graphrbac",
-      "vers": "vers:pypi/*",
-      "event": "end-of-life",
-      "title": "azure-graphrbac is archived on PyPI",
-      "summary": "PyPI marks azure-graphrbac as archived: the project does not expect to be updated in the future.",
-      "severity": "medium",
-      "sources": [
-        {
-          "title": "azure-graphrbac on PyPI",
-          "url": "https://pypi.org/project/azure-graphrbac/",
-          "accessedAt": "2026-12-05"
-        },
-        {
-          "title": "azure-graphrbac project status (PyPI Simple API)",
-          "url": "https://pypi.org/simple/azure-graphrbac/",
-          "accessedAt": "2026-12-05"
-        },
-        {
-          "title": "Project status markers (PEP 792)",
-          "url": "https://packaging.python.org/specifications/project-status-markers/",
-          "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20261205194637id_/https://packaging.python.org/en/latest/specifications/project-status-markers/",
-          "archivedAt": "2026-12-05"
-        }
-      ],
-      "provenance": {
-        "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "pending-review",
-        "reviewers": [
-          "pending-review"
-        ],
-        "method": "imported",
-        "importer": "pypi-status"
-      },
-      "x-python": {
-        "kind": "package",
-        "package": "azure-graphrbac"
       }
     },
     {
