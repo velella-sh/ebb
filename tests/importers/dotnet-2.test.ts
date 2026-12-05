@@ -7,7 +7,8 @@ import { validateRegistryV2 } from "../../src/registry.js";
 import { versContains } from "../../src/vers.js";
 import { NUGET_LEGACY_CANDIDATES as NUGET_CANDIDATES } from "../../tools/importers/dotnet-candidates.js";
 import { nugetDeprecationImporterFor, obsoleteDate, registrationUrl } from "../../tools/importers/dotnet-2.js";
-import { execute } from "../../tools/importers/run.js";
+import { readRecording, replayContext } from "../../tools/importers/recording.js";
+import { execute, runImporter } from "../../tools/importers/run.js";
 import type { ImporterContext } from "../../tools/importers/types.js";
 
 const nugetDeprecationImporter = nugetDeprecationImporterFor([], [], NUGET_CANDIDATES);
@@ -122,9 +123,8 @@ test("dotnet-2 follows linked pages and stops the run on a failed request", asyn
 
 test("recorded NEST, xunit, ADAL and the MVC old range produce reviewable drafts with valid sources", async () => {
   const ids = ["NEST", "xunit", "Microsoft.IdentityModel.Clients.ActiveDirectory", "Microsoft.AspNetCore.Mvc"];
-  const drafts = await execute(nugetDeprecationImporterFor(ids, [], []), {
-    replay: "tests/importers/recordings/nuget-deprecation.json",
-  });
+  const context = replayContext(await readRecording("tests/importers/recordings/nuget-deprecation.json"));
+  const drafts = await runImporter(nugetDeprecationImporterFor(ids, [], []), context);
   const nest = drafts.rules.find((rule) => rule.purl === "pkg:nuget/NEST")!;
   assert.equal(nest.vers, "vers:nuget/7.17.5");
   assert.equal(nest.replacements?.[0]?.purl, "pkg:nuget/Elastic.Clients.Elasticsearch");

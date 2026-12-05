@@ -2,36 +2,23 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 
+import { readRecording, replayContext } from "../../tools/importers/recording.js";
+
 import { nugetSelection, parseNugetSelection, NUGET_TOP_PATH } from "../../tools/importers/selection/nuget-top.js";
 
 test("ranks recorded NuGet search rows by downloads and keeps Microsoft packages", async () => {
-  const pages = JSON.parse(await readFile("tests/importers/recordings/nuget-search.json", "utf8")) as {
-    skip: number;
-    data: { id: string; totalDownloads: number }[];
-  }[];
-  const result = await nugetSelection(
-    {
-      now: new Date("2026-12-05"),
-      async fetchText(url) {
-        const query = new URL(url).searchParams;
-        assert.equal(query.get("q"), "");
-        assert.equal(query.get("take"), "1000");
-        assert.equal(query.get("prerelease"), "false");
-        assert.equal(query.get("semVerLevel"), "2.0.0");
-        return JSON.stringify(pages.find((page) => page.skip.toString() === query.get("skip")));
-      },
-    },
-    1_000,
-    2,
-  );
+  const context = replayContext(await readRecording("tests/importers/recordings/nuget-search.json"));
+  const result = await nugetSelection(context, 1_000, 2);
   assert.deepEqual(
     result.packages.map(({ id }) => id),
     [
       "Newtonsoft.Json",
       "Microsoft.Extensions.DependencyInjection",
-      ...[...pages[1]!.data].sort((a, b) => b.totalDownloads - a.totalDownloads).map(({ id }) => id),
+      "SQLitePCLRaw.lib.e_sqlite3.osx",
+      "ServiceStack.Interfaces",
     ],
   );
+  assert.deepEqual(context.unused(), []);
 });
 
 test("the committed search snapshot records its partial size and rejects case-insensitive duplicates", async () => {
@@ -49,8 +36,7 @@ test("coverage distinguishes verified range coverage, successor coverage, and an
   const { nugetCoverage } = await import("../../tools/coverage/nuget-deprecated.js");
   const { nugetDeprecationImporterFor } = await import("../../tools/importers/dotnet-2.js");
   const { deprecatedRanges, nugetVersions } = await import("../../tools/importers/nuget-deprecation.js");
-  const { readRecording, replayContext } = await import("../../tools/importers/recording.js");
-  const { execute } = await import("../../tools/importers/run.js");
+  const { runImporter } = await import("../../tools/importers/run.js");
   const ids = ["NEST", "xunit", "Microsoft.IdentityModel.Clients.ActiveDirectory", "Microsoft.AspNetCore.Mvc"];
   const file = "tests/importers/recordings/nuget-deprecation.json";
   const context = replayContext(await readRecording(file));
@@ -65,7 +51,7 @@ test("coverage distinguishes verified range coverage, successor coverage, and an
     requested: 5_000,
     packages: ids.map((id) => ({ id, totalDownloads: 100 })),
   };
-  const draft = await execute(nugetDeprecationImporterFor(ids, [], []), { replay: file });
+  const draft = await runImporter(nugetDeprecationImporterFor(ids, [], []), context);
   const result = nugetCoverage(selection, observations, draft.rules);
   assert.equal(result.coveredInObservedRegistrations, 4);
   assert.equal(result.alternateSuccessorsInObservedRegistrations, 3);
