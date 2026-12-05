@@ -6,7 +6,9 @@ import { check } from "../../src/check.js";
 import { rulesIndex } from "../../src/check-core.js";
 import { configureActiveData, getActiveDataSync, reviewedThrough } from "../../src/data-source.js";
 import { BUNDLED_ECOSYSTEMS } from "../../src/data/ecosystems.js";
-import { isEcosystemLoaded } from "../../src/data/load.js";
+import { isEcosystemLoaded, ruleEcosystems } from "../../src/data/load.js";
+import { registeredRuleAlias } from "../../src/purl-alias.js";
+import { normalizePurl, purlIdentity } from "../../src/purl.js";
 
 const path = (ecosystem: string) => join("registry", ecosystem + ".json");
 
@@ -26,7 +28,7 @@ test("packaged review date is the review maximum of the registries", () => {
   }
 });
 
-test("cold single-component results match the complete index across every project case", () => {
+test("single-component results match the complete index in every cold ownership group", () => {
   const cases = readdirSync("cases")
     .filter((name) => name.endsWith(".json"))
     .flatMap((name) => {
@@ -39,10 +41,21 @@ test("cold single-component results match the complete index across every projec
   configureActiveData({ pinnedVersion: "bundled" });
   try {
     rulesIndex();
-    const expected = cases.map(({ purl, version }) => check(purl, version));
-    for (const [index, { purl, version }] of cases.entries()) {
+    const groups = new Map<string, { purl: string; version: string; result: ReturnType<typeof check> }[]>();
+    for (const { purl, version } of cases) {
+      const identity = purlIdentity(normalizePurl(purl));
+      const scope = [...ruleEcosystems(identity, registeredRuleAlias(identity))].sort().join(",");
+      let group = groups.get(scope);
+      if (!group) groups.set(scope, (group = []));
+      group.push({ purl, version, result: check(purl, version) });
+    }
+    for (const [scope, group] of groups) {
+      // Only cases requesting the same registries share a loader. A prior case cannot fill a missing owner.
       configureActiveData({ pinnedVersion: "bundled" });
-      assert.deepEqual(check(purl, version), expected[index], `${purl}@${version}`);
+      for (const { purl, version, result } of group) {
+        assert.deepEqual(check(purl, version), result, `${purl}@${version}`);
+        assert.equal(BUNDLED_ECOSYSTEMS.filter(isEcosystemLoaded).join(","), scope);
+      }
     }
   } finally {
     configureActiveData({});
