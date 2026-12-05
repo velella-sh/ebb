@@ -27,7 +27,7 @@ test("replays both sets for all priced snapshots with one transport retry and no
       assert.equal(body.messages.length, 1);
       assert.equal(body.messages[0].role, "user");
       assert.equal(body.temperature, 0);
-      if (String(input).includes("anthropic.com")) {
+      if (input === "https://api.anthropic.com/v1/messages") {
         assert.deepEqual(Object.keys(body).sort(), ["max_tokens", "messages", "model", "temperature"]);
         assert.equal(body.max_tokens, method.maxOutputTokens);
         assert.equal(new Headers(init?.headers).get("anthropic-version"), "2023-06-01");
@@ -37,6 +37,7 @@ test("replays both sets for all priced snapshots with one transport retry and no
         }
         return Response.json({ model: body.model, stop_reason: "refusal", content: [] });
       }
+      assert.equal(input, "https://api.openai.com/v1/chat/completions");
       assert.equal(body.max_completion_tokens, method.maxOutputTokens);
       assert.equal(body.reasoning_effort, "none");
       return Response.json({ model: body.model, choices: [{ message: { content: "PASS" } }] });
