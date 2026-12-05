@@ -320,7 +320,11 @@ export async function main(argv: string[]): Promise<number> {
     );
     if (changes.trim())
       throw new ImporterError("The Kubernetes gate directory must match its recorded website commit.");
-    importer = kubernetesGateImporter(readGateDirectory(join(gateWebsite, GATE_FOLDER), commit));
+    const committedAt = execFileSync("git", ["-C", gateWebsite, "show", "-s", "--format=%ct", commit], {
+      encoding: "utf8",
+    });
+    const commitDate = isoDate(new Date(Number(committedAt) * 1_000));
+    importer = kubernetesGateImporter(readGateDirectory(join(gateWebsite, GATE_FOLDER), commit, commitDate));
   }
 
   const drafts = await execute(importer, {

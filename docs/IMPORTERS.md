@@ -188,15 +188,15 @@ The Helm selection uses Artifact Hub for chart names, repository URLs and star r
 These commands produce evidence files for local review. Stage the search responses in numeric offset order. Put independently checked publisher indexes in the input directory as `<repository>.yaml`.
 
 ```bash
-node dist/tools/importers/kubernetes-gates.js "$GATE_SOURCE_DIR" "$WEBSITE_COMMIT" tests/importers/recordings/k8s-helm-removals/kubernetes-gates.json
+node dist/tools/importers/kubernetes-gates.js "$GATE_SOURCE_DIR" "$WEBSITE_COMMIT" tests/importers/recordings/k8s-helm-removals/kubernetes-gates.json "$WEBSITE_COMMIT_UTC_DAY"
 node dist/tools/importers/selection/helm-top.js "$OBSERVED_DAY" tools/importers/selection/helm-top.json "${SEARCH_PAGES[@]}"
 node dist/tools/importers/helm-deprecated.js tools/importers/selection/helm-top.json "$PUBLISHER_INDEX_DIR" tests/importers/recordings/k8s-helm-removals/helm-deprecated.json
 node dist/tools/coverage/k8s-helm-removals.js
 ```
 
-Weekly gate and chart drafts require the same repository opt-in as the monthly selection proposal. The gate job reads the current upstream website commit. The chart job fetches each approved publisher index once. The monthly job reads all 17 ranked Artifact Hub pages and proposes only the selection file. The two weekly proposals use distinct importer branches. Review archive captures and pending provenance before copying a rule into the registry.
+Set the repository variable `EBB_K8S_HELM_REMOVALS` to `true` to enable weekly gate and chart drafts and the monthly selection proposal. To run just these two importers on the default branch, dispatch `importers.yml` with `k8s-helm-only=true`. The gate job reads the current upstream website commit, records immutable copies of the gate files, and includes the verified archives of release announcements. The chart job fetches each approved publisher index once. The monthly job reads all 17 ranked Artifact Hub pages and proposes only the selection file. The two weekly proposals use distinct importer branches. Review archive captures and pending provenance before copying a rule into the registry.
 
-The report covers 490 gate records and a ranked selection of 1,000 charts. Ten independently inspected publisher indexes yielded 82 chart observations, including 12 chart-wide flags and one older-version-only flag. Charts inaccessible through the reviewed publisher index remain itemized. The new locations were verified against the publishers’ own repositories. [AWS](https://github.com/aws/eks-charts) · [Atlassian](https://github.com/atlassian/data-center-helm-charts) · [HashiCorp](https://developer.hashicorp.com/vault/docs/deploy/kubernetes/helm/run) · [VictoriaMetrics](https://github.com/VictoriaMetrics/helm-charts)
+The report covers 490 gate records and a ranked selection of 1,000 charts. Seventeen independently inspected publisher indexes yielded 228 chart observations, including 27 chart-wide flags and two older-version-only flags. The coverage report lists the remaining entries and their gaps, including OCI charts with no HTTP index. The Bitnami and Steve Hipwell indexes resolve to separately checked publisher URLs. [Bitnami](https://docs.bitnami.com/kubernetes/faq/get-started/understand-charts-release-process/) · [Steve Hipwell](https://github.com/stevehipwell/helm-charts)
 
 The gate and chart consumers use `pkg:generic/kubernetes/feature-gate/APIListChunking` and `pkg:generic/helm-chart/grafana/loki-stack`, keeping feature and chart identities distinct from the host project repositories.
 

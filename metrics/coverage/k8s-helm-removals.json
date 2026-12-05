@@ -1277,9 +1277,9 @@
   },
   "helm": {
     "selected": 1000,
-    "observed": 82,
-    "chartWideDeprecated": 12,
-    "olderOnly": 1,
+    "observed": 228,
+    "chartWideDeprecated": 27,
+    "olderOnly": 2,
     "covered": 0,
     "gaps": [
       {
@@ -1292,439 +1292,91 @@
       },
       {
         "chart": "argo/argocd-notifications",
-        "reason": "No registry rule covers the publisher's flagged chart versions"
+        "reason": "Registry coverage does not match the publisher's flagged chart versions"
       },
       {
         "chart": "argo/argo",
-        "reason": "No registry rule covers the publisher's flagged chart versions"
+        "reason": "Registry coverage does not match the publisher's flagged chart versions"
       },
       {
         "chart": "argo/argocd-applicationset",
-        "reason": "No registry rule covers the publisher's flagged chart versions"
+        "reason": "Registry coverage does not match the publisher's flagged chart versions"
       },
       {
         "chart": "grafana/grafana",
-        "reason": "No registry rule covers the publisher's flagged chart versions"
+        "reason": "Registry coverage does not match the publisher's flagged chart versions"
       },
       {
         "chart": "grafana/loki-stack",
-        "reason": "No registry rule covers the publisher's flagged chart versions"
+        "reason": "Registry coverage does not match the publisher's flagged chart versions"
       },
       {
         "chart": "grafana/promtail",
-        "reason": "No registry rule covers the publisher's flagged chart versions"
+        "reason": "Registry coverage does not match the publisher's flagged chart versions"
       },
       {
         "chart": "grafana/tempo",
-        "reason": "No registry rule covers the publisher's flagged chart versions"
+        "reason": "Registry coverage does not match the publisher's flagged chart versions"
       },
       {
         "chart": "grafana/k8s-monitoring",
-        "reason": "No registry rule covers the publisher's flagged chart versions"
+        "reason": "Registry coverage does not match the publisher's flagged chart versions"
       },
       {
         "chart": "grafana/tempo-distributed",
-        "reason": "No registry rule covers the publisher's flagged chart versions"
+        "reason": "Registry coverage does not match the publisher's flagged chart versions"
       },
       {
         "chart": "grafana/loki-distributed",
-        "reason": "No registry rule covers the publisher's flagged chart versions"
+        "reason": "Registry coverage does not match the publisher's flagged chart versions"
       },
       {
         "chart": "grafana/lgtm-distributed",
-        "reason": "No registry rule covers the publisher's flagged chart versions"
+        "reason": "Registry coverage does not match the publisher's flagged chart versions"
       },
       {
         "chart": "grafana/grafana-agent-operator",
-        "reason": "No registry rule covers the publisher's flagged chart versions"
-      },
-      {
-        "chart": "bitnami/redis",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/postgresql",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/keycloak",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/rabbitmq",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/kafka",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/external-dns",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/mysql",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/mongodb",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/minio",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/nginx",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/thanos",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/wordpress",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/mariadb",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/elasticsearch",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/metrics-server",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/redis-cluster",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/postgresql-ha",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/metallb",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/spark",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/grafana",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/rabbitmq-cluster-operator",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/etcd",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "Registry coverage does not match the publisher's flagged chart versions"
       },
       {
         "chart": "bitnami/kubeapps",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/nginx-ingress-controller",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/kube-prometheus",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/odoo",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/zookeeper",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/fluentd",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/harbor",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/influxdb",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/kubernetes-event-exporter",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/clickhouse",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/ghost",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/airflow",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/mariadb-galera",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/phpmyadmin",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/cert-manager",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/cassandra",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/discourse",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/common",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/memcached",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/valkey",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/jenkins",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/mongodb-sharded",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/contour",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/kibana",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/argo-cd",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/kube-state-metrics",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/jupyterhub",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/tomcat",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/consul",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/grafana-loki",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/grafana-operator",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/moodle",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/redmine",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/sealed-secrets",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/drupal",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/logstash",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/matomo",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/pytorch",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/sonarqube",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/apache",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/oauth2-proxy",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/prometheus",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/schema-registry",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "Registry coverage does not match the publisher's flagged chart versions"
       },
       {
         "chart": "bitnami/spring-cloud-dataflow",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "Registry coverage does not match the publisher's flagged chart versions"
       },
       {
         "chart": "bitnami/dokuwiki",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/fluent-bit",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "Registry coverage does not match the publisher's flagged chart versions"
       },
       {
         "chart": "bitnami/owncloud",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/kong",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "Registry coverage does not match the publisher's flagged chart versions"
       },
       {
         "chart": "bitnami/mediawiki",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/nats",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/node-exporter",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "Registry coverage does not match the publisher's flagged chart versions"
       },
       {
         "chart": "bitnami/supabase",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/vault",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/flink",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/grafana-mimir",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/mastodon",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/mlflow",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/solr",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/apisix",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/gitea",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/grafana-tempo",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "Registry coverage does not match the publisher's flagged chart versions"
       },
       {
         "chart": "bitnami/joomla",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/keydb",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "Registry coverage does not match the publisher's flagged chart versions"
       },
       {
         "chart": "bitnami/prestashop",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/valkey-cluster",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/argo-workflows",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/aspnet-core",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/haproxy",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "Registry coverage does not match the publisher's flagged chart versions"
       },
       {
         "chart": "bitnami/magento",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/opensearch",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/parse",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/flux",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/milvus",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "Registry coverage does not match the publisher's flagged chart versions"
       },
       {
         "chart": "bitnami/mxnet",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "bitnami/wildfly",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "Registry coverage does not match the publisher's flagged chart versions"
       },
       {
         "chart": "traefik/traefik",
@@ -1776,7 +1428,7 @@
       },
       {
         "chart": "aws/csi-secrets-store-provider-aws",
-        "reason": "No registry rule covers the publisher's flagged chart versions"
+        "reason": "Registry coverage does not match the publisher's flagged chart versions"
       },
       {
         "chart": "cilium/cilium",
@@ -1816,30 +1468,6 @@
       },
       {
         "chart": "kyverno/kyverno-policies",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "istio-official/istiod",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "istio-official/base",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "istio-official/gateway",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "istio-official/cni",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "istio-official/ztunnel",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "istio-official/ambient",
         "reason": "Publisher index URL awaits verification"
       },
       {
@@ -1927,36 +1555,8 @@
         "reason": "Publisher index URL awaits verification"
       },
       {
-        "chart": "community-charts/n8n",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "community-charts/mlflow",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "community-charts/cloudflared",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "community-charts/outline",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "community-charts/actualbudget",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "community-charts/pypiserver",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "community-charts/drone",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
         "chart": "community-charts/kserve",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "Registry coverage does not match the publisher's flagged chart versions"
       },
       {
         "chart": "mojo2600/pihole",
@@ -1968,7 +1568,7 @@
       },
       {
         "chart": "argo-cd-oci/argo-cd",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "descheduler/descheduler",
@@ -2000,7 +1600,7 @@
       },
       {
         "chart": "open-8gears/n8n",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "sonatype/nexus-repository-manager",
@@ -2016,11 +1616,11 @@
       },
       {
         "chart": "dex/dex",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "renovate/renovate",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "uptime-kuma/uptime-kuma",
@@ -2100,7 +1700,7 @@
       },
       {
         "chart": "forgejo-helm/forgejo",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "minio/minio",
@@ -2212,11 +1812,11 @@
       },
       {
         "chart": "backstage/backstage",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "cloudpirates-redis/redis",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "open-webui/open-webui",
@@ -2260,11 +1860,11 @@
       },
       {
         "chart": "immich/immich",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "strimzi-kafka-operator/strimzi-kafka-operator",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "atlassian-data-center/jira",
@@ -2363,44 +1963,32 @@
         "reason": "Publisher index URL awaits verification"
       },
       {
-        "chart": "stevehipwell/nexus3",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "stevehipwell/plantuml",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
         "chart": "stevehipwell/istio-operator",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "Registry coverage does not match the publisher's flagged chart versions"
       },
       {
         "chart": "stevehipwell/jira-software",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "stevehipwell/thanos",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "Registry coverage does not match the publisher's flagged chart versions"
       },
       {
         "chart": "stevehipwell/confluence-server",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "Registry coverage does not match the publisher's flagged chart versions"
       },
       {
         "chart": "stevehipwell/fluentd-aggregator",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "Registry coverage does not match the publisher's flagged chart versions"
       },
       {
         "chart": "stevehipwell/sonarqube",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "Registry coverage does not match the publisher's flagged chart versions"
       },
       {
         "chart": "aws-karpenter/karpenter",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "cloudpirates-keycloak/keycloak",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "zabbix-community/zabbix",
@@ -2455,36 +2043,12 @@
         "reason": "Publisher index URL awaits verification"
       },
       {
-        "chart": "deliveryhero/node-problem-detector",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
         "chart": "deliveryhero/locust",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "deliveryhero/node-local-dns",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "deliveryhero/cluster-overprovisioner",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "No unambiguous newest chart entry with a creation timestamp"
       },
       {
         "chart": "deliveryhero/kube-downscaler",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "deliveryhero/aws-ebs-csi-driver",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "deliveryhero/metabase",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "deliveryhero/k8s-resources",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "No unambiguous newest chart entry with a creation timestamp"
       },
       {
         "chart": "valkey/valkey",
@@ -2564,7 +2128,7 @@
       },
       {
         "chart": "cloudpirates-postgres/postgres",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "redpanda-data/redpanda",
@@ -2580,7 +2144,7 @@
       },
       {
         "chart": "zammad/zammad",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "gatekeeper/gatekeeper",
@@ -2724,7 +2288,7 @@
       },
       {
         "chart": "cloudpirates-rabbitmq/rabbitmq",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "emberstack/reflector",
@@ -2780,7 +2344,7 @@
       },
       {
         "chart": "codefresh-gitops-runtime/gitops-runtime",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "penpot/penpot",
@@ -2875,40 +2439,12 @@
         "reason": "Publisher index URL awaits verification"
       },
       {
-        "chart": "groundhog2k/postgres",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "groundhog2k/rabbitmq",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "groundhog2k/redis",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "groundhog2k/wordpress",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "groundhog2k/graylog",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "groundhog2k/nextcloud",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "groundhog2k/valkey",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
         "chart": "fission-charts/fission-all",
         "reason": "Publisher index URL awaits verification"
       },
       {
         "chart": "nginx-gateway-fabric/nginx-gateway-fabric",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "dragonfly/dragonfly",
@@ -2916,7 +2452,7 @@
       },
       {
         "chart": "forgejo-runner/forgejo-runner",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "ygqygq2/nacos",
@@ -2956,7 +2492,7 @@
       },
       {
         "chart": "cloudpirates-mariadb/mariadb",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "mattermost/mattermost-team-edition",
@@ -3036,7 +2572,7 @@
       },
       {
         "chart": "cloudpirates-mongodb/mongodb",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "opensearch-operator/opensearch-operator",
@@ -3104,11 +2640,11 @@
       },
       {
         "chart": "cloudpirates-minio/minio",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "cloudpirates-valkey/valkey",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "akhq/akhq",
@@ -3232,7 +2768,7 @@
       },
       {
         "chart": "proxmox-csi/proxmox-csi-plugin",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "fairwinds-incubator/timescaledb-single",
@@ -3268,7 +2804,7 @@
       },
       {
         "chart": "sftpgo/sftpgo",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "backube-helm-charts/volsync",
@@ -3284,7 +2820,7 @@
       },
       {
         "chart": "dynatrace/dynatrace-operator",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "verwilst/rocketchat",
@@ -3372,7 +2908,7 @@
       },
       {
         "chart": "nicklasfrahm-argocd/argocd",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "chatwoot/chatwoot",
@@ -3420,7 +2956,7 @@
       },
       {
         "chart": "aws-karpenter-crd/karpenter-crd",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "neo4j-helm-charts/neo4j",
@@ -3432,7 +2968,7 @@
       },
       {
         "chart": "flux-operator/flux-operator",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "rimusz/gcloud-sqlproxy",
@@ -3452,7 +2988,7 @@
       },
       {
         "chart": "kargo/kargo",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "redash/redash",
@@ -3496,7 +3032,7 @@
       },
       {
         "chart": "telepresence-oss/telepresence-oss",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "cert-manager-webhook-ovh/cert-manager-webhook-ovh",
@@ -3572,7 +3108,7 @@
       },
       {
         "chart": "stalwart-mail/stalwart-mail",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "yugabyte/yugabyte",
@@ -3596,7 +3132,7 @@
       },
       {
         "chart": "litellm/litellm-helm",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "localstack/localstack",
@@ -3636,7 +3172,7 @@
       },
       {
         "chart": "vikunja/vikunja",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "amd-gpu-helm/amd-gpu",
@@ -3688,11 +3224,11 @@
       },
       {
         "chart": "mssql/mssql",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "netatlas/netatlas",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "oobeya/oobeya",
@@ -3748,7 +3284,7 @@
       },
       {
         "chart": "kube-prometheus-stack-oci/kube-prometheus-stack",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "kubescape/kubescape-operator",
@@ -3792,7 +3328,7 @@
       },
       {
         "chart": "codefresh-onprem/codefresh",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "dash0-operator/dash0-operator",
@@ -3800,7 +3336,7 @@
       },
       {
         "chart": "element-server-suite-community/matrix-stack",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "piped-kubernetes/piped",
@@ -3816,7 +3352,7 @@
       },
       {
         "chart": "apicurio-registry-helm/apicurio-registry",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "avisto/cloudbeaver",
@@ -3836,7 +3372,7 @@
       },
       {
         "chart": "cloudpirates-etcd/etcd",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "sinextra/github-actions-runner",
@@ -3844,62 +3380,6 @@
       },
       {
         "chart": "hlib/hlib",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "kubelauncher/kafka",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "kubelauncher/memcached",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "kubelauncher/mysql",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "kubelauncher/postgresql",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "kubelauncher/cassandra",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "kubelauncher/etcd",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "kubelauncher/keycloak",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "kubelauncher/kubectl",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "kubelauncher/mariadb",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "kubelauncher/mongodb",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "kubelauncher/openldap",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "kubelauncher/rabbitmq",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "kubelauncher/redis",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "kubelauncher/zookeeper",
         "reason": "Publisher index URL awaits verification"
       },
       {
@@ -3920,15 +3400,15 @@
       },
       {
         "chart": "cloudpirates-nginx/nginx",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "openclaw/openclaw",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "cloudpirates-rabbitmq-cluster-operator/rabbitmq-cluster-operator",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "pree-helm-charts/radarr",
@@ -3944,7 +3424,7 @@
       },
       {
         "chart": "spegel/spegel",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "tokens-studio/supabase",
@@ -3960,7 +3440,7 @@
       },
       {
         "chart": "cloudpirates-zookeeper/zookeeper",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "altinity-clickhouse-operator/altinity-clickhouse-operator",
@@ -3988,11 +3468,11 @@
       },
       {
         "chart": "multi-juicer/multi-juicer",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "nativelink/nativelink",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "prefapp-helm/prefapp-helm",
@@ -4020,7 +3500,7 @@
       },
       {
         "chart": "codefresh-runner/cf-runtime",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "hivemq/hivemq-operator",
@@ -4032,7 +3512,7 @@
       },
       {
         "chart": "zilla/zilla",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "cloudflare/cloudflare-ddns",
@@ -4076,7 +3556,7 @@
       },
       {
         "chart": "m0nsterrr-homepage/homepage",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "rock8s/integration-operator",
@@ -4104,7 +3584,7 @@
       },
       {
         "chart": "ntfy/ntfy",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "touk/nussknacker",
@@ -4124,7 +3604,7 @@
       },
       {
         "chart": "cloudpirates-rustfs/rustfs",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "sealed-secrets/sealed-secrets",
@@ -4140,7 +3620,7 @@
       },
       {
         "chart": "cloudpirates-timescaledb/timescaledb",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "fold/bitcoind",
@@ -4204,11 +3684,11 @@
       },
       {
         "chart": "apowerb/apowerb-chart",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "appsemble/appsemble",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "connaisseur/connaisseur",
@@ -4244,7 +3724,7 @@
       },
       {
         "chart": "n8n-io/n8n",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "nautobot/nautobot",
@@ -4356,7 +3836,7 @@
       },
       {
         "chart": "helm-charts-oci-proxy/helm-charts-oci-proxy",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "cf-common/helm-common",
@@ -4400,7 +3880,7 @@
       },
       {
         "chart": "paperless-ngx/paperless-ngx",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "ntppool/smtp",
@@ -4416,7 +3896,7 @@
       },
       {
         "chart": "sops-operator/sops-operator",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "platform9-community/spring-petclinic-cloud",
@@ -4460,7 +3940,7 @@
       },
       {
         "chart": "slybase-wordpress/wordpress",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "andrenarchy/zigbee2mqtt",
@@ -4504,7 +3984,7 @@
       },
       {
         "chart": "envoy-gateway/gateway-helm",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "gaffer/hdfs",
@@ -4596,7 +4076,7 @@
       },
       {
         "chart": "beaverdeck/beaverdeck",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "projectcapsule/capsule",
@@ -4640,7 +4120,7 @@
       },
       {
         "chart": "lightrun-helm-chart/lightrun-helm-chart",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "mercure/mercure",
@@ -4660,7 +4140,7 @@
       },
       {
         "chart": "opencost-oci/opencost",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "redis-enterprise-operator-official/redis-enterprise-operator",
@@ -4676,7 +4156,7 @@
       },
       {
         "chart": "rhdh-chart/backstage",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "ckotzbauer/cadvisor",
@@ -4728,7 +4208,7 @@
       },
       {
         "chart": "stackable-hbase-operator/hbase-operator",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "djjudas21/heimdall",
@@ -4760,7 +4240,7 @@
       },
       {
         "chart": "kerbernetes/kerbernetes",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "kor/kor",
@@ -4780,7 +4260,7 @@
       },
       {
         "chart": "cloudpirates-memcached/memcached",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "k8sonlab/mosquitto",
@@ -4788,11 +4268,11 @@
       },
       {
         "chart": "nginx-ingress-chart/nginx-ingress",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "olm/olm",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "speedtest/openspeedtest",
@@ -4860,7 +4340,7 @@
       },
       {
         "chart": "vault-operator/vault-operator",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "sitewhere/warp10",
@@ -4968,7 +4448,7 @@
       },
       {
         "chart": "servarr/servarr",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "OCI publisher has no HTTP Helm index in the selection"
       },
       {
         "chart": "snyk/snyk-monitor",
