@@ -88,7 +88,7 @@ export {
 
 export type { EvidenceSource } from "./domain.js";
 export type { EbbErrorCode } from "./errors.js";
-export { replacementFor } from "./replacement-core.js";
+export { replacementFor, type ReplacementDetails, type NoSuccessor } from "./replacement-core.js";
 export {
   type ReleaseLine,
   type ReleaseLineStatus,

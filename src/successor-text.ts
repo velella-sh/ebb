@@ -18,7 +18,7 @@ export function classifySuccessor(purl: string, replacement: string): SuccessorK
     return "needs-review";
   }
   if (
-    /^(?:none|n\/a|no (?:supported |direct |known )?(?:replacement|successor|alternative|major|version)\b)/iu.test(
+    /^(?:(?:none|n\/a)(?:\s|$)|(?:the vendor names )?no (?:(?:supported|direct|known) )?(?:replacement|successor|alternative|major|version)\b)/iu.test(
       replacement,
     )
   )

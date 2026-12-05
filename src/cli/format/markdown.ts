@@ -6,7 +6,7 @@ import type { RecentResult } from "../../recent.js";
 import type { StaleResult } from "../../stale.js";
 import type { UpcomingResult } from "../../upcoming.js";
 import type { DataStatus } from "../../data-status.js";
-import type { ReplacementItem } from "../../domain.js";
+import type { ReplacementDetails } from "../../replacement-core.js";
 import { canonicalRuleUrl } from "../../site-routes.js";
 
 export interface MarkdownFormatOptions {
@@ -209,14 +209,16 @@ export function formatCheckAllMarkdown(
 export function formatReplacementMarkdown(
   purl: string,
   version: string,
-  replacement: string | null,
-  replacements?: readonly ReplacementItem[],
+  { replacement, replacements, noSuccessor }: ReplacementDetails,
 ): string {
   const lines: string[] = [];
   lines.push(`### Replacement for \`${purl}@${version}\`\n`);
-  if (replacement) {
+  if (noSuccessor) {
+    lines.push(`The vendor names no successor. [Vendor evidence](<${noSuccessor.source}>).\n`);
+    if (replacement) lines.push(`${replacement}\n`);
+  } else if (replacement) {
     lines.push(`Suggested replacement: **\`${replacement}\`**\n`);
-    if (replacements && replacements.length > 0) {
+    if (replacements.length > 0) {
       for (const item of replacements) {
         const versStr = item.vers ? ` \`${item.vers}\`` : "";
         const noteStr = item.note ? ` - ${item.note}` : "";

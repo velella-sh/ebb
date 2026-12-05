@@ -935,7 +935,7 @@ export async function runCli(
     }
 
     if (first === "replacement" || first === "replace") {
-      const { replacementFor, replacementsFor } = await import("./replacement.js");
+      const { replacementFor } = await import("./replacement.js");
       const purlArg = positionals[1];
       const versionArg = positionals[2];
 
@@ -948,20 +948,17 @@ export async function runCli(
         return inputError("invalid-version", `Version is required for "${purlArg}".`);
       }
 
-      const replacement = replacementFor(purl, version);
-      const replacements = replacementsFor(purl, version);
+      const details = replacementFor(purl, version, { details: true });
 
       if (format === "json") {
-        io.stdout.write(
-          `${JSON.stringify({ purl, version, replacement: replacement ?? null, replacements }, null, 2)}\n`,
-        );
+        io.stdout.write(`${JSON.stringify({ purl, version, ...details }, null, 2)}\n`);
       } else if (format === "markdown") {
-        io.stdout.write(formatReplacementMarkdown(purl, version, replacement, replacements));
+        io.stdout.write(formatReplacementMarkdown(purl, version, details));
       } else {
-        io.stdout.write(formatReplacementText(purl, version, replacement, replacements));
+        io.stdout.write(formatReplacementText(purl, version, details));
       }
 
-      return replacement ? 0 : 1;
+      return details.replacement ? 0 : 1;
     }
 
     if (first === "versions") {

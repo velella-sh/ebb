@@ -22,15 +22,27 @@ test("includes each text-only rule, classifies explicit suggestions, and preserv
     }),
   );
   rules.push(rule("without"));
-  const report = auditSuccessors(rules);
-  assert.equal(report.rules, 8);
+  const absent = {
+    ...rule("absent", { replacement: "No supported replacement" }),
+    noSuccessor: { reason: "vendor-names-none", source: "https://vendor.example.com/older" } as const,
+  };
+  const input = [...rules, absent];
+  const report = auditSuccessors(input);
+  assert.equal(report.rules, 9);
   assert.equal(report.textOnly, 6);
-  assert.deepEqual(Object.values(report.ecosystems), [{ rules: 8, textOnly: 6 }]);
+  assert.deepEqual(Object.values(report.ecosystems), [
+    { rules: 9, structured: 1, noSuccessor: 1, textOnly: 6, neither: 1 },
+  ]);
+  assert.equal(report.missing.length, 7);
+  assert.deepEqual(
+    report.rows.filter(({ reviewNoSuccessor }) => reviewNoSuccessor).map(({ ruleId }) => ruleId),
+    ["4"],
+  );
   assert.deepEqual(
     report.rows.map(({ classification }) => classification),
     [...successorKinds],
   );
-  assert.deepEqual(report, auditSuccessors([...rules].reverse()));
+  assert.deepEqual(report, auditSuccessors(input.reverse()));
 });
 
 test("runtime upgrade targets survive matching at the source branch's cutoff", () => {

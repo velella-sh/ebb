@@ -1,6 +1,6 @@
 import { toolError } from "../format.js";
 import { EbbError } from "../../errors.js";
-import { replacementFor, replacementsFor } from "../../index.js";
+import { replacementFor } from "../../index.js";
 import type { McpTool, McpToolResult } from "../types.js";
 import { extractPurlAndVersion } from "./check.js";
 
@@ -30,6 +30,14 @@ export const replacementForTool: McpTool = {
         purl: { type: "string" },
         version: { type: "string" },
         replacement: { type: ["string", "null"] },
+        noSuccessor: {
+          type: "object",
+          properties: {
+            reason: { type: "string", enum: ["vendor-names-none", "removed-without-replacement"] },
+            source: { type: "string", format: "uri" },
+          },
+          required: ["reason", "source"],
+        },
         replacements: {
           type: "array",
           items: {
@@ -67,14 +75,7 @@ export const replacementForTool: McpTool = {
     }
 
     try {
-      const replacement = replacementFor(purl, version);
-      const replacements = replacementsFor(purl, version);
-      const payload = {
-        purl,
-        version,
-        replacement,
-        replacements,
-      };
+      const payload = { purl, version, ...replacementFor(purl, version, { details: true }) };
       return {
         content: [
           {
