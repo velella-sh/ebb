@@ -298,6 +298,15 @@ export async function main(argv: string[]): Promise<number> {
       throw new ImporterError("Use the Kubernetes gate recorder to capture or replay a website checkout.");
     const { GATE_FOLDER, kubernetesGateImporter, readGateDirectory } = await import("./kubernetes-gates.js");
     const commit = execFileSync("git", ["-C", gateWebsite, "rev-parse", "HEAD"], { encoding: "utf8" }).trim();
+    const changes = execFileSync(
+      "git",
+      ["-C", gateWebsite, "status", "--porcelain", "--untracked-files=all", "--", GATE_FOLDER],
+      {
+        encoding: "utf8",
+      },
+    );
+    if (changes.trim())
+      throw new ImporterError("The Kubernetes gate directory must match its recorded website commit.");
     importer = kubernetesGateImporter(readGateDirectory(join(gateWebsite, GATE_FOLDER), commit));
   }
 
