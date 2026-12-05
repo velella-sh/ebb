@@ -1,9 +1,17 @@
 import { writeReportFromResults } from "../evals/agents/report.js";
+import { runMcpToolEvaluations } from "../evals/agents/tool-run.js";
 import { runAgentEvaluations } from "../evals/agents/run.js";
 
 const isReportOnly = process.argv.includes("--report-only");
 
-if (isReportOnly) {
+const toolTasks = process.argv.indexOf("--tool-tasks");
+if (toolTasks !== -1) {
+  const output = process.argv[toolTasks + 1];
+  if (!output || output.startsWith("-") || !process.argv.includes("--real")) {
+    throw new Error("Usage: eval-agents --real --tool-tasks <new-result-file>");
+  }
+  await runMcpToolEvaluations(output);
+} else if (isReportOnly) {
   writeReportFromResults();
   console.log("[agent-evals] Report regenerated from evals/agents/results.json to evals/agents/REPORT.md");
 } else {

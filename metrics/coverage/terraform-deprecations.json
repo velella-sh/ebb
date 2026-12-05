@@ -19,6 +19,26 @@
     },
     "deprecatedAttributes": 155,
     "removedAttributes": 146,
+    "pendingReview": [
+      {
+        "id": "terraform.provider.aws.attribute.aws-api-gateway-deployment.invoke-url.removed",
+        "purl": "pkg:generic/hashicorp/terraform-provider-aws/resource-attribute/aws_api_gateway_deployment.invoke_url",
+        "event": "removed",
+        "vers": "vers:semver/>=6.0.0|<=6.75.0"
+      },
+      {
+        "id": "terraform.provider.aws.data-source.aws-s3-bucket-object.deprecated",
+        "purl": "pkg:generic/hashicorp/terraform-provider-aws/data-source/aws_s3_bucket_object",
+        "event": "deprecated",
+        "vers": "vers:semver/>=4.0.0|<=6.75.0"
+      },
+      {
+        "id": "terraform.provider.aws.resource.aws-s3-bucket-object.deprecated",
+        "purl": "pkg:generic/hashicorp/terraform-provider-aws/resource/aws_s3_bucket_object",
+        "event": "deprecated",
+        "vers": "vers:semver/>=4.0.0|<=6.75.0"
+      }
+    ],
     "findings": [
       {
         "provider": "aws",
@@ -180,7 +200,8 @@
         "event": "deprecated",
         "version": "5.100.0",
         "source": "https://registry.terraform.io/providers/hashicorp/aws/5.100.0/docs/resources/s3_bucket_object",
-        "reason": "First deprecated provider version and reviewed source evidence needed."
+        "pendingRuleId": "terraform.provider.aws.resource.aws-s3-bucket-object.deprecated",
+        "reason": "Maintainer review pending."
       },
       {
         "provider": "aws",
@@ -225,7 +246,8 @@
         "event": "deprecated",
         "version": "5.100.0",
         "source": "https://registry.terraform.io/providers/hashicorp/aws/5.100.0/docs/data-sources/s3_bucket_object",
-        "reason": "First deprecated provider version and reviewed source evidence needed."
+        "pendingRuleId": "terraform.provider.aws.data-source.aws-s3-bucket-object.deprecated",
+        "reason": "Maintainer review pending."
       },
       {
         "provider": "aws",
@@ -607,6 +629,14 @@
     },
     "deprecatedAttributes": 131,
     "removedAttributes": 373,
+    "pendingReview": [
+      {
+        "id": "terraform.provider.azurerm.resource.azurerm-graph-account.removed",
+        "purl": "pkg:generic/hashicorp/terraform-provider-azurerm/resource/azurerm_graph_account",
+        "event": "removed",
+        "vers": "vers:semver/>=4.0.0|<=5.16.0"
+      }
+    ],
     "findings": [
       {
         "provider": "azurerm",
@@ -1785,6 +1815,14 @@
     },
     "deprecatedAttributes": 73,
     "removedAttributes": 9,
+    "pendingReview": [
+      {
+        "id": "terraform.provider.google.resource.google-beyondcorp-application.removed",
+        "purl": "pkg:generic/hashicorp/terraform-provider-google/resource/google_beyondcorp_application",
+        "event": "removed",
+        "vers": "vers:semver/>=7.0.0|<=8.12.0"
+      }
+    ],
     "findings": [
       {
         "provider": "google",

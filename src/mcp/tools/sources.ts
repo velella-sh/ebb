@@ -36,6 +36,14 @@ export const sourcesTool: McpTool = {
         name: { type: "string" },
         status: { type: "string" },
         sources: { type: "array" },
+        singleSource: {
+          type: "object",
+          properties: {
+            reason: { enum: ["sole-publisher", "second-source-unavailable"] },
+            note: { type: "string" },
+          },
+          required: ["reason", "note"],
+        },
         sourceUrls: { type: "array", items: { type: "string" } },
         reviewer: { type: ["string", "null"] },
         reviewedAt: { type: ["string", "null"] },

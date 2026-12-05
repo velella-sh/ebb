@@ -64,6 +64,8 @@ jobs:
           - { importer: java-1, ecosystem: java }
           - { importer: java-2, ecosystem: java }
           - { importer: kubernetes-1, ecosystem: kubernetes }
+          - { importer: kubernetes-gates, ecosystem: kubernetes }
+          - { importer: helm-deprecated, ecosystem: kubernetes }
           - { importer: nodejs-schedule, ecosystem: nodejs }
           - { importer: npm-deprecated, ecosystem: npm }
           - { importer: osv, ecosystem: osv }
@@ -99,10 +101,20 @@ jobs:
           path: .cache/pypi-status
           key: pypi-status-v1-${{ matrix.importer }}-${{ github.run_id }}
           restore-keys: pypi-status-v1-${{ matrix.importer }}-
+      - name: Read the English Kubernetes gate front matter
+        if: matrix.importer == 'kubernetes-gates' && vars.EBB_K8S_HELM_REMOVALS == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: kubernetes/website
+          ref: main
+          path: .kubernetes-website
+          persist-credentials: false
+          sparse-checkout: content/en/docs/reference/command-line-tools-reference/feature-gates
       - name: Draft rules from the source
         id: generate
         if: >-
           env.EBB_ACTION_RETIREMENTS_DISABLED != 'true'
+          && (!contains(fromJSON('["kubernetes-gates","helm-deprecated"]'), matrix.importer) || vars.EBB_K8S_HELM_REMOVALS == 'true')
           && (matrix.importer != 'php-2' || vars.EBB_PACKAGIST_RANKED == 'true')
           && (matrix.importer != 'container-tags' || vars.EBB_CONTAINER_TAGS == 'true')
         env:
@@ -112,6 +124,9 @@ jobs:
           NUGET_RANKED: ${{ vars.EBB_NUGET_RANKED }}
         run: |
           args=("$IMPORTER" --out drafts.json)
+          if [[ "$IMPORTER" == kubernetes-gates ]]; then
+            args+=(--gate-website .kubernetes-website)
+          fi
           if [[ "$IMPORTER" == pypi-* && "$PYPI_RANKED" == true ]]; then
             args+=(--pypi-selection tools/importers/selection/pypi-top.json --pypi-cache .cache/pypi-status)
           fi
@@ -196,6 +211,8 @@ jobs:
           - java-1
           - java-2
           - kubernetes-1
+          - kubernetes-gates
+          - helm-deprecated
           - nodejs-schedule
           - npm-deprecated
           - osv
@@ -229,6 +246,8 @@ jobs:
           steps.fetch.outcome == 'success'
           && (matrix.importer != 'php-2' || vars.EBB_PACKAGIST_RANKED == 'true')
           && (matrix.importer != 'dotnet-2' || vars.EBB_NUGET_RANKED == 'true')
+          && (!contains(fromJSON('["kubernetes-gates","helm-deprecated"]'), matrix.importer)
+          || (vars.EBB_K8S_HELM_REMOVALS == 'true' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)))
           && ((!startsWith(matrix.importer, 'pypi-') && !contains(fromJSON('["actions-archived","runner-images","php-2","dotnet-2","container-tags"]'), matrix.importer))
           || github.ref == format('refs/heads/{0}', github.event.repository.default_branch))
         env:
@@ -247,7 +266,7 @@ jobs:
             branch="$branch-ranked"
             pr_args+=(--draft)
           fi
-          if [[ "$IMPORTER" == actions-archived || "$IMPORTER" == runner-images || "$IMPORTER" == container-tags ]]; then
+          if [[ "$IMPORTER" == actions-archived || "$IMPORTER" == runner-images || "$IMPORTER" == container-tags || "$IMPORTER" == kubernetes-gates || "$IMPORTER" == helm-deprecated ]]; then
             pr_args+=(--draft)
           fi
           mkdir -p importer-drafts

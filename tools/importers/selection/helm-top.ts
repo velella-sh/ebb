@@ -2,6 +2,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { isIsoDate } from "../../../src/registry.js";
+import { readPublic } from "../../coverage/top-flags.js";
 
 export const HUB_SEARCH = "https://artifacthub.io/api/v1/packages/search";
 export const HELM_PAGE_SIZE = 60;
@@ -52,10 +53,14 @@ export function readHelmSelection(pages: readonly unknown[], checkedAt: string, 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const [checkedAt, output, ...paths] = process.argv.slice(2);
   if (!checkedAt || !output || !paths.length)
-    throw new Error("Usage: helm-top <observed day> <output> <search page files in order>");
-  const selection = readHelmSelection(
-    paths.map((path) => JSON.parse(readFileSync(path, "utf8"))),
-    checkedAt,
-  );
-  writeFileSync(output, `${JSON.stringify(selection, null, 2)}\n`);
+    throw new Error("Usage: helm-top <observed day> <output> <--refresh | search page files in order>");
+  const pages: unknown[] = [];
+  if (paths.length === 1 && paths[0] === "--refresh") {
+    for (let offset = 0; offset < 1000; offset += HELM_PAGE_SIZE) {
+      pages.push(JSON.parse((await readPublic(helmSearchPage(offset))).body));
+    }
+  } else {
+    pages.push(...paths.map((path) => JSON.parse(readFileSync(path, "utf8"))));
+  }
+  writeFileSync(output, `${JSON.stringify(readHelmSelection(pages, checkedAt), null, 2)}\n`);
 }

@@ -301,13 +301,14 @@ test("an acknowledged draft is left out of added and changed, and comes back whe
   assert.deepEqual(again.acknowledged, []);
 });
 
-test("an acknowledgement belongs to one importer, and provenance does not change its fingerprint", () => {
+test("an acknowledgement belongs to one importer and survives reviewing or fetching again", () => {
   const registry = registryOf([rule("node.a", { summary: "reviewed text" })]);
   const draft = draftOf([rule("node.a", { summary: "importer text" })]);
   const key = fingerprint(draft.rules[0]!);
   assert.equal(diffDrafts(draft, registry, { "other-importer:node.a": key }).changed.length, 1);
   const later = draftOf([rule("node.a", { summary: "importer text" })]);
   later.rules[0]!.provenance.observedAt = "2027-01-01";
+  later.rules[0]!.sources[0]!.accessedAt = "2027-01-01";
   assert.equal(fingerprint(later.rules[0]!), key);
 });
 

@@ -1,0 +1,238 @@
+{
+  "importer": "terraform-3",
+  "ecosystem": "terraform",
+  "observedAt": "2026-12-05",
+  "rules": [
+    {
+      "id": "terraform.provider.aws.attribute.aws-api-gateway-deployment.invoke-url.removed",
+      "ecosystem": "terraform",
+      "purl": "pkg:generic/hashicorp/terraform-provider-aws/resource-attribute/aws_api_gateway_deployment.invoke_url",
+      "vers": "vers:semver/>=6.0.0|<=6.75.0",
+      "event": "removed",
+      "title": "aws_api_gateway_deployment.invoke_url was removed in Terraform aws 6.0.0",
+      "summary": "HashiCorp's Terraform aws documentation records this removal starting at provider version 6.0.0. The range ends at the newest corroborating provider schema.",
+      "severity": "high",
+      "deadline": "2025-06-18",
+      "sources": [
+        {
+          "title": "AWS v6 release changelog",
+          "url": "https://github.com/hashicorp/terraform-provider-aws/blob/887f72b40b1d74adbb77b5fc7cf70acd2058064a/CHANGELOG.md",
+          "archiveUrl": "https://raw.githubusercontent.com/hashicorp/terraform-provider-aws/887f72b40b1d74adbb77b5fc7cf70acd2058064a/CHANGELOG.md",
+          "archivedAt": "2025-06-18",
+          "accessedAt": "2026-12-05"
+        },
+        {
+          "title": "AWS v6 upgrade guide",
+          "url": "https://github.com/hashicorp/terraform-provider-aws/blob/887f72b40b1d74adbb77b5fc7cf70acd2058064a/website/docs/guides/version-6-upgrade.html.markdown#resource-aws_api_gateway_deployment",
+          "archiveUrl": "https://raw.githubusercontent.com/hashicorp/terraform-provider-aws/887f72b40b1d74adbb77b5fc7cf70acd2058064a/website/docs/guides/version-6-upgrade.html.markdown",
+          "archivedAt": "2025-06-18",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "imported",
+        "importer": "terraform-3"
+      },
+      "confidence": "likely",
+      "confidenceNote": "Release and schema evidence are available. Maintainer review is pending.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/hashicorp/terraform-provider-aws/resource/aws_api_gateway_stage",
+          "name": "aws_api_gateway_stage",
+          "kind": "successor"
+        }
+      ]
+    },
+    {
+      "id": "terraform.provider.aws.data-source.aws-s3-bucket-object.deprecated",
+      "ecosystem": "terraform",
+      "purl": "pkg:generic/hashicorp/terraform-provider-aws/data-source/aws_s3_bucket_object",
+      "vers": "vers:semver/>=4.0.0|<=6.75.0",
+      "event": "deprecated",
+      "title": "aws_s3_bucket_object was deprecated in Terraform aws 4.0.0",
+      "summary": "HashiCorp's Terraform aws documentation records this deprecation starting at provider version 4.0.0. The range ends at the newest corroborating provider schema.",
+      "severity": "medium",
+      "deadline": "2022-02-10",
+      "sources": [
+        {
+          "title": "AWS S3 object documentation",
+          "url": "https://github.com/hashicorp/terraform-provider-aws/blob/7a0664683357fe4a515dc90fa48ec7751ab69cd9/website/docs/d/s3_bucket_object.html.markdown",
+          "archiveUrl": "https://raw.githubusercontent.com/hashicorp/terraform-provider-aws/7a0664683357fe4a515dc90fa48ec7751ab69cd9/website/docs/d/s3_bucket_object.html.markdown",
+          "archivedAt": "2022-02-10",
+          "accessedAt": "2026-12-05"
+        },
+        {
+          "title": "AWS v4 upgrade guide",
+          "url": "https://github.com/hashicorp/terraform-provider-aws/blob/7a0664683357fe4a515dc90fa48ec7751ab69cd9/website/docs/guides/version-4-upgrade.html.md#data-source-aws_s3_bucket_object",
+          "archiveUrl": "https://raw.githubusercontent.com/hashicorp/terraform-provider-aws/7a0664683357fe4a515dc90fa48ec7751ab69cd9/website/docs/guides/version-4-upgrade.html.md",
+          "archivedAt": "2022-02-10",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "imported",
+        "importer": "terraform-3"
+      },
+      "confidence": "likely",
+      "confidenceNote": "Release and schema evidence are available. Maintainer review is pending.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/hashicorp/terraform-provider-aws/data-source/aws_s3_object",
+          "name": "aws_s3_object",
+          "kind": "successor"
+        }
+      ]
+    },
+    {
+      "id": "terraform.provider.aws.resource.aws-s3-bucket-object.deprecated",
+      "ecosystem": "terraform",
+      "purl": "pkg:generic/hashicorp/terraform-provider-aws/resource/aws_s3_bucket_object",
+      "vers": "vers:semver/>=4.0.0|<=6.75.0",
+      "event": "deprecated",
+      "title": "aws_s3_bucket_object was deprecated in Terraform aws 4.0.0",
+      "summary": "HashiCorp's Terraform aws documentation records this deprecation starting at provider version 4.0.0. The range ends at the newest corroborating provider schema.",
+      "severity": "medium",
+      "deadline": "2022-02-10",
+      "sources": [
+        {
+          "title": "AWS S3 object documentation",
+          "url": "https://github.com/hashicorp/terraform-provider-aws/blob/7a0664683357fe4a515dc90fa48ec7751ab69cd9/website/docs/r/s3_bucket_object.html.markdown",
+          "archiveUrl": "https://raw.githubusercontent.com/hashicorp/terraform-provider-aws/7a0664683357fe4a515dc90fa48ec7751ab69cd9/website/docs/r/s3_bucket_object.html.markdown",
+          "archivedAt": "2022-02-10",
+          "accessedAt": "2026-12-05"
+        },
+        {
+          "title": "AWS v4 upgrade guide",
+          "url": "https://github.com/hashicorp/terraform-provider-aws/blob/7a0664683357fe4a515dc90fa48ec7751ab69cd9/website/docs/guides/version-4-upgrade.html.md#resource-aws_s3_bucket_object",
+          "archiveUrl": "https://raw.githubusercontent.com/hashicorp/terraform-provider-aws/7a0664683357fe4a515dc90fa48ec7751ab69cd9/website/docs/guides/version-4-upgrade.html.md",
+          "archivedAt": "2022-02-10",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "imported",
+        "importer": "terraform-3"
+      },
+      "confidence": "likely",
+      "confidenceNote": "Release and schema evidence are available. Maintainer review is pending.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/hashicorp/terraform-provider-aws/resource/aws_s3_object",
+          "name": "aws_s3_object",
+          "kind": "successor"
+        }
+      ]
+    },
+    {
+      "id": "terraform.provider.azurerm.resource.azurerm-graph-account.removed",
+      "ecosystem": "terraform",
+      "purl": "pkg:generic/hashicorp/terraform-provider-azurerm/resource/azurerm_graph_account",
+      "vers": "vers:semver/>=4.0.0|<=5.16.0",
+      "event": "removed",
+      "title": "azurerm_graph_account was removed in Terraform azurerm 4.0.0",
+      "summary": "HashiCorp's Terraform azurerm documentation records this removal starting at provider version 4.0.0. The range ends at the newest corroborating provider schema.",
+      "severity": "high",
+      "deadline": "2024-08-22",
+      "sources": [
+        {
+          "title": "AzureRM v3 Graph Account documentation",
+          "url": "https://github.com/hashicorp/terraform-provider-azurerm/blob/42a67742eb980e14eeab4ca0ed98d5c38c0fe414/website/docs/r/graph_account.html.markdown",
+          "archiveUrl": "https://raw.githubusercontent.com/hashicorp/terraform-provider-azurerm/42a67742eb980e14eeab4ca0ed98d5c38c0fe414/website/docs/r/graph_account.html.markdown",
+          "archivedAt": "2025-02-28",
+          "accessedAt": "2026-12-05"
+        },
+        {
+          "title": "AzureRM v4 upgrade guide",
+          "url": "https://github.com/hashicorp/terraform-provider-azurerm/blob/83622ed3ea75ef9dbbe6faf34b33473b21f10cca/website/docs/guides/4.0-upgrade-guide.html.markdown#azurerm_graph_account",
+          "archiveUrl": "https://raw.githubusercontent.com/hashicorp/terraform-provider-azurerm/83622ed3ea75ef9dbbe6faf34b33473b21f10cca/website/docs/guides/4.0-upgrade-guide.html.markdown",
+          "archivedAt": "2024-08-22",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "imported",
+        "importer": "terraform-3"
+      },
+      "confidence": "likely",
+      "confidenceNote": "Release and schema evidence are available. Maintainer review is pending.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/hashicorp/terraform-provider-azurerm/resource/azurerm_graph_services_account",
+          "name": "azurerm_graph_services_account",
+          "kind": "successor"
+        }
+      ]
+    },
+    {
+      "id": "terraform.provider.google.resource.google-beyondcorp-application.removed",
+      "ecosystem": "terraform",
+      "purl": "pkg:generic/hashicorp/terraform-provider-google/resource/google_beyondcorp_application",
+      "vers": "vers:semver/>=7.0.0|<=8.12.0",
+      "event": "removed",
+      "title": "google_beyondcorp_application was removed in Terraform google 7.0.0",
+      "summary": "HashiCorp's Terraform google documentation records this removal starting at provider version 7.0.0. The range ends at the newest corroborating provider schema.",
+      "severity": "high",
+      "deadline": "2025-08-26",
+      "sources": [
+        {
+          "title": "Google v6 BeyondCorp Application documentation",
+          "url": "https://github.com/hashicorp/terraform-provider-google/blob/956f510990a78614a06730c34e93779171c5e8f7/website/docs/r/beyondcorp_application.html.markdown",
+          "archiveUrl": "https://raw.githubusercontent.com/hashicorp/terraform-provider-google/956f510990a78614a06730c34e93779171c5e8f7/website/docs/r/beyondcorp_application.html.markdown",
+          "archivedAt": "2025-09-19",
+          "accessedAt": "2026-12-05"
+        },
+        {
+          "title": "Google v7 upgrade guide",
+          "url": "https://github.com/hashicorp/terraform-provider-google/blob/77b58540aa711f6b49a5d8b39fa3b25111b037cf/website/docs/guides/version_7_upgrade.html.markdown#resource-google_beyondcorp_application-is-now-removed",
+          "archiveUrl": "https://raw.githubusercontent.com/hashicorp/terraform-provider-google/77b58540aa711f6b49a5d8b39fa3b25111b037cf/website/docs/guides/version_7_upgrade.html.markdown",
+          "archivedAt": "2025-08-25",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "imported",
+        "importer": "terraform-3"
+      },
+      "confidence": "likely",
+      "confidenceNote": "Release and schema evidence are available. Maintainer review is pending.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/hashicorp/terraform-provider-google/resource/google_beyondcorp_security_gateway_application",
+          "name": "google_beyondcorp_security_gateway_application",
+          "kind": "successor"
+        }
+      ]
+    }
+  ],
+  "notes": []
+}
