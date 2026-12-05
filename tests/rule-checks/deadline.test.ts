@@ -9,5 +9,6 @@ test("requires deadline evidence on new rules and warns on changed rules", () =>
   assert.deepEqual(checkDeadline({ ...added, rule: { ...rule, noDeadline: { reason: "vendor-gives-no-date" } } }), {});
   const missing = checkDeadline(added).issues;
   assert.equal(missing?.[0]?.ruleId, rule.id);
-  assert.deepEqual(checkDeadline({ ...added, before: rule }).warnings, missing);
+  assert.deepEqual(checkDeadline({ ...added, before: { ...rule } }).warnings, missing);
+  assert.deepEqual(checkDeadline({ ...added, before: rule }), {});
 });

@@ -8,7 +8,7 @@ export default function checkDeadline({
   rule: Record<string, unknown> & { id: string };
   before: unknown;
 }) {
-  if (rule.deadline || rule.noDeadline) return {};
+  if (before === rule || rule.deadline || rule.noDeadline) return {};
   const record = {
     file,
     line: 1,
