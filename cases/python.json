@@ -568,6 +568,61 @@
       "purl": "pkg:pypi/mondobrain",
       "version": "0.2.0",
       "rules": ["python.package.mondobrain.eol"]
+    },
+    {
+      "purl": "pkg:pypi/pytest-runner",
+      "version": "5.2",
+      "rules": ["python.package.pytest-runner.deprecated"]
+    },
+    {
+      "purl": "pkg:pypi/django-nose",
+      "version": "1.4.7",
+      "rules": ["python.package.django-nose.maintenance-only"]
+    },
+    {
+      "purl": "pkg:pypi/ipaddr",
+      "version": "2.2.0",
+      "rules": ["python.package.ipaddr.deprecated"]
+    },
+    {
+      "purl": "pkg:pypi/superlinked-server",
+      "version": "1.56.5",
+      "rules": ["python.package.superlinked-server.deprecated"]
+    },
+    {
+      "purl": "pkg:pypi/superlinked",
+      "version": "37.5.2",
+      "rules": ["python.package.superlinked.deprecated"]
+    },
+    {
+      "purl": "pkg:pypi/batchnotebook",
+      "version": "0.0.3",
+      "rules": ["python.package.batchnotebook.deprecated"]
+    },
+    {
+      "purl": "pkg:pypi/ghops",
+      "version": "1.0.0",
+      "rules": ["python.package.ghops.eol"]
+    },
+    {
+      "purl": "pkg:pypi/llama-index-experimental",
+      "version": "0.6.6",
+      "rules": ["python.package.llama-index-experimental.eol"]
+    },
+    {
+      "purl": "pkg:pypi/cmip-ref",
+      "version": "0.4.1",
+      "rules": ["python.package.cmip-ref.eol"]
+    },
+    {
+      "purl": "pkg:pypi/aiohttp-valera-validator",
+      "version": "0.1.1",
+      "rules": ["python.package.aiohttp-valera-validator.eol"]
+    },
+    {
+      "purl": "pkg:pypi/urllib3",
+      "version": "2.8.0",
+      "rules": []
     }
   ]
 }

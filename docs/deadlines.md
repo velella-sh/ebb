@@ -9,18 +9,18 @@ The December 5, 2026 registry baseline contains 922 rules. The audit classifies 
 
 | Deadline evidence | Baseline | After source review |
 | --- | ---: | ---: |
-| Vendor date | 603 | 769 |
+| Vendor date | 603 | 770 |
 | Vendor explicitly states no date is set | 0 | 0 |
-| Vendor notice gives no date | 0 | 67 |
+| Vendor notice gives no date | 0 | 77 |
 | [Version-anchored review](/rules/#version-anchored) | 143 | 2 |
-| [End date to research](/rules/#end-date-to-research) | 101 | 73 |
+| [End date to research](/rules/#end-date-to-research) | 101 | 62 |
 | [Likely no vendor date](/rules/#likely-no-vendor-date) | 75 | 11 |
 
-The reviewed corpus records 166 more vendor dates than the baseline, including the remaining Node.js events,
-Python standard library changes, and package and product releases. It separately records 67 undated notices,
+The reviewed corpus records 167 more vendor dates than the baseline, including the remaining Node.js events,
+Python standard library changes, and package and product releases. It separately records 77 undated notices,
 including `left-pad`, other npm deprecations, PyPI's archived project status, and the maintainer's yanked-release
-notices for `mondobrain`. Of the 86 unresolved entries, 50 are deprecations, two are removals, 22 are end-of-life
-events and 12 are ends of support.
+notices for `mondobrain`. Of the 75 unresolved entries, 44 are deprecations, two are removals, 18 are end-of-life
+events and 11 are ends of support.
 
 The three review classes prioritize source checks. An absence marker records the result of a source check and
 stays outside the dated total. Per-line dates on grouped rules have their own evidence and do not supply a

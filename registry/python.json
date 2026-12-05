@@ -253,17 +253,18 @@
         {
           "title": "django-nose project notice",
           "url": "https://pypi.org/project/django-nose/",
-          "accessedAt": "2026-11-07",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261107000000/https://pypi.org/project/django-nose/",
           "archivedAt": "2026-11-07"
         }
       ],
       "provenance": {
         "observedAt": "2026-11-07",
-        "reviewedAt": "2026-11-07",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -347,7 +348,12 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "The publisher’s own notice names the lifecycle status without an effective date. Human review pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/project/django-nose/",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "python.package.pycrypto.obsolete",
@@ -855,14 +861,21 @@
         {
           "title": "pytest-runner deprecation notice",
           "url": "https://pypi.org/project/pytest-runner/",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://pypi.org/project/pytest-runner/",
           "archivedAt": "2026-10-16"
+        },
+        {
+          "title": "pytest-runner changelog: 5.2 project deprecation",
+          "url": "https://github.com/pytest-dev/pytest-runner/blob/main/CHANGES.rst",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/pytest-dev/pytest-runner/d760dfb4093a9492b2e9ff9476c29c71dbe14ae2/CHANGES.rst",
+          "archivedAt": "2019-10-26"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -881,6 +894,12 @@
             "result": "pass",
             "at": "2026-12-05",
             "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "manual-source-review@1"
           }
         ]
       },
@@ -914,7 +933,8 @@
         "package": "pytest-runner"
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "The versioned changelog announces deprecation in 5.2 and PyPI dates that release. Human review pending.",
+      "deadline": "2019-10-26"
     },
     {
       "id": "python.package.ipaddr.deprecated",
@@ -930,17 +950,18 @@
         {
           "title": "ipaddr supersession notice",
           "url": "https://pypi.org/project/ipaddr/",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://pypi.org/project/ipaddr/",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -996,7 +1017,12 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "The publisher’s own notice names the lifecycle status without an effective date. Human review pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/project/ipaddr/",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "python.package.django-celery.deprecated",
@@ -1545,19 +1571,19 @@
         {
           "title": "superlinked-server deprecation notice",
           "url": "https://pypi.org/project/superlinked-server/",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://pypi.org/project/superlinked-server/",
           "archivedAt": "2026-10-16"
         },
         {
           "title": "SIE SDK package metadata",
           "url": "https://pypi.org/project/sie-sdk/",
-          "accessedAt": "2026-11-28"
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -1610,7 +1636,12 @@
         "package": "superlinked-server"
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "The publisher’s own notice names the lifecycle status without an effective date. Human review pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/project/superlinked-server/",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "python.package.goobook.eol",
@@ -2172,17 +2203,18 @@
         {
           "title": "ghops deprecation notice",
           "url": "https://pypi.org/project/ghops/",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://pypi.org/project/ghops/",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -2232,7 +2264,12 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "The publisher’s own notice names the lifecycle status without an effective date. Human review pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/project/ghops/",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "python.package.mondobrain.eol",
@@ -2435,14 +2472,14 @@
         {
           "title": "BatchNotebook deprecation notice",
           "url": "https://pypi.org/project/BatchNotebook/",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://pypi.org/project/BatchNotebook/",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -2495,7 +2532,12 @@
         "package": "batchnotebook"
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "The publisher’s own notice names the lifecycle status without an effective date. Human review pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/project/BatchNotebook/",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "python.package.llama-index-experimental.eol",
@@ -2510,17 +2552,18 @@
         {
           "title": "llama-index-experimental lifecycle notice",
           "url": "https://pypi.org/project/llama-index-experimental/",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://pypi.org/project/llama-index-experimental/",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -2556,7 +2599,12 @@
         "package": "llama-index-experimental"
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "The publisher’s own notice names the lifecycle status without an effective date. Human review pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/project/llama-index-experimental/",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "python.package.superlinked.deprecated",
@@ -2583,19 +2631,19 @@
         {
           "title": "superlinked legacy framework notice",
           "url": "https://pypi.org/project/superlinked/",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://pypi.org/project/superlinked/",
           "archivedAt": "2026-10-16"
         },
         {
           "title": "SIE SDK package metadata",
           "url": "https://pypi.org/project/sie-sdk/",
-          "accessedAt": "2026-11-28"
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -2648,7 +2696,12 @@
         "package": "superlinked"
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "The publisher’s own notice names the lifecycle status without an effective date. Human review pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/project/superlinked/",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "python.package.cmip-ref.eol",
@@ -2664,17 +2717,18 @@
         {
           "title": "cmip_ref rename and maintenance notice",
           "url": "https://pypi.org/project/cmip-ref/",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://pypi.org/project/cmip-ref/",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -2724,7 +2778,12 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "The publisher’s own notice names the lifecycle status without an effective date. Human review pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/project/cmip-ref/",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "python.package.headroom-cli.eol",
@@ -2885,17 +2944,18 @@
         {
           "title": "aiohttp-valera-validator rename notice",
           "url": "https://pypi.org/project/aiohttp-valera-validator/",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://pypi.org/project/aiohttp-valera-validator/",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -2945,7 +3005,12 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "The publisher’s own notice names the lifecycle status without an effective date. Human review pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/project/aiohttp-valera-validator/",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "python.runtime.eol-3.10-and-older",
@@ -6873,12 +6938,12 @@
         {
           "title": "urllib3 v2 Migration Guide: Sunsetting urllib3 1.26.x",
           "url": "https://urllib3.readthedocs.io/en/stable/v2-migration-guide.html#sunsetting-urllib3-1-26-x",
-          "accessedAt": "2026-12-02"
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-02",
-        "reviewedAt": "2026-12-02",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "method": "manual",
         "checks": [
@@ -6894,10 +6959,18 @@
             "at": "2026-12-05",
             "tool": "review-trail@cee2d49"
           }
+        ],
+        "reviewers": [
+          "codex-agent"
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record, no second official document or sole-publisher note."
+      "confidenceNote": "The publisher’s own notice names the lifecycle status without an effective date. Human review pending.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://urllib3.readthedocs.io/en/stable/v2-migration-guide.html#sunsetting-urllib3-1-26-x",
+        "checkedAt": "2026-12-05"
+      }
     },
     {
       "id": "python.symbol.datetime.utcnow",
