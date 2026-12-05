@@ -179,7 +179,17 @@
     "terraform-1:terraform.cli.end-of-support-1.13": "1e5162cebb074557",
     "terraform-1:terraform.cli.end-of-support-1.14": "0e11267f9da2f2b1",
     "terraform-1:terraform.cli.end-of-support-1.15": "fa663605d805c7fc",
-    "rust-1:rust.toolchain.end-of-support-1.99-and-older": "d87f7d4f6bc7b751"
+    "rust-1:rust.toolchain.end-of-support-1.99-and-older": "d87f7d4f6bc7b751",
+    "ruby-1:ruby.runtime.eol-1.9.3": "4cb7f0a53444d3b6",
+    "ruby-1:ruby.runtime.eol-2.0.0": "373eaea45607b09f",
+    "ruby-1:ruby.runtime.eol-2.1": "7fdbf3321cd842a5",
+    "ruby-1:ruby.runtime.eol-2.2": "01f96d3330074559",
+    "ruby-1:ruby.runtime.eol-2.3": "6767780fb7fd1528",
+    "ruby-1:ruby.runtime.eol-2.4": "ac3f202e565bbfe2",
+    "ruby-1:ruby.runtime.eol-2.5": "3c294111d0887507",
+    "ruby-1:ruby.runtime.eol-2.6": "999dae647b304653",
+    "ruby-1:ruby.runtime.eol-3.0": "ca7fb7712ccd5f7c",
+    "ruby-1:ruby.runtime.eol-3.1": "ddbdabb9101d2868"
   },
   "reasons": {
     "database-1:database.postgresql.end-of-life-11": "The draft drops the reviewed endoflife.date source and lowers the replacement to PostgreSQL 15; the registry replacement (16 or later) is kept. Reviewed 2026-11-10.",
@@ -361,6 +371,16 @@
     "terraform-1:terraform.cli.end-of-support-1.13": "Existing 1.10 to 1.15 rules keep their reviewed sources and wording; the draft drops the endoflife.date source, moves severity to medium and bumps the replacement to 1.16. Reviewed 2026-11-10.",
     "terraform-1:terraform.cli.end-of-support-1.14": "Existing 1.10 to 1.15 rules keep their reviewed sources and wording; the draft drops the endoflife.date source, moves severity to medium and bumps the replacement to 1.16. Reviewed 2026-11-10.",
     "terraform-1:terraform.cli.end-of-support-1.15": "Existing 1.10 to 1.15 rules keep their reviewed sources and wording; the draft drops the endoflife.date source, moves severity to medium and bumps the replacement to 1.16. Reviewed 2026-11-10.",
-    "rust-1:rust.toolchain.end-of-support-1.99-and-older": "The registry covers Rust 1.99 separately and preserves the earlier support deadline for Rust 1.98 and older."
+    "rust-1:rust.toolchain.end-of-support-1.99-and-older": "The registry covers Rust 1.99 separately and preserves the earlier support deadline for Rust 1.98 and older.",
+    "ruby-1:ruby.runtime.eol-1.9.3": "The importer reads the release policy table. Keep the corroborating release announcement in the registry.",
+    "ruby-1:ruby.runtime.eol-2.0.0": "The importer reads the release policy table. Keep the corroborating release announcement in the registry.",
+    "ruby-1:ruby.runtime.eol-2.1": "The importer reads the release policy table. Keep the corroborating release announcement in the registry.",
+    "ruby-1:ruby.runtime.eol-2.2": "The importer reads the release policy table. Keep the corroborating release announcement in the registry.",
+    "ruby-1:ruby.runtime.eol-2.3": "The importer reads the release policy table. Keep the corroborating release announcement in the registry.",
+    "ruby-1:ruby.runtime.eol-2.4": "The importer reads the release policy table. Keep the corroborating release announcement in the registry.",
+    "ruby-1:ruby.runtime.eol-2.5": "The importer reads the release policy table. Keep the corroborating release announcement in the registry.",
+    "ruby-1:ruby.runtime.eol-2.6": "The importer reads the release policy table. Keep the corroborating release announcement in the registry.",
+    "ruby-1:ruby.runtime.eol-3.0": "The importer reads the release policy table. Keep the corroborating release announcement in the registry.",
+    "ruby-1:ruby.runtime.eol-3.1": "The importer reads the release policy table. Keep the corroborating release announcement in the registry."
   }
 }

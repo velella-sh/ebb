@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { createEbb } from "../../src/create.js";
-import { validateRegistryV2 } from "../../src/registry.js";
+import { REGISTRY_V2_SCHEMA_VERSION, validateRegistryV2 } from "../../src/registry.js";
 import { k8sHelmCoverage } from "../../tools/coverage/k8s-helm-removals.js";
 import {
   collectHelmEvidence,
@@ -133,10 +133,36 @@ test("offline coverage matches checked-in metrics and the importer rules can be 
   const data = [...gate.rules, ...helm.rules];
   const staged = k8sHelmCoverage(recordedGates, recordedCharts, data);
   assert.equal(staged.gates.releases["1.33"]?.covered, 16);
-  assert.equal(staged.helm.covered, 12);
+  assert.equal(staged.helm.covered, 13);
+  assert.equal(baseline.helm.observed, 82);
+  assert.equal(baseline.helm.chartWideDeprecated, 12);
   const client = createEbb({ ecosystems: [{ ecosystem: "kubernetes", rules: data }], asOf: "2026-12-05" });
   assert.equal(client.check("pkg:generic/kubernetes/feature-gate/APIListChunking", "1.33.0").status, "removed");
   assert.equal(client.check("pkg:generic/kubernetes/feature-gate/APIListChunking", "1.32.0").status, "ok");
   assert.equal(client.check("pkg:generic/helm-chart/grafana/loki-stack", "2.10.3").status, "deprecated");
   assert.equal(client.check("pkg:generic/helm-chart/grafana/k8s-monitoring", "4.6.2").status, "ok");
+});
+
+test("review samples retain verified archives and pending maintainer provenance", () => {
+  const gate = validateRegistryV2({
+    schemaVersion: REGISTRY_V2_SCHEMA_VERSION,
+    ecosystem: "kubernetes",
+    rules: json("importer-drafts/kubernetes-gates-review-sample.json").rules,
+  });
+  const helm = validateRegistryV2({
+    schemaVersion: REGISTRY_V2_SCHEMA_VERSION,
+    ecosystem: "kubernetes",
+    rules: json("importer-drafts/helm-deprecated-review-sample.json").rules,
+  });
+  assert.equal(gate.rules.length, 2);
+  assert.equal(helm.rules.length, 3);
+  assert.ok(
+    [...gate.rules, ...helm.rules].every(
+      ({ sources, provenance }) =>
+        provenance.reviewer === "pending-review" &&
+        sources.every(({ archiveUrl, archivedAt }) => archiveUrl && archivedAt),
+    ),
+  );
+  assert.equal(helm.rules.find(({ id }) => id.includes(".k8s-monitoring."))?.vers, "vers:semver/1.6.54|2.0.46");
+  assert.ok(helm.rules.every(({ noDeadline }) => noDeadline?.reason === "vendor-gives-no-date"));
 });

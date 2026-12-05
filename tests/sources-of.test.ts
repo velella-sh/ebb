@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { asOf, sourcesOf, type SourceEntry } from "../src/index.js";
+import { asOf, rulesFor, sourcesOf, type SourceEntry } from "../src/index.js";
+import { versContains } from "../src/vers/index.js";
 import { EbbError } from "../src/errors.js";
 import { runCli } from "../src/cli.js";
 import type { RegistryV2Rule } from "../src/registry.js";
@@ -24,6 +25,44 @@ describe("sourcesOf", () => {
     assert.ok(firstSource.url.startsWith("https://"));
     assert.ok(firstSource.health === "ok" || firstSource.health === "unrecorded");
     assert.equal(firstSource.status, firstSource.health);
+  });
+
+  it("shows a verified second document and a reason for a sole-publisher schedule", () => {
+    const corroborated = sourcesOf("nodejs.runtime.eol-24");
+    assert.ok(corroborated.sources.some(({ url }) => url.endsWith("/schedule.json")));
+    assert.ok(
+      corroborated.sources.some(
+        ({ url, archiveUrl }) =>
+          url === "https://nodejs.org/en/blog/release/v24.11.0" &&
+          archiveUrl?.includes("19b8d5fd0e565740846e906f3eb5fd75ed421ecd"),
+      ),
+    );
+    assert.equal(corroborated.singleSource, undefined);
+    const sole = sourcesOf("nodejs.runtime.eol-23");
+    assert.equal(sole.singleSource?.reason, "sole-publisher");
+    assert.match(sole.singleSource?.note ?? "", /Node\.js 23 end day/);
+  });
+
+  it("shows pinned CPython removal evidence at the documented version boundary", () => {
+    const rules = rulesFor("pkg:generic/python", { event: "removed" });
+    for (const [symbol, before, after] of [
+      ["imp.find-module", "3.11.9", "3.12.0"],
+      ["locale.format", "3.11.9", "3.12.0"],
+      ["sqlite3.enable-shared-cache", "3.11.9", "3.12.0"],
+      ["locale.resetlocale", "3.12.9", "3.13.0"],
+    ] as const) {
+      const id = `python.symbol.${symbol}`;
+      const rule = rules.find(({ id: candidate }) => candidate === id);
+      assert.ok(rule, id);
+      assert.equal(versContains(rule.vers, before), false);
+      assert.equal(versContains(rule.vers, after), true);
+      const data = sourcesOf(id);
+      assert.equal(data.sources.length, 2);
+      assert.match(
+        data.sources[1]?.archiveUrl ?? "",
+        /raw[.]githubusercontent[.]com\/python\/cpython\/[a-f0-9]{40}\/Misc\/NEWS[.]d/,
+      );
+    }
   });
 
   it("handles rules with many sources (e.g. Next.js 12 with 5 sources)", () => {

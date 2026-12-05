@@ -5,6 +5,7 @@ import { createEbb } from "../../src/create.js";
 import { REGISTRY_V2_SCHEMA_VERSION, validateRegistryV2 } from "../../src/registry.js";
 import { versContains } from "../../src/vers.js";
 import { containerTagsCoverage } from "../../tools/coverage/container-tags.js";
+import { historicalTagEvidence, readContainerTagHistory } from "../../tools/importers/container-tag-history.js";
 import {
   draftEndedImageLines,
   endedImageLines,
@@ -129,7 +130,11 @@ test("committed coverage matches the current pin and makes no historical tag cla
   assert.equal(report.withRules, 19);
   assert.equal(report.endedLinesWithDeclaredTags, 0);
   assert.deepEqual(report.endedLinesMissingRules, []);
-  assert.equal(await readFile("metrics/coverage/container-tags.json", "utf8"), `${JSON.stringify(report, null, 2)}\n`);
+  const history = historicalTagEvidence(await readContainerTagHistory(), inputs.mappings, inputs.rules);
+  assert.equal(
+    await readFile("metrics/coverage/container-tags.json", "utf8"),
+    `${JSON.stringify({ ...report, historicalTagLines: history.observations }, null, 2)}\n`,
+  );
   assert.throws(
     () =>
       containerTagsCoverage(
@@ -140,4 +145,65 @@ test("committed coverage matches the current pin and makes no historical tag cla
       ),
     /snapshot/,
   );
+});
+
+test("historical review drafts preserve archived line-scoped aliases and record the Go conflict", async () => {
+  const selected = await readContainerTagHistory();
+  const evidence = historicalTagEvidence(selected, inputs.mappings, inputs.rules);
+  const output = await runImporter(
+    {
+      id: "container-tags",
+      ecosystem: "container",
+      description: "Replay historical review evidence",
+      sources: [],
+      async import() {
+        return evidence.drafts;
+      },
+    },
+    {
+      now: new Date("2026-12-05T12:00:00Z"),
+      async fetchText() {
+        throw new Error("offline fixture");
+      },
+    },
+  );
+  assert.equal(await readFile("importer-drafts/container-tags.json", "utf8"), `${JSON.stringify(output, null, 2)}\n`);
+  assert.equal(evidence.observations.length, 6);
+  assert.equal(output.rules.length, 5);
+  assert.match(output.notes.join("\n"), /golang:1.21: existing container.golang.*disagrees/);
+
+  const registry = validateRegistryV2({
+    schemaVersion: REGISTRY_V2_SCHEMA_VERSION,
+    ecosystem: "container",
+    rules: output.rules,
+  });
+  const reader = createEbb({ ecosystems: [registry] });
+  for (const [image, tag, variant, deadline] of [
+    ["php", "7.4", "7.4-apache", "2022-11-28"],
+    ["php", "8.0.30", "8.0.30-apache", "2023-11-26"],
+    ["php", "8.1", "8.1-apache", "2025-12-31"],
+    ["tomcat", "8.5", "8.5-jdk17-temurin-jammy", "2024-03-31"],
+    ["tomcat", "10.0.27", "10.0.27-jdk17-temurin-jammy", "2022-10-31"],
+  ] as const) {
+    const purl = `pkg:docker/library/${image}`;
+    const rule = reader.rulesFor(purl).find(({ vers }) => versContains(vers, tag));
+    assert.equal(rule?.deadline, deadline);
+    assert.equal(rule?.provenance.reviewer, "pending-review");
+    assert.equal(rule?.confidence, "likely");
+    assert.match(rule?.sources[0]?.archiveUrl ?? "", /^https:\/\/web\.archive\.org/);
+    assert.match(rule?.sources[1]?.archiveUrl ?? "", /^https:\/\/raw\.githubusercontent\.com/);
+    assert.equal(reader.check(purl, variant).status, "end-of-life");
+    assert.throws(() => reader.check(purl, "latest"), /Invalid semver/);
+    assert.equal(reader.check(purl, "8").status, "ok");
+  }
+  for (const [image, tag] of [
+    ["php", "8-apache"],
+    ["php", "8.0-apache"],
+    ["tomcat", "10-jdk17"],
+    ["tomcat", "10.0-jdk17"],
+  ]) {
+    assert.equal(reader.check(`pkg:docker/library/${image}`, tag).status, "ok");
+  }
+  selected[0]!.snapshot.files[0]!.tags.push({ tag: "7", version: "7.4.33" });
+  assert.throws(() => historicalTagEvidence(selected, inputs.mappings, inputs.rules), /Invalid historical/);
 });

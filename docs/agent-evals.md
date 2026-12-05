@@ -89,3 +89,20 @@ To re-run the benchmark locally:
 :::terminal
 $ npm run eval\:agents
 :::
+
+### Recording the MCP tool benchmark
+
+Select the `mcp-tools` suite in the manual workflow on the default branch. The
+workflow requires the owner opt-in, exact CLI and model versions, both provider
+credentials in the `mcp-agent-evals` environment, and approval for 300 task
+attempts. It runs 50 prompts three times per agent and stores the sanitized MCP
+calls with each task score. The artifact includes observed token counts.
+
+Review the candidate results before replacing the tracked `results.json`.
+Once the tuning and held-out comparisons are recorded, regenerate the website
+table, report and SVG with `node dist/evals/agents/report.js --mcp-scorecard`.
+Run `EBB_TEST_MCP_SCORECARD_PUBLIC=1 node --test dist/tests/mcp/scorecard-public.test.js`
+from the deployed revision to compare the live page and card with its results.
+
+The tool benchmark remains manual until both providers can enforce the owner's
+total token cap across the calls made inside each CLI session.

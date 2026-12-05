@@ -40,3 +40,7 @@ For npm, the published package metadata must identify the GitHub repository and 
 ## Reviewed projects
 
 The directory shows reviewed entries from the source revision of the signed data release used to build this site. Each row links to the exact declaration commit and the project's badge.
+
+## Maintainer candidate review
+
+The [candidate inventory](https://github.com/velella-sh/ebb/blob/main/tools/declared/candidates.json) records where projects publish their lifecycle policies. A policy alone does not establish a declaration. Record actual outreach in the [request ledger](https://github.com/velella-sh/ebb/blob/main/metrics/declare-outreach.json) with the project repository, request URL, date and state. The weekly tracker reads the recorded requests. A merged upstream pull request triggers an Ebb review before a maintainer adds the project and its repository ID to the crawler.

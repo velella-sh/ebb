@@ -67,7 +67,7 @@ The previous reader could derive `confirmed` from an official-source URL and a r
 | infrastructure | 0 / 0 | 22 / 22 | 0 / 0 | 0 |
 | java | 27 / 0 | 3 / 30 | 0 / 0 | 0 |
 | kubernetes | 72 / 0 | 8 / 80 | 0 / 0 | 0 |
-| nodejs | 79 / 0 | 4 / 83 | 0 / 0 | 0 |
+| nodejs | 79 / 4 | 4 / 79 | 0 / 0 | 0 |
 | npm | 22 / 0 | 68 / 90 | 0 / 0 | 0 |
 | osv | 0 / 0 | 2 / 2 | 0 / 0 | 0 |
 | php | 25 / 0 | 0 / 25 | 0 / 0 | 0 |
@@ -79,5 +79,5 @@ The previous reader could derive `confirmed` from an official-source URL and a r
 | shell | 5 / 0 | 2 / 7 | 0 / 0 | 0 |
 | swift | 3 / 0 | 0 / 3 | 0 / 0 | 0 |
 | terraform | 23 / 0 | 10 / 33 | 0 / 0 | 0 |
-| **Total** | 726 / 1 | 190 / 915 | 6 / 6 | 0 |
+| **Total** | 726 / 5 | 190 / 911 | 6 / 6 | 0 |
 <!-- ebb-confidence-counts:end -->

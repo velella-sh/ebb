@@ -75,25 +75,25 @@ A rule in Ebb is not a subjective opinion or community guess. Every rule require
 - **Validation**: Enforced on every pull request by `npm run lint:rules` via [`tools/changed-rules.ts`](https://github.com/velella-sh/ebb/blob/main/tools/changed-rules.ts).
 - **Automated test**: Tested in [`tests/registry.test.ts`](https://github.com/velella-sh/ebb/blob/main/tests/registry.test.ts).
 
-#### Independent evidence baseline
+#### Independent evidence coverage
 
 The snapshot as of 2026-12-05 contained 922 rules. Of those, 432 had one entry in their source array. Excluding aggregator citations raises that to 436. Removing duplicates that differ only by URL parameters, fragment or a trailing slash raises it to 437. Counting shared npm metadata, PyPI project status and GitHub raw and rendered views only once raises it to 500. Excluding generic documentation about registry flags brings it to 516.
 
 Two documents can come from the same official publisher. The second document must state the claim itself. A mirrored page, a link to the original statement, or a guide that only explains how to read a registry flag adds no independent evidence.
 
 <!-- source-independence: start -->
-| Coverage | Baseline (2026-12-05) |
-| --- | ---: |
-| Rules | 922 |
-| One independent source | 516 |
-| Two or more independent sources | 406 |
-| No independent source | 0 |
-| Cite an aggregator | 31 |
-| Sole publisher recorded | 0 |
-| Second source unavailable | 0 |
+| Coverage | Baseline (2026-12-05) | After (2026-12-05) |
+| --- | ---: | ---: |
+| Rules | 922 | 922 |
+| One independent source | 516 | 369 |
+| Two or more independent sources | 406 | 553 |
+| No independent source | 0 | 0 |
+| Cite an aggregator | 31 | 31 |
+| Sole publisher recorded | 0 | 5 |
+| Second source unavailable | 0 | 5 |
 <!-- source-independence: end -->
 
-The [machine-readable baseline](https://github.com/velella-sh/ebb/blob/main/metrics/sources/baseline-2026-12.json) includes a breakdown per registry.
+The machine-readable reports give a per-registry breakdown for the [baseline](https://github.com/velella-sh/ebb/blob/main/metrics/sources/baseline-2026-12.json) and the [0.2.2 candidate](https://github.com/velella-sh/ebb/blob/main/metrics/sources/after-0.2.2.json).
 
 ### 2. Every Rule Has a Named Reviewer
 

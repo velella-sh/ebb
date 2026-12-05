@@ -1,0 +1,34 @@
+[
+  {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "cutoff": "2025-08-31",
+    "cutoffSource": "https://developers.openai.com/api/docs/models/gpt-5.4-mini",
+    "inputUsdPerMillion": 0.75,
+    "outputUsdPerMillion": 4.5
+  },
+  {
+    "provider": "openai",
+    "model": "gpt-5.5-2026-04-23",
+    "cutoff": "2025-12-01",
+    "cutoffSource": "https://developers.openai.com/api/docs/models/gpt-5.5",
+    "inputUsdPerMillion": 5,
+    "outputUsdPerMillion": 30
+  },
+  {
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "cutoff": "2025-02",
+    "cutoffSource": "https://platform.claude.com/docs/en/models/haiku-4-5/overview",
+    "inputUsdPerMillion": 1,
+    "outputUsdPerMillion": 5
+  },
+  {
+    "provider": "anthropic",
+    "model": "claude-sonnet-4-6",
+    "cutoff": "2025-08",
+    "cutoffSource": "https://platform.claude.com/docs/en/models/sonnet-4-6/overview",
+    "inputUsdPerMillion": 3,
+    "outputUsdPerMillion": 15
+  }
+]

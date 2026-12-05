@@ -18,6 +18,8 @@ test("records an archived flag, a sole owner-approved successor, and omission of
   assert.ok(rules.every((rule) => rule.event === "end-of-life" && rule.deadline === undefined));
   assert.ok(rules.every((rule) => rule.provenance.reviewer === PENDING_REVIEWER));
   assert.equal(rules[0]?.replacements, undefined);
+  assert.equal(rules[0]?.noDeadline?.source, "https://api.github.com/repos/actions-rs/toolchain");
+  assert.ok(rules[0]?.confidenceNote);
   assert.equal(rules[0]?.sources[1]?.url, "https://api.github.com/repos/actions-rs/toolchain");
   assert.equal(rules[1]?.replacements?.[0]?.purl, "pkg:github/softprops/action-gh-release");
   assert.equal(rules[1]?.replacements?.[0]?.kind, "successor");

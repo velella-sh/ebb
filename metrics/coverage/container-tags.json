@@ -67,5 +67,73 @@
       "image": "tomcat",
       "reason": "Apache records exact end dates for old branches. Current Docker library metadata has no 8.5 tags."
     }
+  ],
+  "historicalTagLines": [
+    {
+      "image": "php",
+      "line": "7.4",
+      "commit": "bbe1bb203650f5386cdeb78c0adbf403e1b90a15",
+      "declaredTags": 54,
+      "event": "end-of-life",
+      "deadline": "2022-11-28",
+      "draft": "container.php.tags-7.4",
+      "notes": []
+    },
+    {
+      "image": "php",
+      "line": "8.0",
+      "commit": "fcd3fe4e6fb7448031c2de6582d5966a1003b54e",
+      "declaredTags": 46,
+      "event": "end-of-life",
+      "deadline": "2023-11-26",
+      "draft": "container.php.tags-8.0",
+      "notes": [
+        "php:8.0: 23 tag spellings compare equal to a major-only alias and await exact tag matching."
+      ]
+    },
+    {
+      "image": "php",
+      "line": "8.1",
+      "commit": "f9e6cd79fab8a5c8902dd675b80968c711138f77",
+      "declaredTags": 54,
+      "event": "end-of-life",
+      "deadline": "2025-12-31",
+      "draft": "container.php.tags-8.1",
+      "notes": []
+    },
+    {
+      "image": "tomcat",
+      "line": "8.5",
+      "commit": "538db143c18ccf293eeb7186eedd0a090b76ad94",
+      "declaredTags": 78,
+      "event": "end-of-life",
+      "deadline": "2024-03-31",
+      "draft": "container.tomcat.tags-8.5",
+      "notes": []
+    },
+    {
+      "image": "tomcat",
+      "line": "10.0",
+      "commit": "788b05e25a7cc6e592ccf4307507c50846e967d1",
+      "declaredTags": 62,
+      "event": "end-of-life",
+      "deadline": "2022-10-31",
+      "draft": "container.tomcat.tags-10.0",
+      "notes": [
+        "tomcat:10.0: 31 tag spellings compare equal to a major-only alias and await exact tag matching."
+      ]
+    },
+    {
+      "image": "golang",
+      "line": "1.21",
+      "commit": "7002e0d6e2918e0cdcda6a718ff69a5471619db7",
+      "declaredTags": 24,
+      "event": "end-of-support",
+      "deadline": "2024-08-13",
+      "draft": null,
+      "notes": [
+        "golang:1.21: existing container.golang.eol-1.25-and-older disagrees with go.runtime.end-of-support-1.21 (end-of-support, 2024-08-13); keep the reviewed rules."
+      ]
+    }
   ]
 }

@@ -4,7 +4,7 @@ import { resolve } from "node:path";
 import { test } from "node:test";
 
 import type { RegistryV2 } from "../../src/registry.js";
-import { diffDrafts } from "../../tools/importers/diff.js";
+import { diffDrafts, loadAcknowledged } from "../../tools/importers/diff.js";
 import { RUBY_BRANCHES_URL, rubyMaintenanceImporter } from "../../tools/importers/ruby-1.js";
 import { execute, runImporter } from "../../tools/importers/run.js";
 import { withoutAccessDates } from "./evidence.js";
@@ -80,15 +80,16 @@ test("drafts one end-of-life rule per eol release line from the recording", asyn
   ]);
 });
 
-test("recorded drafts match the reviewed registry", async () => {
+test("recorded drafts preserve the corroborating Ruby release announcements", async () => {
   const registry = JSON.parse(await readFile(resolve("registry/ruby.json"), "utf8")) as RegistryV2;
   const drafts = await execute(rubyMaintenanceImporter, { replay: recording, now: "2026-10-18" });
-  const diff = diffDrafts(drafts, registry);
+  const diff = diffDrafts(drafts, registry, await loadAcknowledged());
   assert.deepEqual(diff.added, []);
   assert.deepEqual(diff.changed, []);
   assert.deepEqual(diff.removed, []);
   assert.deepEqual(diff.duplicates, []);
-  assert.deepEqual(diff.unchanged, [
+  assert.deepEqual(diff.unchanged, ["ruby.runtime.eol-2.7", "ruby.runtime.eol-3.2"]);
+  assert.deepEqual(diff.acknowledged, [
     "ruby.runtime.eol-1.9.3",
     "ruby.runtime.eol-2.0.0",
     "ruby.runtime.eol-2.1",
@@ -97,10 +98,8 @@ test("recorded drafts match the reviewed registry", async () => {
     "ruby.runtime.eol-2.4",
     "ruby.runtime.eol-2.5",
     "ruby.runtime.eol-2.6",
-    "ruby.runtime.eol-2.7",
     "ruby.runtime.eol-3.0",
     "ruby.runtime.eol-3.1",
-    "ruby.runtime.eol-3.2",
   ]);
 });
 
