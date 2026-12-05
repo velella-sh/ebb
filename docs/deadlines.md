@@ -5,7 +5,7 @@ layout: doc
 permalink: /deadline-coverage/
 ---
 
-As of 2026-12-05, the audited registry baseline contained 922 rules. The audit classifies each rule once.
+The December 5, 2026 registry baseline contains 922 rules. The audit classifies each rule once.
 
 | Deadline evidence | Baseline | After source review |
 | --- | ---: | ---: |
