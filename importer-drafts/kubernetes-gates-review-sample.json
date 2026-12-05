@@ -1,0 +1,102 @@
+{
+  "importer": "kubernetes-gates",
+  "ecosystem": "kubernetes",
+  "observedAt": "2026-12-05",
+  "rules": [
+    {
+      "id": "kubernetes.feature-gate.apilistchunking.removed",
+      "ecosystem": "kubernetes",
+      "purl": "pkg:generic/kubernetes/feature-gate/APIListChunking",
+      "vers": "vers:semver/>=1.33.0",
+      "event": "removed",
+      "title": "APIListChunking feature gate was removed",
+      "summary": "Kubernetes 1.33 no longer recognizes the APIListChunking feature gate. Passing it to a component's feature-gates option fails startup. The graduated feature is always enabled.",
+      "severity": "high",
+      "deadline": "2025-04-23",
+      "sources": [
+        {
+          "title": "Removed Kubernetes feature gates",
+          "url": "https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates-removed/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261023091207id_/https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates-removed/",
+          "archivedAt": "2026-10-23"
+        },
+        {
+          "title": "APIListChunking pinned website front matter",
+          "url": "https://github.com/kubernetes/website/blob/b31b96ff7baaf847b827e27b617647d30478bcec/content/en/docs/reference/command-line-tools-reference/feature-gates/APIListChunking.md",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/kubernetes/website/b31b96ff7baaf847b827e27b617647d30478bcec/content/en/docs/reference/command-line-tools-reference/feature-gates/APIListChunking.md",
+          "archivedAt": "2026-12-04"
+        },
+        {
+          "title": "Kubernetes 1.33 release announcement",
+          "url": "https://kubernetes.io/blog/2025/04/23/kubernetes-v1-33-release/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261120120035id_/https://kubernetes.io/blog/2025/04/23/kubernetes-v1-33-release/",
+          "archivedAt": "2026-11-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "upstream",
+        "importer": "kubernetes-gates"
+      },
+      "confidence": "likely",
+      "confidenceNote": "Pinned Kubernetes front matter and release announcement establish the boundary. The draft awaits maintainer and archive review."
+    },
+    {
+      "id": "kubernetes.feature-gate.cpumanager.removed",
+      "ecosystem": "kubernetes",
+      "purl": "pkg:generic/kubernetes/feature-gate/CPUManager",
+      "vers": "vers:semver/>=1.33.0",
+      "event": "removed",
+      "title": "CPUManager feature gate was removed",
+      "summary": "Kubernetes 1.33 no longer recognizes the CPUManager feature gate. Passing it to a component's feature-gates option fails startup. The graduated feature is always enabled.",
+      "severity": "high",
+      "deadline": "2025-04-23",
+      "sources": [
+        {
+          "title": "Removed Kubernetes feature gates",
+          "url": "https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates-removed/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261023091207id_/https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates-removed/",
+          "archivedAt": "2026-10-23"
+        },
+        {
+          "title": "CPUManager pinned website front matter",
+          "url": "https://github.com/kubernetes/website/blob/b31b96ff7baaf847b827e27b617647d30478bcec/content/en/docs/reference/command-line-tools-reference/feature-gates/CPUManager.md",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/kubernetes/website/b31b96ff7baaf847b827e27b617647d30478bcec/content/en/docs/reference/command-line-tools-reference/feature-gates/CPUManager.md",
+          "archivedAt": "2026-12-04"
+        },
+        {
+          "title": "Kubernetes 1.33 release announcement",
+          "url": "https://kubernetes.io/blog/2025/04/23/kubernetes-v1-33-release/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261120120035id_/https://kubernetes.io/blog/2025/04/23/kubernetes-v1-33-release/",
+          "archivedAt": "2026-11-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "upstream",
+        "importer": "kubernetes-gates"
+      },
+      "confidence": "likely",
+      "confidenceNote": "Pinned Kubernetes front matter and release announcement establish the boundary. The draft awaits maintainer and archive review."
+    }
+  ],
+  "notes": [
+    "Pinned Kubernetes website front matter and release announcement were replayed. Maintainer review remains pending."
+  ]
+}

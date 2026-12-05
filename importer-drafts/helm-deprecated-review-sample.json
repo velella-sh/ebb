@@ -1,0 +1,162 @@
+{
+  "importer": "helm-deprecated",
+  "ecosystem": "kubernetes",
+  "observedAt": "2026-12-05",
+  "rules": [
+    {
+      "id": "kubernetes.helm-chart.grafana.k8s-monitoring.deprecated",
+      "ecosystem": "kubernetes",
+      "purl": "pkg:generic/helm-chart/grafana/k8s-monitoring",
+      "vers": "vers:semver/1.6.54|2.0.46",
+      "event": "deprecated",
+      "title": "grafana/k8s-monitoring Helm chart has deprecated versions",
+      "summary": "The publisher marks the listed older chart versions deprecated.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "grafana Helm chart index",
+          "url": "https://grafana.github.io/helm-charts/index.yaml",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261017164434id_/https://grafana.github.io/helm-charts/index.yaml",
+          "archivedAt": "2026-10-17"
+        },
+        {
+          "title": "grafana/k8s-monitoring on Artifact Hub",
+          "url": "https://artifacthub.io/packages/helm/grafana/k8s-monitoring",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260226064752id_/https://artifacthub.io/packages/helm/grafana/k8s-monitoring",
+          "archivedAt": "2026-02-26"
+        },
+        {
+          "title": "Grafana publisher index at the verified commit",
+          "url": "https://raw.githubusercontent.com/grafana/helm-charts/59e0351fe36dd7078655f8469ef40cb9dd4f35f2/index.yaml",
+          "archiveUrl": "https://raw.githubusercontent.com/grafana/helm-charts/59e0351fe36dd7078655f8469ef40cb9dd4f35f2/index.yaml",
+          "archivedAt": "2026-12-03",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "upstream",
+        "importer": "helm-deprecated"
+      },
+      "confidence": "likely",
+      "confidenceNote": "The publisher index records the affected chart versions. The draft awaits maintainer and archive review.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://grafana.github.io/helm-charts/index.yaml",
+        "checkedAt": "2026-12-05"
+      }
+    },
+    {
+      "id": "kubernetes.helm-chart.grafana.loki-stack.deprecated",
+      "ecosystem": "kubernetes",
+      "purl": "pkg:generic/helm-chart/grafana/loki-stack",
+      "vers": "vers:semver/*",
+      "event": "deprecated",
+      "title": "grafana/loki-stack Helm chart is deprecated",
+      "summary": "The publisher marks the newest chart version (2.10.3) deprecated.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "grafana Helm chart index",
+          "url": "https://grafana.github.io/helm-charts/index.yaml",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261017164434id_/https://grafana.github.io/helm-charts/index.yaml",
+          "archivedAt": "2026-10-17"
+        },
+        {
+          "title": "grafana/loki-stack on Artifact Hub",
+          "url": "https://artifacthub.io/packages/helm/grafana/loki-stack",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261105061227id_/https://artifacthub.io/packages/helm/grafana/loki-stack",
+          "archivedAt": "2026-11-05"
+        },
+        {
+          "title": "Grafana publisher index at the verified commit",
+          "url": "https://raw.githubusercontent.com/grafana/helm-charts/59e0351fe36dd7078655f8469ef40cb9dd4f35f2/index.yaml",
+          "archiveUrl": "https://raw.githubusercontent.com/grafana/helm-charts/59e0351fe36dd7078655f8469ef40cb9dd4f35f2/index.yaml",
+          "archivedAt": "2026-12-03",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "upstream",
+        "importer": "helm-deprecated"
+      },
+      "confidence": "likely",
+      "confidenceNote": "The publisher index records the affected chart versions. The draft awaits maintainer and archive review.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://grafana.github.io/helm-charts/index.yaml",
+        "checkedAt": "2026-12-05"
+      }
+    },
+    {
+      "id": "kubernetes.helm-chart.grafana.promtail.deprecated",
+      "ecosystem": "kubernetes",
+      "purl": "pkg:generic/helm-chart/grafana/promtail",
+      "vers": "vers:semver/*",
+      "event": "deprecated",
+      "title": "grafana/promtail Helm chart is deprecated",
+      "summary": "The publisher marks the newest chart version (6.17.1) deprecated.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "grafana Helm chart index",
+          "url": "https://grafana.github.io/helm-charts/index.yaml",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261017164434id_/https://grafana.github.io/helm-charts/index.yaml",
+          "archivedAt": "2026-10-17"
+        },
+        {
+          "title": "grafana/promtail on Artifact Hub",
+          "url": "https://artifacthub.io/packages/helm/grafana/promtail",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260617223852id_/https://artifacthub.io/packages/helm/grafana/promtail",
+          "archivedAt": "2026-06-17"
+        },
+        {
+          "title": "Grafana publisher index at the verified commit",
+          "url": "https://raw.githubusercontent.com/grafana/helm-charts/59e0351fe36dd7078655f8469ef40cb9dd4f35f2/index.yaml",
+          "archiveUrl": "https://raw.githubusercontent.com/grafana/helm-charts/59e0351fe36dd7078655f8469ef40cb9dd4f35f2/index.yaml",
+          "archivedAt": "2026-12-03",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "upstream",
+        "importer": "helm-deprecated"
+      },
+      "confidence": "likely",
+      "confidenceNote": "The publisher index records the affected chart versions. The draft awaits maintainer and archive review.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://grafana.github.io/helm-charts/index.yaml",
+        "checkedAt": "2026-12-05"
+      }
+    }
+  ],
+  "notes": [
+    "The pinned Grafana index and exact live bytes have the same digest. The historical publisher replay contains the same flag scopes.",
+    "Artifact Hub captures document package identities. The publisher index is the evidence for deprecation and the exact older-only versions.",
+    "Maintainer review remains pending."
+  ]
+}

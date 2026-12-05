@@ -266,6 +266,12 @@ export const containerOfficialImagesImporter: Importer = {
         severity: "high",
         replacement: "A python image on a supported release line",
         deadline: pythonEnd,
+        "x-release-line-deadlines": Object.fromEntries(
+          endedPython.flatMap(({ name, entry }) => {
+            const end = entry?.end_of_life;
+            return isIsoDate(end) && end <= today ? [[name, end]] : [];
+          }),
+        ),
         sources: PYTHON_SOURCES,
         migration: {
           constraints: [

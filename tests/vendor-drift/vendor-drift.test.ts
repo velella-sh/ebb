@@ -4,7 +4,7 @@ import { test } from "node:test";
 import type { RegistryV2Rule } from "../../src/registry.js";
 import { checkSources, failingCategories, loadRegistries, updatedLock } from "../../tools/check-sources.js";
 import type { SourceObservation } from "../../tools/check-sources.js";
-import { evidenceDates } from "../../tools/source-date.js";
+import { containsDate, evidenceDates } from "../../tools/source-date.js";
 import { compare } from "../../tools/vendor-drift/compare.js";
 import { contentFingerprint } from "../../tools/vendor-drift/content.js";
 import { extract } from "../../tools/vendor-drift/extract.js";
@@ -111,9 +111,11 @@ test("each recorded official source produces one date per configured locator lin
 });
 
 test("common vendor date spellings retain precision and reject impossible dates", () => {
+  assert.ok(containsDate("Ends Sept 07, 2026", "2026-09-07"));
   for (const [text, expected] of [
     ["April 30th, 2026", "2026-04-30"],
     ["Apr. 30, 2026", "2026-04-30"],
+    ["Sept 07, 2026", "2026-09-07"],
     ["30th April, 2026", "2026-04-30"],
     ["30-Apr-2026", "2026-04-30"],
     ["30/4/2026", "2026-04-30"],

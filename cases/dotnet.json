@@ -158,6 +158,61 @@
       "version": "9.0.0",
       "rules": ["dotnet.api.binaryformatter.removed"],
       "scope": "source"
+    },
+    {
+      "purl": "pkg:nuget/Microsoft.Azure.ServiceBus",
+      "version": "5.2.0",
+      "rules": ["dotnet.package.microsoft-azure-servicebus.deprecated"]
+    },
+    {
+      "purl": "pkg:nuget/Azure.Messaging.ServiceBus",
+      "version": "7.20.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:nuget/WindowsAzure.Storage",
+      "version": "9.3.3",
+      "rules": ["dotnet.package.windowsazure-storage.deprecated"]
+    },
+    {
+      "purl": "pkg:nuget/Azure.Storage.Blobs",
+      "version": "12.30.2",
+      "rules": []
+    },
+    {
+      "purl": "pkg:nuget/Azure.Storage.Queues",
+      "version": "12.28.2",
+      "rules": []
+    },
+    {
+      "purl": "pkg:nuget/Azure.Storage.Files.Shares",
+      "version": "12.28.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:nuget/Azure.Data.Tables",
+      "version": "12.13.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:nuget/Azure.Storage.Common",
+      "version": "12.29.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:nuget/Microsoft.Azure.DocumentDB",
+      "version": "2.22.0",
+      "rules": ["dotnet.package.microsoft-azure-documentdb.deprecated"]
+    },
+    {
+      "purl": "pkg:nuget/Microsoft.Azure.Cosmos",
+      "version": "3.64.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:nuget/Microsoft.Azure.Storage.Blob",
+      "version": "11.2.3",
+      "rules": ["dotnet.package.microsoft-azure-storage-blob.deprecated"]
     }
   ]
 }

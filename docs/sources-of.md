@@ -69,6 +69,7 @@ export interface SourcesOfResult {
   readonly reviewedAt: string;
   readonly observedAt: string;
   readonly sources: readonly SourceEntry[];
+  readonly singleSource?: Readonly<NonNullable<RegistryV2Rule["singleSource"]>> | undefined;
   readonly deadline?: string | undefined;
   readonly reviewDue?: string | undefined;
   readonly checks?: Readonly<NonNullable<Provenance["checks"]>> | undefined;
@@ -79,6 +80,7 @@ export interface SourcesOfResult {
 `reviewDue` adds the registry's review window to the rule's last review day.
 When the rule records a check trail, `checks` returns the check name, result,
 UTC day and versioned tool. The CLI and the `sources_of` MCP tool expose the same fields.
+When a rule relies on one independent source and records why, `singleSource` includes the reason code and note.
 
 Each source in `sources` contains:
 

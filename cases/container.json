@@ -32,6 +32,11 @@
     },
     {
       "purl": "pkg:generic/debian",
+      "version": "13.8",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/debian",
       "version": "10.0.0",
       "rules": ["container.host-debian.eol-11-and-older", "container.host-debian.extended-support-10"]
     },
@@ -142,6 +147,16 @@
     },
     {
       "purl": "pkg:docker/library/python",
+      "version": "3.9.9",
+      "rules": ["container.python.eol-3.10-and-older"]
+    },
+    {
+      "purl": "pkg:docker/library/python",
+      "version": "3.12.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:docker/library/python",
       "version": "3.11.0",
       "rules": ["container.python.eol-3.11-and-older"]
     },
@@ -222,7 +237,17 @@
     },
     {
       "purl": "pkg:docker/library/debian",
+      "version": "12.15",
+      "rules": ["container.debian.eol-12"]
+    },
+    {
+      "purl": "pkg:docker/library/debian",
       "version": "13.0.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:docker/library/debian",
+      "version": "13.8",
       "rules": []
     },
     {
@@ -262,12 +287,27 @@
     },
     {
       "purl": "pkg:docker/library/zookeeper",
+      "version": "3.6.1",
+      "rules": ["container.zookeeper.eol-3.7-and-older"]
+    },
+    {
+      "purl": "pkg:docker/library/zookeeper",
+      "version": "3.9.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:docker/library/zookeeper",
       "version": "3.8.0",
       "rules": []
     },
     {
       "purl": "pkg:docker/library/drupal",
       "version": "1.0.0",
+      "rules": ["container.drupal.eol-10.5-and-older"]
+    },
+    {
+      "purl": "pkg:docker/library/drupal",
+      "version": "9.5.0",
       "rules": ["container.drupal.eol-10.5-and-older"]
     },
     {
@@ -279,6 +319,16 @@
       "purl": "pkg:docker/library/traefik",
       "version": "1.0.0",
       "rules": ["container.traefik.eol-3.6-and-older"]
+    },
+    {
+      "purl": "pkg:docker/library/traefik",
+      "version": "2.11.4",
+      "rules": ["container.traefik.eol-3.6-and-older"]
+    },
+    {
+      "purl": "pkg:docker/library/traefik",
+      "version": "3.8.0",
+      "rules": []
     },
     {
       "purl": "pkg:docker/library/traefik",
@@ -302,12 +352,22 @@
     },
     {
       "purl": "pkg:docker/library/couchbase",
+      "version": "7.1.0",
+      "rules": ["container.couchbase.eol-7.2-and-older"]
+    },
+    {
+      "purl": "pkg:docker/library/couchbase",
       "version": "7.6.0",
       "rules": []
     },
     {
       "purl": "pkg:docker/library/phpmyadmin",
       "version": "1.0.0",
+      "rules": ["container.phpmyadmin.eol-4.8-and-older"]
+    },
+    {
+      "purl": "pkg:docker/library/phpmyadmin",
+      "version": "4.8.5",
       "rules": ["container.phpmyadmin.eol-4.8-and-older"]
     },
     {
@@ -337,6 +397,11 @@
     },
     {
       "purl": "pkg:docker/library/couchdb",
+      "version": "3.3.3",
+      "rules": ["container.couchdb.eol-3.3-and-older"]
+    },
+    {
+      "purl": "pkg:docker/library/couchdb",
       "version": "3.4.0",
       "rules": []
     },
@@ -354,6 +419,56 @@
       "purl": "pkg:generic/centos",
       "version": "9.0.0",
       "rules": []
+    },
+    {
+      "purl": "pkg:docker/library/postgres",
+      "version": "12.5",
+      "rules": ["container.postgres.eol-13-and-older"]
+    },
+    {
+      "purl": "pkg:generic/alpine",
+      "version": "3.19.3",
+      "rules": ["container.host-alpine.eol-3.20-and-older"]
+    },
+    {
+      "purl": "pkg:docker/library/ruby",
+      "version": "3.1.4",
+      "rules": ["container.ruby.eol-3.2-and-older"]
+    },
+    {
+      "purl": "pkg:docker/library/debian",
+      "version": "10.13",
+      "rules": ["container.debian.eol-11-and-older", "container.debian.extended-support-10"]
+    },
+    {
+      "purl": "pkg:generic/debian",
+      "version": "10.13",
+      "rules": ["container.host-debian.eol-11-and-older", "container.host-debian.extended-support-10"]
+    },
+    {
+      "purl": "pkg:generic/sles",
+      "version": "15.5.0",
+      "rules": ["container.host-sles.eol-15-sp6-and-older"]
+    },
+    {
+      "purl": "pkg:docker/library/mariadb",
+      "version": "10.5.22",
+      "rules": ["container.mariadb.eol-10.10-and-older"]
+    },
+    {
+      "purl": "pkg:generic/centos",
+      "version": "6.10.0",
+      "rules": ["container.host-centos.eol-8-and-older"]
+    },
+    {
+      "purl": "pkg:generic/amzn",
+      "version": "2018.03",
+      "rules": ["container.host-amazon-linux.eol-2-and-older"]
+    },
+    {
+      "purl": "pkg:generic/rhel",
+      "version": "7.8.0",
+      "rules": ["container.host-rhel.eol-7-and-older", "container.host-rhel.extended-support-7"]
     },
     {
       "purl": "pkg:generic/dockerfile",

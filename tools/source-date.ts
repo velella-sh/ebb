@@ -25,24 +25,26 @@ export function buildDatePatterns(isoDate: string): RegExp[] {
   if (monthIdx < 0 || monthIdx > 11 || Number.isNaN(day)) return [];
 
   const month = MONTHS[monthIdx]!;
+  const shortMonth = month.short === "Sep" ? "Sept?" : month.short;
   const monthNum = String(monthIdx + 1);
   const monthNumPadded = parts[1]!;
   const dayStr = String(day);
   const dayPadded = parts[2]!;
+  const monthNameDay = day < 10 ? `0?${dayStr}` : dayStr;
 
   const patterns: RegExp[] = [
     // 1. ISO variants: 2026-04-30, 2026/04/30, 2026.04.30
     new RegExp(`\\b${year}[-/.]${monthNumPadded}[-/.]${dayPadded}\\b`),
 
     // 2. Long month: "April 30, 2026", "April 30th, 2026", "30 April 2026", "30th April 2026"
-    new RegExp(`\\b${month.long}\\s+${dayStr}(?:st|nd|rd|th)?,?\\s+${year}\\b`, "i"),
-    new RegExp(`\\b${dayStr}(?:st|nd|rd|th)?\\s+${month.long},?\\s+${year}\\b`, "i"),
+    new RegExp(`\\b${month.long}\\s+${monthNameDay}(?:st|nd|rd|th)?,?\\s+${year}\\b`, "i"),
+    new RegExp(`\\b${monthNameDay}(?:st|nd|rd|th)?\\s+${month.long},?\\s+${year}\\b`, "i"),
 
     // 3. Short month: "Apr 30, 2026", "Apr. 30, 2026", "30 Apr 2026", "30-Apr-2026", "30th Apr 2026"
-    new RegExp(`\\b${month.short}\\.?\\s+${dayStr}(?:st|nd|rd|th)?,?\\s+${year}\\b`, "i"),
-    new RegExp(`\\b${dayStr}(?:st|nd|rd|th)?\\s+${month.short}\\.?,?\\s+${year}\\b`, "i"),
-    new RegExp(`\\b${dayStr}-${month.short}-${year}\\b`, "i"),
-    new RegExp(`\\b${dayPadded}-${month.short}-${year}\\b`, "i"),
+    new RegExp(`\\b${shortMonth}\\.?\\s+${monthNameDay}(?:st|nd|rd|th)?,?\\s+${year}\\b`, "i"),
+    new RegExp(`\\b${monthNameDay}(?:st|nd|rd|th)?\\s+${shortMonth}\\.?,?\\s+${year}\\b`, "i"),
+    new RegExp(`\\b${dayStr}-${shortMonth}-${year}\\b`, "i"),
+    new RegExp(`\\b${dayPadded}-${shortMonth}-${year}\\b`, "i"),
 
     // 4. Day first numeric: "30/04/2026", "30-04-2026", "30.04.2026", "30/4/2026"
     new RegExp(`\\b${dayPadded}[-/.]${monthNumPadded}[-/.]${year}\\b`),
@@ -85,7 +87,7 @@ function monthNumber(text: string): number {
   return MONTHS.findIndex((month) => month.short.toLowerCase() === text.slice(0, 3).toLowerCase()) + 1;
 }
 
-const MONTH_NAMES = MONTHS.map(({ long, short }) => `(?:${long}|${short}\\.?)`).join("|");
+const MONTH_NAMES = MONTHS.map(({ long, short }) => `(?:${long}|${short === "Sep" ? "Sept?" : short}\\.?)`).join("|");
 const MONTH_FIRST = `(?<monthFirst>${MONTH_NAMES}) +(?<daySecond>\\d{1,2})(?:st|nd|rd|th)?,? +(?<yearLast>\\d{4})`;
 const DAY_FIRST = `(?<dayFirst>\\d{1,2})(?:st|nd|rd|th)?(?: of)?[ -](?<monthSecond>${MONTH_NAMES}),?[ -](?<yearThird>\\d{4})`;
 const MONTH_YEAR = `(?<monthOnly>${MONTH_NAMES}),? +(?<yearAfter>\\d{4})`;

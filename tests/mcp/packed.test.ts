@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { execFileSync, spawn, type ChildProcessWithoutNullStreams } from "node:child_process";
+import { execFileSync, spawn, spawnSync, type ChildProcessWithoutNullStreams } from "node:child_process";
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, join, resolve } from "node:path";
@@ -212,6 +212,10 @@ describe("MCP packed tarball stdio", () => {
       const successorExamples = [
         ["pkg:npm/react-beautiful-dnd", "13.1.1", "pkg:npm/%40atlaskit/pragmatic-drag-and-drop", "successor"],
         ["pkg:pypi/pytest-runner", "6.0.0", "pkg:pypi/tox", "alternative"],
+        ["pkg:pypi/urllib3", "1.26.20", "pkg:pypi/urllib3", "upgrade"],
+        ["pkg:npm/nomnom", "1.8.1", "pkg:npm/commander", "alternative"],
+        ["pkg:npm/%40types/jest", "26.0.5", "pkg:npm/%40types/jest", "upgrade"],
+        ["pkg:composer/doctrine/cache", "2.2.0", "pkg:composer/symfony/cache", "alternative"],
         ["pkg:maven/mysql/mysql-connector-java", "8.0.33", "pkg:maven/com.mysql/mysql-connector-j", "successor"],
         ["pkg:generic/golang", "1.25.0", "pkg:generic/golang", "upgrade"],
         [
@@ -226,26 +230,37 @@ describe("MCP packed tarball stdio", () => {
           "pkg:generic/aws-lambda-runtime/nodejs22.x",
           "successor",
         ],
-      ];
-      execFileSync(
-        process.execPath,
-        [
-          "--input-type=module",
-          "-e",
-          `import assert from "node:assert/strict";
-          import { replacementFor, replacementsFor, rulesFor } from "@velella/ebb";
-          for (const [purl, version, target, kind] of ${JSON.stringify(successorExamples)}) {
-            assert.ok(replacementFor(purl, version));
-            assert.ok(replacementsFor(purl, version).some((item) => item.purl === target && item.kind === kind));
-          }
+      ] as const;
+      const installedSuccessors: unknown[] = JSON.parse(
+        execFileSync(
+          process.execPath,
+          [
+            "--input-type=module",
+            "-e",
+            `import assert from "node:assert/strict";
+          import { replacementFor, rulesFor } from "@velella/ebb";
+          const rows = ${JSON.stringify(successorExamples)}.map(([purl, version, target, kind]) => {
+            const details = replacementFor(purl, version, { details: true });
+            assert.ok(details.replacements.some((item) => item.purl === target && item.kind === kind));
+            return { purl, version, ...details };
+          });
           assert.equal(rulesFor("pkg:pypi/superlinked")[0]?.requires?.python, "3.12");
           assert.equal(rulesFor("pkg:npm/next").find((rule) => rule.id === "npm.package.next.15.support-end")?.requires?.node, "20.9.0");
-          assert.equal(rulesFor("pkg:pypi/django").find((rule) => rule.id === "python.package.django-5.1.eol")?.requires?.python, "3.10");`,
-        ],
-        { cwd: appDir },
+          assert.equal(rulesFor("pkg:pypi/django").find((rule) => rule.id === "python.package.django-5.1.eol")?.requires?.python, "3.10");
+          console.log(JSON.stringify(rows));`,
+          ],
+          { cwd: appDir, encoding: "utf8" },
+        ),
       );
-      for (const [index, [purl, version, target, kind]] of successorExamples.entries()) {
+      for (const [index, [purl, version]] of successorExamples.entries()) {
         const id = index + 5;
+        const cliPayload = JSON.parse(
+          execFileSync(binEbb, ["replacement", purl, version, "--json"], {
+            cwd: appDir,
+            encoding: "utf8",
+          }),
+        );
+        assert.deepEqual(cliPayload, installedSuccessors[index]);
         session.write({
           jsonrpc: "2.0",
           id,
@@ -253,13 +268,53 @@ describe("MCP packed tarball stdio", () => {
           params: { name: "replacement_for", arguments: { purl, version } },
         });
         const response = (await session.waitForResponse(id)) as {
-          result: { isError: boolean; structuredContent: { replacements: Array<{ purl: string; kind: string }> } };
+          result: { isError: boolean; content: Array<{ text: string }> };
         };
         assert.equal(response.result.isError, false);
-        assert.ok(
-          response.result.structuredContent.replacements.some((item) => item.purl === target && item.kind === kind),
-        );
+        assert.deepEqual(JSON.parse(response.result.content[0]!.text), installedSuccessors[index]);
       }
+
+      const retired = "pkg:npm/npmlog";
+      const retiredVersion = "7.0.1";
+      const noSuccessor = { reason: "vendor-names-none", source: "https://registry.npmjs.org/npmlog/latest" };
+      const installedAbsence = JSON.parse(
+        execFileSync(
+          process.execPath,
+          [
+            "--input-type=module",
+            "-e",
+            'import { replacementFor } from "@velella/ebb"; console.log(JSON.stringify(replacementFor(process.argv[1], process.argv[2], { details: true })));',
+            retired,
+            retiredVersion,
+          ],
+          { cwd: appDir, encoding: "utf8" },
+        ),
+      );
+      assert.deepEqual(installedAbsence, { replacement: null, replacements: [], noSuccessor });
+      const expectedAbsence = { purl: retired, version: retiredVersion, ...installedAbsence };
+      const cliAbsence = spawnSync(binEbb, ["replacement", retired, retiredVersion, "--json"], {
+        cwd: appDir,
+        encoding: "utf8",
+      });
+      assert.equal(cliAbsence.status, 1, cliAbsence.stderr);
+      assert.equal(cliAbsence.stderr, "");
+      assert.deepEqual(JSON.parse(cliAbsence.stdout), expectedAbsence);
+      session.write({
+        jsonrpc: "2.0",
+        id: "vendor-absence",
+        method: "tools/call",
+        params: { name: "replacement_for", arguments: { purl: retired, version: retiredVersion } },
+      });
+      const absence = (await session.waitForResponse("vendor-absence")) as {
+        result: { isError: boolean; content: Array<{ text: string }>; structuredContent: unknown };
+      };
+      assert.equal(absence.result.isError, false);
+      assert.deepEqual(JSON.parse(absence.result.content[0]!.text), expectedAbsence);
+      assert.deepEqual(absence.result.structuredContent, {
+        ...expectedAbsence,
+        asOf: new Date().toISOString().slice(0, 10),
+        dataVersion: installedPkg.version,
+      });
 
       await session.finish();
       assert.ok(session.allResponses.length >= 2);

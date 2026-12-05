@@ -53,7 +53,9 @@ export function validateLocators(locators: Locators, rules: readonly RegistryV2R
       for (const target of selector.targets) {
         const rule = byId.get(target.ruleId);
         if (!rule) throw new Error(`Unknown rule ${target.ruleId}`);
-        if (!rule.sources.some((evidence) => evidence.url === url)) throw new Error(`${rule.id} does not cite ${url}`);
+        if (!rule.sources.some((evidence) => evidence.url === url || evidence.archiveUrl === url)) {
+          throw new Error(`${rule.id} does not cite ${url}`);
+        }
         if (
           selector.kind === "text-near" &&
           selector.policySource &&
@@ -101,7 +103,15 @@ export function datedCoverage(
       }
     }
     for (const rule of dated) {
-      if (rule["x-release-line-sources"] || !rule.sources.some((source) => source.url === url)) continue;
+      // Some vendors remove retired releases from their live calendar. A locator for
+      // the rule's exact archive verifies those dates against the retained evidence.
+      if (
+        rule["x-release-line-sources"] ||
+        !rule.sources.some(
+          (source) => source.archiveUrl === url || (source.url === url && !locators[source.archiveUrl ?? ""]),
+        )
+      )
+        continue;
       const lines = Object.keys(rule["x-release-line-deadlines"] ?? {});
       const keys = (lines.length ? lines : [""]).map((line) => `${rule.id}:${line}`);
       if (keys.every((key) => targets.has(key))) watchedRules.add(rule.id);

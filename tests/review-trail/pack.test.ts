@@ -38,13 +38,23 @@ test("the installed library, CLI and MCP expose the same evidence trail", () => 
       assert.equal(source.reviewDue, due.toISOString().slice(0, 10));
       assert.deepEqual(finding.checks, source.checks);
       assert.equal(finding.reviewDue, source.reviewDue);
-      console.log(JSON.stringify({ checks: source.checks, reviewDue: source.reviewDue }));
+      const singleSource = sourcesOf("npm.package.left-pad.deprecated");
+      const leftPad = registry.rules.find(({ id }) => id === singleSource.ruleId);
+      assert.equal(leftPad.singleSource.reason, "sole-publisher");
+      assert.deepEqual(singleSource.singleSource, leftPad.singleSource);
+      const twoSources = sourcesOf("serverless.google-appengine-runtime.nodejs16");
+      assert.equal(twoSources.sources.length, 2);
+      assert.equal(twoSources.sources[1].url, "https://docs.cloud.google.com/appengine/docs/standard/nodejs/release-notes");
+      assert.equal(twoSources.sources[1].archivedAt, "2026-05-15");
+      assert.equal(Object.hasOwn(twoSources, "singleSource"), false);
+      console.log(JSON.stringify({ checks: source.checks, reviewDue: source.reviewDue, singleSource, twoSources }));
     `;
     const expected = JSON.parse(execFileSync(process.execPath, ["--input-type=module", "-e", script], options));
     const cli = (args: string[], input?: string) =>
       execFileSync(process.execPath, [bin, "--quiet", ...args], { ...options, ...(input ? { input } : {}) });
     const data = JSON.parse(cli(["sources", id, "--json"]));
-    assert.deepEqual({ checks: data.checks, reviewDue: data.reviewDue }, expected);
+    assert.deepEqual(data.checks, expected.checks);
+    assert.equal(data.reviewDue, expected.reviewDue);
     const text = cli(["sources", id]);
     assert.ok(text.includes(`Review due: ${expected.reviewDue}`));
     assert.ok(text.includes("Review checks:"));
@@ -59,7 +69,20 @@ test("the installed library, CLI and MCP expose the same evidence trail", () => 
       params: { name: "sources_of", arguments: { ruleId: id } },
     };
     const mcp = JSON.parse(cli(["mcp"], `${JSON.stringify(request)}\n`)).result.structuredContent;
-    assert.deepEqual({ checks: mcp.checks, reviewDue: mcp.reviewDue }, expected);
+    assert.deepEqual(mcp.checks, expected.checks);
+    assert.equal(mcp.reviewDue, expected.reviewDue);
+
+    for (const result of [expected.singleSource, expected.twoSources]) {
+      assert.deepEqual(JSON.parse(cli(["sources", result.ruleId, "--json"])), result);
+      const call = { ...request, params: { ...request.params, arguments: { ruleId: result.ruleId } } };
+      const reply = JSON.parse(cli(["mcp"], `${JSON.stringify(call)}\n`)).result.structuredContent;
+      assert.deepEqual(reply.sources, result.sources);
+      assert.equal(Object.hasOwn(reply, "singleSource"), Object.hasOwn(result, "singleSource"));
+      assert.deepEqual(reply.singleSource, result.singleSource);
+    }
+    const single = expected.singleSource.singleSource;
+    assert.ok(cli(["sources", expected.singleSource.ruleId]).includes(single.note));
+    assert.ok(cli(["sources", expected.singleSource.ruleId, "--format", "markdown"]).includes(single.reason));
   } finally {
     rmSync(cwd, { force: true, recursive: true });
   }

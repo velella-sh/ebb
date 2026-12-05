@@ -235,9 +235,24 @@
       "rules": ["terraform.aks.end-of-life-1.28-and-older"]
     },
     {
+      "purl": "pkg:generic/azure-kubernetes-service",
+      "version": "1.27.3",
+      "rules": ["terraform.aks.end-of-life-1.28-and-older"]
+    },
+    {
+      "purl": "pkg:generic/azure-kubernetes-service",
+      "version": "1.28.4",
+      "rules": ["terraform.aks.end-of-life-1.28-and-older"]
+    },
+    {
       "purl": "pkg:generic/amazon-eks",
       "version": "1.0.0",
       "rules": ["kubernetes.amazon-eks.1-30-and-older", "terraform.eks.end-of-life-1.30-and-older"]
+    },
+    {
+      "purl": "pkg:generic/google-kubernetes-engine",
+      "version": "1.28.4",
+      "rules": ["terraform.gke.end-of-life-1.29-and-older"]
     },
     {
       "purl": "pkg:generic/terraform",
@@ -248,6 +263,11 @@
       "purl": "pkg:generic/terraform",
       "version": "0.12.14",
       "rules": ["terraform.syntax.interpolation-only"]
+    },
+    {
+      "purl": "pkg:generic/google-kubernetes-engine",
+      "version": "1.27.3",
+      "rules": ["terraform.gke.end-of-life-1.29-and-older"]
     },
     {
       "purl": "pkg:generic/terraform",

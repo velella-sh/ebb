@@ -8,6 +8,7 @@ on:
     paths:
       - '.github/workflows/terraform-schema.yml'
       - 'tools/importers/terraform-schema*.ts'
+      - 'tools/importers/terraform-[23].ts'
       - 'tools/coverage/terraform-deprecations.ts'
       - 'tools/importers/terraform-providers.json'
 
@@ -104,9 +105,15 @@ jobs:
           path: snapshots
           merge-multiple: true
       - run: npm ci && npm run build --silent
-      - run: node dist/tools/coverage/terraform-deprecations.js snapshots > terraform-deprecations.json
+      - run: |
+          node dist/tools/importers/run.js terraform-2 --out terraform-guide-evidence.json
+          node dist/tools/importers/run.js terraform-3 --terraform-snapshots snapshots --out terraform-3.json
+          node dist/tools/coverage/terraform-deprecations.js snapshots - terraform-3.json > terraform-deprecations.json
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: terraform-provider-coverage
-          path: terraform-deprecations.json
+          path: |
+            terraform-deprecations.json
+            terraform-guide-evidence.json
+            terraform-3.json
           if-no-files-found: error

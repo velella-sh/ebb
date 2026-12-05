@@ -37,7 +37,7 @@ describe("MCP pick_version tool", () => {
     };
     assert.match(parsed.summary, /26\.x/);
     assert.equal(parsed.recommendation.lineId, "26.x");
-    assert.equal(parsed.complete, true);
+    assert.equal(parsed.complete, false);
     assert.ok(parsed.lines.some((line) => line.id === "22.x"));
     const structured = result.structuredContent as { recommendation: { lineId: string }; summary?: string };
     assert.equal(structured.recommendation.lineId, "26.x");

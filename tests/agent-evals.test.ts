@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
-import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { delimiter, join, resolve } from "node:path";
 import test from "node:test";
 import { Ajv2020 } from "ajv/dist/2020.js";
 import {
@@ -11,6 +12,8 @@ import {
   writeReportFromResults,
 } from "../evals/agents/report.js";
 import { runAgentEvaluations } from "../evals/agents/run.js";
+import { runToolTask } from "../evals/agents/runners/tool-task.js";
+import { verifyToolTaskLimit } from "../evals/agents/tool-run.js";
 import { type AgentRunner, createTempRunDir, simulatedClaudeRunner } from "../evals/agents/runner.js";
 import { runClaudeCode } from "../evals/agents/runners/claude-code.js";
 import { createRealClaudeCodeRunner, isClaudeCodeAvailable } from "../evals/agents/runners/claude-code-real.js";
@@ -159,7 +162,14 @@ test("runner interface complies with AgentRunner and records metadata", () => {
   assert.ok(runResult.transcript.includes("[simulated]"));
 });
 
-test("real runners skip cleanly without error when CLI or key is missing", () => {
+test("real runners skip cleanly without error when CLI or key is missing", (t) => {
+  for (const key of ["ANTHROPIC_API_KEY", "OPENAI_API_KEY", "CODEX_API_KEY"]) {
+    const previous = process.env[key];
+    delete process.env[key];
+    t.after(() => {
+      if (previous !== undefined) process.env[key] = previous;
+    });
+  }
   const claudeReal = createRealClaudeCodeRunner();
   assert.equal(claudeReal.kind, "real");
 
@@ -427,7 +437,10 @@ test("per-tool scorecard generates stable real-only table and card output from o
   );
   const card = renderMcpScorecard(entries);
   assert.ok(card);
-  assert.match(card, /50\.0% of 2 recorded tasks answered correctly with verifiable tool calls across 1 tools\./);
+  assert.equal(
+    createHash("sha256").update(card).digest("hex"),
+    "7284b274875f7df0f7bf5472a3ed489f45386ee0f483f15c41b3291a7619a502",
+  );
   assert.equal(renderMcpScorecard([entries[2]!]), null);
   const fixture = join(dir, "results.json");
   const cardPath = join(dir, "scorecard.svg");
@@ -438,4 +451,80 @@ test("per-tool scorecard generates stable real-only table and card output from o
   for (const path of reports)
     assert.equal(readFileSync(path, "utf8"), `Intro\n${renderToolScoreTable(entries)}\nOutro`);
   assert.equal(readFileSync(cardPath, "utf8"), card);
+});
+
+test("both real runner entry points capture actual local stub traffic and usage", {
+  skip: process.platform === "win32",
+}, (t) => {
+  const root = createTempRunDir();
+  const priorPath = process.env.PATH;
+  const priorToken = process.env.STUB_TEST_TOKEN;
+  const secret = "local-stub-token-with-private-value";
+  process.env.PATH = `${root}${delimiter}${priorPath ?? ""}`;
+  process.env.STUB_TEST_TOKEN = secret;
+  t.after(() => {
+    if (priorPath === undefined) delete process.env.PATH;
+    else process.env.PATH = priorPath;
+    if (priorToken === undefined) delete process.env.STUB_TEST_TOKEN;
+    else process.env.STUB_TEST_TOKEN = priorToken;
+    rmSync(root, { recursive: true, force: true });
+  });
+  const traceFile = resolve("dist/evals/agents/trace.js");
+  for (const provider of ["claude", "codex"] as const) {
+    const source = String.raw`#!${process.execPath}
+const assert = require("node:assert/strict");
+const { execFileSync } = require("node:child_process");
+const { readFileSync, realpathSync } = require("node:fs");
+const args = process.argv.slice(2);
+let server;
+if (${JSON.stringify(provider)} === "claude") {
+  const path = args[args.indexOf("--mcp-config") + 1];
+  server = JSON.parse(readFileSync(path, "utf8")).mcpServers.ebb;
+  assert.ok(args.includes("--strict-mcp-config"));
+} else {
+  const value = args[args.indexOf("-c") + 1];
+  assert.match(value, /^mcp_servers=\{ebb=\{/);
+  const command = JSON.parse(value.match(/command=("(?:[^"\\]|\\.)*")/)[1]);
+  const mcpArgs = JSON.parse(value.match(/args=(\[[^\]]+\])/)[1]);
+  server = { command, args: mcpArgs };
+  assert.ok(args.includes("--ignore-user-config"));
+}
+assert.equal(realpathSync(server.args[0]), realpathSync(${JSON.stringify(traceFile)}));
+const requests = [
+  { jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "check", arguments: { purl: "pkg:npm/request@2.88.2", note: ${JSON.stringify(root)} + "/private " + process.env.STUB_TEST_TOKEN } } },
+  { jsonrpc: "2.0", id: 2, method: "tools/call", params: { name: "no_such_tool", arguments: {} } },
+];
+const replies = execFileSync(server.command, server.args, { input: requests.map((r) => JSON.stringify(r)).join("\n") + "\n", encoding: "utf8" });
+assert.ok(replies.includes("deprecated"));
+const usage = { input_tokens: 14, output_tokens: 3 };
+if (${JSON.stringify(provider)} === "claude") {
+  console.log(JSON.stringify({ result: "Deprecated.", usage, modelUsage: { "observed-claude": {} } }));
+} else {
+  console.log(JSON.stringify({ type: "item.completed", item: { type: "agent_message", text: "Deprecated." } }));
+  console.log(JSON.stringify({ type: "turn.completed", usage }));
+}
+`;
+    writeFileSync(join(root, provider), source, { mode: 0o700 });
+    const directory = join(root, `task-${provider}`);
+    mkdirSync(directory);
+    const result = runToolTask(provider, "What is the lifecycle status of request 2.88.2?", "pinned-model", directory);
+    assert.deepEqual(result.usage, { inputTokens: 14, outputTokens: 3 });
+    assert.equal(result.model, provider === "claude" ? "observed-claude" : "pinned-model");
+    assert.equal(result.answer, "Deprecated.");
+    assert.deepEqual(result.trace.map(({ name, isError }) => [name, isError]).sort(), [
+      ["check", false],
+      ["no_such_tool", true],
+    ]);
+    assert.equal(result.trace.find(({ name }) => name === "check")?.structuredContent?.status, "deprecated");
+    assert.ok(result.trace.find(({ isError }) => isError)?.result, "Expected recorded error payload");
+    const persisted = readFileSync(join(directory, "trace.jsonl"), "utf8");
+    assert.ok(!persisted.includes(secret) && !persisted.includes(root));
+  }
+});
+
+test("per-tool run fails closed without an adequate explicit task cap", () => {
+  assert.throws(() => verifyToolTaskLimit(300, undefined), /requires 300/);
+  assert.throws(() => verifyToolTaskLimit(300, "299"), /requires 300/);
+  assert.throws(() => verifyToolTaskLimit(299, "300"), /requires 300/);
+  assert.doesNotThrow(() => verifyToolTaskLimit(300, "300"));
 });

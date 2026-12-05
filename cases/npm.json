@@ -181,6 +181,81 @@
       "rules": ["npm.package.left-pad.deprecated"]
     },
     {
+      "purl": "pkg:npm/nomnom",
+      "version": "1.8.1",
+      "rules": ["npm.package.nomnom.deprecated"]
+    },
+    {
+      "purl": "pkg:npm/commander",
+      "version": "15.1.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/npmlog",
+      "version": "7.0.1",
+      "rules": ["npm.package.npmlog.eol"]
+    },
+    {
+      "purl": "pkg:npm/gauge",
+      "version": "5.0.2",
+      "rules": ["npm.package.gauge.eol"]
+    },
+    {
+      "purl": "pkg:npm/osenv",
+      "version": "0.1.5",
+      "rules": ["npm.package.osenv.eol"]
+    },
+    {
+      "purl": "pkg:npm/figgy-pudding",
+      "version": "3.5.2",
+      "rules": ["npm.package.figgy-pudding.eol"]
+    },
+    {
+      "purl": "pkg:npm/fstream",
+      "version": "1.0.12",
+      "rules": ["npm.package.fstream.eol"]
+    },
+    {
+      "purl": "pkg:npm/har-validator",
+      "version": "5.1.5",
+      "rules": ["npm.package.har-validator.deprecated"]
+    },
+    {
+      "purl": "pkg:npm/are-we-there-yet",
+      "version": "4.0.2",
+      "rules": ["npm.package.are-we-there-yet.eol"]
+    },
+    {
+      "purl": "pkg:npm/gulp-util",
+      "version": "3.0.8",
+      "rules": ["npm.package.gulp-util.deprecated"]
+    },
+    {
+      "purl": "pkg:npm/vinyl",
+      "version": "3.0.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/har-schema",
+      "version": "2.0.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/%40npmcli/arborist",
+      "version": "10.0.5",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/protractor",
+      "version": "7.0.0",
+      "rules": ["npm.package.protractor.deprecated"]
+    },
+    {
+      "purl": "pkg:npm/cypress",
+      "version": "16.5.0",
+      "rules": []
+    },
+    {
       "purl": "pkg:npm/%40types/diff",
       "version": "8.0.0",
       "rules": ["npm.package.types.diff.deprecated"]
@@ -326,11 +401,6 @@
       "rules": ["npm.package.karma-phantomjs-launcher.deprecated"]
     },
     {
-      "purl": "pkg:npm/nomnom",
-      "version": "1.8.1",
-      "rules": ["npm.package.nomnom.deprecated"]
-    },
-    {
       "purl": "pkg:npm/sntp",
       "version": "3.0.2",
       "rules": ["npm.package.sntp.deprecated"]
@@ -366,29 +436,9 @@
       "rules": ["npm.package.humanwhocodes-object-schema.deprecated"]
     },
     {
-      "purl": "pkg:npm/npmlog",
-      "version": "7.0.1",
-      "rules": ["npm.package.npmlog.eol"]
-    },
-    {
-      "purl": "pkg:npm/gauge",
-      "version": "5.0.2",
-      "rules": ["npm.package.gauge.eol"]
-    },
-    {
-      "purl": "pkg:npm/osenv",
-      "version": "0.1.5",
-      "rules": ["npm.package.osenv.eol"]
-    },
-    {
       "purl": "pkg:npm/%40npmcli/move-file",
       "version": "3.0.0",
       "rules": ["npm.package.npmcli-move-file.deprecated"]
-    },
-    {
-      "purl": "pkg:npm/fstream",
-      "version": "1.0.12",
-      "rules": ["npm.package.fstream.eol"]
     },
     {
       "purl": "pkg:npm/source-map-url",
@@ -424,11 +474,6 @@
       "purl": "pkg:npm/cryptiles",
       "version": "3.2.1",
       "rules": ["npm.package.cryptiles.deprecated"]
-    },
-    {
-      "purl": "pkg:npm/har-validator",
-      "version": "5.1.5",
-      "rules": ["npm.package.har-validator.deprecated"]
     },
     {
       "purl": "pkg:npm/inflight",
@@ -486,11 +531,6 @@
       "rules": ["npm.package.lodash-isequal.deprecated"]
     },
     {
-      "purl": "pkg:npm/are-we-there-yet",
-      "version": "4.0.2",
-      "rules": ["npm.package.are-we-there-yet.eol"]
-    },
-    {
       "purl": "pkg:npm/read-package-json",
       "version": "7.0.1",
       "rules": ["npm.package.read-package-json.eol"]
@@ -541,11 +581,6 @@
       "rules": []
     },
     {
-      "purl": "pkg:npm/gulp-util",
-      "version": "3.0.8",
-      "rules": ["npm.package.gulp-util.deprecated"]
-    },
-    {
       "purl": "pkg:npm/jade",
       "version": "1.11.0",
       "rules": ["npm.package.jade.deprecated"]
@@ -559,11 +594,6 @@
       "purl": "pkg:npm/request-promise-native",
       "version": "1.0.9",
       "rules": ["npm.package.request-promise-native.deprecated"]
-    },
-    {
-      "purl": "pkg:npm/figgy-pudding",
-      "version": "3.5.2",
-      "rules": ["npm.package.figgy-pudding.eol"]
     },
     {
       "purl": "pkg:npm/uglify-es",
@@ -594,11 +624,6 @@
       "purl": "pkg:npm/vue2-script-setup-transform",
       "version": "0.3.5",
       "rules": ["npm.package.vue2-script-setup-transform.deprecated"]
-    },
-    {
-      "purl": "pkg:npm/protractor",
-      "version": "7.0.0",
-      "rules": ["npm.package.protractor.deprecated"]
     },
     {
       "purl": "pkg:npm/pug",

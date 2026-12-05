@@ -5,11 +5,11 @@ import { fileURLToPath } from "node:url";
 import { parse } from "yaml";
 import { isoDate } from "./canonical.js";
 import { RELEASE_ANNOUNCEMENTS } from "./kubernetes-1.js";
-import type { DraftRule, Importer } from "./types.js";
+import { ImporterError, type DraftRule, type Importer } from "./types.js";
 
 const GATE_NAME = /^[A-Za-z][A-Za-z0-9]*$/u;
 const MINOR = /^1\.(0|[1-9]\d{0,2})$/u;
-const GATE_FOLDER = "content/en/docs/reference/command-line-tools-reference/feature-gates";
+export const GATE_FOLDER = "content/en/docs/reference/command-line-tools-reference/feature-gates";
 const REMOVED_PAGE = "https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates-removed/";
 
 interface ReleaseAnnouncement {
@@ -74,6 +74,7 @@ export function readGateDirectory(directory: string, websiteCommit: string): Gat
       const gate = readGate(file, readFileSync(join(directory, file), "utf8"));
       return gate ? [gate] : [];
     });
+  if (!gates.length) throw new Error("No Kubernetes feature gate front matter in the selected directory.");
   if (new Set(gates.map(({ name }) => name.toLowerCase())).size !== gates.length)
     throw new Error("Duplicate feature gate identifier.");
   return { websiteCommit, gates };
@@ -103,7 +104,7 @@ export function gateRemovals(snapshot: GateSnapshot) {
     });
 }
 
-export function kubernetesGateImporter(snapshot: GateSnapshot): Importer {
+export function kubernetesGateImporter(snapshot?: GateSnapshot): Importer {
   return {
     id: "kubernetes-gates",
     ecosystem: "kubernetes",
@@ -111,6 +112,7 @@ export function kubernetesGateImporter(snapshot: GateSnapshot): Importer {
     description: "Kubernetes feature-gate removals from pinned website front matter",
     sources: [{ title: "Removed Kubernetes feature gates", url: REMOVED_PAGE }],
     async import(context) {
+      if (!snapshot) throw new ImporterError("Provide --gate-website with a local checkout of the Kubernetes website.");
       const rules: DraftRule[] = [];
       const notes: string[] = [];
       for (const { name, file, last, release, announcement, reason } of gateRemovals(snapshot)) {
@@ -129,6 +131,9 @@ export function kubernetesGateImporter(snapshot: GateSnapshot): Importer {
           vers: `vers:semver/>=${release}.0`,
           event: "removed",
           severity: "high",
+          confidence: "likely",
+          confidenceNote:
+            "Pinned Kubernetes front matter and release announcement establish the boundary. The draft awaits maintainer and archive review.",
           deadline: announcement.date,
           title: `${name} feature gate was removed`,
           summary: `Kubernetes ${release} no longer recognizes the ${name} feature gate. Passing it to a component's feature-gates option fails startup.${behavior}`,

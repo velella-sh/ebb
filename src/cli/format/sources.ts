@@ -42,6 +42,9 @@ export function formatSourcesText(result: SourcesOfResult, options: FormatSource
 
   const count = result.sources.length;
   lines.push(`${c.bold(`Sources (${count}):`)}`);
+  if (result.singleSource) {
+    lines.push(`  Single source (${result.singleSource.reason}): ${result.singleSource.note}`);
+  }
 
   if (count === 0) {
     lines.push("  No sources recorded.");
@@ -103,6 +106,9 @@ export function formatSourcesMarkdown(result: SourcesOfResult): string {
   const count = result.sources.length;
   lines.push(`## Evidence Sources (${count})`);
   lines.push("");
+  if (result.singleSource) {
+    lines.push(`Single source (\`${result.singleSource.reason}\`): ${result.singleSource.note}`, "");
+  }
 
   if (count === 0) {
     lines.push("No sources recorded.");

@@ -29,17 +29,20 @@
         {
           "title": "Rust security policy",
           "url": "https://www.rust-lang.org/policies/security",
-          "accessedAt": "2026-11-28"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261113152656/https://rust-lang.org/policies/security/",
+          "archivedAt": "2026-11-13"
         },
         {
           "title": "Rust release notes (release dates)",
           "url": "https://github.com/rust-lang/rust/blob/master/RELEASES.md",
-          "accessedAt": "2026-11-28"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/rust-lang/rust/b940084d7eb6a299eb4bfeb8e34901bc051e7ac4/RELEASES.md"
         }
       ],
       "provenance": {
         "observedAt": "2026-11-15",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -108,7 +111,20 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "x-release-line-deadlines": {
+        "1.88": "2025-08-07",
+        "1.89": "2025-09-18",
+        "1.90": "2025-10-30",
+        "1.91": "2025-12-11",
+        "1.92": "2026-01-22",
+        "1.93": "2026-03-05",
+        "1.94": "2026-04-16",
+        "1.95": "2026-05-28",
+        "1.96": "2026-07-09",
+        "1.97": "2026-08-20",
+        "1.98": "2026-10-01"
+      }
     },
     {
       "id": "rust.toolchain.end-of-support-1.99-and-older",
@@ -226,6 +242,23 @@
       "summary": "The failure crate is officially end-of-life: its former maintainer marked it deprecated and announced there will be no further updates or maintenance.",
       "severity": "medium",
       "replacement": "anyhow, eyre, fehler, or snafu",
+      "replacements": [
+        {
+          "purl": "pkg:cargo/anyhow",
+          "name": "anyhow",
+          "kind": "alternative"
+        },
+        {
+          "purl": "pkg:cargo/eyre",
+          "name": "eyre",
+          "kind": "alternative"
+        },
+        {
+          "purl": "pkg:cargo/snafu",
+          "name": "snafu",
+          "kind": "alternative"
+        }
+      ],
       "sources": [
         {
           "title": "RustSec advisory RUSTSEC-2020-0036",
@@ -233,6 +266,13 @@
           "accessedAt": "2026-12-05",
           "archiveUrl": "https://raw.githubusercontent.com/RustSec/advisory-db/e1a39a608578ce903f445978702bac79d09263d3/crates/failure/RUSTSEC-2020-0036.md",
           "archivedAt": "2024-02-10"
+        },
+        {
+          "title": "failure maintainer deprecation notice",
+          "url": "https://github.com/rust-lang-nursery/failure/blob/135e2a3b9af422d9a9dc37ce7c69354c9b36e94b/README.md",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/rust-lang-nursery/failure/135e2a3b9af422d9a9dc37ce7c69354c9b36e94b/README.md",
+          "archivedAt": "2020-05-02"
         }
       ],
       "provenance": {
@@ -303,7 +343,7 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "rust.crate.tempdir.unmaintained",
@@ -315,6 +355,13 @@
       "summary": "The tempdir crate has been deprecated and its functionality merged into tempfile.",
       "severity": "medium",
       "replacement": "tempfile",
+      "replacements": [
+        {
+          "purl": "pkg:cargo/tempfile",
+          "name": "tempfile",
+          "kind": "successor"
+        }
+      ],
       "sources": [
         {
           "title": "RustSec advisory RUSTSEC-2018-0017",
@@ -322,6 +369,13 @@
           "accessedAt": "2026-12-05",
           "archiveUrl": "https://raw.githubusercontent.com/RustSec/advisory-db/ac125ee29a3b934fc00f52bf56031dc837e9384d/crates/tempdir/RUSTSEC-2018-0017.md",
           "archivedAt": "2020-10-02"
+        },
+        {
+          "title": "tempdir maintainer deprecation and migration notice",
+          "url": "https://github.com/rust-lang-deprecated/tempdir/blob/403f918d9f3708ca144c727d20d2c1f8738767fc/README.md",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/rust-lang-deprecated/tempdir/403f918d9f3708ca144c727d20d2c1f8738767fc/README.md",
+          "archivedAt": "2018-04-25"
         }
       ],
       "provenance": {
@@ -389,7 +443,7 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "rust.crate.atty.unmaintained",
@@ -401,6 +455,14 @@
       "summary": "The maintainer of atty has published an official notice that the crate is no longer under development and that users should rely on the standard library's IsTerminal trait.",
       "severity": "medium",
       "replacement": "std::io::IsTerminal (stable since Rust 1.70), or the is-terminal crate for older compilers",
+      "replacements": [
+        {
+          "purl": "pkg:cargo/is-terminal",
+          "name": "is-terminal",
+          "kind": "alternative",
+          "note": "For Rust older than 1.70. Prefer std::io::IsTerminal on newer compilers."
+        }
+      ],
       "sources": [
         {
           "title": "RustSec advisory RUSTSEC-2024-0375",

@@ -174,10 +174,10 @@ export function assessRuntime(expected: ExpectedRuntime, rules: readonly Registr
       continue;
     }
 
-    const covering = rules.filter((rule) => ruleCoversLineRange(rule.vers, lineVers));
+    const covering = rules.filter((rule) => END_EVENTS.has(rule.event) && ruleCoversLineRange(rule.vers, lineVers));
 
     if (covering.length === 0) {
-      const sampleHit = rules.some((rule) => versContains(rule.vers, line.sampleVersion));
+      const sampleHit = rules.some((rule) => END_EVENTS.has(rule.event) && versContains(rule.vers, line.sampleVersion));
       missingLines.push(line.id);
       gaps.push({
         runtime: expected.runtime,
@@ -190,13 +190,31 @@ export function assessRuntime(expected: ExpectedRuntime, rules: readonly Registr
       continue;
     }
 
+    const active = line.extendedEnd
+      ? rules.filter((rule) => rule.event === "end-of-active-support" && ruleCoversLineRange(rule.vers, lineVers))
+      : [];
+    const standardEnd = line.end;
+    const finalEnd = active.length > 0 ? line.extendedEnd : standardEnd;
+    if (
+      active.length > 0 &&
+      standardEnd &&
+      !active.some((rule) => deadlineMatchesOfficial(deadlineForVersion(rule, line.sampleVersion), standardEnd))
+    ) {
+      gaps.push({
+        runtime: expected.runtime,
+        line: line.id,
+        kind: "deadline-mismatch",
+        detail: `no end-of-active-support rule covering ${lineVers} matches official standard support end ${standardEnd.date}`,
+      });
+    }
+
     if (needsScheduled) {
       // The same scheduled rule must cover the full line range AND match the official deadline.
       const scheduledOk = covering.filter(
         (rule) =>
           SCHEDULED_EVENTS.has(rule.event) &&
-          line.end !== undefined &&
-          deadlineMatchesOfficial(deadlineForVersion(rule, line.sampleVersion), line.end),
+          finalEnd !== undefined &&
+          deadlineMatchesOfficial(deadlineForVersion(rule, line.sampleVersion), finalEnd),
       );
 
       if (scheduledOk.length === 0) {
@@ -207,42 +225,42 @@ export function assessRuntime(expected: ExpectedRuntime, rules: readonly Registr
             runtime: expected.runtime,
             line: line.id,
             kind: "missing-scheduled",
-            detail: `supported line ${line.id} has official end ${line.end?.date ?? "?"} but no scheduled-end-of-life rule covering ${lineVers}`,
+            detail: `supported line ${line.id} has official end ${finalEnd?.date ?? "?"} but no scheduled-end-of-life rule covering ${lineVers}`,
           });
         } else {
           gaps.push({
             runtime: expected.runtime,
             line: line.id,
             kind: "deadline-mismatch",
-            detail: `no scheduled rule covering ${lineVers} matches official end ${line.end?.date} (${line.end?.precision}); covering deadlines: ${covering
+            detail: `no scheduled rule covering ${lineVers} matches official end ${finalEnd?.date} (${finalEnd?.precision}); covering deadlines: ${covering
               .map((r) => `${r.event}:${r.deadline ?? "(none)"}`)
               .join(", ")}`,
           });
         }
-      } else if (line.end?.precision === "month") {
-        const withMonth = scheduledOk.filter((rule) => monthPrecisionHint(rule) === line.end!.date);
+      } else if (finalEnd?.precision === "month") {
+        const withMonth = scheduledOk.filter((rule) => monthPrecisionHint(rule) === finalEnd!.date);
         if (withMonth.length === 0) {
           gaps.push({
             runtime: expected.runtime,
             line: line.id,
             kind: "deadline-mismatch",
-            detail: `month-precision end ${line.end.date} needs x-*.endOfLifeMonth=${line.end.date} on the covering scheduled rule`,
+            detail: `month-precision end ${finalEnd.date} needs x-*.endOfLifeMonth=${finalEnd.date} on the covering scheduled rule`,
           });
         }
       }
-    } else if (line.end !== undefined) {
+    } else if (finalEnd !== undefined) {
       // Ended lines with a scheduled covering rule still require that scheduled rule's date to match.
       const scheduled = covering.filter((rule) => SCHEDULED_EVENTS.has(rule.event));
       if (scheduled.length > 0) {
         const matched = scheduled.filter((rule) =>
-          deadlineMatchesOfficial(deadlineForVersion(rule, line.sampleVersion), line.end!),
+          deadlineMatchesOfficial(deadlineForVersion(rule, line.sampleVersion), finalEnd!),
         );
         if (matched.length === 0) {
           gaps.push({
             runtime: expected.runtime,
             line: line.id,
             kind: "deadline-mismatch",
-            detail: `official end ${line.end.date} (${line.end.precision}) does not match scheduled deadline(s) ${scheduled
+            detail: `official end ${finalEnd.date} (${finalEnd.precision}) does not match scheduled deadline(s) ${scheduled
               .map((r) => r.deadline ?? "(none)")
               .join(", ")}`,
           });
@@ -281,11 +299,11 @@ export async function checkRuntimeCoverage(root = ROOT): Promise<CoverageReport>
   const expected = await loadExpectedRuntimes(expectedDir, true);
   const runtimes: RuntimeCoverage[] = [];
   for (const entry of expected) {
-    const rules = await loadRegistryRulesForRoot(root, entry.registry, entry.purl);
+    const rules = await loadRegistryRulesForRoot(root, entry.registry, entry.purl, true);
     runtimes.push(assessRuntime(entry, rules));
     if (entry.officialImage) {
       const image = { ...entry, ...entry.officialImage, runtime: `${entry.runtime} (official image)` };
-      const imageRules = await loadRegistryRulesForRoot(root, image.registry, image.purl);
+      const imageRules = await loadRegistryRulesForRoot(root, image.registry, image.purl, true);
       runtimes.push(assessRuntime(image, imageRules));
     }
   }
@@ -296,6 +314,7 @@ export async function loadRegistryRulesForRoot(
   root: string,
   registryFile: string,
   purl: string,
+  includeActiveSupport = false,
 ): Promise<RegistryV2Rule[]> {
   const value = JSON.parse(await readFile(join(root, "registry", registryFile), "utf8")) as unknown;
   if (registryV2Issues(value).length > 0) {
@@ -304,7 +323,10 @@ export async function loadRegistryRulesForRoot(
   const registry = validateRegistryV2(value);
   const identity = purlIdentity(purl);
   return registry.rules.filter(
-    (rule) => !isSymbolRule(rule) && purlIdentity(rule.purl) === identity && END_EVENTS.has(rule.event),
+    (rule) =>
+      !isSymbolRule(rule) &&
+      purlIdentity(rule.purl) === identity &&
+      (END_EVENTS.has(rule.event) || (includeActiveSupport && rule.event === "end-of-active-support")),
   );
 }
 
