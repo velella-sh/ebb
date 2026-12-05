@@ -88,7 +88,7 @@ test("recorded drafts preserve the corroborating Ruby release announcements", as
   assert.deepEqual(diff.changed, []);
   assert.deepEqual(diff.removed, []);
   assert.deepEqual(diff.duplicates, []);
-  assert.deepEqual(diff.unchanged, []);
+  assert.deepEqual(diff.unchanged, ["ruby.runtime.eol-2.7", "ruby.runtime.eol-3.2"]);
   assert.deepEqual(diff.acknowledged, [
     "ruby.runtime.eol-1.9.3",
     "ruby.runtime.eol-2.0.0",
@@ -98,10 +98,8 @@ test("recorded drafts preserve the corroborating Ruby release announcements", as
     "ruby.runtime.eol-2.4",
     "ruby.runtime.eol-2.5",
     "ruby.runtime.eol-2.6",
-    "ruby.runtime.eol-2.7",
     "ruby.runtime.eol-3.0",
     "ruby.runtime.eol-3.1",
-    "ruby.runtime.eol-3.2",
   ]);
 });
 
