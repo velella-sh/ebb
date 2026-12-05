@@ -30,6 +30,18 @@ Rule fields follow the [Lifecycle Format rule schema](https://velella.sh/ebb/sch
 
 `predictions.csv` and `predictions.jsonl` contain one estimated end of life per covered component and release line from the separate [prediction table](https://velella.sh/ebb/formats/prediction.v1/). Only the rule export carries announced deadlines. Prediction columns are `dataVersion`, `predictionDataVersion`, `purl`, `line`, `lineVers`, `predictedDate`, `predictedDateLow`, `predictedDateHigh`, `predictedDatePrecision`, `predictionConfidence`, `method`, `modelVersion`, and `evidenceJson`. Estimates have limited coverage and are intended for planning. They do not enter the rule counts.
 
+## Update rhythm
+
+The weekly data release workflow runs on Wednesdays at 07:00 UTC, after the Monday source check and the Tuesday importers. It publishes a new signed snapshot only when evidence or rule data has changed since the previous release. Corrections appear in a later data version, and earlier tags stay available for citation.
+
+## Known gaps
+
+- The registry covers a selected set of ecosystems, products, and events, not the whole software supply chain. Read the [coverage report](https://velella.sh/ebb/coverage-report/) before treating a missing row as support.
+- Some rules have no announced date, so their `deadline` cell is empty.
+- Each rule carries the day its sources were checked. Check `sourceStatus` before relying on an old check.
+- Prediction estimates are for planning only and do not enter the rule counts.
+- Component counts across groups can overlap, as described above.
+
 ## Verify and reproduce
 
 Download the raw bundle, prediction table if present, checksum, signature, and snapshot files from the same release. Verify the signed checksum before trusting its contents. Run these commands from the download directory with Cosign and an SHA-256 utility.
