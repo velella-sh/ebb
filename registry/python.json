@@ -7383,17 +7383,25 @@
         {
           "title": "Python deprecations: pending removal in 3.14",
           "url": "https://docs.python.org/3/deprecations/pending-removal-in-3.14.html",
-          "accessedAt": "2026-10-21",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261022095515/https://docs.python.org/3/deprecations/pending-removal-in-3.14.html",
           "archivedAt": "2026-10-22"
+        },
+        {
+          "title": "CPython AST reference: old constant node classes deprecated since 3.8",
+          "url": "https://github.com/python/cpython/blob/60403a5409ff2c3f3b07dd2ca91a7a3e096839c7/Doc/library/ast.rst",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/60403a5409ff2c3f3b07dd2ca91a7a3e096839c7/Doc/library/ast.rst",
+          "archivedAt": "2024-10-07"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-10-21",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -7462,7 +7470,7 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "python.symbol.unittest.make-suite",
@@ -7566,17 +7574,25 @@
         {
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3/whatsnew/3.12.html",
-          "accessedAt": "2026-10-21",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261022093215/https://docs.python.org/3/whatsnew/3.12.html",
           "archivedAt": "2026-10-22"
+        },
+        {
+          "title": "CPython removal of the imp module",
+          "url": "https://github.com/python/cpython/blob/e1f14643dc0e6024f8df9ae975c3b05912a3cb28/Misc/NEWS.d/next/Library/2022-10-21-17-20-57.gh-issue-98040.3btbmA.rst",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/e1f14643dc0e6024f8df9ae975c3b05912a3cb28/Misc/NEWS.d/next/Library/2022-10-21-17-20-57.gh-issue-98040.3btbmA.rst",
+          "archivedAt": "2023-04-28"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-10-21",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -7617,7 +7633,7 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "python.symbol.imp.load-module",
@@ -7633,17 +7649,25 @@
         {
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3/whatsnew/3.12.html",
-          "accessedAt": "2026-10-21",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261022093215/https://docs.python.org/3/whatsnew/3.12.html",
           "archivedAt": "2026-10-22"
+        },
+        {
+          "title": "CPython removal of the imp module",
+          "url": "https://github.com/python/cpython/blob/e1f14643dc0e6024f8df9ae975c3b05912a3cb28/Misc/NEWS.d/next/Library/2022-10-21-17-20-57.gh-issue-98040.3btbmA.rst",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/e1f14643dc0e6024f8df9ae975c3b05912a3cb28/Misc/NEWS.d/next/Library/2022-10-21-17-20-57.gh-issue-98040.3btbmA.rst",
+          "archivedAt": "2023-04-28"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-10-21",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -7684,7 +7708,7 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "python.symbol.imp.new-module",
@@ -7700,17 +7724,25 @@
         {
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3/whatsnew/3.12.html",
-          "accessedAt": "2026-10-21",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261022093215/https://docs.python.org/3/whatsnew/3.12.html",
           "archivedAt": "2026-10-22"
+        },
+        {
+          "title": "CPython removal of the imp module",
+          "url": "https://github.com/python/cpython/blob/e1f14643dc0e6024f8df9ae975c3b05912a3cb28/Misc/NEWS.d/next/Library/2022-10-21-17-20-57.gh-issue-98040.3btbmA.rst",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/e1f14643dc0e6024f8df9ae975c3b05912a3cb28/Misc/NEWS.d/next/Library/2022-10-21-17-20-57.gh-issue-98040.3btbmA.rst",
+          "archivedAt": "2023-04-28"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-10-21",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -7751,7 +7783,7 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "python.symbol.imp.reload",
@@ -7767,17 +7799,25 @@
         {
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3/whatsnew/3.12.html",
-          "accessedAt": "2026-10-21",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261022093215/https://docs.python.org/3/whatsnew/3.12.html",
           "archivedAt": "2026-10-22"
+        },
+        {
+          "title": "CPython removal of the imp module",
+          "url": "https://github.com/python/cpython/blob/e1f14643dc0e6024f8df9ae975c3b05912a3cb28/Misc/NEWS.d/next/Library/2022-10-21-17-20-57.gh-issue-98040.3btbmA.rst",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/e1f14643dc0e6024f8df9ae975c3b05912a3cb28/Misc/NEWS.d/next/Library/2022-10-21-17-20-57.gh-issue-98040.3btbmA.rst",
+          "archivedAt": "2023-04-28"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-10-21",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -7818,7 +7858,7 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "python.symbol.imp.cache-from-source",
@@ -7834,17 +7874,25 @@
         {
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3/whatsnew/3.12.html",
-          "accessedAt": "2026-10-21",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261022093215/https://docs.python.org/3/whatsnew/3.12.html",
           "archivedAt": "2026-10-22"
+        },
+        {
+          "title": "CPython removal of the imp module",
+          "url": "https://github.com/python/cpython/blob/e1f14643dc0e6024f8df9ae975c3b05912a3cb28/Misc/NEWS.d/next/Library/2022-10-21-17-20-57.gh-issue-98040.3btbmA.rst",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/e1f14643dc0e6024f8df9ae975c3b05912a3cb28/Misc/NEWS.d/next/Library/2022-10-21-17-20-57.gh-issue-98040.3btbmA.rst",
+          "archivedAt": "2023-04-28"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-10-21",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -7885,7 +7933,7 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "python.symbol.imp.get-magic",
@@ -7901,17 +7949,25 @@
         {
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3/whatsnew/3.12.html",
-          "accessedAt": "2026-10-21",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261022093215/https://docs.python.org/3/whatsnew/3.12.html",
           "archivedAt": "2026-10-22"
+        },
+        {
+          "title": "CPython removal of the imp module",
+          "url": "https://github.com/python/cpython/blob/e1f14643dc0e6024f8df9ae975c3b05912a3cb28/Misc/NEWS.d/next/Library/2022-10-21-17-20-57.gh-issue-98040.3btbmA.rst",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/e1f14643dc0e6024f8df9ae975c3b05912a3cb28/Misc/NEWS.d/next/Library/2022-10-21-17-20-57.gh-issue-98040.3btbmA.rst",
+          "archivedAt": "2023-04-28"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-10-21",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -7952,7 +8008,7 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "python.symbol.imp.get-suffixes",
@@ -7968,17 +8024,25 @@
         {
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3/whatsnew/3.12.html",
-          "accessedAt": "2026-10-21",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261022093215/https://docs.python.org/3/whatsnew/3.12.html",
           "archivedAt": "2026-10-22"
+        },
+        {
+          "title": "CPython removal of the imp module",
+          "url": "https://github.com/python/cpython/blob/e1f14643dc0e6024f8df9ae975c3b05912a3cb28/Misc/NEWS.d/next/Library/2022-10-21-17-20-57.gh-issue-98040.3btbmA.rst",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/e1f14643dc0e6024f8df9ae975c3b05912a3cb28/Misc/NEWS.d/next/Library/2022-10-21-17-20-57.gh-issue-98040.3btbmA.rst",
+          "archivedAt": "2023-04-28"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-10-21",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -8019,7 +8083,7 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "python.symbol.imp.get-tag",
@@ -8035,17 +8099,25 @@
         {
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3/whatsnew/3.12.html",
-          "accessedAt": "2026-10-21",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261022093215/https://docs.python.org/3/whatsnew/3.12.html",
           "archivedAt": "2026-10-22"
+        },
+        {
+          "title": "CPython removal of the imp module",
+          "url": "https://github.com/python/cpython/blob/e1f14643dc0e6024f8df9ae975c3b05912a3cb28/Misc/NEWS.d/next/Library/2022-10-21-17-20-57.gh-issue-98040.3btbmA.rst",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/e1f14643dc0e6024f8df9ae975c3b05912a3cb28/Misc/NEWS.d/next/Library/2022-10-21-17-20-57.gh-issue-98040.3btbmA.rst",
+          "archivedAt": "2023-04-28"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-10-21",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -8086,7 +8158,7 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "python.symbol.imp.source-from-cache",
@@ -8102,17 +8174,25 @@
         {
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3/whatsnew/3.12.html",
-          "accessedAt": "2026-10-21",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261022093215/https://docs.python.org/3/whatsnew/3.12.html",
           "archivedAt": "2026-10-22"
+        },
+        {
+          "title": "CPython removal of the imp module",
+          "url": "https://github.com/python/cpython/blob/e1f14643dc0e6024f8df9ae975c3b05912a3cb28/Misc/NEWS.d/next/Library/2022-10-21-17-20-57.gh-issue-98040.3btbmA.rst",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/e1f14643dc0e6024f8df9ae975c3b05912a3cb28/Misc/NEWS.d/next/Library/2022-10-21-17-20-57.gh-issue-98040.3btbmA.rst",
+          "archivedAt": "2023-04-28"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-10-21",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -8153,7 +8233,7 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "python.symbol.imp.load-source",
@@ -8169,17 +8249,25 @@
         {
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3/whatsnew/3.12.html",
-          "accessedAt": "2026-10-21",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261022093215/https://docs.python.org/3/whatsnew/3.12.html",
           "archivedAt": "2026-10-22"
+        },
+        {
+          "title": "CPython removal of the imp module",
+          "url": "https://github.com/python/cpython/blob/e1f14643dc0e6024f8df9ae975c3b05912a3cb28/Misc/NEWS.d/next/Library/2022-10-21-17-20-57.gh-issue-98040.3btbmA.rst",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/e1f14643dc0e6024f8df9ae975c3b05912a3cb28/Misc/NEWS.d/next/Library/2022-10-21-17-20-57.gh-issue-98040.3btbmA.rst",
+          "archivedAt": "2023-04-28"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-10-21",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -8220,7 +8308,7 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "python.symbol.importlib.util.set-package",
@@ -8461,17 +8549,25 @@
         {
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3/whatsnew/3.12.html",
-          "accessedAt": "2026-10-21",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261022093215/https://docs.python.org/3/whatsnew/3.12.html",
           "archivedAt": "2026-10-22"
+        },
+        {
+          "title": "CPython removal of locale.format",
+          "url": "https://github.com/python/cpython/blob/cc0d5e568e1cd02ed71ade46e77789b3b2674871/Misc/NEWS.d/next/Library/2022-06-24-18-20-42.gh-issue-94226.8ZL4Fm.rst",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/cc0d5e568e1cd02ed71ade46e77789b3b2674871/Misc/NEWS.d/next/Library/2022-06-24-18-20-42.gh-issue-94226.8ZL4Fm.rst",
+          "archivedAt": "2022-06-26"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-10-21",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -8512,7 +8608,7 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "python.symbol.ssl.wrap-socket",
@@ -8755,17 +8851,25 @@
         {
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3/whatsnew/3.12.html",
-          "accessedAt": "2026-10-21",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261022093215/https://docs.python.org/3/whatsnew/3.12.html",
           "archivedAt": "2026-10-22"
+        },
+        {
+          "title": "CPython removal of deprecated sqlite3 features",
+          "url": "https://github.com/python/cpython/blob/00f22e8cc234aa52ec1f28094a170d7b87d0d08f/Misc/NEWS.d/next/Library/2022-05-09-11-55-04.gh-issue-92547.CzVZft.rst",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/00f22e8cc234aa52ec1f28094a170d7b87d0d08f/Misc/NEWS.d/next/Library/2022-05-09-11-55-04.gh-issue-92547.CzVZft.rst",
+          "archivedAt": "2022-05-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-10-21",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -8806,7 +8910,7 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "python.symbol.sqlite3.optimizedunicode",
@@ -8822,17 +8926,25 @@
         {
           "title": "What's New in Python 3.12",
           "url": "https://docs.python.org/3/whatsnew/3.12.html",
-          "accessedAt": "2026-10-21",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261022093215/https://docs.python.org/3/whatsnew/3.12.html",
           "archivedAt": "2026-10-22"
+        },
+        {
+          "title": "CPython removal of deprecated sqlite3 features",
+          "url": "https://github.com/python/cpython/blob/00f22e8cc234aa52ec1f28094a170d7b87d0d08f/Misc/NEWS.d/next/Library/2022-05-09-11-55-04.gh-issue-92547.CzVZft.rst",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/00f22e8cc234aa52ec1f28094a170d7b87d0d08f/Misc/NEWS.d/next/Library/2022-05-09-11-55-04.gh-issue-92547.CzVZft.rst",
+          "archivedAt": "2022-05-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-10-21",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -8873,7 +8985,7 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "python.symbol.io.openwrapper",
@@ -9041,17 +9153,25 @@
         {
           "title": "What's New in Python 3.13",
           "url": "https://docs.python.org/3/whatsnew/3.13.html",
-          "accessedAt": "2026-10-21",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261030203045/https://docs.python.org/3/whatsnew/3.13.html",
           "archivedAt": "2026-10-30"
+        },
+        {
+          "title": "CPython removal of locale.resetlocale",
+          "url": "https://github.com/python/cpython/blob/0cb6b9b0db5df6b3f902e86eb3d4a1e504afb851/Misc/NEWS.d/next/Library/2023-05-23-04-01-27.gh-issue-104783.QyhIoq.rst",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/0cb6b9b0db5df6b3f902e86eb3d4a1e504afb851/Misc/NEWS.d/next/Library/2023-05-23-04-01-27.gh-issue-104783.QyhIoq.rst",
+          "archivedAt": "2023-06-06"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-10-21",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -9092,7 +9212,7 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "python.symbol.webbrowser.macosx",
@@ -9108,17 +9228,25 @@
         {
           "title": "What's New in Python 3.13",
           "url": "https://docs.python.org/3/whatsnew/3.13.html",
-          "accessedAt": "2026-10-21",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261030203045/https://docs.python.org/3/whatsnew/3.13.html",
           "archivedAt": "2026-10-30"
+        },
+        {
+          "title": "CPython 3.13 removal entry for webbrowser.MacOSX",
+          "url": "https://github.com/python/cpython/blob/5ab4bc05c459f25c9d1dcb9b20f10bbd7e6eae5e/Misc/NEWS.d/next/Library/2023-05-23-21-25-54.gh-issue-104804.78fiE6.rst",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/5ab4bc05c459f25c9d1dcb9b20f10bbd7e6eae5e/Misc/NEWS.d/next/Library/2023-05-23-21-25-54.gh-issue-104804.78fiE6.rst",
+          "archivedAt": "2023-05-26"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-10-21",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -9159,7 +9287,7 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "python.symbol.urllib.request.urlopen-cafile",
@@ -9175,17 +9303,25 @@
         {
           "title": "What's New in Python 3.13",
           "url": "https://docs.python.org/3/whatsnew/3.13.html",
-          "accessedAt": "2026-10-21",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261030203045/https://docs.python.org/3/whatsnew/3.13.html",
           "archivedAt": "2026-10-30"
+        },
+        {
+          "title": "CPython 3.13 removal entry for urlopen TLS parameters",
+          "url": "https://github.com/python/cpython/blob/2587b9f64eefde803a5e0b050171ad5f6654f31b/Misc/NEWS.d/next/Library/2023-06-06-16-00-03.gh-issue-105382.A1LgzA.rst",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/2587b9f64eefde803a5e0b050171ad5f6654f31b/Misc/NEWS.d/next/Library/2023-06-06-16-00-03.gh-issue-105382.A1LgzA.rst",
+          "archivedAt": "2023-06-06"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-10-21",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -9243,7 +9379,7 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "python.symbol.typing.bytestring",
@@ -9259,17 +9395,25 @@
         {
           "title": "Python deprecations: pending removal in 3.17",
           "url": "https://docs.python.org/3/deprecations/pending-removal-in-3.17.html",
-          "accessedAt": "2026-10-21",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261021000000/https://docs.python.org/3/deprecations/pending-removal-in-3.17.html",
           "archivedAt": "2026-10-21"
+        },
+        {
+          "title": "CPython release entry confirms typing.ByteString deprecation and planned removal",
+          "url": "https://github.com/python/cpython/blob/293b05c09b4f4bd169086e3924162104254c7766/Misc/NEWS.d/next/Library/2025-09-18-14-21-57.gh-issue-118803.2JPbto.rst",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/293b05c09b4f4bd169086e3924162104254c7766/Misc/NEWS.d/next/Library/2025-09-18-14-21-57.gh-issue-118803.2JPbto.rst",
+          "archivedAt": "2025-09-18"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-10-21",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -9310,7 +9454,7 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "python.symbol.platform.java-ver",
@@ -9472,17 +9616,25 @@
         {
           "title": "What's New in Python 3.13",
           "url": "https://docs.python.org/3/whatsnew/3.13.html",
-          "accessedAt": "2026-10-21",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261030203045/https://docs.python.org/3/whatsnew/3.13.html",
           "archivedAt": "2026-10-30"
+        },
+        {
+          "title": "CPython 3.13 deprecation entry for glob0 and glob1",
+          "url": "https://github.com/python/cpython/blob/fc8007ee3635db6ab73e132ebff987c910b6d538/Misc/NEWS.d/next/Library/2024-03-29-15-58-01.gh-issue-117337.7w3Qwp.rst",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/fc8007ee3635db6ab73e132ebff987c910b6d538/Misc/NEWS.d/next/Library/2024-03-29-15-58-01.gh-issue-117337.7w3Qwp.rst",
+          "archivedAt": "2024-04-01"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-10-21",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -9530,7 +9682,7 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "python.symbol.http.server.cgihttprequesthandler",
@@ -9766,17 +9918,25 @@
         {
           "title": "Python deprecations: pending removal in 3.16",
           "url": "https://docs.python.org/3/deprecations/pending-removal-in-3.16.html",
-          "accessedAt": "2026-10-21",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261021000000/https://docs.python.org/3/deprecations/pending-removal-in-3.16.html",
           "archivedAt": "2026-10-21"
+        },
+        {
+          "title": "CPython 3.16 removal entry records the sysconfig deprecation in 3.14",
+          "url": "https://github.com/python/cpython/blob/9d07159cda9390c5714d46447ca918bae9fb8dcb/Misc/NEWS.d/next/Library/2026-05-07-17-35-47.gh-issue-149499.G2ER-R.rst",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/python/cpython/9d07159cda9390c5714d46447ca918bae9fb8dcb/Misc/NEWS.d/next/Library/2026-05-07-17-35-47.gh-issue-149499.G2ER-R.rst",
+          "archivedAt": "2026-05-07"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-10-21",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -9817,7 +9977,7 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "python.module.distutils.removed",

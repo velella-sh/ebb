@@ -21,6 +21,8 @@ import { readCalendars } from "./managed-calendars.js";
 import { managedImporter } from "./managed-draft.js";
 import { mavenRelocationImporter } from "./java-2.js";
 import { kubernetesDeprecationGuideImporter } from "./kubernetes-1.js";
+import { selectedHelmImporter } from "./helm-deprecated.js";
+import { kubernetesGateImporter } from "./kubernetes-gates.js";
 import { kubernetesReleasesImporter } from "./kubernetes-2.js";
 import { rustToolchainImporter } from "./rust-1.js";
 import { rustYankedImporter } from "./rust-2.js";
@@ -39,6 +41,7 @@ import { gcloudFunctionsRuntimesImporter } from "./serverless-2.js";
 import { swiftAppStoreImporter } from "./swift-1.js";
 import { terraformCliImporter } from "./terraform-1.js";
 import { terraformProviderGuidesImporter } from "./terraform-2.js";
+import { terraformSchemaImporter } from "./terraform-3.js";
 import { runtimeSupportImporter } from "./runtime-support.js";
 import { imageVariantsImporter } from "./image-variants.js";
 import type { RegisteredImporter } from "./types.js";
@@ -70,6 +73,8 @@ export const importers: readonly RegisteredImporter[] = [
   mavenRelocationImporter,
   kubernetesDeprecationGuideImporter,
   kubernetesReleasesImporter,
+  kubernetesGateImporter(),
+  selectedHelmImporter,
   nodejsScheduleImporter,
   npmDeprecatedImporter,
   osvImporter,
@@ -90,4 +95,5 @@ export const importers: readonly RegisteredImporter[] = [
   swiftAppStoreImporter,
   terraformCliImporter,
   terraformProviderGuidesImporter,
+  terraformSchemaImporter([]),
 ];

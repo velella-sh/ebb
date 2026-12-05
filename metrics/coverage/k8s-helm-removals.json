@@ -1277,8 +1277,8 @@
   },
   "helm": {
     "selected": 1000,
-    "observed": 62,
-    "chartWideDeprecated": 11,
+    "observed": 82,
+    "chartWideDeprecated": 12,
     "olderOnly": 1,
     "covered": 0,
     "gaps": [
@@ -1739,26 +1739,6 @@
         "reason": "Publisher index URL awaits verification"
       },
       {
-        "chart": "hashicorp/vault",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "hashicorp/consul",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "hashicorp/terraform",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "hashicorp/vault-secrets-operator",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "hashicorp/waypoint",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
         "chart": "gitlab/gitlab",
         "reason": "Publisher index URL awaits verification"
       },
@@ -1795,32 +1775,8 @@
         "reason": "Publisher index URL awaits verification"
       },
       {
-        "chart": "aws/aws-load-balancer-controller",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "aws/aws-node-termination-handler",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "aws/aws-for-fluent-bit",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "aws/aws-vpc-cni",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
         "chart": "aws/csi-secrets-store-provider-aws",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "aws/aws-cloudwatch-metrics",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "aws/cni-metrics-helper",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "No registry rule covers the publisher's flagged chart versions"
       },
       {
         "chart": "cilium/cilium",
@@ -2191,38 +2147,6 @@
         "reason": "Publisher index URL awaits verification"
       },
       {
-        "chart": "victoriametrics/victoria-metrics-k8s-stack",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "victoriametrics/victoria-metrics-cluster",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "victoriametrics/victoria-metrics-operator",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "victoriametrics/victoria-logs-single",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "victoriametrics/victoria-metrics-single",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "victoriametrics/victoria-metrics-agent",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "victoriametrics/victoria-metrics-alert",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
-        "chart": "victoriametrics/victoria-logs-collector",
-        "reason": "Publisher index URL awaits verification"
-      },
-      {
         "chart": "minecraft-server-charts/minecraft",
         "reason": "Publisher index URL awaits verification"
       },
@@ -2344,23 +2268,23 @@
       },
       {
         "chart": "atlassian-data-center/jira",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "No unambiguous newest chart entry with a creation timestamp"
       },
       {
         "chart": "atlassian-data-center/confluence",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "No unambiguous newest chart entry with a creation timestamp"
       },
       {
         "chart": "atlassian-data-center/bitbucket",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "No unambiguous newest chart entry with a creation timestamp"
       },
       {
         "chart": "atlassian-data-center/crowd",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "No unambiguous newest chart entry with a creation timestamp"
       },
       {
         "chart": "atlassian-data-center/bamboo",
-        "reason": "Publisher index URL awaits verification"
+        "reason": "No unambiguous newest chart entry with a creation timestamp"
       },
       {
         "chart": "coredns/coredns",

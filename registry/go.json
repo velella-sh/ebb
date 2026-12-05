@@ -1013,12 +1013,19 @@
         {
           "title": "Go 1.16 release notes: Deprecation of io/ioutil",
           "url": "https://go.dev/doc/go1.16#ioutil",
-          "accessedAt": "2026-12-02"
+          "accessedAt": "2026-12-05"
+        },
+        {
+          "title": "Go 1.16 implementation documents the io/ioutil replacements",
+          "url": "https://github.com/golang/go/blob/go1.16/src/io/ioutil/ioutil.go",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/golang/go/f21be2fdc6f1becdbed1592ea0b245cdeedc5ac8/src/io/ioutil/ioutil.go",
+          "archivedAt": "2021-02-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-02",
-        "reviewedAt": "2026-12-02",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "method": "manual",
         "checks": [
@@ -1047,7 +1054,7 @@
         "scope": "source"
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record, no second official document or sole-publisher note."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record."
     },
     {
       "id": "go.godebug.asynctimerchan.removed",
@@ -1063,12 +1070,19 @@
         {
           "title": "Go 1.27 release notes: Runtime",
           "url": "https://go.dev/doc/go1.27#runtime",
-          "accessedAt": "2026-12-02"
+          "accessedAt": "2026-12-05"
+        },
+        {
+          "title": "Go runtime change removes the asynctimerchan GODEBUG setting",
+          "url": "https://github.com/golang/go/blob/a5bc606a68917caf9bc21d2f090b3bdfef92aa42/src/internal/godebugs/table.go",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/golang/go/a5bc606a68917caf9bc21d2f090b3bdfef92aa42/src/internal/godebugs/table.go",
+          "archivedAt": "2026-05-26"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-02",
-        "reviewedAt": "2026-12-02",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "method": "manual",
         "checks": [
@@ -1103,7 +1117,7 @@
         "scope": "source"
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record, no second official document or sole-publisher note."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record."
     }
   ]
 }

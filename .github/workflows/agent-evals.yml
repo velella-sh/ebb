@@ -1,13 +1,18 @@
 name: Agent evaluations
 
-# Real evaluation of AI coding agents (Claude Code, Codex) with and without Ebb.
-# Runs only on manual dispatch and uses secrets for real API calls.
-# Never runs on a schedule or on pull requests from forks.
+# Manual evaluation of dependency picks or all 50 MCP tool tasks with both agents.
+# MCP tool runs require the owner opt-in and an explicit task cap. A scheduled run
+# requires a hard provider token limit across every internal model call.
 on:
   workflow_dispatch:
     inputs:
+      suite:
+        description: Benchmark suite to run
+        type: choice
+        options: [dependency-picks, mcp-tools]
+        default: dependency-picks
       repetitions:
-        description: Number of repetitions per task and mode
+        description: Repetitions per task and mode for the dependency-picks suite
         type: number
         default: 3
 
@@ -21,7 +26,8 @@ concurrency:
 jobs:
   evals:
     runs-on: ubuntu-latest
-    if: github.repository == 'velella-sh/ebb'
+    if: github.repository == 'velella-sh/ebb' && inputs.suite == 'dependency-picks'
+      && github.ref_name == github.event.repository.default_branch
     timeout-minutes: 60
     steps:
       - name: Checkout repository
@@ -45,8 +51,9 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          REPETITIONS: ${{ inputs.repetitions }}
         run: |
-          node dist/tools/eval-agents.js --real --repetitions ${{ inputs.repetitions }}
+          node dist/tools/eval-agents.js --real --repetitions "$REPETITIONS"
 
       - name: Upload evaluation artifacts
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -55,3 +62,48 @@ jobs:
           path: |
             evals/agents/results.json
             evals/agents/REPORT.md
+
+  mcp-tools:
+    if: github.repository == 'velella-sh/ebb' && inputs.suite == 'mcp-tools'
+      && github.ref_name == github.event.repository.default_branch && vars.EBB_MCP_EVAL_MANUAL == 'true'
+    runs-on: ubuntu-latest
+    environment: mcp-agent-evals
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install pinned evaluation CLIs
+        env:
+          CLAUDE_VERSION: ${{ vars.EBB_MCP_EVAL_CLAUDE_VERSION }}
+          CODEX_VERSION: ${{ vars.EBB_MCP_EVAL_CODEX_VERSION }}
+        run: |
+          for version in "$CLAUDE_VERSION" "$CODEX_VERSION"; do
+            if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+              echo 'Both evaluation CLIs require exact version pins.' >&2
+              exit 1
+            fi
+          done
+          npm install --prefix "$RUNNER_TEMP/ebb-agent-cli" --no-audit --no-fund --save-exact \
+            "@anthropic-ai/claude-code@$CLAUDE_VERSION" "@openai/codex@$CODEX_VERSION"
+          echo "$RUNNER_TEMP/ebb-agent-cli/node_modules/.bin" >> "$GITHUB_PATH"
+      - run: npm ci
+      - run: npm run build
+      - name: Record all MCP tool tasks in both real runners
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_MODEL: ${{ vars.EBB_MCP_EVAL_CLAUDE_MODEL }}
+          OPENAI_MODEL: ${{ vars.EBB_MCP_EVAL_CODEX_MODEL }}
+          EBB_MCP_EVAL_TASK_CAP: ${{ vars.EBB_MCP_EVAL_TASK_CAP }}
+        run: node dist/tools/eval-agents.js --real --tool-tasks "$RUNNER_TEMP/mcp-eval-results.json"
+      - name: Upload the evaluation candidate
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mcp-eval-candidate
+          path: ${{ runner.temp }}/mcp-eval-results.json
+          if-no-files-found: error

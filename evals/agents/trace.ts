@@ -1,5 +1,5 @@
-import { appendFileSync } from "node:fs";
-import { pathToFileURL } from "node:url";
+import { appendFileSync, readFileSync } from "node:fs";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { McpServer, listenStdio } from "../../src/mcp/index.js";
 import type { JsonRpcResponse, McpToolResult } from "../../src/mcp/types.js";
 
@@ -8,11 +8,12 @@ export interface ToolCall {
   arguments: unknown;
   structuredContent?: Record<string, unknown>;
   isError: boolean;
+  result?: unknown;
 }
 
 const secretField = /api[-_ ]?key|authorization|cookie|credential|password|secret|token/iu;
 
-function redact(text: string): string {
+export function redactTraceText(text: string): string {
   for (const [name, value] of Object.entries(process.env)) {
     if (secretField.test(name) && value && value.length >= 8) text = text.replaceAll(value, "[redacted]");
   }
@@ -23,11 +24,11 @@ function redact(text: string): string {
 }
 
 function sanitize(value: unknown): unknown {
-  if (typeof value === "string") return redact(value);
+  if (typeof value === "string") return redactTraceText(value);
   if (Array.isArray(value)) return value.map(sanitize);
   if (typeof value === "object" && value !== null) {
     return Object.fromEntries(
-      Object.entries(value).map(([name, item]) => [redact(name), secretField.test(name) ? "[redacted]" : sanitize(item)]),
+      Object.entries(value).map(([name, item]) => [redactTraceText(name), secretField.test(name) ? "[redacted]" : sanitize(item)]),
     );
   }
   return value;
@@ -50,9 +51,23 @@ class TracingServer extends McpServer {
       arguments: request.params.arguments ?? {},
       ...(result?.structuredContent ? { structuredContent: result.structuredContent } : {}),
       isError: Boolean(response.error || result?.isError),
+      result: response.error ?? result,
     };
     appendFileSync(this.tracePath, `${JSON.stringify(sanitize(call))}\n`, { mode: 0o600 });
     return response;
+  }
+}
+
+export function traceCommand(tracePath: string): { command: string; args: string[] } {
+  return { command: process.execPath, args: [fileURLToPath(import.meta.url), tracePath] };
+}
+
+export function readToolTrace(tracePath: string): ToolCall[] {
+  try {
+    return readFileSync(tracePath, "utf8").trim().split("\n").filter(Boolean).map((line) => JSON.parse(line) as ToolCall);
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return [];
+    throw error;
   }
 }
 

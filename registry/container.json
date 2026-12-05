@@ -3015,14 +3015,21 @@
         {
           "title": "Debian Bookworm release information",
           "url": "https://www.debian.org/releases/bookworm/",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261128135427/https://www.debian.org/releases/bookworm/",
           "archivedAt": "2026-11-28"
+        },
+        {
+          "title": "Debian Bookworm LTS team handover announcement",
+          "url": "https://www.debian.org/News/2026/20260712",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261203221856/https://www.debian.org/News/2026/20260712",
+          "archivedAt": "2026-12-03"
         }
       ],
       "provenance": {
         "observedAt": "2026-11-28",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "method": "manual",
         "checks": [
@@ -3044,10 +3051,13 @@
             "at": "2026-11-30",
             "tool": "review-trail@cee2d49"
           }
+        ],
+        "reviewers": [
+          "codex-agent"
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record, no second official document or sole-publisher note."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record."
     },
     {
       "id": "container.host-debian.eol-11-and-older",
