@@ -29,7 +29,7 @@ export function proposeConfidence(
     const explanation =
       proposed !== allowed.level
         ? `Explicit ${proposed} level retained. Allowed level is ${allowed.level}: ${reason}.`
-        : `Recorded evidence: ${reason}.`;
+        : `${reason.charAt(0).toUpperCase()}${reason.slice(1)}.`;
     updated.confidenceNote = explanation + (rule.confidenceNote?.trim() ? ` Prior note: ${rule.confidenceNote}` : "");
   }
   return { current, updated, reason };

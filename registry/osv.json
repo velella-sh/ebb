@@ -49,7 +49,9 @@
           "GHSA-p8p7-x288-28g6"
         ],
         "ruleId": "npm.package.request.deprecated"
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "osv.pypi.pycrypto",
@@ -108,7 +110,9 @@
           "PYSEC-2018-97"
         ],
         "ruleId": "python.package.pycrypto.obsolete"
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     }
   ]
 }

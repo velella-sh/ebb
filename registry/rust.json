@@ -106,7 +106,9 @@
             "purpose": "Review the lints the newer toolchain reports."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "rust.toolchain.end-of-support-1.99-and-older",
@@ -210,7 +212,9 @@
             "purpose": "Review the lints the newer toolchain reports."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "rust.crate.failure.unmaintained",
@@ -284,7 +288,9 @@
             "ensure"
           ]
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "rust.crate.tempdir.unmaintained",
@@ -355,7 +361,9 @@
             "TempDir::new"
           ]
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "rust.crate.atty.unmaintained",
@@ -427,7 +435,9 @@
             "isnt"
           ]
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "rust.crate.ansi-term.unmaintained",
@@ -490,7 +500,9 @@
           "language": "rust",
           "module": "ansi_term"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     }
   ]
 }

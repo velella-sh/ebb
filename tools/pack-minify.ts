@@ -28,11 +28,15 @@ function pack(cwd: string, args: string[]): PackResult {
   return result;
 }
 
+function compactJson(raw: Buffer): Buffer {
+  return Buffer.from(JSON.stringify(JSON.parse(raw.toString("utf8"))));
+}
+
 export function packRegistryJson(path: string, root: string): Buffer {
   const raw = readFileSync(join(root, path));
   // The signed dataset's prediction table also ships in npm. Preserve its published hash.
   if (path === "registry/tables/predictions.json") return raw;
-  return Buffer.from(JSON.stringify(JSON.parse(raw.toString("utf8"))));
+  return compactJson(raw);
 }
 
 export function packRelease(
@@ -49,6 +53,14 @@ export function packRelease(
 
       if (/^registry\/(?:tables\/)?[^/]+\.json$/u.test(path)) {
         const content = packRegistryJson(path, root);
+        writeFileSync(target, content);
+        if (content.length < size) options.report?.(`${path}: ${size - content.length} bytes saved`);
+      } else if (
+        /^schemas\/[^/]+\.schema\.json$/u.test(path) ||
+        /^conformance\/(?:[^/]+\.schema|vectors\/[^/]+)\.json$/u.test(path)
+      ) {
+        // Compact unsigned npm copies. The standalone conformance archive uses the original source bytes.
+        const content = compactJson(readFileSync(source));
         writeFileSync(target, content);
         if (content.length < size) options.report?.(`${path}: ${size - content.length} bytes saved`);
       } else {

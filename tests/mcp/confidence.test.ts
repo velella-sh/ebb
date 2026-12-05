@@ -55,7 +55,7 @@ describe("MCP confidence reporting", () => {
       params: {
         name: "check",
         arguments: {
-          purl: "pkg:npm/request@2.88.2",
+          purl: "pkg:generic/python@3.10.14",
         },
       },
     });

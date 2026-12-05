@@ -81,7 +81,9 @@
             "purpose": "Confirm active Deno runtime version."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "deno.runtime.eol-0.x",
@@ -159,7 +161,9 @@
             "purpose": "Confirm active Deno runtime version."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "deno.bun.runtime.eol-1.0",
@@ -243,7 +247,9 @@
             "purpose": "Confirm active Bun runtime version."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "deno.bun.runtime.eol-0.x",
@@ -327,7 +333,9 @@
             "purpose": "Confirm active Bun runtime version."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "deno.runtime.lts-2-1.end-of-support",
@@ -403,7 +411,9 @@
             "purpose": "Confirm active Deno runtime version."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record, no second official document or sole-publisher note."
     },
     {
       "id": "deno.runtime.lts-2-2.end-of-support",
@@ -479,7 +489,9 @@
             "purpose": "Confirm active Deno runtime version."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record, no second official document or sole-publisher note."
     },
     {
       "id": "deno.runtime.lts-2-5.end-of-support",
@@ -555,7 +567,9 @@
             "purpose": "Confirm active Deno runtime version."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record, no second official document or sole-publisher note."
     },
     {
       "id": "deno.runtime.lts-2-9.scheduled-end-of-support",
@@ -619,7 +633,9 @@
             "purpose": "Confirm active Deno runtime version."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record, no second official document or sole-publisher note."
     }
   ]
 }

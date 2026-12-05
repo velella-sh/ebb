@@ -102,7 +102,9 @@
             "purpose": "Build and test the Swift package on the toolchain that matches the new Xcode."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "swift.xcode.app-store-15-through-25",
@@ -189,7 +191,9 @@
             "purpose": "Build and test the Swift package on the toolchain that matches the new Xcode."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "swift.app-store.ios-below-13",
@@ -273,7 +277,9 @@
             "purpose": "Build the app for iOS with the raised deployment target before uploading."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     }
   ]
 }

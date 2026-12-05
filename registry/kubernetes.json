@@ -115,7 +115,9 @@
             "purpose": "For a Helm chart, render it and validate the output."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "kubernetes.networking-k8s-io.ingress.v1beta1.removed",
@@ -230,7 +232,9 @@
             "purpose": "For a Helm chart, render it and validate the output."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "kubernetes.batch.cronjob.v1beta1.removed",
@@ -337,7 +341,9 @@
             "purpose": "For a Helm chart, render it and validate the output."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "kubernetes.policy.podsecuritypolicy.v1beta1.removed",
@@ -425,7 +431,9 @@
             "purpose": "Validate the remaining manifests against the target Kubernetes version."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "kubernetes.autoscaling.horizontalpodautoscaler.v2beta2.removed",
@@ -532,7 +540,9 @@
             "purpose": "For a Helm chart, render it and validate the output."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "kubernetes.admissionregistration-k8s-io.mutatingwebhookconfiguration.v1beta1.removed",
@@ -645,7 +655,9 @@
             "purpose": "For a Helm chart, render it and validate the output."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "kubernetes.admissionregistration-k8s-io.validatingwebhookconfiguration.v1beta1.removed",
@@ -758,7 +770,9 @@
             "purpose": "For a Helm chart, render it and validate the output."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "kubernetes.apiextensions-k8s-io.customresourcedefinition.v1beta1.removed",
@@ -871,7 +885,9 @@
             "purpose": "For a Helm chart, render it and validate the output."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "kubernetes.apiregistration-k8s-io.apiservice.v1beta1.removed",
@@ -984,7 +1000,9 @@
             "purpose": "For a Helm chart, render it and validate the output."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "kubernetes.apps.daemonset.v1beta2.removed",
@@ -1097,7 +1115,9 @@
             "purpose": "For a Helm chart, render it and validate the output."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "kubernetes.apps.deployment.v1beta1.removed",
@@ -1210,7 +1230,9 @@
             "purpose": "For a Helm chart, render it and validate the output."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "kubernetes.apps.deployment.v1beta2.removed",
@@ -1323,7 +1345,9 @@
             "purpose": "For a Helm chart, render it and validate the output."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "kubernetes.apps.replicaset.v1beta1.removed",
@@ -1436,7 +1460,9 @@
             "purpose": "For a Helm chart, render it and validate the output."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "kubernetes.apps.replicaset.v1beta2.removed",
@@ -1549,7 +1575,9 @@
             "purpose": "For a Helm chart, render it and validate the output."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "kubernetes.apps.statefulset.v1beta1.removed",
@@ -1662,7 +1690,9 @@
             "purpose": "For a Helm chart, render it and validate the output."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "kubernetes.apps.statefulset.v1beta2.removed",
@@ -1775,7 +1805,9 @@
             "purpose": "For a Helm chart, render it and validate the output."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "kubernetes.authentication-k8s-io.tokenreview.v1beta1.removed",
@@ -1888,7 +1920,9 @@
             "purpose": "For a Helm chart, render it and validate the output."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "kubernetes.authorization-k8s-io.localsubjectaccessreview.v1beta1.removed",
@@ -2001,7 +2035,9 @@
             "purpose": "For a Helm chart, render it and validate the output."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "kubernetes.authorization-k8s-io.selfsubjectaccessreview.v1beta1.removed",
@@ -2114,7 +2150,9 @@
             "purpose": "For a Helm chart, render it and validate the output."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "kubernetes.authorization-k8s-io.selfsubjectrulesreview.v1beta1.removed",
@@ -2227,7 +2265,9 @@
             "purpose": "For a Helm chart, render it and validate the output."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "kubernetes.authorization-k8s-io.subjectaccessreview.v1beta1.removed",
@@ -2340,7 +2380,9 @@
             "purpose": "For a Helm chart, render it and validate the output."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "kubernetes.autoscaling.horizontalpodautoscaler.v2beta1.removed",
@@ -2453,7 +2495,9 @@
             "purpose": "For a Helm chart, render it and validate the output."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "kubernetes.certificates-k8s-io.certificatesigningrequest.v1beta1.removed",
@@ -2566,7 +2610,9 @@
             "purpose": "For a Helm chart, render it and validate the output."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "kubernetes.coordination-k8s-io.lease.v1beta1.removed",
@@ -2679,7 +2725,9 @@
             "purpose": "For a Helm chart, render it and validate the output."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "kubernetes.discovery-k8s-io.endpointslice.v1beta1.removed",
@@ -2792,7 +2840,9 @@
             "purpose": "For a Helm chart, render it and validate the output."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "kubernetes.events-k8s-io.event.v1beta1.removed",
@@ -2905,7 +2955,9 @@
             "purpose": "For a Helm chart, render it and validate the output."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "kubernetes.extensions.daemonset.v1beta1.removed",
@@ -3018,7 +3070,9 @@
             "purpose": "For a Helm chart, render it and validate the output."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "kubernetes.extensions.deployment.v1beta1.removed",
@@ -3131,7 +3185,9 @@
             "purpose": "For a Helm chart, render it and validate the output."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "kubernetes.extensions.networkpolicy.v1beta1.removed",
@@ -3244,7 +3300,9 @@
             "purpose": "For a Helm chart, render it and validate the output."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "kubernetes.extensions.podsecuritypolicy.v1beta1.removed",
@@ -3341,7 +3399,9 @@
             "purpose": "For a Helm chart, render it and validate the output."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "kubernetes.extensions.replicaset.v1beta1.removed",
@@ -3454,7 +3514,9 @@
             "purpose": "For a Helm chart, render it and validate the output."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "kubernetes.flowcontrol-apiserver-k8s-io.flowschema.v1beta1.removed",
@@ -3567,7 +3629,9 @@
           "vers": "vers:semver/1.0.0",
           "note": "Served since Kubernetes 1.29. For clusters on 1.26–1.28, follow the historical v1beta2 migration path."
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "kubernetes.flowcontrol-apiserver-k8s-io.flowschema.v1beta2.removed",
@@ -3680,7 +3744,9 @@
             "purpose": "For a Helm chart, render it and validate the output."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "kubernetes.flowcontrol-apiserver-k8s-io.flowschema.v1beta3.removed",
@@ -3793,7 +3859,9 @@
             "purpose": "For a Helm chart, render it and validate the output."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "kubernetes.flowcontrol-apiserver-k8s-io.prioritylevelconfiguration.v1beta1.removed",
@@ -3906,7 +3974,9 @@
           "vers": "vers:semver/1.0.0",
           "note": "Served since Kubernetes 1.29. For clusters on 1.26–1.28, follow the historical v1beta2 migration path."
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "kubernetes.flowcontrol-apiserver-k8s-io.prioritylevelconfiguration.v1beta2.removed",
@@ -4019,7 +4089,9 @@
             "purpose": "For a Helm chart, render it and validate the output."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "kubernetes.flowcontrol-apiserver-k8s-io.prioritylevelconfiguration.v1beta3.removed",
@@ -4132,7 +4204,9 @@
             "purpose": "For a Helm chart, render it and validate the output."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "kubernetes.networking-k8s-io.ingressclass.v1beta1.removed",
@@ -4245,7 +4319,9 @@
             "purpose": "For a Helm chart, render it and validate the output."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "kubernetes.node-k8s-io.runtimeclass.v1beta1.removed",
@@ -4358,7 +4434,9 @@
             "purpose": "For a Helm chart, render it and validate the output."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "kubernetes.policy.poddisruptionbudget.v1beta1.removed",
@@ -4471,7 +4549,9 @@
             "purpose": "For a Helm chart, render it and validate the output."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "kubernetes.rbac-authorization-k8s-io.clusterrole.v1beta1.removed",
@@ -4584,7 +4664,9 @@
             "purpose": "For a Helm chart, render it and validate the output."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "kubernetes.rbac-authorization-k8s-io.clusterrolebinding.v1beta1.removed",
@@ -4697,7 +4779,9 @@
             "purpose": "For a Helm chart, render it and validate the output."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "kubernetes.rbac-authorization-k8s-io.role.v1beta1.removed",
@@ -4810,7 +4894,9 @@
             "purpose": "For a Helm chart, render it and validate the output."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "kubernetes.rbac-authorization-k8s-io.rolebinding.v1beta1.removed",
@@ -4923,7 +5009,9 @@
             "purpose": "For a Helm chart, render it and validate the output."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "kubernetes.scheduling-k8s-io.priorityclass.v1beta1.removed",
@@ -5036,7 +5124,9 @@
             "purpose": "For a Helm chart, render it and validate the output."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "kubernetes.storage-k8s-io.csidriver.v1beta1.removed",
@@ -5149,7 +5239,9 @@
             "purpose": "For a Helm chart, render it and validate the output."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "kubernetes.storage-k8s-io.csinode.v1beta1.removed",
@@ -5262,7 +5354,9 @@
             "purpose": "For a Helm chart, render it and validate the output."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "kubernetes.storage-k8s-io.csistoragecapacity.v1beta1.removed",
@@ -5375,7 +5469,9 @@
             "purpose": "For a Helm chart, render it and validate the output."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "kubernetes.storage-k8s-io.storageclass.v1beta1.removed",
@@ -5488,7 +5584,9 @@
             "purpose": "For a Helm chart, render it and validate the output."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "kubernetes.storage-k8s-io.volumeattachment.v1beta1.removed",
@@ -5601,7 +5699,9 @@
             "purpose": "For a Helm chart, render it and validate the output."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "kubernetes.helm.repository.stable.end-of-life",
@@ -5676,7 +5776,9 @@
             "purpose": "Render the chart and validate the output against Kubernetes schemas."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "kubernetes.helm.repository.incubator.end-of-life",
@@ -5751,7 +5853,9 @@
             "purpose": "Render the chart and validate the output against Kubernetes schemas."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "kubernetes.release.end-of-life-1.36",
@@ -5849,7 +5953,9 @@
             "purpose": "Confirm every node runs a compatible version."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "kubernetes.release.end-of-life-1.35",
@@ -5947,7 +6053,9 @@
             "purpose": "Confirm every node runs a compatible version."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "kubernetes.release.end-of-life-1.34",
@@ -6045,7 +6153,9 @@
             "purpose": "Confirm every node runs a compatible version."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "kubernetes.release.end-of-life-1.33",
@@ -6143,7 +6253,9 @@
             "purpose": "Confirm every node runs a compatible version."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "kubernetes.release.end-of-life-1.32",
@@ -6241,7 +6353,9 @@
             "purpose": "Confirm every node runs a compatible version."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "kubernetes.release.end-of-life-1.31",
@@ -6339,7 +6453,9 @@
             "purpose": "Confirm every node runs a compatible version."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "kubernetes.release.end-of-life-1.30",
@@ -6437,7 +6553,9 @@
             "purpose": "Confirm every node runs a compatible version."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "kubernetes.release.end-of-life-1.29",
@@ -6535,7 +6653,9 @@
             "purpose": "Confirm every node runs a compatible version."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "kubernetes.release.1.28-and-older",
@@ -6631,7 +6751,9 @@
             "purpose": "Confirm every node runs a compatible version."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "kubernetes.google-gke.1.33",
@@ -6741,7 +6863,9 @@
             "purpose": "Confirm every node runs a compatible version."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "kubernetes.google-gke.1.32",
@@ -6851,7 +6975,9 @@
             "purpose": "Confirm every node runs a compatible version."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "kubernetes.google-gke.1.31",
@@ -6961,7 +7087,9 @@
             "purpose": "Confirm every node runs a compatible version."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "kubernetes.google-gke.1.30",
@@ -7071,7 +7199,9 @@
             "purpose": "Confirm every node runs a compatible version."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "kubernetes.google-gke.1.29-and-older",
@@ -7174,7 +7304,9 @@
             "purpose": "Confirm every node runs a compatible version."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "kubernetes.azure-aks.1-34",
@@ -7277,7 +7409,9 @@
           }
         ]
       },
-      "deadline": "2026-11-30"
+      "deadline": "2026-11-30",
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "kubernetes.azure-aks.1-33",
@@ -7380,7 +7514,9 @@
           }
         ]
       },
-      "deadline": "2026-07-31"
+      "deadline": "2026-07-31",
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "kubernetes.azure-aks.1-32",
@@ -7477,7 +7613,9 @@
           }
         ]
       },
-      "deadline": "2026-03-31"
+      "deadline": "2026-03-31",
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "kubernetes.azure-aks.1-31",
@@ -7574,7 +7712,9 @@
           }
         ]
       },
-      "deadline": "2025-11-01"
+      "deadline": "2025-11-01",
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "kubernetes.azure-aks.1-30",
@@ -7677,7 +7817,9 @@
           }
         ]
       },
-      "deadline": "2026-07-31"
+      "deadline": "2026-07-31",
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "kubernetes.azure-aks.1-29",
@@ -7780,7 +7922,9 @@
           }
         ]
       },
-      "deadline": "2026-04-30"
+      "deadline": "2026-04-30",
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "kubernetes.azure-aks.1-28-and-older",
@@ -7876,7 +8020,9 @@
             "purpose": "Confirm every node runs a compatible version."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "kubernetes.amazon-eks.1-36",
@@ -7983,7 +8129,9 @@
             "purpose": "Confirm the manifests still validate against the new API versions."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "kubernetes.amazon-eks.1-35",
@@ -8090,7 +8238,9 @@
             "purpose": "Confirm the manifests still validate against the new API versions."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "kubernetes.amazon-eks.1-34",
@@ -8197,7 +8347,9 @@
             "purpose": "Confirm the manifests still validate against the new API versions."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "kubernetes.amazon-eks.1-33",
@@ -8304,7 +8456,9 @@
             "purpose": "Confirm the manifests still validate against the new API versions."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "kubernetes.amazon-eks.1-32",
@@ -8411,7 +8565,9 @@
             "purpose": "Confirm the manifests still validate against the new API versions."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "kubernetes.amazon-eks.1-31",
@@ -8518,7 +8674,9 @@
             "purpose": "Confirm the manifests still validate against the new API versions."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "kubernetes.amazon-eks.1-30-and-older",
@@ -8624,7 +8782,9 @@
             "purpose": "Confirm the manifests still validate against the new API versions."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     }
   ]
 }

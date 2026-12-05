@@ -87,7 +87,9 @@
             "purpose": "Confirm the JDK on the path (or the one the toolchain selects) is the intended release."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "java.jdk.end-of-support-12-16",
@@ -178,7 +180,9 @@
             "purpose": "Confirm the JDK on the path (or the one the toolchain selects) is the intended release."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "java.jdk.end-of-support-18-20",
@@ -269,7 +273,9 @@
             "purpose": "Confirm the JDK on the path (or the one the toolchain selects) is the intended release."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "java.jdk.end-of-support-22-24",
@@ -360,7 +366,9 @@
             "purpose": "Confirm the JDK on the path (or the one the toolchain selects) is the intended release."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "java.jdk.end-of-support-26",
@@ -451,7 +459,9 @@
             "purpose": "Confirm the JDK on the path (or the one the toolchain selects) is the intended release."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "java.maven.mysql.mysql-connector-java.relocated",
@@ -551,7 +561,9 @@
             "purpose": "Build and test the project with the new coordinates."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "java.maven.org.slf4j.slf4j-log4j12.relocated",
@@ -661,7 +673,9 @@
             "purpose": "Build and test the project with the new coordinates."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "java.maven.org.hibernate.hibernate-entitymanager.relocated",
@@ -743,7 +757,9 @@
             "purpose": "Build and test the project with the new coordinates."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "java.maven.spring-boot.legacy-1x.end-of-support",
@@ -829,7 +845,9 @@
             "purpose": "Review the resolved Spring dependency graph for mixed or obsolete versions."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "java.maven.spring-boot.legacy-2x.end-of-support",
@@ -915,7 +933,9 @@
             "purpose": "Check that the resolved dependency graph uses a consistent supported Spring Boot line."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "java.maven.spring-boot.legacy-3x.end-of-support",
@@ -1017,7 +1037,9 @@
             "purpose": "Confirm Spring Boot and Spring Framework dependencies resolve to a compatible 4.x stack."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "java.jdk.scheduled-end-of-support-27",
@@ -1101,7 +1123,9 @@
         "endOfLifeMonth": "2027-03",
         "kind": "runtime",
         "scheduled": true
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record, no second official document or sole-publisher note."
     },
     {
       "id": "java.maven.spring-boot.end-of-support-3.1",
@@ -1158,7 +1182,9 @@
             "tool": "review-trail@cee2d49"
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "java.maven.spring-boot.extended-support-1.5",
@@ -1212,7 +1238,9 @@
             "tool": "review-trail@cee2d49"
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "java.maven.spring-boot.extended-support-2.0",
@@ -1260,7 +1288,9 @@
             "tool": "review-trail@cee2d49"
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "java.maven.spring-boot.extended-support-2.1",
@@ -1308,7 +1338,9 @@
             "tool": "review-trail@cee2d49"
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "java.maven.spring-boot.extended-support-2.2",
@@ -1356,7 +1388,9 @@
             "tool": "review-trail@cee2d49"
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "java.maven.spring-boot.extended-support-2.3",
@@ -1404,7 +1438,9 @@
             "tool": "review-trail@cee2d49"
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "java.maven.spring-boot.extended-support-2.4",
@@ -1452,7 +1488,9 @@
             "tool": "review-trail@cee2d49"
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "java.maven.spring-boot.extended-support-2.5",
@@ -1500,7 +1538,9 @@
             "tool": "review-trail@cee2d49"
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "java.maven.spring-boot.extended-support-2.6",
@@ -1548,7 +1588,9 @@
             "tool": "review-trail@cee2d49"
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "java.maven.spring-boot.extended-support-2.7",
@@ -1602,7 +1644,9 @@
             "tool": "review-trail@cee2d49"
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "java.maven.spring-boot.extended-support-3.0",
@@ -1650,7 +1694,9 @@
             "tool": "review-trail@cee2d49"
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "java.maven.spring-boot.extended-support-3.1",
@@ -1704,7 +1750,9 @@
             "tool": "review-trail@cee2d49"
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "java.maven.spring-boot.extended-support-3.2",
@@ -1752,7 +1800,9 @@
             "tool": "review-trail@cee2d49"
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "java.maven.spring-boot.extended-support-3.3",
@@ -1806,7 +1856,9 @@
             "tool": "review-trail@cee2d49"
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "java.maven.spring-boot.extended-support-3.4",
@@ -1854,7 +1906,9 @@
             "tool": "review-trail@cee2d49"
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "java.maven.spring-boot.extended-support-3.5",
@@ -1908,7 +1962,9 @@
             "tool": "review-trail@cee2d49"
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "java.maven.log4j.end-of-life-1x",
@@ -1951,7 +2007,9 @@
             "tool": "review-trail@cee2d49"
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record."
     },
     {
       "id": "java.api.nashorn.removed",
@@ -2023,7 +2081,9 @@
       ],
       "x-usage": {
         "scope": "source"
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record."
     }
   ]
 }

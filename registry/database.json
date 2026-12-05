@@ -104,7 +104,9 @@
             "purpose": "Review the plan and confirm the engine_version change is the only database change, and that it is intended."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "database.postgresql.end-of-life-11",
@@ -218,7 +220,9 @@
             "purpose": "Review the plan and confirm the engine_version change is the only database change, and that it is intended."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "database.postgresql.end-of-life-12",
@@ -326,7 +330,9 @@
             "purpose": "Review the plan and confirm the engine_version change is the only database change, and that it is intended."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "database.postgresql.end-of-life-13",
@@ -434,7 +440,9 @@
             "purpose": "Review the plan and confirm the engine_version change is the only database change, and that it is intended."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "database.postgresql.end-of-life-14",
@@ -535,7 +543,9 @@
             "purpose": "Review the plan and confirm the engine_version change is the only database change, and that it is intended."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "database.postgresql.end-of-life-15",
@@ -575,7 +585,9 @@
             "tool": "review-trail@cee2d49"
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record, no second official document or sole-publisher note."
     },
     {
       "id": "database.mysql.end-of-life-5.7",
@@ -690,7 +702,9 @@
             "purpose": "Review the plan and confirm the engine_version change is the only database change, and that it is intended."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "database.mysql.end-of-life-8.0",
@@ -805,7 +819,9 @@
             "purpose": "Review the plan and confirm the engine_version change is the only database change, and that it is intended."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "database.redis.end-of-life-7.0",
@@ -926,7 +942,9 @@
             "purpose": "Review the plan and confirm no Terraform-managed resource still declares the retired Redis version line."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "database.azure-postgresql.standard-support-ended-11-to-13",
@@ -1044,7 +1062,9 @@
             "purpose": "Confirm any local Compose service that mirrors this database is valid and uses a PostgreSQL image tag that matches the replacement."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "database.azure-mysql.standard-support-ended-5.7",
@@ -1163,7 +1183,9 @@
             "purpose": "Confirm any local Compose service that mirrors this database is valid and uses a MySQL image tag that matches the replacement."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "database.google-cloud-sql-postgresql.extended-support-9.6-to-12",
@@ -1281,7 +1303,9 @@
             "purpose": "Confirm any local Compose service that mirrors this database is valid and uses a PostgreSQL image tag that matches the replacement."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "database.google-cloud-sql-postgresql.extended-support-13",
@@ -1399,7 +1423,9 @@
             "purpose": "Confirm any local Compose service that mirrors this database is valid and uses a PostgreSQL image tag that matches the replacement."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "database.google-cloud-sql-mysql.extended-support-5.6-to-5.7",
@@ -1524,7 +1550,9 @@
             "purpose": "Confirm any local Compose service that mirrors this database is valid and uses a MySQL image tag that matches the replacement."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "database.aws-rds-postgres.end-of-support-9.6",
@@ -1639,7 +1667,9 @@
             "purpose": "Confirm each reported DB instance now reports a supported engine version."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "database.aws-rds-postgres.end-of-support-10",
@@ -1747,7 +1777,9 @@
             "purpose": "Confirm each reported DB instance now reports a supported engine version."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "database.aws-rds-postgres.end-of-support-11",
@@ -1856,7 +1888,9 @@
             "purpose": "Confirm each reported DB instance now reports a supported engine version."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "database.aws-rds-postgres.end-of-support-12",
@@ -1971,7 +2005,9 @@
             "purpose": "Confirm each reported DB instance now reports a supported engine version."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "database.aws-rds-postgres.end-of-support-13",
@@ -2086,7 +2122,9 @@
             "purpose": "Confirm each reported DB instance now reports a supported engine version."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "database.aws-rds-postgres.scheduled-end-of-support-14",
@@ -2201,7 +2239,9 @@
             "purpose": "Confirm each reported DB instance now reports a supported engine version."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "database.aws-rds-postgres.scheduled-end-of-support-15",
@@ -2241,7 +2281,9 @@
             "tool": "review-trail@cee2d49"
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record, no second official document or sole-publisher note."
     },
     {
       "id": "database.aws-rds-postgres.end-of-extended-support-15",
@@ -2288,7 +2330,9 @@
             "tool": "review-trail@cee2d49"
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record."
     },
     {
       "id": "database.aws-rds-mysql.end-of-support-5.7",
@@ -2397,7 +2441,9 @@
             "purpose": "Confirm each reported DB instance now reports a supported engine version."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "database.aws-rds-mysql.end-of-support-8.0",
@@ -2512,7 +2558,9 @@
             "purpose": "Confirm each reported DB instance now reports a supported engine version."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "database.aws-aurora-postgresql.end-of-support-11",
@@ -2627,7 +2675,9 @@
             "purpose": "Confirm each reported DB cluster now reports a supported engine version."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "database.aws-aurora-postgresql.end-of-support-12",
@@ -2742,7 +2792,9 @@
             "purpose": "Confirm each reported DB cluster now reports a supported engine version."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "database.aws-aurora-postgresql.end-of-support-13",
@@ -2857,7 +2909,9 @@
             "purpose": "Confirm each reported DB cluster now reports a supported engine version."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "database.aws-aurora-postgresql.scheduled-end-of-support-14",
@@ -2972,7 +3026,9 @@
             "purpose": "Confirm each reported DB cluster now reports a supported engine version."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "database.aws-aurora-mysql.end-of-support-5.6",
@@ -3087,7 +3143,9 @@
             "purpose": "Confirm each reported DB cluster now reports a supported engine version."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "database.aws-aurora-mysql.end-of-support-5.7",
@@ -3196,7 +3254,9 @@
             "purpose": "Confirm each reported DB cluster now reports a supported engine version."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "database.aws-elasticache-redis.end-of-support-4",
@@ -3311,7 +3371,9 @@
             "purpose": "Confirm each reported cache cluster now reports a supported Redis OSS engine version."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "database.aws-elasticache-redis.end-of-support-5",
@@ -3426,7 +3488,9 @@
             "purpose": "Confirm each reported cache cluster now reports a supported Redis OSS engine version."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "database.aws-elasticache-redis.scheduled-end-of-support-6",
@@ -3541,7 +3605,9 @@
             "purpose": "Confirm each reported cache cluster now reports a supported Redis OSS engine version."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "database.mongodb.end-of-life-4.0",
@@ -3658,7 +3724,9 @@
             "purpose": "Review the plan and confirm no Terraform-managed resource still declares the retired version line, and that any version change is intended."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "database.mongodb.end-of-life-4.2",
@@ -3775,7 +3843,9 @@
             "purpose": "Review the plan and confirm no Terraform-managed resource still declares the retired version line, and that any version change is intended."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "database.mongodb.end-of-life-4.4",
@@ -3892,7 +3962,9 @@
             "purpose": "Review the plan and confirm no Terraform-managed resource still declares the retired version line, and that any version change is intended."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "database.mongodb.end-of-life-5.0",
@@ -4009,7 +4081,9 @@
             "purpose": "Review the plan and confirm no Terraform-managed resource still declares the retired version line, and that any version change is intended."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "database.mongodb.end-of-life-5.1",
@@ -4126,7 +4200,9 @@
             "purpose": "Review the plan and confirm no Terraform-managed resource still declares the retired version line, and that any version change is intended."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "database.mongodb.end-of-life-5.2",
@@ -4243,7 +4319,9 @@
             "purpose": "Review the plan and confirm no Terraform-managed resource still declares the retired version line, and that any version change is intended."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "database.mongodb.end-of-life-5.3",
@@ -4360,7 +4438,9 @@
             "purpose": "Review the plan and confirm no Terraform-managed resource still declares the retired version line, and that any version change is intended."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "database.mongodb.end-of-life-6.0",
@@ -4477,7 +4557,9 @@
             "purpose": "Review the plan and confirm no Terraform-managed resource still declares the retired version line, and that any version change is intended."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "database.mongodb.end-of-life-6.1",
@@ -4594,7 +4676,9 @@
             "purpose": "Review the plan and confirm no Terraform-managed resource still declares the retired version line, and that any version change is intended."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "database.mongodb.end-of-life-6.2",
@@ -4711,7 +4795,9 @@
             "purpose": "Review the plan and confirm no Terraform-managed resource still declares the retired version line, and that any version change is intended."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "database.mongodb.end-of-life-6.3",
@@ -4828,7 +4914,9 @@
             "purpose": "Review the plan and confirm no Terraform-managed resource still declares the retired version line, and that any version change is intended."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "database.mongodb.end-of-life-7.1",
@@ -4945,7 +5033,9 @@
             "purpose": "Review the plan and confirm no Terraform-managed resource still declares the retired version line, and that any version change is intended."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "database.mongodb.end-of-life-7.2",
@@ -5062,7 +5152,9 @@
             "purpose": "Review the plan and confirm no Terraform-managed resource still declares the retired version line, and that any version change is intended."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "database.mongodb.end-of-life-7.3",
@@ -5179,7 +5271,9 @@
             "purpose": "Review the plan and confirm no Terraform-managed resource still declares the retired version line, and that any version change is intended."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "database.mongodb.end-of-life-8.1",
@@ -5296,7 +5390,9 @@
             "purpose": "Review the plan and confirm no Terraform-managed resource still declares the retired version line, and that any version change is intended."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "database.mongodb.end-of-life-8.2",
@@ -5413,7 +5509,9 @@
             "purpose": "Review the plan and confirm no Terraform-managed resource still declares the retired version line, and that any version change is intended."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "database.redis.end-of-life-5.0",

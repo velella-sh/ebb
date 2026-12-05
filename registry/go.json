@@ -91,7 +91,9 @@
             "purpose": "Catch problems the newer release reports."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "go.runtime.end-of-support-1.24",
@@ -179,7 +181,9 @@
             "purpose": "Catch problems the newer release reports."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "go.runtime.end-of-support-1.23",
@@ -267,7 +271,9 @@
             "purpose": "Catch problems the newer release reports."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "go.runtime.end-of-support-1.22",
@@ -355,7 +361,9 @@
             "purpose": "Catch problems the newer release reports."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "go.runtime.end-of-support-1.21",
@@ -443,7 +451,9 @@
             "purpose": "Catch problems the newer release reports."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "go.runtime.end-of-support-1.20-and-older",
@@ -531,7 +541,9 @@
             "purpose": "Catch problems the newer release reports."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "go.module.cloud.google.com.go.pubsub.deprecated",
@@ -605,7 +617,9 @@
             "purpose": "Confirm go.mod and go.sum are tidy after the replacement."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "go.module.github.com.cncf.udpa.go.deprecated",
@@ -679,7 +693,9 @@
             "purpose": "Confirm go.mod and go.sum are tidy after the replacement."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "go.module.github.com.discord.lilliput.deprecated",
@@ -752,7 +768,9 @@
             "purpose": "Confirm go.mod and go.sum are tidy after the replacement."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "go.module.github.com.golang.protobuf.deprecated",
@@ -826,7 +844,9 @@
             "purpose": "Confirm go.mod and go.sum are tidy after the replacement."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "go.module.github.com.streadway.amqp.deprecated",
@@ -900,7 +920,9 @@
             "purpose": "Confirm go.mod and go.sum are tidy after the replacement."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "go.module.go.opentelemetry.io.otel.exporters.zipkin.deprecated",
@@ -973,7 +995,9 @@
             "purpose": "Confirm go.mod and go.sum are tidy after the replacement."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "go.api.io-ioutil.deprecated",
@@ -1021,7 +1045,9 @@
       ],
       "x-usage": {
         "scope": "source"
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record, no second official document or sole-publisher note."
     },
     {
       "id": "go.godebug.asynctimerchan.removed",
@@ -1075,7 +1101,9 @@
       ],
       "x-usage": {
         "scope": "source"
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record, no second official document or sole-publisher note."
     }
   ]
 }

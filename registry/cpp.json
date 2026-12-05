@@ -87,7 +87,9 @@
             "purpose": "Configure the project with a CMake 4.x toolchain and confirm the policy floor is accepted."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "cpp.cmake.policy-below-3.10.deprecated",
@@ -170,7 +172,9 @@
             "purpose": "Configure with developer warnings enabled and confirm the policy-floor deprecation is gone."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "cpp.cmake.generator.visual-studio-12-2013.removed",
@@ -246,7 +250,9 @@
             "purpose": "Configure with a supported Visual Studio generator."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "cpp.cmake.module.find-gdal.deprecated",
@@ -323,7 +329,9 @@
             "purpose": "Configure and build after the GDAL find_package change."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "cpp.cmake.module.cmake-find-frameworks.deprecated",
@@ -399,7 +407,9 @@
             "purpose": "Configure with developer warnings and confirm the CMP0173 deprecation is gone."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     }
   ]
 }

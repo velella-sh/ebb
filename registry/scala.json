@@ -104,7 +104,9 @@
             "purpose": "Run the sbt test suite on the new Scala."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "scala.runtime.eos-3.0-3.2",
@@ -198,7 +200,9 @@
             "purpose": "Run the sbt test suite on the new Scala."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "scala.sbt.eol-0.13",
@@ -299,7 +303,9 @@
             "purpose": "Run the sbt test suite on the new sbt."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     }
   ]
 }

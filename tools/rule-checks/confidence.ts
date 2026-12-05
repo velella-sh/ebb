@@ -13,9 +13,9 @@ type ConfidenceEvidence = {
 };
 
 const missingOfficialSource = "no official source is cited";
-const missingDateEvidence = "no passing date check, source pointer, or recorded absence of a deadline";
-const missingHumanReview = "no human reviewer is recorded";
-const missingIndependentEvidence = "no second official document or sole-publisher explanation is recorded";
+const missingDateEvidence = "no passing date check, date pointer, or noDeadline entry";
+const missingHumanReview = "no human reviewer on record";
+const missingIndependentEvidence = "no second official document or sole-publisher note";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);

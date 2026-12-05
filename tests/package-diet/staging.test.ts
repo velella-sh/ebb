@@ -6,14 +6,19 @@ import { test } from "node:test";
 import { packRelease } from "../../tools/pack-minify.js";
 import { packageTarball } from "../package-tarball.js";
 
-test("all shipped registry JSON keeps its value and only unsigned files are minified", () => {
+test("shipped JSON keeps its value and the signed prediction table keeps its bytes", () => {
   const directory = mkdtempSync(`${tmpdir()}/ebb-staging-test-`);
   try {
     const tarball = packageTarball(process.cwd(), directory);
     const files = execFileSync("tar", ["-tzf", tarball], { encoding: "utf8" }).trim().split("\n");
     const registries = files.filter((path) => /^package\/registry\/(?:tables\/)?[^/]+\.json$/u.test(path));
     assert.ok(registries.length >= 30);
-    for (const path of registries) {
+    const schemas = files.filter((path) => /^package\/schemas\/[^/]+\.schema\.json$/u.test(path));
+    const conformance = files.filter((path) =>
+      /^package\/conformance\/(?:[^/]+\.schema|vectors\/[^/]+)\.json$/u.test(path),
+    );
+    assert.ok(schemas.length > 0 && conformance.length > 0);
+    for (const path of [...registries, ...schemas, ...conformance]) {
       const repositoryPath = path.slice("package/".length);
       const original = readFileSync(repositoryPath, "utf8");
       const shipped = execFileSync("tar", ["-xOzf", tarball, path], { encoding: "utf8" });

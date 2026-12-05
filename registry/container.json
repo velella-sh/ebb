@@ -128,7 +128,9 @@
             "purpose": "Confirm the container runs the intended Node.js version."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "container.node.eol-22-and-older",
@@ -233,7 +235,9 @@
             "purpose": "Confirm the container runs the intended Node.js version."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "container.python.eol-3.10-and-older",
@@ -332,7 +336,9 @@
             "purpose": "Confirm the container runs the intended Python version."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "container.python.eol-3.11-and-older",
@@ -437,7 +443,9 @@
             "purpose": "Confirm the container runs the intended Python version."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "container.postgres.eol-13-and-older",
@@ -528,7 +536,9 @@
             "purpose": "Confirm the database container runs the intended major version (service name may differ)."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "container.postgres.eol-14-and-older",
@@ -620,7 +630,9 @@
             "purpose": "Confirm the database container runs the intended major version (service name may differ)."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "container.mysql.eol-8.0-and-older",
@@ -718,7 +730,9 @@
             "purpose": "Confirm the database container runs the intended release (service name may differ)."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "container.ruby.eol-3.2-and-older",
@@ -809,7 +823,9 @@
             "purpose": "Confirm the container runs the intended Ruby version."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "container.ruby.eol-3.3-and-older",
@@ -901,7 +917,9 @@
             "purpose": "Confirm the container runs the intended Ruby version."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "container.caddy.eol-1-and-older",
@@ -1012,7 +1030,9 @@
             "purpose": "Confirm the container starts on the new base."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "container.golang.eol-1.25-and-older",
@@ -1127,7 +1147,9 @@
             "purpose": "Confirm the container starts on the new base."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "container.mariadb.eol-10.10-and-older",
@@ -1219,7 +1241,9 @@
             "purpose": "Confirm the container starts on the new base."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "container.redis.eol-6.0-and-older",
@@ -1323,7 +1347,9 @@
             "purpose": "Confirm the container starts on the new base."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "container.redis.eol-6.2-and-older",
@@ -1421,7 +1447,9 @@
             "purpose": "Confirm the container starts on the new base."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "container.zookeeper.eol-3.7-and-older",
@@ -1519,7 +1547,9 @@
             "purpose": "Confirm the container starts on the new base."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "container.drupal.eol-10.5-and-older",
@@ -1617,7 +1647,9 @@
             "purpose": "Confirm the container starts on the new base."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "container.traefik.eol-3.6-and-older",
@@ -1715,7 +1747,9 @@
             "purpose": "Confirm the container starts on the new base."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "container.clickhouse.eol-26.2-and-older",
@@ -1812,7 +1846,9 @@
             "purpose": "Confirm the container starts on the new base."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "container.couchbase.eol-7.2-and-older",
@@ -1911,7 +1947,9 @@
             "purpose": "Confirm the container starts on the new base."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "container.couchdb.eol-3.3-and-older",
@@ -2015,7 +2053,9 @@
             "purpose": "Confirm the container starts on the new base."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "container.phpmyadmin.eol-4.8-and-older",
@@ -2112,7 +2152,9 @@
             "purpose": "Confirm the container starts on the new base."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "container.ubuntu.eol-20.04-and-older",
@@ -2209,7 +2251,9 @@
             "purpose": "Confirm the container starts on the new base."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "container.ubuntu.eol-22.04",
@@ -2306,7 +2350,9 @@
             "purpose": "Confirm the container starts on the new base."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "container.debian.eol-12",
@@ -2359,7 +2405,9 @@
             "tool": "review-trail@cee2d49"
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record."
     },
     {
       "id": "container.debian.eol-11-and-older",
@@ -2457,7 +2505,9 @@
             "purpose": "Confirm the container starts on the new base."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "container.alpine.eol-3.20-and-older",
@@ -2578,7 +2628,9 @@
             "purpose": "Confirm the container starts on the new base."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "container.alpine.eol-3.21",
@@ -2669,7 +2721,9 @@
             "purpose": "Confirm the container starts on the new base."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "container.dockerfile.maintainer",
@@ -2737,7 +2791,9 @@
             "purpose": "Confirm the image carries the org.opencontainers.image.authors label."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "container.dockerfile.legacy-env-format",
@@ -2805,7 +2861,9 @@
             "purpose": "Confirm the variable keeps its name and value."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "container.host-ubuntu.eol-22.04-and-older",
@@ -2890,7 +2948,9 @@
             "purpose": "Check that package upgrades resolve on the target release."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "container.host-debian.end-of-active-support-12",
@@ -2937,7 +2997,9 @@
             "tool": "review-trail@cee2d49"
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record."
     },
     {
       "id": "container.host-debian.eol-12",
@@ -2983,7 +3045,9 @@
             "tool": "review-trail@cee2d49"
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record, no second official document or sole-publisher note."
     },
     {
       "id": "container.host-debian.eol-11-and-older",
@@ -3076,7 +3140,9 @@
             "purpose": "Check that package upgrades resolve on the target release."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "container.host-rhel.eol-7-and-older",
@@ -3182,7 +3248,9 @@
             "purpose": "Check that package updates resolve on the target release."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "container.host-centos.eol-8-and-older",
@@ -3274,7 +3342,9 @@
             "purpose": "Check that package updates resolve on the target release."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "container.host-amazon-linux.eol-2-and-older",
@@ -3366,7 +3436,9 @@
             "purpose": "Check that package updates resolve on the new host."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "container.host-amazon-linux.end-of-active-support-2023",
@@ -3406,7 +3478,9 @@
             "tool": "review-trail@cee2d49"
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record, no second official document or sole-publisher note."
     },
     {
       "id": "container.host-amazon-linux.eol-2023",
@@ -3446,7 +3520,9 @@
             "tool": "review-trail@cee2d49"
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record, no second official document or sole-publisher note."
     },
     {
       "id": "container.host-alpine.eol-3.24",
@@ -3486,7 +3562,9 @@
             "tool": "review-trail@cee2d49"
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record, no second official document or sole-publisher note."
     },
     {
       "id": "container.host-alpine.eol-3.23",
@@ -3526,7 +3604,9 @@
             "tool": "review-trail@cee2d49"
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record, no second official document or sole-publisher note."
     },
     {
       "id": "container.host-alpine.eol-3.22",
@@ -3566,7 +3646,9 @@
             "tool": "review-trail@cee2d49"
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record, no second official document or sole-publisher note."
     },
     {
       "id": "container.host-alpine.end-of-support-3.21",
@@ -3606,7 +3688,9 @@
             "tool": "review-trail@cee2d49"
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record, no second official document or sole-publisher note."
     },
     {
       "id": "container.host-alpine.eol-3.20-and-older",
@@ -3685,7 +3769,9 @@
             "purpose": "Check that the target repositories are reachable and current."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "container.host-sles.eol-15-sp6-and-older",
@@ -3777,7 +3863,9 @@
             "purpose": "Check that the target repositories are configured and reachable."
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "container.ubuntu.extended-support-14.04",
@@ -3844,7 +3932,9 @@
             "tool": "review-trail@cee2d49"
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "container.ubuntu.extended-support-16.04",
@@ -3888,7 +3978,9 @@
             "tool": "review-trail@cee2d49"
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "container.ubuntu.extended-support-18.04",
@@ -3932,7 +4024,9 @@
             "tool": "review-trail@cee2d49"
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "container.ubuntu.extended-support-20.04",
@@ -3976,7 +4070,9 @@
             "tool": "review-trail@cee2d49"
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "container.ubuntu.extended-support-22.04",
@@ -4026,7 +4122,9 @@
             "tool": "review-trail@cee2d49"
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "container.ubuntu.extended-support-24.04",
@@ -4070,7 +4168,9 @@
             "tool": "review-trail@cee2d49"
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "container.host-ubuntu.extended-support-20.04",
@@ -4114,7 +4214,9 @@
             "tool": "review-trail@cee2d49"
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "container.host-ubuntu.extended-support-22.04",
@@ -4158,7 +4260,9 @@
             "tool": "review-trail@cee2d49"
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "container.host-rhel.extended-support-7",
@@ -4218,7 +4322,9 @@
             "tool": "review-trail@cee2d49"
           }
         ]
-      }
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "container.debian.extended-support-10",
