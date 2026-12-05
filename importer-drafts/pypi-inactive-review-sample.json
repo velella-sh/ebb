@@ -53,54 +53,6 @@
       }
     },
     {
-      "id": "python.package.avro-python3.deprecated",
-      "ecosystem": "python",
-      "purl": "pkg:pypi/avro-python3",
-      "vers": "vers:pypi/*",
-      "event": "deprecated",
-      "title": "avro-python3 is deprecated on PyPI",
-      "summary": "PyPI lists avro-python3 1.10.2 as Development Status :: 7 - Inactive.",
-      "severity": "medium",
-      "sources": [
-        {
-          "title": "avro-python3 on PyPI",
-          "url": "https://pypi.org/project/avro-python3/",
-          "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20260710133211id_/https://pypi.org/project/avro-python3/",
-          "archivedAt": "2026-07-10"
-        },
-        {
-          "title": "avro-python3 latest release metadata",
-          "url": "https://pypi.org/pypi/avro-python3/json",
-          "accessedAt": "2026-12-05"
-        }
-      ],
-      "provenance": {
-        "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "pending-review",
-        "reviewers": [
-          "pending-review"
-        ],
-        "method": "imported",
-        "importer": "pypi-inactive"
-      },
-      "confidence": "likely",
-      "confidenceNote": "PyPI lists the Inactive release classifier without an effective date. The draft awaits review.",
-      "x-pypi": {
-        "evidence": {
-          "version": "1.10.2",
-          "uploadedAt": "2021-03-17",
-          "classifier": true
-        },
-        "statusUrl": "https://pypi.org/simple/avro-python3/"
-      },
-      "x-python": {
-        "kind": "package",
-        "package": "avro-python3"
-      }
-    },
-    {
       "id": "python.package.azure-mgmt-batchai.deprecated",
       "ecosystem": "python",
       "purl": "pkg:pypi/azure-mgmt-batchai",
@@ -345,7 +297,9 @@
         {
           "title": "azure on PyPI",
           "url": "https://pypi.org/project/azure/",
-          "accessedAt": "2026-12-05"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261205195800id_/https://pypi.org/project/azure/",
+          "archivedAt": "2026-12-05"
         },
         {
           "title": "azure latest release metadata",

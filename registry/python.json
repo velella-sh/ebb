@@ -13174,6 +13174,90 @@
       "deadline": "2023-10-02"
     },
     {
+      "id": "python.package.avro-python3.deprecated",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/avro-python3",
+      "vers": "vers:pypi/*",
+      "event": "deprecated",
+      "title": "avro-python3 is deprecated on PyPI",
+      "summary": "PyPI lists avro-python3 1.10.2 as Development Status :: 7 - Inactive.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "avro-python3 on PyPI",
+          "url": "https://pypi.org/project/avro-python3/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260710133211id_/https://pypi.org/project/avro-python3/",
+          "archivedAt": "2026-07-10"
+        },
+        {
+          "title": "avro-python3 latest release metadata",
+          "url": "https://pypi.org/pypi/avro-python3/json",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260704185646id_/https://pypi.org/pypi/avro-python3/json",
+          "archivedAt": "2026-07-04"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "pypi-inactive",
+        "importerVersion": "1",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "registry-v2@2"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "pypi-source-review@1"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "wayback-replay@1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The Inactive classifier applies to the current project metadata and gives no effective deprecation date.",
+      "x-pypi": {
+        "evidence": {
+          "version": "1.10.2",
+          "uploadedAt": "2021-03-17",
+          "classifier": true
+        },
+        "statusUrl": "https://pypi.org/simple/avro-python3/"
+      },
+      "x-python": {
+        "kind": "package",
+        "package": "avro-python3"
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/pypi/avro-python3/json",
+        "checkedAt": "2026-12-05"
+      },
+      "replacements": [
+        {
+          "purl": "pkg:pypi/avro",
+          "name": "avro",
+          "kind": "successor",
+          "note": "Apache Avro recommends the maintained avro package."
+        }
+      ]
+    },
+    {
       "id": "python.package.bleach.deprecated",
       "ecosystem": "python",
       "purl": "pkg:pypi/bleach",
@@ -13579,10 +13663,10 @@
       "replacements": [
         {
           "purl": "pkg:pypi/django",
-          "vers": "vers:pypi/>=5.2",
           "name": "django",
           "kind": "alternative",
-          "note": "Use Django’s native JSONField on a supported Django release."
+          "note": "Use Django’s native JSONField on a supported Django release.",
+          "vers": "vers:pypi/>=5.2"
         }
       ]
     },

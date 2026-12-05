@@ -769,6 +769,11 @@
       "rules": []
     },
     {
+      "purl": "pkg:pypi/avro-python3",
+      "version": "1.10.2",
+      "rules": ["python.package.avro-python3.deprecated"]
+    },
+    {
       "purl": "pkg:pypi/bleach",
       "version": "6.4.0",
       "rules": ["python.package.bleach.deprecated"]
