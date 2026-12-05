@@ -1,0 +1,29 @@
+{
+  "provider": "azurerm",
+  "version": "4.81.0",
+  "sha256": "79a8d17fefe647040fcb9ee8821a4f09f395427c4fd49493489b9a93a9a1038e",
+  "resource_schemas": {
+    "azurerm_app_service": {
+      "deprecated": true,
+      "attributes": {
+        "name": {}
+      }
+    },
+    "azurerm_ai_services": {
+      "deprecated": true,
+      "attributes": {
+        "customer_managed_key.managed_hsm_key_id": {
+          "deprecated": true
+        }
+      }
+    }
+  },
+  "data_source_schemas": {
+    "azurerm_app_service": {
+      "deprecated": true,
+      "attributes": {
+        "name": {}
+      }
+    }
+  }
+}
