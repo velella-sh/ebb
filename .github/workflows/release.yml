@@ -53,7 +53,6 @@ jobs:
         id: pack
         run: |
           version=$(jq -er .version package.json)
-          budget=$(jq -er .ebb.sizeBudget package.json)
           test "$(jq -er .version jsr.json)" = "$version"
           test "$(jq -er .version server.json)" = "$version"
           test "$(jq -er '.packages[] | select(.registryType == "npm" and .identifier == "@velella/ebb") | .version' server.json)" = "$version"
@@ -65,9 +64,6 @@ jobs:
           npm run pack:release --silent -- "$destination"
           cd "$destination"
           tarball="velella-ebb-$version.tgz"
-          size=$(wc -c < "$tarball")
-          printf 'Exact release tarball: %d / %d bytes\n' "$size" "$budget"
-          test "$size" -le "$budget"
           sha256sum "$tarball" > "$tarball.sha256"
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
@@ -91,13 +87,14 @@ jobs:
           results="$RUNNER_TEMP/exact-package-test.tap"
           EBB_TEST_TARBALL="$destination/$tarball" node --test --test-reporter=tap \
             dist/tests/exports/pack.test.js dist/tests/mcp/packed.test.js dist/tests/bridge/cli.test.js \
-            dist/tests/package-diet/offline.test.js | tee "$results"
+            dist/tests/package-diet/offline.test.js dist/tests/package-diet/published.test.js | tee "$results"
           grep -Fxq '# skipped 0' "$results"
           (cd "$destination" && sha256sum --check "$tarball.sha256")
           {
             printf '### Clean consumer checks for %s\n\n' "$GITHUB_SHA"
             printf '```text\n'
             cat "$destination/$tarball.sha256"
+            grep -E '^# Package size: ' "$results"
             grep -E '^# (tests|pass|fail|skipped) ' "$results"
             printf '```\n'
           } >> "$GITHUB_STEP_SUMMARY"
