@@ -1950,9 +1950,9 @@
         {
           "title": "swiftmailer/swiftmailer on Packagist",
           "url": "https://packagist.org/packages/swiftmailer/swiftmailer",
-          "accessedAt": "2026-10-19",
-          "archiveUrl": "https://web.archive.org/web/20261019000000/https://packagist.org/packages/swiftmailer/swiftmailer",
-          "archivedAt": "2026-10-19"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260831163256/https://packagist.org/packages/swiftmailer/swiftmailer",
+          "archivedAt": "2026-08-31"
         },
         {
           "title": "The end of Swiftmailer (Symfony Blog)",
@@ -1964,7 +1964,7 @@
       ],
       "provenance": {
         "observedAt": "2026-10-19",
-        "reviewedAt": "2026-10-19",
+        "reviewedAt": "2026-12-05",
         "reviewer": "arminazimi",
         "reviewers": [
           "arminazimi"
@@ -2046,7 +2046,14 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "replacements": [
+        {
+          "purl": "pkg:composer/symfony/mailer",
+          "name": "symfony/mailer",
+          "kind": "successor"
+        }
+      ]
     },
     {
       "id": "php.package.zendframework.zend-stdlib.abandoned",
@@ -2063,9 +2070,9 @@
         {
           "title": "zendframework/zend-stdlib on Packagist",
           "url": "https://packagist.org/packages/zendframework/zend-stdlib",
-          "accessedAt": "2026-10-19",
-          "archiveUrl": "https://web.archive.org/web/20261019000000/https://packagist.org/packages/zendframework/zend-stdlib",
-          "archivedAt": "2026-10-19"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260614192206/https://packagist.org/packages/zendframework/zend-stdlib",
+          "archivedAt": "2026-06-14"
         },
         {
           "title": "Endings and Beginnings: Goodbye, and Please Welcome the Laminas Project!",
@@ -2077,7 +2084,7 @@
       ],
       "provenance": {
         "observedAt": "2026-10-19",
-        "reviewedAt": "2026-10-19",
+        "reviewedAt": "2026-12-05",
         "reviewer": "arminazimi",
         "reviewers": [
           "arminazimi"
@@ -2145,7 +2152,14 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "replacements": [
+        {
+          "purl": "pkg:composer/laminas/laminas-stdlib",
+          "name": "laminas/laminas-stdlib",
+          "kind": "successor"
+        }
+      ]
     },
     {
       "id": "php.package.doctrine.cache.abandoned",

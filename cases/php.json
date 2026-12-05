@@ -112,6 +112,26 @@
       "purl": "pkg:github/symfony-cli/symfony-cli",
       "version": "5.23.0",
       "rules": []
+    },
+    {
+      "purl": "pkg:composer/swiftmailer/swiftmailer",
+      "version": "6.3.0",
+      "rules": ["php.package.swiftmailer.swiftmailer.abandoned"]
+    },
+    {
+      "purl": "pkg:composer/symfony/mailer",
+      "version": "8.2.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/zendframework/zend-stdlib",
+      "version": "3.2.1",
+      "rules": ["php.package.zendframework.zend-stdlib.abandoned"]
+    },
+    {
+      "purl": "pkg:composer/laminas/laminas-stdlib",
+      "version": "3.22.0",
+      "rules": []
     }
   ]
 }
