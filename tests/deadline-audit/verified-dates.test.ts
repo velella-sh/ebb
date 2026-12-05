@@ -127,6 +127,34 @@ test("publishes the verified Python 3.12 dates and source history", () => {
   }
 });
 
+test("dates Python standard library changes from the final release, including removals", () => {
+  const rules = new Map(rulesFor("pkg:generic/python").map((rule) => [rule.id, rule]));
+  const releases = [
+    ["symbol.ast.constant-nodes", "deprecated", "3.8", "2019-10-14", "0569"],
+    ["symbol.typing.bytestring", "deprecated", "3.9", "2020-10-05", "0596"],
+    ["symbol.locale.getdefaultlocale", "deprecated", "3.11", "2022-10-24", "0664"],
+    ["symbol.pty.master-open", "deprecated", "3.12", "2023-10-02", "0693"],
+    ["module.distutils.removed", "removed", "3.12", "2023-10-02", "0693"],
+    ["module.msilib.removed", "removed", "3.13", "2024-10-07", "0719"],
+    ["symbol.sysconfig.expand-makefile-vars", "deprecated", "3.14", "2025-10-07", "0745"],
+  ] as const;
+  for (const [symbol, event, version, date, pep] of releases) {
+    const id = `python.${symbol}`;
+    const rule = rules.get(id);
+    assert.ok(rule, id);
+    assert.equal(rule.event, event, id);
+    assert.equal(rule.deadline, date, id);
+    assert.ok(versContains(rule.vers, `${version}.0`), id);
+    assert.equal(versContains(rule.vers, `${version}.0rc1`), false, id);
+    const schedule = rule.sources.find(({ url }) => url === `https://peps.python.org/pep-${pep}/`);
+    assert.ok(hasArchiveReference(schedule?.archiveUrl, schedule?.archivedAt), id);
+    assert.ok(
+      rule.sources.some(({ archiveUrl }) => archiveUrl?.includes("/python/cpython/")),
+      id,
+    );
+  }
+});
+
 test("keeps the dated Terraform event in its window and npm absence out of upcoming", () => {
   const date = "2019-11-13";
   const rule = rulesFor("pkg:generic/terraform").find(({ id }) => id === "terraform.syntax.interpolation-only");
@@ -140,4 +168,25 @@ test("keeps the dated Terraform event in its window and npm absence out of upcom
   assert.equal(npm?.deadline, undefined);
   assert.equal(npm?.noDeadline?.reason, "vendor-gives-no-date");
   assert.equal(upcoming({ within: "30d", asOf: "2026-12-05", purls: ["pkg:npm/left-pad"] }).count, 0);
+});
+
+test("preserves release dates for Go and .NET and undated npm stub notices", () => {
+  const examples = [
+    ["pkg:generic/golang", "go.api.io-ioutil.deprecated", "2021-02-16"],
+    ["pkg:generic/golang", "go.godebug.asynctimerchan.removed", "2026-08-19"],
+    ["pkg:generic/dotnet", "dotnet.api.binaryformatter.deprecated", "2020-11-10"],
+    ["pkg:generic/dotnet", "dotnet.api.binaryformatter.removed", "2024-11-12"],
+  ] as const;
+  for (const [purl, id, date] of examples) {
+    const rule = rulesFor(purl).find((candidate) => candidate.id === id);
+    assert.equal(rule?.deadline, date, id);
+    assert.ok(
+      rule.sources.every(({ archiveUrl, archivedAt }) => hasArchiveReference(archiveUrl, archivedAt)),
+      id,
+    );
+  }
+  const stub = rulesFor("pkg:npm/%40types/diff").find(({ id }) => id === "npm.package.types.diff.deprecated");
+  assert.equal(stub?.deadline, undefined);
+  assert.equal(stub?.noDeadline?.reason, "vendor-gives-no-date");
+  assert.equal(stub?.noDeadline?.source, "https://registry.npmjs.org/@types%2fdiff");
 });

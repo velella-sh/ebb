@@ -1013,12 +1013,21 @@
         {
           "title": "Go 1.16 release notes: Deprecation of io/ioutil",
           "url": "https://go.dev/doc/go1.16#ioutil",
-          "accessedAt": "2026-12-02"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/golang/website/fd82e1351b3c513e750e028ae21710366483b184/_content/doc/go1.16.md",
+          "archivedAt": "2026-02-02"
+        },
+        {
+          "title": "Go 1.16 release announcement",
+          "url": "https://go.dev/blog/go1.16",
+          "archiveUrl": "https://raw.githubusercontent.com/golang/website/f74533cb3d222cb0987af4771426c45b6a8874d6/_content/blog/go1.16.md",
+          "archivedAt": "2023-12-08",
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-02",
-        "reviewedAt": "2026-12-02",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "method": "manual",
         "checks": [
@@ -1034,6 +1043,9 @@
             "at": "2026-12-05",
             "tool": "review-trail@cee2d49"
           }
+        ],
+        "reviewers": [
+          "codex-agent"
         ]
       },
       "usage": [
@@ -1047,7 +1059,8 @@
         "scope": "source"
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record, no second official document or sole-publisher note."
+      "confidenceNote": "Vendor date checked. Human review pending.",
+      "deadline": "2021-02-16"
     },
     {
       "id": "go.godebug.asynctimerchan.removed",
@@ -1063,12 +1076,21 @@
         {
           "title": "Go 1.27 release notes: Runtime",
           "url": "https://go.dev/doc/go1.27#runtime",
-          "accessedAt": "2026-12-02"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/golang/website/586fb19aff820051b52ea98d530670782e2452d4/_content/doc/go1.27.md",
+          "archivedAt": "2026-10-02"
+        },
+        {
+          "title": "Go 1.27 release announcement",
+          "url": "https://go.dev/blog/go1.27",
+          "archiveUrl": "https://raw.githubusercontent.com/golang/website/b59583279e0acfc4669e82a664ec210b81021c43/_content/blog/go1.27.md",
+          "archivedAt": "2026-08-19",
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-02",
-        "reviewedAt": "2026-12-02",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "method": "manual",
         "checks": [
@@ -1084,6 +1106,9 @@
             "at": "2026-12-05",
             "tool": "review-trail@cee2d49"
           }
+        ],
+        "reviewers": [
+          "codex-agent"
         ]
       },
       "usage": [
@@ -1103,7 +1128,8 @@
         "scope": "source"
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record, no second official document or sole-publisher note."
+      "confidenceNote": "Vendor date checked. Human review pending.",
+      "deadline": "2026-08-19"
     }
   ]
 }

@@ -9,16 +9,17 @@ The December 5, 2026 registry baseline contains 922 rules. The audit classifies 
 
 | Deadline evidence | Baseline | After source review |
 | --- | ---: | ---: |
-| Vendor date | 603 | 685 |
+| Vendor date | 603 | 747 |
 | Vendor explicitly states no date is set | 0 | 0 |
-| Vendor notice gives no date | 0 | 1 |
-| [Version-anchored review](/rules/#version-anchored) | 143 | 61 |
-| [End date to research](/rules/#end-date-to-research) | 101 | 101 |
-| [Likely no vendor date](/rules/#likely-no-vendor-date) | 75 | 74 |
+| Vendor notice gives no date | 0 | 19 |
+| [Version-anchored review](/rules/#version-anchored) | 143 | 3 |
+| [End date to research](/rules/#end-date-to-research) | 101 | 97 |
+| [Likely no vendor date](/rules/#likely-no-vendor-date) | 75 | 56 |
 
-The source review dates 71 Node.js events, 10 Python 3.12 events and the Terraform interpolation warning. The
-undated npm notice for `left-pad` is recorded separately. Of the 236 unresolved entries, 134 are deprecations, 48
-are removals, 37 are end-of-life events and 17 are ends of support.
+The source review dates 71 Node.js events, 68 Python standard library changes, two Go changes, two .NET changes
+and the Terraform interpolation warning. The 19 npm notices without a date include `left-pad` and 18 stub
+type declarations. Of the 156 unresolved entries, 99 are deprecations, 3 are removals, 37 are end-of-life events
+and 17 are ends of support.
 
 The three review classes prioritize source checks. An absence marker records the result of a source check and
 stays outside the dated total. Per-line dates on grouped rules have their own evidence and do not supply a
