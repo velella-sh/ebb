@@ -2258,6 +2258,636 @@
       "confidence": "likely",
       "confidenceNote": "Vendor lifecycle evidence checked. Maintainer review of this update is pending.",
       "deadline": "2020-09-15"
+    },
+    {
+      "id": "java.cle.maven.21649.203ac0f414b3d2f4",
+      "ecosystem": "java",
+      "purl": "pkg:software-id/apache.org/maven",
+      "vers": "vers:semver/3.9.10",
+      "event": "removed",
+      "title": "Maven 3.9.10 is removed from ASF download servers",
+      "summary": "Apache Software Foundation removed this release from its primary ASF download servers. Archived copies can remain available.",
+      "severity": "medium",
+      "deadline": "2025-07-15",
+      "confidence": "confirmed",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The Apache Software Foundation publishes the release catalog and is the only publisher of the distribution status of its own Maven releases."
+      },
+      "sources": [
+        {
+          "title": "Apache Software Foundation CLE",
+          "url": "https://release-catalog.apache.org/maven/cle.json",
+          "accessedAt": "2026-12-06",
+          "pointer": "/events/77/effective"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "upstream",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "manual-schema-check@1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "manual-source-review@1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "manual-source-review@1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "manual-source-review@1"
+          }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "removed-without-replacement",
+        "source": "https://release-catalog.apache.org/maven/cle.json"
+      }
+    },
+    {
+      "id": "java.cle.maven.21657.c027f04509365276",
+      "ecosystem": "java",
+      "purl": "pkg:software-id/apache.org/maven",
+      "vers": "vers:semver/3.9.13",
+      "event": "removed",
+      "title": "Maven 3.9.13 is removed from ASF download servers",
+      "summary": "Apache Software Foundation removed this release from its primary ASF download servers. Archived copies can remain available.",
+      "severity": "medium",
+      "deadline": "2026-03-12",
+      "confidence": "confirmed",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The Apache Software Foundation publishes the release catalog and is the only publisher of the distribution status of its own Maven releases."
+      },
+      "sources": [
+        {
+          "title": "Apache Software Foundation CLE",
+          "url": "https://release-catalog.apache.org/maven/cle.json",
+          "accessedAt": "2026-12-06",
+          "pointer": "/events/76/effective"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "upstream",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "manual-schema-check@1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "manual-source-review@1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "manual-source-review@1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "manual-source-review@1"
+          }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "removed-without-replacement",
+        "source": "https://release-catalog.apache.org/maven/cle.json"
+      }
+    },
+    {
+      "id": "java.cle.maven.21658.527ce2f28b9b3421",
+      "ecosystem": "java",
+      "purl": "pkg:software-id/apache.org/maven",
+      "vers": "vers:semver/3.9.14",
+      "event": "removed",
+      "title": "Maven 3.9.14 is removed from ASF download servers",
+      "summary": "Apache Software Foundation removed this release from its primary ASF download servers. Archived copies can remain available.",
+      "severity": "medium",
+      "deadline": "2026-04-22",
+      "confidence": "confirmed",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The Apache Software Foundation publishes the release catalog and is the only publisher of the distribution status of its own Maven releases."
+      },
+      "sources": [
+        {
+          "title": "Apache Software Foundation CLE",
+          "url": "https://release-catalog.apache.org/maven/cle.json",
+          "accessedAt": "2026-12-06",
+          "pointer": "/events/75/effective"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "upstream",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "manual-schema-check@1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "manual-source-review@1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "manual-source-review@1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "manual-source-review@1"
+          }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "removed-without-replacement",
+        "source": "https://release-catalog.apache.org/maven/cle.json"
+      }
+    },
+    {
+      "id": "java.cle.maven.28274.c37dd51d0c9df238",
+      "ecosystem": "java",
+      "purl": "pkg:software-id/apache.org/maven",
+      "vers": "vers:semver/1.1.0",
+      "event": "removed",
+      "title": "Maven 1.1.0 is removed from ASF download servers",
+      "summary": "Apache Software Foundation removed this release from its primary ASF download servers. Archived copies can remain available.",
+      "severity": "medium",
+      "deadline": "2014-02-26",
+      "confidence": "confirmed",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The Apache Software Foundation publishes the release catalog and is the only publisher of the distribution status of its own Maven releases."
+      },
+      "sources": [
+        {
+          "title": "Apache Software Foundation CLE",
+          "url": "https://release-catalog.apache.org/maven/cle.json",
+          "accessedAt": "2026-12-06",
+          "pointer": "/events/74/effective"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "upstream",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "manual-schema-check@1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "manual-source-review@1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "manual-source-review@1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "manual-source-review@1"
+          }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "removed-without-replacement",
+        "source": "https://release-catalog.apache.org/maven/cle.json"
+      }
+    },
+    {
+      "id": "java.cle.maven.28275.116546830bff9aa4",
+      "ecosystem": "java",
+      "purl": "pkg:software-id/apache.org/maven",
+      "vers": "vers:semver/2.0.11",
+      "event": "removed",
+      "title": "Maven 2.0.11 is removed from ASF download servers",
+      "summary": "Apache Software Foundation removed this release from its primary ASF download servers. Archived copies can remain available.",
+      "severity": "medium",
+      "deadline": "2014-02-26",
+      "confidence": "confirmed",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The Apache Software Foundation publishes the release catalog and is the only publisher of the distribution status of its own Maven releases."
+      },
+      "sources": [
+        {
+          "title": "Apache Software Foundation CLE",
+          "url": "https://release-catalog.apache.org/maven/cle.json",
+          "accessedAt": "2026-12-06",
+          "pointer": "/events/73/effective"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "upstream",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "manual-schema-check@1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "manual-source-review@1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "manual-source-review@1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "manual-source-review@1"
+          }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "removed-without-replacement",
+        "source": "https://release-catalog.apache.org/maven/cle.json"
+      }
+    },
+    {
+      "id": "java.cle.maven.28276.eb72d387aeec7806",
+      "ecosystem": "java",
+      "purl": "pkg:software-id/apache.org/maven",
+      "vers": "vers:semver/2.2.1",
+      "event": "removed",
+      "title": "Maven 2.2.1 is removed from ASF download servers",
+      "summary": "Apache Software Foundation removed this release from its primary ASF download servers. Archived copies can remain available.",
+      "severity": "medium",
+      "deadline": "2014-02-26",
+      "confidence": "confirmed",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The Apache Software Foundation publishes the release catalog and is the only publisher of the distribution status of its own Maven releases."
+      },
+      "sources": [
+        {
+          "title": "Apache Software Foundation CLE",
+          "url": "https://release-catalog.apache.org/maven/cle.json",
+          "accessedAt": "2026-12-06",
+          "pointer": "/events/72/effective"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "upstream",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "manual-schema-check@1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "manual-source-review@1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "manual-source-review@1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "manual-source-review@1"
+          }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "removed-without-replacement",
+        "source": "https://release-catalog.apache.org/maven/cle.json"
+      }
+    },
+    {
+      "id": "java.cle.maven.28277.4a37fccb72df2bc1",
+      "ecosystem": "java",
+      "purl": "pkg:software-id/apache.org/maven",
+      "vers": "vers:semver/3.0.4",
+      "event": "removed",
+      "title": "Maven 3.0.4 is removed from ASF download servers",
+      "summary": "Apache Software Foundation removed this release from its primary ASF download servers. Archived copies can remain available.",
+      "severity": "medium",
+      "deadline": "2013-04-18",
+      "confidence": "confirmed",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The Apache Software Foundation publishes the release catalog and is the only publisher of the distribution status of its own Maven releases."
+      },
+      "sources": [
+        {
+          "title": "Apache Software Foundation CLE",
+          "url": "https://release-catalog.apache.org/maven/cle.json",
+          "accessedAt": "2026-12-06",
+          "pointer": "/events/71/effective"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "upstream",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "manual-schema-check@1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "manual-source-review@1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "manual-source-review@1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "manual-source-review@1"
+          }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "removed-without-replacement",
+        "source": "https://release-catalog.apache.org/maven/cle.json"
+      }
+    },
+    {
+      "id": "java.cle.maven.28278.18dc95cae120f2e3",
+      "ecosystem": "java",
+      "purl": "pkg:software-id/apache.org/maven",
+      "vers": "vers:semver/3.0.5",
+      "event": "removed",
+      "title": "Maven 3.0.5 is removed from ASF download servers",
+      "summary": "Apache Software Foundation removed this release from its primary ASF download servers. Archived copies can remain available.",
+      "severity": "medium",
+      "deadline": "2023-04-01",
+      "confidence": "confirmed",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The Apache Software Foundation publishes the release catalog and is the only publisher of the distribution status of its own Maven releases."
+      },
+      "sources": [
+        {
+          "title": "Apache Software Foundation CLE",
+          "url": "https://release-catalog.apache.org/maven/cle.json",
+          "accessedAt": "2026-12-06",
+          "pointer": "/events/70/effective"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "upstream",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "manual-schema-check@1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "manual-source-review@1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "manual-source-review@1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "manual-source-review@1"
+          }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "removed-without-replacement",
+        "source": "https://release-catalog.apache.org/maven/cle.json"
+      }
+    },
+    {
+      "id": "java.cle.maven.28279.1d039200880fcae1",
+      "ecosystem": "java",
+      "purl": "pkg:software-id/apache.org/maven",
+      "vers": "vers:semver/3.1.0",
+      "event": "removed",
+      "title": "Maven 3.1.0 is removed from ASF download servers",
+      "summary": "Apache Software Foundation removed this release from its primary ASF download servers. Archived copies can remain available.",
+      "severity": "medium",
+      "deadline": "2013-10-14",
+      "confidence": "confirmed",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The Apache Software Foundation publishes the release catalog and is the only publisher of the distribution status of its own Maven releases."
+      },
+      "sources": [
+        {
+          "title": "Apache Software Foundation CLE",
+          "url": "https://release-catalog.apache.org/maven/cle.json",
+          "accessedAt": "2026-12-06",
+          "pointer": "/events/69/effective"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "upstream",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "manual-schema-check@1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "manual-source-review@1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "manual-source-review@1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "manual-source-review@1"
+          }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "removed-without-replacement",
+        "source": "https://release-catalog.apache.org/maven/cle.json"
+      }
+    },
+    {
+      "id": "java.cle.maven.28280.121844b987088ed3",
+      "ecosystem": "java",
+      "purl": "pkg:software-id/apache.org/maven",
+      "vers": "vers:semver/3.1.0-alpha-1",
+      "event": "removed",
+      "title": "Maven 3.1.0-alpha-1 is removed from ASF download servers",
+      "summary": "Apache Software Foundation removed this release from its primary ASF download servers. Archived copies can remain available.",
+      "severity": "medium",
+      "deadline": "2014-02-24",
+      "confidence": "confirmed",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The Apache Software Foundation publishes the release catalog and is the only publisher of the distribution status of its own Maven releases."
+      },
+      "sources": [
+        {
+          "title": "Apache Software Foundation CLE",
+          "url": "https://release-catalog.apache.org/maven/cle.json",
+          "accessedAt": "2026-12-06",
+          "pointer": "/events/68/effective"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "upstream",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "manual-schema-check@1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "manual-source-review@1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "manual-source-review@1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "manual-source-review@1"
+          }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "removed-without-replacement",
+        "source": "https://release-catalog.apache.org/maven/cle.json"
+      }
     }
   ]
 }
