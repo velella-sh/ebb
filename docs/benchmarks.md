@@ -15,6 +15,8 @@ The [cold-start workflow](https://github.com/velella-sh/ebb/actions/workflows/qu
 
 <!-- /quickstart-time -->
 
+The cold-check budget is a median of five runs per OS. The [budget file](https://github.com/velella-sh/ebb/blob/main/metrics/quickstart/budget.json) sets 5 seconds for Linux, 7.5 seconds for macOS and 30 seconds for Windows. The [three-runner candidate baseline](https://github.com/arminazimi/ebb-action-canary/actions/runs/47490654731) measured 0.872, 1.978 and 10.414 seconds respectively. The margin accounts for npm fetch and extraction variance on hosted runners while keeping every budget below one minute. The workflow logs each timing component before checking the cold median.
+
 ## Recorded CI measurement
 
 [28 November 2026, main commit `e199df7`](https://github.com/velella-sh/ebb/actions/runs/46109190211) ran on GitHub Actions `ubuntu-latest` (Linux x64) using Node v22.23.5. The numbers are specific to that checkout, runner and workload.
