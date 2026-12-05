@@ -12,8 +12,10 @@ test("OSV exceptions identify only real example SBOM components outside the root
   const bom = JSON.parse(readFileSync(`${example}/bom.json`, "utf8")) as {
     components: { name: string; version: string }[];
   };
-  const lock = JSON.parse(readFileSync("package-lock.json", "utf8")) as { packages: Record<string, unknown> };
-  const locked = new Set(Object.keys(lock.packages).map((path) => path.split("node_modules/").at(-1)));
+  const lock = JSON.parse(readFileSync("package-lock.json", "utf8")) as { packages: Record<string, { name?: string }> };
+  const locked = new Set(
+    Object.entries(lock.packages).flatMap(([path, value]) => [path.split("node_modules/").at(-1), value.name]),
+  );
   const seen = new Set<string>();
   for (const section of sections) {
     const entry =

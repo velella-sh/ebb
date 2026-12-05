@@ -45,6 +45,7 @@ export function snapshotFrom(value: unknown): Snapshot {
   const checks = result.checks.map((check: Check | null) => {
     if (
       !check ||
+      typeof check.name !== "string" ||
       !/^[A-Za-z][A-Za-z-]*$/.test(check.name) ||
       !Number.isInteger(check.score) ||
       check.score < -1 ||
@@ -96,13 +97,12 @@ export function scorecardTable(snapshot: Snapshot): string {
   ].join("\n");
 }
 
-function behindMain(commit: string): number | null {
+export function behindMain(commit: string): number | null {
   try {
     execFileSync("git", ["merge-base", "--is-ancestor", commit, "HEAD"], { stdio: "ignore" });
-    const dates = execFileSync("git", ["show", "-s", "--format=%ct", "HEAD", commit], { encoding: "utf8" })
-      .trim()
-      .split("\n");
-    return (Number(dates[0]) - Number(dates[1])) * 1_000;
+    const commitDate = (ref: string) =>
+      Number(execFileSync("git", ["show", "-s", "--format=%ct", ref], { encoding: "utf8" }).trim());
+    return (commitDate("HEAD") - commitDate(commit)) * 1_000;
   } catch {
     return null;
   }

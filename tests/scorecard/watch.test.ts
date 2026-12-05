@@ -1,7 +1,14 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { releaseFailures, scorecardTable, snapshotFrom, watchFailures } from "../../tools/scorecard/watch.js";
+import {
+  behindMain,
+  releaseFailures,
+  scorecardTable,
+  snapshotFrom,
+  watchFailures,
+} from "../../tools/scorecard/watch.js";
 
 const recorded = JSON.parse(readFileSync("tests/scorecard/fixtures/december-2026-scorecard.json", "utf8"));
 const result = snapshotFrom(recorded);
@@ -26,6 +33,9 @@ test("weekly watcher reports score, check drop and stale main revision", () => {
     "Fuzzing fell from 10 to 0.",
   ]);
   assert.match(watchFailures(result, result, null).join(" "), /outside.*main/);
+  const head = execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim();
+  assert.equal(behindMain(head), 0);
+  assert.equal(behindMain("0".repeat(40)), null);
 });
 
 test("the visible report uses the recorded data and parser rejects unrelated results", () => {
