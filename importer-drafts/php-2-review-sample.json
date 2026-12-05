@@ -1,0 +1,309 @@
+{
+  "importer": "php-2",
+  "ecosystem": "php",
+  "observedAt": "2026-12-05",
+  "rules": [
+    {
+      "id": "php.package.doctrine.annotations.abandoned",
+      "ecosystem": "php",
+      "purl": "pkg:composer/doctrine/annotations",
+      "vers": "vers:composer/*",
+      "event": "deprecated",
+      "title": "doctrine/annotations is abandoned",
+      "summary": "Packagist marks doctrine/annotations as abandoned and no longer maintained.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "doctrine/annotations on Packagist",
+          "url": "https://packagist.org/packages/doctrine/annotations",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260923235301id_/https://packagist.org/packages/doctrine/annotations",
+          "archivedAt": "2026-09-23"
+        },
+        {
+          "title": "doctrine/annotations Composer metadata",
+          "url": "https://repo.packagist.org/p2/doctrine/annotations.json",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20251210002240id_/https://repo.packagist.org/p2/doctrine/annotations.json",
+          "archivedAt": "2025-12-10"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "imported",
+        "importer": "php-2"
+      },
+      "confidence": "likely",
+      "confidenceNote": "Packagist directly confirms abandonment. Its metadata gives no abandonment date and the draft awaits review."
+    },
+    {
+      "id": "php.package.doctrine.cache.abandoned",
+      "ecosystem": "php",
+      "purl": "pkg:composer/doctrine/cache",
+      "vers": "vers:composer/*",
+      "event": "deprecated",
+      "title": "doctrine/cache is abandoned",
+      "summary": "Packagist marks doctrine/cache as abandoned and no longer maintained.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "doctrine/cache on Packagist",
+          "url": "https://packagist.org/packages/doctrine/cache",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260917183631id_/https://packagist.org/packages/doctrine/cache",
+          "archivedAt": "2026-09-17"
+        },
+        {
+          "title": "doctrine/cache Composer metadata",
+          "url": "https://repo.packagist.org/p2/doctrine/cache.json",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261018060618id_/https://repo.packagist.org/p2/doctrine/cache.json",
+          "archivedAt": "2026-10-18"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "imported",
+        "importer": "php-2"
+      },
+      "confidence": "likely",
+      "confidenceNote": "Packagist directly confirms abandonment. Its metadata gives no abandonment date and the draft awaits review."
+    },
+    {
+      "id": "php.package.php-http.message-factory.abandoned",
+      "ecosystem": "php",
+      "purl": "pkg:composer/php-http/message-factory",
+      "vers": "vers:composer/*",
+      "event": "deprecated",
+      "title": "php-http/message-factory is abandoned",
+      "summary": "Packagist marks php-http/message-factory as abandoned and no longer maintained, and the author suggests using psr/http-factory instead.",
+      "severity": "high",
+      "replacement": "psr/http-factory",
+      "sources": [
+        {
+          "title": "php-http/message-factory on Packagist",
+          "url": "https://packagist.org/packages/php-http/message-factory",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260809074337id_/https://packagist.org/packages/php-http/message-factory",
+          "archivedAt": "2026-08-09"
+        },
+        {
+          "title": "php-http/message-factory Composer metadata",
+          "url": "https://repo.packagist.org/p2/php-http/message-factory.json",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260412020614id_/https://repo.packagist.org/p2/php-http/message-factory.json",
+          "archivedAt": "2026-04-12"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "imported",
+        "importer": "php-2"
+      },
+      "confidence": "likely",
+      "confidenceNote": "Packagist directly confirms abandonment. Its metadata gives no abandonment date and the draft awaits review.",
+      "replacements": [
+        {
+          "name": "psr/http-factory",
+          "purl": "pkg:composer/psr/http-factory",
+          "kind": "successor"
+        }
+      ]
+    },
+    {
+      "id": "php.package.swiftmailer.swiftmailer.abandoned",
+      "ecosystem": "php",
+      "purl": "pkg:composer/swiftmailer/swiftmailer",
+      "vers": "vers:composer/*",
+      "event": "deprecated",
+      "title": "swiftmailer/swiftmailer is abandoned",
+      "summary": "Packagist marks swiftmailer/swiftmailer as abandoned and no longer maintained, and the author suggests using symfony/mailer instead.",
+      "severity": "high",
+      "replacement": "symfony/mailer",
+      "sources": [
+        {
+          "title": "swiftmailer/swiftmailer on Packagist",
+          "url": "https://packagist.org/packages/swiftmailer/swiftmailer",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260831163256id_/https://packagist.org/packages/swiftmailer/swiftmailer",
+          "archivedAt": "2026-08-31"
+        },
+        {
+          "title": "swiftmailer/swiftmailer Composer metadata",
+          "url": "https://repo.packagist.org/p2/swiftmailer/swiftmailer.json",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261018060631id_/https://repo.packagist.org/p2/swiftmailer/swiftmailer.json",
+          "archivedAt": "2026-10-18"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "imported",
+        "importer": "php-2"
+      },
+      "confidence": "likely",
+      "confidenceNote": "Packagist directly confirms abandonment. Its metadata gives no abandonment date and the draft awaits review.",
+      "replacements": [
+        {
+          "name": "symfony/mailer",
+          "purl": "pkg:composer/symfony/mailer",
+          "kind": "successor"
+        }
+      ]
+    },
+    {
+      "id": "php.package.composer.package-versions-deprecated.abandoned",
+      "ecosystem": "php",
+      "purl": "pkg:composer/composer/package-versions-deprecated",
+      "vers": "vers:composer/*",
+      "event": "deprecated",
+      "title": "composer/package-versions-deprecated is abandoned",
+      "summary": "Packagist marks composer/package-versions-deprecated as abandoned and no longer maintained.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "composer/package-versions-deprecated on Packagist",
+          "url": "https://packagist.org/packages/composer/package-versions-deprecated",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260712205026id_/https://packagist.org/packages/composer/package-versions-deprecated",
+          "archivedAt": "2026-07-12"
+        },
+        {
+          "title": "composer/package-versions-deprecated Composer metadata",
+          "url": "https://repo.packagist.org/p2/composer/package-versions-deprecated.json",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261018060720id_/https://repo.packagist.org/p2/composer/package-versions-deprecated.json",
+          "archivedAt": "2026-10-18"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "imported",
+        "importer": "php-2"
+      },
+      "confidence": "likely",
+      "confidenceNote": "Packagist directly confirms abandonment. Its metadata gives no abandonment date and the draft awaits review."
+    },
+    {
+      "id": "php.package.symfony.debug.abandoned",
+      "ecosystem": "php",
+      "purl": "pkg:composer/symfony/debug",
+      "vers": "vers:composer/*",
+      "event": "deprecated",
+      "title": "symfony/debug is abandoned",
+      "summary": "Packagist marks symfony/debug as abandoned and no longer maintained, and the author suggests using symfony/error-handler instead.",
+      "severity": "high",
+      "replacement": "symfony/error-handler",
+      "sources": [
+        {
+          "title": "symfony/debug on Packagist",
+          "url": "https://packagist.org/packages/symfony/debug",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260518004452id_/https://packagist.org/packages/symfony/debug",
+          "archivedAt": "2026-05-18"
+        },
+        {
+          "title": "symfony/debug Composer metadata",
+          "url": "https://repo.packagist.org/p2/symfony/debug.json",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261018060640id_/https://repo.packagist.org/p2/symfony/debug.json",
+          "archivedAt": "2026-10-18"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "imported",
+        "importer": "php-2"
+      },
+      "confidence": "likely",
+      "confidenceNote": "Packagist directly confirms abandonment. Its metadata gives no abandonment date and the draft awaits review.",
+      "replacements": [
+        {
+          "name": "symfony/error-handler",
+          "purl": "pkg:composer/symfony/error-handler",
+          "kind": "successor"
+        }
+      ]
+    },
+    {
+      "id": "php.package.webmozart.path-util.abandoned",
+      "ecosystem": "php",
+      "purl": "pkg:composer/webmozart/path-util",
+      "vers": "vers:composer/*",
+      "event": "deprecated",
+      "title": "webmozart/path-util is abandoned",
+      "summary": "Packagist marks webmozart/path-util as abandoned and no longer maintained, and the author suggests using symfony/filesystem instead.",
+      "severity": "high",
+      "replacement": "symfony/filesystem",
+      "sources": [
+        {
+          "title": "webmozart/path-util on Packagist",
+          "url": "https://packagist.org/packages/webmozart/path-util",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260712025643id_/https://packagist.org/packages/webmozart/path-util",
+          "archivedAt": "2026-07-12"
+        },
+        {
+          "title": "webmozart/path-util Composer metadata",
+          "url": "https://repo.packagist.org/p2/webmozart/path-util.json",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261018060721id_/https://repo.packagist.org/p2/webmozart/path-util.json",
+          "archivedAt": "2026-10-18"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "imported",
+        "importer": "php-2"
+      },
+      "confidence": "likely",
+      "confidenceNote": "Packagist directly confirms abandonment. Its metadata gives no abandonment date and the draft awaits review.",
+      "replacements": [
+        {
+          "name": "symfony/filesystem",
+          "purl": "pkg:composer/symfony/filesystem",
+          "kind": "successor"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Skipped lox/xhprof: Composer metadata does not confirm the index flag.",
+    "Archive review sample: both captures reproduced the live abandonment flag and any declared replacement. The rules remain pending maintainer review."
+  ]
+}

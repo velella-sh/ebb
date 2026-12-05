@@ -640,6 +640,19 @@
       ]
     }
   ],
+  "https://developer.apple.com/news/?id=9s0rgdy9": [
+    {
+      "kind": "text-near",
+      "pattern": "Beginning ([A-Za-z]+ \\d{1,2}, \\d{4}), apps uploaded to App Store Connect must be built with {line} or later",
+      "targets": [
+        {
+          "ruleId": "swift.xcode.app-store-15-through-25",
+          "line": "Xcode 16",
+          "releaseLine": "15"
+        }
+      ]
+    }
+  ],
   "https://developer.apple.com/news/upcoming-requirements/?id=04282026a": [
     {
       "kind": "text-near",
@@ -657,7 +670,8 @@
       "targets": [
         {
           "ruleId": "swift.xcode.app-store-15-through-25",
-          "line": "SDK minimum requirements"
+          "line": "SDK minimum requirements",
+          "releaseLine": "16"
         }
       ]
     }
@@ -1336,7 +1350,7 @@
   "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/": [
     {
       "kind": "text-near",
-      "pattern": "Retired ([A-Za-z]+ \\d{1,2}, \\d{4}) \u2022 \\d+ minute read {line}",
+      "pattern": "Retired ([A-Za-z]+ \\d{1,2}, \\d{4}) • \\d+ minute read {line}",
       "targets": [
         {
           "ruleId": "github-actions.add-to-project.node20",
@@ -1658,7 +1672,7 @@
   "https://helm.sh/blog/helm-2-becomes-unsupported/": [
     {
       "kind": "text-near",
-      "pattern": "{line} ([A-Za-z]+ \\d{1,2}, \\d{4}) \u00b7 \\d+ min read",
+      "pattern": "{line} ([A-Za-z]+ \\d{1,2}, \\d{4}) · \\d+ min read",
       "targets": [
         {
           "ruleId": "infrastructure.helm.eol-2",
@@ -2123,6 +2137,21 @@
         {
           "ruleId": "shell.powershell.end-of-life-7.5",
           "line": "PowerShell 7.5"
+        },
+        {
+          "ruleId": "shell.powershell.end-of-life-6",
+          "line": "PowerShell 6.0",
+          "releaseLine": "6.0"
+        },
+        {
+          "ruleId": "shell.powershell.end-of-life-6",
+          "line": "PowerShell 6.1",
+          "releaseLine": "6.1"
+        },
+        {
+          "ruleId": "shell.powershell.end-of-life-6",
+          "line": "PowerShell 6.2",
+          "releaseLine": "6.2"
         }
       ]
     }

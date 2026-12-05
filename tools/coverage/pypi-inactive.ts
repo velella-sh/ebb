@@ -1,5 +1,6 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
+import { parseArgs } from "node:util";
 import { isIsoDate, type RegistryV2 } from "../../src/registry.js";
 import { pypiJsonUrl, type InactiveEvidence } from "../importers/pypi-inactive.js";
 import { type TopList } from "./top-lists.js";
@@ -21,13 +22,16 @@ export function measurePypiInactive(
   date: string,
   observations: readonly PypiObservation[],
   registry: RegistryV2,
+  allowPartial = false,
 ) {
+  const selected = new Set(selection.packages.map(({ name }) => name));
   const byName = new Map(observations.map((observation) => [observation.name, observation]));
   if (
     !isIsoDate(date) ||
-    observations.length !== selection.packages.length ||
+    observations.length === 0 ||
+    (!allowPartial && observations.length !== selected.size) ||
     byName.size !== observations.length ||
-    selection.packages.some(({ name }) => !byName.has(name))
+    observations.some(({ name }) => !selected.has(name))
   ) {
     throw new Error("A dated observation is required for every PyPI project in the selection.");
   }
@@ -38,7 +42,9 @@ export function measurePypiInactive(
   const missing: { name: string; rank: number; kind: string; source: string; reason: string }[] = [];
   const failed: { name: string; reasons: string[] }[] = [];
   for (const { name, rank } of selection.packages) {
-    const { evidence, status, errors } = byName.get(name)!;
+    const observation = byName.get(name);
+    if (!observation) continue;
+    const { evidence, status, errors } = observation;
     if (errors?.length) failed.push({ name, reasons: errors });
     const kind =
       status === "archived" || status === "deprecated" || status === "quarantined"
@@ -67,7 +73,9 @@ export function measurePypiInactive(
   return {
     date,
     snapshot: { date: selection.sourceDate, url: selection.sourceUrl, sha256: selection.sha256 },
+    selected: selected.size,
     checked: observations.length,
+    complete: observations.length === selected.size && failed.length === 0,
     failed,
     totals,
     missing,
@@ -75,8 +83,13 @@ export function measurePypiInactive(
 }
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
-  const [, , observationsFile, output = "metrics/coverage/pypi-inactive.json"] = process.argv;
-  if (!observationsFile) throw new Error("Usage: pypi-inactive <observations.json> [metrics.json]");
+  const { positionals, values } = parseArgs({
+    options: { partial: { type: "boolean" } },
+    allowPositionals: true,
+  });
+  const [observationsFile, output = "metrics/coverage/pypi-inactive.json"] = positionals;
+  if (!observationsFile || positionals.length > 2)
+    throw new Error("Usage: pypi-inactive <observations.json> [metrics.json] [--partial]");
   const [{ date, selectionSha256, observations }, selection, registry] = await Promise.all([
     readFile(observationsFile, "utf8").then(JSON.parse) as Promise<{
       date: string;
@@ -88,6 +101,6 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
   ]);
   if (selectionSha256 !== selection.sha256)
     throw new Error("PyPI observations belong to a different ranking snapshot.");
-  const result = measurePypiInactive(selection, date, observations, registry);
+  const result = measurePypiInactive(selection, date, observations, registry, values.partial);
   await writeFile(output, JSON.stringify(result, null, 2) + "\n");
 }
