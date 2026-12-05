@@ -117,9 +117,7 @@
             {
               "title": "Example release announcement",
               "url": "https://example.test/announcement",
-              "accessedAt": "2026-03-01",
-              "archiveUrl": "https://example.test/archive",
-              "archivedAt": "2026-03-01"
+              "accessedAt": "2026-03-01"
             }
           ],
           "provenance": {
@@ -127,37 +125,6 @@
             "reviewedAt": "2026-03-02",
             "reviewer": "example-maintainer",
             "method": "manual"
-          },
-          "replacements": [
-            {
-              "purl": "pkg:npm/successor",
-              "name": "successor",
-              "kind": "successor"
-            }
-          ],
-          "migration": {
-            "constraints": [
-              "Keep current behavior."
-            ],
-            "steps": [
-              {
-                "id": "upgrade",
-                "title": "Upgrade",
-                "instructions": "Install successor.",
-                "targets": "declaration"
-              }
-            ],
-            "verification": [
-              {
-                "command": "npm test",
-                "purpose": "Verify existing behavior."
-              }
-            ]
-          },
-          "confidence": "tentative",
-          "confidenceNote": "The announcement did not give an exact day.",
-          "x-example": {
-            "maintainerData": true
           }
         }
       ]
@@ -189,9 +156,7 @@
             {
               "title": "Example release announcement",
               "url": "https://example.test/announcement",
-              "accessedAt": "2026-03-01",
-              "archiveUrl": "https://example.test/archive",
-              "archivedAt": "2026-03-01"
+              "accessedAt": "2026-03-01"
             }
           ],
           "provenance": {
@@ -199,37 +164,6 @@
             "reviewedAt": "2026-03-02",
             "reviewer": "example-maintainer",
             "method": "manual"
-          },
-          "replacements": [
-            {
-              "purl": "pkg:npm/successor",
-              "name": "successor",
-              "kind": "successor"
-            }
-          ],
-          "migration": {
-            "constraints": [
-              "Keep current behavior."
-            ],
-            "steps": [
-              {
-                "id": "upgrade",
-                "title": "Upgrade",
-                "instructions": "Install successor.",
-                "targets": "declaration"
-              }
-            ],
-            "verification": [
-              {
-                "command": "npm test",
-                "purpose": "Verify existing behavior."
-              }
-            ]
-          },
-          "confidence": "tentative",
-          "confidenceNote": "The announcement did not give an exact day.",
-          "x-example": {
-            "maintainerData": true
           }
         }
       ]
@@ -261,9 +195,7 @@
             {
               "title": "Example release announcement",
               "url": "https://example.test/announcement",
-              "accessedAt": "2026-03-01",
-              "archiveUrl": "https://example.test/archive",
-              "archivedAt": "2026-03-01"
+              "accessedAt": "2026-03-01"
             }
           ],
           "provenance": {
@@ -278,31 +210,7 @@
               "name": "successor",
               "kind": "successor"
             }
-          ],
-          "migration": {
-            "constraints": [
-              "Keep current behavior."
-            ],
-            "steps": [
-              {
-                "id": "upgrade",
-                "title": "Upgrade",
-                "instructions": "Install successor.",
-                "targets": "declaration"
-              }
-            ],
-            "verification": [
-              {
-                "command": "npm test",
-                "purpose": "Verify existing behavior."
-              }
-            ]
-          },
-          "confidence": "tentative",
-          "confidenceNote": "The announcement did not give an exact day.",
-          "x-example": {
-            "maintainerData": true
-          }
+          ]
         }
       ]
     },
@@ -333,9 +241,7 @@
             {
               "title": "Example release announcement",
               "url": "https://example.test/announcement",
-              "accessedAt": "2026-03-01",
-              "archiveUrl": "https://example.test/archive",
-              "archivedAt": "2026-03-01"
+              "accessedAt": "2026-03-01"
             }
           ],
           "provenance": {
@@ -344,13 +250,6 @@
             "reviewer": "example-maintainer",
             "method": "manual"
           },
-          "replacements": [
-            {
-              "purl": "pkg:npm/successor",
-              "name": "successor",
-              "kind": "successor"
-            }
-          ],
           "migration": {
             "constraints": [
               "Keep current behavior."
@@ -364,11 +263,6 @@
               }
             ],
             "verification": []
-          },
-          "confidence": "tentative",
-          "confidenceNote": "The announcement did not give an exact day.",
-          "x-example": {
-            "maintainerData": true
           }
         }
       ]
@@ -401,9 +295,7 @@
             {
               "title": "Example release announcement",
               "url": "https://example.test/announcement",
-              "accessedAt": "2026-03-01",
-              "archiveUrl": "https://example.test/archive",
-              "archivedAt": "2026-03-01"
+              "accessedAt": "2026-03-01"
             }
           ],
           "provenance": {
@@ -412,34 +304,6 @@
             "reviewer": "example-maintainer",
             "method": "manual"
           },
-          "replacements": [
-            {
-              "purl": "pkg:npm/successor",
-              "name": "successor",
-              "kind": "successor"
-            }
-          ],
-          "migration": {
-            "constraints": [
-              "Keep current behavior."
-            ],
-            "steps": [
-              {
-                "id": "upgrade",
-                "title": "Upgrade",
-                "instructions": "Install successor.",
-                "targets": "declaration"
-              }
-            ],
-            "verification": [
-              {
-                "command": "npm test",
-                "purpose": "Verify existing behavior."
-              }
-            ]
-          },
-          "confidence": "tentative",
-          "confidenceNote": "The announcement did not give an exact day.",
           "x-example": "extension"
         }
       ]
@@ -482,37 +346,6 @@
             "reviewedAt": "2026-03-02",
             "reviewer": "example-maintainer",
             "method": "manual"
-          },
-          "replacements": [
-            {
-              "purl": "pkg:npm/successor",
-              "name": "successor",
-              "kind": "successor"
-            }
-          ],
-          "migration": {
-            "constraints": [
-              "Keep current behavior."
-            ],
-            "steps": [
-              {
-                "id": "upgrade",
-                "title": "Upgrade",
-                "instructions": "Install successor.",
-                "targets": "declaration"
-              }
-            ],
-            "verification": [
-              {
-                "command": "npm test",
-                "purpose": "Verify existing behavior."
-              }
-            ]
-          },
-          "confidence": "tentative",
-          "confidenceNote": "The announcement did not give an exact day.",
-          "x-example": {
-            "maintainerData": true
           }
         }
       ]
@@ -544,9 +377,7 @@
             {
               "title": "Example release announcement",
               "url": "https://example.test/announcement",
-              "accessedAt": "2026-03-01",
-              "archiveUrl": "https://example.test/archive",
-              "archivedAt": "2026-03-01"
+              "accessedAt": "2026-03-01"
             }
           ],
           "provenance": {
@@ -554,37 +385,6 @@
             "reviewedAt": "2026-02-28",
             "reviewer": "example-maintainer",
             "method": "manual"
-          },
-          "replacements": [
-            {
-              "purl": "pkg:npm/successor",
-              "name": "successor",
-              "kind": "successor"
-            }
-          ],
-          "migration": {
-            "constraints": [
-              "Keep current behavior."
-            ],
-            "steps": [
-              {
-                "id": "upgrade",
-                "title": "Upgrade",
-                "instructions": "Install successor.",
-                "targets": "declaration"
-              }
-            ],
-            "verification": [
-              {
-                "command": "npm test",
-                "purpose": "Verify existing behavior."
-              }
-            ]
-          },
-          "confidence": "tentative",
-          "confidenceNote": "The announcement did not give an exact day.",
-          "x-example": {
-            "maintainerData": true
           }
         }
       ]
@@ -616,9 +416,7 @@
             {
               "title": "Example release announcement",
               "url": "https://example.test/announcement",
-              "accessedAt": "2026-03-01",
-              "archiveUrl": "https://example.test/archive",
-              "archivedAt": "2026-03-01"
+              "accessedAt": "2026-03-01"
             }
           ],
           "provenance": {
@@ -627,36 +425,7 @@
             "reviewer": "example-maintainer",
             "method": "manual"
           },
-          "replacements": [
-            {
-              "purl": "pkg:npm/successor",
-              "name": "successor",
-              "kind": "successor"
-            }
-          ],
-          "migration": {
-            "constraints": [
-              "Keep current behavior."
-            ],
-            "steps": [
-              {
-                "id": "upgrade",
-                "title": "Upgrade",
-                "instructions": "Install successor.",
-                "targets": "declaration"
-              }
-            ],
-            "verification": [
-              {
-                "command": "npm test",
-                "purpose": "Verify existing behavior."
-              }
-            ]
-          },
-          "confidence": "tentative",
-          "x-example": {
-            "maintainerData": true
-          }
+          "confidence": "tentative"
         }
       ]
     },
