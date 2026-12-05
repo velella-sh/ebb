@@ -6,6 +6,7 @@ import { Ajv2020 } from "ajv/dist/2020.js";
 
 import type { Provenance, RegistryV2Rule } from "../src/registry.js";
 import { isIsoDate } from "../src/registry.js";
+import { captureDay, matchesCaptureSource, replayTimestamp, validCaptureTimestamp } from "./archive-reference.js";
 import {
   evaluateJsonPointer,
   fetchObservation,
@@ -59,16 +60,20 @@ function findDate(
 }
 
 function waybackCapture(archiveUrl: string | undefined, source: string): string | undefined {
-  const pair = /^https:\/\/web\.archive\.org\/web\/(\d{14})(?:id_)?\/(https?:\/\/.+)$/u.exec(archiveUrl ?? "");
-  if (!pair || pair[1]!.endsWith("000000") || pair[2] !== source) return undefined;
-  return pair[1];
+  const timestamp = replayTimestamp(archiveUrl);
+  const original = archiveUrl?.replace(/^https:\/\/web\.archive\.org\/web\/\d{14}(?:[a-z]{2}_)?\//u, "");
+  if (!timestamp || !original || !validCaptureTimestamp(timestamp)) return undefined;
+  try {
+    return matchesCaptureSource(new URL(source), new URL(original)) ? timestamp : undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 function archiveResult(source: RegistryV2Rule["sources"][number], observation?: SourceObservation): Result {
   const expected = waybackCapture(source.archiveUrl, source.url);
   if (!expected || !observation) return "skipped";
-  const captureDay = `${expected.slice(0, 4)}-${expected.slice(4, 6)}-${expected.slice(6, 8)}`;
-  if (!isIsoDate(captureDay) || source.archivedAt !== captureDay) return "fail";
+  if (source.archivedAt !== captureDay(expected)) return "fail";
   if (reachability(observation) !== "pass") return reachability(observation);
   const returned = waybackCapture(observation.finalUrl ?? undefined, source.url);
   return returned === expected ? "pass" : "fail";

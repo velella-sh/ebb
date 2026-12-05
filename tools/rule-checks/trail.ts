@@ -1,7 +1,6 @@
 import { isIsoDate } from "../../src/registry.js";
 
-type Rule = Record<string, unknown> & { id: string };
-type Change = { file: string; rule: Rule; before: Rule | undefined };
+import type { RuleCheck } from "./index.js";
 
 function record(value: unknown): Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value) ? (value as Record<string, unknown>) : {};
@@ -15,7 +14,7 @@ export function isHumanReviewer(value: unknown): boolean {
   );
 }
 
-export default function trail({ file, rule, before }: Change) {
+const trail: RuleCheck = ({ file, rule, before }) => {
   const issues: { file: string; line: number; ruleId: string; message: string; hint: string }[] = [];
   if (before) return { issues };
   const prov = record(rule.provenance);
@@ -42,4 +41,6 @@ export default function trail({ file, rule, before }: Change) {
       report(`A new rule needs a passing ${name} check on or after reviewedAt`);
   }
   return { issues };
-}
+};
+
+export default trail;
