@@ -1,4 +1,4 @@
-Recent deadlines within 90d (as of 2026-04-01, since 2026-01-01): 22 events
+Recent deadlines within 90d (as of 2026-04-01, since 2026-01-01): 23 events
 
 - 2026-04-01 (0d ago) [high] pkg:docker/library/alpine
     Rule: container.alpine.eol-3.20-and-older (end-of-life) - Alpine Linux image release lines 3.20 and older are end-of-life
@@ -33,6 +33,8 @@ Recent deadlines within 90d (as of 2026-04-01, since 2026-01-01): 22 events
 - 2026-03-12 (20d ago) [high] pkg:composer/laravel/framework
     Rule: php.package.laravel.framework-11.end-of-support (end-of-support) - Laravel 11 is no longer supported
     Replacement: Laravel 13
+- 2026-03-12 (20d ago) [medium] pkg:software-id/apache.org/maven
+    Rule: java.cle.maven.21657.c027f04509365276 (removed) - Maven 3.9.13 is removed from ASF download servers
 - 2026-03-03 (29d ago) [high] pkg:generic/google-appengine-runtime/go121
     Rule: serverless.google-appengine-runtime.go121 (end-of-support) - App Engine Go 1.21 runtime is past end of support
     Replacement: go124 or later
