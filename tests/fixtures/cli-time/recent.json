@@ -2,7 +2,7 @@
   "asOf": "2026-04-01",
   "within": "90d",
   "since": "2026-01-01",
-  "count": 23,
+  "count": 24,
   "items": [
     {
       "ruleId": "container.alpine.eol-3.20-and-older",
@@ -332,6 +332,27 @@
           "accessedAt": "2026-10-23",
           "archiveUrl": "https://web.archive.org/web/20261023000000/https://laravel.com/docs/13.x/upgrade",
           "archivedAt": "2026-10-23"
+        }
+      ],
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "ruleId": "java.cle.maven.21657.c027f04509365276",
+      "purl": "pkg:software-id/apache.org/maven",
+      "ecosystem": "java",
+      "event": "removed",
+      "title": "Maven 3.9.13 is removed from ASF download servers",
+      "severity": "medium",
+      "deadline": "2026-03-12",
+      "daysAgo": 20,
+      "estimated": false,
+      "replacement": null,
+      "sources": [
+        {
+          "title": "Apache Software Foundation CLE",
+          "url": "https://release-catalog.apache.org/maven/cle.json",
+          "accessedAt": "2026-12-06",
+          "pointer": "/events/76/effective"
         }
       ],
       "reviewedAt": "2026-12-06"
