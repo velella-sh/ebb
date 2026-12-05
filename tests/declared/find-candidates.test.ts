@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import test from "node:test";
 import {
   detectSupport,
@@ -62,4 +63,23 @@ test("accept project repositories from registry evidence and derive pinned polic
     findCandidates([{ ...pkg, repository: "velella-sh/project" }], [{ ...observation, name: "velella-sh/project" }]),
     [],
   );
+});
+
+test("the published shortlist has at least 40 distinct ranked projects with immutable evidence", async () => {
+  const { candidates } = JSON.parse(await readFile("tools/declared/candidates.json", "utf8")) as {
+    candidates: ReturnType<typeof findCandidates>;
+  };
+  assert.ok(candidates.length >= 40);
+  assert.equal(new Set(candidates.map(({ repository }) => repository.toLowerCase())).size, candidates.length);
+  for (const [index, candidate] of candidates.entries()) {
+    assert.ok(candidate.weeklyDownloads > 0);
+    assert.ok(candidate.weeklyDownloads <= (candidates[index - 1]?.weeklyDownloads ?? Number.MAX_SAFE_INTEGER));
+    assert.match(candidate.evidence, /^https:\/\/github\.com\/[^/]+\/[^/]+\/blob\/[a-f0-9]{40}\//u);
+    assert.equal(
+      new URL(candidate.registrySource).hostname,
+      candidate.registry === "npm" ? "registry.npmjs.org" : "pypi.org",
+    );
+    assert.equal(candidate.acceptsOutsidePullRequests, !!candidate.contributionGuide && !!candidate.outsidePullRequest);
+    assert.ok(!candidate.repository.toLowerCase().startsWith("velella-sh/"));
+  }
 });

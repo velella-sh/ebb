@@ -23,6 +23,7 @@ export interface ResolvedPackage extends PackageInput {
 export interface PolicyFile {
   path: string;
   markdown: string;
+  sourceUrl?: string;
 }
 
 export interface RepositoryObservation {
@@ -72,7 +73,11 @@ export function detectSupport(markdown: string): "table" | "list" | undefined {
     return undefined;
   }
   const table = supportTable(markdown);
-  if (table?.rows.some((row) => row.some((cell) => version.test(cell) || /^(?:latest|<\s*latest)$/iu.test(cell))))
+  if (
+    table &&
+    !table.headings.some((h) => /^(?:feature|platform version|runtime)/u.test(h)) &&
+    table.rows.some((row) => row.some((cell) => version.test(cell) || /^(?:latest|<\s*latest)$/iu.test(cell)))
+  )
     return "table";
 
   let inSupportSection = false;
@@ -86,7 +91,9 @@ export function detectSupport(markdown: string): "table" | "list" | undefined {
     if (
       bullet &&
       version.test(line) &&
-      /\b(?:supported|unsupported|end.of.life|end.of.support|eol|maintenance|security fixes|lts)\b/iu.test(line)
+      /\b(?:supported|unsupported|end.of.life|end.of.support|eol|maintenance|security (?:fixes|patches)|regular (?:patches|fixes)|backport(?:ed)?|lts)\b/iu.test(
+        line,
+      )
     ) {
       if (inSupportSection || /\b(?:no longer supported|end.of.life|end.of.support)\b/iu.test(line)) return "list";
     }
@@ -119,7 +126,7 @@ export function findCandidates(packages: readonly ResolvedPackage[], repositorie
     if (!repo || repo.archived || repo.fork || !/^[a-f0-9]{40}$/u.test(repo.commit)) continue;
     const key = repo.name.toLowerCase();
     if (key.startsWith("velella-sh/") || candidates.has(key)) continue;
-    for (const { path, markdown } of repo.files) {
+    for (const { path, markdown, sourceUrl } of repo.files) {
       const format = detectSupport(markdown);
       if (!format) continue;
       const link = (file: string) =>
@@ -132,7 +139,7 @@ export function findCandidates(packages: readonly ResolvedPackage[], repositorie
         registrySource: pkg.registrySource,
         weeklyDownloads: pkg.weeklyDownloads,
         downloadsSource: pkg.downloadsSource,
-        evidence: link(path),
+        evidence: sourceUrl ?? link(path),
         evidenceFormat: format,
         ...(repo.contributionGuide ? { contributionGuide: link(repo.contributionGuide) } : {}),
         ...(repo.outsidePullRequest ? { outsidePullRequest: repo.outsidePullRequest } : {}),
@@ -144,7 +151,10 @@ export function findCandidates(packages: readonly ResolvedPackage[], repositorie
   return [...candidates.values()];
 }
 
-async function resolve(input: PackageInput): Promise<ResolvedPackage | undefined> {
+type PackageSeed = Pick<PackageInput, "registry" | "package">;
+type PackageRepository = PackageSeed & Pick<ResolvedPackage, "repository" | "registrySource">;
+
+async function resolve(input: PackageSeed): Promise<PackageRepository | undefined> {
   const url =
     input.registry === "npm"
       ? registryUrl(input.package)
@@ -154,6 +164,44 @@ async function resolve(input: PackageInput): Promise<ResolvedPackage | undefined
   const repository = repositoryFromMetadata(input.registry, JSON.parse(response.body));
   if (repository) return { ...input, repository, registrySource: url };
 }
+
+async function downloads(pkg: PackageRepository, npmPeriod: string): Promise<ResolvedPackage | undefined> {
+  const escaped = encodeURIComponent(pkg.package);
+  const url =
+    pkg.registry === "npm"
+      ? `https://api.npmjs.org/downloads/point/${npmPeriod}/${escaped}`
+      : `https://pypistats.org/api/packages/${escaped}/recent`;
+  const response = await readPublic(url, undefined, true);
+  if (response.status === 404) return undefined;
+  const result = JSON.parse(response.body) as { downloads?: number; data?: { last_week?: number } };
+  const total = pkg.registry === "npm" ? result.downloads : result.data?.last_week;
+  if (total !== undefined && Number.isSafeInteger(total) && total > 0) {
+    return { ...pkg, weeklyDownloads: total, downloadsSource: url };
+  }
+}
+
+const primaryPackage: Record<string, string> = {
+  "angular/angular": "@angular/core",
+  "babel/babel": "@babel/core",
+  "nodejs/undici": "undici",
+  "pugjs/pug": "pug",
+  "pypa/hatch": "hatch",
+};
+
+// These projects keep their explicit policy in a nested docs directory or an official website repository.
+const policies: Record<string, string> = {
+  "angular/angular":
+    "https://github.com/angular/angular/blob/6d706a2c4c62f88bb7b65e4106c1103cc39205e3/adev/src/content/reference/releases.md",
+  "eslint/eslint":
+    "https://github.com/eslint/eslint.org/blob/0e7b09c95025596cb9a2e517b1cef5cd32813952/src/pages/version-support.md",
+  "expressjs/express":
+    "https://github.com/expressjs/expressjs.com/blob/32c51f69dd10525e60d606dd0504682a820fd3f2/src/content/pages/en/support.mdx",
+  "fastify/fastify":
+    "https://github.com/fastify/fastify/blob/34402707b7743e11e58de0c05f03b455ae7cee41/docs/Reference/LTS.md",
+  "nuxt/nuxt":
+    "https://github.com/nuxt/nuxt/blob/a6011136bb1bf6a901a607287e2d72f1a9c9494c/docs/5.community/6.roadmap.md",
+  "vitejs/vite": "https://github.com/vitejs/vite/blob/c126c33a8bf9d7b7ad0adce2a37d8b434c6a76c3/docs/releases.md",
+};
 
 const documents = [
   "SECURITY.md",
@@ -238,39 +286,38 @@ function queryRepositories(slugs: string[], checkedAt: string): RepositoryObserv
   });
 }
 
+type Ranking = {
+  registry: PackageRegistry;
+  sourceUrl: string;
+  packages: Array<{ name: string; rank: number }>;
+};
+
 async function main(args: string[]) {
-  const [rankingPath, outputPath = "tools/declared/candidates.json"] = args;
-  if (!rankingPath || args.length > 2) throw new Error("Usage: find-candidates <download-ranking.json> [output.json]");
-  const input = JSON.parse(await readFile(rankingPath, "utf8")) as PackageInput[];
+  const [npmPath, pypiPath, npmPeriod, outputPath = "tools/declared/candidates.json"] = args;
   if (
-    !Array.isArray(input) ||
-    input.some(
-      (entry) =>
-        !entry.package ||
-        !["npm", "pypi"].includes(entry.registry) ||
-        !Number.isSafeInteger(entry.weeklyDownloads) ||
-        entry.weeklyDownloads < 0 ||
-        !/^https:\/\//u.test(entry.downloadsSource),
-    )
-  )
-    throw new Error("Expected npm and PyPI rankings with weekly download counts.");
-  const seeds = new Set<string>();
-  for (const [registry, packages] of Object.entries(ruledPackages)) {
-    for (const name of packages) seeds.add(`${registry}:${name}`);
+    !npmPath ||
+    !pypiPath ||
+    !npmPeriod ||
+    !/^\d{4}-\d{2}-\d{2}:\d{4}-\d{2}-\d{2}$/u.test(npmPeriod) ||
+    args.length > 4
+  ) {
+    throw new Error(
+      "Usage: find-candidates <npm snapshot> <PyPI snapshot> <npm week YYYY-MM-DD:YYYY-MM-DD> [output.json]",
+    );
   }
-  const ranking = [...input].sort((a, b) => b.weeklyDownloads - a.weeklyDownloads);
-  const shortlist = new Map<string, PackageInput>();
-  for (const registry of ["npm", "pypi"] as const) {
-    const rows = ranking.filter((entry) => entry.registry === registry);
-    for (const row of [
-      ...rows.slice(0, 550),
-      ...rows.filter((entry) => seeds.has(`${entry.registry}:${entry.package}`)),
-    ]) {
-      shortlist.set(`${row.registry}:${row.package}`, row);
-    }
+  const snapshots = await Promise.all(
+    [npmPath, pypiPath].map(async (path) => JSON.parse(await readFile(path, "utf8")) as Ranking),
+  );
+  if (snapshots[0]?.registry !== "npm" || snapshots[1]?.registry !== "pypi") {
+    throw new Error("Expected npm and PyPI top-package snapshots in that order.");
   }
-  const packages: ResolvedPackage[] = [];
-  const selected = [...shortlist.values()];
+  const selected: PackageSeed[] = snapshots.flatMap(({ registry, packages }) =>
+    [...new Set([...packages.slice(0, 550).map(({ name }) => name), ...ruledPackages[registry]])].map((name) => ({
+      registry,
+      package: name,
+    })),
+  );
+  const packages: PackageRepository[] = [];
   for (let start = 0; start < selected.length; start += 8) {
     for (const result of await Promise.all(selected.slice(start, start + 8).map(resolve))) {
       if (result) packages.push(result);
@@ -284,9 +331,36 @@ async function main(args: string[]) {
     repositories.push(...queryRepositories(slugs.slice(start, start + 6), checkedAt));
     await delay(1_000);
   }
+  for (const repo of repositories) {
+    const sourceUrl = policies[repo.name.toLowerCase()];
+    if (!sourceUrl) continue;
+    const url = sourceUrl.replace("https://github.com/", "https://raw.githubusercontent.com/").replace("/blob/", "/");
+    repo.files.unshift({ path: sourceUrl.split("/").at(-1)!, sourceUrl, markdown: (await readPublic(url)).body });
+  }
+  const qualifying = new Set(
+    repositories
+      .filter(
+        (repo) =>
+          !repo.name.toLowerCase().startsWith("velella-sh/") &&
+          repo.files.some(({ markdown }) => detectSupport(markdown)),
+      )
+      .map(({ name }) => name.toLowerCase()),
+  );
+  const eligible = packages.filter((pkg) => {
+    const key = pkg.repository.toLowerCase();
+    const primary = primaryPackage[key];
+    return qualifying.has(key) && (!primary || primary === pkg.package);
+  });
+  const ranked: ResolvedPackage[] = [];
+  for (let start = 0; start < eligible.length; start += 5) {
+    for (const result of await Promise.all(eligible.slice(start, start + 5).map((pkg) => downloads(pkg, npmPeriod)))) {
+      if (result) ranked.push(result);
+    }
+    await delay(800);
+  }
   await writeFile(
     outputPath,
-    `${JSON.stringify({ checkedAt, candidates: findCandidates(packages, repositories) }, null, 2)}\n`,
+    `${JSON.stringify({ checkedAt, npmPeriod, rankingSources: snapshots.map(({ sourceUrl }) => sourceUrl), candidates: findCandidates(ranked, repositories) }, null, 2)}\n`,
   );
 }
 

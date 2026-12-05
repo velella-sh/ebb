@@ -80,7 +80,7 @@ test("the latest signed release and public badges prove at least ten external pr
   const page = await (await publicResponse(`${site}/declared/`)).text();
   assert.ok(
     page.includes(
-      `Reviewed projects: <strong>${counts.reviewed}</strong>. Outside Velella: <strong>${counts.external}</strong>.`,
+      `The directory lists <strong>${counts.reviewed}</strong> reviewed projects, including <strong>${counts.external}</strong> outside Velella.`,
     ),
   );
   assert.ok(page.includes(`/ebb/data-releases/${version}/`));

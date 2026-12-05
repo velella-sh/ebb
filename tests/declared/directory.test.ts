@@ -31,7 +31,7 @@ test("the signed index counts external repositories separately and excludes inva
   await writeDeclarationDirectory(directory, entries, "2026.12.05");
   assert.match(
     await readFile(join(directory, "declarations-count.md"), "utf8"),
-    /Reviewed projects: \*\*11\*\*\. Outside Velella: \*\*10\*\*\./u,
+    /The directory lists \*\*11\*\* reviewed projects, including \*\*10\*\* outside Velella\./u,
   );
   const rows = JSON.parse(await readFile(join(directory, "declarations.json"), "utf8"));
   assert.equal(rows.length, 11);
@@ -69,7 +69,10 @@ test("Mizzen renders the declaration counts and pinned links on the directory pa
     },
   );
   const html = await readFile(join(out, "declared", "index.html"), "utf8");
-  assert.match(html, /Reviewed projects: <strong>11<\/strong>\. Outside Velella: <strong>10<\/strong>\./u);
+  assert.match(
+    html,
+    /The directory lists <strong>11<\/strong> reviewed projects, including <strong>10<\/strong> outside Velella\./u,
+  );
   assert.ok(html.includes(`href="${entries[10]!.source}"`));
   assert.ok(html.includes('href="/ebb/api/v1/badges/declared/npm/example-10.svg"'));
 });

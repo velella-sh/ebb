@@ -21,6 +21,8 @@ const endFields = new Map<string, "endOfActiveSupport" | "endOfSupport" | "endOf
   ["end of support", "endOfSupport"],
   ["support ends", "endOfSupport"],
   ["lts ends", "endOfSupport"],
+  ["support end date", "endOfSupport"],
+  ["end of lts date", "endOfSupport"],
   ["end of extended support", "endOfExtendedSupport"],
   ["extended support ends", "endOfExtendedSupport"],
   ["end of life", "endOfLife"],
