@@ -7,45 +7,43 @@ import { buildActionSelection } from "../../tools/importers/selection/actions-to
 import type { ImporterContext } from "../../tools/importers/types.js";
 
 test("deduplicates official topics, inspects root manifests and carries previously reviewed Action repos", async () => {
+  const recording = JSON.parse(await readFile("tests/fixtures/archived-actions/selection.json", "utf8")) as {
+    observedAt: string;
+    queries: Record<string, { scope: string; response: unknown }>;
+    repositories: string[];
+    contents: unknown;
+  };
+  const tracked = ["actions-rs/toolchain", "actions/checkout", "actions/runner-images"];
   const snapshot = await buildActionSelection(
     {
-      now: new Date("2026-12-05T00:00:00Z"),
+      now: new Date(`${recording.observedAt}T00:00:00Z`),
       async fetchText(url, options) {
         if (url.endsWith("/graphql")) {
           const { query } = JSON.parse(options!.body!) as { query: string };
           assert.match(query, /HEAD:action\.yml/);
           assert.match(query, /HEAD:action\.yaml/);
-          assert.match(query, /tracked-action/);
-          return JSON.stringify({
-            data: {
-              r0: { defaultBranchRef: { name: "master" }, isArchived: true, yml: { __typename: "Blob" }, yaml: null },
-              r1: { defaultBranchRef: { name: "main" }, isArchived: false, yml: { __typename: "Blob" }, yaml: null },
-              r2: { defaultBranchRef: { name: "main" }, isArchived: false, yml: null, yaml: null },
-              r3: { defaultBranchRef: { name: "main" }, isArchived: true, yml: null, yaml: null },
-            },
-          });
+          const requested = [...query.matchAll(/repository\(owner: "([^"]+)", name: "([^"]+)"\)/g)].map(
+            ([, owner, repo]) => `${owner}/${repo}`,
+          );
+          assert.deepEqual(requested, recording.repositories);
+          return JSON.stringify(recording.contents);
         }
-        const q = new URL(url).searchParams.get("q");
-        const items =
-          q === "topic:github-actions stars:>=100"
-            ? [
-                { full_name: "actions-rs/toolchain", archived: true },
-                { full_name: "actions/runner-images", archived: false },
-              ]
-            : q === "topic:github-action stars:>=100"
-              ? [{ full_name: "actions-rs/toolchain", archived: true }]
-              : [{ full_name: "actions/checkout", archived: false }];
-        return JSON.stringify({ total_count: items.length, incomplete_results: false, items });
+        const q = new URL(url).searchParams.get("q") ?? "";
+        const topic = /^topic:([a-z-]+) stars:>=100$/.exec(q)?.[1];
+        const query = topic && recording.queries[topic];
+        assert.ok(query);
+        // The captured search includes a repo: restriction to keep this replay small.
+        return JSON.stringify(query.response);
       },
     },
-    ["actions/tracked-action"],
+    tracked,
   );
-  assert.deepEqual(snapshot.repositories, ["actions-rs/toolchain", "actions/checkout", "actions/tracked-action"]);
-  assert.deepEqual(snapshot.archived, ["actions-rs/toolchain"]);
-  assert.deepEqual(snapshot.missingManifest, ["actions/runner-images", "actions/tracked-action"]);
+  assert.deepEqual(snapshot.repositories, recording.repositories);
+  assert.deepEqual(snapshot.archived, ["actions-rs/toolchain", "actions/upload-release-asset"]);
+  assert.deepEqual(snapshot.missingManifest, ["actions/runner-images"]);
   assert.deepEqual(
     snapshot.topics.map(({ archived }) => archived),
-    [1, 1, 0],
+    [1, 0, 1],
   );
 });
 

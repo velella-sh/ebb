@@ -1,0 +1,87 @@
+{
+  "observedAt": "2026-12-05",
+  "queries": {
+    "github-actions": {
+      "scope": "actions/upload-release-asset",
+      "response": {
+        "incomplete_results": false,
+        "items": [
+          {
+            "archived": true,
+            "full_name": "actions/upload-release-asset"
+          }
+        ],
+        "total_count": 1
+      }
+    },
+    "github-action": {
+      "scope": "actions/checkout",
+      "response": {
+        "incomplete_results": false,
+        "items": [],
+        "total_count": 0
+      }
+    },
+    "actions": {
+      "scope": "actions/upload-release-asset",
+      "response": {
+        "incomplete_results": false,
+        "items": [
+          {
+            "archived": true,
+            "full_name": "actions/upload-release-asset"
+          }
+        ],
+        "total_count": 1
+      }
+    }
+  },
+  "repositories": [
+    "actions-rs/toolchain",
+    "actions/checkout",
+    "actions/runner-images",
+    "actions/upload-release-asset"
+  ],
+  "contents": {
+    "data": {
+      "r0": {
+        "isArchived": true,
+        "defaultBranchRef": {
+          "name": "master"
+        },
+        "yml": {
+          "__typename": "Blob"
+        },
+        "yaml": null
+      },
+      "r1": {
+        "isArchived": false,
+        "defaultBranchRef": {
+          "name": "main"
+        },
+        "yml": {
+          "__typename": "Blob"
+        },
+        "yaml": null
+      },
+      "r2": {
+        "isArchived": false,
+        "defaultBranchRef": {
+          "name": "main"
+        },
+        "yml": null,
+        "yaml": null
+      },
+      "r3": {
+        "isArchived": true,
+        "defaultBranchRef": {
+          "name": "main"
+        },
+        "yml": {
+          "__typename": "Blob"
+        },
+        "yaml": null
+      }
+    }
+  }
+}

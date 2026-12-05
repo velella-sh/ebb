@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   selection:
-    if: github.ref_name == github.event.repository.default_branch
+    if: vars.EBB_ACTION_RETIREMENTS == 'true' && github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -67,7 +67,7 @@ jobs:
           previous=$(git ls-remote --heads origin "refs/heads/$branch" | cut -f 1)
           git push --force-with-lease="refs/heads/$branch:$previous" origin "$branch"
           if ! gh pr view "$branch" --json number >/dev/null 2>&1; then
-            gh pr create --head "$branch" --base "$BASE" \
+            gh pr create --draft --head "$branch" --base "$BASE" \
               --title 'chore: review Action repository selection' \
               --body 'Refresh the official GitHub topic search and root Action manifest selection. Only the selection snapshot changes.'
           fi
