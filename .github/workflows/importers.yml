@@ -36,7 +36,7 @@ jobs:
     if: ${{ !inputs.coverage-only }}
     name: draft (${{ matrix.importer }})
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: ${{ startsWith(matrix.importer, 'pypi-') && 55 || 20 }}
     permissions:
       contents: read
     strategy:
@@ -64,6 +64,7 @@ jobs:
           - { importer: osv, ecosystem: osv }
           - { importer: php-1, ecosystem: php }
           - { importer: php-2, ecosystem: php }
+          - { importer: pypi-inactive, ecosystem: python }
           - { importer: pypi-status, ecosystem: python }
           - { importer: python-release-cycle, ecosystem: python }
           - { importer: ruby-1, ecosystem: ruby }
@@ -77,14 +78,24 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: $/.github/actions/setup
+      - uses: ./.github/actions/setup
         with:
           cache: npm
       - run: npm run build --silent
+      - name: Reuse the compact PyPI status cache
+        if: startsWith(matrix.importer, 'pypi-')
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/pypi-status
+          key: pypi-status-v1-${{ matrix.importer }}-${{ github.run_id }}
+          restore-keys: pypi-status-v1-${{ matrix.importer }}-
       - name: Draft rules from the source
         env:
           IMPORTER: ${{ matrix.importer }}
-        run: node dist/tools/importers/run.js "$IMPORTER" --out drafts.json
+        run: |
+          args=("$IMPORTER" --out drafts.json)
+          if [[ "$IMPORTER" == pypi-* ]]; then args+=(--pypi-cache .cache/pypi-status); fi
+          node dist/tools/importers/run.js "${args[@]}"
       - name: Compare with the registry
         id: diff
         env:
@@ -155,6 +166,7 @@ jobs:
           - osv
           - php-1
           - php-2
+          - pypi-inactive
           - pypi-status
           - python-release-cycle
           - ruby-1
@@ -253,7 +265,7 @@ jobs:
         continue-on-error: true
         with:
           name: drafts-${{ matrix.importer }}
-      - uses: $/.github/actions/setup
+      - uses: ./.github/actions/setup
         if: steps.fetch.outcome == 'success'
         with:
           cache: npm
@@ -282,7 +294,7 @@ jobs:
         with:
           pattern: all-drafts-*
           path: all-drafts
-      - uses: $/.github/actions/setup
+      - uses: ./.github/actions/setup
         with:
           cache: npm
       - run: npm run build --silent
@@ -308,7 +320,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: $/.github/actions/setup
+      - uses: ./.github/actions/setup
         with:
           cache: npm
       - run: npm run build --silent
@@ -394,7 +406,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: $/.github/actions/setup
+      - uses: ./.github/actions/setup
         with:
           cache: npm
       - run: npm run build --silent
@@ -441,7 +453,7 @@ jobs:
         with:
           fetch-depth: 0
         # zizmor: ignore[artipacked] -- it pushes the inventory branch with the checkout token
-      - uses: $/.github/actions/setup
+      - uses: ./.github/actions/setup
         with:
           cache: npm
       - run: npm run build --silent
@@ -536,7 +548,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: $/.github/actions/setup
+      - uses: ./.github/actions/setup
         with:
           cache: npm
       - run: npm run build --silent

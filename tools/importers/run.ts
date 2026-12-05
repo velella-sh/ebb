@@ -146,6 +146,8 @@ export interface ExecuteOptions {
   record?: string;
   /** Read only from this recording; the network is never used. */
   replay?: string;
+  /** Optional cross-run cache for compact PyPI Simple responses. */
+  pypiCache?: string;
   /** Run date (YYYY-MM-DD). Defaults to today, or to the recording's date when replaying. */
   now?: string;
 }
@@ -190,7 +192,11 @@ export async function execute(
     return drafts;
   }
   const githubToken = importer.id === "declared" ? (process.env.GH_TOKEN ?? process.env.GITHUB_TOKEN) : undefined;
-  const live = liveContext(now, undefined, githubToken);
+  let live = liveContext(now, undefined, githubToken);
+  if (importer.id === "pypi-status" || importer.id === "pypi-inactive") {
+    const { pypiHttpContext } = await import("./pypi-http.js");
+    live = pypiHttpContext(live, options.pypiCache);
+  }
   if (options.record) {
     const recorder = recordingContext(live);
     try {
@@ -238,13 +244,25 @@ export async function main(argv: string[]): Promise<number> {
     throw new ImporterError(
       "Usage: run <importer-id> [--out FILE] [--now DATE] [--record FILE | --replay FILE], or run --list",
     );
-  const importer = importers.find((candidate) => candidate.id === id);
+  let importer = importers.find((candidate) => candidate.id === id);
   if (!importer)
     throw new ImporterError(
       `Unknown importer "${id}". Known: ${importers.map((candidate) => candidate.id).join(", ") || "none"}.`,
     );
 
+  if ((id === "pypi-status" || id === "pypi-inactive") && (values.has("--pypi-selection") || !values.has("--replay"))) {
+    const [{ readPypiSelection }, { PYPI_CANDIDATES }, { pypiStatus }, { pypiInactive }] = await Promise.all([
+      import("./selection/pypi-top.js"),
+      import("./pypi-candidates.js"),
+      import("./pypi.js"),
+      import("./pypi-inactive.js"),
+    ]);
+    const { packages } = await readPypiSelection(values.get("--pypi-selection"));
+    const names = [...PYPI_CANDIDATES, ...packages.map(({ name }) => name)];
+    importer = id === "pypi-status" ? pypiStatus(names) : pypiInactive(names);
+  }
   const drafts = await execute(importer, {
+    ...(values.has("--pypi-cache") ? { pypiCache: values.get("--pypi-cache")! } : {}),
     ...(values.has("--record") ? { record: values.get("--record")! } : {}),
     ...(values.has("--replay") ? { replay: values.get("--replay")! } : {}),
     ...(values.has("--now") ? { now: values.get("--now")! } : {}),

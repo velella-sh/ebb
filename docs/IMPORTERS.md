@@ -87,7 +87,8 @@ The drafting jobs have read-only permissions. Proposal jobs can push their draft
 | `python-release-cycle` | `python` | `peps.python.org/api/release-cycle.json`: the single "Python X.Y and older" runtime rule the Python detector reads. | none |
 | `npm-deprecated` | `npm` | `registry.npmjs.org/<name>/latest`: packages whose latest version carries a deprecation notice. | `tools/importers/npm-candidates.ts` |
 | `osv` | `osv` | The OSV query API: for each candidate lifecycle rule, advisory ids whose affected ranges for that package name no fixed version. Drafts land in `registry/osv.json` and ship in the [data bundle](DATA.md); scans attach them to matching findings as `advisoryIds` offline. | `tools/importers/osv-candidates.ts` |
-| `pypi-status` | `python` | PyPI's Simple API (PEP 792 project status markers): archived, deprecated, and quarantined projects. | `tools/importers/pypi-candidates.ts` |
+| `pypi-inactive` | `python` | PyPI's JSON API: an explicit Inactive release classifier or a deprecation notice at the start of the summary. | `tools/importers/selection/pypi-top.json` plus `tools/importers/pypi-candidates.ts` |
+| `pypi-status` | `python` | PyPI's Simple API (PEP 792 project status markers): archived, deprecated, and quarantined projects. | `tools/importers/selection/pypi-top.json` plus `tools/importers/pypi-candidates.ts` |
 | `github-actions-runtime` | `github-actions` | Each action's own `action.yml` at its major tags: releases that run on a Node.js runtime GitHub has retired. | `tools/importers/github-actions-candidates.ts` |
 | `image-variants` | `image-variants` | Weekly Docker Official Images library snapshot with a seven-day freshness target. The workflow proposes a table draft for review when source files change. | Official images with container rules |
 | `runtime-support` | `runtime-support` | npm `engines.node` and PyPI `Requires-Python`. Run on demand to draft a compatibility table. | npm and PyPI subjects in the registry and the documented frameworks |
@@ -101,6 +102,15 @@ The drafting jobs have read-only permissions. Proposal jobs can push their draft
 | `terraform-1` | `terraform` | The `hashicorp/terraform` GitHub releases: one `end-of-support` rule per 1.x release line that is no longer one of the two most recent, with the date of the `.0` release two lines later as its deadline. Lines still inside that window are noted, not drafted. The window comes from the HashiCorp support policy, which the importer links but does not read. | none |
 | `terraform-2` | `terraform` | The major-version upgrade guides of the `aws` (6), `azurerm` (4.0), and `google` (6.0.0) providers. The guides describe resource and argument changes, not provider-version support, so this importer drafts no rule: it reports each dated service or resource lifecycle statement as a note. Not scheduled in the weekly workflow, because it has nothing to draft; run it by hand. | `tools/importers/terraform-2.ts` |
 | `runner-images` | `github-runners` | The runner-images README and the announcement issues it links: images GitHub is deprecating or has retired. | none |
+
+The monthly PyPI selection refresh pins the [30-day download export](https://github.com/hugovk/top-pypi-packages) and takes the first 5,000 distinct PEP 503 names. The publisher queries [ClickPy](https://github.com/ClickHouse/clickpy), whose documented input is PyPI's public BigQuery download data. The selection supplies names and order. The importers read lifecycle evidence directly from PyPI. Index markers take precedence over classifier and summary evidence. A release upload day describes the release, and the draft carries no deprecation deadline. The live importer reads serially, respects server cooldown, and can revalidate a compact Simple response with its ETag on the next run. Failed reads are listed in the draft notes.
+
+Keep the observed inputs with the coverage calculation. Run the capture against the pinned selection, then run the offline report from the saved evidence and reviewed registry.
+
+```sh
+node dist/tools/importers/pypi-audit.js /tmp/pypi-observations.json /tmp/ebb-pypi-status
+node dist/tools/coverage/pypi-inactive.js /tmp/pypi-observations.json
+```
 
 Some registries have no list of what is deprecated (pub.dev, npm, PyPI, and Packagist expose a flag per package), so those importers check a **candidate list**. To widen coverage, add a name to the list in a pull request: one line, in sorted order. A candidate that is not deprecated produces no rule, and the importer names it in its notes so it can be removed.
 

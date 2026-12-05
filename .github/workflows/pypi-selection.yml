@@ -1,0 +1,87 @@
+name: Refresh PyPI importer selection
+
+on:
+  schedule:
+    - cron: "31 5 3 * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: pypi-selection
+  cancel-in-progress: false
+
+jobs:
+  measure:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      changed: ${{ steps.selection.outputs.changed }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+        with:
+          cache: npm
+      - run: npm run build --silent
+      - name: Refresh the 5,000 project names
+        id: selection
+        run: |
+          node dist/tools/importers/selection/pypi-top.js
+          if ! git diff --quiet -- tools/importers/selection/pypi-top.json; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: steps.selection.outputs.changed == 'true'
+        with:
+          name: pypi-selection
+          path: tools/importers/selection/pypi-top.json
+          if-no-files-found: error
+
+  propose:
+    if: needs.measure.outputs.changed == 'true'
+    needs: measure
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: pypi-selection
+          path: tools/importers/selection
+      - name: Open or update the selection pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          branch="importers/pypi-top"
+          ref="refs/heads/$branch"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add -- tools/importers/selection/pypi-top.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "chore: refresh PyPI importer selection"
+          gh auth setup-git
+          remote_head="$(git ls-remote --refs origin "$ref")"
+          expected="${remote_head%%$'\t'*}"
+          git push --force-with-lease="$ref:$expected" origin "HEAD:$ref"
+          title="chore: refresh the top 5,000 PyPI projects"
+          body="Refreshes normalized project names and rank from the pinned 30-day download export. Lifecycle evidence is read separately from PyPI."
+          open_pr="$(gh pr list --repo "$GH_REPO" --base "$DEFAULT_BRANCH" --head "$branch" \
+            --state open --json number,isCrossRepository --jq 'map(select(.isCrossRepository == false)) | .[0].number // empty')"
+          if [ -n "$open_pr" ]; then
+            gh pr edit "$open_pr" --title "$title" --body "$body"
+          else
+            gh pr create --head "$branch" --base "$DEFAULT_BRANCH" --title "$title" --body "$body"
+          fi

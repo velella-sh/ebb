@@ -25,6 +25,7 @@ import { npmDeprecatedImporter } from "./npm.js";
 import { osvImporter } from "./osv.js";
 import { phpSupportedVersionsImporter } from "./php-1.js";
 import { phpPackagistAbandonedImporter } from "./php-2.js";
+import { pypiInactiveImporter } from "./pypi-inactive.js";
 import { pypiStatusImporter } from "./pypi.js";
 import { pythonReleaseCycleImporter } from "./python.js";
 import { rubyMaintenanceImporter } from "./ruby-1.js";
@@ -65,6 +66,7 @@ export const importers: readonly RegisteredImporter[] = [
   osvImporter,
   phpSupportedVersionsImporter,
   phpPackagistAbandonedImporter,
+  pypiInactiveImporter,
   pypiStatusImporter,
   pythonReleaseCycleImporter,
   runnerImagesImporter,

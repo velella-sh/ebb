@@ -141,12 +141,17 @@ test("says so when PyPI reports no status, or one this importer does not know", 
   assert.ok(result.notes.includes("PyPI reported no project status for: typing."));
 });
 
-test("a removed project is noted, but any other failure stops the run", async () => {
+test("removed projects and exhausted requests are reported without dropping other projects", async () => {
   const result = await runImporter(pypiStatusImporter, pypi({ typing: "missing" }));
   assert.ok(result.notes.includes("Skipped typing: not found on PyPI."));
-  await assert.rejects(
-    runImporter(pypiStatusImporter, pypi({ typing: new ImporterError("GET x failed: HTTP 503") })),
-    /HTTP 503/,
+  const partial = await runImporter(
+    pypiStatusImporter,
+    pypi({ typing: new ImporterError("GET x failed: HTTP 503"), pathlib: { status: "archived" } }),
+  );
+  assert.ok(partial.notes.includes("Skipped typing: GET x failed: HTTP 503"));
+  assert.deepEqual(
+    partial.rules.map(({ purl }) => purl),
+    ["pkg:pypi/pathlib"],
   );
 });
 
@@ -173,8 +178,9 @@ test("today's drafts are all reviewed rules already in the registry", async () =
 });
 
 test("a response that is not JSON is reported with its URL", async () => {
-  await assert.rejects(
-    runImporter(pypiStatusImporter, { now: new Date("2026-10-15T12:00:00Z"), fetchText: async () => "<html>" }),
-    /not valid JSON/,
-  );
+  const drafts = await runImporter(pypiStatusImporter, {
+    now: new Date("2026-10-15T12:00:00Z"),
+    fetchText: async () => "<html>",
+  });
+  assert.match(drafts.notes[0]!, /https:\/\/pypi\.org\/simple\/pil\/.*not valid JSON/u);
 });
