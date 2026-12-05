@@ -1,6 +1,7 @@
 // Checks and extends the hash-chained log of data releases (docs/DATA.md, "Release log").
 //
 //   node dist/tools/data-release-log.js check <log.jsonl> [--previous <older-log.jsonl>]
+//   node dist/tools/data-release-log.js next-sequence <log.jsonl>
 //   node dist/tools/data-release-log.js next-revision <log.jsonl> <YYYY.MM.DD>
 //   node dist/tools/data-release-log.js append <log.jsonl> --bundle <bundle.json> --out <new-log.jsonl>
 //
@@ -58,8 +59,17 @@ function nextRevision(log: string, day: string): number {
 
 export async function main(argv: string[]): Promise<void> {
   const [command, logPath] = argv;
-  if (!logPath || (command !== "check" && command !== "append" && command !== "next-revision"))
-    throw new Error("Usage: data-release-log.js check|append|next-revision <log.jsonl> [options]");
+  if (
+    !logPath ||
+    (command !== "check" && command !== "append" && command !== "next-revision" && command !== "next-sequence")
+  )
+    throw new Error("Usage: data-release-log.js check|append|next-revision|next-sequence <log.jsonl> [options]");
+
+  if (command === "next-sequence") {
+    const entries = verifyReleaseLog(await readFile(resolve(logPath), "utf8"));
+    process.stdout.write(`${entries.length + 1}\n`);
+    return;
+  }
 
   if (command === "next-revision") {
     const day = argv[2];

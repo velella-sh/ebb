@@ -1,4 +1,8 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { test } from "node:test";
 
 import {
@@ -78,4 +82,27 @@ test("extendsReleaseLog accepts growth and rejects a rewritten past", () => {
   assert.equal(extendsReleaseLog(full, older), false);
   const rewritten = appendReleaseLog(appendReleaseLog("", release("2026.10.16", "e")), release("2026.10.17", "c"));
   assert.equal(extendsReleaseLog(older, rewritten), false);
+});
+
+test("the publication sequence advances across UTC days independently of the daily revision", (context) => {
+  const directory = mkdtempSync(join(tmpdir(), "ebb-release-sequence-"));
+  context.after(() => rmSync(directory, { force: true, recursive: true }));
+  const file = join(directory, "log.jsonl");
+  const releaseLog = (command: string, ...args: string[]) =>
+    execFileSync(process.execPath, ["dist/tools/data-release-log.js", command, file, ...args], {
+      encoding: "utf8",
+    }).trim();
+
+  writeFileSync(file, "");
+  assert.equal(releaseLog("next-sequence"), "1");
+
+  let log = appendReleaseLog("", release("2026.10.16", "a"));
+  log = appendReleaseLog(log, { ...release("2026.10.16.1", "c"), createdAt: "2026-10-16T01:00:00Z" });
+  writeFileSync(file, log);
+  assert.equal(releaseLog("next-revision", "2026.10.17"), "0");
+  assert.equal(releaseLog("next-sequence"), "3");
+
+  writeFileSync(file, appendReleaseLog(log, release("2026.10.17", "d")));
+  assert.equal(releaseLog("next-revision", "2026.10.17"), "1");
+  assert.equal(releaseLog("next-sequence"), "4");
 });

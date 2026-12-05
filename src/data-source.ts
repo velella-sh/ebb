@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { gunzipSync } from "node:zlib";
 
 import {
+  DATA_BUNDLE_V2_SCHEMA_VERSION,
   dataBundleIntegrityProblems,
   dataBundleShapeProblems,
   DataBundleError,
@@ -47,6 +48,8 @@ export interface DataSourceInfo {
 
 export interface ActiveData {
   info: DataSourceInfo;
+  /** Sequence of the verified bundle used by the cache updater. */
+  readonly sequence?: number;
   /** Reads one data file (for example `registry/npm.json`) as parsed JSON. */
   read(path: string): Promise<unknown>;
   /** Synchronous form of {@link read}; same bytes, no I/O beyond what resolving already did. */
@@ -238,6 +241,8 @@ function dataFromBundle(
     if (!content) throw new DataBundleError(`The data bundle has no ${path}.`);
     return content;
   };
+  const sequence =
+    bundle.manifest.schemaVersion === DATA_BUNDLE_V2_SCHEMA_VERSION ? bundle.manifest.sequence : undefined;
   return {
     info: {
       source,
@@ -248,6 +253,7 @@ function dataFromBundle(
       signer,
       warnings,
     },
+    ...(sequence === undefined ? {} : { sequence }),
     readSync,
     async read(path) {
       return readSync(path);

@@ -3,7 +3,13 @@ import http from "node:http";
 import { dirname, join } from "node:path";
 
 import { withCacheLock } from "./cache-lock.js";
-import { BUNDLED_ECOSYSTEMS, checkRollbackGuard, DataBundleError } from "./data-bundle.js";
+import {
+  BUNDLED_ECOSYSTEMS,
+  checkRollbackGuard,
+  DATA_BUNDLE_V2_SCHEMA_VERSION,
+  DataBundleError,
+  type RollbackCheckTarget,
+} from "./data-bundle.js";
 import { extendsReleaseLog, ReleaseLogError, verifyReleaseLog } from "./data-release-log.js";
 import {
   ACTIVE_FILE,
@@ -534,21 +540,20 @@ function upToDateResult(
 
 /** Refuses a bundle older than the active data unless the user explicitly allowed a downgrade. */
 function assertNotRollback(
-  current: ActiveInfo,
-  manifest: VerifiedDataBundle["bundle"]["manifest"],
+  current: ActiveData,
+  manifest: RollbackCheckTarget,
   allowDowngrade: boolean | undefined,
 ): void {
-  if (current.source === "cache" && !allowDowngrade) {
-    const check = checkRollbackGuard(
-      { version: current.version, createdAt: current.createdAt },
-      { version: manifest.version, createdAt: manifest.createdAt, sequence: manifest.sequence },
-      allowDowngrade,
+  if (current.info.source !== "cache" || allowDowngrade) return;
+
+  const check = checkRollbackGuard(
+    { version: current.info.version, createdAt: current.info.createdAt, sequence: current.sequence },
+    manifest,
+  );
+  if (check.isRollback) {
+    throw new DataUpdateError(
+      `Refusing data bundle ${manifest.version}: ${check.reason} A replayed older bundle would roll the rules back.`,
     );
-    if (check.isRollback) {
-      throw new DataUpdateError(
-        `Refusing data bundle ${manifest.version}: it is older than the active data ${current.version}. A replayed older bundle would roll the rules back.`,
-      );
-    }
   }
 }
 
@@ -563,11 +568,16 @@ async function applyUpdate(pending: PendingUpdate, options: DataUpdateOptions): 
       async () => {
         const currentBefore = await resolveActiveData(options);
         const current = currentBefore.info;
-        const version = bundle.manifest.version;
+        const { schemaVersion, version, createdAt, contentDigest } = bundle.manifest;
+        const sequence = schemaVersion === DATA_BUNDLE_V2_SCHEMA_VERSION ? bundle.manifest.sequence : undefined;
         const directory = cachedBundleDirectory(cache, version);
         const summary = computeRuleDeltaSummary(rules);
 
-        if (current.source === "cache" && current.contentDigest === bundle.manifest.contentDigest) {
+        if (
+          current.source === "cache" &&
+          current.contentDigest === contentDigest &&
+          (options.version !== undefined || sequence === undefined || sequence === currentBefore.sequence)
+        ) {
           if (releasesEtag) {
             try {
               await writeAtomically(join(cache, "data", RELEASES_ETAG_FILE), `${releasesEtag}\n`);
@@ -614,7 +624,7 @@ async function applyUpdate(pending: PendingUpdate, options: DataUpdateOptions): 
           }
           return upToDateResult(current, rules, cache, { createdAt: null, contentDigest: null, signer: null });
         }
-        assertNotRollback(current, bundle.manifest, options.allowDowngrade);
+        assertNotRollback(currentBefore, { version, createdAt, sequence }, options.allowDowngrade);
 
         // Preserve previous active version before switching
         if (current.source === "cache" && current.version !== version) {

@@ -146,6 +146,8 @@ jobs:
           CREATED_AT=$(TZ=UTC git log -1 --format=%cd --date=format-local:%Y-%m-%dT%H:%M:%SZ)
           DAY=$(echo "$CREATED_AT" | cut -dT -f1 | tr '-' '.')
           REVISION=""
+          # Sequence follows the authenticated release log across UTC dates.
+          SEQUENCE=$(node dist/tools/data-release-log.js next-sequence previous-log.jsonl)
           PUBLISH=false
           if [ "$GITHUB_EVENT_NAME" = "push" ] && [ "$GITHUB_REF_TYPE" = "tag" ]; then
             PUBLISH=true
@@ -169,6 +171,7 @@ jobs:
           {
             echo "created_at=${CREATED_AT}"
             echo "revision=${REVISION}"
+            echo "sequence=${SEQUENCE}"
             echo "tag=${TAG}"
             echo "publish=${PUBLISH}"
           } >> "$GITHUB_OUTPUT"
@@ -179,12 +182,14 @@ jobs:
         env:
           CREATED_AT: ${{ steps.version.outputs.created_at }}
           REVISION: ${{ steps.version.outputs.revision }}
+          SEQUENCE: ${{ steps.version.outputs.sequence }}
         run: |
           mkdir -p out
           for run in a b; do
             node dist/tools/build-data-bundle.js \
               --created-at "$CREATED_AT" \
               ${REVISION:+--revision "$REVISION"} \
+              --sequence "$SEQUENCE" \
               --out "out/${run}.json"
           done
           cmp out/a.json out/b.json
@@ -204,6 +209,7 @@ jobs:
         env:
           CREATED_AT: ${{ steps.version.outputs.created_at }}
           REVISION: ${{ steps.version.outputs.revision }}
+          SEQUENCE: ${{ steps.version.outputs.sequence }}
         run: |
           gzip -k -9 "${BUNDLE}"
           # Build per-ecosystem v2 bundles for package-manager ecosystems
@@ -211,6 +217,7 @@ jobs:
             node dist/tools/build-data-bundle.js \
               --created-at "$CREATED_AT" \
               ${REVISION:+--revision "$REVISION"} \
+              --sequence "$SEQUENCE" \
               --ecosystem "$eco" \
               --gzip \
               --out "out/ebb-data-${VERSION}-${eco}.json"

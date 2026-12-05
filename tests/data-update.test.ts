@@ -476,6 +476,53 @@ test("updateData handles up-to-date, downloaded pin, updated, downgrade guard, a
   assert.deepEqual(entries, ["2099.01.15", "2099.02.01", "2099.03.01"]);
 });
 
+test("ELF-DIST-04: disk updates keep the verified sequence across updates and cache reloads", async () => {
+  const cacheDirectory = await mkdtemp(join(workspace, "sequence-cache-"));
+  const fromBundle = async (
+    day: string,
+    sequence: number | undefined,
+    root = fixtureRepo,
+    options: { version?: string; allowDowngrade?: boolean } = {},
+  ) => {
+    const bundle = await buildDataBundle({
+      root,
+      createdAt: `${day}T00:00:00Z`,
+      minimumEbbVersion: "0.0.1",
+      ...(sequence === undefined ? {} : { sequence }),
+    });
+    const from = join(cacheDirectory, `${bundle.manifest.version}.json`);
+    await writeFile(from, serializeDataBundle(bundle));
+    await writeFile(`${from}.sigstore.json`, "{}");
+    return update({ cacheDirectory, from, verifySignature, offline: true, ...options });
+  };
+  const readActive = () => resolveActiveData({ cacheDirectory, verifySignature });
+
+  assert.equal((await fromBundle("2099-01-01", 4)).status, "updated");
+  const pointer = join(cacheDirectory, "data", "active.json");
+  const originalPointer = await readFile(pointer, "utf8");
+  const activeFile = join(cacheDirectory, "data", "2099.01.01", "bundle.json");
+  const originalBundle = await readFile(activeFile);
+
+  await assert.rejects(() => fromBundle("2099-01-02", 3), /older than active sequence 4/u);
+  await assert.rejects(() => fromBundle("2099-01-03", 3, mutatedRepo), /older than active sequence 4/u);
+  assert.equal(await readFile(pointer, "utf8"), originalPointer);
+  assert.deepEqual(await readFile(activeFile), originalBundle);
+  assert.equal((await readActive()).sequence, 4);
+
+  const pinned = await fromBundle("2099-01-03", 3, mutatedRepo, { version: "2099.01.03" });
+  assert.equal(pinned.status, "downloaded");
+  assert.equal(await readFile(pointer, "utf8"), originalPointer);
+
+  assert.equal((await fromBundle("2099-01-04", 5)).status, "updated");
+  assert.equal((await readActive()).sequence, 5);
+  assert.equal((await fromBundle("2099-01-04", 5)).status, "up-to-date");
+  await assert.rejects(() => fromBundle("2099-01-05", 4, mutatedRepo), /older than active sequence 5/u);
+  assert.equal((await fromBundle("2099-01-05", 4, mutatedRepo, { allowDowngrade: true })).status, "updated");
+
+  assert.equal((await fromBundle("2099-01-06", undefined)).status, "updated");
+  assert.equal((await readActive()).sequence, undefined);
+});
+
 test("dataStatusFrom, dataInfoFrom, and getDataStatus compute ageDays and staleness", async () => {
   const bundled = await resolveActiveData({ cacheDirectory: join(workspace, "no-such-cache") });
   const freshStatus = dataStatusFrom(bundled, new Date(`${bundled.info.reviewedThrough}T12:00:00Z`), "/tmp/cache");
