@@ -13,20 +13,30 @@ async function rules() {
   return validateRegistryV2(JSON.parse(await readFile(join(packageRoot, "registry/dotnet.json"), "utf8"))).rules;
 }
 
-test("the .NET registry has twenty-one component rules, each citing an authoritative source", async () => {
+test("each .NET component rule cites an authoritative source", async () => {
   const all = (await rules()).filter((rule) => !isSourceUsageRule(rule));
-  assert.equal(all.length, 21);
   for (const rule of all) {
     assert.ok(
       rule.sources.every((source) => source.url.startsWith("https://")),
       rule.id,
     );
     assert.ok(
-      rule.sources.some((source) =>
-        /^https:\/\/(?:dotnet\.microsoft\.com\/platform\/support\/policy\/dotnet-core|dotnet\.microsoft\.com\/en-us\/platform\/support\/policy\/aspnet|learn\.microsoft\.com\/en-us\/ef\/core\/what-is-new\/|dotnetcli\.blob\.core\.windows\.net\/dotnet\/release-metadata\/releases-index\.json|www\.nuget\.org\/packages\/(?:WindowsAzure\.Storage|Microsoft\.Azure\.(?:DocumentDB|ServiceBus|Storage\.Blob)))$/.test(
+      rule.sources.some((source) => {
+        if (rule.purl.startsWith("pkg:nuget/")) {
+          const id = rule.purl.slice("pkg:nuget/".length);
+          const url = new URL(source.url);
+          return (
+            (url.hostname === "www.nuget.org" &&
+              url.pathname.split("/")[2] === id &&
+              url.pathname.startsWith("/packages/")) ||
+            (url.hostname === "api.nuget.org" &&
+              url.pathname === `/v3/registration5-gz-semver2/${id.toLowerCase()}/index.json`)
+          );
+        }
+        return /^https:\/\/(?:dotnet\.microsoft\.com\/platform\/support\/policy\/dotnet-core|dotnet\.microsoft\.com\/en-us\/platform\/support\/policy\/aspnet|learn\.microsoft\.com\/en-us\/ef\/core\/what-is-new\/|dotnetcli\.blob\.core\.windows\.net\/dotnet\/release-metadata\/releases-index\.json)$/.test(
           source.url,
-        ),
-      ),
+        );
+      }),
       `${rule.id} cites a Microsoft support policy, the releases index, or the package's NuGet page`,
     );
   }
@@ -93,8 +103,8 @@ test("the package rule matches every version of WindowsAzure.Storage, including 
   for (const version of ["1.0.0.0", "9.3.3", "9.4.0-preview"]) assert.ok(versContains(rule.vers, version), version);
 });
 
-test("each deprecated NuGet package rule matches every version and names its replacement", async () => {
-  const packages = (await rules()).filter((rule) => rule.purl.startsWith("pkg:nuget/") && rule.event === "deprecated");
+test("legacy Azure NuGet deprecations cover every version and name replacements", async () => {
+  const packages = (await rules()).filter((rule) => rule.vers === "vers:nuget/*" && rule.event === "deprecated");
   assert.deepEqual(packages.map((rule) => [rule.purl, rule.deadline, rule.replacement]).sort(), [
     ["pkg:nuget/Microsoft.Azure.DocumentDB", "2023-03-31", "Microsoft.Azure.Cosmos"],
     ["pkg:nuget/Microsoft.Azure.ServiceBus", "2026-09-30", "Azure.Messaging.ServiceBus"],

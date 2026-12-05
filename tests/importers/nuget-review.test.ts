@@ -11,8 +11,14 @@ test("the ranked NuGet review sample keeps exact ranges and verified snapshot id
   const { ecosystem, rules } = JSON.parse(await readFile("importer-drafts/dotnet-2-ranked-review-sample.json", "utf8"));
   const registry = validateRegistryV2({ schemaVersion: "ebb.registry.v2", ecosystem, rules });
   assert.equal(registry.rules.length, 9);
+  const shipped = validateRegistryV2(await readFile("registry/dotnet.json", "utf8"));
   for (const rule of registry.rules) {
     assert.equal(rule.provenance.reviewer, PENDING_REVIEWER);
+    const published = shipped.rules.find(({ id }) => id === rule.id);
+    assert.ok(published, rule.id);
+    for (const field of ["purl", "vers", "event", "summary", "replacements"] as const) {
+      assert.deepEqual(published[field], rule[field], `${rule.id} ${field}`);
+    }
     for (const source of rule.sources) {
       if (!source.archiveUrl) continue;
       assert.ok(hasArchiveReference(source.archiveUrl, source.archivedAt));

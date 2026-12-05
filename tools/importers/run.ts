@@ -13,7 +13,7 @@ import { join } from "node:path";
 import { readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 
-import { REGISTRY_V2_SCHEMA_VERSION, isIsoDate, registryV2Issues } from "../../src/registry.js";
+import { REGISTRY_V2_SCHEMA_VERSION, isIsoDate, registryV2Issues, validateRegistryV2 } from "../../src/registry.js";
 import type { RegistryV2Rule } from "../../src/registry.js";
 import { canonicalRule, isoDate } from "./canonical.js";
 import { readRecording, recordingContext, replayContext, writeRecording } from "./recording.js";
@@ -287,17 +287,22 @@ export async function main(argv: string[]): Promise<number> {
     if (id !== "dotnet-2") throw new ImporterError("--nuget-selection is only supported by dotnet-2.");
     const { parseNugetSelection, NUGET_TOP_COUNT } = await import("./selection/nuget-top.js");
     const { nugetDeprecationImporterFor } = await import("./dotnet-2.js");
+    const { NUGET_CANDIDATES } = await import("./dotnet-candidates.js");
     const selection = parseNugetSelection(JSON.parse(await readFile(nugetSelectionPath, "utf8")));
-    if (selection.packages.length === NUGET_TOP_COUNT) {
-      importer = nugetDeprecationImporterFor(selection.packages.map(({ id }) => id));
-    } else {
-      importer = nugetDeprecationImporterFor(
-        [],
-        [
-          `NuGet selection has ${selection.packages.length}/${NUGET_TOP_COUNT} names. Scanning explicit seeds only until the ranking is complete.`,
-        ],
-      );
-    }
+    const complete = selection.packages.length === NUGET_TOP_COUNT;
+    const { rules } = validateRegistryV2(await readFile("registry/dotnet.json", "utf8"));
+    const tracked = rules
+      .filter(({ purl, provenance }) => purl.startsWith("pkg:nuget/") && provenance.importer === "dotnet-2")
+      .map(({ purl }) => purl.slice("pkg:nuget/".length));
+    importer = nugetDeprecationImporterFor(
+      selection.packages.filter(({ latestDeprecated }) => complete || latestDeprecated).map(({ id }) => id),
+      complete
+        ? []
+        : [
+            `NuGet exposed ${selection.packages.length}/${NUGET_TOP_COUNT} names. Scanning packages with a latest-version deprecation flag, explicit seeds and registry entries already tracked by dotnet-2. Older-only deprecations may be missing.`,
+          ],
+      [...NUGET_CANDIDATES, ...tracked],
+    );
   }
   const gateWebsite = values.get("--gate-website");
   if (gateWebsite) {
