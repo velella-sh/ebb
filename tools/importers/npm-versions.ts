@@ -1,4 +1,6 @@
-import { readFile, writeFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
@@ -213,6 +215,7 @@ async function main(args: string[]): Promise<void> {
     args,
     options: {
       mode: { type: "string" },
+      cache: { type: "string" },
       selection: { type: "string" },
       out: { type: "string" },
       record: { type: "string" },
@@ -228,16 +231,52 @@ async function main(args: string[]): Promise<void> {
     selection.packages.map(({ name }) => name),
   );
   if (values.replay && values.record) throw new Error("Choose --record or --replay.");
+  const now = new Date();
+  const day = now.toISOString().slice(0, 10);
+  const cacheDirectory = values.cache === undefined ? undefined : join(values.cache, day);
+  if (cacheDirectory) await mkdir(cacheDirectory, { recursive: true });
   let nextRequest = 0;
   const live: ImporterContext = {
-    now: new Date(),
+    now,
     async fetchText(url, options) {
+      const file =
+        cacheDirectory &&
+        join(
+          cacheDirectory,
+          createHash("sha256")
+            .update(url + "\n" + (options?.accept ?? ""))
+            .digest("hex"),
+        );
+      if (file) {
+        const cached = await readFile(file, "utf8").catch((error: NodeJS.ErrnoException) => {
+          if (error.code !== "ENOENT") throw error;
+          return undefined;
+        });
+        if (cached !== undefined) return cached;
+      }
       // Up to eight official registry requests per second, including successor lookups.
       await delay(Math.max(0, nextRequest - Date.now()));
       nextRequest = Date.now() + 125;
       const response = await readPublic(url, options?.accept, true);
       if (response.status === 404) throw new ImporterError(`GET ${url} failed: HTTP 404`);
-      return response.body;
+      if (!file) return response.body;
+      const manifest = JSON.parse(response.body) as NpmPackument & { version?: string; deprecated?: unknown };
+      // Keep every registry field this importer uses, without storing installation metadata for 5,000 packages.
+      const body = JSON.stringify(
+        options?.accept === NPM_INSTALL_V1
+          ? {
+              name: manifest.name,
+              "dist-tags": manifest["dist-tags"],
+              versions:
+                manifest.versions &&
+                Object.fromEntries(
+                  Object.entries(manifest.versions).map(([version, row]) => [version, { deprecated: row.deprecated }]),
+                ),
+            }
+          : { name: manifest.name, version: manifest.version, deprecated: manifest.deprecated },
+      );
+      await writeFile(file, body);
+      return body;
     },
   };
   const recorder = values.record === undefined ? undefined : recordingContext(live);
