@@ -40,12 +40,21 @@ jobs:
         with:
           node-version: "24"
       - name: Install the site tools
+        env:
+          # Use the pinned Mizzen source until an npm release includes doctor --out.
+          MIZZEN_COMMIT: "24af1e61f9c48be6cfe731ccec55ccd187e971a0"
         run: |
+          mizzen_source="$RUNNER_TEMP/mizzen-source"
+          mkdir "$mizzen_source"
+          curl -fsSL "https://codeload.github.com/velella-sh/mizzen/tar.gz/$MIZZEN_COMMIT" -o "$RUNNER_TEMP/mizzen-source.tar.gz"
+          tar -xzf "$RUNNER_TEMP/mizzen-source.tar.gz" --strip-components=1 -C "$mizzen_source"
+          npm ci --no-audit --no-fund --prefix "$mizzen_source"
+          mizzen_pack=$(cd "$mizzen_source" && npm pack --silent --pack-destination "$RUNNER_TEMP")
           echo "EBB_SITE_TOOLS=$RUNNER_TEMP/site-tools/node_modules" >> "$GITHUB_ENV"
           mkdir "$RUNNER_TEMP/site-tools"
           cd "$RUNNER_TEMP/site-tools"
           npm init -y >/dev/null
-          npm install --no-audit --no-fund --save-exact @velella/mizzen@0.2.8 @velella/lateen@0.2.8 @velella/ebb@0.2.0 playwright@1.65.1
+          npm install --no-audit --no-fund --save-exact "$RUNNER_TEMP/$mizzen_pack" @velella/lateen@0.2.8 @velella/ebb@0.2.0 playwright@1.65.1
       - name: Install dependencies
         run: npm ci
       - name: Publish coverage tables into the docs
@@ -104,12 +113,9 @@ jobs:
             --data-version "$SITE_DATA_VERSION" --sha256 "$SITE_DATA_SHA256" \
             --bundle "$release_dir/$bundle" --signature "$release_dir/$bundle.sigstore.json" \
             --prior-history "$inputs/prior" --out "$RUNNER_TEMP/coverage" --write-docs "${args[@]}"
-      - name: Check the site
-        # Doctor already checks a staging build and reports stale documents.
-        run: '"$RUNNER_TEMP/site-tools/node_modules/.bin/mizzen" doctor docs --theme "$RUNNER_TEMP/site-tools/node_modules/@velella/lateen"'
-      - name: Build the site
+      - name: Build and check the site
         run: |
-          "$RUNNER_TEMP/site-tools/node_modules/.bin/mizzen" build docs --theme "$RUNNER_TEMP/site-tools/node_modules/@velella/lateen" --out "$RUNNER_TEMP/site"
+          "$RUNNER_TEMP/site-tools/node_modules/.bin/mizzen" doctor docs --theme "$RUNNER_TEMP/site-tools/node_modules/@velella/lateen" --out "$RUNNER_TEMP/site"
       - name: Check old documentation addresses
         run: EBB_SITE_BUILT_HTML="$RUNNER_TEMP/site" node --test dist/tests/docs-redirects.test.js
       - name: Check the Tide report archive
@@ -250,7 +256,7 @@ jobs:
           declaration_index="$RUNNER_TEMP/site-release/declared.json"
           args=()
           if [ -f "$declaration_index" ]; then args+=(--declaration-index "$declaration_index"); fi
-          npm run build:static-api -- --out "$RUNNER_TEMP/site/api/v1" \
+          node dist/tools/static-api/index.js --out "$RUNNER_TEMP/site/api/v1" \
             --eol-compat-out "$RUNNER_TEMP/site/api/eol-compat/v1" \
             --lifecycle-schemas-out "$RUNNER_TEMP/site/schemas/lifecycle" "${args[@]}"
       - name: Check published declaration directory links
