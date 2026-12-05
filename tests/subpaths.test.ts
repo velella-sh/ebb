@@ -108,7 +108,8 @@ console.log(npmRules.length);
     bundle: true,
     format: "esm",
     write: false,
-    minify: false,
+    // Measure the deployed whitespace-compacted bundle while retaining rule IDs for assertions.
+    minifyWhitespace: true,
     treeShaking: true,
   });
 
