@@ -187,7 +187,7 @@ Export the importer and add it to the list in [`tools/importers/index.ts`](https
 
 The [calendar inventory](https://github.com/velella-sh/ebb/blob/main/tools/importers/managed/calendars.json)
 maps 15 AWS, Google Cloud, and Azure products to one PURL and one target registry per product.
-The recordings preserve the vendor table cells and retrieval day. The coverage report uses
+The baseline counts record the first capture and its registry snapshot. The recordings preserve the vendor table cells and retrieval day. The coverage report uses
 only those recordings and checked-in registries.
 
 ```sh

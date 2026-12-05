@@ -29,6 +29,7 @@ export interface Calendar {
   purl: string;
   scheme?: "intdot";
   tables: ScheduleTable[];
+  baseline: { readAt: string; datedRows: number; existingRules: number };
 }
 
 export interface ScheduleRow {

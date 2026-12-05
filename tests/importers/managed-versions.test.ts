@@ -14,6 +14,9 @@ for (const vendor of ["aws", "google", "azure"] as const) {
     const { readAt, results } = await replayManagedVendor(vendor);
     assert.equal(readAt, "2026-12-05");
     assert.equal(results.length, { aws: 8, google: 4, azure: 3 }[vendor]);
+    for (const { calendar, rows } of results) {
+      assert.equal(rows.filter((row) => row.standard || row.extended).length, calendar.baseline.datedRows);
+    }
     assert.ok(
       results.every(({ rows }) => rows.length > 0 && rows.every((row) => row.url.startsWith("https://") && row.text)),
     );
@@ -77,6 +80,9 @@ test("calendar inventory has one canonical PURL and one target registry per prod
   for (const calendar of calendars) {
     assert.equal(parsePurl(calendar.purl).type, "generic");
     assert.ok(calendar.registry === "kubernetes" || calendar.registry === "database");
+    assert.equal(calendar.baseline.readAt, "2026-12-05");
+    assert.ok(Number.isInteger(calendar.baseline.existingRules) && calendar.baseline.existingRules >= 0);
+    assert.ok(calendar.tables.length > 0 && calendar.tables.every(({ url }) => new URL(url).protocol === "https:"));
   }
   assert.equal(exactScheduleDay("29-Feb-2028"), "2028-02-29");
   assert.equal(exactScheduleDay("29-Feb-2027"), undefined);
