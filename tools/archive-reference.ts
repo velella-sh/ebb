@@ -33,7 +33,7 @@ export function hasArchiveReference(archiveUrl: unknown, archivedAt: unknown): b
   if (typeof archiveUrl !== "string" || !isIsoDate(archivedAt)) return false;
   const timestamp = replayTimestamp(archiveUrl);
   if (timestamp !== undefined) return validCaptureTimestamp(timestamp) && captureDay(timestamp) === archivedAt;
-  return /^https:\/\/(?:archive\.(?:today|ph|is|li|md|vn)\/(?!(?:newest|submit|search)$)[a-z\d]{4,12}|raw\.githubusercontent\.com\/[^/]+\/[^/]+\/[a-f0-9]{40}\/.+)$/i.test(
+  return /^https:\/\/(?:archive\.(?:today|ph|is|li|md|vn)\/(?!(?:newest|submit|search)$)[a-z\d]{4,12}|raw\.githubusercontent\.com\/[^/]+\/[^/]+\/[a-f0-9]{40}\/.+|gitlab\.com\/(?:[\w.-]+\/){2,}-\/raw\/[a-f0-9]{40}\/[^?#]+)$/i.test(
     archiveUrl,
   );
 }

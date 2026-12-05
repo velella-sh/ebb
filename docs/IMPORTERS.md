@@ -348,7 +348,7 @@ at most once per required module. Indirect requirements count. A `replace` direc
 requirement. Repository names, default branches and manifest SHA-256 digests are recorded alongside the ranking.
 The GitHub list and default branches can change between refreshes.
 
-The default `go-2` run reads deprecations for the six reviewed modules. Passing `--go-selection tools/importers/selection/go-top.json` also reads the ranked modules and drafts retractions. A retraction drafts a
+The default `go-2` run reads deprecations for the six curated modules. Its diff can report removals only for packages checked in that run. Passing `--go-selection tools/importers/selection/go-top.json` also reads the ranked modules and drafts retractions. A retraction drafts a
 `deprecated` event limited to the exact versions or inclusive ranges the author retracted. Its rationale
 comes from the directive's comments. Neither a deprecation paragraph nor a retraction sets an Ebb deadline.
 A replacement must be named by the author and resolve to its own non-deprecated module on the Go proxy.
@@ -360,8 +360,11 @@ The [coverage snapshot](https://github.com/velella-sh/ebb/blob/main/metrics/cove
 records the outcome for all 3,000 ranked modules in the December 5, 2026 capture. The Go proxy supplied
 matching metadata for 2,969 modules. The report lists 24 declared module-path mismatches and seven names
 without the namespace required by the [Go Package URL definition](https://github.com/package-url/purl-spec/blob/main/types/golang-definition.json).
-It records 46 deprecations, 22 with named replacements, and 151 modules with retractions. The bundled
-registry covers three deprecations. Every reported retraction still needs a reviewed rule.
+It records 46 deprecations, 22 replacements recognized by the importer, and 151 modules with retractions.
+The bundled registry covers all of those deprecations and retractions. For the new rules, the
+[archive manifest](https://github.com/velella-sh/ebb/blob/main/metrics/coverage/go-module-deprecated-archives.json)
+records the publisher commit and SHA-256 of each byte-matched Go proxy manifest. The registry cites the
+author's versioned directive as its lifecycle source. Go Packages is a view of upstream module metadata.
 
 The [ranked Go workflow](https://github.com/velella-sh/ebb/actions/workflows/go-selection.yml)
 requires `EBB_GO_RANKED=true` on the default branch. The monthly run captures a refreshed ranking and the

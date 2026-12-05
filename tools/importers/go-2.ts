@@ -82,6 +82,7 @@ export const goModuleDeprecationImporter: Importer = {
     if (!reference.includes("Deprecated:") || !reference.includes("module-deprecation")) {
       return {
         rules: [],
+        observedPurls: [],
         notes: ["The Go module reference no longer describes module deprecation comments; no drafts were produced."],
       };
     }
@@ -123,6 +124,6 @@ export const goModuleDeprecationImporter: Importer = {
       });
     }
     if (active.length > 0) notes.push(`No Deprecated comment at @latest: ${active.join(", ")}.`);
-    return { rules, notes };
+    return { rules, notes, observedPurls: [...rules.map(({ purl }) => purl), ...active.map(purl)] };
   },
 };

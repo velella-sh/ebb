@@ -109,6 +109,7 @@ export function goImporterFor(modules: readonly string[], concurrency = 1): Impo
       if (!reference.includes("Deprecated:") || !reference.includes("module-deprecation"))
         return {
           rules: [],
+          observedPurls: [],
           notes: ["The Go module reference no longer describes module deprecation comments; no drafts were produced."],
         };
 
@@ -120,6 +121,7 @@ export function goImporterFor(modules: readonly string[], concurrency = 1): Impo
       }
       const rules: DraftRule[] = [];
       const notes: string[] = [];
+      const observedPurls: string[] = [];
       const ordered = [...identities].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
       for (let index = 0; index < ordered.length; index += concurrency) {
         const batch = ordered.slice(index, index + concurrency);
@@ -130,7 +132,9 @@ export function goImporterFor(modules: readonly string[], concurrency = 1): Impo
               : { rules: [], notes: [`Skipped ${identity}: case-distinct Go modules share the same canonical PURL.`] },
           ),
         );
-        for (const draft of drafts) {
+        for (const [position, draft] of drafts.entries()) {
+          const module = batch[position]?.[1];
+          if (module && draft.notes.length === 0) observedPurls.push(goModulePurl(module));
           rules.push(...draft.rules);
           notes.push(...draft.notes);
         }
@@ -139,7 +143,7 @@ export function goImporterFor(modules: readonly string[], concurrency = 1): Impo
         notes.push(
           "Rules are drafts. Request source captures with archive-sources --backfill --submit --draft, then verify the evidence and complete the review trail before applying.",
         );
-      return { rules, notes };
+      return { rules, notes, observedPurls };
     },
   };
 }

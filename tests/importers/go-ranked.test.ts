@@ -7,13 +7,13 @@ import { test } from "node:test";
 import { type RegistryV2, validateRegistryV2 } from "../../src/registry.js";
 import { versContains } from "../../src/vers.js";
 import { hasArchiveReference } from "../../tools/archive-reference.js";
-import { goModuleCoverage } from "../../tools/coverage/go-module-deprecated.js";
+import { goModuleCoverage, type GoObservations } from "../../tools/coverage/go-module-deprecated.js";
 import { GO_MODULE_CANDIDATES } from "../../tools/importers/go-2.js";
 import { goImporterFor, rankedGoImporter } from "../../tools/importers/go-ranked.js";
 import { goModUrl, latestUrl, moduleInfo } from "../../tools/importers/go-mod.js";
 import { diffDrafts } from "../../tools/importers/diff.js";
 import { runImporter } from "../../tools/importers/run.js";
-import { rankGoModules } from "../../tools/importers/selection/go-top.js";
+import { rankGoModules, readGoSelection } from "../../tools/importers/selection/go-top.js";
 
 const observedModules = [
   ...GO_MODULE_CANDIDATES,
@@ -76,8 +76,8 @@ test("drafts exact official deprecations, validates replacements, and adds only 
   const registry = JSON.parse(await readFile("registry/go.json", "utf8")) as RegistryV2;
   const before = JSON.stringify(registry);
   const diff = diffDrafts(drafts, registry);
-  assert.equal(diff.added.length, 3);
-  assert.equal(diff.changed.length, 6);
+  assert.equal(diff.added.length, 0);
+  assert.equal(diff.changed.length + diff.unchanged.length, 9);
   assert.deepEqual([diff.removed, diff.duplicates], [[], []]);
   assert.equal(JSON.stringify(registry), before);
 });
@@ -103,8 +103,8 @@ test("counts only observed Go facts and matches exact reviewed ranges offline", 
   assert.equal(report.deprecatedCovered, 6);
   assert.equal(report.deprecationsWithReplacement, 4);
   assert.equal(report.retractingModules, 3);
-  assert.equal(report.retractionsCovered, 0);
-  assert.ok(report.evidence.filter(({ covered }) => !covered).every(({ reason }) => reason));
+  assert.equal(report.retractionsCovered, 3);
+  assert.ok(report.evidence.every(({ covered }) => covered));
 });
 
 test("ignores deprecation on other directives and rejects modules with a mismatched declared path", async () => {
@@ -124,6 +124,7 @@ test("ignores deprecation on other directives and rejects modules with a mismatc
     },
   });
   assert.deepEqual(fake.rules, []);
+  assert.deepEqual(fake.observedPurls, []);
   assert.match(fake.notes[0]!, /declares example\.com\/original/);
 });
 
@@ -186,4 +187,15 @@ test("archived ranked Go drafts preserve exact retraction boundaries and pending
   assert.ok(!versContains(sqlite.vers, "v2.0.8+incompatible"));
   const tea = registry.rules.find(({ id }) => id === "go.module.github.com.charmbracelet.bubbletea.deprecated")!;
   assert.equal(tea.replacements?.[0]?.purl, "pkg:golang/charm.land/bubbletea/v2");
+});
+
+test("the published Go rules cover every ranked claim in the committed census", async () => {
+  const coverage = "metrics/coverage/go-module-deprecated";
+  const observations = JSON.parse(await readFile(`${coverage}-observations.json`, "utf8")) as GoObservations;
+  const registry = validateRegistryV2(await readFile("registry/go.json", "utf8"));
+  const report = goModuleCoverage(await readGoSelection(), observations, registry);
+  assert.deepEqual(report, JSON.parse(await readFile(`${coverage}.json`, "utf8")));
+  assert.equal(report.deprecatedCovered, report.deprecatedModules);
+  assert.equal(report.retractionsCovered, report.retractingModules);
+  assert.equal(diffDrafts(observations.drafts, registry).added.length, 0);
 });

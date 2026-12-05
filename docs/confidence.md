@@ -63,7 +63,7 @@ The previous reader could derive `confirmed` from an official-source URL and a r
 | dotnet | 14 / 0 | 9 / 29 | 0 / 0 | 0 |
 | elixir | 5 / 0 | 0 / 5 | 0 / 0 | 0 |
 | github-actions | 54 / 0 | 0 / 54 | 0 / 0 | 0 |
-| go | 14 / 0 | 0 / 14 | 0 / 0 | 0 |
+| go | 14 / 0 | 0 / 208 | 0 / 0 | 0 |
 | infrastructure | 0 / 0 | 22 / 22 | 0 / 0 | 0 |
 | java | 27 / 0 | 3 / 30 | 0 / 0 | 0 |
 | kubernetes | 72 / 0 | 8 / 274 | 0 / 0 | 0 |
@@ -79,5 +79,5 @@ The previous reader could derive `confirmed` from an official-source URL and a r
 | shell | 5 / 0 | 2 / 7 | 0 / 0 | 0 |
 | swift | 3 / 0 | 0 / 3 | 0 / 0 | 0 |
 | terraform | 23 / 0 | 10 / 18 | 0 / 0 | 0 |
-| **Total** | 726 / 5 | 190 / 1146 | 6 / 7 | 0 |
+| **Total** | 726 / 5 | 190 / 1340 | 6 / 7 | 0 |
 <!-- ebb-confidence-counts:end -->

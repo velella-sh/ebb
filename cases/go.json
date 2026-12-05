@@ -128,6 +128,1738 @@
       "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace",
       "version": "1.40.0",
       "rules": []
+    },
+    {
+      "purl": "pkg:golang/charm.land/bubbletea/v2",
+      "version": "v2.0.0-beta1",
+      "rules": ["go.module.charm.land.bubbletea.v2.retracted"]
+    },
+    {
+      "purl": "pkg:golang/charm.land/bubbletea/v2",
+      "version": "v2.0.0-rc.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/charm.land/lipgloss/v2",
+      "version": "v2.0.0-beta1",
+      "rules": ["go.module.charm.land.lipgloss.v2.retracted"]
+    },
+    {
+      "purl": "pkg:golang/charm.land/lipgloss/v2",
+      "version": "v2.0.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/cloud.google.com/go/spanner",
+      "version": "v1.84.0",
+      "rules": ["go.module.cloud.google.com.go.spanner.retracted"]
+    },
+    {
+      "purl": "pkg:golang/cloud.google.com/go/spanner",
+      "version": "v1.84.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/cloud.google.com/go/storage",
+      "version": "v1.27.0",
+      "rules": ["go.module.cloud.google.com.go.storage.retracted"]
+    },
+    {
+      "purl": "pkg:golang/cloud.google.com/go/storage",
+      "version": "v1.28.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/connectrpc.com/connect",
+      "version": "v1.10.0",
+      "rules": ["go.module.connectrpc.com.connect.retracted"]
+    },
+    {
+      "purl": "pkg:golang/connectrpc.com/connect",
+      "version": "v1.10.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/connectrpc.com/grpchealth",
+      "version": "v1.1.1",
+      "rules": ["go.module.connectrpc.com.grpchealth.retracted"]
+    },
+    {
+      "purl": "pkg:golang/connectrpc.com/grpchealth",
+      "version": "v1.1.2",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/anacrolix/torrent",
+      "version": "v1.53.2",
+      "rules": ["go.module.github.com.anacrolix.torrent.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/anacrolix/torrent",
+      "version": "v1.53.3",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/anchore/syft",
+      "version": "v1.25.0",
+      "rules": ["go.module.github.com.anchore.syft.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/anchore/syft",
+      "version": "v1.25.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/andybalholm/brotli",
+      "version": "v1.0.1",
+      "rules": ["go.module.github.com.andybalholm.brotli.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/andybalholm/brotli",
+      "version": "v1.0.2",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/aws/aws-lambda-go",
+      "version": "v1.39.0",
+      "rules": ["go.module.github.com.aws.aws.lambda.go.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/aws/aws-lambda-go",
+      "version": "v1.39.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go",
+      "version": "v1.55.8",
+      "rules": ["go.module.github.com.aws.aws.sdk.go.deprecated"]
+    },
+    {
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/feature/s3/manager",
+      "version": "v1.23.34",
+      "rules": ["go.module.github.com.aws.aws.sdk.go.v2.feature.s3.manager.deprecated"]
+    },
+    {
+      "purl": "pkg:golang/github.com/azure/azure-event-hubs-go/v3",
+      "version": "v3.6.2",
+      "rules": ["go.module.github.com.azure.azure.event.hubs.go.v3.deprecated"]
+    },
+    {
+      "purl": "pkg:golang/github.com/azure/azure-sdk-for-go/sdk/keyvault/azkeys",
+      "version": "v0.10.0",
+      "rules": ["go.module.github.com.azure.azure.sdk.for.go.sdk.keyvault.azkeys.deprecated"]
+    },
+    {
+      "purl": "pkg:golang/github.com/azure/azure-sdk-for-go/sdk/keyvault/azsecrets",
+      "version": "v0.12.0",
+      "rules": ["go.module.github.com.azure.azure.sdk.for.go.sdk.keyvault.azsecrets.deprecated"]
+    },
+    {
+      "purl": "pkg:golang/github.com/azure/azure-sdk-for-go/sdk/messaging/azservicebus",
+      "version": "v1.1.2",
+      "rules": ["go.module.github.com.azure.azure.sdk.for.go.sdk.messaging.azservicebus.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/azure/azure-sdk-for-go/sdk/messaging/azservicebus",
+      "version": "v1.1.3",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/azure/go-autorest/autorest/adal",
+      "version": "v0.9.24",
+      "rules": ["go.module.github.com.azure.go.autorest.autorest.adal.deprecated"]
+    },
+    {
+      "purl": "pkg:golang/github.com/azure/go-autorest/autorest/adal",
+      "version": "v0.9.19",
+      "rules": [
+        "go.module.github.com.azure.go.autorest.autorest.adal.deprecated",
+        "go.module.github.com.azure.go.autorest.autorest.adal.retracted"
+      ]
+    },
+    {
+      "purl": "pkg:golang/github.com/azure/go-autorest/autorest/adal",
+      "version": "v0.9.20",
+      "rules": ["go.module.github.com.azure.go.autorest.autorest.adal.deprecated"]
+    },
+    {
+      "purl": "pkg:golang/github.com/azure/go-autorest/autorest/azure/auth",
+      "version": "v0.5.13",
+      "rules": ["go.module.github.com.azure.go.autorest.autorest.azure.auth.deprecated"]
+    },
+    {
+      "purl": "pkg:golang/github.com/azure/go-autorest/autorest/azure/cli",
+      "version": "v0.4.7",
+      "rules": ["go.module.github.com.azure.go.autorest.autorest.azure.cli.deprecated"]
+    },
+    {
+      "purl": "pkg:golang/github.com/azure/go-autorest/autorest/date",
+      "version": "v0.3.1",
+      "rules": ["go.module.github.com.azure.go.autorest.autorest.date.deprecated"]
+    },
+    {
+      "purl": "pkg:golang/github.com/azure/go-autorest/autorest",
+      "version": "v0.11.30",
+      "rules": ["go.module.github.com.azure.go.autorest.autorest.deprecated"]
+    },
+    {
+      "purl": "pkg:golang/github.com/azure/go-autorest/autorest/to",
+      "version": "v0.4.1",
+      "rules": ["go.module.github.com.azure.go.autorest.autorest.to.deprecated"]
+    },
+    {
+      "purl": "pkg:golang/github.com/azure/go-autorest/autorest/validation",
+      "version": "v0.3.2",
+      "rules": ["go.module.github.com.azure.go.autorest.autorest.validation.deprecated"]
+    },
+    {
+      "purl": "pkg:golang/github.com/azure/go-autorest/logger",
+      "version": "v0.2.2",
+      "rules": ["go.module.github.com.azure.go.autorest.logger.deprecated"]
+    },
+    {
+      "purl": "pkg:golang/github.com/azure/go-autorest/tracing",
+      "version": "v0.6.1",
+      "rules": ["go.module.github.com.azure.go.autorest.tracing.deprecated"]
+    },
+    {
+      "purl": "pkg:golang/github.com/azuread/microsoft-authentication-library-for-go",
+      "version": "v1.10.0",
+      "rules": ["go.module.github.com.azuread.microsoft.authentication.library.for.go.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/azuread/microsoft-authentication-library-for-go",
+      "version": "v1.10.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/benbjohnson/immutable",
+      "version": "v0.4.2",
+      "rules": ["go.module.github.com.benbjohnson.immutable.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/benbjohnson/immutable",
+      "version": "v0.4.3",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/blizzy78/varnamelen",
+      "version": "v0.6.1",
+      "rules": ["go.module.github.com.blizzy78.varnamelen.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/blizzy78/varnamelen",
+      "version": "v0.6.2",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/btcsuite/btcd",
+      "version": "v0.18.1",
+      "rules": ["go.module.github.com.btcsuite.btcd.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/btcsuite/btcd",
+      "version": "v0.20.0-beta",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/bufbuild/protocompile",
+      "version": "v0.5.0",
+      "rules": ["go.module.github.com.bufbuild.protocompile.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/bufbuild/protocompile",
+      "version": "v0.5.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/caarlos0/env/v11",
+      "version": "v11.3.0",
+      "rules": ["go.module.github.com.caarlos0.env.v11.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/caarlos0/env/v11",
+      "version": "v11.3.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/charlievieth/fastwalk",
+      "version": "v1.0.7",
+      "rules": ["go.module.github.com.charlievieth.fastwalk.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/charlievieth/fastwalk",
+      "version": "v1.0.8",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/charmbracelet/bubbles",
+      "version": "v1.0.1",
+      "rules": ["go.module.github.com.charmbracelet.bubbles.deprecated"]
+    },
+    {
+      "purl": "pkg:golang/github.com/charmbracelet/bubbletea",
+      "version": "v1.3.11",
+      "rules": ["go.module.github.com.charmbracelet.bubbletea.deprecated"]
+    },
+    {
+      "purl": "pkg:golang/github.com/charmbracelet/fang",
+      "version": "v1.0.1",
+      "rules": ["go.module.github.com.charmbracelet.fang.deprecated"]
+    },
+    {
+      "purl": "pkg:golang/github.com/charmbracelet/glamour",
+      "version": "v1.0.1",
+      "rules": ["go.module.github.com.charmbracelet.glamour.deprecated"]
+    },
+    {
+      "purl": "pkg:golang/github.com/charmbracelet/huh",
+      "version": "v1.0.1",
+      "rules": ["go.module.github.com.charmbracelet.huh.deprecated"]
+    },
+    {
+      "purl": "pkg:golang/github.com/charmbracelet/lipgloss",
+      "version": "v1.1.1",
+      "rules": ["go.module.github.com.charmbracelet.lipgloss.deprecated"]
+    },
+    {
+      "purl": "pkg:golang/github.com/charmbracelet/lipgloss",
+      "version": "v0.11.1",
+      "rules": [
+        "go.module.github.com.charmbracelet.lipgloss.deprecated",
+        "go.module.github.com.charmbracelet.lipgloss.retracted"
+      ]
+    },
+    {
+      "purl": "pkg:golang/github.com/charmbracelet/lipgloss",
+      "version": "v0.12.0",
+      "rules": ["go.module.github.com.charmbracelet.lipgloss.deprecated"]
+    },
+    {
+      "purl": "pkg:golang/github.com/charmbracelet/log",
+      "version": "v1.0.1",
+      "rules": ["go.module.github.com.charmbracelet.log.deprecated"]
+    },
+    {
+      "purl": "pkg:golang/github.com/charmbracelet/x/exp/charmtone",
+      "version": "v0.1.1",
+      "rules": ["go.module.github.com.charmbracelet.x.exp.charmtone.deprecated"]
+    },
+    {
+      "purl": "pkg:golang/github.com/clipperhouse/uax29/v2",
+      "version": "v2.1.1",
+      "rules": ["go.module.github.com.clipperhouse.uax29.v2.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/clipperhouse/uax29/v2",
+      "version": "v2.2.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/containerd/accelerated-container-image",
+      "version": "v0.5.2",
+      "rules": ["go.module.github.com.containerd.accelerated.container.image.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/containerd/accelerated-container-image",
+      "version": "v0.6.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/containerd/nydus-snapshotter",
+      "version": "v0.11.3",
+      "rules": ["go.module.github.com.containerd.nydus.snapshotter.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/containerd/nydus-snapshotter",
+      "version": "v0.12.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/corazawaf/coraza/v3",
+      "version": "v3.2.2",
+      "rules": ["go.module.github.com.corazawaf.coraza.v3.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/corazawaf/coraza/v3",
+      "version": "v3.3.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/cosmos/gogoproto",
+      "version": "v1.4.8",
+      "rules": ["go.module.github.com.cosmos.gogoproto.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/cosmos/gogoproto",
+      "version": "v1.4.9",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/datadog/datadog-agent/pkg/opentelemetry-mapping-go/otlp/attributes",
+      "version": "v0.4.0",
+      "rules": ["go.module.github.com.datadog.datadog.agent.pkg.opentelemetry.mapping.go.otlp.attributes.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/datadog/datadog-agent/pkg/opentelemetry-mapping-go/otlp/attributes",
+      "version": "v0.67.0-rc.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/datadog/datadog-agent/pkg/proto",
+      "version": "v0.46.0-devel",
+      "rules": ["go.module.github.com.datadog.datadog.agent.pkg.proto.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/datadog/datadog-agent/pkg/proto",
+      "version": "v0.46.0-rc.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/datadog/datadog-api-client-go/v2",
+      "version": "v2.0.1",
+      "rules": ["go.module.github.com.datadog.datadog.api.client.go.v2.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/datadog/datadog-api-client-go/v2",
+      "version": "v2.1.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/datadog/dd-trace-go/v2",
+      "version": "v2.12.0-dev",
+      "rules": ["go.module.github.com.datadog.dd.trace.go.v2.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/datadog/dd-trace-go/v2",
+      "version": "v2.12.0-dev.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/datadog/go-sqllexer",
+      "version": "v0.1.0",
+      "rules": ["go.module.github.com.datadog.go.sqllexer.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/datadog/go-sqllexer",
+      "version": "v0.1.1-alpha.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/deepmap/oapi-codegen",
+      "version": "v1.16.3",
+      "rules": ["go.module.github.com.deepmap.oapi.codegen.deprecated"]
+    },
+    {
+      "purl": "pkg:golang/github.com/dgraph-io/badger/v4",
+      "version": "v4.3.0",
+      "rules": ["go.module.github.com.dgraph.io.badger.v4.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/dgraph-io/badger/v4",
+      "version": "v4.3.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/digitalocean/godo",
+      "version": "v1.165.0",
+      "rules": ["go.module.github.com.digitalocean.godo.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/digitalocean/godo",
+      "version": "v1.165.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/docker/docker-credential-helpers",
+      "version": "v0.9.1",
+      "rules": ["go.module.github.com.docker.docker.credential.helpers.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/docker/docker-credential-helpers",
+      "version": "v0.9.2",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/elastic/go-elasticsearch/v8",
+      "version": "v8.18.0",
+      "rules": ["go.module.github.com.elastic.go.elasticsearch.v8.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/elastic/go-elasticsearch/v8",
+      "version": "v8.18.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/envoyproxy/protoc-gen-validate",
+      "version": "v0.6.12",
+      "rules": ["go.module.github.com.envoyproxy.protoc.gen.validate.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/envoyproxy/protoc-gen-validate",
+      "version": "v0.6.13",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/fsnotify/fsnotify",
+      "version": "v1.5.3",
+      "rules": ["go.module.github.com.fsnotify.fsnotify.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/fsnotify/fsnotify",
+      "version": "v1.5.4",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/fxamacker/cbor/v2",
+      "version": "v2.9.5",
+      "rules": ["go.module.github.com.fxamacker.cbor.v2.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/fxamacker/cbor/v2",
+      "version": "v2.9.6",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/gabriel-vasile/mimetype",
+      "version": "v1.4.15",
+      "rules": ["go.module.github.com.gabriel.vasile.mimetype.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/gabriel-vasile/mimetype",
+      "version": "v1.4.16",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/gaissmai/bart",
+      "version": "v0.20.5",
+      "rules": ["go.module.github.com.gaissmai.bart.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/gaissmai/bart",
+      "version": "v0.20.6",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/garyburd/redigo",
+      "version": "v1.6.4",
+      "rules": ["go.module.github.com.garyburd.redigo.deprecated"]
+    },
+    {
+      "purl": "pkg:golang/github.com/github/go-spdx/v2",
+      "version": "v2.3.0",
+      "rules": ["go.module.github.com.github.go.spdx.v2.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/github/go-spdx/v2",
+      "version": "v2.3.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/go-chi/chi",
+      "version": "v1.5.5",
+      "rules": ["go.module.github.com.go.chi.chi.deprecated"]
+    },
+    {
+      "purl": "pkg:golang/github.com/go-errors/errors",
+      "version": "v1.3.0",
+      "rules": ["go.module.github.com.go.errors.errors.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/go-errors/errors",
+      "version": "v1.4.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/go-gorp/gorp/v3",
+      "version": "v3.0.2",
+      "rules": ["go.module.github.com.go.gorp.gorp.v3.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/go-gorp/gorp/v3",
+      "version": "v3.0.4",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/go-openapi/swag",
+      "version": "v0.24.0",
+      "rules": ["go.module.github.com.go.openapi.swag.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/go-openapi/swag",
+      "version": "v0.24.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/go-pdf/fpdf",
+      "version": "v1.4.3",
+      "rules": ["go.module.github.com.go.pdf.fpdf.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/go-pdf/fpdf",
+      "version": "v0.9.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/go-quicktest/qt",
+      "version": "v1.14.3",
+      "rules": ["go.module.github.com.go.quicktest.qt.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/go-quicktest/qt",
+      "version": "v1.100.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/go-redsync/redsync/v4",
+      "version": "v4.14.0",
+      "rules": ["go.module.github.com.go.redsync.redsync.v4.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/go-redsync/redsync/v4",
+      "version": "v4.14.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/go-shiori/go-readability",
+      "version": "v0.0.0-20251205110129-5db1dc9836f0",
+      "rules": ["go.module.github.com.go.shiori.go.readability.deprecated"]
+    },
+    {
+      "purl": "pkg:golang/github.com/gobuffalo/flect",
+      "version": "v1.0.1",
+      "rules": ["go.module.github.com.gobuffalo.flect.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/gobuffalo/flect",
+      "version": "v1.0.2",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/godror/godror",
+      "version": "v0.51.3",
+      "rules": ["go.module.github.com.godror.godror.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/godror/godror",
+      "version": "v0.51.4",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/gofiber/fiber/v2",
+      "version": "v2.52.16",
+      "rules": ["go.module.github.com.gofiber.fiber.v2.deprecated"]
+    },
+    {
+      "purl": "pkg:golang/github.com/golang-jwt/jwt/v4",
+      "version": "v4.4.0",
+      "rules": ["go.module.github.com.golang.jwt.jwt.v4.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/golang-jwt/jwt/v4",
+      "version": "v4.4.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/gomodule/redigo",
+      "version": "v2.0.0+incompatible",
+      "rules": ["go.module.github.com.gomodule.redigo.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/gomodule/redigo",
+      "version": "v1.9.3",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/googlecloudplatform/opentelemetry-operations-go/detectors/gcp",
+      "version": "v1.39.0",
+      "rules": ["go.module.github.com.googlecloudplatform.opentelemetry.operations.go.detectors.gcp.deprecated"]
+    },
+    {
+      "purl": "pkg:golang/github.com/googlecloudplatform/opentelemetry-operations-go/exporter/metric",
+      "version": "v0.63.0",
+      "rules": ["go.module.github.com.googlecloudplatform.opentelemetry.operations.go.exporter.metric.deprecated"]
+    },
+    {
+      "purl": "pkg:golang/github.com/googlecloudplatform/opentelemetry-operations-go/exporter/metric",
+      "version": "v1.0.0-RC1",
+      "rules": [
+        "go.module.github.com.googlecloudplatform.opentelemetry.operations.go.exporter.metric.deprecated",
+        "go.module.github.com.googlecloudplatform.opentelemetry.operations.go.exporter.metric.retracted"
+      ]
+    },
+    {
+      "purl": "pkg:golang/github.com/googlecloudplatform/opentelemetry-operations-go/exporter/trace",
+      "version": "v1.39.0",
+      "rules": ["go.module.github.com.googlecloudplatform.opentelemetry.operations.go.exporter.trace.deprecated"]
+    },
+    {
+      "purl": "pkg:golang/github.com/gostaticanalysis/analysisutil",
+      "version": "v0.6.3",
+      "rules": ["go.module.github.com.gostaticanalysis.analysisutil.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/gostaticanalysis/analysisutil",
+      "version": "v0.7.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/hashicorp/consul/api",
+      "version": "v1.31.1",
+      "rules": ["go.module.github.com.hashicorp.consul.api.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/hashicorp/consul/api",
+      "version": "v1.31.2",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/hashicorp/go-metrics",
+      "version": "v0.3.11",
+      "rules": ["go.module.github.com.hashicorp.go.metrics.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/hashicorp/go-metrics",
+      "version": "v0.4.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/hashicorp/go-msgpack/v2",
+      "version": "v2.1.4",
+      "rules": ["go.module.github.com.hashicorp.go.msgpack.v2.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/hashicorp/go-msgpack/v2",
+      "version": "v2.1.5",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/hashicorp/hcp-sdk-go",
+      "version": "v0.76.0",
+      "rules": ["go.module.github.com.hashicorp.hcp.sdk.go.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/hashicorp/hcp-sdk-go",
+      "version": "v0.77.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/hashicorp/raft",
+      "version": "v1.1.3",
+      "rules": ["go.module.github.com.hashicorp.raft.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/hashicorp/raft",
+      "version": "v1.1.4",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/ibm/sarama",
+      "version": "v1.32.0",
+      "rules": ["go.module.github.com.ibm.sarama.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/ibm/sarama",
+      "version": "v1.33.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/ibm/vpc-go-sdk",
+      "version": "v1.0.2",
+      "rules": ["go.module.github.com.ibm.vpc.go.sdk.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/ibm/vpc-go-sdk",
+      "version": "v0.93.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/klauspost/compress",
+      "version": "v1.18.1",
+      "rules": ["go.module.github.com.klauspost.compress.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/klauspost/compress",
+      "version": "v1.18.2",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/klauspost/reedsolomon",
+      "version": "v1.12.2",
+      "rules": ["go.module.github.com.klauspost.reedsolomon.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/klauspost/reedsolomon",
+      "version": "v1.12.3",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/knadh/koanf/v2",
+      "version": "v2.0.2",
+      "rules": ["go.module.github.com.knadh.koanf.v2.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/knadh/koanf/v2",
+      "version": "v2.1.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/ldez/gomoddirectives",
+      "version": "v0.4.0",
+      "rules": ["go.module.github.com.ldez.gomoddirectives.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/ldez/gomoddirectives",
+      "version": "v0.4.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/lestrrat-go/httprc",
+      "version": "v1.0.3",
+      "rules": ["go.module.github.com.lestrrat.go.httprc.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/lestrrat-go/httprc",
+      "version": "v1.0.4",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/lestrrat-go/jwx",
+      "version": "v1.2.31",
+      "rules": ["go.module.github.com.lestrrat.go.jwx.deprecated"]
+    },
+    {
+      "purl": "pkg:golang/github.com/lestrrat-go/jwx",
+      "version": "v1.2.16",
+      "rules": ["go.module.github.com.lestrrat.go.jwx.deprecated", "go.module.github.com.lestrrat.go.jwx.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/lestrrat-go/jwx",
+      "version": "v1.2.17",
+      "rules": ["go.module.github.com.lestrrat.go.jwx.deprecated"]
+    },
+    {
+      "purl": "pkg:golang/github.com/lestrrat-go/jwx/v2",
+      "version": "v2.1.7",
+      "rules": ["go.module.github.com.lestrrat.go.jwx.v2.deprecated"]
+    },
+    {
+      "purl": "pkg:golang/github.com/lestrrat-go/jwx/v3",
+      "version": "v3.0.4",
+      "rules": ["go.module.github.com.lestrrat.go.jwx.v3.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/lestrrat-go/jwx/v3",
+      "version": "v3.0.5",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/libp2p/go-libp2p-kad-dht",
+      "version": "v0.29.2",
+      "rules": ["go.module.github.com.libp2p.go.libp2p.kad.dht.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/libp2p/go-libp2p-kad-dht",
+      "version": "v0.30.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/libp2p/go-libp2p",
+      "version": "v0.36.0",
+      "rules": ["go.module.github.com.libp2p.go.libp2p.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/libp2p/go-libp2p",
+      "version": "v0.36.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/linode/linodego",
+      "version": "v1.0.0",
+      "rules": ["go.module.github.com.linode.linodego.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/linode/linodego",
+      "version": "v1.1.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/manuelarte/funcorder",
+      "version": "v0.4.0",
+      "rules": ["go.module.github.com.manuelarte.funcorder.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/manuelarte/funcorder",
+      "version": "v0.5.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/mattn/go-sqlite3",
+      "version": "v2.0.3+incompatible",
+      "rules": ["go.module.github.com.mattn.go.sqlite3.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/mattn/go-sqlite3",
+      "version": "v1.14.53",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/mdlayher/netlink",
+      "version": "v1.11.1",
+      "rules": ["go.module.github.com.mdlayher.netlink.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/mdlayher/netlink",
+      "version": "v1.11.2",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/micahparks/jwkset",
+      "version": "v0.6.0",
+      "rules": ["go.module.github.com.micahparks.jwkset.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/micahparks/jwkset",
+      "version": "v0.7.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/micahparks/keyfunc",
+      "version": "v1.3.0",
+      "rules": ["go.module.github.com.micahparks.keyfunc.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/micahparks/keyfunc",
+      "version": "v1.4.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/micahparks/keyfunc/v3",
+      "version": "v3.3.7",
+      "rules": ["go.module.github.com.micahparks.keyfunc.v3.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/micahparks/keyfunc/v3",
+      "version": "v3.3.8",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/microcosm-cc/bluemonday",
+      "version": "v1.0.25",
+      "rules": ["go.module.github.com.microcosm.cc.bluemonday.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/microcosm-cc/bluemonday",
+      "version": "v1.0.26",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/microsoft/hnslib",
+      "version": "v0.0.15",
+      "rules": ["go.module.github.com.microsoft.hnslib.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/microsoft/hnslib",
+      "version": "v0.1.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/moby/docker-image-spec",
+      "version": "v1.3.0",
+      "rules": ["go.module.github.com.moby.docker.image.spec.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/moby/docker-image-spec",
+      "version": "v1.3.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/moby/sys/user",
+      "version": "v0.2.0",
+      "rules": ["go.module.github.com.moby.sys.user.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/moby/sys/user",
+      "version": "v0.3.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/nats-io/jwt/v2",
+      "version": "v2.7.1",
+      "rules": ["go.module.github.com.nats.io.jwt.v2.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/nats-io/jwt/v2",
+      "version": "v2.7.2",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/ncruces/go-sqlite3",
+      "version": "v0.23.2",
+      "rules": ["go.module.github.com.ncruces.go.sqlite3.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/ncruces/go-sqlite3",
+      "version": "v0.23.3",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/nsf/termbox-go",
+      "version": "v1.1.0",
+      "rules": ["go.module.github.com.nsf.termbox.go.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/nsf/termbox-go",
+      "version": "v1.1.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/onsi/ginkgo",
+      "version": "v1.16.3",
+      "rules": ["go.module.github.com.onsi.ginkgo.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/onsi/ginkgo",
+      "version": "v1.16.4",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/open-policy-agent/opa",
+      "version": "v0.14.2",
+      "rules": ["go.module.github.com.open.policy.agent.opa.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/open-policy-agent/opa",
+      "version": "v0.15.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/open-telemetry/opentelemetry-collector-contrib/internal/coreinternal",
+      "version": "v0.76.2",
+      "rules": ["go.module.github.com.open.telemetry.opentelemetry.collector.contrib.internal.coreinternal.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/open-telemetry/opentelemetry-collector-contrib/internal/coreinternal",
+      "version": "v0.76.3",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/open-telemetry/opentelemetry-collector-contrib/pkg/core/xidutils",
+      "version": "v0.65.0",
+      "rules": ["go.module.github.com.open.telemetry.opentelemetry.collector.contrib.pkg.core.xidutils.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/open-telemetry/opentelemetry-collector-contrib/pkg/core/xidutils",
+      "version": "v0.119.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/open-telemetry/opentelemetry-collector-contrib/pkg/translator/jaeger",
+      "version": "v0.76.2",
+      "rules": ["go.module.github.com.open.telemetry.opentelemetry.collector.contrib.pkg.translator.jaeger.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/open-telemetry/opentelemetry-collector-contrib/pkg/translator/jaeger",
+      "version": "v0.76.3",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/openbao/openbao/api/v2",
+      "version": "v2.0.0",
+      "rules": ["go.module.github.com.openbao.openbao.api.v2.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/openbao/openbao/api/v2",
+      "version": "v2.0.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/openshift/api",
+      "version": "v3.9.0+incompatible",
+      "rules": ["go.module.github.com.openshift.api.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/openshift/api",
+      "version": "v0.0.0-20261204184226-25a1772553f7",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/openshift/client-go",
+      "version": "v3.9.0+incompatible",
+      "rules": ["go.module.github.com.openshift.client.go.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/openshift/client-go",
+      "version": "v0.0.0-20261117110410-e591d492769c",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/ovh/go-ovh",
+      "version": "v1.4.1",
+      "rules": ["go.module.github.com.ovh.go.ovh.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/ovh/go-ovh",
+      "version": "v1.4.2",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/packethost/packngo",
+      "version": "v0.31.0",
+      "rules": ["go.module.github.com.packethost.packngo.deprecated"]
+    },
+    {
+      "purl": "pkg:golang/github.com/pierrec/lz4/v4",
+      "version": "v4.1.29",
+      "rules": ["go.module.github.com.pierrec.lz4.v4.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/pierrec/lz4/v4",
+      "version": "v4.1.30",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/pion/dtls/v3",
+      "version": "v3.1.3",
+      "rules": ["go.module.github.com.pion.dtls.v3.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/pion/dtls/v3",
+      "version": "v3.1.4",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/pion/sctp",
+      "version": "v1.8.12",
+      "rules": ["go.module.github.com.pion.sctp.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/pion/sctp",
+      "version": "v1.8.13",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/pressly/goose/v3",
+      "version": "v3.21.0",
+      "rules": ["go.module.github.com.pressly.goose.v3.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/pressly/goose/v3",
+      "version": "v3.21.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/projectdiscovery/utils",
+      "version": "v0.11.7",
+      "rules": ["go.module.github.com.projectdiscovery.utils.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/projectdiscovery/utils",
+      "version": "v0.11.8",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/prometheus/common",
+      "version": "v1.20.99",
+      "rules": ["go.module.github.com.prometheus.common.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/prometheus/common",
+      "version": "v0.74.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/redis/go-redis/extra/rediscmd/v9",
+      "version": "v9.7.2",
+      "rules": ["go.module.github.com.redis.go.redis.extra.rediscmd.v9.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/redis/go-redis/extra/rediscmd/v9",
+      "version": "v9.7.3",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/redis/go-redis/extra/redisotel/v9",
+      "version": "v9.7.2",
+      "rules": ["go.module.github.com.redis.go.redis.extra.redisotel.v9.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/redis/go-redis/extra/redisotel/v9",
+      "version": "v9.7.3",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/redis/go-redis/v9",
+      "version": "v9.15.1",
+      "rules": ["go.module.github.com.redis.go.redis.v9.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/redis/go-redis/v9",
+      "version": "v9.16.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/refraction-networking/utls",
+      "version": "v1.4.1",
+      "rules": ["go.module.github.com.refraction.networking.utls.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/refraction-networking/utls",
+      "version": "v1.4.2",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/ryancurrah/gomodguard",
+      "version": "v1.2.1",
+      "rules": ["go.module.github.com.ryancurrah.gomodguard.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/ryancurrah/gomodguard",
+      "version": "v1.2.2",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/ryancurrah/gomodguard/v2",
+      "version": "v2.0.1",
+      "rules": ["go.module.github.com.ryancurrah.gomodguard.v2.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/ryancurrah/gomodguard/v2",
+      "version": "v2.1.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/segmentio/kafka-go",
+      "version": "v0.4.37",
+      "rules": ["go.module.github.com.segmentio.kafka.go.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/segmentio/kafka-go",
+      "version": "v0.4.38",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/sethvargo/go-retry",
+      "version": "v0.2.0",
+      "rules": ["go.module.github.com.sethvargo.go.retry.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/sethvargo/go-retry",
+      "version": "v0.2.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/shabbyrobe/gocovmerge",
+      "version": "v0.0.0-20230507112040-c3350d9342df",
+      "rules": ["go.module.github.com.shabbyrobe.gocovmerge.deprecated"]
+    },
+    {
+      "purl": "pkg:golang/github.com/shirou/gopsutil/v3",
+      "version": "v3.22.11",
+      "rules": ["go.module.github.com.shirou.gopsutil.v3.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/shirou/gopsutil/v3",
+      "version": "v3.22.12",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/sigstore/sigstore/pkg/signature/kms/aws",
+      "version": "v1.10.1",
+      "rules": ["go.module.github.com.sigstore.sigstore.pkg.signature.kms.aws.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/sigstore/sigstore/pkg/signature/kms/aws",
+      "version": "v1.10.2",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/sigstore/sigstore/pkg/signature/kms/azure",
+      "version": "v1.10.1",
+      "rules": ["go.module.github.com.sigstore.sigstore.pkg.signature.kms.azure.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/sigstore/sigstore/pkg/signature/kms/azure",
+      "version": "v1.10.2",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/sigstore/sigstore/pkg/signature/kms/gcp",
+      "version": "v1.10.1",
+      "rules": ["go.module.github.com.sigstore.sigstore.pkg.signature.kms.gcp.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/sigstore/sigstore/pkg/signature/kms/gcp",
+      "version": "v1.10.2",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/sigstore/sigstore/pkg/signature/kms/hashivault",
+      "version": "v1.10.1",
+      "rules": ["go.module.github.com.sigstore.sigstore.pkg.signature.kms.hashivault.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/sigstore/sigstore/pkg/signature/kms/hashivault",
+      "version": "v1.10.2",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/sigstore/sigstore",
+      "version": "v1.10.1",
+      "rules": ["go.module.github.com.sigstore.sigstore.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/sigstore/sigstore",
+      "version": "v1.10.2",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/swaggo/swag",
+      "version": "v1.16.0",
+      "rules": ["go.module.github.com.swaggo.swag.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/swaggo/swag",
+      "version": "v1.16.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/tetratelabs/wazero",
+      "version": "v1.0.0-beta1",
+      "rules": ["go.module.github.com.tetratelabs.wazero.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/tetratelabs/wazero",
+      "version": "v1.0.0-pre.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/theupdateframework/go-tuf",
+      "version": "v0.7.1",
+      "rules": ["go.module.github.com.theupdateframework.go.tuf.deprecated"]
+    },
+    {
+      "purl": "pkg:golang/github.com/twmb/franz-go/pkg/kmsg",
+      "version": "v1.11.0",
+      "rules": ["go.module.github.com.twmb.franz.go.pkg.kmsg.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/twmb/franz-go/pkg/kmsg",
+      "version": "v1.11.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/twmb/franz-go",
+      "version": "v1.11.4",
+      "rules": ["go.module.github.com.twmb.franz.go.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/twmb/franz-go",
+      "version": "v1.11.5",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/u-root/u-root",
+      "version": "v7.0.0+incompatible",
+      "rules": ["go.module.github.com.u.root.u.root.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/u-root/u-root",
+      "version": "v0.16.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/uudashr/gocognit",
+      "version": "v1.1.1",
+      "rules": ["go.module.github.com.uudashr.gocognit.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/uudashr/gocognit",
+      "version": "v1.1.2",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/vektah/gqlparser/v2",
+      "version": "v2.5.14",
+      "rules": ["go.module.github.com.vektah.gqlparser.v2.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/vektah/gqlparser/v2",
+      "version": "v2.5.15",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/volcengine/volcengine-go-sdk",
+      "version": "v1.1.55",
+      "rules": ["go.module.github.com.volcengine.volcengine.go.sdk.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/volcengine/volcengine-go-sdk",
+      "version": "v1.2.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/wi2l/jsondiff",
+      "version": "v0.5.1",
+      "rules": ["go.module.github.com.wi2l.jsondiff.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/wi2l/jsondiff",
+      "version": "v0.5.2",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/xanzy/go-gitlab",
+      "version": "v0.115.0",
+      "rules": ["go.module.github.com.xanzy.go.gitlab.deprecated"]
+    },
+    {
+      "purl": "pkg:golang/github.com/yandex-cloud/go-sdk/v2",
+      "version": "v2.173.0",
+      "rules": ["go.module.github.com.yandex.cloud.go.sdk.v2.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/yandex-cloud/go-sdk/v2",
+      "version": "v2.174.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/go.mongodb.org/mongo-driver",
+      "version": "v1.17.10",
+      "rules": ["go.module.go.mongodb.org.mongo.driver.deprecated"]
+    },
+    {
+      "purl": "pkg:golang/go.mongodb.org/mongo-driver",
+      "version": "v1.13.0",
+      "rules": ["go.module.go.mongodb.org.mongo.driver.deprecated", "go.module.go.mongodb.org.mongo.driver.retracted"]
+    },
+    {
+      "purl": "pkg:golang/go.mongodb.org/mongo-driver",
+      "version": "v1.13.1",
+      "rules": ["go.module.go.mongodb.org.mongo.driver.deprecated"]
+    },
+    {
+      "purl": "pkg:golang/go.opentelemetry.io/collector/component",
+      "version": "v0.76.0",
+      "rules": ["go.module.go.opentelemetry.io.collector.component.retracted"]
+    },
+    {
+      "purl": "pkg:golang/go.opentelemetry.io/collector/component",
+      "version": "v0.76.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/go.opentelemetry.io/collector/confmap",
+      "version": "v0.76.0",
+      "rules": ["go.module.go.opentelemetry.io.collector.confmap.retracted"]
+    },
+    {
+      "purl": "pkg:golang/go.opentelemetry.io/collector/confmap",
+      "version": "v0.76.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/go.opentelemetry.io/collector/consumer",
+      "version": "v0.76.0",
+      "rules": ["go.module.go.opentelemetry.io.collector.consumer.retracted"]
+    },
+    {
+      "purl": "pkg:golang/go.opentelemetry.io/collector/consumer",
+      "version": "v0.76.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/go.opentelemetry.io/collector/exporter",
+      "version": "v0.76.0",
+      "rules": ["go.module.go.opentelemetry.io.collector.exporter.retracted"]
+    },
+    {
+      "purl": "pkg:golang/go.opentelemetry.io/collector/exporter",
+      "version": "v0.76.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/go.opentelemetry.io/collector/featuregate",
+      "version": "v0.76.0",
+      "rules": ["go.module.go.opentelemetry.io.collector.featuregate.retracted"]
+    },
+    {
+      "purl": "pkg:golang/go.opentelemetry.io/collector/featuregate",
+      "version": "v0.76.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/go.opentelemetry.io/collector/pdata",
+      "version": "v1.0.0-rc10",
+      "rules": ["go.module.go.opentelemetry.io.collector.pdata.retracted"]
+    },
+    {
+      "purl": "pkg:golang/go.opentelemetry.io/collector/pdata",
+      "version": "v1.0.0-rc2",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/go.opentelemetry.io/collector/receiver/otlpreceiver",
+      "version": "v0.76.0",
+      "rules": ["go.module.go.opentelemetry.io.collector.receiver.otlpreceiver.retracted"]
+    },
+    {
+      "purl": "pkg:golang/go.opentelemetry.io/collector/receiver/otlpreceiver",
+      "version": "v0.76.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/go.opentelemetry.io/collector/receiver",
+      "version": "v0.76.0",
+      "rules": ["go.module.go.opentelemetry.io.collector.receiver.retracted"]
+    },
+    {
+      "purl": "pkg:golang/go.opentelemetry.io/collector/receiver",
+      "version": "v0.76.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/go.opentelemetry.io/collector",
+      "version": "v0.76.0",
+      "rules": ["go.module.go.opentelemetry.io.collector.retracted"]
+    },
+    {
+      "purl": "pkg:golang/go.opentelemetry.io/collector",
+      "version": "v0.76.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/go.opentelemetry.io/collector/semconv",
+      "version": "v0.128.0",
+      "rules": ["go.module.go.opentelemetry.io.collector.semconv.deprecated"]
+    },
+    {
+      "purl": "pkg:golang/go.opentelemetry.io/collector/semconv",
+      "version": "v0.76.0",
+      "rules": [
+        "go.module.go.opentelemetry.io.collector.semconv.deprecated",
+        "go.module.go.opentelemetry.io.collector.semconv.retracted"
+      ]
+    },
+    {
+      "purl": "pkg:golang/go.opentelemetry.io/collector/semconv",
+      "version": "v0.76.1",
+      "rules": ["go.module.go.opentelemetry.io.collector.semconv.deprecated"]
+    },
+    {
+      "purl": "pkg:golang/go.opentelemetry.io/contrib/propagators/aws",
+      "version": "v1.47.0",
+      "rules": ["go.module.go.opentelemetry.io.contrib.propagators.aws.deprecated"]
+    },
+    {
+      "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/jaeger",
+      "version": "v1.17.0",
+      "rules": ["go.module.go.opentelemetry.io.otel.exporters.jaeger.deprecated"]
+    },
+    {
+      "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc",
+      "version": "v0.12.0",
+      "rules": ["go.module.go.opentelemetry.io.otel.exporters.otlp.otlplog.otlploggrpc.retracted"]
+    },
+    {
+      "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc",
+      "version": "v0.12.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp",
+      "version": "v0.12.0",
+      "rules": ["go.module.go.opentelemetry.io.otel.exporters.otlp.otlplog.otlploghttp.retracted"]
+    },
+    {
+      "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp",
+      "version": "v0.12.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc",
+      "version": "v0.32.2",
+      "rules": ["go.module.go.opentelemetry.io.otel.exporters.otlp.otlpmetric.otlpmetricgrpc.retracted"]
+    },
+    {
+      "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc",
+      "version": "v0.32.3",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp",
+      "version": "v0.32.2",
+      "rules": ["go.module.go.opentelemetry.io.otel.exporters.otlp.otlpmetric.otlpmetrichttp.retracted"]
+    },
+    {
+      "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp",
+      "version": "v0.32.3",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/prometheus",
+      "version": "v0.59.0",
+      "rules": ["go.module.go.opentelemetry.io.otel.exporters.prometheus.retracted"]
+    },
+    {
+      "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/prometheus",
+      "version": "v0.59.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/stdout/stdoutlog",
+      "version": "v0.12.0",
+      "rules": ["go.module.go.opentelemetry.io.otel.exporters.stdout.stdoutlog.retracted"]
+    },
+    {
+      "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/stdout/stdoutlog",
+      "version": "v0.12.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/go.step.sm/crypto",
+      "version": "v0.77.7",
+      "rules": ["go.module.go.step.sm.crypto.retracted"]
+    },
+    {
+      "purl": "pkg:golang/go.step.sm/crypto",
+      "version": "v0.77.8",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/go.temporal.io/api",
+      "version": "v1.26.2",
+      "rules": ["go.module.go.temporal.io.api.retracted"]
+    },
+    {
+      "purl": "pkg:golang/go.temporal.io/api",
+      "version": "v1.27.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/go.uber.org/dig",
+      "version": "v1.16.0",
+      "rules": ["go.module.go.uber.org.dig.retracted"]
+    },
+    {
+      "purl": "pkg:golang/go.uber.org/dig",
+      "version": "v1.16.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/go.yaml.in/yaml/v2",
+      "version": "v2.4.0",
+      "rules": ["go.module.go.yaml.in.yaml.v2.retracted"]
+    },
+    {
+      "purl": "pkg:golang/go.yaml.in/yaml/v2",
+      "version": "v2.4.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/go.yaml.in/yaml/v3",
+      "version": "v3.0.1",
+      "rules": ["go.module.go.yaml.in.yaml.v3.retracted"]
+    },
+    {
+      "purl": "pkg:golang/go.yaml.in/yaml/v3",
+      "version": "v3.0.2",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/golang.org/x/crypto/openpgp",
+      "version": "v0.1.0-deprecated",
+      "rules": ["go.module.golang.org.x.crypto.openpgp.deprecated"]
+    },
+    {
+      "purl": "pkg:golang/golang.org/x/tools/go/vcs",
+      "version": "v0.1.0-deprecated",
+      "rules": ["go.module.golang.org.x.tools.go.vcs.deprecated"]
+    },
+    {
+      "purl": "pkg:golang/google.golang.org/api",
+      "version": "v0.258.0",
+      "rules": ["go.module.google.golang.org.api.retracted"]
+    },
+    {
+      "purl": "pkg:golang/google.golang.org/api",
+      "version": "v0.259.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/google.golang.org/genai",
+      "version": "v1.11.0",
+      "rules": ["go.module.google.golang.org.genai.retracted"]
+    },
+    {
+      "purl": "pkg:golang/google.golang.org/genai",
+      "version": "v1.11.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/google.golang.org/grpc",
+      "version": "v1.74.1",
+      "rules": ["go.module.google.golang.org.grpc.retracted"]
+    },
+    {
+      "purl": "pkg:golang/google.golang.org/grpc",
+      "version": "v1.74.2",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/gorm.io/driver/postgres",
+      "version": "v1.5.5",
+      "rules": ["go.module.gorm.io.driver.postgres.retracted"]
+    },
+    {
+      "purl": "pkg:golang/gorm.io/driver/postgres",
+      "version": "v1.5.6",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/lukechampine.com/blake3",
+      "version": "v1.4.0",
+      "rules": ["go.module.lukechampine.com.blake3.retracted"]
+    },
+    {
+      "purl": "pkg:golang/lukechampine.com/blake3",
+      "version": "v1.4.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/modernc.org/libc",
+      "version": "v1.77.0",
+      "rules": ["go.module.modernc.org.libc.retracted"]
+    },
+    {
+      "purl": "pkg:golang/modernc.org/libc",
+      "version": "v1.77.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/modernc.org/sqlite",
+      "version": "v1.42.0",
+      "rules": ["go.module.modernc.org.sqlite.retracted"]
+    },
+    {
+      "purl": "pkg:golang/modernc.org/sqlite",
+      "version": "v1.42.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/zombiezen.com/go/sqlite",
+      "version": "v0.9.1",
+      "rules": ["go.module.zombiezen.com.go.sqlite.retracted"]
+    },
+    {
+      "purl": "pkg:golang/zombiezen.com/go/sqlite",
+      "version": "v0.9.2",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/go.opentelemetry.io/contrib/propagators/ot",
+      "version": "v1.48.0",
+      "rules": ["go.module.go.opentelemetry.io.contrib.propagators.ot.deprecated"]
     }
   ]
 }

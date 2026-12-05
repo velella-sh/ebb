@@ -37,6 +37,8 @@ test("recorded drafts match the reviewed rules and never mutate the Go registry"
   ]);
   assert.deepEqual([diff.changed, diff.removed, diff.duplicates], [[], [], []]);
   assert.equal(JSON.stringify(registry), before);
+  assert.equal(drafts.observedPurls?.length, GO_MODULE_CANDIDATES.length);
+  assert.ok(registry.rules.some(({ id }) => id.endsWith(".retracted")));
 });
 
 test("only a Deprecated paragraph adjacent to the module directive is authoritative", async () => {
@@ -66,6 +68,7 @@ test("a changed policy page fails closed instead of guessing deprecations", asyn
     fetchText: async () => "<html>reference moved</html>",
   });
   assert.deepEqual(result.rules, []);
+  assert.deepEqual(result.observedPurls, []);
   assert.deepEqual(result.notes, [
     "The Go module reference no longer describes module deprecation comments; no drafts were produced.",
   ]);

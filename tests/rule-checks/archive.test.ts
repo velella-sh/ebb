@@ -25,6 +25,17 @@ test("added rules can cite live sources or include a verified archive", () => {
   assert.equal(checkArchive({ ...header, rule: { ...legacyRule, sources: [synthetic] } }).issues?.length, 1);
 });
 
+test("GitLab publisher files need a full pinned commit", () => {
+  const commit = "2faa45385b87104f2a3a1c380238246eb0ac7915";
+  const archiveUrl = `https://gitlab.com/cznic/libc/-/raw/${commit}/go.mod`;
+  const rule = { ...legacyRule, sources: [{ ...capture, archiveUrl }] };
+  assert.deepEqual(checkArchive({ ...header, rule }).issues, []);
+  for (const invalid of ["main", "v1.83.0", commit.slice(0, 12)]) {
+    const sources = [{ ...capture, archiveUrl: archiveUrl.replace(commit, invalid) }];
+    assert.equal(checkArchive({ ...header, rule: { ...rule, sources } }).issues?.length, 1);
+  }
+});
+
 test("a changed rule can add live sources alongside existing sources", () => {
   const change = { ...header, rule: legacyRule, before: legacyRule };
   assert.deepEqual(checkArchive(change).issues, []);
