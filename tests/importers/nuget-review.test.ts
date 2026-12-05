@@ -25,5 +25,5 @@ test("the ranked NuGet review sample keeps exact ranges and verified snapshot id
   assert.ok(versContains(nest.vers, "7.17.5"));
   assert.ok(!versContains(nest.vers, "7.17.4"));
   assert.equal(nest.replacements?.[0]?.purl, "pkg:nuget/Elastic.Clients.Elasticsearch");
-  assert.equal(nest.sources.filter(({ archiveUrl }) => archiveUrl).length, 2);
+  assert.equal(nest.sources.filter(({ archiveUrl }) => archiveUrl).length, 3);
 });
