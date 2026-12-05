@@ -295,10 +295,15 @@ describe("MCP packed tarball stdio", () => {
         params: { name: "replacement_for", arguments: { purl: retired, version: retiredVersion } },
       });
       const absence = (await session.waitForResponse("vendor-absence")) as {
-        result: { isError: boolean; structuredContent: unknown };
+        result: { isError: boolean; content: Array<{ text: string }>; structuredContent: unknown };
       };
       assert.equal(absence.result.isError, false);
-      assert.deepEqual(absence.result.structuredContent, expectedAbsence);
+      assert.deepEqual(JSON.parse(absence.result.content[0]!.text), expectedAbsence);
+      assert.deepEqual(absence.result.structuredContent, {
+        ...expectedAbsence,
+        asOf: new Date().toISOString().slice(0, 10),
+        dataVersion: installedPkg.version,
+      });
 
       await session.finish();
       assert.ok(session.allResponses.length >= 2);
