@@ -95,13 +95,846 @@
     "go.opentelemetry.io/otel/exporters/zipkin",
     "github.com/IBM/sarama",
     "github.com/mattn/go-sqlite3",
-    "github.com/charmbracelet/bubbletea"
+    "github.com/charmbracelet/bubbletea",
+    "github.com/aws/aws-sdk-go-v2/service/sso",
+    "github.com/aws/aws-sdk-go-v2/service/sts",
+    "go.yaml.in/yaml/v2",
+    "dario.cat/mergo",
+    "github.com/aws/aws-sdk-go-v2/service/ssooidc",
+    "github.com/x448/float16",
+    "github.com/fxamacker/cbor/v2",
+    "github.com/googleapis/gax-go/v2",
+    "github.com/googleapis/enterprise-certificate-proxy",
+    "github.com/gogo/protobuf",
+    "github.com/google/s2a-go",
+    "go.opentelemetry.io/proto/otlp",
+    "github.com/aws/aws-sdk-go-v2/internal/v4a",
+    "github.com/docker/go-units",
+    "k8s.io/apimachinery",
+    "github.com/cenkalti/backoff/v5",
+    "cloud.google.com/go/auth",
+    "github.com/mitchellh/go-homedir",
+    "google.golang.org/genproto",
+    "k8s.io/klog/v2",
+    "k8s.io/utils",
+    "github.com/mitchellh/mapstructure",
+    "gopkg.in/inf.v0",
+    "github.com/goccy/go-json",
+    "github.com/kylelemons/godebug",
+    "github.com/go-ole/go-ole",
+    "cloud.google.com/go/auth/oauth2adapt",
+    "github.com/go-openapi/swag",
+    "github.com/russross/blackfriday/v2",
+    "github.com/BurntSushi/toml",
+    "github.com/hashicorp/go-multierror",
+    "github.com/hashicorp/errwrap",
+    "go.opentelemetry.io/otel/sdk/metric",
+    "k8s.io/client-go",
+    "sigs.k8s.io/json",
+    "go.opentelemetry.io/otel/exporters/otlp/otlptrace",
+    "cel.dev/expr",
+    "github.com/stretchr/objx",
+    "github.com/lucasb-eyer/go-colorful",
+    "k8s.io/kube-openapi",
+    "github.com/aws/aws-sdk-go-v2/service/signin",
+    "github.com/spf13/viper",
+    "cloud.google.com/go",
+    "gopkg.in/ini.v1",
+    "github.com/golang/groupcache",
+    "github.com/distribution/reference",
+    "github.com/subosito/gotenv",
+    "k8s.io/api",
+    "github.com/docker/go-connections",
+    "github.com/golang/snappy",
+    "github.com/google/pprof",
+    "github.com/go-sql-driver/mysql",
+    "github.com/tidwall/match",
+    "github.com/tidwall/gjson",
+    "filippo.io/edwards25519",
+    "github.com/hashicorp/go-cleanhttp",
+    "github.com/pkg/browser",
+    "github.com/rogpeppe/go-internal",
+    "github.com/tidwall/pretty",
+    "github.com/pierrec/lz4/v4",
+    "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc",
+    "github.com/gorilla/mux",
+    "github.com/yusufpapurcu/wmi",
+    "github.com/emicklei/go-restful/v3",
+    "github.com/google/gnostic-models",
+    "github.com/hashicorp/golang-lru/v2",
+    "go.uber.org/atomic",
+    "github.com/cpuguy83/go-md2man/v2",
+    "github.com/lib/pq",
+    "github.com/moby/term",
+    "github.com/shopspring/decimal",
+    "github.com/go-openapi/swag/conv",
+    "github.com/go-openapi/swag/jsonutils",
+    "github.com/go-openapi/swag/typeutils",
+    "github.com/mitchellh/copystructure",
+    "github.com/mitchellh/reflectwalk",
+    "github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream",
+    "github.com/gabriel-vasile/mimetype",
+    "github.com/Azure/go-ansiterm",
+    "github.com/google/go-querystring",
+    "github.com/planetscale/vtprotobuf",
+    "github.com/tklauser/go-sysconf",
+    "cloud.google.com/go/iam",
+    "github.com/cenkalti/backoff/v4",
+    "github.com/miekg/dns",
+    "github.com/tklauser/numcpus",
+    "sigs.k8s.io/randfill",
+    "github.com/go-openapi/swag/loading",
+    "github.com/go-openapi/swag/stringutils",
+    "github.com/go-openapi/swag/yamlutils",
+    "github.com/google/btree",
+    "github.com/power-devops/perfstat",
+    "github.com/remyoudompheng/bigfft",
+    "github.com/andybalholm/brotli",
+    "github.com/containerd/errdefs",
+    "github.com/cloudflare/circl",
+    "modernc.org/mathutil",
+    "modernc.org/memory",
+    "modernc.org/sqlite",
+    "github.com/Azure/azure-sdk-for-go/sdk/azcore",
+    "github.com/Azure/azure-sdk-for-go/sdk/internal",
+    "gopkg.in/evanphx/json-patch.v4",
+    "modernc.org/libc",
+    "github.com/moby/docker-image-spec",
+    "github.com/aws/aws-sdk-go-v2/service/s3",
+    "github.com/envoyproxy/protoc-gen-validate",
+    "github.com/hashicorp/go-version",
+    "github.com/jackc/pgpassfile",
+    "github.com/sagikazarmark/locafero",
+    "github.com/jackc/pgservicefile",
+    "github.com/aws/aws-sdk-go-v2/service/internal/checksum",
+    "github.com/aws/aws-sdk-go-v2/service/internal/s3shared",
+    "github.com/containerd/errdefs/pkg",
+    "github.com/lufia/plan9stats",
+    "github.com/clipperhouse/displaywidth",
+    "github.com/go-openapi/swag/fileutils",
+    "github.com/go-openapi/swag/mangling",
+    "github.com/jackc/pgx/v5",
+    "github.com/coreos/go-systemd/v22",
+    "github.com/go-playground/locales",
+    "github.com/go-playground/universal-translator",
+    "github.com/gobwas/glob",
+    "sigs.k8s.io/structured-merge-diff/v6",
+    "github.com/ProtonMail/go-crypto",
+    "github.com/ebitengine/purego",
+    "github.com/sergi/go-diff",
+    "github.com/cncf/xds/go",
+    "github.com/go-openapi/swag/pools",
+    "github.com/leodido/go-urn",
+    "github.com/jackc/puddle/v2",
+    "github.com/xo/terminfo",
+    "github.com/containerd/log",
+    "github.com/envoyproxy/go-control-plane/envoy",
+    "github.com/huandu/xstrings",
+    "github.com/go-openapi/swag/netutils",
+    "github.com/spiffe/go-spiffe/v2",
+    "github.com/go-openapi/swag/cmdutils",
+    "github.com/go-playground/validator/v10",
+    "cloud.google.com/go/storage",
+    "github.com/AzureAD/microsoft-authentication-library-for-go",
+    "github.com/cyphar/filepath-securejoin",
+    "github.com/goccy/go-yaml",
+    "github.com/Azure/azure-sdk-for-go/sdk/azidentity",
+    "github.com/charmbracelet/x/ansi",
+    "github.com/kr/pretty",
+    "cloud.google.com/go/monitoring",
+    "github.com/mitchellh/go-wordwrap",
+    "github.com/ncruces/go-strftime",
+    "github.com/hashicorp/go-retryablehttp",
+    "github.com/magiconair/properties",
+    "go.opentelemetry.io/contrib/detectors/gcp",
+    "github.com/GoogleCloudPlatform/opentelemetry-operations-go/internal/resourcemapping",
+    "github.com/charmbracelet/x/term",
+    "github.com/GoogleCloudPlatform/opentelemetry-operations-go/exporter/metric",
+    "github.com/Masterminds/goutils",
+    "github.com/kr/text",
+    "github.com/onsi/gomega",
+    "gopkg.in/natefinch/lumberjack.v2",
+    "github.com/golang-jwt/jwt/v4",
+    "go.etcd.io/bbolt",
+    "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp",
+    "golang.org/x/image",
+    "github.com/mailru/easyjson",
+    "github.com/santhosh-tekuri/jsonschema/v6",
+    "github.com/blang/semver/v4",
+    "github.com/charmbracelet/colorprofile",
+    "github.com/shirou/gopsutil/v4",
+    "github.com/gofrs/flock",
+    "github.com/hashicorp/golang-lru",
+    "github.com/hashicorp/hcl",
+    "github.com/godbus/dbus/v5",
+    "github.com/dlclark/regexp2",
+    "github.com/moby/moby/api",
+    "github.com/moby/moby/client",
+    "github.com/muesli/cancelreader",
+    "github.com/yosida95/uritemplate/v3",
+    "github.com/docker/cli",
+    "github.com/moby/sys/user",
+    "github.com/robfig/cron/v3",
+    "github.com/segmentio/asm",
+    "github.com/Masterminds/sprig/v3",
+    "github.com/docker/docker-credential-helpers",
+    "github.com/moby/sys/userns",
+    "github.com/coreos/go-semver",
+    "github.com/go-errors/errors",
+    "github.com/google/shlex",
+    "github.com/olekukonko/tablewriter",
+    "github.com/ulikunitz/xz",
+    "github.com/emirpasic/gods",
+    "github.com/evanphx/json-patch/v5",
+    "github.com/zeebo/xxh3",
+    "github.com/hashicorp/go-uuid",
+    "github.com/jmespath/go-jmespath",
+    "github.com/quic-go/quic-go",
+    "github.com/rs/zerolog",
+    "github.com/creack/pty",
+    "github.com/sourcegraph/conc",
+    "k8s.io/apiextensions-apiserver",
+    "github.com/asaskevich/govalidator",
+    "github.com/muesli/termenv",
+    "github.com/aymanbagabas/go-osc52/v2",
+    "github.com/google/go-containerregistry",
+    "github.com/josharian/intern",
+    "github.com/youmark/pkcs8",
+    "github.com/quic-go/qpack",
+    "go.uber.org/mock",
+    "github.com/antlr4-go/antlr/v4",
+    "github.com/buger/jsonparser",
+    "github.com/google/jsonschema-go",
+    "github.com/ugorji/go/codec",
+    "go.yaml.in/yaml/v4",
+    "github.com/go-openapi/spec",
+    "golang.org/x/arch",
+    "gopkg.in/warnings.v0",
+    "github.com/tidwall/sjson",
+    "github.com/containerd/platforms",
+    "github.com/pandatix/go-abnf",
+    "github.com/GoogleCloudPlatform/opentelemetry-operations-go/detectors/gcp",
+    "github.com/gin-gonic/gin",
+    "github.com/kevinburke/ssh_config",
+    "github.com/moby/spdystream",
+    "github.com/moby/sys/sequential",
+    "github.com/xlab/treeprint",
+    "go.etcd.io/etcd/client/pkg/v3",
+    "github.com/atotto/clipboard",
+    "github.com/charmbracelet/lipgloss",
+    "github.com/gorilla/css",
+    "github.com/Azure/azure-sdk-for-go/sdk/storage/azblob",
+    "github.com/aymerick/douceur",
+    "github.com/bytedance/sonic",
+    "github.com/coreos/go-oidc/v3",
+    "github.com/go-git/go-billy/v5",
+    "github.com/joho/godotenv",
+    "github.com/microcosm-cc/bluemonday",
+    "github.com/pelletier/go-toml",
+    "github.com/twitchyliquid64/golang-asm",
+    "github.com/hashicorp/go-hclog",
+    "github.com/jinzhu/inflection",
+    "github.com/onsi/ginkgo/v2",
+    "github.com/rs/xid",
+    "go.etcd.io/etcd/api/v3",
+    "github.com/jbenet/go-context",
+    "github.com/redis/go-redis/v9",
+    "github.com/xanzy/ssh-agent",
+    "github.com/xeipuuv/gojsonpointer",
+    "k8s.io/component-base",
+    "github.com/bits-and-blooms/bitset",
+    "github.com/klauspost/pgzip",
+    "github.com/pjbgf/sha1cd",
+    "go.etcd.io/etcd/client/v3",
+    "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc",
+    "sigs.k8s.io/controller-runtime",
+    "github.com/go-git/gcfg",
+    "github.com/go-git/go-git/v5",
+    "github.com/xeipuuv/gojsonreference",
+    "github.com/gin-contrib/sse",
+    "go.uber.org/goleak",
+    "github.com/bytedance/sonic/loader",
+    "github.com/cloudwego/base64x",
+    "github.com/go-openapi/errors",
+    "github.com/go-openapi/strfmt",
+    "github.com/mdlayher/socket",
+    "github.com/moby/patternmatcher",
+    "golang.org/x/telemetry",
+    "golang.org/x/xerrors",
+    "sigs.k8s.io/kustomize/kyaml",
+    "github.com/bahlo/generic-list-go",
+    "github.com/bmatcuk/doublestar/v4",
+    "github.com/kballard/go-shellquote",
+    "github.com/monochromegane/go-gitignore",
+    "github.com/oklog/ulid/v2",
+    "github.com/skeema/knownhosts",
+    "go.mongodb.org/mongo-driver",
+    "github.com/segmentio/encoding",
+    "github.com/yuin/goldmark",
+    "k8s.io/apiserver",
+    "github.com/alecthomas/chroma/v2",
+    "github.com/aws/aws-sdk-go",
+    "github.com/google/flatbuffers",
+    "github.com/grpc-ecosystem/go-grpc-middleware/v2",
+    "github.com/hashicorp/go-immutable-radix",
+    "github.com/jonboulle/clockwork",
+    "github.com/evanphx/json-patch",
+    "github.com/rs/cors",
+    "sigs.k8s.io/kustomize/api",
+    "github.com/go-task/slim-sprig/v3",
+    "github.com/jinzhu/now",
+    "github.com/liggitt/tabwriter",
+    "github.com/opentracing/opentracing-go",
+    "github.com/patrickmn/go-cache",
+    "github.com/tinylib/msgp",
+    "github.com/urfave/cli/v2",
+    "k8s.io/cli-runtime",
+    "github.com/agext/levenshtein",
+    "github.com/opencontainers/runtime-spec",
+    "github.com/vishvananda/netns",
+    "k8s.io/streaming",
+    "github.com/docker/docker",
+    "github.com/go-chi/chi/v5",
+    "github.com/google/cel-go",
+    "github.com/gorilla/handlers",
+    "github.com/modelcontextprotocol/go-sdk",
+    "github.com/philhofer/fwd",
+    "github.com/samber/lo",
+    "github.com/xeipuuv/gojsonschema",
+    "github.com/Azure/go-ntlmssp",
+    "github.com/moby/go-archive",
+    "github.com/tetratelabs/wazero",
+    "gomodules.xyz/jsonpatch/v2",
+    "github.com/charmbracelet/x/cellbuf",
+    "github.com/containerd/continuity",
+    "github.com/hashicorp/go-rootcerts",
+    "github.com/jmoiron/sqlx",
+    "github.com/moby/sys/mountinfo",
+    "github.com/peterbourgon/diskv",
+    "github.com/andybalholm/cascadia",
+    "github.com/coder/websocket",
+    "github.com/valyala/bytebufferpool",
+    "github.com/xrash/smetrics",
+    "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp",
+    "gopkg.in/check.v1",
+    "gorm.io/gorm",
+    "cloud.google.com/go/longrunning",
+    "github.com/go-openapi/analysis",
+    "github.com/go-openapi/loads",
+    "github.com/golang/mock",
+    "github.com/charmbracelet/x/termios",
+    "github.com/charmbracelet/x/windows",
+    "github.com/getsentry/sentry-go",
+    "github.com/ghodss/yaml",
+    "github.com/go-logfmt/logfmt",
+    "github.com/hashicorp/go-sockaddr",
+    "github.com/PuerkitoBio/goquery",
+    "github.com/go-openapi/validate",
+    "github.com/vishvananda/netlink",
+    "github.com/yuin/gopher-lua",
+    "go.uber.org/automaxprocs",
+    "github.com/charmbracelet/ultraviolet",
+    "github.com/docker/distribution",
+    "github.com/kr/fs",
+    "github.com/pkg/sftp",
+    "k8s.io/kubectl",
+    "github.com/MakeNowJust/heredoc",
+    "github.com/VividCortex/ewma",
+    "github.com/aws/aws-sdk-go-v2/feature/s3/manager",
+    "github.com/jcmturner/gofork",
+    "github.com/pires/go-proxyproto",
+    "github.com/zclconf/go-cty",
+    "github.com/mattn/go-localereader",
+    "github.com/muesli/ansi",
+    "github.com/onsi/ginkgo",
+    "github.com/xdg-go/stringprep",
+    "github.com/aws/aws-sdk-go-v2/internal/ini",
+    "github.com/bytedance/gopkg",
+    "github.com/decred/dcrd/dcrec/secp256k1/v4",
+    "github.com/jcmturner/aescts/v2",
+    "github.com/jcmturner/dnsutils/v2",
+    "github.com/jcmturner/gokrb5/v8",
+    "github.com/jcmturner/rpc/v2",
+    "github.com/olekukonko/errors",
+    "github.com/olekukonko/ll",
+    "charm.land/lipgloss/v2",
+    "github.com/boombuler/barcode",
+    "github.com/charmbracelet/bubbles",
+    "github.com/go-asn1-ber/asn1-ber",
+    "github.com/google/go-tpm",
+    "github.com/invopop/jsonschema",
+    "github.com/mgutz/ansi",
+    "github.com/prometheus/otlptranslator",
+    "github.com/rcrowley/go-metrics",
+    "github.com/syndtr/goleveldb",
+    "github.com/alecthomas/units",
+    "github.com/containerd/ttrpc",
+    "github.com/dlclark/regexp2/v2",
+    "github.com/morikuni/aec",
+    "go.opentelemetry.io/otel/exporters/prometheus",
+    "github.com/chai2010/gettext-go",
+    "github.com/containerd/typeurl/v2",
+    "github.com/erikgeiser/coninput",
+    "github.com/exponent-io/jsonpath",
+    "github.com/go-ldap/ldap/v3",
+    "github.com/gofrs/uuid",
+    "github.com/hashicorp/hcl/v2",
+    "github.com/lann/builder",
+    "github.com/lann/ps",
+    "github.com/petermattis/goid",
+    "github.com/vmihailenco/msgpack/v5",
+    "github.com/vmihailenco/tagparser/v2",
+    "github.com/xdg-go/scram",
+    "go.opentelemetry.io/otel/exporters/stdout/stdouttrace",
+    "github.com/Masterminds/squirrel",
+    "github.com/apparentlymart/go-textseg/v15",
+    "go.opentelemetry.io/otel/sdk/log",
+    "github.com/Masterminds/semver",
+    "github.com/go-openapi/runtime",
+    "github.com/grpc-ecosystem/go-grpc-middleware",
+    "github.com/olekukonko/cat",
+    "github.com/pquerna/otp",
+    "github.com/ryanuber/go-glob",
+    "github.com/spaolacci/murmur3",
+    "gotest.tools/v3",
+    "github.com/adrg/xdg",
+    "github.com/dgryski/go-rendezvous",
+    "github.com/go-logr/zapr",
+    "github.com/gorilla/securecookie",
+    "github.com/hashicorp/yamux",
+    "github.com/mattn/go-shellwords",
+    "github.com/mdlayher/netlink",
+    "github.com/minio/md5-simd",
+    "github.com/minio/minio-go/v7",
+    "github.com/muesli/reflow",
+    "github.com/secure-systems-lab/go-securesystemslib",
+    "gonum.org/v1/gonum",
+    "github.com/felixge/fgprof",
+    "github.com/opencontainers/selinux",
+    "github.com/Azure/go-autorest",
+    "github.com/DataDog/zstd",
+    "github.com/cpuguy83/dockercfg",
+    "github.com/danieljoos/wincred",
+    "github.com/dsnet/compress",
+    "github.com/jpillora/backoff",
+    "github.com/mitchellh/go-ps",
+    "github.com/oklog/run",
+    "go.mongodb.org/mongo-driver/v2",
+    "github.com/apache/arrow-go/v18",
+    "github.com/go-resty/resty/v2",
+    "github.com/hashicorp/go-metrics",
+    "github.com/mitchellh/hashstructure/v2",
+    "github.com/mxk/go-flowrate",
+    "github.com/tjfoc/gmsm",
+    "github.com/vbatts/tar-split",
+    "github.com/xhit/go-str2duration/v2",
+    "github.com/zeebo/blake3",
+    "github.com/containerd/containerd/api",
+    "github.com/containerd/stargz-snapshotter/estargz",
+    "github.com/dimchansky/utfbom",
+    "github.com/nxadm/tail",
+    "github.com/pb33f/ordered-map/v2",
+    "github.com/shirou/gopsutil/v3",
+    "github.com/testcontainers/testcontainers-go",
+    "github.com/xdg-go/pbkdf2",
+    "github.com/containerd/console",
+    "github.com/fatih/structs",
+    "github.com/go-json-experiment/json",
+    "github.com/go-openapi/swag/jsonname",
+    "github.com/grpc-ecosystem/go-grpc-middleware/providers/prometheus",
+    "github.com/hashicorp/go-secure-stdlib/strutil",
+    "github.com/minio/minlz",
+    "github.com/yuin/goldmark-emoji",
+    "go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc",
+    "k8s.io/gengo/v2",
+    "oras.land/oras-go/v2",
+    "github.com/Microsoft/hcsshim",
+    "github.com/cilium/ebpf",
+    "github.com/cockroachdb/errors",
+    "github.com/cockroachdb/logtags",
+    "github.com/cockroachdb/redact",
+    "github.com/hashicorp/go-secure-stdlib/parseutil",
+    "github.com/hashicorp/serf",
+    "github.com/iancoleman/strcase",
+    "github.com/moby/locker",
+    "github.com/nats-io/nuid",
+    "k8s.io/code-generator",
+    "github.com/Azure/go-autorest/autorest/adal",
+    "github.com/NYTimes/gziphandler",
+    "github.com/agnivade/levenshtein",
+    "github.com/jedib0t/go-pretty/v6",
+    "github.com/jinzhu/copier",
+    "github.com/knadh/koanf/v2",
+    "github.com/minio/crc64nvme",
+    "github.com/montanaflynn/stats",
+    "github.com/nats-io/nkeys",
+    "go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp",
+    "golang.org/x/exp/typeparams",
+    "sigs.k8s.io/apiserver-network-proxy/konnectivity-client",
+    "cyphar.com/go-pathrs",
+    "github.com/Azure/go-autorest/autorest/date",
+    "github.com/Azure/go-autorest/logger",
+    "github.com/Azure/go-autorest/tracing",
+    "github.com/acarl005/stripansi",
+    "github.com/benbjohnson/clock",
+    "github.com/blang/semver",
+    "github.com/containerd/cgroups/v3",
+    "github.com/go-kit/log",
+    "github.com/go-sourcemap/sourcemap",
+    "github.com/google/gofuzz",
+    "github.com/knadh/koanf/maps",
+    "github.com/pion/logging",
+    "github.com/urfave/cli/v3",
+    "google.golang.org/appengine",
+    "honnef.co/go/tools",
+    "github.com/Azure/go-autorest/autorest",
+    "github.com/aws/aws-sdk-go-v2/service/ec2",
+    "github.com/chzyer/readline",
+    "github.com/edsrzf/mmap-go",
+    "github.com/getkin/kin-openapi",
+    "github.com/mschoch/smat",
+    "github.com/nats-io/nats.go",
+    "github.com/skratchdot/open-golang",
+    "go.opentelemetry.io/otel/exporters/stdout/stdoutmetric",
+    "gorm.io/driver/postgres",
+    "sigs.k8s.io/structured-merge-diff/v4",
+    "charm.land/bubbletea/v2",
+    "github.com/bgentry/go-netrc",
+    "github.com/expr-lang/expr",
+    "github.com/go-gorp/gorp/v3",
+    "github.com/go-openapi/runtime/server-middleware",
+    "github.com/gobwas/httphead",
+    "github.com/google/gopacket",
+    "github.com/grpc-ecosystem/go-grpc-prometheus",
+    "github.com/hashicorp/consul/api",
+    "github.com/hashicorp/vault/api",
+    "github.com/klauspost/crc32",
+    "github.com/mitchellh/colorstring",
+    "github.com/opencontainers/runc",
+    "github.com/pkg/profile",
+    "github.com/rubenv/sql-migrate",
+    "github.com/spf13/jwalterweatherman",
+    "golang.zx2c4.com/wintun",
+    "gopkg.in/tomb.v1",
+    "howett.net/plist",
+    "k8s.io/metrics",
+    "github.com/fatih/camelcase",
+    "github.com/go-test/deep",
+    "github.com/gobuffalo/flect",
+    "github.com/golang/glog",
+    "github.com/google/certificate-transparency-go",
+    "github.com/grafana/regexp",
+    "github.com/itchyny/timefmt-go",
+    "github.com/jessevdk/go-flags",
+    "github.com/lestrrat-go/blackmagic",
+    "github.com/lestrrat-go/httpcc",
+    "github.com/mark3labs/mcp-go",
+    "github.com/matttproud/golang_protobuf_extensions",
+    "github.com/pkg/xattr",
+    "go4.org/netipx",
+    "github.com/Azure/azure-sdk-for-go",
+    "github.com/alicebob/miniredis/v2",
+    "github.com/apache/thrift",
+    "github.com/bodgit/plumbing",
+    "github.com/bodgit/sevenzip",
+    "github.com/bodgit/windows",
+    "github.com/containerd/containerd",
+    "github.com/dop251/goja",
+    "github.com/fatih/structtag",
+    "github.com/gdamore/encoding",
+    "github.com/gobwas/ws",
+    "github.com/golang-sql/civil",
+    "github.com/gregjones/httpcache",
+    "github.com/moby/sys/signal",
+    "github.com/oklog/ulid",
+    "github.com/pbnjay/memory",
+    "github.com/pion/dtls/v3",
+    "github.com/prometheus/prometheus",
+    "github.com/shirou/gopsutil",
+    "github.com/sigstore/protobuf-specs",
+    "github.com/sigstore/sigstore",
+    "k8s.io/component-helpers",
+    "mvdan.cc/sh/v3",
+    "github.com/DATA-DOG/go-sqlmock",
+    "github.com/apapsch/go-jsonmerge/v2",
+    "github.com/aws/aws-sdk-go-v2/service/kms",
+    "github.com/aws/aws-sdk-go-v2/service/ssm",
+    "github.com/cheggaaa/pb/v3",
+    "github.com/clbanning/mxj/v2",
+    "github.com/containerd/containerd/v2",
+    "github.com/containerd/fifo",
+    "github.com/gaissmai/bart",
+    "github.com/hashicorp/go-plugin",
+    "github.com/itchyny/gojq",
+    "github.com/julienschmidt/httprouter",
+    "github.com/minio/sha256-simd",
+    "github.com/oapi-codegen/runtime",
+    "github.com/sagikazarmark/slog-shim",
+    "github.com/tidwall/btree",
+    "github.com/uber/jaeger-client-go",
+    "charm.land/bubbles/v2",
+    "github.com/aws/aws-sdk-go-v2/service/secretsmanager",
+    "github.com/cyberphone/json-canonicalization",
+    "github.com/gobwas/pool",
+    "github.com/gorilla/sessions",
+    "github.com/gosuri/uitable",
+    "github.com/in-toto/in-toto-golang",
+    "github.com/jcmturner/goidentity/v6",
+    "github.com/mdlayher/vsock",
+    "github.com/mitchellh/go-testing-interface",
+    "github.com/nwaples/rardecode/v2",
+    "github.com/otiai10/copy",
+    "github.com/shibumi/go-pathspec",
+    "github.com/tchap/go-patricia/v2",
+    "github.com/urfave/cli",
+    "github.com/wlynxg/anet",
+    "go.opentelemetry.io/contrib/instrumentation/net/http/httptrace/otelhttptrace",
+    "golang.zx2c4.com/wireguard",
+    "gorm.io/driver/sqlite",
+    "software.sslmate.com/src/go-pkcs12",
+    "github.com/Azure/azure-sdk-for-go/sdk/security/keyvault/internal",
+    "github.com/anmitsu/go-shlex",
+    "github.com/apparentlymart/go-textseg/v17",
+    "github.com/aws/aws-sdk-go-v2/service/ecr",
+    "github.com/aws/aws-sdk-go-v2/service/internal/endpoint-discovery",
+    "github.com/charmbracelet/x/exp/slice",
+    "github.com/djherbis/times",
+    "github.com/docker/go-metrics",
+    "github.com/eapache/go-resiliency",
+    "github.com/golang-sql/sqlexp",
+    "github.com/golang/freetype",
+    "github.com/hashicorp/go-msgpack/v2",
+    "github.com/in-toto/attestation",
+    "github.com/moby/sys/atomicwriter",
+    "github.com/sahilm/fuzzy",
+    "github.com/sasha-s/go-deadlock",
+    "github.com/shoenig/go-m1cpu",
+    "github.com/wk8/go-ordered-map/v2",
+    "gorm.io/driver/mysql",
+    "helm.sh/helm/v3",
+    "cloud.google.com/go/pubsub/v2",
+    "github.com/AdaLogics/go-fuzz-headers",
+    "github.com/AlecAivazis/survey/v2",
+    "github.com/KyleBanks/depth",
+    "github.com/STARRY-S/zip",
+    "github.com/aws/aws-sdk-go-v2/service/dynamodb",
+    "github.com/aws/aws-sdk-go-v2/service/sqs",
+    "github.com/coreos/go-iptables",
+    "github.com/glebarez/go-sqlite",
+    "github.com/glebarez/sqlite",
+    "github.com/gomodule/redigo",
+    "github.com/gookit/color",
+    "github.com/mholt/archives",
+    "github.com/miekg/pkcs11",
+    "github.com/moby/buildkit",
+    "github.com/mwitkow/go-conntrack",
+    "github.com/refraction-networking/utls",
+    "github.com/sorairolake/lzip-go",
+    "github.com/swaggo/swag",
+    "github.com/valyala/fasthttp",
+    "github.com/vektah/gqlparser/v2",
+    "gvisor.dev/gvisor",
+    "github.com/Azure/azure-sdk-for-go/sdk/storage/internal",
+    "github.com/armon/go-radix",
+    "github.com/chromedp/cdproto",
+    "github.com/deckarep/golang-set/v2",
+    "github.com/dgraph-io/ristretto/v2",
+    "github.com/eapache/queue",
+    "github.com/pion/randutil",
+    "github.com/saintfish/chardet",
+    "github.com/smartystreets/goconvey",
+    "github.com/valyala/fastjson",
+    "go.opentelemetry.io/contrib/propagators/jaeger",
+    "go.opentelemetry.io/otel/exporters/jaeger",
+    "go.opentelemetry.io/otel/exporters/stdout/stdoutlog",
+    "cel.dev/cel-go",
+    "cloud.google.com/go/kms",
+    "connectrpc.com/connect",
+    "github.com/RoaringBitmap/roaring/v2",
+    "github.com/aws/aws-sdk-go-v2/service/sns",
+    "github.com/briandowns/spinner",
+    "github.com/clipperhouse/stringish",
+    "github.com/google/nftables",
+    "github.com/hashicorp/go-getter",
+    "github.com/moby/sys/capability",
+    "github.com/openzipkin/zipkin-go",
+    "github.com/smallstep/pkcs7",
+    "github.com/tailscale/hujson",
+    "github.com/zalando/go-keyring",
+    "go.opentelemetry.io/collector/pdata",
+    "go.opentelemetry.io/contrib/bridges/prometheus",
+    "go.opentelemetry.io/contrib/propagators/b3",
+    "lukechampine.com/blake3",
+    "mvdan.cc/gofumpt",
+    "sigs.k8s.io/gateway-api",
+    "github.com/Azure/go-autorest/autorest/azure/cli",
+    "github.com/alexbrainman/sspi",
+    "github.com/alibabacloud-go/debug",
+    "github.com/alibabacloud-go/tea",
+    "github.com/aliyun/credentials-go",
+    "github.com/apparentlymart/go-cidr",
+    "github.com/aws/aws-sdk-go-v2/feature/s3/transfermanager",
+    "github.com/aws/aws-sdk-go-v2/service/iam",
+    "github.com/bmatcuk/doublestar",
+    "github.com/dgryski/go-metro",
+    "github.com/huin/goupnp",
+    "github.com/jellydator/ttlcache/v3",
+    "github.com/libdns/libdns",
+    "github.com/mikelolasagasti/xz",
+    "github.com/pion/rtp",
+    "github.com/pion/stun/v3",
+    "github.com/slack-go/slack",
+    "github.com/soheilhy/cmux",
+    "github.com/uber/jaeger-lib",
+    "github.com/valyala/fasttemplate",
+    "go.opentelemetry.io/collector/featuregate",
+    "google.golang.org/grpc/cmd/protoc-gen-go-grpc",
+    "github.com/Azure/go-autorest/autorest/to",
+    "github.com/alecthomas/kingpin/v2",
+    "github.com/aws/aws-sdk-go-v2/service/ecrpublic",
+    "github.com/cenkalti/backoff",
+    "github.com/chromedp/chromedp",
+    "github.com/containerd/plugin",
+    "github.com/dgryski/go-farm",
+    "github.com/disintegration/imaging",
+    "github.com/gdamore/tcell/v2",
+    "github.com/gogo/googleapis",
+    "github.com/grafana/pyroscope-go/godeltaprof",
+    "github.com/hashicorp/aws-sdk-go-base/v2",
+    "github.com/kelseyhightower/envconfig",
+    "github.com/mdlayher/genetlink",
+    "github.com/microsoft/go-mssqldb",
+    "github.com/minio/highwayhash",
+    "github.com/oasdiff/yaml",
+    "github.com/oasdiff/yaml3",
+    "github.com/pion/rtcp",
+    "github.com/pion/sdp/v3",
+    "github.com/pion/transport/v4",
+    "github.com/quasilyte/go-ruleguard/dsl",
+    "github.com/rabbitmq/amqp091-go",
+    "github.com/satori/go.uuid",
+    "github.com/zclconf/go-cty-yaml",
+    "go.etcd.io/etcd/pkg/v3",
+    "go.uber.org/dig",
+    "golang.zx2c4.com/wireguard/windows",
+    "k8s.io/kube-aggregator",
+    "k8s.io/kubelet",
+    "al.essio.dev/pkg/shellescape",
+    "github.com/Azure/azure-sdk-for-go/sdk/security/keyvault/azkeys",
+    "github.com/Azure/go-autorest/autorest/azure/auth",
+    "github.com/aliyun/aliyun-oss-go-sdk",
+    "github.com/antchfx/xpath",
+    "github.com/beevik/etree",
+    "github.com/bradfitz/gomemcache",
+    "github.com/bufbuild/protocompile",
+    "github.com/cockroachdb/tokenbucket",
+    "github.com/containernetworking/cni",
+    "github.com/eclipse/paho.mqtt.golang",
+    "github.com/gopherjs/gopherjs",
+    "github.com/h2non/filetype",
+    "github.com/ianlancetaylor/demangle",
+    "github.com/jhump/protoreflect",
+    "github.com/labstack/gommon",
+    "github.com/mohae/deepcopy",
+    "github.com/opencontainers/cgroups",
+    "github.com/pion/datachannel",
+    "github.com/pion/interceptor",
+    "github.com/pion/mdns/v2",
+    "github.com/pion/sctp",
+    "github.com/pion/srtp/v3",
+    "github.com/safchain/ethtool",
+    "github.com/schollz/progressbar/v3",
+    "github.com/skip2/go-qrcode",
+    "github.com/sony/gobreaker/v2",
+    "go.etcd.io/etcd/server/v3",
+    "go.opentelemetry.io/contrib/exporters/autoexport",
+    "gopkg.in/alexcesaro/quotedprintable.v3",
+    "k8s.io/kms",
+    "github.com/aws/aws-sdk-go-v2/service/route53",
+    "github.com/charmbracelet/glamour",
+    "github.com/charmbracelet/x/exp/strings",
+    "github.com/chromedp/sysutil",
+    "github.com/clbanning/mxj",
+    "github.com/dave/dst",
+    "github.com/dgraph-io/ristretto",
+    "github.com/dunglas/httpsfv",
+    "github.com/go-faster/errors",
+    "github.com/google/renameio/v2",
+    "github.com/google/wire",
+    "github.com/hashicorp/raft",
+    "github.com/hexops/gotextdiff",
+    "github.com/kisielk/errcheck",
+    "github.com/knadh/koanf/parsers/yaml"
   ],
   "drafts": {
     "importer": "go-2",
     "ecosystem": "go",
     "observedAt": "2026-12-05",
     "rules": [
+      {
+        "id": "go.module.charm.land.bubbletea.v2.retracted",
+        "ecosystem": "go",
+        "purl": "pkg:golang/charm.land/bubbletea/v2",
+        "vers": "vers:golang/v2.0.0-beta1",
+        "event": "deprecated",
+        "title": "charm.land/bubbletea/v2 versions retracted by its author",
+        "summary": "v2.0.0-beta1: We add a \".\" after the \"beta\" in the version number..",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "charm.land/bubbletea/v2 v2.2.0 go.mod",
+            "url": "https://proxy.golang.org/charm.land/bubbletea/v2/@v/v2.2.0.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "charm.land/bubbletea/v2 package page",
+            "url": "https://pkg.go.dev/charm.land/bubbletea/v2",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        }
+      },
+      {
+        "id": "go.module.charm.land.lipgloss.v2.retracted",
+        "ecosystem": "go",
+        "purl": "pkg:golang/charm.land/lipgloss/v2",
+        "vers": "vers:golang/v2.0.0-beta1",
+        "event": "deprecated",
+        "title": "charm.land/lipgloss/v2 versions retracted by its author",
+        "summary": "v2.0.0-beta1: We add a \".\" after the \"beta\" in the version number..",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "charm.land/lipgloss/v2 v2.1.1 go.mod",
+            "url": "https://proxy.golang.org/charm.land/lipgloss/v2/@v/v2.1.1.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "charm.land/lipgloss/v2 package page",
+            "url": "https://pkg.go.dev/charm.land/lipgloss/v2",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        }
+      },
       {
         "id": "go.module.cloud.google.com.go.pubsub.deprecated",
         "ecosystem": "go",
@@ -138,6 +971,582 @@
           {
             "purl": "pkg:golang/cloud.google.com/go/pubsub/v2",
             "name": "cloud.google.com/go/pubsub/v2",
+            "kind": "alternative"
+          }
+        ]
+      },
+      {
+        "id": "go.module.cloud.google.com.go.storage.retracted",
+        "ecosystem": "go",
+        "purl": "pkg:golang/cloud.google.com/go/storage",
+        "vers": "vers:golang/>=v1.25.0|<=v1.27.0",
+        "event": "deprecated",
+        "title": "cloud.google.com/go/storage versions retracted by its author",
+        "summary": "v1.25.0 through v1.27.0: due to https://github.com/googleapis/google-cloud-go/issues/6857.",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "cloud.google.com/go/storage v1.71.1 go.mod",
+            "url": "https://proxy.golang.org/cloud.google.com/go/storage/@v/v1.71.1.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "cloud.google.com/go/storage package page",
+            "url": "https://pkg.go.dev/cloud.google.com/go/storage",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        }
+      },
+      {
+        "id": "go.module.connectrpc.com.connect.retracted",
+        "ecosystem": "go",
+        "purl": "pkg:golang/connectrpc.com/connect",
+        "vers": "vers:golang/v1.9.0|v1.10.0",
+        "event": "deprecated",
+        "title": "connectrpc.com/connect versions retracted by its author",
+        "summary": "v1.10.0: module cache poisoned, use v1.10.1. v1.9.0: module cache poisoned, use v1.9.1.",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "connectrpc.com/connect v1.21.1 go.mod",
+            "url": "https://proxy.golang.org/connectrpc.com/connect/@v/v1.21.1.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "connectrpc.com/connect package page",
+            "url": "https://pkg.go.dev/connectrpc.com/connect",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        }
+      },
+      {
+        "id": "go.module.github.com.andybalholm.brotli.retracted",
+        "ecosystem": "go",
+        "purl": "pkg:golang/github.com/andybalholm/brotli",
+        "vers": "vers:golang/v1.0.1",
+        "event": "deprecated",
+        "title": "github.com/andybalholm/brotli versions retracted by its author",
+        "summary": "v1.0.1: occasional panics and data corruption.",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "github.com/andybalholm/brotli v1.3.0 go.mod",
+            "url": "https://proxy.golang.org/github.com/andybalholm/brotli/@v/v1.3.0.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "github.com/andybalholm/brotli package page",
+            "url": "https://pkg.go.dev/github.com/andybalholm/brotli",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        }
+      },
+      {
+        "id": "go.module.github.com.aws.aws.sdk.go.deprecated",
+        "ecosystem": "go",
+        "purl": "pkg:golang/github.com/aws/aws-sdk-go",
+        "vers": "vers:golang/*",
+        "event": "deprecated",
+        "title": "github.com/aws/aws-sdk-go is deprecated",
+        "summary": "The latest github.com/aws/aws-sdk-go module declares: \"aws-sdk-go is deprecated. Use aws-sdk-go-v2. See https://aws.amazon.com/blogs/developer/announcing-end-of-support-for-aws-sdk-for-go-v1-on-july-31-2025/.\"",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "github.com/aws/aws-sdk-go v1.55.8 go.mod",
+            "url": "https://proxy.golang.org/github.com/aws/aws-sdk-go/@v/v1.55.8.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "github.com/aws/aws-sdk-go package page",
+            "url": "https://pkg.go.dev/github.com/aws/aws-sdk-go",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        }
+      },
+      {
+        "id": "go.module.github.com.aws.aws.sdk.go.v2.feature.s3.manager.deprecated",
+        "ecosystem": "go",
+        "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/feature/s3/manager",
+        "vers": "vers:golang/*",
+        "event": "deprecated",
+        "title": "github.com/aws/aws-sdk-go-v2/feature/s3/manager is deprecated",
+        "summary": "The latest github.com/aws/aws-sdk-go-v2/feature/s3/manager module declares: \"superceded by feature/s3/transfermanager. See https://github.com/aws/aws-sdk-go-v2/discussions/3306\"",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "github.com/aws/aws-sdk-go-v2/feature/s3/manager v1.23.34 go.mod",
+            "url": "https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/feature/s3/manager/@v/v1.23.34.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "github.com/aws/aws-sdk-go-v2/feature/s3/manager package page",
+            "url": "https://pkg.go.dev/github.com/aws/aws-sdk-go-v2/feature/s3/manager",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        }
+      },
+      {
+        "id": "go.module.github.com.azure.go.autorest.autorest.adal.deprecated",
+        "ecosystem": "go",
+        "purl": "pkg:golang/github.com/azure/go-autorest/autorest/adal",
+        "vers": "vers:golang/*",
+        "event": "deprecated",
+        "title": "github.com/Azure/go-autorest/autorest/adal is deprecated",
+        "summary": "The latest github.com/Azure/go-autorest/autorest/adal module declares: \"use github.com/Azure/azure-sdk-for-go/sdk/azidentity instead.\"",
+        "severity": "medium",
+        "replacement": "github.com/Azure/azure-sdk-for-go/sdk/azidentity",
+        "sources": [
+          {
+            "title": "github.com/Azure/go-autorest/autorest/adal v0.9.24 go.mod",
+            "url": "https://proxy.golang.org/github.com/!azure/go-autorest/autorest/adal/@v/v0.9.24.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "github.com/Azure/go-autorest/autorest/adal package page",
+            "url": "https://pkg.go.dev/github.com/Azure/go-autorest/autorest/adal",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        },
+        "replacements": [
+          {
+            "purl": "pkg:golang/github.com/azure/azure-sdk-for-go/sdk/azidentity",
+            "name": "github.com/Azure/azure-sdk-for-go/sdk/azidentity",
+            "kind": "alternative"
+          }
+        ]
+      },
+      {
+        "id": "go.module.github.com.azure.go.autorest.autorest.adal.retracted",
+        "ecosystem": "go",
+        "purl": "pkg:golang/github.com/azure/go-autorest/autorest/adal",
+        "vers": "vers:golang/>=v0.9.5|<=v0.9.19",
+        "event": "deprecated",
+        "title": "github.com/Azure/go-autorest/autorest/adal versions retracted by its author",
+        "summary": "v0.9.5 through v0.9.19: retracted due to token refresh errors.",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "github.com/Azure/go-autorest/autorest/adal v0.9.24 go.mod",
+            "url": "https://proxy.golang.org/github.com/!azure/go-autorest/autorest/adal/@v/v0.9.24.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "github.com/Azure/go-autorest/autorest/adal package page",
+            "url": "https://pkg.go.dev/github.com/Azure/go-autorest/autorest/adal",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        }
+      },
+      {
+        "id": "go.module.github.com.azure.go.autorest.autorest.azure.auth.deprecated",
+        "ecosystem": "go",
+        "purl": "pkg:golang/github.com/azure/go-autorest/autorest/azure/auth",
+        "vers": "vers:golang/*",
+        "event": "deprecated",
+        "title": "github.com/Azure/go-autorest/autorest/azure/auth is deprecated",
+        "summary": "The latest github.com/Azure/go-autorest/autorest/azure/auth module declares: \"use github.com/Azure/azure-sdk-for-go/sdk/azidentity instead.\"",
+        "severity": "medium",
+        "replacement": "github.com/Azure/azure-sdk-for-go/sdk/azidentity",
+        "sources": [
+          {
+            "title": "github.com/Azure/go-autorest/autorest/azure/auth v0.5.13 go.mod",
+            "url": "https://proxy.golang.org/github.com/!azure/go-autorest/autorest/azure/auth/@v/v0.5.13.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "github.com/Azure/go-autorest/autorest/azure/auth package page",
+            "url": "https://pkg.go.dev/github.com/Azure/go-autorest/autorest/azure/auth",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        },
+        "replacements": [
+          {
+            "purl": "pkg:golang/github.com/azure/azure-sdk-for-go/sdk/azidentity",
+            "name": "github.com/Azure/azure-sdk-for-go/sdk/azidentity",
+            "kind": "alternative"
+          }
+        ]
+      },
+      {
+        "id": "go.module.github.com.azure.go.autorest.autorest.azure.cli.deprecated",
+        "ecosystem": "go",
+        "purl": "pkg:golang/github.com/azure/go-autorest/autorest/azure/cli",
+        "vers": "vers:golang/*",
+        "event": "deprecated",
+        "title": "github.com/Azure/go-autorest/autorest/azure/cli is deprecated",
+        "summary": "The latest github.com/Azure/go-autorest/autorest/azure/cli module declares: \"this module has been deprecated and is no longer supported.\"",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "github.com/Azure/go-autorest/autorest/azure/cli v0.4.7 go.mod",
+            "url": "https://proxy.golang.org/github.com/!azure/go-autorest/autorest/azure/cli/@v/v0.4.7.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "github.com/Azure/go-autorest/autorest/azure/cli package page",
+            "url": "https://pkg.go.dev/github.com/Azure/go-autorest/autorest/azure/cli",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        }
+      },
+      {
+        "id": "go.module.github.com.azure.go.autorest.autorest.date.deprecated",
+        "ecosystem": "go",
+        "purl": "pkg:golang/github.com/azure/go-autorest/autorest/date",
+        "vers": "vers:golang/*",
+        "event": "deprecated",
+        "title": "github.com/Azure/go-autorest/autorest/date is deprecated",
+        "summary": "The latest github.com/Azure/go-autorest/autorest/date module declares: \"this module has been deprecated and is no longer supported.\"",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "github.com/Azure/go-autorest/autorest/date v0.3.1 go.mod",
+            "url": "https://proxy.golang.org/github.com/!azure/go-autorest/autorest/date/@v/v0.3.1.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "github.com/Azure/go-autorest/autorest/date package page",
+            "url": "https://pkg.go.dev/github.com/Azure/go-autorest/autorest/date",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        }
+      },
+      {
+        "id": "go.module.github.com.azure.go.autorest.autorest.deprecated",
+        "ecosystem": "go",
+        "purl": "pkg:golang/github.com/azure/go-autorest/autorest",
+        "vers": "vers:golang/*",
+        "event": "deprecated",
+        "title": "github.com/Azure/go-autorest/autorest is deprecated",
+        "summary": "The latest github.com/Azure/go-autorest/autorest module declares: \"use github.com/Azure/azure-sdk-for-go/sdk/azcore instead.\"",
+        "severity": "medium",
+        "replacement": "github.com/Azure/azure-sdk-for-go/sdk/azcore",
+        "sources": [
+          {
+            "title": "github.com/Azure/go-autorest/autorest v0.11.30 go.mod",
+            "url": "https://proxy.golang.org/github.com/!azure/go-autorest/autorest/@v/v0.11.30.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "github.com/Azure/go-autorest/autorest package page",
+            "url": "https://pkg.go.dev/github.com/Azure/go-autorest/autorest",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        },
+        "replacements": [
+          {
+            "purl": "pkg:golang/github.com/azure/azure-sdk-for-go/sdk/azcore",
+            "name": "github.com/Azure/azure-sdk-for-go/sdk/azcore",
+            "kind": "alternative"
+          }
+        ]
+      },
+      {
+        "id": "go.module.github.com.azure.go.autorest.autorest.to.deprecated",
+        "ecosystem": "go",
+        "purl": "pkg:golang/github.com/azure/go-autorest/autorest/to",
+        "vers": "vers:golang/*",
+        "event": "deprecated",
+        "title": "github.com/Azure/go-autorest/autorest/to is deprecated",
+        "summary": "The latest github.com/Azure/go-autorest/autorest/to module declares: \"use github.com/Azure/azure-sdk-for-go/sdk/azcore/to instead.\"",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "github.com/Azure/go-autorest/autorest/to v0.4.1 go.mod",
+            "url": "https://proxy.golang.org/github.com/!azure/go-autorest/autorest/to/@v/v0.4.1.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "github.com/Azure/go-autorest/autorest/to package page",
+            "url": "https://pkg.go.dev/github.com/Azure/go-autorest/autorest/to",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        }
+      },
+      {
+        "id": "go.module.github.com.azure.go.autorest.logger.deprecated",
+        "ecosystem": "go",
+        "purl": "pkg:golang/github.com/azure/go-autorest/logger",
+        "vers": "vers:golang/*",
+        "event": "deprecated",
+        "title": "github.com/Azure/go-autorest/logger is deprecated",
+        "summary": "The latest github.com/Azure/go-autorest/logger module declares: \"this module has been deprecated and is no longer supported.\"",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "github.com/Azure/go-autorest/logger v0.2.2 go.mod",
+            "url": "https://proxy.golang.org/github.com/!azure/go-autorest/logger/@v/v0.2.2.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "github.com/Azure/go-autorest/logger package page",
+            "url": "https://pkg.go.dev/github.com/Azure/go-autorest/logger",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        }
+      },
+      {
+        "id": "go.module.github.com.azure.go.autorest.tracing.deprecated",
+        "ecosystem": "go",
+        "purl": "pkg:golang/github.com/azure/go-autorest/tracing",
+        "vers": "vers:golang/*",
+        "event": "deprecated",
+        "title": "github.com/Azure/go-autorest/tracing is deprecated",
+        "summary": "The latest github.com/Azure/go-autorest/tracing module declares: \"use github.com/Azure/azure-sdk-for-go/sdk/azcore/tracing instead.\"",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "github.com/Azure/go-autorest/tracing v0.6.1 go.mod",
+            "url": "https://proxy.golang.org/github.com/!azure/go-autorest/tracing/@v/v0.6.1.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "github.com/Azure/go-autorest/tracing package page",
+            "url": "https://pkg.go.dev/github.com/Azure/go-autorest/tracing",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        }
+      },
+      {
+        "id": "go.module.github.com.azuread.microsoft.authentication.library.for.go.retracted",
+        "ecosystem": "go",
+        "purl": "pkg:golang/github.com/azuread/microsoft-authentication-library-for-go",
+        "vers": "vers:golang/v1.10.0",
+        "event": "deprecated",
+        "title": "github.com/AzureAD/microsoft-authentication-library-for-go versions retracted by its author",
+        "summary": "v1.10.0: v1.10.0 was re-tagged after publication; use v1.10.1..",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "github.com/AzureAD/microsoft-authentication-library-for-go v1.10.1 go.mod",
+            "url": "https://proxy.golang.org/github.com/!azure!a!d/microsoft-authentication-library-for-go/@v/v1.10.1.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "github.com/AzureAD/microsoft-authentication-library-for-go package page",
+            "url": "https://pkg.go.dev/github.com/AzureAD/microsoft-authentication-library-for-go",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        }
+      },
+      {
+        "id": "go.module.github.com.bufbuild.protocompile.retracted",
+        "ecosystem": "go",
+        "purl": "pkg:golang/github.com/bufbuild/protocompile",
+        "vers": "vers:golang/v0.5.0",
+        "event": "deprecated",
+        "title": "github.com/bufbuild/protocompile versions retracted by its author",
+        "summary": "v0.5.0: Contains deadlock error.",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "github.com/bufbuild/protocompile v0.14.1 go.mod",
+            "url": "https://proxy.golang.org/github.com/bufbuild/protocompile/@v/v0.14.1.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "github.com/bufbuild/protocompile package page",
+            "url": "https://pkg.go.dev/github.com/bufbuild/protocompile",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        }
+      },
+      {
+        "id": "go.module.github.com.charmbracelet.bubbles.deprecated",
+        "ecosystem": "go",
+        "purl": "pkg:golang/github.com/charmbracelet/bubbles",
+        "vers": "vers:golang/*",
+        "event": "deprecated",
+        "title": "github.com/charmbracelet/bubbles is deprecated",
+        "summary": "The latest github.com/charmbracelet/bubbles module declares: \"use charm.land/bubbles/v2 instead.\"",
+        "severity": "medium",
+        "replacement": "charm.land/bubbles/v2",
+        "sources": [
+          {
+            "title": "github.com/charmbracelet/bubbles v1.0.1 go.mod",
+            "url": "https://proxy.golang.org/github.com/charmbracelet/bubbles/@v/v1.0.1.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "github.com/charmbracelet/bubbles package page",
+            "url": "https://pkg.go.dev/github.com/charmbracelet/bubbles",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        },
+        "replacements": [
+          {
+            "purl": "pkg:golang/charm.land/bubbles/v2",
+            "name": "charm.land/bubbles/v2",
             "kind": "alternative"
           }
         ]
@@ -181,6 +1590,118 @@
             "kind": "alternative"
           }
         ]
+      },
+      {
+        "id": "go.module.github.com.charmbracelet.glamour.deprecated",
+        "ecosystem": "go",
+        "purl": "pkg:golang/github.com/charmbracelet/glamour",
+        "vers": "vers:golang/*",
+        "event": "deprecated",
+        "title": "github.com/charmbracelet/glamour is deprecated",
+        "summary": "The latest github.com/charmbracelet/glamour module declares: \"use charm.land/glamour/v2 instead.\"",
+        "severity": "medium",
+        "replacement": "charm.land/glamour/v2",
+        "sources": [
+          {
+            "title": "github.com/charmbracelet/glamour v1.0.1 go.mod",
+            "url": "https://proxy.golang.org/github.com/charmbracelet/glamour/@v/v1.0.1.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "github.com/charmbracelet/glamour package page",
+            "url": "https://pkg.go.dev/github.com/charmbracelet/glamour",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        },
+        "replacements": [
+          {
+            "purl": "pkg:golang/charm.land/glamour/v2",
+            "name": "charm.land/glamour/v2",
+            "kind": "alternative"
+          }
+        ]
+      },
+      {
+        "id": "go.module.github.com.charmbracelet.lipgloss.deprecated",
+        "ecosystem": "go",
+        "purl": "pkg:golang/github.com/charmbracelet/lipgloss",
+        "vers": "vers:golang/*",
+        "event": "deprecated",
+        "title": "github.com/charmbracelet/lipgloss is deprecated",
+        "summary": "The latest github.com/charmbracelet/lipgloss module declares: \"use charm.land/lipgloss/v2 instead.\"",
+        "severity": "medium",
+        "replacement": "charm.land/lipgloss/v2",
+        "sources": [
+          {
+            "title": "github.com/charmbracelet/lipgloss v1.1.1 go.mod",
+            "url": "https://proxy.golang.org/github.com/charmbracelet/lipgloss/@v/v1.1.1.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "github.com/charmbracelet/lipgloss package page",
+            "url": "https://pkg.go.dev/github.com/charmbracelet/lipgloss",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        },
+        "replacements": [
+          {
+            "purl": "pkg:golang/charm.land/lipgloss/v2",
+            "name": "charm.land/lipgloss/v2",
+            "kind": "alternative"
+          }
+        ]
+      },
+      {
+        "id": "go.module.github.com.charmbracelet.lipgloss.retracted",
+        "ecosystem": "go",
+        "purl": "pkg:golang/github.com/charmbracelet/lipgloss",
+        "vers": "vers:golang/v0.7.0|v0.11.1",
+        "event": "deprecated",
+        "title": "github.com/charmbracelet/lipgloss versions retracted by its author",
+        "summary": "v0.7.0: v0.7.0 introduces a bug that causes some apps to freeze.. v0.11.1: v0.11.1 uses a broken version of x/ansi StringWidth that causes some lines to wrap incorrectly..",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "github.com/charmbracelet/lipgloss v1.1.1 go.mod",
+            "url": "https://proxy.golang.org/github.com/charmbracelet/lipgloss/@v/v1.1.1.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "github.com/charmbracelet/lipgloss package page",
+            "url": "https://pkg.go.dev/github.com/charmbracelet/lipgloss",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        }
       },
       {
         "id": "go.module.github.com.clipperhouse.uax29.v2.retracted",
@@ -287,6 +1808,70 @@
         }
       },
       {
+        "id": "go.module.github.com.docker.docker.credential.helpers.retracted",
+        "ecosystem": "go",
+        "purl": "pkg:golang/github.com/docker/docker-credential-helpers",
+        "vers": "vers:golang/v0.9.0|v0.9.1",
+        "event": "deprecated",
+        "title": "github.com/docker/docker-credential-helpers versions retracted by its author",
+        "summary": "v0.9.1: osxkeychain: a regression caused backward-incompatibility with earlier versions. v0.9.0: osxkeychain: a regression caused backward-incompatibility with earlier versions.",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "github.com/docker/docker-credential-helpers v0.9.13 go.mod",
+            "url": "https://proxy.golang.org/github.com/docker/docker-credential-helpers/@v/v0.9.13.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "github.com/docker/docker-credential-helpers package page",
+            "url": "https://pkg.go.dev/github.com/docker/docker-credential-helpers",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        }
+      },
+      {
+        "id": "go.module.github.com.envoyproxy.protoc.gen.validate.retracted",
+        "ecosystem": "go",
+        "purl": "pkg:golang/github.com/envoyproxy/protoc-gen-validate",
+        "vers": "vers:golang/>=v0.6.9|<=v0.6.12",
+        "event": "deprecated",
+        "title": "github.com/envoyproxy/protoc-gen-validate versions retracted by its author",
+        "summary": "v0.6.9 through v0.6.12: Published accidentally.",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "github.com/envoyproxy/protoc-gen-validate v1.3.3 go.mod",
+            "url": "https://proxy.golang.org/github.com/envoyproxy/protoc-gen-validate/@v/v1.3.3.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "github.com/envoyproxy/protoc-gen-validate package page",
+            "url": "https://pkg.go.dev/github.com/envoyproxy/protoc-gen-validate",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        }
+      },
+      {
         "id": "go.module.github.com.fsnotify.fsnotify.retracted",
         "ecosystem": "go",
         "purl": "pkg:golang/github.com/fsnotify/fsnotify",
@@ -304,6 +1889,262 @@
           {
             "title": "github.com/fsnotify/fsnotify package page",
             "url": "https://pkg.go.dev/github.com/fsnotify/fsnotify",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        }
+      },
+      {
+        "id": "go.module.github.com.fxamacker.cbor.v2.retracted",
+        "ecosystem": "go",
+        "purl": "pkg:golang/github.com/fxamacker/cbor/v2",
+        "vers": "vers:golang/v2.9.5",
+        "event": "deprecated",
+        "title": "github.com/fxamacker/cbor/v2 versions retracted by its author",
+        "summary": "v2.9.5: Tagged from wrong branch. Use v2.9.6 or later..",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "github.com/fxamacker/cbor/v2 v2.10.0 go.mod",
+            "url": "https://proxy.golang.org/github.com/fxamacker/cbor/v2/@v/v2.10.0.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "github.com/fxamacker/cbor/v2 package page",
+            "url": "https://pkg.go.dev/github.com/fxamacker/cbor/v2",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        }
+      },
+      {
+        "id": "go.module.github.com.gabriel.vasile.mimetype.retracted",
+        "ecosystem": "go",
+        "purl": "pkg:golang/github.com/gabriel-vasile/mimetype",
+        "vers": "vers:golang/v1.4.4|v1.4.14|v1.4.15",
+        "event": "deprecated",
+        "title": "github.com/gabriel-vasile/mimetype versions retracted by its author",
+        "summary": "v1.4.15: v1.4.15 spends quadratic time for specially crafted CDF files. GHSA-jjmc-jx7j-hp68. v1.4.14: v1.4.14 had an int overflow causing slice index panic on 32bit arch. #829. v1.4.4: v1.4.4 had a test file detected as malicious by antivirus software. #575.",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "github.com/gabriel-vasile/mimetype v1.4.16 go.mod",
+            "url": "https://proxy.golang.org/github.com/gabriel-vasile/mimetype/@v/v1.4.16.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "github.com/gabriel-vasile/mimetype package page",
+            "url": "https://pkg.go.dev/github.com/gabriel-vasile/mimetype",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        }
+      },
+      {
+        "id": "go.module.github.com.gaissmai.bart.retracted",
+        "ecosystem": "go",
+        "purl": "pkg:golang/github.com/gaissmai/bart",
+        "vers": "vers:golang/v0.20.5",
+        "event": "deprecated",
+        "title": "github.com/gaissmai/bart versions retracted by its author",
+        "summary": "v0.20.5: introduced a bug in InsertPersist.",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "github.com/gaissmai/bart v0.30.0 go.mod",
+            "url": "https://proxy.golang.org/github.com/gaissmai/bart/@v/v0.30.0.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "github.com/gaissmai/bart package page",
+            "url": "https://pkg.go.dev/github.com/gaissmai/bart",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        }
+      },
+      {
+        "id": "go.module.github.com.go.errors.errors.retracted",
+        "ecosystem": "go",
+        "purl": "pkg:golang/github.com/go-errors/errors",
+        "vers": "vers:golang/v1.3.0",
+        "event": "deprecated",
+        "title": "github.com/go-errors/errors versions retracted by its author",
+        "summary": "v1.3.0: Was not API-compatible with earlier or later releases..",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "github.com/go-errors/errors v1.5.1 go.mod",
+            "url": "https://proxy.golang.org/github.com/go-errors/errors/@v/v1.5.1.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "github.com/go-errors/errors package page",
+            "url": "https://pkg.go.dev/github.com/go-errors/errors",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        }
+      },
+      {
+        "id": "go.module.github.com.go.gorp.gorp.v3.retracted",
+        "ecosystem": "go",
+        "purl": "pkg:golang/github.com/go-gorp/gorp/v3",
+        "vers": "vers:golang/>=v3.0.0|<=v3.0.3",
+        "event": "deprecated",
+        "title": "github.com/go-gorp/gorp/v3 versions retracted by its author",
+        "summary": "v3.0.0 through v3.0.3: Versions prior to 3.0.4 had a vulnerability in the dependency graph. While we don't directly use yaml, I'm not comfortable encouraging people to use versions with a CVE - so prior versions are retracted. See CVE-2019-11254.",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "github.com/go-gorp/gorp/v3 v3.1.0 go.mod",
+            "url": "https://proxy.golang.org/github.com/go-gorp/gorp/v3/@v/v3.1.0.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "github.com/go-gorp/gorp/v3 package page",
+            "url": "https://pkg.go.dev/github.com/go-gorp/gorp/v3",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        }
+      },
+      {
+        "id": "go.module.github.com.go.openapi.swag.retracted",
+        "ecosystem": "go",
+        "purl": "pkg:golang/github.com/go-openapi/swag",
+        "vers": "vers:golang/v0.24.0",
+        "event": "deprecated",
+        "title": "github.com/go-openapi/swag versions retracted by its author",
+        "summary": "v0.24.0: bad tagging of the main module: superseeded by v0.24.1.",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "github.com/go-openapi/swag v0.29.3 go.mod",
+            "url": "https://proxy.golang.org/github.com/go-openapi/swag/@v/v0.29.3.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "github.com/go-openapi/swag package page",
+            "url": "https://pkg.go.dev/github.com/go-openapi/swag",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        }
+      },
+      {
+        "id": "go.module.github.com.gobuffalo.flect.retracted",
+        "ecosystem": "go",
+        "purl": "pkg:golang/github.com/gobuffalo/flect",
+        "vers": "vers:golang/>=v1.0.0|<=v1.0.1",
+        "event": "deprecated",
+        "title": "github.com/gobuffalo/flect versions retracted by its author",
+        "summary": "v1.0.0 through v1.0.1: no rationale in go.mod.",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "github.com/gobuffalo/flect v1.0.3 go.mod",
+            "url": "https://proxy.golang.org/github.com/gobuffalo/flect/@v/v1.0.3.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "github.com/gobuffalo/flect package page",
+            "url": "https://pkg.go.dev/github.com/gobuffalo/flect",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        }
+      },
+      {
+        "id": "go.module.github.com.golang.jwt.jwt.v4.retracted",
+        "ecosystem": "go",
+        "purl": "pkg:golang/github.com/golang-jwt/jwt/v4",
+        "vers": "vers:golang/v4.4.0",
+        "event": "deprecated",
+        "title": "github.com/golang-jwt/jwt/v4 versions retracted by its author",
+        "summary": "v4.4.0: Contains a backwards incompatible change to the Claims interface..",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "github.com/golang-jwt/jwt/v4 v4.5.2 go.mod",
+            "url": "https://proxy.golang.org/github.com/golang-jwt/jwt/v4/@v/v4.5.2.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "github.com/golang-jwt/jwt/v4 package page",
+            "url": "https://pkg.go.dev/github.com/golang-jwt/jwt/v4",
             "accessedAt": "2026-12-05"
           }
         ],
@@ -357,6 +2198,270 @@
             "kind": "alternative"
           }
         ]
+      },
+      {
+        "id": "go.module.github.com.gomodule.redigo.retracted",
+        "ecosystem": "go",
+        "purl": "pkg:golang/github.com/gomodule/redigo",
+        "vers": "vers:golang/v0.0.0-do-not-use|v1.8.10|v2.0.0%2Bincompatible",
+        "event": "deprecated",
+        "title": "github.com/gomodule/redigo versions retracted by its author",
+        "summary": "v2.0.0+incompatible: Old development version not maintained or published.. v1.8.10: Incorrect version tag for feature.. v0.0.0-do-not-use: Never used only present due to lack of retract..",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "github.com/gomodule/redigo v1.9.3 go.mod",
+            "url": "https://proxy.golang.org/github.com/gomodule/redigo/@v/v1.9.3.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "github.com/gomodule/redigo package page",
+            "url": "https://pkg.go.dev/github.com/gomodule/redigo",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        }
+      },
+      {
+        "id": "go.module.github.com.googlecloudplatform.opentelemetry.operations.go.detectors.gcp.deprecated",
+        "ecosystem": "go",
+        "purl": "pkg:golang/github.com/googlecloudplatform/opentelemetry-operations-go/detectors/gcp",
+        "vers": "vers:golang/*",
+        "event": "deprecated",
+        "title": "github.com/GoogleCloudPlatform/opentelemetry-operations-go/detectors/gcp is deprecated",
+        "summary": "The latest github.com/GoogleCloudPlatform/opentelemetry-operations-go/detectors/gcp module declares: \"Use go.opentelemetry.io/contrib/detectors/gcp instead.\"",
+        "severity": "medium",
+        "replacement": "go.opentelemetry.io/contrib/detectors/gcp",
+        "sources": [
+          {
+            "title": "github.com/GoogleCloudPlatform/opentelemetry-operations-go/detectors/gcp v1.39.0 go.mod",
+            "url": "https://proxy.golang.org/github.com/!google!cloud!platform/opentelemetry-operations-go/detectors/gcp/@v/v1.39.0.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "github.com/GoogleCloudPlatform/opentelemetry-operations-go/detectors/gcp package page",
+            "url": "https://pkg.go.dev/github.com/GoogleCloudPlatform/opentelemetry-operations-go/detectors/gcp",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        },
+        "replacements": [
+          {
+            "purl": "pkg:golang/go.opentelemetry.io/contrib/detectors/gcp",
+            "name": "go.opentelemetry.io/contrib/detectors/gcp",
+            "kind": "alternative"
+          }
+        ]
+      },
+      {
+        "id": "go.module.github.com.googlecloudplatform.opentelemetry.operations.go.exporter.metric.deprecated",
+        "ecosystem": "go",
+        "purl": "pkg:golang/github.com/googlecloudplatform/opentelemetry-operations-go/exporter/metric",
+        "vers": "vers:golang/*",
+        "event": "deprecated",
+        "title": "github.com/GoogleCloudPlatform/opentelemetry-operations-go/exporter/metric is deprecated",
+        "summary": "The latest github.com/GoogleCloudPlatform/opentelemetry-operations-go/exporter/metric module declares: \"Use the standard OpenTelemetry OTLP metric exporter (go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc) instead.\"",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "github.com/GoogleCloudPlatform/opentelemetry-operations-go/exporter/metric v0.63.0 go.mod",
+            "url": "https://proxy.golang.org/github.com/!google!cloud!platform/opentelemetry-operations-go/exporter/metric/@v/v0.63.0.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "github.com/GoogleCloudPlatform/opentelemetry-operations-go/exporter/metric package page",
+            "url": "https://pkg.go.dev/github.com/GoogleCloudPlatform/opentelemetry-operations-go/exporter/metric",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        }
+      },
+      {
+        "id": "go.module.github.com.googlecloudplatform.opentelemetry.operations.go.exporter.metric.retracted",
+        "ecosystem": "go",
+        "purl": "pkg:golang/github.com/googlecloudplatform/opentelemetry-operations-go/exporter/metric",
+        "vers": "vers:golang/v1.0.0-RC1",
+        "event": "deprecated",
+        "title": "github.com/GoogleCloudPlatform/opentelemetry-operations-go/exporter/metric versions retracted by its author",
+        "summary": "v1.0.0-RC1: no rationale in go.mod.",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "github.com/GoogleCloudPlatform/opentelemetry-operations-go/exporter/metric v0.63.0 go.mod",
+            "url": "https://proxy.golang.org/github.com/!google!cloud!platform/opentelemetry-operations-go/exporter/metric/@v/v0.63.0.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "github.com/GoogleCloudPlatform/opentelemetry-operations-go/exporter/metric package page",
+            "url": "https://pkg.go.dev/github.com/GoogleCloudPlatform/opentelemetry-operations-go/exporter/metric",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        }
+      },
+      {
+        "id": "go.module.github.com.hashicorp.consul.api.retracted",
+        "ecosystem": "go",
+        "purl": "pkg:golang/github.com/hashicorp/consul/api",
+        "vers": "vers:golang/v1.21.2|v1.27.1|v1.28.0|v1.29.5|v1.31.1",
+        "event": "deprecated",
+        "title": "github.com/hashicorp/consul/api versions retracted by its author",
+        "summary": "v1.31.1: checksum mismatch with tag. v1.29.5: cut from incorrect branch. v1.28.0: tag was mutated. v1.27.1: tag was mutated. v1.21.2: tag was mutated.",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "github.com/hashicorp/consul/api v1.35.1 go.mod",
+            "url": "https://proxy.golang.org/github.com/hashicorp/consul/api/@v/v1.35.1.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "github.com/hashicorp/consul/api package page",
+            "url": "https://pkg.go.dev/github.com/hashicorp/consul/api",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        }
+      },
+      {
+        "id": "go.module.github.com.hashicorp.go.metrics.retracted",
+        "ecosystem": "go",
+        "purl": "pkg:golang/github.com/hashicorp/go-metrics",
+        "vers": "vers:golang/v0.3.11",
+        "event": "deprecated",
+        "title": "github.com/hashicorp/go-metrics versions retracted by its author",
+        "summary": "v0.3.11: Introduced undocumented breaking change to metrics sink interface.",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "github.com/hashicorp/go-metrics v0.7.0 go.mod",
+            "url": "https://proxy.golang.org/github.com/hashicorp/go-metrics/@v/v0.7.0.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "github.com/hashicorp/go-metrics package page",
+            "url": "https://pkg.go.dev/github.com/hashicorp/go-metrics",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        }
+      },
+      {
+        "id": "go.module.github.com.hashicorp.go.msgpack.v2.retracted",
+        "ecosystem": "go",
+        "purl": "pkg:golang/github.com/hashicorp/go-msgpack/v2",
+        "vers": "vers:golang/v2.1.4",
+        "event": "deprecated",
+        "title": "github.com/hashicorp/go-msgpack/v2 versions retracted by its author",
+        "summary": "v2.1.4: Contains unnecessarily high go 1.25.1 build requirement.",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "github.com/hashicorp/go-msgpack/v2 v2.1.5 go.mod",
+            "url": "https://proxy.golang.org/github.com/hashicorp/go-msgpack/v2/@v/v2.1.5.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "github.com/hashicorp/go-msgpack/v2 package page",
+            "url": "https://pkg.go.dev/github.com/hashicorp/go-msgpack/v2",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        }
+      },
+      {
+        "id": "go.module.github.com.hashicorp.raft.retracted",
+        "ecosystem": "go",
+        "purl": "pkg:golang/github.com/hashicorp/raft",
+        "vers": "vers:golang/v1.1.3",
+        "event": "deprecated",
+        "title": "github.com/hashicorp/raft versions retracted by its author",
+        "summary": "v1.1.3: Deleted original tag; module checksum may not be accurate..",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "github.com/hashicorp/raft v1.8.0 go.mod",
+            "url": "https://proxy.golang.org/github.com/hashicorp/raft/@v/v1.8.0.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "github.com/hashicorp/raft package page",
+            "url": "https://pkg.go.dev/github.com/hashicorp/raft",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        }
       },
       {
         "id": "go.module.github.com.ibm.sarama.retracted",
@@ -423,6 +2528,38 @@
         }
       },
       {
+        "id": "go.module.github.com.knadh.koanf.v2.retracted",
+        "ecosystem": "go",
+        "purl": "pkg:golang/github.com/knadh/koanf/v2",
+        "vers": "vers:golang/v2.0.2",
+        "event": "deprecated",
+        "title": "github.com/knadh/koanf/v2 versions retracted by its author",
+        "summary": "v2.0.2: Tagged as minor version, but contains breaking changes..",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "github.com/knadh/koanf/v2 v2.4.1 go.mod",
+            "url": "https://proxy.golang.org/github.com/knadh/koanf/v2/@v/v2.4.1.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "github.com/knadh/koanf/v2 package page",
+            "url": "https://pkg.go.dev/github.com/knadh/koanf/v2",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        }
+      },
+      {
         "id": "go.module.github.com.mattn.go.sqlite3.retracted",
         "ecosystem": "go",
         "purl": "pkg:golang/github.com/mattn/go-sqlite3",
@@ -455,6 +2592,262 @@
         }
       },
       {
+        "id": "go.module.github.com.mdlayher.netlink.retracted",
+        "ecosystem": "go",
+        "purl": "pkg:golang/github.com/mdlayher/netlink",
+        "vers": "vers:golang/v1.10.0|v1.11.0|v1.11.1",
+        "event": "deprecated",
+        "title": "github.com/mdlayher/netlink versions retracted by its author",
+        "summary": "v1.11.1: contains a bug where `netlink.Conn.Receive` blocks concurrent calls to `netlink.Conn.Send` when blocking in `recvmsg`.. v1.11.0: contains a bug where `netlink.Conn.Receive` and `netlink.Conn.ReceiveIter` reject valid netlink messages whose header length is not aligned.. v1.10.0: contains a critical bug where `netlink.Conn.Receive` and `netlink.Conn.ReceiveIter` would panic if the received message was unaligned..",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "github.com/mdlayher/netlink v1.11.2 go.mod",
+            "url": "https://proxy.golang.org/github.com/mdlayher/netlink/@v/v1.11.2.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "github.com/mdlayher/netlink package page",
+            "url": "https://pkg.go.dev/github.com/mdlayher/netlink",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        }
+      },
+      {
+        "id": "go.module.github.com.microcosm.cc.bluemonday.retracted",
+        "ecosystem": "go",
+        "purl": "pkg:golang/github.com/microcosm-cc/bluemonday",
+        "vers": "vers:golang/>=v1.0.0|<=v1.0.25",
+        "event": "deprecated",
+        "title": "github.com/microcosm-cc/bluemonday versions retracted by its author",
+        "summary": "v1.0.0 through v1.0.25: Retract older versions as only latest is to be depended upon.",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "github.com/microcosm-cc/bluemonday v1.0.27 go.mod",
+            "url": "https://proxy.golang.org/github.com/microcosm-cc/bluemonday/@v/v1.0.27.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "github.com/microcosm-cc/bluemonday package page",
+            "url": "https://pkg.go.dev/github.com/microcosm-cc/bluemonday",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        }
+      },
+      {
+        "id": "go.module.github.com.moby.docker.image.spec.retracted",
+        "ecosystem": "go",
+        "purl": "pkg:golang/github.com/moby/docker-image-spec",
+        "vers": "vers:golang/v1.3.0",
+        "event": "deprecated",
+        "title": "github.com/moby/docker-image-spec versions retracted by its author",
+        "summary": "v1.3.0: Package github.com/moby/docker-image-spec/specs-go has the wrong package name..",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "github.com/moby/docker-image-spec v1.3.1 go.mod",
+            "url": "https://proxy.golang.org/github.com/moby/docker-image-spec/@v/v1.3.1.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "github.com/moby/docker-image-spec package page",
+            "url": "https://pkg.go.dev/github.com/moby/docker-image-spec",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        }
+      },
+      {
+        "id": "go.module.github.com.moby.sys.user.retracted",
+        "ecosystem": "go",
+        "purl": "pkg:golang/github.com/moby/sys/user",
+        "vers": "vers:golang/v0.2.0",
+        "event": "deprecated",
+        "title": "github.com/moby/sys/user versions retracted by its author",
+        "summary": "v0.2.0: Package github.com/moby/sys/user/userns was included in this module, but should've been a separate module; see https://github.com/moby/sys/pull/140#issuecomment-2250644304..",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "github.com/moby/sys/user v0.5.1 go.mod",
+            "url": "https://proxy.golang.org/github.com/moby/sys/user/@v/v0.5.1.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "github.com/moby/sys/user package page",
+            "url": "https://pkg.go.dev/github.com/moby/sys/user",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        }
+      },
+      {
+        "id": "go.module.github.com.onsi.ginkgo.retracted",
+        "ecosystem": "go",
+        "purl": "pkg:golang/github.com/onsi/ginkgo",
+        "vers": "vers:golang/v1.16.3",
+        "event": "deprecated",
+        "title": "github.com/onsi/ginkgo versions retracted by its author",
+        "summary": "v1.16.3: git tag accidentally associated with incorrect git commit.",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "github.com/onsi/ginkgo v1.16.5 go.mod",
+            "url": "https://proxy.golang.org/github.com/onsi/ginkgo/@v/v1.16.5.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "github.com/onsi/ginkgo package page",
+            "url": "https://pkg.go.dev/github.com/onsi/ginkgo",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        }
+      },
+      {
+        "id": "go.module.github.com.pierrec.lz4.v4.retracted",
+        "ecosystem": "go",
+        "purl": "pkg:golang/github.com/pierrec/lz4/v4",
+        "vers": "vers:golang/>=v4.1.23|<=v4.1.29",
+        "event": "deprecated",
+        "title": "github.com/pierrec/lz4/v4 versions retracted by its author",
+        "summary": "v4.1.26: Writer.ReadFrom returns io.EOF and leaves the frame unfinished on empty or whole-block input: https://github.com/pierrec/lz4/pull/245. v4.1.23 through v4.1.29: Reader.WriteTo silently drops data after a partial Read: https://github.com/pierrec/lz4/pull/251.",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "github.com/pierrec/lz4/v4 v4.1.35 go.mod",
+            "url": "https://proxy.golang.org/github.com/pierrec/lz4/v4/@v/v4.1.35.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "github.com/pierrec/lz4/v4 package page",
+            "url": "https://pkg.go.dev/github.com/pierrec/lz4/v4",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        }
+      },
+      {
+        "id": "go.module.github.com.pion.dtls.v3.retracted",
+        "ecosystem": "go",
+        "purl": "pkg:golang/github.com/pion/dtls/v3",
+        "vers": "vers:golang/v3.1.0|v3.1.3",
+        "event": "deprecated",
+        "title": "github.com/pion/dtls/v3 versions retracted by its author",
+        "summary": "v3.1.0: Retract version with broken RSA interop with OpenSSL DTLS 1.2.. v3.1.3: Retract version with broken interoperability with firefox..",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "github.com/pion/dtls/v3 v3.1.16 go.mod",
+            "url": "https://proxy.golang.org/github.com/pion/dtls/v3/@v/v3.1.16.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "github.com/pion/dtls/v3 package page",
+            "url": "https://pkg.go.dev/github.com/pion/dtls/v3",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        }
+      },
+      {
+        "id": "go.module.github.com.pion.sctp.retracted",
+        "ecosystem": "go",
+        "purl": "pkg:golang/github.com/pion/sctp",
+        "vers": "vers:golang/v1.8.12",
+        "event": "deprecated",
+        "title": "github.com/pion/sctp versions retracted by its author",
+        "summary": "v1.8.12: Retract version with ZeroChecksum misinterpretation (bi-directional/global handling).",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "github.com/pion/sctp v1.12.2 go.mod",
+            "url": "https://proxy.golang.org/github.com/pion/sctp/@v/v1.12.2.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "github.com/pion/sctp package page",
+            "url": "https://pkg.go.dev/github.com/pion/sctp",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        }
+      },
+      {
         "id": "go.module.github.com.prometheus.common.retracted",
         "ecosystem": "go",
         "purl": "pkg:golang/github.com/prometheus/common",
@@ -472,6 +2865,134 @@
           {
             "title": "github.com/prometheus/common package page",
             "url": "https://pkg.go.dev/github.com/prometheus/common",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        }
+      },
+      {
+        "id": "go.module.github.com.redis.go.redis.v9.retracted",
+        "ecosystem": "go",
+        "purl": "pkg:golang/github.com/redis/go-redis/v9",
+        "vers": "vers:golang/v9.5.3|v9.5.4|v9.7.2|v9.15.0|v9.15.1",
+        "event": "deprecated",
+        "title": "github.com/redis/go-redis/v9 versions retracted by its author",
+        "summary": "v9.15.1: This version is used to retract v9.15.0. v9.15.0: This version was accidentally released. It is identical to 9.15.0-beta.2. v9.7.2: This version was accidentally released. Please use version 9.7.3 instead.. v9.5.4: This version was accidentally released. Please use version 9.6.0 instead.. v9.5.3: This version was accidentally released. Please use version 9.6.0 instead..",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "github.com/redis/go-redis/v9 v9.24.1 go.mod",
+            "url": "https://proxy.golang.org/github.com/redis/go-redis/v9/@v/v9.24.1.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "github.com/redis/go-redis/v9 package page",
+            "url": "https://pkg.go.dev/github.com/redis/go-redis/v9",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        }
+      },
+      {
+        "id": "go.module.github.com.refraction.networking.utls.retracted",
+        "ecosystem": "go",
+        "purl": "pkg:golang/github.com/refraction-networking/utls",
+        "vers": "vers:golang/v1.4.0|v1.4.1",
+        "event": "deprecated",
+        "title": "github.com/refraction-networking/utls versions retracted by its author",
+        "summary": "v1.4.1: #218. v1.4.0: #218 panic on saveSessionTicket.",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "github.com/refraction-networking/utls v1.8.2 go.mod",
+            "url": "https://proxy.golang.org/github.com/refraction-networking/utls/@v/v1.8.2.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "github.com/refraction-networking/utls package page",
+            "url": "https://pkg.go.dev/github.com/refraction-networking/utls",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        }
+      },
+      {
+        "id": "go.module.github.com.shirou.gopsutil.v3.retracted",
+        "ecosystem": "go",
+        "purl": "pkg:golang/github.com/shirou/gopsutil/v3",
+        "vers": "vers:golang/v3.22.11",
+        "event": "deprecated",
+        "title": "github.com/shirou/gopsutil/v3 versions retracted by its author",
+        "summary": "v3.22.11: no rationale in go.mod.",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "github.com/shirou/gopsutil/v3 v3.24.5 go.mod",
+            "url": "https://proxy.golang.org/github.com/shirou/gopsutil/v3/@v/v3.24.5.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "github.com/shirou/gopsutil/v3 package page",
+            "url": "https://pkg.go.dev/github.com/shirou/gopsutil/v3",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        }
+      },
+      {
+        "id": "go.module.github.com.sigstore.sigstore.retracted",
+        "ecosystem": "go",
+        "purl": "pkg:golang/github.com/sigstore/sigstore",
+        "vers": "vers:golang/v1.10.1",
+        "event": "deprecated",
+        "title": "github.com/sigstore/sigstore versions retracted by its author",
+        "summary": "v1.10.1: License issue.",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "github.com/sigstore/sigstore v1.11.4 go.mod",
+            "url": "https://proxy.golang.org/github.com/sigstore/sigstore/@v/v1.11.4.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "github.com/sigstore/sigstore package page",
+            "url": "https://pkg.go.dev/github.com/sigstore/sigstore",
             "accessedAt": "2026-12-05"
           }
         ],
@@ -527,6 +3048,462 @@
         ]
       },
       {
+        "id": "go.module.github.com.swaggo.swag.retracted",
+        "ecosystem": "go",
+        "purl": "pkg:golang/github.com/swaggo/swag",
+        "vers": "vers:golang/v1.9.0|v1.16.0",
+        "event": "deprecated",
+        "title": "github.com/swaggo/swag versions retracted by its author",
+        "summary": "v1.16.0: published accidentally. v1.9.0: published accidentally.",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "github.com/swaggo/swag v1.16.6 go.mod",
+            "url": "https://proxy.golang.org/github.com/swaggo/swag/@v/v1.16.6.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "github.com/swaggo/swag package page",
+            "url": "https://pkg.go.dev/github.com/swaggo/swag",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        }
+      },
+      {
+        "id": "go.module.github.com.tetratelabs.wazero.retracted",
+        "ecosystem": "go",
+        "purl": "pkg:golang/github.com/tetratelabs/wazero",
+        "vers": "vers:golang/v1.0.0-beta.1|v1.0.0-beta.2|v1.0.0-beta.3|v1.0.0-beta1",
+        "event": "deprecated",
+        "title": "github.com/tetratelabs/wazero versions retracted by its author",
+        "summary": "v1.0.0-beta1: All the beta tags are retracted and replaced with \"pre\" to prevent users from accidentally upgrading into the broken beta 1.. v1.0.0-beta.3: All the beta tags are retracted and replaced with \"pre\" to prevent users from accidentally upgrading into the broken beta 1.. v1.0.0-beta.2: All the beta tags are retracted and replaced with \"pre\" to prevent users from accidentally upgrading into the broken beta 1.. v1.0.0-beta.1: All the beta tags are retracted and replaced with \"pre\" to prevent users from accidentally upgrading into the broken beta 1..",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "github.com/tetratelabs/wazero v1.12.0 go.mod",
+            "url": "https://proxy.golang.org/github.com/tetratelabs/wazero/@v/v1.12.0.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "github.com/tetratelabs/wazero package page",
+            "url": "https://pkg.go.dev/github.com/tetratelabs/wazero",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        }
+      },
+      {
+        "id": "go.module.github.com.vektah.gqlparser.v2.retracted",
+        "ecosystem": "go",
+        "purl": "pkg:golang/github.com/vektah/gqlparser/v2",
+        "vers": "vers:golang/v2.5.13|v2.5.14",
+        "event": "deprecated",
+        "title": "github.com/vektah/gqlparser/v2 versions retracted by its author",
+        "summary": "v2.5.14: no rationale in go.mod. v2.5.13: no rationale in go.mod.",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "github.com/vektah/gqlparser/v2 v2.5.64 go.mod",
+            "url": "https://proxy.golang.org/github.com/vektah/gqlparser/v2/@v/v2.5.64.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "github.com/vektah/gqlparser/v2 package page",
+            "url": "https://pkg.go.dev/github.com/vektah/gqlparser/v2",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        }
+      },
+      {
+        "id": "go.module.go.mongodb.org.mongo.driver.deprecated",
+        "ecosystem": "go",
+        "purl": "pkg:golang/go.mongodb.org/mongo-driver",
+        "vers": "vers:golang/*",
+        "event": "deprecated",
+        "title": "go.mongodb.org/mongo-driver is deprecated",
+        "summary": "The latest go.mongodb.org/mongo-driver module declares: \"Use go.mongodb.org/mongo-driver/v2 instead.\"",
+        "severity": "medium",
+        "replacement": "go.mongodb.org/mongo-driver/v2",
+        "sources": [
+          {
+            "title": "go.mongodb.org/mongo-driver v1.17.10 go.mod",
+            "url": "https://proxy.golang.org/go.mongodb.org/mongo-driver/@v/v1.17.10.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "go.mongodb.org/mongo-driver package page",
+            "url": "https://pkg.go.dev/go.mongodb.org/mongo-driver",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        },
+        "replacements": [
+          {
+            "purl": "pkg:golang/go.mongodb.org/mongo-driver/v2",
+            "name": "go.mongodb.org/mongo-driver/v2",
+            "kind": "alternative"
+          }
+        ]
+      },
+      {
+        "id": "go.module.go.mongodb.org.mongo.driver.retracted",
+        "ecosystem": "go",
+        "purl": "pkg:golang/go.mongodb.org/mongo-driver",
+        "vers": "vers:golang/>=v1.6.0|<=v1.6.1|>=v1.7.0|<=v1.7.1|v1.10.0|>=v1.11.0|<=v1.11.2|v1.11.5|v1.11.8|v1.13.0",
+        "event": "deprecated",
+        "title": "go.mongodb.org/mongo-driver versions retracted by its author",
+        "summary": "v1.13.0: GODRIVER-3059: The v1.13.0 Git tag changed, causing security errors when users downloaded the Go driver module. Also, the BSON performance improvements introduced a panic when marshaling/unmarshaling Go errors.. v1.11.8: Contains minor changes meant for v1.12.1.. v1.11.5: Contains import failure.. v1.11.0 through v1.11.2: Retract v1.11.0 through v1.11.2 because they contain a data race bug in operation memory pooling that may cause undefined behavior when reading raw BSON responses in error documents. Resolved by GODRIVER-2677.. v1.10.0: Contains a possible data corruption bug in RewrapManyDataKey when using libmongocrypt versions less than 1.5.2.. v1.7.0 through v1.7.1: Contains data race bug in background connection establishment.. v1.6.0 through v1.6.1: Contains data race bug in background connection establishment..",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "go.mongodb.org/mongo-driver v1.17.10 go.mod",
+            "url": "https://proxy.golang.org/go.mongodb.org/mongo-driver/@v/v1.17.10.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "go.mongodb.org/mongo-driver package page",
+            "url": "https://pkg.go.dev/go.mongodb.org/mongo-driver",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        }
+      },
+      {
+        "id": "go.module.go.opentelemetry.io.collector.featuregate.retracted",
+        "ecosystem": "go",
+        "purl": "pkg:golang/go.opentelemetry.io/collector/featuregate",
+        "vers": "vers:golang/v0.69.0|v0.76.0",
+        "event": "deprecated",
+        "title": "go.opentelemetry.io/collector/featuregate versions retracted by its author",
+        "summary": "v0.76.0: Depends on retracted pdata v1.0.0-rc10 module, use v0.76.1. v0.69.0: Release failed, use v0.69.1.",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "go.opentelemetry.io/collector/featuregate v1.72.0 go.mod",
+            "url": "https://proxy.golang.org/go.opentelemetry.io/collector/featuregate/@v/v1.72.0.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "go.opentelemetry.io/collector/featuregate package page",
+            "url": "https://pkg.go.dev/go.opentelemetry.io/collector/featuregate",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        }
+      },
+      {
+        "id": "go.module.go.opentelemetry.io.collector.pdata.retracted",
+        "ecosystem": "go",
+        "purl": "pkg:golang/go.opentelemetry.io/collector/pdata",
+        "vers": "vers:golang/v0.57.0|v0.57.1|v1.0.0-rc10",
+        "event": "deprecated",
+        "title": "go.opentelemetry.io/collector/pdata versions retracted by its author",
+        "summary": "v1.0.0-rc10: RC version scheme discovered to be alphabetical, use v1.0.0-rcv0011 instead. v0.57.1: Release failed, use v0.57.2. v0.57.0: Release failed, use v0.57.2.",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "go.opentelemetry.io/collector/pdata v1.72.0 go.mod",
+            "url": "https://proxy.golang.org/go.opentelemetry.io/collector/pdata/@v/v1.72.0.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "go.opentelemetry.io/collector/pdata package page",
+            "url": "https://pkg.go.dev/go.opentelemetry.io/collector/pdata",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        }
+      },
+      {
+        "id": "go.module.go.opentelemetry.io.otel.exporters.jaeger.deprecated",
+        "ecosystem": "go",
+        "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/jaeger",
+        "vers": "vers:golang/*",
+        "event": "deprecated",
+        "title": "go.opentelemetry.io/otel/exporters/jaeger is deprecated",
+        "summary": "The latest go.opentelemetry.io/otel/exporters/jaeger module declares: \"This module is no longer supported. OpenTelemetry dropped support for Jaeger exporter in July 2023. Jaeger officially accepts and recommends using OTLP. Use [go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp] or [go.opentelemetry.io/otel/exporters/otlp/otlptrace/ot…\"",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "go.opentelemetry.io/otel/exporters/jaeger v1.17.0 go.mod",
+            "url": "https://proxy.golang.org/go.opentelemetry.io/otel/exporters/jaeger/@v/v1.17.0.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "go.opentelemetry.io/otel/exporters/jaeger package page",
+            "url": "https://pkg.go.dev/go.opentelemetry.io/otel/exporters/jaeger",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        }
+      },
+      {
+        "id": "go.module.go.opentelemetry.io.otel.exporters.otlp.otlplog.otlploggrpc.retracted",
+        "ecosystem": "go",
+        "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc",
+        "vers": "vers:golang/v0.12.0",
+        "event": "deprecated",
+        "title": "go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc versions retracted by its author",
+        "summary": "v0.12.0: Contains broken dependency on go.opentelemetry.io/otel/sdk/log/logtest..",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc v0.24.0 go.mod",
+            "url": "https://proxy.golang.org/go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc/@v/v0.24.0.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc package page",
+            "url": "https://pkg.go.dev/go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        }
+      },
+      {
+        "id": "go.module.go.opentelemetry.io.otel.exporters.otlp.otlplog.otlploghttp.retracted",
+        "ecosystem": "go",
+        "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp",
+        "vers": "vers:golang/v0.12.0",
+        "event": "deprecated",
+        "title": "go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp versions retracted by its author",
+        "summary": "v0.12.0: Contains broken dependency on go.opentelemetry.io/otel/sdk/log/logtest..",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp v0.24.0 go.mod",
+            "url": "https://proxy.golang.org/go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp/@v/v0.24.0.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp package page",
+            "url": "https://pkg.go.dev/go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        }
+      },
+      {
+        "id": "go.module.go.opentelemetry.io.otel.exporters.otlp.otlpmetric.otlpmetricgrpc.retracted",
+        "ecosystem": "go",
+        "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc",
+        "vers": "vers:golang/v0.32.2",
+        "event": "deprecated",
+        "title": "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc versions retracted by its author",
+        "summary": "v0.32.2: Contains unresolvable dependencies..",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc v1.48.0 go.mod",
+            "url": "https://proxy.golang.org/go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc/@v/v1.48.0.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc package page",
+            "url": "https://pkg.go.dev/go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        }
+      },
+      {
+        "id": "go.module.go.opentelemetry.io.otel.exporters.otlp.otlpmetric.otlpmetrichttp.retracted",
+        "ecosystem": "go",
+        "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp",
+        "vers": "vers:golang/v0.32.2",
+        "event": "deprecated",
+        "title": "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp versions retracted by its author",
+        "summary": "v0.32.2: Contains unresolvable dependencies..",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp v1.48.0 go.mod",
+            "url": "https://proxy.golang.org/go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp/@v/v1.48.0.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp package page",
+            "url": "https://pkg.go.dev/go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        }
+      },
+      {
+        "id": "go.module.go.opentelemetry.io.otel.exporters.prometheus.retracted",
+        "ecosystem": "go",
+        "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/prometheus",
+        "vers": "vers:golang/v0.59.0",
+        "event": "deprecated",
+        "title": "go.opentelemetry.io/otel/exporters/prometheus versions retracted by its author",
+        "summary": "v0.59.0: v0.59.0 produces incorrect metric names when bracketed units are used. https://github.com/open-telemetry/opentelemetry-go/issues/7039.",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "go.opentelemetry.io/otel/exporters/prometheus v0.70.0 go.mod",
+            "url": "https://proxy.golang.org/go.opentelemetry.io/otel/exporters/prometheus/@v/v0.70.0.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "go.opentelemetry.io/otel/exporters/prometheus package page",
+            "url": "https://pkg.go.dev/go.opentelemetry.io/otel/exporters/prometheus",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        }
+      },
+      {
+        "id": "go.module.go.opentelemetry.io.otel.exporters.stdout.stdoutlog.retracted",
+        "ecosystem": "go",
+        "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/stdout/stdoutlog",
+        "vers": "vers:golang/v0.12.0",
+        "event": "deprecated",
+        "title": "go.opentelemetry.io/otel/exporters/stdout/stdoutlog versions retracted by its author",
+        "summary": "v0.12.0: Contains broken dependency on go.opentelemetry.io/otel/sdk/log/logtest..",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "go.opentelemetry.io/otel/exporters/stdout/stdoutlog v1.48.0 go.mod",
+            "url": "https://proxy.golang.org/go.opentelemetry.io/otel/exporters/stdout/stdoutlog/@v/v1.48.0.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "go.opentelemetry.io/otel/exporters/stdout/stdoutlog package page",
+            "url": "https://pkg.go.dev/go.opentelemetry.io/otel/exporters/stdout/stdoutlog",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        }
+      },
+      {
         "id": "go.module.go.opentelemetry.io.otel.exporters.zipkin.deprecated",
         "ecosystem": "go",
         "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/zipkin",
@@ -544,6 +3521,70 @@
           {
             "title": "go.opentelemetry.io/otel/exporters/zipkin package page",
             "url": "https://pkg.go.dev/go.opentelemetry.io/otel/exporters/zipkin",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        }
+      },
+      {
+        "id": "go.module.go.uber.org.dig.retracted",
+        "ecosystem": "go",
+        "purl": "pkg:golang/go.uber.org/dig",
+        "vers": "vers:golang/v1.16.0",
+        "event": "deprecated",
+        "title": "go.uber.org/dig versions retracted by its author",
+        "summary": "v1.16.0: bad release.",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "go.uber.org/dig v1.19.0 go.mod",
+            "url": "https://proxy.golang.org/go.uber.org/dig/@v/v1.19.0.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "go.uber.org/dig package page",
+            "url": "https://pkg.go.dev/go.uber.org/dig",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        }
+      },
+      {
+        "id": "go.module.go.yaml.in.yaml.v2.retracted",
+        "ecosystem": "go",
+        "purl": "pkg:golang/go.yaml.in/yaml/v2",
+        "vers": "vers:golang/>=v2.0.0|<=v2.4.0",
+        "event": "deprecated",
+        "title": "go.yaml.in/yaml/v2 versions retracted by its author",
+        "summary": "v2.0.0 through v2.4.0: these tags come from gopkg.in/yaml.v2 they cannot be installed from go.yaml.in/yaml/v2 as it doesn't match so they are invalid and are retracted. v2.4.1 is the first one with go.yaml.in/yaml/v2 module..",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "go.yaml.in/yaml/v2 v2.4.5 go.mod",
+            "url": "https://proxy.golang.org/go.yaml.in/yaml/v2/@v/v2.4.5.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "go.yaml.in/yaml/v2 package page",
+            "url": "https://pkg.go.dev/go.yaml.in/yaml/v2",
             "accessedAt": "2026-12-05"
           }
         ],
@@ -653,10 +3694,144 @@
           "method": "imported",
           "importer": "go-2"
         }
+      },
+      {
+        "id": "go.module.gorm.io.driver.postgres.retracted",
+        "ecosystem": "go",
+        "purl": "pkg:golang/gorm.io/driver/postgres",
+        "vers": "vers:golang/v1.5.5",
+        "event": "deprecated",
+        "title": "gorm.io/driver/postgres versions retracted by its author",
+        "summary": "v1.5.5: Published accidentally..",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "gorm.io/driver/postgres v1.6.3 go.mod",
+            "url": "https://proxy.golang.org/gorm.io/driver/postgres/@v/v1.6.3.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "gorm.io/driver/postgres package page",
+            "url": "https://pkg.go.dev/gorm.io/driver/postgres",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        }
+      },
+      {
+        "id": "go.module.lukechampine.com.blake3.retracted",
+        "ecosystem": "go",
+        "purl": "pkg:golang/lukechampine.com/blake3",
+        "vers": "vers:golang/v1.4.0",
+        "event": "deprecated",
+        "title": "lukechampine.com/blake3 versions retracted by its author",
+        "summary": "v1.4.0: https://github.com/lukechampine/blake3/pull/26.",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "lukechampine.com/blake3 v1.5.3 go.mod",
+            "url": "https://proxy.golang.org/lukechampine.com/blake3/@v/v1.5.3.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "lukechampine.com/blake3 package page",
+            "url": "https://pkg.go.dev/lukechampine.com/blake3",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        }
+      },
+      {
+        "id": "go.module.modernc.org.libc.retracted",
+        "ecosystem": "go",
+        "purl": "pkg:golang/modernc.org/libc",
+        "vers": "vers:golang/v1.43.0|v1.67.5|v1.74.2|v1.74.3|v1.77.0",
+        "event": "deprecated",
+        "title": "modernc.org/libc versions retracted by its author",
+        "summary": "v1.43.0: no rationale in go.mod. v1.67.5: no rationale in go.mod. v1.74.2: freeaddrinfo leaks a locked ___lock entry; deadlocks name resolution, fixed in v1.74.4. v1.74.3: freeaddrinfo leaks a locked ___lock entry; deadlocks name resolution, fixed in v1.74.4. v1.77.0: Xnanf calls itself on linux; nan() and strtod or scanf of \"nan\" crash with a stack overflow.",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "modernc.org/libc v1.83.0 go.mod",
+            "url": "https://proxy.golang.org/modernc.org/libc/@v/v1.83.0.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "modernc.org/libc package page",
+            "url": "https://pkg.go.dev/modernc.org/libc",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        }
+      },
+      {
+        "id": "go.module.modernc.org.sqlite.retracted",
+        "ecosystem": "go",
+        "purl": "pkg:golang/modernc.org/sqlite",
+        "vers": "vers:golang/>=v1.16.0|<=v1.17.2|v1.19.0|v1.20.1|v1.29.4|v1.33.0|v1.34.3|v1.42.0",
+        "event": "deprecated",
+        "title": "modernc.org/sqlite versions retracted by its author",
+        "summary": "v1.16.0 through v1.17.2: https://gitlab.com/cznic/sqlite/-/issues/100. v1.19.0: module source tree too large (max size is 524288000 bytes). v1.20.1: https://gitlab.com/cznic/sqlite/-/issues/123. v1.29.4: tagged accidentally w/o builders checking the commit. v1.33.0: intended to resolve #177 but breaks clients. v1.34.3: intended to resolve #199 but breaks clients, see #200, fix in 1fcc86e9. v1.42.0: Accidentaly broken, reverting to v1.41.0 state.",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "modernc.org/sqlite v1.64.0 go.mod",
+            "url": "https://proxy.golang.org/modernc.org/sqlite/@v/v1.64.0.mod",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "title": "modernc.org/sqlite package page",
+            "url": "https://pkg.go.dev/modernc.org/sqlite",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-05",
+          "reviewedAt": "2026-12-05",
+          "reviewer": "pending-review",
+          "reviewers": [
+            "pending-review"
+          ],
+          "method": "imported",
+          "importer": "go-2"
+        }
       }
     ],
     "notes": [
-      "Rules are drafts. Verify source archives, explicit confidence and the review trail before applying."
+      "Rules are drafts. Verify source archives, explicit confidence and the review trail before applying.",
+      "Skipped go.opencensus.io: no representable public Go module PURL.",
+      "Skipped github.com/imdario/mergo: the latest go.mod declares dario.cat/mergo.",
+      "Skipped github.com/armon/go-metrics: the latest go.mod declares github.com/hashicorp/go-metrics.",
+      "Skipped github.com/go-ini/ini: the latest go.mod declares gopkg.in/ini.v1.",
+      "Skipped go4.org: no representable public Go module PURL.",
+      "Skipped go.starlark.net: no representable public Go module PURL."
     ]
   }
 }

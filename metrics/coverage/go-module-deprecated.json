@@ -2,11 +2,12 @@
   "selectionDate": "2026-12-05",
   "observedAt": "2026-12-05",
   "selectionSize": 3000,
-  "observedModules": 93,
-  "deprecatedModules": 4,
+  "observedModules": 862,
+  "unobservedModules": 2138,
+  "deprecatedModules": 21,
   "deprecatedCovered": 3,
-  "deprecationsWithReplacement": 3,
-  "retractingModules": 9,
+  "deprecationsWithReplacement": 11,
+  "retractingModules": 65,
   "retractionsCovered": 0,
   "evidence": [
     {
@@ -73,6 +74,86 @@
       "reason": "Exact reviewed rule is absent from the bundled Go registry."
     },
     {
+      "module": "go.yaml.in/yaml/v2",
+      "kind": "retracted",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/go.yaml.in/yaml/v2/@v/v2.4.5.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "github.com/fxamacker/cbor/v2",
+      "kind": "retracted",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/github.com/fxamacker/cbor/v2/@v/v2.10.0.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "github.com/go-openapi/swag",
+      "kind": "retracted",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/github.com/go-openapi/swag/@v/v0.29.3.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "github.com/pierrec/lz4/v4",
+      "kind": "retracted",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/github.com/pierrec/lz4/v4/@v/v4.1.35.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "github.com/gabriel-vasile/mimetype",
+      "kind": "retracted",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/github.com/gabriel-vasile/mimetype/@v/v1.4.16.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "github.com/andybalholm/brotli",
+      "kind": "retracted",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/github.com/andybalholm/brotli/@v/v1.3.0.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "modernc.org/sqlite",
+      "kind": "retracted",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/modernc.org/sqlite/@v/v1.64.0.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "modernc.org/libc",
+      "kind": "retracted",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/modernc.org/libc/@v/v1.83.0.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "github.com/moby/docker-image-spec",
+      "kind": "retracted",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/github.com/moby/docker-image-spec/@v/v1.3.1.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "github.com/envoyproxy/protoc-gen-validate",
+      "kind": "retracted",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/github.com/envoyproxy/protoc-gen-validate/@v/v1.3.3.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
       "module": "github.com/mattn/go-sqlite3",
       "kind": "retracted",
       "covered": false,
@@ -81,11 +162,515 @@
       "reason": "Exact reviewed rule is absent from the bundled Go registry."
     },
     {
+      "module": "cloud.google.com/go/storage",
+      "kind": "retracted",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/cloud.google.com/go/storage/@v/v1.71.1.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "github.com/AzureAD/microsoft-authentication-library-for-go",
+      "kind": "retracted",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/github.com/!azure!a!d/microsoft-authentication-library-for-go/@v/v1.10.1.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "github.com/GoogleCloudPlatform/opentelemetry-operations-go/exporter/metric",
+      "kind": "deprecated",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/github.com/!google!cloud!platform/opentelemetry-operations-go/exporter/metric/@v/v0.63.0.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "github.com/GoogleCloudPlatform/opentelemetry-operations-go/exporter/metric",
+      "kind": "retracted",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/github.com/!google!cloud!platform/opentelemetry-operations-go/exporter/metric/@v/v0.63.0.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "github.com/golang-jwt/jwt/v4",
+      "kind": "retracted",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/github.com/golang-jwt/jwt/v4/@v/v4.5.2.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "github.com/moby/sys/user",
+      "kind": "retracted",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/github.com/moby/sys/user/@v/v0.5.1.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "github.com/docker/docker-credential-helpers",
+      "kind": "retracted",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/github.com/docker/docker-credential-helpers/@v/v0.9.13.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "github.com/go-errors/errors",
+      "kind": "retracted",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/github.com/go-errors/errors/@v/v1.5.1.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "github.com/GoogleCloudPlatform/opentelemetry-operations-go/detectors/gcp",
+      "kind": "deprecated",
+      "covered": false,
+      "declaresReplacement": true,
+      "source": "https://proxy.golang.org/github.com/!google!cloud!platform/opentelemetry-operations-go/detectors/gcp/@v/v1.39.0.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "github.com/charmbracelet/lipgloss",
+      "kind": "deprecated",
+      "covered": false,
+      "declaresReplacement": true,
+      "source": "https://proxy.golang.org/github.com/charmbracelet/lipgloss/@v/v1.1.1.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "github.com/charmbracelet/lipgloss",
+      "kind": "retracted",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/github.com/charmbracelet/lipgloss/@v/v1.1.1.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "github.com/microcosm-cc/bluemonday",
+      "kind": "retracted",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/github.com/microcosm-cc/bluemonday/@v/v1.0.27.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "github.com/redis/go-redis/v9",
+      "kind": "retracted",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/github.com/redis/go-redis/v9/@v/v9.24.1.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc",
+      "kind": "retracted",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc/@v/v1.48.0.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "go.mongodb.org/mongo-driver",
+      "kind": "deprecated",
+      "covered": false,
+      "declaresReplacement": true,
+      "source": "https://proxy.golang.org/go.mongodb.org/mongo-driver/@v/v1.17.10.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "go.mongodb.org/mongo-driver",
+      "kind": "retracted",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/go.mongodb.org/mongo-driver/@v/v1.17.10.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "github.com/aws/aws-sdk-go",
+      "kind": "deprecated",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/github.com/aws/aws-sdk-go/@v/v1.55.8.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "github.com/tetratelabs/wazero",
+      "kind": "retracted",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/github.com/tetratelabs/wazero/@v/v1.12.0.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp",
+      "kind": "retracted",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp/@v/v1.48.0.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "github.com/aws/aws-sdk-go-v2/feature/s3/manager",
+      "kind": "deprecated",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/feature/s3/manager/@v/v1.23.34.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
       "module": "github.com/charmbracelet/bubbletea",
       "kind": "deprecated",
       "covered": false,
       "declaresReplacement": true,
       "source": "https://proxy.golang.org/github.com/charmbracelet/bubbletea/@v/v1.3.11.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "github.com/onsi/ginkgo",
+      "kind": "retracted",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/github.com/onsi/ginkgo/@v/v1.16.5.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "charm.land/lipgloss/v2",
+      "kind": "retracted",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/charm.land/lipgloss/v2/@v/v2.1.1.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "github.com/charmbracelet/bubbles",
+      "kind": "deprecated",
+      "covered": false,
+      "declaresReplacement": true,
+      "source": "https://proxy.golang.org/github.com/charmbracelet/bubbles/@v/v1.0.1.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "go.opentelemetry.io/otel/exporters/prometheus",
+      "kind": "retracted",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/go.opentelemetry.io/otel/exporters/prometheus/@v/v0.70.0.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "github.com/mdlayher/netlink",
+      "kind": "retracted",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/github.com/mdlayher/netlink/@v/v1.11.2.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "github.com/hashicorp/go-metrics",
+      "kind": "retracted",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/github.com/hashicorp/go-metrics/@v/v0.7.0.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "github.com/shirou/gopsutil/v3",
+      "kind": "retracted",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/github.com/shirou/gopsutil/v3/@v/v3.24.5.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc",
+      "kind": "retracted",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc/@v/v0.24.0.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "github.com/Azure/go-autorest/autorest/adal",
+      "kind": "deprecated",
+      "covered": false,
+      "declaresReplacement": true,
+      "source": "https://proxy.golang.org/github.com/!azure/go-autorest/autorest/adal/@v/v0.9.24.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "github.com/Azure/go-autorest/autorest/adal",
+      "kind": "retracted",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/github.com/!azure/go-autorest/autorest/adal/@v/v0.9.24.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "github.com/knadh/koanf/v2",
+      "kind": "retracted",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/github.com/knadh/koanf/v2/@v/v2.4.1.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp",
+      "kind": "retracted",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp/@v/v0.24.0.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "github.com/Azure/go-autorest/autorest/date",
+      "kind": "deprecated",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/github.com/!azure/go-autorest/autorest/date/@v/v0.3.1.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "github.com/Azure/go-autorest/logger",
+      "kind": "deprecated",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/github.com/!azure/go-autorest/logger/@v/v0.2.2.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "github.com/Azure/go-autorest/tracing",
+      "kind": "deprecated",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/github.com/!azure/go-autorest/tracing/@v/v0.6.1.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "github.com/Azure/go-autorest/autorest",
+      "kind": "deprecated",
+      "covered": false,
+      "declaresReplacement": true,
+      "source": "https://proxy.golang.org/github.com/!azure/go-autorest/autorest/@v/v0.11.30.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "gorm.io/driver/postgres",
+      "kind": "retracted",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/gorm.io/driver/postgres/@v/v1.6.3.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "charm.land/bubbletea/v2",
+      "kind": "retracted",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/charm.land/bubbletea/v2/@v/v2.2.0.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "github.com/go-gorp/gorp/v3",
+      "kind": "retracted",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/github.com/go-gorp/gorp/v3/@v/v3.1.0.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "github.com/hashicorp/consul/api",
+      "kind": "retracted",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/github.com/hashicorp/consul/api/@v/v1.35.1.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "github.com/gobuffalo/flect",
+      "kind": "retracted",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/github.com/gobuffalo/flect/@v/v1.0.3.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "github.com/pion/dtls/v3",
+      "kind": "retracted",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/github.com/pion/dtls/v3/@v/v3.1.16.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "github.com/sigstore/sigstore",
+      "kind": "retracted",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/github.com/sigstore/sigstore/@v/v1.11.4.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "github.com/gaissmai/bart",
+      "kind": "retracted",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/github.com/gaissmai/bart/@v/v0.30.0.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "github.com/hashicorp/go-msgpack/v2",
+      "kind": "retracted",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/github.com/hashicorp/go-msgpack/v2/@v/v2.1.5.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "github.com/gomodule/redigo",
+      "kind": "retracted",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/github.com/gomodule/redigo/@v/v1.9.3.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "github.com/refraction-networking/utls",
+      "kind": "retracted",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/github.com/refraction-networking/utls/@v/v1.8.2.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "github.com/swaggo/swag",
+      "kind": "retracted",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/github.com/swaggo/swag/@v/v1.16.6.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "github.com/vektah/gqlparser/v2",
+      "kind": "retracted",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/github.com/vektah/gqlparser/v2/@v/v2.5.64.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "go.opentelemetry.io/otel/exporters/jaeger",
+      "kind": "deprecated",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/go.opentelemetry.io/otel/exporters/jaeger/@v/v1.17.0.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "go.opentelemetry.io/otel/exporters/stdout/stdoutlog",
+      "kind": "retracted",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/go.opentelemetry.io/otel/exporters/stdout/stdoutlog/@v/v1.48.0.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "connectrpc.com/connect",
+      "kind": "retracted",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/connectrpc.com/connect/@v/v1.21.1.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "go.opentelemetry.io/collector/pdata",
+      "kind": "retracted",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/go.opentelemetry.io/collector/pdata/@v/v1.72.0.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "lukechampine.com/blake3",
+      "kind": "retracted",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/lukechampine.com/blake3/@v/v1.5.3.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "github.com/Azure/go-autorest/autorest/azure/cli",
+      "kind": "deprecated",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/github.com/!azure/go-autorest/autorest/azure/cli/@v/v0.4.7.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "go.opentelemetry.io/collector/featuregate",
+      "kind": "retracted",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/go.opentelemetry.io/collector/featuregate/@v/v1.72.0.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "github.com/Azure/go-autorest/autorest/to",
+      "kind": "deprecated",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/github.com/!azure/go-autorest/autorest/to/@v/v0.4.1.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "go.uber.org/dig",
+      "kind": "retracted",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/go.uber.org/dig/@v/v1.19.0.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "github.com/Azure/go-autorest/autorest/azure/auth",
+      "kind": "deprecated",
+      "covered": false,
+      "declaresReplacement": true,
+      "source": "https://proxy.golang.org/github.com/!azure/go-autorest/autorest/azure/auth/@v/v0.5.13.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "github.com/bufbuild/protocompile",
+      "kind": "retracted",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/github.com/bufbuild/protocompile/@v/v0.14.1.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "github.com/pion/sctp",
+      "kind": "retracted",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/github.com/pion/sctp/@v/v1.12.2.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "github.com/charmbracelet/glamour",
+      "kind": "deprecated",
+      "covered": false,
+      "declaresReplacement": true,
+      "source": "https://proxy.golang.org/github.com/charmbracelet/glamour/@v/v1.0.1.mod",
+      "reason": "Exact reviewed rule is absent from the bundled Go registry."
+    },
+    {
+      "module": "github.com/hashicorp/raft",
+      "kind": "retracted",
+      "covered": false,
+      "declaresReplacement": false,
+      "source": "https://proxy.golang.org/github.com/hashicorp/raft/@v/v1.8.0.mod",
       "reason": "Exact reviewed rule is absent from the bundled Go registry."
     },
     {
@@ -111,5 +696,12 @@
       "source": "https://proxy.golang.org/go.opentelemetry.io/otel/exporters/zipkin/@v/v1.48.0.mod"
     }
   ],
-  "skipped": []
+  "skipped": [
+    "Skipped go.opencensus.io: no representable public Go module PURL.",
+    "Skipped github.com/imdario/mergo: the latest go.mod declares dario.cat/mergo.",
+    "Skipped github.com/armon/go-metrics: the latest go.mod declares github.com/hashicorp/go-metrics.",
+    "Skipped github.com/go-ini/ini: the latest go.mod declares gopkg.in/ini.v1.",
+    "Skipped go4.org: no representable public Go module PURL.",
+    "Skipped go.starlark.net: no representable public Go module PURL."
+  ]
 }

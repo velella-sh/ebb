@@ -4,8 +4,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 
-import type { RegistryV2 } from "../../src/registry.js";
+import { type RegistryV2, validateRegistryV2 } from "../../src/registry.js";
 import { versContains } from "../../src/vers.js";
+import { hasArchiveReference } from "../../tools/archive-reference.js";
 import { goModuleCoverage } from "../../tools/coverage/go-module-deprecated.js";
 import { GO_MODULE_CANDIDATES } from "../../tools/importers/go-2.js";
 import { goImporterFor, rankedGoImporter } from "../../tools/importers/go-ranked.js";
@@ -87,11 +88,13 @@ test("counts only observed Go facts and matches exact reviewed ranges offline", 
   const report = goModuleCoverage(selection, { modules: observedModules, drafts }, registry);
   assert.equal(report.selectionSize, 10);
   assert.equal(report.observedModules, 9);
+  assert.equal(report.unobservedModules, 1);
   assert.equal(report.deprecatedModules, 6);
   assert.equal(report.deprecatedCovered, 6);
   assert.equal(report.deprecationsWithReplacement, 4);
   assert.equal(report.retractingModules, 3);
   assert.equal(report.retractionsCovered, 0);
+  assert.ok(report.evidence.filter(({ covered }) => !covered).every(({ reason }) => reason));
 });
 
 test("ignores deprecation on other directives and rejects modules with a mismatched declared path", async () => {
@@ -156,4 +159,21 @@ test("the opt-in importer requires a complete ranking before reading any module"
   await assert.rejects(rankedGoImporter(partial), /must contain all 3000 modules/);
   const importer = await rankedGoImporter("tools/importers/selection/go-top.json");
   assert.equal(importer.id, "go-2");
+});
+
+test("archived ranked Go drafts preserve exact retraction boundaries and pending review", async () => {
+  const draft = JSON.parse(await readFile("importer-drafts/go-ranked-review-sample.json", "utf8"));
+  const registry = validateRegistryV2({ schemaVersion: "ebb.registry.v2", ecosystem: "go", rules: draft.rules });
+  assert.equal(registry.rules.length, 5);
+  for (const rule of registry.rules) {
+    assert.equal(rule.provenance.reviewer, "pending-review");
+    assert.equal(rule.confidence, "likely");
+    assert.equal(rule.deadline, undefined);
+    assert.ok(rule.sources.every((source) => hasArchiveReference(source.archiveUrl, source.archivedAt)));
+  }
+  const sqlite = registry.rules.find(({ id }) => id === "go.module.github.com.mattn.go.sqlite3.retracted")!;
+  assert.ok(versContains(sqlite.vers, "v2.0.7+incompatible"));
+  assert.ok(!versContains(sqlite.vers, "v2.0.8+incompatible"));
+  const tea = registry.rules.find(({ id }) => id === "go.module.github.com.charmbracelet.bubbletea.deprecated")!;
+  assert.equal(tea.replacements?.[0]?.purl, "pkg:golang/charm.land/bubbletea/v2");
 });

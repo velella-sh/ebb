@@ -45,6 +45,7 @@ async function draftModule(context: ImporterContext, module: string): Promise<Im
     purl: goModulePurl(module),
     event: "deprecated",
     severity: "medium",
+    confidence: "likely",
     sources: [
       { title: `${module} ${latestVersion} go.mod`, url: sourceUrl },
       { title: `${module} package page`, url: `https://pkg.go.dev/${module}` },

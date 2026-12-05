@@ -296,5 +296,7 @@ separates the ranking size from the number of modules whose metadata was examine
 metadata reads out of the verified coverage denominator.
 
 The [ranked Go workflow](https://github.com/velella-sh/ebb/actions/workflows/go-selection.yml)
-requires `EBB_GO_RANKED=true` on the default branch. The monthly run uploads a selection for review.
-The weekly run uses the committed selection and uploads drafts. Both jobs have read-only repository permissions.
+requires `EBB_GO_RANKED=true` on the default branch. The monthly run captures a refreshed ranking and the
+weekly run reads the committed ranking. Both producers upload artifacts with read-only permissions. A separate
+job opens a selection-only or draft-only review PR. The bundled registry requires maintainer review. The
+weekly `go-2` freshness target is 30 days.
