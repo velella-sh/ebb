@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import { deadlineForVersion, isComponentRule, isIsoDate, type RegistryV2Rule } from "../../src/registry.js";
 import { normalizeVers, parseVers, versContains, versionScheme } from "../../src/vers.js";
 import { isoDate } from "./canonical.js";
+import { fingerprint } from "./diff.js";
 import { fieldList, parseFields } from "./image-variants.js";
 import { fetchJson, type DraftRule, type Importer, type ImporterContext } from "./types.js";
 
@@ -174,6 +175,7 @@ export async function collectImageTags(
   const tree = await fetchJson<{ truncated: boolean; tree: { type: string; path: string; sha: string }[] }>(
     context,
     `${api}/git/trees/${commit}?recursive=1`,
+    { redirect: "same-origin" },
   );
   if (tree.truncated) throw new Error("Docker Official Images tree is incomplete.");
   const official = new Map(
@@ -401,6 +403,24 @@ export async function readContainerTagInputs() {
   return { selection, mappings, rules };
 }
 
+/** Track tag assignments and linked claims even when they produce no eligible drafts. */
+export function containerTagReviewState(
+  snapshot: ImageTagSnapshot,
+  mappings: Record<string, ImageMapping>,
+  rules: readonly RegistryV2Rule[],
+): string {
+  const ids = new Set(Object.values(mappings).flatMap(({ ruleIds }) => ruleIds));
+  const state = {
+    images: snapshot.files.map(({ name, tags }) => ({ name, tags })),
+    inventoryChanges: snapshot.notes,
+    linkedRules: rules
+      .filter(({ id }) => ids.has(id))
+      .map((rule) => [rule.id, fingerprint(rule)] as const)
+      .sort(([left], [right]) => left.localeCompare(right)),
+  };
+  return `Container tag review state: ${createHash("sha256").update(JSON.stringify(state)).digest("hex")}`;
+}
+
 export const containerTagsImporter: Importer = {
   id: "container-tags",
   ecosystem: "container",
@@ -408,10 +428,14 @@ export const containerTagsImporter: Importer = {
   sources: [{ title: "Docker Official Images", url: repository }],
   async import(context) {
     const { selection, mappings, rules } = await readContainerTagInputs();
-    const { sha } = await fetchJson<{ sha: string }>(context, `${api}/commits/master`);
+    const { sha } = await fetchJson<{ sha: string }>(context, `${api}/commits/master`, { redirect: "same-origin" });
     const snapshot = await collectImageTags(context, selection, sha);
     const drafts = draftEndedImageLines(snapshot, endedImageLines(snapshot, mappings, rules), rules);
     for (const url of new Set(drafts.rules.map(({ sources }) => sources[0]!.url))) await context.fetchText(url);
+    drafts.notes.unshift(
+      containerTagReviewState(snapshot, mappings, rules),
+      `Current tag declarations: ${repository}/tree/${snapshot.commit}/library`,
+    );
     return drafts;
   },
 };

@@ -195,7 +195,7 @@ export async function execute(
     }
     return drafts;
   }
-  const githubToken = ["declared", "actions-archived"].includes(importer.id)
+  const githubToken = ["declared", "actions-archived", "container-tags"].includes(importer.id)
     ? (process.env.GH_TOKEN ?? process.env.GITHUB_TOKEN)
     : undefined;
   let live = liveContext(now, undefined, githubToken);

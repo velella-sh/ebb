@@ -266,6 +266,8 @@ The current pin omits `php:7.4-apache`, `tomcat:8.5`, and `golang:1.21`. Histori
 
 Reproduce the offline report with `node dist/tools/coverage/container-tags.js` and the pending-review rules with `node dist/tools/coverage/container-tags.js --drafts`. The report records counts for the current pin and lists historical declarations and conflicts with their own commits. The separate `container-tags-capture` command reads each policy-bearing image definition at the recorded commit, checks the Git blob, and writes the current snapshot for review.
 
+The weekly run compares the tag assignments and linked product rules to the reviewed state in `importer-drafts/container-tags-weekly.json`. Changes can open a draft pull request even when no currently declared tag yields a new lifecycle rule. The weekly file is separate from the historical review drafts.
+
 ## What importers are not
 
 - They do not decide what is true. A source can be wrong or ambiguous; the reviewer decides.
