@@ -313,7 +313,8 @@ test("data-release-6: verifies published release on clean machine with ebb updat
   assert.equal(verifyJob["runs-on"], "ubuntu-latest");
   assert.match(verifyJob.if ?? "", /needs\.release\.outputs\.published == 'true'/);
   const verifyCommands = verifyJob.steps.map((s) => s.run ?? "").join("\n");
-  assert.match(verifyCommands, /npm install -g @velella\/ebb/);
+  assert.match(verifyCommands, /npm ci --prefix tools\/ci-pins --ignore-scripts/);
+  assert.match(verifyCommands, /tools\/ci-pins\/node_modules\/\.bin\/ebb/);
   assert.match(verifyCommands, /ebb\(\) \{ node dist\/src\/bin\.js /);
   assert.match(verifyCommands, /ebb update --data-version "\$VERSION"/);
   assert.match(verifyCommands, /ebb verify "\$EBB_DATA_DIR\/data\/\$VERSION\/bundle\.json"/);
@@ -326,21 +327,32 @@ test("clean verification uses a capable npm CLI or builds the release CLI and ve
   const step = workflow.jobs.verify!.steps.find(
     ({ name }) => name === "Verify release with ebb update and ebb verify",
   )!;
-  const script = `npm() { printf 'npm %s\n' "$*"; }
-  ebb() {
+  const cli = join(cwd, "tools/ci-pins/node_modules/.bin/ebb");
+  await mkdir(join(cwd, "tools/ci-pins/node_modules/.bin"), { recursive: true });
+  await writeFile(
+    cli,
+    `#!/usr/bin/env bash
     if [ "$1" = '--help' ]; then
       [ "$SCENARIO" != 'modern' ] || printf '  ebb update [options]\n  ebb verify <file>\n'
     else
       printf 'published %s\n' "$*"
-    fi
-  }
+    fi`,
+    { mode: 0o755 },
+  );
+  const script = `npm() { printf 'npm %s\n' "$*"; }
   node() { printf 'built %s\n' "$*"; }
   ${step.run}`;
   for (const [scenario, prefix] of [
     ["modern", "published"],
     ["legacy", "built dist/src/bin.js"],
   ] as const) {
-    const result = runStep(cwd, script, { RUNNER_TEMP: cwd, SCENARIO: scenario, VERSION: "2026.12.03" });
+    const result = runStep(cwd, script, {
+      GITHUB_WORKSPACE: cwd,
+      RUNNER_TEMP: cwd,
+      SCENARIO: scenario,
+      VERSION: "2026.12.03",
+    });
+    assert.ok(result.stdout.includes("npm ci --prefix tools/ci-pins --ignore-scripts\n"));
     assert.equal(result.status, 0, result.stderr);
     assert.ok(result.stdout.includes(`${prefix} update --data-version 2026.12.03\n`));
     assert.ok(result.stdout.includes(`${prefix} verify ${cwd}/ebb-release-verification/data/2026.12.03/bundle.json\n`));

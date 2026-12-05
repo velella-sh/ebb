@@ -46,4 +46,5 @@ test("the visible report uses the recorded data and parser rejects unrelated res
     () => snapshotFrom({ ...recorded, repo: { ...recorded.repo, name: "github.com/example/ebb" } }),
     /valid result/,
   );
+  assert.throws(() => snapshotFrom({ ...recorded, checks: [{ score: 10 }] }), /invalid check/);
 });
