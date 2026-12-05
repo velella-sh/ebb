@@ -274,15 +274,24 @@ test("a pull request that touches no rule reports that nothing changed", async (
   }
 });
 
-test("--base checks new sources while --all treats all rules as unchanged", async () => {
+test("--base accepts new live sources and checks any supplied archive", async () => {
   const { root, base } = await repository();
   try {
-    const added = registryText().replace("https://example.com/request", "https://example.com/other");
-    await writeFile(join(root, "registry", "npm.json"), added);
+    const path = join(root, "registry", "npm.json");
+    const live = registryText().replace("https://example.com/request", "https://example.com/other");
+    await writeFile(path, live);
     await commit(root, "change source URL");
+    assert.equal((await runChangedRules({ root, base })).passed, true);
+
+    const archive = live.replace(
+      '"url": "https://example.com/other"',
+      '"url": "https://example.com/other", "archiveUrl": "https://web.archive.org/web/20260101000000/https://example.com/other", "archivedAt": "2026-01-01"',
+    );
+    await writeFile(path, archive);
+    await commit(root, "record an invalid archive");
     const result = await runChangedRules({ root, base });
     assert.equal(result.passed, false);
-    assert.match(renderChangedRulesText(result), /New source .* needs a real archiveUrl and archivedAt/);
+    assert.match(renderChangedRulesText(result), /New source .* has an invalid archiveUrl or archivedAt/);
     assert.equal((await runChangedRules({ root })).passed, true);
   } finally {
     await rm(root, { recursive: true, force: true });
