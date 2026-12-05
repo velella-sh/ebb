@@ -1650,7 +1650,7 @@
         {
           "title": "Drupal release policy (vendor)",
           "url": "https://www.drupal.org/about/core/policies/core-release-cycles/schedule",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261124002033/https://www.drupal.org/about/core/policies/core-release-cycles/schedule",
           "archivedAt": "2026-11-24"
         },
@@ -1660,11 +1660,18 @@
           "accessedAt": "2026-11-28",
           "archiveUrl": "https://web.archive.org/web/20261005003246/https://github.com/docker-library/official-images/blob/master/library/drupal",
           "archivedAt": "2026-10-05"
+        },
+        {
+          "title": "Drupal core 11.4.0 release record",
+          "url": "https://www.drupal.org/project/drupal/releases/11.4.0",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261110090415/https://www.drupal.org/project/drupal/releases/11.4.0",
+          "archivedAt": "2026-11-10"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-20",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -1724,7 +1731,14 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "x-release-line-deadlines": {
+        "6": "2016-02-24",
+        "7": "2025-01-05",
+        "8": "2021-11-17",
+        "9": "2023-11-01",
+        "10.5": "2026-07-01"
+      }
     },
     {
       "id": "container.traefik.eol-3.6-and-older",
@@ -1945,7 +1959,7 @@
       "vers": "vers:semver/<7.6.0",
       "event": "end-of-life",
       "title": "Couchbase Server image release lines 7.2 and older are end-of-life",
-      "summary": "These Couchbase Server release lines are past their end-of-life date in the vendor's lifecycle schedule (7.2 reached end of life in July 2026; 7.6 is supported until March 2027).",
+      "summary": "These Couchbase Server release lines no longer receive vendor support. Couchbase marks the software end-of-life on the first day after the last month of support in its published schedule.",
       "severity": "high",
       "replacement": "A couchbase image on a supported release line",
       "replacements": [
@@ -1957,14 +1971,14 @@
           "note": "Couchbase lists Server 8.0 for maintenance through October 2028. Check the supported platform, edition, and upgrade path."
         }
       ],
-      "deadline": "2026-07-31",
+      "deadline": "2026-08-01",
       "sources": [
         {
-          "title": "Couchbase software lifecycle schedules",
+          "title": "Couchbase Software Lifecycle Schedules",
           "url": "https://www.couchbase.com/support-policy/EOL/",
-          "accessedAt": "2026-11-28",
-          "archiveUrl": "https://web.archive.org/web/20261020000000/https://www.couchbase.com/support-policy/EOL/",
-          "archivedAt": "2026-10-20"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261205032153/https://www.couchbase.com/support-policy/EOL/",
+          "archivedAt": "2026-12-05"
         },
         {
           "title": "Couchbase enterprise software support policy",
@@ -1983,7 +1997,7 @@
       ],
       "provenance": {
         "observedAt": "2026-10-20",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -2037,7 +2051,32 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "x-release-line-deadlines": {
+        "1.8": "2015-02-01",
+        "2.0": "2015-07-01",
+        "2.1": "2016-01-01",
+        "2.2": "2016-04-01",
+        "2.5": "2017-01-01",
+        "3.0": "2017-05-01",
+        "3.1": "2018-03-01",
+        "4.0": "2018-05-01",
+        "4.1": "2019-05-01",
+        "4.5": "2019-05-01",
+        "4.6": "2019-09-01",
+        "5.0": "2021-11-01",
+        "5.1": "2021-11-01",
+        "5.5": "2021-11-01",
+        "6.0": "2022-11-01",
+        "6.5": "2022-11-01",
+        "6.6": "2023-11-01",
+        "7.0": "2025-08-01",
+        "7.1": "2025-08-01",
+        "7.2": "2026-08-01"
+      },
+      "x-ical": {
+        "sequence": 1
+      }
     },
     {
       "id": "container.couchdb.eol-3.3-and-older",
@@ -2168,9 +2207,9 @@
         {
           "title": "phpMyAdmin downloads and version support policy",
           "url": "https://www.phpmyadmin.net/downloads/",
-          "accessedAt": "2026-11-28",
-          "archiveUrl": "https://web.archive.org/web/20261129102027/https://www.phpmyadmin.net/downloads/",
-          "archivedAt": "2026-11-29"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261201114459/https://www.phpmyadmin.net/downloads/",
+          "archivedAt": "2026-12-01"
         },
         {
           "title": "Docker Official Image tags for phpmyadmin",
@@ -2182,7 +2221,7 @@
       ],
       "provenance": {
         "observedAt": "2026-10-20",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -2242,7 +2281,18 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "x-release-line-deadlines": {
+        "4.0": "2017-04-01",
+        "4.1": "2015-01-01",
+        "4.2": "2015-07-01",
+        "4.3": "2015-10-01",
+        "4.4": "2016-10-01",
+        "4.5": "2016-04-01",
+        "4.6": "2017-04-01",
+        "4.7": "2018-04-07",
+        "4.8": "2019-06-04"
+      }
     },
     {
       "id": "container.ubuntu.eol-20.04-and-older",
@@ -2251,7 +2301,7 @@
       "vers": "vers:semver/<20.10.0",
       "event": "end-of-life",
       "title": "Ubuntu image release lines 20.04 and older are past standard support end-of-life",
-      "summary": "These Ubuntu releases no longer receive standard security updates from the vendor.",
+      "summary": "These releases reached the end of standard support by 29 May 2025, when Canonical moved Ubuntu 20.04 LTS to Extended Security Maintenance. Each recorded line has its own support end date.",
       "severity": "high",
       "replacement": "An ubuntu image on a supported release line",
       "replacements": [
@@ -2263,7 +2313,7 @@
           "note": "Choose an official Ubuntu 24.04 image and rebuild the container."
         }
       ],
-      "deadline": "2025-05-31",
+      "deadline": "2025-05-29",
       "sources": [
         {
           "title": "Ubuntu release cycle",
@@ -2278,11 +2328,39 @@
           "accessedAt": "2026-11-28",
           "archiveUrl": "https://web.archive.org/web/20261129052751/https://github.com/docker-library/official-images/blob/master/library/ubuntu",
           "archivedAt": "2026-11-29"
+        },
+        {
+          "title": "Ubuntu Release Team release archive",
+          "url": "https://ubuntu.com/project/docs/release-team/list-of-releases/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261129134743/https://ubuntu.com/project/docs/release-team/list-of-releases/",
+          "archivedAt": "2026-11-29"
+        },
+        {
+          "title": "Ubuntu 14.04 basic support ended 25 April 2019",
+          "url": "https://lists.ubuntu.com/archives/ubuntu-announce/2019-May/000244.html",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20240803141446/https://lists.ubuntu.com/archives/ubuntu-announce/2019-May/000244.html",
+          "archivedAt": "2024-08-03"
+        },
+        {
+          "title": "Ubuntu 18.04 standard support ended 31 May 2023",
+          "url": "https://lists.ubuntu.com/archives/ubuntu-security-announce/2023-June/007463.html",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260621005340/https://lists.ubuntu.com/archives/ubuntu-security-announce/2023-June/007463.html",
+          "archivedAt": "2026-06-21"
+        },
+        {
+          "title": "Ubuntu 20.04 standard support ended 29 May 2025",
+          "url": "https://lists.ubuntu.com/archives/ubuntu-announce/2025-May/000312.html",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260820133610/https://lists.ubuntu.com/archives/ubuntu-announce/2025-May/000312.html",
+          "archivedAt": "2026-08-20"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-26",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -2341,7 +2419,43 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "x-release-line-deadlines": {
+        "4.10": "2006-04-30",
+        "5.4": "2006-10-31",
+        "5.10": "2007-04-13",
+        "6.6": "2011-06-01",
+        "6.10": "2008-04-26",
+        "7.4": "2008-10-19",
+        "7.10": "2009-04-18",
+        "8.4": "2013-05-09",
+        "8.10": "2010-04-30",
+        "9.4": "2010-10-23",
+        "9.10": "2011-04-30",
+        "10.4": "2015-04-30",
+        "10.10": "2012-04-10",
+        "11.4": "2012-10-28",
+        "11.10": "2013-05-09",
+        "12.4": "2017-04-28",
+        "12.10": "2014-05-16",
+        "13.4": "2014-01-27",
+        "13.10": "2014-07-17",
+        "14.4": "2019-04-25",
+        "14.10": "2015-07-23",
+        "15.4": "2016-02-04",
+        "15.10": "2016-07-28",
+        "16.10": "2017-07-20",
+        "17.4": "2018-01-13",
+        "17.10": "2018-07-19",
+        "18.4": "2023-05-31",
+        "18.10": "2019-07-18",
+        "19.4": "2020-01-23",
+        "19.10": "2020-07-17",
+        "20.4": "2025-05-29"
+      },
+      "x-ical": {
+        "sequence": 1
+      }
     },
     {
       "id": "container.ubuntu.eol-22.04",
@@ -2968,7 +3082,7 @@
       "vers": "vers:semver/<22.0.0",
       "event": "end-of-life",
       "title": "Ubuntu releases before 22.04 LTS are past standard support",
-      "summary": "Ubuntu 20.04 LTS, the newest release this range covers, stopped receiving standard security updates on 2025-05-31; interim releases in the range ended earlier. Extended Security Maintenance is a separate paid subscription.",
+      "summary": "These releases reached the end of standard support by 29 May 2025, when Canonical moved Ubuntu 20.04 LTS to Extended Security Maintenance. Each recorded line has its own support end date.",
       "severity": "high",
       "replacement": "An Ubuntu release in standard support, such as 24.04 LTS",
       "replacements": [
@@ -2980,7 +3094,7 @@
           "note": "Canonical lists standard security maintenance for Ubuntu 24.04 through May 2029. Follow the supported release upgrade sequence."
         }
       ],
-      "deadline": "2025-05-31",
+      "deadline": "2025-05-29",
       "sources": [
         {
           "title": "Ubuntu release cycle",
@@ -2988,11 +3102,39 @@
           "accessedAt": "2026-11-28",
           "archiveUrl": "https://web.archive.org/web/20261128210756/https://ubuntu.com/about/release-cycle",
           "archivedAt": "2026-11-28"
+        },
+        {
+          "title": "Ubuntu Release Team release archive",
+          "url": "https://ubuntu.com/project/docs/release-team/list-of-releases/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261129134743/https://ubuntu.com/project/docs/release-team/list-of-releases/",
+          "archivedAt": "2026-11-29"
+        },
+        {
+          "title": "Ubuntu 14.04 basic support ended 25 April 2019",
+          "url": "https://lists.ubuntu.com/archives/ubuntu-announce/2019-May/000244.html",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20240803141446/https://lists.ubuntu.com/archives/ubuntu-announce/2019-May/000244.html",
+          "archivedAt": "2024-08-03"
+        },
+        {
+          "title": "Ubuntu 18.04 standard support ended 31 May 2023",
+          "url": "https://lists.ubuntu.com/archives/ubuntu-security-announce/2023-June/007463.html",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260621005340/https://lists.ubuntu.com/archives/ubuntu-security-announce/2023-June/007463.html",
+          "archivedAt": "2026-06-21"
+        },
+        {
+          "title": "Ubuntu 20.04 standard support ended 29 May 2025",
+          "url": "https://lists.ubuntu.com/archives/ubuntu-announce/2025-May/000312.html",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260820133610/https://lists.ubuntu.com/archives/ubuntu-announce/2025-May/000312.html",
+          "archivedAt": "2026-08-20"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -3046,7 +3188,46 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
+      "x-release-line-deadlines": {
+        "4.10": "2006-04-30",
+        "5.4": "2006-10-31",
+        "5.10": "2007-04-13",
+        "6.6": "2011-06-01",
+        "6.10": "2008-04-26",
+        "7.4": "2008-10-19",
+        "7.10": "2009-04-18",
+        "8.4": "2013-05-09",
+        "8.10": "2010-04-30",
+        "9.4": "2010-10-23",
+        "9.10": "2011-04-30",
+        "10.4": "2015-04-30",
+        "10.10": "2012-04-10",
+        "11.4": "2012-10-28",
+        "11.10": "2013-05-09",
+        "12.4": "2017-04-28",
+        "12.10": "2014-05-16",
+        "13.4": "2014-01-27",
+        "13.10": "2014-07-17",
+        "14.4": "2019-04-25",
+        "14.10": "2015-07-23",
+        "15.4": "2016-02-04",
+        "15.10": "2016-07-28",
+        "16.10": "2017-07-20",
+        "17.4": "2018-01-13",
+        "17.10": "2018-07-19",
+        "18.4": "2023-05-31",
+        "18.10": "2019-07-18",
+        "19.4": "2020-01-23",
+        "19.10": "2020-07-17",
+        "20.4": "2025-05-29",
+        "20.10": "2021-07-22",
+        "21.4": "2022-01-20",
+        "21.10": "2022-07-14"
+      },
+      "x-ical": {
+        "sequence": 1
+      }
     },
     {
       "id": "container.host-debian.end-of-active-support-12",

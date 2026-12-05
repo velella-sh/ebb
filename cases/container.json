@@ -292,6 +292,11 @@
     },
     {
       "purl": "pkg:docker/library/drupal",
+      "version": "9.5.0",
+      "rules": ["container.drupal.eol-10.5-and-older"]
+    },
+    {
+      "purl": "pkg:docker/library/drupal",
       "version": "10.6.0",
       "rules": []
     },
@@ -332,12 +337,22 @@
     },
     {
       "purl": "pkg:docker/library/couchbase",
+      "version": "7.1.0",
+      "rules": ["container.couchbase.eol-7.2-and-older"]
+    },
+    {
+      "purl": "pkg:docker/library/couchbase",
       "version": "7.6.0",
       "rules": []
     },
     {
       "purl": "pkg:docker/library/phpmyadmin",
       "version": "1.0.0",
+      "rules": ["container.phpmyadmin.eol-4.8-and-older"]
+    },
+    {
+      "purl": "pkg:docker/library/phpmyadmin",
+      "version": "4.8.5",
       "rules": ["container.phpmyadmin.eol-4.8-and-older"]
     },
     {

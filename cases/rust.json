@@ -2,6 +2,11 @@
   "cases": [
     {
       "purl": "pkg:generic/rust",
+      "version": "1.95.0",
+      "rules": ["rust.toolchain.end-of-support-1.98-and-older"]
+    },
+    {
+      "purl": "pkg:generic/rust",
       "version": "1.98.0",
       "rules": ["rust.toolchain.end-of-support-1.98-and-older"]
     },

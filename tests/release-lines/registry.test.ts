@@ -41,3 +41,42 @@ test("RHEL point-release date takes precedence for 7.8", () => {
   assert.equal(match("7.8.0")?.date, "2020-09-30");
   assert.equal(match("7.9.0")?.date, "2024-06-30");
 });
+
+test("Ubuntu image and host checks use the vendor's exact standard-support dates", () => {
+  const end = (purl: string, version: string, ruleId: string) =>
+    check(purl, version, { asOf }).matches.find((match) => match.ruleId === ruleId)?.date;
+  const image = "container.ubuntu.eol-20.04-and-older";
+  const host = "container.host-ubuntu.eol-22.04-and-older";
+  assert.equal(end("pkg:docker/library/ubuntu", "19.10", image), "2020-07-17");
+  assert.equal(end("pkg:docker/library/ubuntu", "20.04.1", image), "2025-05-29");
+  assert.equal(end("pkg:docker/library/ubuntu", "16.04", image), null);
+  assert.equal(end("pkg:docker/library/ubuntu", "20.10", image), undefined);
+  assert.equal(end("pkg:generic/ubuntu", "21.10", host), "2022-07-14");
+  assert.equal(end("pkg:generic/ubuntu", "22.04", host), undefined);
+});
+
+test("Couchbase and Drupal image checks distinguish old release lines", () => {
+  assert.equal(check("pkg:docker/library/couchbase", "7.1.6", { asOf }).matches[0]?.date, "2025-08-01");
+  assert.equal(check("pkg:docker/library/couchbase", "7.2.9", { asOf }).matches[0]?.date, "2026-08-01");
+  assert.equal(check("pkg:docker/library/couchbase", "7.6.0", { asOf }).matches[0], undefined);
+  assert.equal(check("pkg:docker/library/drupal", "9.5.0", { asOf }).matches[0]?.date, "2023-11-01");
+  assert.equal(check("pkg:docker/library/drupal", "10.5.8", { asOf }).matches[0]?.date, "2026-07-01");
+  assert.equal(check("pkg:docker/library/drupal", "10.6.0", { asOf }).matches[0], undefined);
+});
+
+test("phpMyAdmin uses the security deadline when the vendor lists a separate date", () => {
+  const match = (version: string) => check("pkg:docker/library/phpmyadmin", version, { asOf }).matches[0];
+  assert.equal(match("4.0.10")?.date, "2017-04-01");
+  assert.equal(match("4.8.5")?.date, "2019-06-04");
+  assert.equal(match("4.9.0"), undefined);
+});
+
+test("rolling Rust and Dart support dates start with the documented stable-only policy", () => {
+  const match = (runtime: string, version: string) => check(`pkg:generic/${runtime}`, version, { asOf }).matches[0];
+  assert.equal(match("rust", "1.95.0")?.date, "2026-05-28");
+  assert.equal(match("rust", "1.98.1")?.date, "2026-10-01");
+  assert.equal(match("rust", "1.87.0")?.date, null);
+  assert.equal(match("dart", "2.18.6")?.date, "2023-01-24");
+  assert.equal(match("dart", "2.19.6")?.date, "2023-05-10");
+  assert.equal(match("dart", "2.15.0")?.date, null);
+});

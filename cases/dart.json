@@ -2,6 +2,11 @@
   "cases": [
     {
       "purl": "pkg:generic/dart",
+      "version": "2.18.6",
+      "rules": ["dart.sdk.end-of-support-2-and-older"]
+    },
+    {
+      "purl": "pkg:generic/dart",
       "version": "3.12.0",
       "rules": ["dart.sdk.end-of-support-3.12"]
     },

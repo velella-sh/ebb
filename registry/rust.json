@@ -29,17 +29,20 @@
         {
           "title": "Rust security policy",
           "url": "https://www.rust-lang.org/policies/security",
-          "accessedAt": "2026-11-28"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261113152656/https://rust-lang.org/policies/security/",
+          "archivedAt": "2026-11-13"
         },
         {
           "title": "Rust release notes (release dates)",
           "url": "https://github.com/rust-lang/rust/blob/master/RELEASES.md",
-          "accessedAt": "2026-11-28"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/rust-lang/rust/b940084d7eb6a299eb4bfeb8e34901bc051e7ac4/RELEASES.md"
         }
       ],
       "provenance": {
         "observedAt": "2026-11-15",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -108,7 +111,20 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "x-release-line-deadlines": {
+        "1.88": "2025-08-07",
+        "1.89": "2025-09-18",
+        "1.90": "2025-10-30",
+        "1.91": "2025-12-11",
+        "1.92": "2026-01-22",
+        "1.93": "2026-03-05",
+        "1.94": "2026-04-16",
+        "1.95": "2026-05-28",
+        "1.96": "2026-07-09",
+        "1.97": "2026-08-20",
+        "1.98": "2026-10-01"
+      }
     },
     {
       "id": "rust.toolchain.end-of-support-1.99-and-older",
