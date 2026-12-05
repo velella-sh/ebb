@@ -3,6 +3,7 @@
 //   node dist/tools/importers/run.js --list
 //   node dist/tools/importers/run.js <importer-id> [--out drafts.json] [--now YYYY-MM-DD]
 //                                    [--record responses.json | --replay responses.json]
+//   node dist/tools/importers/run.js go-2 --go-selection tools/importers/selection/go-top.json
 // PyPI importers also accept --pypi-selection FILE and --pypi-cache DIRECTORY.
 //
 // This is maintainer tooling and scheduled CI. Scans never use importers or the network.
@@ -264,6 +265,13 @@ export async function main(argv: string[]): Promise<number> {
     const names = [...PYPI_CANDIDATES, ...packages.map(({ name }) => name)];
     importer = id === "pypi-status" ? pypiStatus(names) : pypiInactive(names);
   }
+  const goSelectionPath = values.get("--go-selection");
+  if (goSelectionPath) {
+    if (id !== "go-2") throw new ImporterError("--go-selection is only supported by go-2.");
+    const { rankedGoImporter } = await import("./go-ranked.js");
+    importer = await rankedGoImporter(goSelectionPath);
+  }
+
   const nugetSelectionPath = values.get("--nuget-selection");
   if (nugetSelectionPath) {
     if (id !== "dotnet-2") throw new ImporterError("--nuget-selection is only supported by dotnet-2.");

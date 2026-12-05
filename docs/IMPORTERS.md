@@ -77,7 +77,7 @@ The drafting jobs have read-only permissions. Proposal jobs can push their draft
 | `dotnet-2` | `dotnet` | The NuGet registration API: drafts publisher-flagged ranges of stable listed versions, keeps reason, message and alternate range, and requires a complete major for CriticalBugs-only notices. The weekly check uses explicit seeds by default. Setting `EBB_NUGET_RANKED=true` enables draft PRs and monthly ranking refresh, with ranked scanning only from a complete 5,000-name selection. | `tools/importers/dotnet-candidates.ts`, `tools/importers/selection/nuget-top.json` |
 | `endoflife-date` | `container` | The endoflife.date API v1 as an index over a sorted candidate list: one "and older" `end-of-life` rule per official Docker image. A product is drafted only with an official image and a release-policy link to the vendor's own page, which becomes the first source; endoflife.date is cited only as an index. | `tools/importers/endoflife-candidates.ts` |
 | `go-1` | `go` | The Go release history and support policy: one `end-of-support` rule per Go release line that has lost support, from the "two newest major releases" policy. | none |
-| `go-2` | `go` | Go module proxy deprecation paragraphs and version retractions. The monthly [Go selection](https://github.com/velella-sh/ebb/blob/main/tools/importers/selection/go-top.json) ranks requirements from root `go.mod` files, and the six previously followed modules remain in scope. | `tools/importers/go-2.ts` |
+| `go-2` | `go` | Official Go proxy deprecations for six reviewed modules. An optional [ranked selection](https://github.com/velella-sh/ebb/blob/main/tools/importers/selection/go-top.json) adds explicit version retractions. | `tools/importers/go-2.ts` |
 | `java-1` | `java` | The Oracle Java SE Support Roadmap and the Eclipse Temurin support page: one `end-of-support` rule per group of non-LTS JDK feature releases whose last Premier Support month is over, citing Temurin where it lists a release as EOSL. LTS releases are never drafted. The sources give a month, so the rules have no `deadline`. | none |
 | `java-2` | `java` | Maven Central: dependencies whose own POM declares a `<relocation>` to new coordinates, found by walking down from the newest version while each POM keeps the same relocation. A relocation that only changes the version is skipped. | `tools/importers/maven-candidates.ts` |
 | `kubernetes-1` | `kubernetes` | The Kubernetes Deprecated API Migration Guide: one `removed` rule per group, kind, and API version the guide says is no longer served. The guide names the release, not a date, so the `deadline` is the date of that release's announcement on kubernetes.io, from a small dated table in the importer. | none |
@@ -250,7 +250,8 @@ The version importer groups adjacent majors only when all their observed stable 
 Both rehearsal modes write drafts with pending reviewer provenance. Archive evidence and review belong to the maintainer acceptance step. The regular weekly importer continues to use its existing hand-reviewed candidate list until the ranked inventory and evidence requirements are complete.
 
 The [ranked npm workflow](https://github.com/velella-sh/ebb/actions/workflows/npm-ranked.yml) is disabled unless the repository explicitly sets `EBB_NPM_RANKED=true`. The monthly path can propose a PR for the selection file only. The weekly path requires that committed selection and uploads draft and coverage artifacts with read-only repository permissions.
-### Go module selection and retractions
+
+## Go module selection and retractions
 
 The monthly selection searches the 1,000 most-starred Go repositories returned by
 [GitHub Search](https://docs.github.com/en/rest/search/search#search-repositories). Each root `go.mod` contributes
@@ -258,7 +259,7 @@ at most once per required module. Indirect requirements count. A `replace` direc
 requirement. Repository names, default branches and manifest SHA-256 digests are recorded alongside the ranking.
 The GitHub list and default branches can change between refreshes.
 
-The weekly `go-2` importer reads the Go proxy's latest module files. A retraction drafts a
+The default `go-2` run reads deprecations for the six reviewed modules. Passing `--go-selection tools/importers/selection/go-top.json` also reads the ranked modules and drafts retractions. A retraction drafts a
 `deprecated` event limited to the exact versions or inclusive ranges the author retracted. Its rationale
 comes from the directive's comments. Neither a deprecation paragraph nor a retraction sets an Ebb deadline.
 A replacement must be named by the author and resolve to its own non-deprecated module on the Go proxy.
@@ -267,3 +268,7 @@ The maintainer confirms each draft's archive and review evidence before applying
 The [coverage snapshot](https://github.com/velella-sh/ebb/blob/main/metrics/coverage/go-module-deprecated.json)
 separates the ranking size from the number of modules whose metadata was examined. This keeps incomplete
 metadata reads out of the verified coverage denominator.
+
+The [ranked Go workflow](https://github.com/velella-sh/ebb/actions/workflows/go-selection.yml)
+requires `EBB_GO_RANKED=true` on the default branch. The monthly run uploads a selection for review.
+The weekly run uses the committed selection and uploads drafts. Both jobs have read-only repository permissions.
