@@ -116,6 +116,11 @@
       "import": "./dist/src/compat.js",
       "default": "./dist/src/compat.js"
     },
+    "./sbom": {
+      "types": "./dist/src/sbom/index.d.ts",
+      "import": "./dist/src/sbom/index.js",
+      "default": "./dist/src/sbom/index.js"
+    },
     "./mcp": {
       "types": "./dist/src/mcp/index.d.ts",
       "import": "./dist/src/mcp/index.js",

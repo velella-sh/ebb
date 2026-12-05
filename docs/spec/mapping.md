@@ -37,7 +37,7 @@ A rule with replacement guidance adds a `replacement` object containing `text` i
 
 ### ELF-SBOM-03
 
-For CycloneDX 1.5–1.7 JSON, write the following component properties and external references:
+For CycloneDX 1.3–1.7 JSON, write the following component properties and external references:
 
 | Field | Value |
 | --- | --- |
@@ -46,7 +46,7 @@ For CycloneDX 1.5–1.7 JSON, write the following component properties and exter
 | `properties[].name` = `ebb:lifecycle:ruleId` | `value` is the plain rule ID. |
 | `properties[].name` = `ebb:lifecycle:evidenceUrl` | `value` is a JSON string containing `{"ruleId":"…","url":"…"}`, one property per source URL per rule. |
 | `properties[].name` = `ebb:lifecycle:replacement` | `value` is a JSON string containing `ruleId` and the available `text` and `targets` fields. |
-| `externalReferences[]` | `type` is `evidence`. Set `url` to the rule snapshot URL or an original source URL. The rule reference's `comment` records the event and any confirmed day. Source references use the comment `Ebb lifecycle source`. |
+| `externalReferences[]` | `type` is `documentation` in 1.3–1.4 and `evidence` in 1.5–1.7. Set `url` to the rule snapshot URL or an original source URL. The rule reference's `comment` records the event and any confirmed day. Source references use the comment `Ebb lifecycle source`. |
 
 For a rule reference, the comment begins with `Ebb lifecycle: <event>`. A day, when present, is appended as ` (<YYYY-MM-DD>)`. Ebb appends `; Ebb fields: <name>=<date>` for a standard property it wrote and `; ebb:lifecycle:properties <json>` for project properties it wrote. The latter is a JSON array of `{ "name": "...", "value": "..." }` objects. These suffixes let a refresh remove the previously written values.
 
@@ -78,7 +78,7 @@ Keep the package's `externalRef[]` rule reference with `type: "ExternalRef"`, on
 
 Each match adds a graph node with `type: "Annotation"`, `annotationType: "other"`, `contentType: "application/json"` and `subject` equal to the package's `spdxId`. The string `statement` carries the same JSON object as the SPDX 2.3 `comment`. The annotation `spdxId` takes the form `urn:ebb:lifecycle:annotation:<encoded-subject>:<encoded-rule-id>`.
 
-Each annotation has inline `creationInfo` with `type: "CreationInfo"`, the document context's `specVersion`, the UTC `created` timestamp at second precision and `createdBy: ["urn:ebb:lifecycle:annotator"]`. The emitter supplies the graph node `{ "type": "SoftwareAgent", "spdxId": "urn:ebb:lifecycle:annotator", "name": "Ebb" }` with the same creation info fields when it is absent.
+Each annotation has inline `creationInfo` with `type: "CreationInfo"`, the document context's `specVersion`, the UTC `created` timestamp at second precision and `createdBy: ["urn:ebb:lifecycle:annotator"]`. The emitter supplies the graph node `{ "type": "SoftwareAgent", "spdxId": "urn:ebb:lifecycle:annotator", "name": "Ebb" }` with the same creation info fields when it is absent. A compact standalone package may be moved into the top-level `@graph` alongside the new nodes. When a document has an explicit `element` collection, include the IDs of annotations added for its package members and their annotator. Remove references to replaced annotations that no longer exist.
 
 ## References
 

@@ -1,5 +1,6 @@
 import {
   type JsonRecord,
+  type SbomLifecycle,
   type SbomSummary,
   evidenceComment,
   evidenceFor,
@@ -33,12 +34,18 @@ function ownedProperties(ref: JsonRecord): JsonRecord[] {
   }
 }
 
-function enrichComponent(component: JsonRecord, summary: SbomSummary): void {
-  const evidence = evidenceFor(component, component.purl, component.version, summary);
+function enrichComponent(
+  component: JsonRecord,
+  summary: SbomSummary,
+  type: "documentation" | "evidence",
+  ebb: SbomLifecycle | undefined,
+): void {
+  const evidence = evidenceFor(component, component.purl, component.version, summary, ebb);
   const refs = records(component.externalReferences, "externalReferences");
-  const old = refs.filter((ref) => ref.type === "evidence" && isEbbReference(ref.url, ref.comment));
+  const profileRefs = refs.filter((ref) => ref.type === type);
+  const old = profileRefs.filter((ref) => isEbbReference(ref.url, ref.comment));
   const retainedRefs = refs.filter(
-    (ref) => !old.includes(ref) && !(ref.type === "evidence" && ref.comment === sourceComment),
+    (ref) => !old.includes(ref) && !(profileRefs.includes(ref) && ref.comment === sourceComment),
   );
   if (!evidence.length && retainedRefs.length === refs.length) return;
 
@@ -86,24 +93,25 @@ function enrichComponent(component: JsonRecord, summary: SbomSummary): void {
     );
     properties.push(...owned);
     const ownership = owned.length ? propertyMarker + JSON.stringify(owned) : "";
-    return { type: "evidence", url: entry.url, comment: evidenceComment(entry, writes) + ownership };
+    return { type, url: entry.url, comment: evidenceComment(entry, writes) + ownership };
   });
 
   if (properties.length || component.properties !== undefined) component.properties = properties;
-  const knownUrls = new Set([...retainedRefs, ...added].filter((ref) => ref.type === "evidence").map((ref) => ref.url));
+  const knownUrls = new Set([...retainedRefs, ...added].filter((ref) => ref.type === type).map((ref) => ref.url));
   const sources = [...new Set(evidence.flatMap((entry) => entry.evidenceUrls))]
     .filter((url) => !knownUrls.has(url))
-    .map((url) => ({ type: "evidence", url, comment: sourceComment }));
+    .map((url) => ({ type, url, comment: sourceComment }));
   component.externalReferences = [...retainedRefs, ...added, ...sources];
 }
 
-export function enrichCycloneDx(document: JsonRecord, summary: SbomSummary): void {
+export function enrichCycloneDx(document: JsonRecord, summary: SbomSummary, ebb: SbomLifecycle | undefined): void {
+  const type = document.specVersion === "1.3" || document.specVersion === "1.4" ? "documentation" : "evidence";
   const components = [...records(document.components, "components")];
   if (isRecord(document.metadata) && isRecord(document.metadata.component))
     components.unshift(document.metadata.component);
 
   for (const component of components) {
-    enrichComponent(component, summary);
+    enrichComponent(component, summary, type, ebb);
     for (const child of records(component.components, "components")) components.push(child);
     if (isRecord(component.pedigree)) {
       for (const key of ["ancestors", "descendants", "variants"]) {

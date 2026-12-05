@@ -209,7 +209,8 @@ function requireVersionInput(version: string): string {
   return normalised;
 }
 
-function endOfLifeMonthFromRule(rule: RegistryV2Rule): string | undefined {
+/** @internal Returns a month-precision lifecycle deadline when declared by the rule. */
+export function endOfLifeMonthFromRule(rule: RegistryV2Rule): string | undefined {
   for (const [key, value] of Object.entries(rule)) {
     if (!key.startsWith("x-") || typeof value !== "object" || value === null) continue;
     const month = (value as Record<string, unknown>).endOfLifeMonth;
