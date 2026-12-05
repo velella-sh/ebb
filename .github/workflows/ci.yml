@@ -17,20 +17,16 @@ concurrency:
 
 jobs:
   check:
-    name: check (node ${{ matrix.node }})
+    name: check (node 24)
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    strategy:
-      fail-fast: false
-      matrix:
-        node: ["22", "24"]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
       - uses: $/.github/actions/setup
         with:
-          node-version: ${{ matrix.node }}
+          node-version: "24"
           cache: npm
       - name: Install Playwright browsers
         run: npx playwright install --with-deps chromium firefox webkit
@@ -80,18 +76,13 @@ jobs:
             parsePurl("pkg:npm/request@2.88.2");
             console.log(`${rules.length} rules load from the packed package`);
           '
-      - name: Packed MCP stdio smoke
-        run: |
-          # Covered by tests/mcp/packed.test.ts in npm run check; re-run here so CI fails
-          # loudly if dist/src/mcp is missing from package.json "files".
-          npm run build --silent
-          node --test dist/tests/mcp/packed.test.js
       - name: Generate site data and validate against schema
         run: npm run site-data -- --validate
       - name: Check package and site data sizes
         run: npm run size
 
   offline:
+    # This job also provides full test coverage on Node 22.
     name: offline test suite
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -124,10 +115,8 @@ jobs:
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: "22"
-      - name: Build
-        run: |
-          npm run build
-          npm run build:static-api
+      - name: Build the static API
+        run: npm run build:static-api
       - name: Run test suite without network
         run: |
           # Create an isolated network namespace with only loopback interface (no route out)
