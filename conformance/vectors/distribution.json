@@ -1,0 +1,823 @@
+[
+  {
+    "id": "bundle-valid",
+    "spec": [
+      "ELF-DIST-03"
+    ],
+    "profiles": [
+      "signed-distribution"
+    ],
+    "operation": "verify-bundle",
+    "input": {
+      "bundle": {
+        "manifest": {
+          "schemaVersion": "ebb.data-bundle.v2",
+          "sequence": 3,
+          "version": "2026.12.04",
+          "createdAt": "2026-12-04T00:00:00Z",
+          "minimumEbbVersion": "0.2.1",
+          "contentDigest": "sha256:bdb82bc232812d0193d5c98dab046ce9ff062b62645c50800df40c837b14325c",
+          "ecosystem": "npm",
+          "files": [
+            {
+              "path": "registry/npm.json",
+              "kind": "registry",
+              "ecosystem": "npm",
+              "rules": 0,
+              "sha256": "d47449389d77fb1c95fc1674feafc5149c8a73b01bf66cc4aedc3f1f9aefb512",
+              "bytes": 64
+            }
+          ]
+        },
+        "files": {
+          "registry/npm.json": {
+            "schemaVersion": "ebb.registry.v2",
+            "ecosystem": "npm",
+            "rules": []
+          }
+        }
+      },
+      "readerVersion": "0.2.2"
+    },
+    "expected": {
+      "decision": "accept",
+      "reason": "verified"
+    }
+  },
+  {
+    "id": "bundle-missing-file",
+    "spec": [
+      "ELF-DIST-03"
+    ],
+    "profiles": [
+      "signed-distribution"
+    ],
+    "operation": "verify-bundle",
+    "input": {
+      "bundle": {
+        "manifest": {
+          "schemaVersion": "ebb.data-bundle.v2",
+          "sequence": 3,
+          "version": "2026.12.04",
+          "createdAt": "2026-12-04T00:00:00Z",
+          "minimumEbbVersion": "0.2.1",
+          "contentDigest": "sha256:bdb82bc232812d0193d5c98dab046ce9ff062b62645c50800df40c837b14325c",
+          "ecosystem": "npm",
+          "files": [
+            {
+              "path": "registry/npm.json",
+              "kind": "registry",
+              "ecosystem": "npm",
+              "rules": 0,
+              "sha256": "d47449389d77fb1c95fc1674feafc5149c8a73b01bf66cc4aedc3f1f9aefb512",
+              "bytes": 64
+            }
+          ]
+        },
+        "files": {}
+      },
+      "readerVersion": "0.2.2"
+    },
+    "expected": {
+      "decision": "reject",
+      "reason": "file-set"
+    }
+  },
+  {
+    "id": "bundle-extra-file",
+    "spec": [
+      "ELF-DIST-03"
+    ],
+    "profiles": [
+      "signed-distribution"
+    ],
+    "operation": "verify-bundle",
+    "input": {
+      "bundle": {
+        "manifest": {
+          "schemaVersion": "ebb.data-bundle.v2",
+          "sequence": 3,
+          "version": "2026.12.04",
+          "createdAt": "2026-12-04T00:00:00Z",
+          "minimumEbbVersion": "0.2.1",
+          "contentDigest": "sha256:bdb82bc232812d0193d5c98dab046ce9ff062b62645c50800df40c837b14325c",
+          "ecosystem": "npm",
+          "files": [
+            {
+              "path": "registry/npm.json",
+              "kind": "registry",
+              "ecosystem": "npm",
+              "rules": 0,
+              "sha256": "d47449389d77fb1c95fc1674feafc5149c8a73b01bf66cc4aedc3f1f9aefb512",
+              "bytes": 64
+            }
+          ]
+        },
+        "files": {
+          "registry/npm.json": {
+            "schemaVersion": "ebb.registry.v2",
+            "ecosystem": "npm",
+            "rules": []
+          },
+          "registry/extra.json": {}
+        }
+      },
+      "readerVersion": "0.2.2"
+    },
+    "expected": {
+      "decision": "reject",
+      "reason": "file-set"
+    }
+  },
+  {
+    "id": "bundle-wrong-size",
+    "spec": [
+      "ELF-DIST-03"
+    ],
+    "profiles": [
+      "signed-distribution"
+    ],
+    "operation": "verify-bundle",
+    "input": {
+      "bundle": {
+        "manifest": {
+          "schemaVersion": "ebb.data-bundle.v2",
+          "sequence": 3,
+          "version": "2026.12.04",
+          "createdAt": "2026-12-04T00:00:00Z",
+          "minimumEbbVersion": "0.2.1",
+          "contentDigest": "sha256:bdb82bc232812d0193d5c98dab046ce9ff062b62645c50800df40c837b14325c",
+          "ecosystem": "npm",
+          "files": [
+            {
+              "path": "registry/npm.json",
+              "kind": "registry",
+              "ecosystem": "npm",
+              "rules": 0,
+              "sha256": "d47449389d77fb1c95fc1674feafc5149c8a73b01bf66cc4aedc3f1f9aefb512",
+              "bytes": 1
+            }
+          ]
+        },
+        "files": {
+          "registry/npm.json": {
+            "schemaVersion": "ebb.registry.v2",
+            "ecosystem": "npm",
+            "rules": []
+          }
+        }
+      },
+      "readerVersion": "0.2.2"
+    },
+    "expected": {
+      "decision": "reject",
+      "reason": "file-size"
+    }
+  },
+  {
+    "id": "bundle-wrong-file-digest",
+    "spec": [
+      "ELF-DIST-03"
+    ],
+    "profiles": [
+      "signed-distribution"
+    ],
+    "operation": "verify-bundle",
+    "input": {
+      "bundle": {
+        "manifest": {
+          "schemaVersion": "ebb.data-bundle.v2",
+          "sequence": 3,
+          "version": "2026.12.04",
+          "createdAt": "2026-12-04T00:00:00Z",
+          "minimumEbbVersion": "0.2.1",
+          "contentDigest": "sha256:2607d3c8913fe14f68f8c60709d15944ed974b35fb512ad8c10384ae6bcf02a0",
+          "ecosystem": "npm",
+          "files": [
+            {
+              "path": "registry/npm.json",
+              "kind": "registry",
+              "ecosystem": "npm",
+              "rules": 0,
+              "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+              "bytes": 64
+            }
+          ]
+        },
+        "files": {
+          "registry/npm.json": {
+            "schemaVersion": "ebb.registry.v2",
+            "ecosystem": "npm",
+            "rules": []
+          }
+        }
+      },
+      "readerVersion": "0.2.2"
+    },
+    "expected": {
+      "decision": "reject",
+      "reason": "file-digest"
+    }
+  },
+  {
+    "id": "bundle-wrong-content-digest",
+    "spec": [
+      "ELF-DIST-03"
+    ],
+    "profiles": [
+      "signed-distribution"
+    ],
+    "operation": "verify-bundle",
+    "input": {
+      "bundle": {
+        "manifest": {
+          "schemaVersion": "ebb.data-bundle.v2",
+          "sequence": 3,
+          "version": "2026.12.04",
+          "createdAt": "2026-12-04T00:00:00Z",
+          "minimumEbbVersion": "0.2.1",
+          "contentDigest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "ecosystem": "npm",
+          "files": [
+            {
+              "path": "registry/npm.json",
+              "kind": "registry",
+              "ecosystem": "npm",
+              "rules": 0,
+              "sha256": "d47449389d77fb1c95fc1674feafc5149c8a73b01bf66cc4aedc3f1f9aefb512",
+              "bytes": 64
+            }
+          ]
+        },
+        "files": {
+          "registry/npm.json": {
+            "schemaVersion": "ebb.registry.v2",
+            "ecosystem": "npm",
+            "rules": []
+          }
+        }
+      },
+      "readerVersion": "0.2.2"
+    },
+    "expected": {
+      "decision": "reject",
+      "reason": "content-digest"
+    }
+  },
+  {
+    "id": "bundle-reordered-keys",
+    "spec": [
+      "ELF-DIST-03"
+    ],
+    "profiles": [
+      "signed-distribution"
+    ],
+    "operation": "verify-bundle",
+    "input": {
+      "bundle": {
+        "manifest": {
+          "schemaVersion": "ebb.data-bundle.v2",
+          "sequence": 3,
+          "version": "2026.12.04",
+          "createdAt": "2026-12-04T00:00:00Z",
+          "minimumEbbVersion": "0.2.1",
+          "contentDigest": "sha256:bdb82bc232812d0193d5c98dab046ce9ff062b62645c50800df40c837b14325c",
+          "ecosystem": "npm",
+          "files": [
+            {
+              "path": "registry/npm.json",
+              "kind": "registry",
+              "ecosystem": "npm",
+              "rules": 0,
+              "sha256": "d47449389d77fb1c95fc1674feafc5149c8a73b01bf66cc4aedc3f1f9aefb512",
+              "bytes": 64
+            }
+          ]
+        },
+        "files": {
+          "registry/npm.json": {
+            "rules": [],
+            "ecosystem": "npm",
+            "schemaVersion": "ebb.registry.v2"
+          }
+        }
+      },
+      "readerVersion": "0.2.2"
+    },
+    "expected": {
+      "decision": "accept",
+      "reason": "verified"
+    }
+  },
+  {
+    "id": "bundle-unicode-utf16-key-order",
+    "spec": [
+      "ELF-DIST-03"
+    ],
+    "profiles": [
+      "signed-distribution"
+    ],
+    "operation": "verify-bundle",
+    "input": {
+      "bundle": {
+        "manifest": {
+          "schemaVersion": "ebb.data-bundle.v2",
+          "sequence": 3,
+          "version": "2026.12.04",
+          "createdAt": "2026-12-04T00:00:00Z",
+          "minimumEbbVersion": "0.2.1",
+          "contentDigest": "sha256:c2718ac3161f6e52479f75e5660c63dba5755dcf72d04fc0fd08ccada406f9c1",
+          "ecosystem": "npm",
+          "files": [
+            {
+              "path": "registry/source-sha256.json",
+              "kind": "sha-map",
+              "sha256": "d57a0b4a6203e5070e75039d9904cc67afcb09d7d44df823b6a13a74e9c2d97b",
+              "bytes": 52
+            },
+            {
+              "path": "registry/npm.json",
+              "kind": "registry",
+              "ecosystem": "npm",
+              "rules": 0,
+              "sha256": "d47449389d77fb1c95fc1674feafc5149c8a73b01bf66cc4aedc3f1f9aefb512",
+              "bytes": 64
+            }
+          ]
+        },
+        "files": {
+          "registry/npm.json": {
+            "schemaVersion": "ebb.registry.v2",
+            "ecosystem": "npm",
+            "rules": []
+          },
+          "registry/source-sha256.json": {
+            "nested": {
+              "": [
+                "é",
+                "雪"
+              ],
+              "𐀀": [
+                "𝄞",
+                -1,
+                0
+              ]
+            }
+          }
+        }
+      },
+      "readerVersion": "0.2.2"
+    },
+    "expected": {
+      "decision": "accept",
+      "reason": "verified"
+    }
+  },
+  {
+    "id": "bundle-unsupported-format",
+    "spec": [
+      "ELF-DIST-02"
+    ],
+    "profiles": [
+      "signed-distribution"
+    ],
+    "operation": "verify-bundle",
+    "input": {
+      "bundle": {
+        "manifest": {
+          "schemaVersion": "ebb.data-bundle.v9",
+          "sequence": 3,
+          "version": "2026.12.04",
+          "createdAt": "2026-12-04T00:00:00Z",
+          "minimumEbbVersion": "0.2.1",
+          "contentDigest": "sha256:bdb82bc232812d0193d5c98dab046ce9ff062b62645c50800df40c837b14325c",
+          "ecosystem": "npm",
+          "files": [
+            {
+              "path": "registry/npm.json",
+              "kind": "registry",
+              "ecosystem": "npm",
+              "rules": 0,
+              "sha256": "d47449389d77fb1c95fc1674feafc5149c8a73b01bf66cc4aedc3f1f9aefb512",
+              "bytes": 64
+            }
+          ]
+        },
+        "files": {
+          "registry/npm.json": {
+            "schemaVersion": "ebb.registry.v2",
+            "ecosystem": "npm",
+            "rules": []
+          }
+        }
+      },
+      "readerVersion": "0.2.2"
+    },
+    "expected": {
+      "decision": "reject",
+      "reason": "unsupported-format"
+    }
+  },
+  {
+    "id": "bundle-newer-reader-required",
+    "spec": [
+      "ELF-DIST-02"
+    ],
+    "profiles": [
+      "signed-distribution"
+    ],
+    "operation": "verify-bundle",
+    "input": {
+      "bundle": {
+        "manifest": {
+          "schemaVersion": "ebb.data-bundle.v2",
+          "sequence": 3,
+          "version": "2026.12.04",
+          "createdAt": "2026-12-04T00:00:00Z",
+          "minimumEbbVersion": "99.0.0",
+          "contentDigest": "sha256:bdb82bc232812d0193d5c98dab046ce9ff062b62645c50800df40c837b14325c",
+          "ecosystem": "npm",
+          "files": [
+            {
+              "path": "registry/npm.json",
+              "kind": "registry",
+              "ecosystem": "npm",
+              "rules": 0,
+              "sha256": "d47449389d77fb1c95fc1674feafc5149c8a73b01bf66cc4aedc3f1f9aefb512",
+              "bytes": 64
+            }
+          ]
+        },
+        "files": {
+          "registry/npm.json": {
+            "schemaVersion": "ebb.registry.v2",
+            "ecosystem": "npm",
+            "rules": []
+          }
+        }
+      },
+      "readerVersion": "0.2.2"
+    },
+    "expected": {
+      "decision": "reject",
+      "reason": "minimum-version"
+    }
+  },
+  {
+    "id": "signature-release-log",
+    "spec": [
+      "ELF-DIST-04"
+    ],
+    "profiles": [
+      "signed-distribution"
+    ],
+    "operation": "verify-signature",
+    "input": {
+      "artifact": "release-log.jsonl",
+      "signature": "release-log.jsonl.sigstore.json",
+      "trustedRoot": "trusted_root.json"
+    },
+    "expected": {
+      "decision": "accept",
+      "reason": "verified"
+    }
+  },
+  {
+    "id": "signature-tampered-log",
+    "spec": [
+      "ELF-DIST-04"
+    ],
+    "profiles": [
+      "signed-distribution"
+    ],
+    "operation": "verify-signature",
+    "input": {
+      "artifact": "release-log-tampered.jsonl",
+      "signature": "release-log.jsonl.sigstore.json",
+      "trustedRoot": "trusted_root.json"
+    },
+    "expected": {
+      "decision": "reject",
+      "reason": "invalid-signature"
+    }
+  },
+  {
+    "id": "signature-wrong-workflow",
+    "spec": [
+      "ELF-DIST-04"
+    ],
+    "profiles": [
+      "signed-distribution"
+    ],
+    "operation": "verify-signature",
+    "input": {
+      "artifact": "release-log.jsonl",
+      "signature": "release-log.jsonl.sigstore.json",
+      "trustedRoot": "trusted_root.json",
+      "policy": {
+        "issuer": "https://token.actions.githubusercontent.com",
+        "identityPattern": "^https://github\\.com/velella-sh/ebb/\\.github/workflows/release\\.yml@refs/tags/v0\\.2\\.1$"
+      }
+    },
+    "expected": {
+      "decision": "reject",
+      "reason": "wrong-identity"
+    }
+  },
+  {
+    "id": "signature-wrong-issuer",
+    "spec": [
+      "ELF-DIST-04"
+    ],
+    "profiles": [
+      "signed-distribution"
+    ],
+    "operation": "verify-signature",
+    "input": {
+      "artifact": "release-log.jsonl",
+      "signature": "release-log.jsonl.sigstore.json",
+      "trustedRoot": "trusted_root.json",
+      "policy": {
+        "issuer": "https://issuer.example.invalid"
+      }
+    },
+    "expected": {
+      "decision": "reject",
+      "reason": "wrong-issuer"
+    }
+  },
+  {
+    "id": "signature-missing-bundle",
+    "spec": [
+      "ELF-DIST-04"
+    ],
+    "profiles": [
+      "signed-distribution"
+    ],
+    "operation": "verify-signature",
+    "input": {
+      "artifact": "release-log.jsonl",
+      "signature": null,
+      "trustedRoot": "trusted_root.json"
+    },
+    "expected": {
+      "decision": "reject",
+      "reason": "missing-signature"
+    }
+  },
+  {
+    "id": "update-newer",
+    "spec": [
+      "ELF-DIST-04"
+    ],
+    "profiles": [
+      "signed-distribution"
+    ],
+    "operation": "update",
+    "input": {
+      "cache": {
+        "schemaVersion": "ebb.data-bundle.v2",
+        "version": "2026.12.03",
+        "createdAt": "2026-12-03T00:00:00Z",
+        "sequence": 3,
+        "contentDigest": "sha256:3333333333333333333333333333333333333333333333333333333333333333"
+      },
+      "incoming": {
+        "schemaVersion": "ebb.data-bundle.v2",
+        "version": "2026.12.04",
+        "createdAt": "2026-12-04T00:00:00Z",
+        "sequence": 4,
+        "contentDigest": "sha256:4444444444444444444444444444444444444444444444444444444444444444"
+      },
+      "state": "downloaded"
+    },
+    "expected": {
+      "decision": "accept",
+      "reason": "new-release"
+    }
+  },
+  {
+    "id": "update-older-sequence",
+    "spec": [
+      "ELF-DIST-04"
+    ],
+    "profiles": [
+      "signed-distribution"
+    ],
+    "operation": "update",
+    "input": {
+      "cache": {
+        "schemaVersion": "ebb.data-bundle.v2",
+        "version": "2026.12.03",
+        "createdAt": "2026-12-03T00:00:00Z",
+        "sequence": 3,
+        "contentDigest": "sha256:3333333333333333333333333333333333333333333333333333333333333333"
+      },
+      "incoming": {
+        "schemaVersion": "ebb.data-bundle.v2",
+        "version": "2026.12.04",
+        "createdAt": "2026-12-04T00:00:00Z",
+        "sequence": 2,
+        "contentDigest": "sha256:4444444444444444444444444444444444444444444444444444444444444444"
+      },
+      "state": "downloaded"
+    },
+    "expected": {
+      "decision": "reject",
+      "reason": "rollback"
+    }
+  },
+  {
+    "id": "update-older-created-at",
+    "spec": [
+      "ELF-DIST-04"
+    ],
+    "profiles": [
+      "signed-distribution"
+    ],
+    "operation": "update",
+    "input": {
+      "cache": {
+        "schemaVersion": "ebb.data-bundle.v2",
+        "version": "2026.12.03",
+        "createdAt": "2026-12-03T00:00:00Z",
+        "sequence": 3,
+        "contentDigest": "sha256:3333333333333333333333333333333333333333333333333333333333333333"
+      },
+      "incoming": {
+        "schemaVersion": "ebb.data-bundle.v2",
+        "version": "2026.12.04",
+        "createdAt": "2026-12-02T00:00:00Z",
+        "sequence": 4,
+        "contentDigest": "sha256:4444444444444444444444444444444444444444444444444444444444444444"
+      },
+      "state": "downloaded"
+    },
+    "expected": {
+      "decision": "reject",
+      "reason": "rollback"
+    }
+  },
+  {
+    "id": "update-older-legacy-version",
+    "spec": [
+      "ELF-DIST-04"
+    ],
+    "profiles": [
+      "signed-distribution"
+    ],
+    "operation": "update",
+    "input": {
+      "cache": {
+        "schemaVersion": "ebb.data-bundle.v1",
+        "version": "2026.12.03",
+        "createdAt": "2026-12-03T00:00:00Z",
+        "contentDigest": "sha256:3333333333333333333333333333333333333333333333333333333333333333"
+      },
+      "incoming": {
+        "schemaVersion": "ebb.data-bundle.v1",
+        "version": "2026.12.02",
+        "createdAt": "2026-12-04T00:00:00Z",
+        "contentDigest": "sha256:4444444444444444444444444444444444444444444444444444444444444444"
+      },
+      "state": "downloaded"
+    },
+    "expected": {
+      "decision": "reject",
+      "reason": "rollback"
+    }
+  },
+  {
+    "id": "update-same-release",
+    "spec": [
+      "ELF-DIST-04"
+    ],
+    "profiles": [
+      "signed-distribution"
+    ],
+    "operation": "update",
+    "input": {
+      "cache": {
+        "schemaVersion": "ebb.data-bundle.v2",
+        "version": "2026.12.03",
+        "createdAt": "2026-12-03T00:00:00Z",
+        "sequence": 3,
+        "contentDigest": "sha256:3333333333333333333333333333333333333333333333333333333333333333"
+      },
+      "incoming": {
+        "schemaVersion": "ebb.data-bundle.v2",
+        "version": "2026.12.03",
+        "createdAt": "2026-12-03T00:00:00Z",
+        "sequence": 3,
+        "contentDigest": "sha256:3333333333333333333333333333333333333333333333333333333333333333"
+      },
+      "state": "downloaded"
+    },
+    "expected": {
+      "decision": "keep",
+      "reason": "same-release"
+    }
+  },
+  {
+    "id": "update-unsupported-format",
+    "spec": [
+      "ELF-DIST-04"
+    ],
+    "profiles": [
+      "signed-distribution"
+    ],
+    "operation": "update",
+    "input": {
+      "cache": {
+        "schemaVersion": "ebb.data-bundle.v2",
+        "version": "2026.12.03",
+        "createdAt": "2026-12-03T00:00:00Z",
+        "sequence": 3,
+        "contentDigest": "sha256:3333333333333333333333333333333333333333333333333333333333333333"
+      },
+      "incoming": {
+        "schemaVersion": "ebb.data-bundle.v9",
+        "version": "2026.12.04",
+        "createdAt": "2026-12-04T00:00:00Z",
+        "sequence": 4,
+        "contentDigest": "sha256:4444444444444444444444444444444444444444444444444444444444444444"
+      },
+      "state": "downloaded"
+    },
+    "expected": {
+      "decision": "reject",
+      "reason": "unsupported-format"
+    }
+  },
+  {
+    "id": "update-interrupted-download",
+    "spec": [
+      "ELF-DIST-04"
+    ],
+    "profiles": [
+      "signed-distribution"
+    ],
+    "operation": "update",
+    "input": {
+      "cache": {
+        "schemaVersion": "ebb.data-bundle.v2",
+        "version": "2026.12.03",
+        "createdAt": "2026-12-03T00:00:00Z",
+        "sequence": 3,
+        "contentDigest": "sha256:3333333333333333333333333333333333333333333333333333333333333333"
+      },
+      "incoming": null,
+      "state": "interrupted"
+    },
+    "expected": {
+      "decision": "keep",
+      "reason": "download-interrupted"
+    }
+  },
+  {
+    "id": "update-offline",
+    "spec": [
+      "ELF-DIST-04"
+    ],
+    "profiles": [
+      "signed-distribution"
+    ],
+    "operation": "update",
+    "input": {
+      "cache": {
+        "schemaVersion": "ebb.data-bundle.v2",
+        "version": "2026.12.03",
+        "createdAt": "2026-12-03T00:00:00Z",
+        "sequence": 3,
+        "contentDigest": "sha256:3333333333333333333333333333333333333333333333333333333333333333"
+      },
+      "incoming": null,
+      "state": "offline",
+      "now": "2026-12-05T05:30:00Z"
+    },
+    "expected": {
+      "decision": "keep",
+      "reason": "offline-cache",
+      "ageDays": 2
+    }
+  },
+  {
+    "id": "update-offline-no-cache",
+    "spec": [
+      "ELF-DIST-04"
+    ],
+    "profiles": [
+      "signed-distribution"
+    ],
+    "operation": "update",
+    "input": {
+      "cache": null,
+      "incoming": null,
+      "state": "offline"
+    },
+    "expected": {
+      "decision": "reject",
+      "reason": "cache-unavailable"
+    }
+  }
+]

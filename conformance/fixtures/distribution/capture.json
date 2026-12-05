@@ -1,0 +1,37 @@
+{
+  "capturedAt": "2026-12-05",
+  "files": {
+    "release-log.jsonl": {
+      "url": "https://github.com/velella-sh/ebb/releases/download/data-v2026.12.04/release-log.jsonl",
+      "sha256": "00472748e75b2bb9c40c00f2463ae96bd48393a5bcb2adb908d4894e7a28c7ac",
+      "tag": "data-v2026.12.04",
+      "asset": "release-log.jsonl"
+    },
+    "release-log.jsonl.sigstore.json": {
+      "url": "https://github.com/velella-sh/ebb/releases/download/data-v2026.12.04/release-log.jsonl.sigstore.json",
+      "sha256": "4bd148569f101fbb93f705a3614051934a21b7d12e325674ac8b6aa5606be44e",
+      "tag": "data-v2026.12.04",
+      "asset": "release-log.jsonl.sigstore.json"
+    },
+    "velella-ebb-0.2.1.tgz.sigstore.json": {
+      "url": "https://github.com/velella-sh/ebb/releases/download/v0.2.1/velella-ebb-0.2.1.tgz.sigstore.json",
+      "sha256": "a42cdca624029d0f0dabd9692bc2aed79fbf34e3f500dbec3d22e3b3c848a413",
+      "tag": "v0.2.1",
+      "asset": "velella-ebb-0.2.1.tgz.sigstore.json"
+    },
+    "trusted_root.json": {
+      "url": "https://raw.githubusercontent.com/sigstore/root-signing/c9bda74ad2221f938f7d2e0295ca3aad2da710a8/targets/trusted_root.json",
+      "sha256": "6494e21ea73fa7ee769f85f57d5a3e6a08725eae1e38c755fc3517c9e6bc0b66",
+      "commit": "c9bda74ad2221f938f7d2e0295ca3aad2da710a8",
+      "sourceDate": "2025-09-22"
+    }
+  },
+  "tampered": {
+    "file": "release-log-tampered.jsonl",
+    "source": "release-log.jsonl",
+    "offset": 24,
+    "fromByte": 48,
+    "toByte": 49,
+    "sha256": "2cb6195a5c7bf78c27a07bd8987b4aaa5c8a9b6beef5781f595efb6c5a0924de"
+  }
+}

@@ -29,6 +29,14 @@ For offline integration outside npm, download the `ebb-conformance` archive from
 
 The default suite includes boundary cases for SemVer, PEP 440 (`pypi`), Go and Maven, undated and historical cases, and canonical PURL aliases. The optional `replacements` profile compares the primary matched rule’s ordered targets and any target version ranges. To run just one vector file, pass `--vectors` with its path in the extracted archive.
 
+## Signed distribution profile
+
+The signed distribution vectors cover file integrity, detached Sigstore signatures, and decisions about cached and incoming releases. They include actual signed release-log fixtures and do not require a live release endpoint. Extract the conformance archive under a clean project with the npm package installed, then run the offline suite with the archived JavaScript adapter.
+
+```bash
+EBB_OFFLINE=1 ebb conformance consumer --profiles signed-distribution --vectors conformance/vectors/distribution.json -- node conformance/adapters/ebb-js.mjs
+```
+
 ## Requirement coverage
 
 The conformance archive includes `conformance/requirements.json`, with each specification requirement's normative sentences, conformance vectors, and named tests. Entries for publication requirements link them to the CI checks that apply.

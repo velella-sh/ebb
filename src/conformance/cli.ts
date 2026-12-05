@@ -47,11 +47,16 @@ export async function runConformance(
         vectors: { type: "string" },
       },
     });
+    const profiles = values.profiles?.split(",").filter(Boolean);
+    const defaultVectors = ["matching", "events", "predictions", "aliases", "vers-edges", "dates", "replacements"];
+    const names = profiles?.includes("signed-distribution")
+      ? profiles.length === 1
+        ? ["distribution"]
+        : [...defaultVectors, "distribution"]
+      : defaultVectors;
     const paths = values.vectors
       ? [values.vectors]
-      : ["matching", "events", "predictions", "aliases", "vers-edges", "dates", "replacements"].map((name) =>
-          findPackageFileSync(`conformance/vectors/${name}.json`, import.meta.url),
-        );
+      : names.map((name) => findPackageFileSync(`conformance/vectors/${name}.json`, import.meta.url));
     const vectors: Vector[] = [];
     for (const path of paths) {
       const entries: unknown = JSON.parse(await readFile(path, "utf8"));
@@ -72,7 +77,7 @@ export async function runConformance(
     }
     const results = await runConsumer([command, ...commandArgs], vectors, {
       ...(values.schemes === undefined ? {} : { schemes: values.schemes.split(",").filter(Boolean) }),
-      ...(values.profiles === undefined ? {} : { profiles: values.profiles.split(",").filter(Boolean) }),
+      ...(profiles === undefined ? {} : { profiles }),
     });
     const pass = results.filter(({ status }) => status === "pass").length;
     const fail = results.filter(({ status }) => status === "fail").length;

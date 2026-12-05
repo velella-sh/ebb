@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://velella.sh/ebb/conformance/distribution-vector.schema.json",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["id", "spec", "profiles", "operation", "input", "expected"],
+    "properties": {
+      "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+      "spec": {
+        "type": "array",
+        "minItems": 1,
+        "uniqueItems": true,
+        "items": { "enum": ["ELF-DIST-02", "ELF-DIST-03", "ELF-DIST-04"] }
+      },
+      "profiles": { "const": ["signed-distribution"] },
+      "operation": { "enum": ["verify-bundle", "verify-signature", "update"] },
+      "input": { "type": "object" },
+      "expected": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["decision", "reason"],
+        "properties": {
+          "decision": { "enum": ["accept", "reject", "keep"] },
+          "reason": {
+            "enum": [
+              "verified", "file-set", "file-size", "file-digest", "content-digest", "unsupported-format",
+              "minimum-version", "invalid-bundle", "invalid-signature", "wrong-identity", "wrong-issuer",
+              "missing-signature", "new-release", "rollback", "same-release", "download-interrupted",
+              "offline-cache", "cache-unavailable"
+            ]
+          },
+          "ageDays": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "allOf": [
+      {
+        "if": { "properties": { "operation": { "const": "verify-bundle" } } },
+        "then": { "properties": { "input": { "$ref": "#/$defs/bundle" } } }
+      },
+      {
+        "if": { "properties": { "operation": { "const": "verify-signature" } } },
+        "then": { "properties": { "input": { "$ref": "#/$defs/signature" } } }
+      },
+      {
+        "if": { "properties": { "operation": { "const": "update" } } },
+        "then": { "properties": { "input": { "$ref": "#/$defs/update" } } }
+      }
+    ]
+  },
+  "$defs": {
+    "bundle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bundle", "readerVersion"],
+      "properties": {
+        "bundle": {
+          "type": "object",
+          "required": ["manifest", "files"],
+          "properties": { "manifest": { "type": "object" }, "files": { "type": "object" } }
+        },
+        "readerVersion": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" }
+      }
+    },
+    "signature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["artifact", "signature", "trustedRoot"],
+      "properties": {
+        "artifact": { "enum": ["release-log.jsonl", "release-log-tampered.jsonl"] },
+        "signature": { "enum": ["release-log.jsonl.sigstore.json", null] },
+        "trustedRoot": { "const": "trusted_root.json" },
+        "policy": {
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "issuer": { "type": "string", "format": "uri" },
+            "identityPattern": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    },
+    "manifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "version", "createdAt", "contentDigest"],
+      "properties": {
+        "schemaVersion": { "type": "string" },
+        "version": { "type": "string", "pattern": "^[0-9]{4}\\.[0-9]{2}\\.[0-9]{2}(?:\\.[0-9]+)?$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "sequence": { "type": "integer", "minimum": 1 },
+        "contentDigest": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" }
+      }
+    },
+    "update": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cache", "incoming", "state"],
+      "properties": {
+        "cache": { "anyOf": [{ "$ref": "#/$defs/manifest" }, { "type": "null" }] },
+        "incoming": { "anyOf": [{ "$ref": "#/$defs/manifest" }, { "type": "null" }] },
+        "state": { "enum": ["downloaded", "interrupted", "offline"] },
+        "now": { "type": "string", "format": "date-time" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "state": { "const": "downloaded" } } },
+          "then": { "properties": { "incoming": { "$ref": "#/$defs/manifest" } } },
+          "else": { "properties": { "incoming": { "type": "null" } } }
+        },
+        {
+          "if": {
+            "properties": { "state": { "const": "offline" }, "cache": { "$ref": "#/$defs/manifest" } }
+          },
+          "then": { "required": ["now"] }
+        }
+      ]
+    }
+  }
+}

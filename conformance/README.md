@@ -45,6 +45,18 @@ The optional `vectors/sbom.json` suite covers the [SBOM lifecycle profile](https
 ebb conformance consumer --profiles sbom-lifecycle --vectors conformance/vectors/sbom.json -- node conformance/adapters/sbom-js.mjs
 ```
 
+## Signed distribution profile
+
+`vectors/distribution.json` uses `distribution-vector.schema.json`. Its independent inputs exercise three operations: `verify-bundle` checks the format and the integrity of inline bundle files, `verify-signature` authenticates a real release log using pinned local fixtures, and `update` checks the decision for an already verified manifest against a cached one. A reply gives the `decision` and `reason`, and includes `ageDays` for an offline cache hit. These operations need no network access.
+
+Run from the root of the extracted archive with Ebb installed in the same project.
+
+```bash
+EBB_OFFLINE=1 ebb conformance consumer --profiles signed-distribution --vectors conformance/vectors/distribution.json -- node conformance/adapters/ebb-js.mjs
+```
+
+[Fixture provenance and regeneration](fixtures/distribution/README.md)
+
 ## Requirement coverage
 
 The release archive includes `requirements.json`. It lists every requirement's chapter, normative sentences, vectors, and named tests. Publication requirements cite their CI checks with reasons. In a source checkout, `npm run build` then `node dist/tools/spec/requirements.js` regenerates the map.
