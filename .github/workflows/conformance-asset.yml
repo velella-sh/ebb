@@ -37,10 +37,13 @@ jobs:
       id-token: write
       attestations: write
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          persist-credentials: false
-      - run: python3 tools/conformance-asset.py "$RUNNER_TEMP/conformance"
+          name: conformance-release
+          path: ${{ runner.temp }}/conformance
+      - name: Verify the tested archive before attesting
+        working-directory: ${{ runner.temp }}/conformance
+        run: sha256sum --check ./*.sha256
       - name: Attest the archived suite
         id: attest
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
