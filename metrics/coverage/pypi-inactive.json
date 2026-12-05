@@ -20,7 +20,7 @@
   "totals": {
     "archived": {
       "flagged": 25,
-      "covered": 4
+      "covered": 6
     },
     "deprecated": {
       "flagged": 0,
@@ -32,7 +32,7 @@
     },
     "inactive-classifier": {
       "flagged": 25,
-      "covered": 1
+      "covered": 6
     },
     "summary-notice": {
       "flagged": 1,
@@ -40,27 +40,6 @@
     }
   },
   "missing": [
-    {
-      "name": "rsa",
-      "rank": 183,
-      "kind": "archived",
-      "source": "https://pypi.org/simple/rsa/",
-      "reason": "No rule matches the latest release."
-    },
-    {
-      "name": "bleach",
-      "rank": 377,
-      "kind": "inactive-classifier",
-      "source": "https://pypi.org/pypi/bleach/json",
-      "reason": "No rule matches the latest release."
-    },
-    {
-      "name": "click-plugins",
-      "rank": 438,
-      "kind": "inactive-classifier",
-      "source": "https://pypi.org/pypi/click-plugins/json",
-      "reason": "No rule matches the latest release."
-    },
     {
       "name": "langchain-community",
       "rank": 683,
@@ -94,13 +73,6 @@
       "rank": 1092,
       "kind": "inactive-classifier",
       "source": "https://pypi.org/pypi/msrestazure/json",
-      "reason": "No rule matches the latest release."
-    },
-    {
-      "name": "google-generativeai",
-      "rank": 1457,
-      "kind": "inactive-classifier",
-      "source": "https://pypi.org/pypi/google-generativeai/json",
       "reason": "No rule matches the latest release."
     },
     {
@@ -171,13 +143,6 @@
       "rank": 2510,
       "kind": "inactive-classifier",
       "source": "https://pypi.org/pypi/supafunc/json",
-      "reason": "No rule matches the latest release."
-    },
-    {
-      "name": "hijri-converter",
-      "rank": 2941,
-      "kind": "inactive-classifier",
-      "source": "https://pypi.org/pypi/hijri-converter/json",
       "reason": "No rule matches the latest release."
     },
     {
@@ -265,13 +230,6 @@
       "reason": "No rule matches the latest release."
     },
     {
-      "name": "jsonfield",
-      "rank": 3820,
-      "kind": "inactive-classifier",
-      "source": "https://pypi.org/pypi/jsonfield/json",
-      "reason": "No rule matches the latest release."
-    },
-    {
       "name": "compact-json",
       "rank": 4078,
       "kind": "archived",
@@ -346,13 +304,6 @@
       "rank": 4617,
       "kind": "inactive-classifier",
       "source": "https://pypi.org/pypi/python-chess/json",
-      "reason": "No rule matches the latest release."
-    },
-    {
-      "name": "opentracing",
-      "rank": 4720,
-      "kind": "archived",
-      "source": "https://pypi.org/simple/opentracing/",
       "reason": "No rule matches the latest release."
     },
     {

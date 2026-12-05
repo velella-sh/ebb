@@ -181,8 +181,14 @@ export function diffDrafts(drafts: DraftRegistry, registry: RegistryV2, acknowle
     else if (reviewed) diff.acknowledged.push(draft.id);
     else diff.changed.push(change);
   }
+  const observed = drafts.observedPurls === undefined ? undefined : new Set(drafts.observedPurls);
   diff.removed = registry.rules
-    .filter((rule) => rule.provenance.importer === drafts.importer && !drafted.has(rule.id))
+    .filter(
+      (rule) =>
+        rule.provenance.importer === drafts.importer &&
+        !drafted.has(rule.id) &&
+        (observed === undefined || observed.has(rule.purl)),
+    )
     .sort((a, b) => a.id.localeCompare(b.id));
   return diff;
 }

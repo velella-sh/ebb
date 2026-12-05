@@ -46,6 +46,8 @@ export interface ImporterOutput {
   notes: string[];
   /** Validated declaration index entries still awaiting maintainer review. */
   declarationEntries?: DeclaredIndexEntry[];
+  /** Package identities this run could evaluate for the removal comparison. */
+  observedPurls?: string[];
 }
 
 export interface Importer {
@@ -99,6 +101,8 @@ export interface DraftRegistry {
   rules: RegistryV2Rule[];
   notes: string[];
   declarationEntries?: DeclaredIndexEntry[];
+  /** Package identities this run could evaluate for the removal comparison. */
+  observedPurls?: string[];
 }
 
 export async function fetchJson<T>(context: ImporterContext, url: string, options?: FetchOptions): Promise<T> {

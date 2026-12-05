@@ -87,6 +87,7 @@ export async function runImporter(importer: Importer, context: ImporterContext):
     observedAt,
     rules,
     notes: output.notes,
+    ...(output.observedPurls !== undefined && { observedPurls: output.observedPurls }),
     ...(output.declarationEntries !== undefined && { declarationEntries: output.declarationEntries }),
   };
 }

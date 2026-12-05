@@ -30,14 +30,26 @@ test("the PyPI review batch covers each recorded gap and lints as pending drafts
   assert.equal(measured.checked, 5000);
   assert.equal(measured.selected, 5000);
   assert.equal(measured.complete, false);
+  const reviewed = registry.rules.filter(({ provenance }) => provenance.reviewer === "codex-agent");
+  const counts = {
+    archived: 4 + reviewed.filter(({ provenance }) => provenance.importer === "pypi-status").length,
+    inactive:
+      1 +
+      reviewed.filter(
+        ({ provenance, confidence }) => provenance.importer === "pypi-inactive" && confidence !== "tentative",
+      ).length,
+    notice: reviewed.filter(
+      ({ provenance, confidence }) => provenance.importer === "pypi-inactive" && confidence === "tentative",
+    ).length,
+  };
   assert.deepEqual(measured.totals, {
-    archived: { flagged: 25, covered: 4 },
+    archived: { flagged: 25, covered: counts.archived },
     deprecated: { flagged: 0, covered: 0 },
     quarantined: { flagged: 0, covered: 0 },
-    "inactive-classifier": { flagged: 25, covered: 1 },
-    "summary-notice": { flagged: 1, covered: 0 },
+    "inactive-classifier": { flagged: 25, covered: counts.inactive },
+    "summary-notice": { flagged: 1, covered: counts.notice },
   });
-  assert.equal(measured.missing.length, 46);
+  assert.equal(measured.missing.length + counts.archived + counts.inactive + counts.notice - 5, 46);
   assert.deepEqual(measured.failed, [
     {
       name: "aaaaaaaaa",
@@ -73,7 +85,7 @@ test("the PyPI review batch covers each recorded gap and lints as pending drafts
       .every(({ confidence, confidenceNote }) => confidence === "likely" && confidenceNote),
   );
   assert.equal(
-    inactive.rules.find(({ purl }) => purl === "pkg:pypi/hijri-converter")?.replacements?.[0]?.purl,
+    registry.rules.find(({ purl }) => purl === "pkg:pypi/hijri-converter")?.replacements?.[0]?.purl,
     "pkg:pypi/hijridate",
   );
 

@@ -762,6 +762,46 @@
       "purl": "pkg:pypi/django-celery-results",
       "version": "2.6.0",
       "rules": []
+    },
+    {
+      "purl": "pkg:pypi/requests",
+      "version": "2.34.2",
+      "rules": []
+    },
+    {
+      "purl": "pkg:pypi/bleach",
+      "version": "6.4.0",
+      "rules": ["python.package.bleach.deprecated"]
+    },
+    {
+      "purl": "pkg:pypi/click-plugins",
+      "version": "1.1.1.2",
+      "rules": ["python.package.click-plugins.deprecated"]
+    },
+    {
+      "purl": "pkg:pypi/google-generativeai",
+      "version": "0.8.6",
+      "rules": ["python.package.google-generativeai.deprecated"]
+    },
+    {
+      "purl": "pkg:pypi/hijri-converter",
+      "version": "2.3.2.post1",
+      "rules": ["python.package.hijri-converter.deprecated"]
+    },
+    {
+      "purl": "pkg:pypi/jsonfield",
+      "version": "3.2.0",
+      "rules": ["python.package.jsonfield.deprecated"]
+    },
+    {
+      "purl": "pkg:pypi/opentracing",
+      "version": "2.4.0",
+      "rules": ["python.package.opentracing.archived"]
+    },
+    {
+      "purl": "pkg:pypi/rsa",
+      "version": "4.9",
+      "rules": ["python.package.rsa.archived"]
     }
   ]
 }

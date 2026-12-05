@@ -76,6 +76,7 @@ export function pypiStatus(names: readonly string[] = PYPI_CANDIDATES): Importer
     async import(context) {
       const rules: DraftRule[] = [];
       const notes: string[] = [];
+      const observedPurls: string[] = [];
       const active: string[] = [];
       const curated = new Set(PYPI_CANDIDATES.map(normalizeProject));
       let activeCount = 0;
@@ -100,6 +101,8 @@ export function pypiStatus(names: readonly string[] = PYPI_CANDIDATES): Importer
         }
 
         const status = detail["project-status"]?.status;
+        const purl = `pkg:pypi/${normalizeProject(name)}`;
+        if (status === undefined || status === "active" || Object.hasOwn(STATUSES, status)) observedPurls.push(purl);
         if (status === undefined) {
           unreported.push(name);
           continue;
@@ -118,7 +121,7 @@ export function pypiStatus(names: readonly string[] = PYPI_CANDIDATES): Importer
         rules.push({
           id: `python.package.${slug}.${status}`,
           ecosystem: "python",
-          purl: `pkg:pypi/${slug}`,
+          purl,
           vers: "vers:pypi/*",
           event: known.event,
           title: `${name} is ${status} on PyPI`,
@@ -138,7 +141,7 @@ export function pypiStatus(names: readonly string[] = PYPI_CANDIDATES): Importer
       if (active.length > 0)
         notes.push(`Active, so no rule (remove them from PYPI_CANDIDATES if they stay active): ${active.join(", ")}.`);
       if (unreported.length > 0) notes.push(`PyPI reported no project status for: ${unreported.join(", ")}.`);
-      return { rules, notes };
+      return { rules, notes, observedPurls };
     },
   };
 }

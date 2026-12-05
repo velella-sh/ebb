@@ -73,6 +73,7 @@ export function pypiInactive(names: readonly string[] = PYPI_CANDIDATES): Import
     async import(context) {
       const rules: DraftRule[] = [];
       const notes: string[] = [];
+      const observedPurls: string[] = [];
       for (const name of orderedPypiCandidates(names)) {
         if (!PYPI_NAME.test(name)) {
           notes.push(`Skipped ${name}: not a valid PyPI project name.`);
@@ -82,8 +83,15 @@ export function pypiInactive(names: readonly string[] = PYPI_CANDIDATES): Import
         const url = pypiJsonUrl(slug);
         try {
           const evidence = await readPypiInactive(context, slug);
-          if (!evidence.classifier && !evidence.notice) continue;
+          const purl = `pkg:pypi/${slug}`;
+          if (!evidence.classifier && !evidence.notice) {
+            observedPurls.push(purl);
+            continue;
+          }
           const status = await readPypiStatus(context, slug);
+          if (status === undefined || ["active", "archived", "deprecated", "quarantined"].includes(status)) {
+            observedPurls.push(purl);
+          }
           if (status !== undefined && status !== "active") {
             notes.push(`Skipped ${slug}: PyPI Simple reported "${status}"; use its project status first.`);
             continue;
@@ -98,7 +106,7 @@ export function pypiInactive(names: readonly string[] = PYPI_CANDIDATES): Import
           rules.push({
             id: `python.package.${slug}.deprecated`,
             ecosystem: "python",
-            purl: `pkg:pypi/${slug}`,
+            purl,
             vers: "vers:pypi/*",
             event: "deprecated",
             title: `${slug} is deprecated on PyPI`,
@@ -121,7 +129,7 @@ export function pypiInactive(names: readonly string[] = PYPI_CANDIDATES): Import
           notes.push(`Skipped ${slug}: ${(error as Error).message}`);
         }
       }
-      return { rules, notes };
+      return { rules, notes, observedPurls };
     },
   };
 }
