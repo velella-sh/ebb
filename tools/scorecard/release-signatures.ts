@@ -7,12 +7,12 @@ import { pathToFileURL } from "node:url";
 
 const suffix = ".sigstore.json";
 const issuer = "https://token.actions.githubusercontent.com";
-const safeAsset = /^[a-zA-Z0-9][a-zA-Z0-9._-]*$/;
+const safeAsset = /^[a-zA-Z0-9][a-zA-Z0-9._+-]*$/;
 const safeRepository = /^[a-zA-Z0-9][a-zA-Z0-9-]*\/[a-zA-Z0-9][a-zA-Z0-9._-]*$/;
 const dataTag = /^data-v\d{4}\.\d{2}\.\d{2}(?:\.[1-9]\d*)?$/;
 const cutoffTag = /^cutoff-\d{4}-\d{2}-\d{2}$/;
 const scanTag = /^repo-scan-\d{4}-\d{2}-\d{2}$/;
-const softwareTag = /^v\d+\.\d+\.\d+(?:-[a-zA-Z0-9.-]+)?$/;
+const softwareTag = /^v\d+\.\d+\.\d+(?:-[a-zA-Z0-9.-]+)?(?:\+[a-zA-Z0-9.-]+)?$/;
 
 type Kind = "data" | "software" | "cutoff" | "repo-scan";
 
@@ -55,7 +55,7 @@ export function planRelease(tag: string, listing: string[]): ReleasePlan {
 export function readAssetChecksums(text: string): Map<string, string> {
   const assets = new Map<string, string>();
   for (const line of text.trim().split("\n")) {
-    const match = /^([a-f0-9]{64}) [ *]([a-zA-Z0-9][a-zA-Z0-9._-]*)$/.exec(line);
+    const match = /^([a-f0-9]{64}) [ *]([a-zA-Z0-9][a-zA-Z0-9._+-]*)$/.exec(line);
     if (!match?.[1] || !match[2] || assets.has(match[2]))
       throw new Error("Release checksum list contains an invalid or repeated asset");
     assets.set(match[2], match[1]);
