@@ -93,13 +93,20 @@ const reviewedAnnouncements: readonly ReviewedAnnouncement[] = [
     labels: ["ubuntu-18.04"],
     reason: "GitHub's issue headline and Target date disagree (April 3 and April 1, 2023).",
   },
+  {
+    issue: 10097,
+    labels: ["macos-11"],
+    reason: "GitHub announced June 28, 2024, but the follow-up does not verify the actual retirement day.",
+  },
   { issue: 10721, labels: ["macos-12"] },
   { issue: 11101, labels: ["ubuntu-20.04"] },
   { issue: 12045, labels: ["windows-2019"] },
   {
     issue: 13046,
     labels: ["macos-13"],
-    reason: "GitHub's issue body and Target date disagree (December 8 and December 4, 2025).",
+    // GitHub Actions was still issuing deprecation warnings on December 8, 2025 before reporting retirement that day.
+    deadline: "2025-12-08",
+    bodySha256: "bf0d9c630b17a3b286174a328fcd07659ccf3548c2938f0b6b31620d9a43f0f5",
   },
   { issue: 13518, labels: ["macos-14", "macos-14-large", "macos-14-xlarge"] },
   { issue: 14254, labels: ["ubuntu-22.04", "ubuntu-22.04-arm"] },
@@ -189,6 +196,9 @@ export async function collectRunnerAnnouncements(
       /GitHub Actions/.test(section(announcement.body, "Breaking changes"));
     const reason =
       entry.reason ??
+      (entry.bodySha256 && !deadline
+        ? "The reviewed announcement body changed. Verify the retirement date again."
+        : undefined) ??
       (!supportsGitHub
         ? "The announcement does not verify GitHub Actions as an affected platform."
         : !deadline
@@ -234,6 +244,7 @@ export function createRunnerImagesImporter(reviewed = reviewedAnnouncements): Im
           severity: retired ? "high" : "low",
           deadline,
           confidence: "likely",
+          confidenceNote: "The retirement date comes from one GitHub announcement for this exact runner label.",
           sources: [
             {
               title: responses.get(issue)!.title.slice(0, 200),

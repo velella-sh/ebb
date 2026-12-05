@@ -1,0 +1,158 @@
+{
+  "importer": "actions-archived",
+  "ecosystem": "github-actions",
+  "observedAt": "2026-12-05",
+  "rules": [
+    {
+      "id": "github-actions.archived.actions-rs.toolchain",
+      "ecosystem": "github-actions",
+      "purl": "pkg:github/actions-rs/toolchain",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "actions-rs/toolchain is archived",
+      "summary": "The owner archived the GitHub Action repository actions-rs/toolchain. The archive flag does not give a retirement date.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "GitHub repository: actions-rs/toolchain",
+          "url": "https://github.com/actions-rs/toolchain",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261122223142/https://github.com/actions-rs/toolchain",
+          "archivedAt": "2026-11-22"
+        },
+        {
+          "title": "GitHub archived flag: actions-rs/toolchain",
+          "url": "https://api.github.com/repos/actions-rs/toolchain",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "imported",
+        "importer": "actions-archived"
+      },
+      "confidence": "likely",
+      "confidenceNote": "GitHub's archive flag identifies the owner action but gives no effective retirement date.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://api.github.com/repos/actions-rs/toolchain",
+        "checkedAt": "2026-12-05"
+      },
+      "x-github-actions": {
+        "repositoryDescription": "🛠️ GitHub Action for `rustup` commands"
+      }
+    },
+    {
+      "id": "github-actions.archived.actions.create-release",
+      "ecosystem": "github-actions",
+      "purl": "pkg:github/actions/create-release",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "actions/create-release is archived",
+      "summary": "The owner archived the GitHub Action repository actions/create-release. The archive flag does not give a retirement date.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "GitHub repository: actions/create-release",
+          "url": "https://github.com/actions/create-release",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260721193621/https://github.com/actions/create-release",
+          "archivedAt": "2026-07-21"
+        },
+        {
+          "title": "GitHub archived flag: actions/create-release",
+          "url": "https://api.github.com/repos/actions/create-release",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "imported",
+        "importer": "actions-archived"
+      },
+      "confidence": "likely",
+      "confidenceNote": "GitHub's archive flag identifies the owner action but gives no effective retirement date.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://api.github.com/repos/actions/create-release",
+        "checkedAt": "2026-12-05"
+      },
+      "x-github-actions": {
+        "repositoryDescription": "An Action to create releases via the GitHub Release API"
+      }
+    },
+    {
+      "id": "github-actions.archived.actions.upload-release-asset",
+      "ecosystem": "github-actions",
+      "purl": "pkg:github/actions/upload-release-asset",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "actions/upload-release-asset is archived",
+      "summary": "The owner archived the GitHub Action repository actions/upload-release-asset. The archive flag does not give a retirement date.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "GitHub repository: actions/upload-release-asset",
+          "url": "https://github.com/actions/upload-release-asset",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260420001217/https://github.com/actions/upload-release-asset",
+          "archivedAt": "2026-04-20"
+        },
+        {
+          "title": "GitHub archived flag: actions/upload-release-asset",
+          "url": "https://api.github.com/repos/actions/upload-release-asset",
+          "accessedAt": "2026-12-05"
+        },
+        {
+          "title": "Owner README naming the successor",
+          "url": "https://github.com/actions/upload-release-asset#readme",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260420001217/https://github.com/actions/upload-release-asset",
+          "archivedAt": "2026-04-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "imported",
+        "importer": "actions-archived"
+      },
+      "confidence": "likely",
+      "confidenceNote": "GitHub's archive flag identifies the owner action but gives no effective retirement date.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://api.github.com/repos/actions/upload-release-asset",
+        "checkedAt": "2026-12-05"
+      },
+      "replacements": [
+        {
+          "purl": "pkg:github/softprops/action-gh-release",
+          "name": "softprops/action-gh-release",
+          "kind": "successor",
+          "note": "The archived Action maintainer names this Action in its README."
+        }
+      ],
+      "x-github-actions": {
+        "repositoryDescription": "An Action to upload a release asset via the GitHub Release API"
+      }
+    }
+  ],
+  "notes": [
+    "The sample captures the owner-visible archive state. The API source still needs its own archive capture for each candidate.",
+    "Maintainer provenance and committed registry cases are pending."
+  ]
+}

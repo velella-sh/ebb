@@ -6,6 +6,7 @@ import {
   createRunnerImagesImporter,
   parseImageTable,
   parseLongDate,
+  runnerImagesImporter,
   runnerRetirementDate,
   RUNNER_IMAGES_README_URL,
 } from "../../tools/importers/runner-images.js";
@@ -41,14 +42,12 @@ test("drafts each recorded GitHub runner label with an inclusive removal date an
 });
 
 test("replays live retirement announcements for an absent historical label, one changed provider date, and a future label", async () => {
-  const reviewed = createRunnerImagesImporter([
-    { issue: 11101, labels: ["ubuntu-20.04"] },
-    { issue: 13518, labels: ["macos-14"] },
-    { issue: 15456, labels: ["macos-15"] },
-  ]);
-  const drafts = await execute(reviewed, { replay: actualRetirements, now: "2026-12-05" });
+  const drafts = await execute(runnerImagesImporter, { replay: actualRetirements, now: "2026-12-05" });
   const byId = new Map(drafts.rules.map((rule) => [rule.purl, rule]));
   assert.equal(byId.get("pkg:generic/github-runner/ubuntu-20.04")?.deadline, "2025-04-15");
+  assert.equal(byId.get("pkg:generic/github-runner/macos-13")?.deadline, "2025-12-08");
+  assert.ok(drafts.notes.some((note) => note.startsWith("macos-11 (#10097)")));
+  assert.ok(drafts.notes.some((note) => note.startsWith("ubuntu-18.04 (#6002)")));
   assert.equal(byId.get("pkg:generic/github-runner/macos-14")?.deadline, "2026-11-02");
   assert.equal(byId.get("pkg:generic/github-runner/macos-15")?.event, "scheduled-end-of-life");
   assert.equal(byId.get("pkg:generic/github-runner/macos-15")?.deadline, "2027-11-29");
