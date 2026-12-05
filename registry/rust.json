@@ -233,6 +233,13 @@
           "accessedAt": "2026-12-05",
           "archiveUrl": "https://raw.githubusercontent.com/RustSec/advisory-db/e1a39a608578ce903f445978702bac79d09263d3/crates/failure/RUSTSEC-2020-0036.md",
           "archivedAt": "2024-02-10"
+        },
+        {
+          "title": "failure maintainer deprecation notice",
+          "url": "https://github.com/rust-lang-nursery/failure/blob/135e2a3b9af422d9a9dc37ce7c69354c9b36e94b/README.md",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/rust-lang-nursery/failure/135e2a3b9af422d9a9dc37ce7c69354c9b36e94b/README.md",
+          "archivedAt": "2020-05-02"
         }
       ],
       "provenance": {
@@ -303,7 +310,7 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "rust.crate.tempdir.unmaintained",
@@ -322,6 +329,13 @@
           "accessedAt": "2026-12-05",
           "archiveUrl": "https://raw.githubusercontent.com/RustSec/advisory-db/ac125ee29a3b934fc00f52bf56031dc837e9384d/crates/tempdir/RUSTSEC-2018-0017.md",
           "archivedAt": "2020-10-02"
+        },
+        {
+          "title": "tempdir maintainer deprecation and migration notice",
+          "url": "https://github.com/rust-lang-deprecated/tempdir/blob/403f918d9f3708ca144c727d20d2c1f8738767fc/README.md",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/rust-lang-deprecated/tempdir/403f918d9f3708ca144c727d20d2c1f8738767fc/README.md",
+          "archivedAt": "2018-04-25"
         }
       ],
       "provenance": {
@@ -389,7 +403,7 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "rust.crate.atty.unmaintained",

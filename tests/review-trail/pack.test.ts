@@ -39,8 +39,10 @@ test("the installed library, CLI and MCP expose the same evidence trail", () => 
       const leftPad = registry.rules.find(({ id }) => id === singleSource.ruleId);
       assert.equal(leftPad.singleSource.reason, "sole-publisher");
       assert.deepEqual(singleSource.singleSource, leftPad.singleSource);
-      const twoSources = sourcesOf("kubernetes.networking-k8s-io.ingress.v1beta1.removed");
+      const twoSources = sourcesOf("serverless.google-appengine-runtime.nodejs16");
       assert.equal(twoSources.sources.length, 2);
+      assert.equal(twoSources.sources[1].url, "https://docs.cloud.google.com/appengine/docs/standard/nodejs/release-notes");
+      assert.equal(twoSources.sources[1].archivedAt, "2026-05-15");
       assert.equal(Object.hasOwn(twoSources, "singleSource"), false);
       console.log(JSON.stringify({ checks: source.checks, reviewDue: source.reviewDue, singleSource, twoSources }));
     `;

@@ -85,8 +85,8 @@ Two documents can come from the same official publisher. The second document mus
 | Coverage | Baseline (2026-12-05) | After (2026-12-05) |
 | --- | ---: | ---: |
 | Rules | 922 | 922 |
-| One independent source | 516 | 396 |
-| Two or more independent sources | 406 | 526 |
+| One independent source | 516 | 369 |
+| Two or more independent sources | 406 | 553 |
 | No independent source | 0 | 0 |
 | Cite an aggregator | 31 | 31 |
 | Sole publisher recorded | 0 | 5 |
