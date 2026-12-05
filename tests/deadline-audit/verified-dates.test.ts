@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { rulesFor, upcoming } from "../../src/index.js";
+import { check, rulesFor, upcoming } from "../../src/index.js";
 import { versContains } from "../../src/vers.js";
 import { hasArchiveReference } from "../../tools/archive-reference.js";
 
@@ -185,8 +185,11 @@ test("preserves release dates for Go and .NET and undated npm stub notices", () 
       id,
     );
   }
-  const stub = rulesFor("pkg:npm/%40types/diff").find(({ id }) => id === "npm.package.types.diff.deprecated");
+  const stubPurl = "pkg:npm/%40types/diff";
+  const stub = rulesFor(stubPurl).find(({ id }) => id === "npm.package.types.diff.deprecated");
   assert.equal(stub?.deadline, undefined);
   assert.equal(stub?.noDeadline?.reason, "vendor-gives-no-date");
   assert.equal(stub?.noDeadline?.source, "https://registry.npmjs.org/@types%2fdiff");
+  assert.equal(check(stubPurl, "8.0.0").status, "deprecated");
+  assert.equal(check(stubPurl, "7.0.2").status, "ok");
 });
