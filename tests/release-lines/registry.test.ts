@@ -15,6 +15,9 @@ for (const [purl, version, line, endDate] of [
   ["pkg:docker/library/zookeeper", "3.6.1", "3.6", "2022-12-30"],
   ["pkg:docker/library/zookeeper", "3.7.2", "3.7", "2024-02-02"],
   ["pkg:docker/library/traefik", "2.11.4", "2.11", "2026-09-07"],
+  ["pkg:generic/azure-app-service/java", "7.0.0", "7.x", "2022-07-29"],
+  ["pkg:generic/azure-app-service/python", "3.8.1", "3.8", "2024-10-01"],
+  ["pkg:generic/azure-app-service/python", "3.9.1", "3.9", "2025-10-01"],
 ] as const) {
   test(`${purl} ${version} returns its archived line date`, () => {
     const matches = check(purl, version, { asOf }).matches;

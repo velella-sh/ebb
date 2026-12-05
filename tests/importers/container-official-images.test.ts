@@ -74,6 +74,7 @@ test("parses the tag lists of a library file", () => {
 test("an end date in the future or a supported older line stops 'and older' from being drafted", async () => {
   const schedule = { v18: { end: "2025-04-30" }, v20: { end: "2099-01-01" }, v22: { end: "2099-01-01" } };
   const cycle = {
+    "3.8": { status: "end-of-life", end_of_life: "2024-10" },
     "3.9": { status: "end-of-life", end_of_life: "2025-10-31" },
     "3.10": { status: "bugfix", end_of_life: "2099-10" },
   };
@@ -94,6 +95,8 @@ test("an end date in the future or a supported older line stops 'and older' from
       ["container.python.eol-3.9-and-older", "vers:semver/<3.10.0"],
     ],
   );
+  const python = output.rules.find((rule) => rule.purl === "pkg:docker/library/python");
+  assert.deepEqual(python?.["x-release-line-deadlines"], { "3.9": "2025-10-31" });
 });
 
 const NODE_URL = "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json";

@@ -414,7 +414,7 @@
     "terraform.gke.end-of-support-1.33"
   ],
   "missingTargets": [
-    "https://adoptium.net/support/ serverless.azure-app-service.java-7-and-older:",
+    "https://adoptium.net/support/ serverless.azure-app-service.java-7-and-older:7",
     "https://angular.dev/reference/releases npm.package.angular.core.v20.scheduled-end-of-life:",
     "https://cloud.google.com/kubernetes-engine/docs/release-schedule kubernetes.google-gke.1.30:",
     "https://cloud.google.com/kubernetes-engine/docs/release-schedule terraform.gke.end-of-life-1.30:",
@@ -423,7 +423,6 @@
     "https://devblogs.microsoft.com/devops/upcoming-updates-for-azure-pipelines-agents-images/ ci-images.azure-pipelines.windows-2019:",
     "https://devguide.python.org/versions/ python.runtime.eol-3.16:",
     "https://devguide.python.org/versions/ serverless.azure-app-service.python-3-10:",
-    "https://devguide.python.org/versions/ serverless.azure-app-service.python-below-3-10:",
     "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html database.aws-rds-postgres.end-of-support-9.6:",
     "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html database.aws-rds-mysql.end-of-support-5.7:",
     "https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html kubernetes.amazon-eks.1-31:",
@@ -489,7 +488,8 @@
     "https://learn.microsoft.com/en-us/azure/app-service/language-support-policy serverless.azure-app-service.php-8-1:",
     "https://learn.microsoft.com/en-us/azure/app-service/language-support-policy serverless.azure-app-service.php-below-8-0:",
     "https://learn.microsoft.com/en-us/azure/app-service/language-support-policy serverless.azure-app-service.python-3-10:",
-    "https://learn.microsoft.com/en-us/azure/app-service/language-support-policy serverless.azure-app-service.python-below-3-10:",
+    "https://learn.microsoft.com/en-us/azure/app-service/language-support-policy serverless.azure-app-service.python-below-3-10:3.8",
+    "https://learn.microsoft.com/en-us/azure/app-service/language-support-policy serverless.azure-app-service.python-below-3-10:3.9",
     "https://learn.microsoft.com/en-us/azure/azure-functions/functions-versions serverless.azure-app-service.dotnet-isolated-6-0:",
     "https://learn.microsoft.com/en-us/azure/azure-functions/functions-versions serverless.azure-app-service.dotnet-isolated-7-0:",
     "https://learn.microsoft.com/en-us/azure/azure-functions/functions-versions serverless.azure-functions.runtime-2-x-and-3-x:",

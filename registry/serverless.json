@@ -11255,7 +11255,7 @@
       "vers": "vers:semver/<3.10.0",
       "event": "end-of-life",
       "title": "App Service Python stacks older than 3.10 are past end of life",
-      "summary": "Azure App Service follows the community support timeline for each language stack: past the end-of-support date the app keeps running, but the platform stops providing security patches or related support for that runtime version. Python 3.9 and every earlier release reached end of life upstream on or before 2025-10-31, so a PYTHON|3.9 or older app runs an unpatched runtime.",
+      "summary": "Microsoft retired Python 3.8 on App Service on 2024-10-01 and Python 3.9 on 2025-10-01. It says apps can still run after their runtime reaches the end of support, when security patches and related support end.",
       "severity": "high",
       "replacement": "App Service Python 3.11 or later",
       "replacements": [
@@ -11271,16 +11271,23 @@
         {
           "title": "Language Runtime Support Policy - Azure App Service",
           "url": "https://learn.microsoft.com/en-us/azure/app-service/language-support-policy",
-          "accessedAt": "2026-11-28",
-          "archiveUrl": "https://web.archive.org/web/20261103000000/https://learn.microsoft.com/en-us/azure/app-service/language-support-policy",
-          "archivedAt": "2026-11-03"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261123174406/https://learn.microsoft.com/en-us/azure/app-service/language-support-policy",
+          "archivedAt": "2026-11-23"
         },
         {
-          "title": "Status of Python versions",
-          "url": "https://devguide.python.org/versions/",
-          "accessedAt": "2026-11-28",
-          "archiveUrl": "https://web.archive.org/web/20261128223941/https://devguide.python.org/versions/",
-          "archivedAt": "2026-11-28"
+          "title": "Microsoft lifecycle retirement dates for 2024",
+          "url": "https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2024",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260427075346/https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2024",
+          "archivedAt": "2026-04-27"
+        },
+        {
+          "title": "Azure end-of-life service inventory",
+          "url": "https://raw.githubusercontent.com/Azure/EOL/main/service_list.json",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260805150841if_/https://raw.githubusercontent.com/Azure/EOL/main/service_list.json",
+          "archivedAt": "2026-08-05"
         },
         {
           "title": "Azure App Service Python runtime example",
@@ -11290,7 +11297,7 @@
       ],
       "provenance": {
         "observedAt": "2026-11-03",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -11349,9 +11356,16 @@
           }
         ]
       },
-      "deadline": "2025-10-31",
+      "deadline": "2025-10-01",
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "x-release-line-deadlines": {
+        "3.8": "2024-10-01",
+        "3.9": "2025-10-01"
+      },
+      "x-ical": {
+        "sequence": 1
+      }
     },
     {
       "id": "serverless.azure-app-service.python-3-10",
@@ -12426,9 +12440,9 @@
         {
           "title": "Language Runtime Support Policy - Azure App Service",
           "url": "https://learn.microsoft.com/en-us/azure/app-service/language-support-policy",
-          "accessedAt": "2026-11-28",
-          "archiveUrl": "https://web.archive.org/web/20261103000000/https://learn.microsoft.com/en-us/azure/app-service/language-support-policy",
-          "archivedAt": "2026-11-03"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261123174406/https://learn.microsoft.com/en-us/azure/app-service/language-support-policy",
+          "archivedAt": "2026-11-23"
         },
         {
           "title": "Temurin Support",
@@ -12440,7 +12454,7 @@
       ],
       "provenance": {
         "observedAt": "2026-11-03",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-05",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -12501,7 +12515,10 @@
       },
       "deadline": "2022-07-29",
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "x-release-line-deadlines": {
+        "7": "2022-07-29"
+      }
     },
     {
       "id": "serverless.azure-functions.runtime-1-x",
