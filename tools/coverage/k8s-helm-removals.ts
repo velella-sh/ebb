@@ -71,8 +71,8 @@ export function k8sHelmCoverage(gates: GateSnapshot, charts: HelmEvidence, rules
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const json = (path: string) => JSON.parse(readFileSync(path, "utf8"));
   const report = k8sHelmCoverage(
-    json("tests/importers/recordings/kubernetes-gates.json"),
-    json("tests/importers/recordings/helm-deprecated.json"),
+    json("tests/importers/recordings/k8s-helm-removals/kubernetes-gates.json"),
+    json("tests/importers/recordings/k8s-helm-removals/helm-deprecated.json"),
     validateRegistryV2(json("registry/kubernetes.json")).rules,
   );
   writeFileSync("metrics/coverage/k8s-helm-removals.json", `${JSON.stringify(report, null, 2)}\n`);

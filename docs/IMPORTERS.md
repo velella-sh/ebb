@@ -144,9 +144,9 @@ The Helm selection uses Artifact Hub for chart names, repository URLs and star r
 These recorders write evidence files and leave registry and weekly publication unchanged. Stage the search response files in numeric offset order and only stage independently checked publisher indexes as `<repository>.yaml`.
 
 ```bash
-node dist/tools/importers/kubernetes-gates.js "$GATE_SOURCE_DIR" "$WEBSITE_COMMIT" tests/importers/recordings/kubernetes-gates.json
+node dist/tools/importers/kubernetes-gates.js "$GATE_SOURCE_DIR" "$WEBSITE_COMMIT" tests/importers/recordings/k8s-helm-removals/kubernetes-gates.json
 node dist/tools/importers/selection/helm-top.js "$OBSERVED_DAY" tools/importers/selection/helm-top.json "${SEARCH_PAGES[@]}"
-node dist/tools/importers/helm-deprecated.js tools/importers/selection/helm-top.json "$PUBLISHER_INDEX_DIR" tests/importers/recordings/helm-deprecated.json
+node dist/tools/importers/helm-deprecated.js tools/importers/selection/helm-top.json "$PUBLISHER_INDEX_DIR" tests/importers/recordings/k8s-helm-removals/helm-deprecated.json
 node dist/tools/coverage/k8s-helm-removals.js
 ```
 

@@ -21,10 +21,10 @@ import { readHelmSelection, type HelmSelection } from "../../tools/importers/sel
 
 const read = (file: string) => readFileSync(file, "utf8");
 const json = (file: string) => JSON.parse(read(file));
-const recordedGates = json("tests/importers/recordings/kubernetes-gates.json") as GateSnapshot;
-const recordedCharts = json("tests/importers/recordings/helm-deprecated.json") as HelmEvidence;
+const recordedGates = json("tests/importers/recordings/k8s-helm-removals/kubernetes-gates.json") as GateSnapshot;
+const recordedCharts = json("tests/importers/recordings/k8s-helm-removals/helm-deprecated.json") as HelmEvidence;
 const selection = json("tools/importers/selection/helm-top.json") as HelmSelection;
-const grafana = read("tests/importers/recordings/helm-publisher-grafana.yaml");
+const grafana = read("tests/importers/recordings/k8s-helm-removals/helm-publisher-grafana.yaml");
 const context = {
   now: new Date("2026-12-05"),
   async fetchText(): Promise<string> {
@@ -33,7 +33,7 @@ const context = {
 };
 
 test("Artifact Hub pages retain ranking, include deprecated chart candidates and reject drift", () => {
-  const pages = json("tests/importers/recordings/helm-top-pages.json");
+  const pages = json("tests/importers/recordings/k8s-helm-removals/helm-top-pages.json");
   const ranked = readHelmSelection(pages, "2026-12-05", 4);
   assert.deepEqual(ranked.charts.slice(0, 2), selection.charts.slice(0, 2));
   assert.deepEqual(ranked.charts.slice(2), selection.charts.slice(60, 62));
