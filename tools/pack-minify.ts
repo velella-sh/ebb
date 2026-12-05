@@ -73,7 +73,8 @@ export function packRelease(
           banner: typesDirective,
           charset: "utf8",
           legalComments: "inline",
-          minifyWhitespace: true,
+          minify: true,
+          keepNames: true,
         });
         writeFileSync(target, code, { mode: statSync(source).mode & 0o777 });
       } else {

@@ -190,7 +190,7 @@ export async function generateSiteData(options: GenerateSiteDataOptions = {}): P
   async function writeJsonFile(relPath: string, data: unknown): Promise<void> {
     const fullPath = join(outDir, relPath);
     await mkdir(dirname(fullPath), { recursive: true });
-    const content = JSON.stringify(sortKeys(data), null, 2) + "\n";
+    const content = JSON.stringify(sortKeys(data)) + "\n";
     await writeFile(fullPath, content, "utf8");
     writtenFiles.push(relPath);
 
