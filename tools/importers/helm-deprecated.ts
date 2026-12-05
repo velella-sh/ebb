@@ -8,6 +8,20 @@ import { isoDate } from "./canonical.js";
 import type { HelmSelection } from "./selection/helm-top.js";
 import type { DraftRule, Importer, ImporterContext } from "./types.js";
 
+// Reviewed publisher locations. An Artifact Hub result cannot add to this allowlist.
+const APPROVED_PUBLISHERS = {
+  argo: "https://argoproj.github.io/argo-helm",
+  "atlassian-data-center": "https://atlassian.github.io/data-center-helm-charts",
+  aws: "https://aws.github.io/eks-charts",
+  "cert-manager": "https://charts.jetstack.io",
+  elastic: "https://helm.elastic.co",
+  grafana: "https://grafana.github.io/helm-charts",
+  hashicorp: "https://helm.releases.hashicorp.com",
+  "ingress-nginx": "https://kubernetes.github.io/ingress-nginx",
+  "prometheus-community": "https://prometheus-community.github.io/helm-charts",
+  victoriametrics: "https://victoriametrics.github.io/helm-charts/",
+};
+
 interface Release {
   version: string;
   deprecated: boolean;
@@ -153,14 +167,24 @@ export function helmChartPurl(repository: string, name: string): string {
   return `pkg:generic/helm-chart/${repository}/${name}`;
 }
 
-export function helmDeprecatedImporter(evidence: HelmEvidence): Importer {
+export function helmDeprecatedImporter(
+  input: HelmEvidence | ((context: ImporterContext) => Promise<HelmEvidence>),
+): Importer {
+  const indexes =
+    typeof input === "function"
+      ? Object.entries(APPROVED_PUBLISHERS).map(([repository, origin]) => ({
+          repository,
+          url: `${origin.replace(/\/$/u, "")}/index.yaml`,
+        }))
+      : input.indexes;
   return {
     id: "helm-deprecated",
     ecosystem: "kubernetes",
     provenanceMethod: "upstream",
     description: "Chart deprecations explicitly flagged in Helm publisher indexes",
-    sources: evidence.indexes.map(({ repository, url }) => ({ title: `${repository} Helm chart index`, url })),
+    sources: indexes.map(({ repository, url }) => ({ title: `${repository} Helm chart index`, url })),
     async import(context) {
+      const evidence = typeof input === "function" ? await input(context) : input;
       const rules: DraftRule[] = [];
       const notes: string[] = [];
       const urls = new Map(evidence.indexes.map(({ repository, url }) => [repository, url]));
@@ -177,6 +201,10 @@ export function helmDeprecatedImporter(evidence: HelmEvidence): Importer {
           vers: `vers:semver/${latest ? "*" : [...affected].sort(compareStrictSemver).join("|")}`,
           event: "deprecated",
           severity: "medium",
+          confidence: "likely",
+          confidenceNote:
+            "The publisher index records the affected chart versions. The draft awaits maintainer and archive review.",
+          noDeadline: { reason: "vendor-gives-no-date", source: url, checkedAt: isoDate(context.now) },
           title: `${repository}/${name} Helm chart ${latest ? "is deprecated" : "has deprecated versions"}`,
           summary: latest
             ? `The publisher marks the newest chart version (${newest.version}) deprecated.`
@@ -206,6 +234,11 @@ export function helmDeprecatedImporter(evidence: HelmEvidence): Importer {
     },
   };
 }
+
+export const selectedHelmImporter = helmDeprecatedImporter(async (context) => {
+  const selection = JSON.parse(readFileSync("tools/importers/selection/helm-top.json", "utf8")) as HelmSelection;
+  return collectHelmEvidence(selection, APPROVED_PUBLISHERS, context);
+});
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const [selectionFile, directory, output] = process.argv.slice(2);

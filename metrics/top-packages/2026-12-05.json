@@ -1,16 +1,16 @@
 {
   "date": "2026-12-05",
   "dataVersion": "2026.12.04",
-  "checkout": "ad43291c14d66a78485cfa54d5b94ac02f10d1c2",
+  "checkout": "471bdaf2737e31907d6f3a817402068b3f13e7b2",
   "registries": [
     {
       "registry": "npm",
       "snapshot": {
         "registry": "npm",
-        "sourceUrl": "https://raw.githubusercontent.com/ConorsCode/open-dependency-risk/f6573a3d2dbe064823f0cc3b56ff4822b68705de/data/packages.json",
-        "sourceDate": "2026-12-04",
-        "fetchedAt": "2026-12-05T00:57:25.613Z",
-        "sha256": "d7de9dd0f3a9e1bdb1560b3700efde038a5085743482e83171fc093f86589a18"
+        "sourceUrl": "https://raw.githubusercontent.com/ConorsCode/open-dependency-risk/22dc83bf7d34e8d2199ae3edd4b43af5e767284f/data/packages.json",
+        "sourceDate": "2026-12-05",
+        "fetchedAt": "2026-12-05T18:53:14.325Z",
+        "sha256": "5eb065b43fffd68cc689ee13ea8e53b789d2190bb671afddaa6e141345b3bb5c"
       },
       "checked": 1000,
       "unavailable": 0,
@@ -19,24 +19,8 @@
       "percentage": 50,
       "missing": [
         {
-          "purl": "pkg:npm/axios-retry",
-          "rank": 481,
-          "name": "axios-retry",
-          "version": "4.5.0",
-          "flag": "deprecated: axios-retry is no longer maintained. See https://github.com/softonic/axios-retry for alternatives.",
-          "url": "https://registry.npmjs.org/axios-retry/latest"
-        },
-        {
-          "purl": "pkg:npm/aws-sdk",
-          "rank": 483,
-          "name": "aws-sdk",
-          "version": "2.1693.0",
-          "flag": "deprecated: The AWS SDK for JavaScript (v2) has reached end-of-support, and no longer receives updates. Please migrate your code to use AWS SDK for JavaScript (v3). More info https://a.co/cUPnyil",
-          "url": "https://registry.npmjs.org/aws-sdk/latest"
-        },
-        {
           "purl": "pkg:npm/angular",
-          "rank": 489,
+          "rank": 502,
           "name": "angular",
           "version": "1.8.3",
           "flag": "deprecated: For the actively supported Angular, see https://www.npmjs.com/package/@angular/core. AngularJS support has officially ended. For extended AngularJS support options, see https://goo.gle/angularjs-path-forward.",
@@ -44,11 +28,27 @@
         },
         {
           "purl": "pkg:npm/apollo-server",
-          "rank": 532,
+          "rank": 541,
           "name": "apollo-server",
           "version": "3.13.0",
           "flag": "deprecated: The `apollo-server` package is part of Apollo Server v2 and v3, which are now end-of-life (as of October 22nd 2023 and October 22nd 2024, respectively). This package's functionality is now found in the `@apollo/server` package. See https://www.apollographql.com/docs/apollo-server/previous-versions/ for more details.",
           "url": "https://registry.npmjs.org/apollo-server/latest"
+        },
+        {
+          "purl": "pkg:npm/aws-sdk",
+          "rank": 545,
+          "name": "aws-sdk",
+          "version": "2.1693.0",
+          "flag": "deprecated: The AWS SDK for JavaScript (v2) has reached end-of-support, and no longer receives updates. Please migrate your code to use AWS SDK for JavaScript (v3). More info https://a.co/cUPnyil",
+          "url": "https://registry.npmjs.org/aws-sdk/latest"
+        },
+        {
+          "purl": "pkg:npm/axios-retry",
+          "rank": 548,
+          "name": "axios-retry",
+          "version": "4.5.0",
+          "flag": "deprecated: axios-retry is no longer maintained. See https://github.com/softonic/axios-retry for alternatives.",
+          "url": "https://registry.npmjs.org/axios-retry/latest"
         }
       ]
     },
@@ -58,7 +58,7 @@
         "registry": "pypi",
         "sourceUrl": "https://raw.githubusercontent.com/hugovk/top-pypi-packages/59933253cae12571f75535600e0cbfe39f02562b/top-pypi-packages-30-days.min.json",
         "sourceDate": "2026-12-01",
-        "fetchedAt": "2026-12-05T00:57:25.280Z",
+        "fetchedAt": "2026-12-05T18:53:14.299Z",
         "sha256": "d502e930718526669932733ad284d921e2bcd6b315148c810382a9d20113c9e0"
       },
       "checked": 1000,

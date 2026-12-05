@@ -72,10 +72,16 @@
   {
     "key": "azure-postgresql-14-extended",
     "component": "pkg:generic/azure-database-postgresql",
-    "reason": "Azure Flexible Server 14 Extended Support end requires its own phase and confirmed date",
+    "reason": "Azure Flexible Server 14 Extended Support end",
     "evidence": "https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/extended-support",
+    "boundary": "2029-11-11",
     "batch": "gaps-to-rules-4",
-    "registry": "database.json"
+    "registry": "database.json",
+    "coveredBy": {
+      "event": "end-of-extended-support",
+      "deadline": "2029-11-11",
+      "vers": "vers:semver/>=14.0.0|<15.0.0"
+    }
   },
   {
     "key": "cloud-sql-postgresql-14-extended-start",

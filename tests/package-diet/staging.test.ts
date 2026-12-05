@@ -6,15 +6,19 @@ import { test } from "node:test";
 import { packRelease } from "../../tools/pack-minify.js";
 import { packageTarball } from "../package-tarball.js";
 
-test("packing preserves JSON values, the signed prediction bytes, and the CLI shebang", () => {
+test("packing compacts JavaScript while preserving script directives, JSON values, and signed prediction bytes", () => {
   const directory = mkdtempSync(`${tmpdir()}/ebb-staging-test-`);
   try {
-    const cliBeforePack = readFileSync("dist/src/cli.js", "utf8");
+    const scripts = ["dist/src/bin.js", "dist/src/cli.js", "dist/src/data-update.js"].map(
+      (path) => [path, readFileSync(path, "utf8")] as const,
+    );
     const tarball = packageTarball(process.cwd(), directory);
-    const shippedCli = execFileSync("tar", ["-xOzf", tarball, "package/dist/src/cli.js"], { encoding: "utf8" });
-    assert.ok(Buffer.byteLength(shippedCli) < Buffer.byteLength(cliBeforePack));
-    assert.match(shippedCli, /^#!\/usr\/bin\/env node\n/u);
-    assert.equal(readFileSync("dist/src/cli.js", "utf8"), cliBeforePack);
+    for (const [path, original] of scripts) {
+      const shipped = execFileSync("tar", ["-xOzf", tarball, `package/${path}`], { encoding: "utf8" });
+      assert.ok(Buffer.byteLength(shipped) < Buffer.byteLength(original), path);
+      assert.equal(shipped.split("\n", 1)[0], original.split("\n", 1)[0], path);
+      assert.equal(readFileSync(path, "utf8"), original);
+    }
     const files = execFileSync("tar", ["-tzf", tarball], { encoding: "utf8" }).trim().split("\n");
     const registries = files.filter((path) => /^package\/registry\/(?:tables\/)?[^/]+\.json$/u.test(path));
     assert.ok(registries.length >= 30);

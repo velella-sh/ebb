@@ -94,6 +94,8 @@ collections:
     summary: "Lifecycle evidence",
     dataVersion: "2026.11.11",
     status: "end-of-life",
+    reviewDue: "2027-11-01",
+    checks: ["schema: pass (2026-11-01, review-trail@1)", "rule-cases: fail (2026-11-01, review-trail@1)"],
     claims: { status: [{ id: "source", title: "Vendor announcement", url: "https://example.com/eol" }] },
   };
   const aliases = routeAliases({ products: [], "release-lines": [], rules: [rule] }, { previous: rule.slug });
@@ -113,12 +115,12 @@ collections:
     `/rules/previous/ ${canonical} 301`,
     `/rules/rule.identity/ ${canonical} 301`,
   ]);
-  checkCorrection(
-    await readFile(join(out, "rules", rule.slug, "index.html"), "utf8"),
-    "/ebb/rules/current/",
-    rule.id,
-    rule.dataVersion,
-  );
+  const html = await readFile(join(out, "rules", rule.slug, "index.html"), "utf8");
+  checkCorrection(html, "/ebb/rules/current/", rule.id, rule.dataVersion);
+  assert.ok(html.includes("Review due"));
+  assert.ok(html.includes(rule.reviewDue));
+  assert.ok(html.includes("Review checks"));
+  for (const check of rule.checks) assert.ok(html.includes(check));
 });
 
 test("signed deployment links keep canonical records, corrections, and authoritative evidence", {

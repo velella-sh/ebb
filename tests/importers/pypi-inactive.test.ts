@@ -7,6 +7,7 @@ import { test } from "node:test";
 import { REGISTRY_V2_SCHEMA_VERSION } from "../../src/registry.js";
 import { measurePypiInactive } from "../../tools/coverage/pypi-inactive.js";
 import { snapshot } from "../../tools/coverage/top-lists.js";
+import { capturePypiObservations } from "../../tools/importers/pypi-audit.js";
 import { pypiHttpContext } from "../../tools/importers/pypi-http.js";
 import { INACTIVE, parsePypiInactive, pypiInactive, pypiJsonUrl } from "../../tools/importers/pypi-inactive.js";
 import { simpleUrl } from "../../tools/importers/pypi.js";
@@ -34,7 +35,9 @@ test("replays real metadata for two inactive projects and one active project", a
     drafts.rules.map(({ purl }) => purl),
     ["pkg:pypi/bleach", "pkg:pypi/click-plugins"],
   );
-  assert.ok(drafts.rules.every((rule) => rule.deadline === undefined && rule.confidence === "likely"));
+  assert.ok(
+    drafts.rules.every((rule) => rule.deadline === undefined && rule.confidence === "likely" && rule.confidenceNote),
+  );
   assert.equal(drafts.rules[0]?.sources[1]?.url, pypiJsonUrl("bleach"));
 });
 
@@ -60,7 +63,7 @@ test("takes upload day and version from the latest metadata and preserves the ex
 
 test("gives official markers precedence and adds only an explicitly named, verified PyPI successor", async () => {
   const projects = [
-    ["replaced", "DEPRECATED: use `package-next` instead."],
+    ["replaced", "[DEPRECATED] Use 'package-next' package instead"],
     ["archived", "DEPRECATED: use package-next instead."],
     ["unknown", "DEPRECATED: replaced by missing-package."],
     ["nonspecific", "DEPRECATED: use package-next."],
@@ -164,4 +167,70 @@ test("counts evidence by provenance, coverage at the latest version, and failure
     ["rsa"],
   );
   assert.deepEqual(result.failed, [{ name: "failed", reasons: ["HTTP 503"] }]);
+});
+
+test("coverage requires the complete pinned selection unless a partial report is explicit", () => {
+  const list = snapshot(
+    "pypi",
+    JSON.stringify({ rows: ["rsa", "bleach"].map((project) => ({ project })) }),
+    "https://example.com/pypi.json",
+    day,
+    day,
+    2,
+  );
+  const registry = { schemaVersion: REGISTRY_V2_SCHEMA_VERSION, ecosystem: "python", rules: [] };
+  const observations = [{ name: "bleach", status: "active", evidence: { version: "6.4.0", classifier: true } }];
+  assert.throws(() => measurePypiInactive(list, day, observations, registry), /dated observation/u);
+  const report = measurePypiInactive(list, day, observations, registry, true);
+  assert.equal(report.selected, 2);
+  assert.equal(report.checked, 1);
+  assert.equal(report.complete, false);
+  assert.deepEqual(
+    report.missing.map(({ name, rank }) => [name, rank]),
+    [["bleach", 2]],
+  );
+  assert.throws(() => measurePypiInactive(list, day, [{ name: "unknown" }], registry, true), /dated observation/u);
+});
+
+test("resumes a paused audit from its last completed project without repeating reads", async (t) => {
+  const directory = await mkdtemp(join(tmpdir(), "ebb-pypi-audit-"));
+  t.after(() => rm(directory, { recursive: true, force: true }));
+  const file = join(directory, "observations.json");
+  const list = snapshot(
+    "pypi",
+    JSON.stringify({ rows: ["a", "b"].map((project) => ({ project })) }),
+    "https://example.com/pypi.json",
+    day,
+    day,
+    2,
+  );
+  const requested: string[] = [];
+  let pause = true;
+  const context: ImporterContext = {
+    now,
+    async fetchText(url) {
+      requested.push(url);
+      if (pause && url === pypiJsonUrl("b")) throw new Error("PyPI scan paused: HTTP 429.");
+      if (url === pypiJsonUrl("a")) return JSON.stringify(manifest("a", ""));
+      if (url === pypiJsonUrl("b")) return JSON.stringify(manifest("b", ""));
+      return JSON.stringify({ name: url === simpleUrl("a") ? "a" : "b" });
+    },
+  };
+  await assert.rejects(capturePypiObservations(list, context, file), /scan paused/u);
+  assert.deepEqual(
+    JSON.parse(await readFile(file, "utf8")).observations.map((row: { name: string }) => row.name),
+    ["a"],
+  );
+  await assert.rejects(
+    capturePypiObservations({ ...list, sha256: "different" }, context, file),
+    /checkpoint does not match/u,
+  );
+  const checkedBefore = requested.length;
+  pause = false;
+  await capturePypiObservations(list, context, file);
+  assert.deepEqual(requested.slice(checkedBefore), [pypiJsonUrl("b"), simpleUrl("b")]);
+  assert.deepEqual(
+    JSON.parse(await readFile(file, "utf8")).observations.map((row: { name: string }) => row.name),
+    ["a", "b"],
+  );
 });

@@ -302,6 +302,7 @@ export interface ToolRepetition {
   date: string;
   runnerKind: RunnerKind;
   scores: ToolTaskScore[];
+  usage?: { inputTokens: number; outputTokens: number };
 }
 
 function valueAt(value: unknown, path: ToolTask["expectFact"]["path"]): unknown {

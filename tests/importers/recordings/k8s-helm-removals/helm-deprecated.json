@@ -30,6 +30,26 @@
       "repository": "elastic",
       "url": "https://helm.elastic.co/index.yaml",
       "sha256": "45650dab2c4e50c9a808cce86aab506b15d46a579b2dcd7ef51e35b78b5b9457"
+    },
+    {
+      "repository": "hashicorp",
+      "url": "https://helm.releases.hashicorp.com/index.yaml",
+      "sha256": "d4397d9fd1e6de916d8116b454879b897fb1ebbefa50ac28eace39c6642d7d79"
+    },
+    {
+      "repository": "aws",
+      "url": "https://aws.github.io/eks-charts/index.yaml",
+      "sha256": "ab4568211ca22afbfefcbd8ff1b3a91ae1d6ecf5a851dc4dbf1d3bc7a2afc952"
+    },
+    {
+      "repository": "victoriametrics",
+      "url": "https://victoriametrics.github.io/helm-charts/index.yaml",
+      "sha256": "64479c109e743ac004f3075594cec1d8fa5e8d8656d890d2b186e79d747e2279"
+    },
+    {
+      "repository": "atlassian-data-center",
+      "url": "https://atlassian.github.io/data-center-helm-charts/index.yaml",
+      "sha256": "08f8a18b62c15787b9daea2d9b9dc10b6dca66bbab9fafc6e35b127cac30375d"
     }
   ],
   "observations": [
@@ -1029,27 +1049,47 @@
     {
       "repository": "hashicorp",
       "name": "vault",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.35.0",
+        "deprecated": false,
+        "created": "2026-11-30T06:11:44.333303602Z"
+      }
     },
     {
       "repository": "hashicorp",
       "name": "consul",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "2.1.1",
+        "deprecated": false,
+        "created": "2026-12-03T05:05:54.590018372Z"
+      }
     },
     {
       "repository": "hashicorp",
       "name": "terraform",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "1.1.2",
+        "deprecated": false,
+        "created": "2022-11-23T12:29:59.923597477Z"
+      }
     },
     {
       "repository": "hashicorp",
       "name": "vault-secrets-operator",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "2.0.0",
+        "deprecated": false,
+        "created": "2026-11-13T10:19:27.926175023Z"
+      }
     },
     {
       "repository": "hashicorp",
       "name": "waypoint",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.1.21",
+        "deprecated": false,
+        "created": "2023-07-18T18:33:58.166022086Z"
+      }
     },
     {
       "repository": "gitlab",
@@ -1099,37 +1139,66 @@
     {
       "repository": "aws",
       "name": "aws-load-balancer-controller",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "3.7.1",
+        "deprecated": false,
+        "created": "2026-12-03T22:59:10.512268972Z"
+      }
     },
     {
       "repository": "aws",
       "name": "aws-node-termination-handler",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.21.0",
+        "deprecated": false,
+        "created": "2026-12-03T22:59:10.53598765Z"
+      }
     },
     {
       "repository": "aws",
       "name": "aws-for-fluent-bit",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.2.1",
+        "deprecated": false,
+        "created": "2026-12-03T22:59:10.429683655Z"
+      }
     },
     {
       "repository": "aws",
       "name": "aws-vpc-cni",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "1.23.3",
+        "deprecated": false,
+        "created": "2026-12-03T22:59:10.585606216Z"
+      }
     },
     {
       "repository": "aws",
       "name": "csi-secrets-store-provider-aws",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.0.4",
+        "deprecated": true,
+        "created": "2026-12-03T22:59:10.602456115Z"
+      },
+      "affected": "all"
     },
     {
       "repository": "aws",
       "name": "aws-cloudwatch-metrics",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.0.11",
+        "deprecated": false,
+        "created": "2026-12-03T22:59:10.38810759Z"
+      }
     },
     {
       "repository": "aws",
       "name": "cni-metrics-helper",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "1.23.3",
+        "deprecated": false,
+        "created": "2026-12-03T22:59:10.598291076Z"
+      }
     },
     {
       "repository": "cilium",
@@ -1684,42 +1753,74 @@
     {
       "repository": "victoriametrics",
       "name": "victoria-metrics-k8s-stack",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.99.1",
+        "deprecated": false,
+        "created": "2026-11-27T05:24:34.343041071Z"
+      }
     },
     {
       "repository": "victoriametrics",
       "name": "victoria-metrics-cluster",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.56.0",
+        "deprecated": false,
+        "created": "2026-11-23T13:24:56.039425071Z"
+      }
     },
     {
       "repository": "victoriametrics",
       "name": "victoria-metrics-operator",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.69.0",
+        "deprecated": false,
+        "created": "2026-11-27T18:58:45.664473791Z"
+      }
     },
     {
       "repository": "victoriametrics",
       "name": "victoria-logs-single",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.13.14",
+        "deprecated": false,
+        "created": "2026-11-27T05:24:34.09627081Z"
+      }
     },
     {
       "repository": "victoriametrics",
       "name": "victoria-metrics-single",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.52.0",
+        "deprecated": false,
+        "created": "2026-11-23T13:24:57.027157647Z"
+      }
     },
     {
       "repository": "victoriametrics",
       "name": "victoria-metrics-agent",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.53.0",
+        "deprecated": false,
+        "created": "2026-11-23T13:24:55.274133145Z"
+      }
     },
     {
       "repository": "victoriametrics",
       "name": "victoria-metrics-alert",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.54.0",
+        "deprecated": false,
+        "created": "2026-11-23T13:24:55.608838736Z"
+      }
     },
     {
       "repository": "victoriametrics",
       "name": "victoria-logs-collector",
-      "reason": "Publisher index URL awaits verification"
+      "newest": {
+        "version": "0.3.10",
+        "deprecated": false,
+        "created": "2026-11-27T05:24:33.603792776Z"
+      }
     },
     {
       "repository": "minecraft-server-charts",
@@ -1874,27 +1975,27 @@
     {
       "repository": "atlassian-data-center",
       "name": "jira",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "No unambiguous newest chart entry with a creation timestamp"
     },
     {
       "repository": "atlassian-data-center",
       "name": "confluence",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "No unambiguous newest chart entry with a creation timestamp"
     },
     {
       "repository": "atlassian-data-center",
       "name": "bitbucket",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "No unambiguous newest chart entry with a creation timestamp"
     },
     {
       "repository": "atlassian-data-center",
       "name": "crowd",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "No unambiguous newest chart entry with a creation timestamp"
     },
     {
       "repository": "atlassian-data-center",
       "name": "bamboo",
-      "reason": "Publisher index URL awaits verification"
+      "reason": "No unambiguous newest chart entry with a creation timestamp"
     },
     {
       "repository": "coredns",
