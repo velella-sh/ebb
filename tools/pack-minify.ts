@@ -64,8 +64,8 @@ export function packRelease(
         const content = compactJson(readFileSync(source));
         writeFileSync(target, content);
         if (content.length < size) options.report?.(`${path}: ${size - content.length} bytes saved`);
-      } else if (path === "dist/src/cli.js") {
-        // Keep source and the regular build readable. Reduce whitespace only in the npm CLI copy.
+      } else if (/^dist\/src\/(?:cli|mcp)(?:\.js|\/.+\.m?js)$/u.test(path)) {
+        // Preserve the regular build and compact whitespace in the npm CLI and MCP copies.
         const { code } = transformSync(readFileSync(source, "utf8"), {
           charset: "utf8",
           legalComments: "inline",
