@@ -20,7 +20,7 @@ const reviewed: readonly DeclaredCandidate[] = [
 
 // The initial inventory includes every npm and PyPI identity with a checked-in Ebb rule.
 // Keep these names sorted and record the reason for new candidates in the reviewed list.
-const ruledPackages = {
+export const ruledPackages = {
   npm: [
     "@angular/core",
     "@hapi/joi",

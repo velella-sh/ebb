@@ -1,0 +1,75 @@
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { test } from "node:test";
+
+const toolDirectory = process.env.EBB_REPO_SCAN_FIXTURE_TOOLS;
+
+test("two network-denied scans reproduce the exact outputs for three sample repositories", {
+  skip: !toolDirectory,
+}, () => {
+  const root = mkdtempSync(join(tmpdir(), "ebb-repo-scan-fixture-"));
+  try {
+    const fixtures = join(root, "first");
+    const cases = [
+      {
+        name: "npm",
+        manifest: "package-lock.json",
+        body: {
+          name: "fixture",
+          lockfileVersion: 3,
+          packages: { "": { name: "fixture", version: "1.0.0" }, "node_modules/request": { version: "2.88.2" } },
+        },
+      },
+      { name: "pypi", manifest: "requirements.txt", body: "Django==2.2.28\n" },
+      { name: "docker", manifest: "Dockerfile", body: "FROM node:16\n" },
+    ];
+    for (const entry of cases) {
+      const repository = join(fixtures, "fixture", entry.name);
+      mkdirSync(repository, { recursive: true });
+      writeFileSync(
+        join(repository, entry.manifest),
+        typeof entry.body === "string" ? entry.body : JSON.stringify(entry.body),
+      );
+    }
+    const pins = cases.map((entry, index) => ({
+      repository: `fixture/${entry.name}`,
+      manifestType: entry.name,
+      manifest: entry.manifest,
+      sha: String(index + 1).repeat(40),
+      stars: 0,
+      selectedOn: "2026-12-05",
+    }));
+    const pinsPath = join(root, "repos.json");
+    writeFileSync(pinsPath, JSON.stringify(pins));
+    const second = join(root, "second");
+    cpSync(fixtures, second, { recursive: true });
+    for (const [index, source] of [fixtures, second].entries()) {
+      execFileSync("bash", [
+        "tools/repo-scan/run.sh",
+        pinsPath,
+        toolDirectory!,
+        "2026-12-05",
+        join(root, `out${index}`),
+        source,
+      ]);
+    }
+    const result = readFileSync(join(root, "out0", "results.jsonl"), "utf8");
+    assert.equal(result, readFileSync(join(root, "out1", "results.jsonl"), "utf8"));
+    const rows = result
+      .trim()
+      .split("\n")
+      .map((row) => JSON.parse(row));
+    assert.deepEqual(
+      rows.map((row) => row.pin.manifestType),
+      ["docker", "npm", "pypi"],
+    );
+    assert.ok(rows.every((row) => /^[a-f0-9]{64}$/u.test(row.sbomSha256) && row.ebb.summary.total > 0));
+    const fixtureOutput = process.env.EBB_REPO_SCAN_FIXTURE_OUTPUT;
+    if (fixtureOutput) writeFileSync(fixtureOutput, result);
+  } finally {
+    rmSync(root, { force: true, recursive: true });
+  }
+});

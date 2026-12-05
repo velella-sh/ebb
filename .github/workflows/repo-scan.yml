@@ -1,0 +1,41 @@
+name: Repository lifecycle scan fixtures
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/repo-scan.yml"
+      - ".github/action-canary/docker-bases.mjs"
+      - "tests/repo-scan/**"
+      - "tools/repo-scan/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fixtures:
+    name: Repository scan fixtures
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: "22"
+          package-manager-cache: false
+      - name: Install checksum-verified fixture tools
+        run: bash tools/repo-scan/prepare.sh "$RUNNER_TEMP/repo-scan-tools" --fixture-tools-only
+      - name: Replay pins and scan three synthetic fixtures without networking
+        run: |
+          npm ci
+          npm run build --silent
+          export EBB_REPO_SCAN_FIXTURE_TOOLS="$RUNNER_TEMP/repo-scan-tools"
+          export EBB_REPO_SCAN_FIXTURE_OUTPUT="$RUNNER_TEMP/repo-scan-fixture-results.jsonl"
+          node --test 'dist/tests/repo-scan/*.test.js'
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: repository-scan-fixtures
+          path: ${{ runner.temp }}/repo-scan-fixture-results.jsonl
+          if-no-files-found: error

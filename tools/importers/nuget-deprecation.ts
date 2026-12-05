@@ -1,0 +1,213 @@
+import { formatVers, validateVersVersions, versionScheme } from "../../src/vers.js";
+import type { VersConstraint } from "../../src/vers.js";
+import { fetchJson } from "./types.js";
+import type { ImporterContext } from "./types.js";
+
+export const NUGET_REGISTRATION_BASE = "https://api.nuget.org/v3/registration5-gz-semver2";
+export const NUGET_PACKAGE_ID = /^[a-z0-9][a-z0-9_.-]*$/i;
+const compare = versionScheme("nuget").compare;
+const reasonNames = { criticalbugs: "CriticalBugs", legacy: "Legacy", other: "Other" } as const;
+
+export type NuGetReason = (typeof reasonNames)[keyof typeof reasonNames];
+
+interface Deprecation {
+  reasons: NuGetReason[];
+  message?: string;
+  alternatePackage?: { id: string; range?: string };
+}
+
+interface Version {
+  version: string;
+  stable: boolean;
+  deprecation?: Deprecation;
+}
+
+export interface DeprecatedRange extends Deprecation {
+  versions: string[];
+  vers: string;
+}
+
+interface RegistrationItem {
+  catalogEntry?: { version?: unknown; listed?: unknown; deprecation?: unknown };
+}
+
+interface RegistrationPage {
+  items?: RegistrationItem[];
+  "@id"?: string;
+}
+
+export function registrationUrl(id: string): string {
+  if (!NUGET_PACKAGE_ID.test(id)) throw new Error(`Invalid NuGet package ID: ${id}`);
+  return `${NUGET_REGISTRATION_BASE}/${id.toLowerCase()}/index.json`;
+}
+
+function deprecationOf(value: unknown): Deprecation | undefined {
+  if (typeof value !== "object" || value === null) return;
+  const raw = value as { reasons?: unknown; message?: unknown; alternatePackage?: { id?: unknown; range?: unknown } };
+  if (!Array.isArray(raw.reasons) || !raw.reasons.some((reason) => typeof reason === "string" && reason.trim())) {
+    throw new Error("NuGet deprecation metadata has no reasons.");
+  }
+  const reasons = [
+    ...new Set(
+      raw.reasons.flatMap((reason) => {
+        if (typeof reason !== "string") return [];
+        const key = reason.toLowerCase();
+        return Object.hasOwn(reasonNames, key) ? [reasonNames[key as keyof typeof reasonNames]] : [];
+      }),
+    ),
+  ].sort();
+  const id = raw.alternatePackage?.id;
+  const range = raw.alternatePackage?.range;
+  const message = typeof raw.message === "string" ? raw.message.replace(/\s+/gu, " ").trim() : "";
+  return {
+    reasons: reasons.length ? reasons : ["Other"],
+    ...(message ? { message } : {}),
+    ...(typeof id === "string" && id.trim()
+      ? {
+          alternatePackage: {
+            id: id.trim(),
+            ...(range === undefined ? {} : { range: typeof range === "string" ? range.trim() : "" }),
+          },
+        }
+      : {}),
+  };
+}
+
+// Follow discovered links on NuGet's official host, independently of the page path shape.
+async function pageItems(context: ImporterContext, page: RegistrationPage, root: string): Promise<RegistrationItem[]> {
+  if (Array.isArray(page.items)) return page.items;
+  if (!page["@id"]) throw new Error(`Missing linked page for ${root}`);
+  const url = new URL(page["@id"]);
+  if (url.origin !== new URL(root).origin || url.username || url.password) {
+    throw new Error(`Unexpected NuGet registration page: ${url.href}`);
+  }
+  const response = await fetchJson<RegistrationPage>(context, url.href, { redirect: "error" });
+  if (!Array.isArray(response.items)) throw new Error(`Missing items in NuGet registration page: ${url.href}`);
+  return response.items;
+}
+
+export async function nugetVersions(context: ImporterContext, id: string): Promise<Version[]> {
+  const root = registrationUrl(id);
+  const index = await fetchJson<{ items?: RegistrationPage[] }>(context, root, { redirect: "error" });
+  if (!Array.isArray(index.items)) throw new Error(`Missing NuGet registration pages: ${root}`);
+  const versions: Version[] = [];
+  for (const page of index.items) {
+    for (const { catalogEntry } of await pageItems(context, page, root)) {
+      if (!catalogEntry || typeof catalogEntry.version !== "string" || typeof catalogEntry.listed !== "boolean") {
+        throw new Error(`Invalid NuGet registration entry: ${root}`);
+      }
+      if (!catalogEntry.listed) continue;
+      const { version } = catalogEntry;
+      compare(version, version);
+      const stable = !version.split("+", 1)[0]?.includes("-");
+      const deprecation = deprecationOf(catalogEntry.deprecation);
+      versions.push({ version, stable, ...(deprecation ? { deprecation } : {}) });
+    }
+  }
+  versions.sort((a, b) => compare(a.version, b.version));
+  for (const [index, entry] of versions.entries()) {
+    const prior = versions[index - 1];
+    if (prior && compare(prior.version, entry.version) === 0)
+      throw new Error(`Duplicate NuGet version: ${id} ${entry.version}`);
+  }
+  return versions;
+}
+
+function metadataKey(info: Deprecation): string {
+  const alternate = info.alternatePackage;
+  return JSON.stringify([info.reasons, info.message, alternate?.id.toLowerCase(), alternate?.range]);
+}
+
+export function deprecatedRanges(versions: readonly Version[]): DeprecatedRange[] {
+  const majors = new Map<number, { stable: number; deprecated: number }>();
+  const majorOf = (version: string) => Number(/^v?(\d+)/iu.exec(version)?.[1]);
+  for (const entry of versions) {
+    if (!entry.stable) continue;
+    const major = majorOf(entry.version);
+    const counts = majors.get(major) ?? { stable: 0, deprecated: 0 };
+    counts.stable++;
+    if (entry.deprecation) counts.deprecated++;
+    majors.set(major, counts);
+  }
+  const ranges: DeprecatedRange[] = [];
+  let previous: DeprecatedRange | undefined;
+  let previousMajor: number | undefined;
+  for (const entry of versions) {
+    const info = entry.deprecation;
+    const criticalOnly = info?.reasons.length === 1 && info.reasons[0] === "CriticalBugs";
+    const major = majorOf(entry.version);
+    const counts = majors.get(major);
+    const qualifies = info && (!criticalOnly || (counts && counts.stable > 1 && counts.stable === counts.deprecated));
+    if (!qualifies || !info) {
+      previous = undefined;
+      continue;
+    }
+    const group =
+      previous && metadataKey(previous) === metadataKey(info) && (!criticalOnly || major === previousMajor)
+        ? previous
+        : undefined;
+    if (!entry.stable) {
+      // A prerelease with different evidence separates stable runs. A matching prerelease cannot extend them.
+      previous = group;
+      continue;
+    }
+    if (!group) {
+      previous = { ...info, versions: [entry.version], vers: "" };
+      ranges.push(previous);
+    } else {
+      group.versions.push(entry.version);
+    }
+    previousMajor = major;
+  }
+  const completeRanges = ranges.filter((range) => {
+    if (range.reasons.length !== 1 || range.reasons[0] !== "CriticalBugs") return true;
+    return range.versions.length === majors.get(majorOf(range.versions[0]!))?.stable;
+  });
+  for (const range of completeRanges) {
+    const first = range.versions[0]!;
+    const last = range.versions.at(-1)!;
+    range.vers = vers(
+      compare(first, last) === 0
+        ? [{ comparator: "=", version: first }]
+        : [
+            { comparator: ">=", version: first },
+            { comparator: "<=", version: last },
+          ],
+    );
+  }
+  return completeRanges;
+}
+
+function vers(constraints: VersConstraint[]): string {
+  const range = formatVers({ scheme: "nuget", all: constraints.length === 0, constraints });
+  validateVersVersions(range);
+  return range;
+}
+
+/** NuGet alternates use dependency ranges. Return no range when the publisher's syntax cannot be represented. */
+export function alternateVers(value: string): string | undefined {
+  const raw = value.trim();
+  try {
+    if (raw === "*") return vers([]);
+    const exact = /^\[([^,\[\]()]*)\]$/u.exec(raw);
+    if (exact) return vers([{ comparator: "=", version: exact[1]!.trim() }]);
+    const interval = /^([[(])([^,\[\]()]*),([^,\[\]()]*)([\])])$/u.exec(raw);
+    if (!interval) return vers([{ comparator: ">=", version: raw }]);
+    const low = interval[2]!.trim();
+    const high = interval[3]!.trim();
+    const lowerInclusive = interval[1] === "[";
+    const upperInclusive = interval[4] === "]";
+    if ((!low && lowerInclusive) || (!high && upperInclusive)) return;
+    if (low && high) {
+      const order = compare(low, high);
+      if (order > 0) return;
+      if (order === 0) return lowerInclusive && upperInclusive ? vers([{ comparator: "=", version: low }]) : undefined;
+    }
+    return vers([
+      ...(low ? [{ comparator: lowerInclusive ? ">=" : ">", version: low } as const] : []),
+      ...(high ? [{ comparator: upperInclusive ? "<=" : "<", version: high } as const] : []),
+    ]);
+  } catch {
+    return;
+  }
+}

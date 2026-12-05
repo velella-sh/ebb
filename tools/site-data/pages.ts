@@ -5,6 +5,7 @@ import { build } from "esbuild";
 
 import type { ReleaseLogEntry } from "../../src/data-release-log.js";
 import { isComponentRule, type RegistryV2Rule } from "../../src/registry.js";
+import { releaseLineFromVers } from "../../src/rule-versions.js";
 import { comparisonPages, supportRules } from "./comparisons.js";
 import type { ComponentRecord } from "./components.js";
 import type { ExplorerData } from "./explorer.js";
@@ -182,7 +183,21 @@ export async function writeSitePages(options: {
       return first === second ? (a.slug < b.slug ? -1 : 1) : first < second ? -1 : 1;
     });
 
-    const choices = comparisonPages(component, productLines, version);
+    // Keep comparisons for the site's explicitly declared lines. A grouped deadline can name
+    // many new lines at once, but it does not create every pair of historical comparison pages.
+    const explicitLines = new Set(
+      component.rules.flatMap((id) => {
+        const rule = rulesById.get(id);
+        if (!rule || !isComponentRule(rule) || rule.provenance.observedAt > asOf) return [];
+        const line = releaseLineFromVers(rule.vers);
+        return line ? [line.id] : [];
+      }),
+    );
+    const choices = comparisonPages(
+      component,
+      productLines.filter(({ line }) => explicitLines.has(line)),
+      version,
+    );
     comparisons.push(...choices);
     const comparisonUrl = choices.length ? `/ebb/release-comparisons/${component.slug}/` : undefined;
 
@@ -294,7 +309,7 @@ export async function writeSitePages(options: {
     }),
     writeFile(join(out, "explorer.json"), `${JSON.stringify(explorer)}\n`),
     writeFile(join(out, "rules.json"), `${JSON.stringify(uniqueLabels(rulePages), null, 2)}\n`),
-    writeFile(join(out, "comparisons.json"), `${JSON.stringify(uniqueLabels(comparisons), null, 2)}\n`),
+    writeFile(join(out, "comparisons.json"), `${JSON.stringify(uniqueLabels(comparisons))}\n`),
     writeFile(join(out, "data-releases.json"), `${JSON.stringify(releases, null, 2)}\n`),
     writeFile(join(out, "deadline-months.json"), `${JSON.stringify(months, null, 2)}\n`),
   ]);

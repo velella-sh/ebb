@@ -20,7 +20,7 @@ interface Claim {
   sharedTags: string[];
 }
 
-function parseFields(text: string): Map<string, string>[] {
+export function parseFields(text: string): Map<string, string>[] {
   const entries: Map<string, string>[] = [];
   let entry = new Map<string, string>();
   let previousField = "";
@@ -47,7 +47,7 @@ function parseFields(text: string): Map<string, string>[] {
   return entries;
 }
 
-function fieldList(value: string | undefined, pattern: RegExp): string[] {
+export function fieldList(value: string | undefined, pattern: RegExp): string[] {
   if (value === undefined) return [];
   const items = value.split(",").map((item) => item.trim());
   if (items.some((item) => !pattern.test(item))) throw new Error(`Invalid Docker library list: ${value}`);
@@ -84,6 +84,8 @@ function osForDirectory(
   const matches = codenames.filter((row) => row.family !== "nodejs-lts" && row.codename === codename);
   const match = matches[0];
   if (matches.length !== 1 || !match || match.family === "nodejs-lts") return undefined;
+  // The image-variants v1 format accepts only integer Debian release lines.
+  if (match.family === "debian" && match.version.includes(".")) return undefined;
   return { family: match.family, version: match.version, codename, purl: `pkg:generic/${match.family}` };
 }
 

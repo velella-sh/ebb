@@ -1,0 +1,143 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { test } from "node:test";
+import { createEbb } from "../../src/create.js";
+import { REGISTRY_V2_SCHEMA_VERSION, validateRegistryV2 } from "../../src/registry.js";
+import { versContains } from "../../src/vers.js";
+import { containerTagsCoverage } from "../../tools/coverage/container-tags.js";
+import {
+  draftEndedImageLines,
+  endedImageLines,
+  libraryBlob,
+  observedTags,
+  readContainerTagInputs,
+  type ImageTagSnapshot,
+} from "../../tools/importers/container-tags.js";
+import { readRecording } from "../../tools/importers/recording.js";
+import { runImporter } from "../../tools/importers/run.js";
+
+const path = "tools/importers/selection/official-image-tags.json";
+const inputs = await readContainerTagInputs();
+const current = JSON.parse(await readFile(path, "utf8")) as ImageTagSnapshot;
+const recording = await readRecording("tests/importers/recordings/container-tags.json");
+
+function observed(name: string, historical = false): ImageTagSnapshot {
+  const recordings = recording.responses.filter(({ url }) => url.endsWith(`/library/${name}`));
+  const response = historical ? recordings.at(-1) : recordings[0];
+  assert.ok(response?.body);
+  return {
+    commit: response.url.split("/").at(-3)!,
+    observedAt: current.observedAt,
+    files: [{ name, blob: libraryBlob(response.body), tags: observedTags(response.body, name) }],
+    notes: [],
+  };
+}
+
+test("groups real official tags by version, including shared tags and variant suffixes", () => {
+  for (const [image, tag, version, historical] of [
+    ["php", "7.4-apache", "7.4.33", true],
+    ["tomcat", "8.5-jdk21-temurin-jammy", "8.5.98", true],
+    ["golang", "1.21", "1.21.6", true],
+    ["nginx", "1.31-alpine3.24", "1.31.10", false],
+  ] as const) {
+    const { tags } = observed(image, historical).files[0]!;
+    assert.deepEqual(
+      tags.find((entry) => entry.tag === tag),
+      { tag, version },
+    );
+    assert.ok(!tags.some((entry) => entry.tag === "latest"));
+  }
+  for (const name of ["php", "tomcat"]) {
+    assert.deepEqual(
+      observed(name).files[0],
+      current.files.find((file) => file.name === name),
+    );
+  }
+  assert.ok(current.files.find(({ name }) => name === "postgres")?.tags.some(({ version }) => version === "19.0.0"));
+});
+
+test("ambiguous aliases, distro-only names, prereleases and an unversioned tag contribute no claims", () => {
+  const text =
+    "Maintainers: Docker\n\nTags: 1.2.3-alpine, 1.2-variant, alpine, latest, 1.2.3-rc1\nSharedTags: 1.2\n\nTags: 1.2.4-bookworm\nSharedTags: 1.2\n";
+  assert.deepEqual(
+    observedTags(text, "test").map(({ tag }) => tag),
+    ["1.2-variant", "1.2.3-alpine", "1.2.4-bookworm"],
+  );
+  const temurin = "Maintainers: Docker\n\nTags: 25.0.3_9-jdk, 25.0.3-jdk, 25-jdk, latest\n";
+  assert.deepEqual(observedTags(temurin, "eclipse-temurin"), [
+    { tag: "25-jdk", version: "25.0.3" },
+    { tag: "25.0.3-jdk", version: "25.0.3" },
+  ]);
+});
+
+test("historical pinned aliases replay PHP, Tomcat and Go lifecycle rules in an isolated registry", async () => {
+  for (const [name, tag, miss, deadline, event] of [
+    ["php", "7.4-apache", "8.6.0", "2022-11-28", "end-of-life"],
+    ["tomcat", "8.5", "11.0.29", "2024-03-31", "end-of-life"],
+    ["golang", "1.21", "1.27.4", "2024-08-13", "end-of-support"],
+  ] as const) {
+    const snapshot = observed(name, true);
+    const allLines = endedImageLines(snapshot, inputs.mappings, inputs.rules);
+    const line = allLines.find(({ tags }) => tags.some((entry) => entry.tag === tag));
+    assert.equal(line?.claim.deadline, deadline);
+    assert.equal(line.claim.event, event);
+    const output = draftEndedImageLines(snapshot, [line], []);
+    const draft = await runImporter(
+      {
+        id: "container-tags",
+        ecosystem: "container",
+        description: "Replay",
+        sources: [],
+        async import() {
+          return output;
+        },
+      },
+      {
+        now: new Date("2026-12-05T12:00:00Z"),
+        async fetchText() {
+          throw new Error("offline fixture");
+        },
+      },
+    );
+    const registry = validateRegistryV2({
+      schemaVersion: REGISTRY_V2_SCHEMA_VERSION,
+      ecosystem: "container",
+      rules: draft.rules,
+    });
+    const [rule] = registry.rules;
+    assert.equal(rule?.deadline, deadline);
+    assert.equal(rule.provenance.reviewer, "pending-review");
+    assert.equal(rule.sources[0]?.url, line.source.url);
+    assert.match(rule.sources[1]?.url ?? "", new RegExp(snapshot.commit));
+    assert.ok(versContains(rule.vers, tag));
+    assert.ok(!versContains(rule.vers, miss));
+    const isolated = createEbb({ ecosystems: [registry] });
+    assert.equal(isolated.check(rule.purl, tag).status, event === "end-of-support" ? "unsupported" : "end-of-life");
+    assert.equal(isolated.rulesFor(rule.purl)[0]?.sources?.[0]?.url, line.source.url);
+    assert.equal(isolated.check(rule.purl, miss).status, "ok");
+    if (name === "golang") {
+      const existing = draftEndedImageLines(snapshot, [line], inputs.rules);
+      assert.deepEqual(existing.rules, []);
+      assert.match(existing.notes.join("\n"), /disagrees with go\.runtime\./);
+    }
+  }
+});
+
+test("committed coverage matches the current pin and makes no historical tag claims", async () => {
+  const report = containerTagsCoverage(inputs.selection, current, inputs.mappings, inputs.rules);
+  assert.equal(report.officialImages, 141);
+  assert.equal(report.withRules, 19);
+  assert.equal(report.endedLinesWithDeclaredTags, 0);
+  assert.deepEqual(report.endedLinesMissingRules, []);
+  assert.equal(await readFile("metrics/coverage/container-tags.json", "utf8"), `${JSON.stringify(report, null, 2)}\n`);
+  assert.throws(
+    () =>
+      containerTagsCoverage(
+        inputs.selection,
+        { ...current, files: current.files.slice(1) },
+        inputs.mappings,
+        inputs.rules,
+      ),
+    /snapshot/,
+  );
+});

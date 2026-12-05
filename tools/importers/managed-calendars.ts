@@ -1,0 +1,216 @@
+import { readFile } from "node:fs/promises";
+import { resolve } from "node:path";
+import { isIsoDate } from "../../src/registry.js";
+import { decodeEntities, stripHtml } from "./html.js";
+import { readRecording, replayContext } from "./recording.js";
+import { ImporterError, type ImporterContext } from "./types.js";
+
+export type ManagedVendor = "aws" | "google" | "azure";
+export type ManagedRegistry = "kubernetes" | "database";
+
+interface ScheduleTable {
+  url: string;
+  headers: string[];
+  mode: "major" | "major-minor" | "exact" | "vendor-build" | "qualification" | "compatibility";
+  start?: number;
+  standard?: number;
+  extended?: number;
+  qualifiedExtended?: true;
+  standardBoundary?: "extended-start";
+  versionPrefix?: string;
+  columns?: number;
+  headerRows?: number;
+}
+
+export interface Calendar {
+  vendor: ManagedVendor;
+  product: string;
+  registry: ManagedRegistry;
+  purl: string;
+  scheme?: "intdot";
+  tables: ScheduleTable[];
+  baseline: { readAt: string; datedRows: number; existingRules: number };
+}
+
+export interface ScheduleRow {
+  version: string;
+  url: string;
+  text: string;
+  vers?: string;
+  start?: string;
+  standardText?: string;
+  extendedText?: string;
+  standard?: string;
+  extended?: string;
+  reason?: string;
+  extendedReason?: string;
+}
+
+export interface CalendarResult {
+  calendar: Calendar;
+  rows: ScheduleRow[];
+}
+
+const MONTHS = [
+  "january",
+  "february",
+  "march",
+  "april",
+  "may",
+  "june",
+  "july",
+  "august",
+  "september",
+  "october",
+  "november",
+  "december",
+];
+
+export async function readCalendars(): Promise<Calendar[]> {
+  const file = resolve("tools/importers/managed/calendars.json");
+  return JSON.parse(await readFile(file, "utf8")) as Calendar[];
+}
+
+/** Compact recordings contain the actual calendar tables, minus presentation-only markup. */
+export async function managedRecordingContext(vendor: ManagedVendor): Promise<ImporterContext> {
+  const file = resolve(`tests/importers/recordings/managed-${vendor}.json`);
+  const recording = await readRecording(file);
+  if (recording.importer !== `managed-${vendor}`) throw new ImporterError(`Unexpected calendar recording in ${file}`);
+  return replayContext(recording);
+}
+
+function tableText(html: string): string {
+  return decodeEntities(stripHtml(html.replace(/<sup\b[^>]*>[^]*?<\/sup\s*>/giu, "")))
+    .replace(/\s+/gu, " ")
+    .trim();
+}
+
+function tablesIn(html: string): string[][][] {
+  return [...html.matchAll(/<table\b[^>]*>([^]*?)<\/table\s*>/giu)].map((table) =>
+    [...table[1]!.matchAll(/<tr\b[^>]*>([^]*?)<\/tr\s*>/giu)].map((row) =>
+      [...row[1]!.matchAll(/<t[hd]\b[^>]*>([^]*?)<\/t[hd]\s*>/giu)].map((cell) => tableText(cell[1]!)),
+    ),
+  );
+}
+
+export function exactScheduleDay(text: string | undefined): string | undefined {
+  if (isIsoDate(text)) return text;
+  if (!text) return undefined;
+  const monthFirst = /^([a-z]+) (\d{1,2}), (\d{4})$/iu.exec(text);
+  const dayFirst = /^(\d{1,2})(?: |-)([a-z]+)(?: |-)(\d{4})$/iu.exec(text);
+  const month = monthFirst?.[1] ?? dayFirst?.[2];
+  const day = monthFirst?.[2] ?? dayFirst?.[1];
+  const year = monthFirst?.[3] ?? dayFirst?.[3];
+  if (!month || !day || !year) return undefined;
+  const index = MONTHS.findIndex((name) => name === month.toLowerCase() || name.slice(0, 3) === month.toLowerCase());
+  if (index === -1) return undefined;
+  const iso = `${year}-${String(index + 1).padStart(2, "0")}-${day.padStart(2, "0")}`;
+  return isIsoDate(iso) ? iso : undefined;
+}
+
+function range(calendar: Calendar, mode: ScheduleTable["mode"], version: string): string | undefined {
+  if (mode === "qualification" || mode === "compatibility" || mode === "vendor-build") return undefined;
+  const [major, minor, patch] = version.split(".").map(Number);
+  if (major === undefined || (mode !== "major" && minor === undefined)) return undefined;
+  // Vendors occasionally list a pre-10 PostgreSQL major as two components (for example 9.6).
+  const wholeMajor = mode === "major" && minor === undefined;
+  if (calendar.scheme === "intdot") {
+    if (mode === "exact") return `vers:intdot/${version}`;
+    return wholeMajor
+      ? `vers:intdot/>=${major}|<${major + 1}`
+      : `vers:intdot/>=${major}.${minor}|<${major}.${minor! + 1}`;
+  }
+  if (mode === "exact") return `vers:semver/${major}.${minor}.${patch ?? 0}`;
+  return wholeMajor
+    ? `vers:semver/>=${major}.0.0|<${major + 1}.0.0`
+    : `vers:semver/>=${major}.${minor}.0|<${major}.${minor! + 1}.0`;
+}
+
+function versionIn(value: string, mode: ScheduleTable["mode"]): string | undefined {
+  if (mode === "vendor-build") return /^\d+(?:\.\d+){1,2}-rds\.\d+\b/iu.exec(value)?.[0];
+  const version = /(?:^|\s)(\d+(?:\.\d+){0,2})(?![\d.])/u.exec(value)?.[1];
+  if (!version) return undefined;
+  if (mode === "exact" && !version.includes(".")) return undefined; // Named separators in Aurora's table.
+  return version;
+}
+
+function parseRow(calendar: Calendar, table: ScheduleTable, cells: string[]): ScheduleRow | undefined {
+  const first = cells[0] ?? "";
+  if (table.versionPrefix && !first.startsWith(table.versionPrefix)) return undefined;
+  const version = versionIn(first, table.mode);
+  if (!version) return undefined;
+  if (cells.length !== (table.columns ?? table.headers.length))
+    throw new ImporterError(`${calendar.product} ${version}: unexpected column count at ${table.url}`);
+  const start = table.start === undefined ? undefined : exactScheduleDay(cells[table.start]);
+  const standardText = table.standard === undefined ? undefined : cells[table.standard];
+  const extendedText = table.extended === undefined ? undefined : cells[table.extended];
+  const standard = exactScheduleDay(standardText);
+  const extended = exactScheduleDay(extendedText);
+  const vers = range(calendar, table.mode, version);
+  const reason = first.includes("(preview")
+    ? "Regional or preview row requires its own scope."
+    : table.mode === "qualification"
+      ? "Published dates have upgrade, edition, licensing or tier qualifications."
+      : table.mode === "compatibility"
+        ? "Aurora engine and upstream compatibility versions use different identities."
+        : table.mode === "vendor-build"
+          ? "Vendor build suffix is outside this product's numeric VERS scheme."
+          : !standard && !extended
+            ? "Vendor publishes no exact calendar day."
+            : undefined;
+  return {
+    version: table.mode === "qualification" ? first : version,
+    url: table.url,
+    text: cells.join(" | "),
+    ...(vers !== undefined && { vers }),
+    ...(start !== undefined && { start }),
+    ...(standardText !== undefined && { standardText }),
+    ...(extendedText !== undefined && { extendedText }),
+    ...(standard !== undefined && { standard }),
+    ...(extended !== undefined && { extended }),
+    ...(reason !== undefined && { reason }),
+    ...(table.standardBoundary === "extended-start" && {
+      reason:
+        "The source records extended support start and deprecation boundaries. Confirm their distinct event mapping before drafting.",
+    }),
+    ...(table.qualifiedExtended && {
+      extendedReason: "Paid tier covers only the vendor's listed eligible minor versions.",
+    }),
+  };
+}
+
+function parseCalendar(calendar: Calendar, pages: ReadonlyMap<string, string[][][]>): CalendarResult {
+  const rows = calendar.tables.flatMap((schedule) => {
+    const expected = schedule.headers.join("\u0000");
+    const tables = pages.get(schedule.url) ?? [];
+    const matches = tables.filter((table) => table[0]?.join("\u0000") === expected);
+    const rows = matches.flatMap((table) => {
+      if (
+        schedule.headerRows === 2 &&
+        table[1]?.join("|") !==
+          "Available|Auto Upgrade|Available|Auto Upgrade|Available|Auto Upgrade|Available|Auto Upgrade"
+      ) {
+        throw new ImporterError(`${calendar.product}: release-channel headers changed at ${schedule.url}`);
+      }
+      return table.slice(schedule.headerRows ?? 1).flatMap((cells) => parseRow(calendar, schedule, cells) ?? []);
+    });
+    if (rows.length === 0)
+      throw new ImporterError(
+        `${calendar.product}: expected calendar table or product rows missing at ${schedule.url}`,
+      );
+    return rows;
+  });
+  return { calendar, rows };
+}
+
+export async function readManagedSchedules(
+  vendor: ManagedVendor,
+  context: ImporterContext,
+  calendars: readonly Calendar[],
+): Promise<CalendarResult[]> {
+  const selected = calendars.filter((calendar) => calendar.vendor === vendor);
+  const urls = [...new Set(selected.flatMap((calendar) => calendar.tables.map((table) => table.url)))];
+  const pages = new Map<string, string[][][]>();
+  for (const url of urls) pages.set(url, tablesIn(await context.fetchText(url, { accept: "text/html" })));
+  return selected.map((calendar) => parseCalendar(calendar, pages));
+}

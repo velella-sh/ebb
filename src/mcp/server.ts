@@ -9,6 +9,7 @@ import type {
   McpServerCapabilities,
   McpServerInfo,
   McpTool,
+  McpToolResult,
 } from "./types.js";
 import { readInstalledPackageMeta } from "./package-meta.js";
 
@@ -18,6 +19,50 @@ const installed = readInstalledPackageMeta();
 export const SERVER_NAME = installed.name;
 /** Version reported in initialize; always taken from the installed package.json. */
 export const SERVER_VERSION = installed.version;
+
+const resultContext = {
+  asOf: { type: "string", description: "UTC reference day (YYYY-MM-DD)." },
+  dataVersion: {
+    type: ["string", "null"],
+    description: "Dataset version, or null when the version is unavailable.",
+  },
+};
+
+function withResultContext(tool: McpTool): McpTool {
+  const schema = tool.definition.outputSchema as {
+    properties: Record<string, unknown>;
+    required: string[];
+  };
+  return {
+    definition: {
+      ...tool.definition,
+      outputSchema: {
+        ...schema,
+        properties: { ...schema.properties, ...resultContext },
+        required: Array.from(new Set([...schema.required, ...Object.keys(resultContext)])),
+      },
+    },
+    async handler(args): Promise<McpToolResult> {
+      const today = new Date().toISOString().slice(0, 10);
+      const result = await tool.handler(args);
+      if (result.isError || !result.structuredContent) return result;
+      const output = result.structuredContent;
+      const { properties } = tool.definition.inputSchema;
+      const day = (properties.as_of && args.as_of) || (properties.asOf && args.asOf);
+      const asOf = typeof output.asOf === "string" ? output.asOf : typeof day === "string" ? day.trim() : today;
+      let dataVersion = output.dataVersion;
+      if (dataVersion === undefined) {
+        try {
+          const { getActiveDataSync } = await import("../data-source.js");
+          dataVersion = getActiveDataSync().info.version;
+        } catch {
+          dataVersion = null;
+        }
+      }
+      return { ...result, structuredContent: { ...output, asOf, dataVersion } };
+    },
+  };
+}
 
 export class McpServer {
   private readonly info: McpServerInfo;
@@ -75,16 +120,19 @@ export class McpServer {
         import("./tools/predict.js"),
         import("./tools/upcoming.js"),
       ]);
-      this.registerTool(checkTool);
-      this.registerTool(checkAllTool);
-      this.registerTool(checkInstallTool);
-      this.registerTool(diffTool);
-      this.registerTool(replacementForTool);
-      this.registerTool(runtimeSupportTool);
-      this.registerTool(sourcesTool);
-      this.registerTool(pickVersionTool);
-      this.registerTool(predictTool);
-      this.registerTool(upcomingTool);
+      for (const tool of [
+        checkTool,
+        checkAllTool,
+        checkInstallTool,
+        diffTool,
+        replacementForTool,
+        runtimeSupportTool,
+        sourcesTool,
+        pickVersionTool,
+        predictTool,
+        upcomingTool,
+      ])
+        this.registerTool(withResultContext(tool));
       this.registerResource(upcomingResource);
     })();
     await this.builtinsPromise;

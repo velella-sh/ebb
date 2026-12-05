@@ -1,6 +1,7 @@
 import {
   type Evidence,
   type JsonRecord,
+  type SbomLifecycle,
   type SbomSummary,
   evidenceComment,
   evidenceFor,
@@ -9,6 +10,7 @@ import {
   isSupportDeadline,
   previousValue,
   records,
+  spdxHasType,
 } from "./model.js";
 import { annotateSpdx2, spdx3Annotations } from "./spdx-annotations.js";
 
@@ -19,7 +21,12 @@ function jsonLdRecords(value: unknown, key: string): JsonRecord[] {
   return isRecord(value) ? [value] : records(value, key);
 }
 
-function enrichPackage(pkg: JsonRecord, summary: SbomSummary, spdx3: boolean): Evidence[] {
+function enrichPackage(
+  pkg: JsonRecord,
+  summary: SbomSummary,
+  spdx3: boolean,
+  ebb: SbomLifecycle | undefined,
+): Evidence[] {
   const refKey = spdx3 ? "externalRef" : "externalRefs";
   const refs = spdx3 ? jsonLdRecords(pkg[refKey], refKey) : records(pkg[refKey], refKey);
   const old = refs.filter((ref) => {
@@ -41,7 +48,7 @@ function enrichPackage(pkg: JsonRecord, summary: SbomSummary, spdx3: boolean): E
     const identity = refs.find((ref) => ref.referenceCategory === "PACKAGE-MANAGER" && ref.referenceType === "purl");
     purl = identity?.referenceLocator;
   }
-  const evidence = evidenceFor(pkg, purl, spdx3 ? pkg.software_packageVersion : pkg.versionInfo, summary);
+  const evidence = evidenceFor(pkg, purl, spdx3 ? pkg.software_packageVersion : pkg.versionInfo, summary, ebb);
   if (!old.length && !evidence.length) return evidence;
 
   const dateKey = spdx3 ? "validUntilTime" : "validUntilDate";
@@ -85,18 +92,35 @@ function enrichPackage(pkg: JsonRecord, summary: SbomSummary, spdx3: boolean): E
   return evidence;
 }
 
-export function enrichSpdx(document: JsonRecord, summary: SbomSummary, timestamp: string, spdx3Version?: string): void {
+export function enrichSpdx(
+  document: JsonRecord,
+  summary: SbomSummary,
+  timestamp: string,
+  spdx3Version: string | undefined,
+  ebb: SbomLifecycle | undefined,
+): void {
   if (spdx3Version === undefined) {
     for (const pkg of records(document.packages, "packages"))
-      annotateSpdx2(pkg, enrichPackage(pkg, summary, false), timestamp);
+      annotateSpdx2(pkg, enrichPackage(pkg, summary, false, ebb), timestamp);
     return;
   }
-  const graph = records(document["@graph"], "@graph");
-  const annotations = spdx3Annotations(document, graph, spdx3Version, timestamp);
+  const { "@context": _context, ...compactNode } = document;
+  const compact = document["@graph"] === undefined;
+  const graph = compact ? [compactNode] : records(document["@graph"], "@graph");
+  const annotations = spdx3Annotations(graph, spdx3Version, timestamp);
   for (const node of graph) {
-    if (Array.isArray(node.type) ? node.type.includes("software_Package") : node.type === "software_Package") {
-      annotations.add(node, enrichPackage(node, summary, true));
+    if (spdxHasType(node, "software_Package")) {
+      annotations.add(node, enrichPackage(node, summary, true, ebb));
     }
   }
-  annotations.finish();
+  const enrichedGraph = annotations.finish();
+  if (enrichedGraph) {
+    if (compact) {
+      // A graph keeps the compact package and its new annotation as peers in the default graph.
+      for (const key of Object.keys(compactNode)) delete document[key];
+    }
+    document["@graph"] = enrichedGraph;
+  } else if (compact) {
+    Object.assign(document, compactNode);
+  }
 }

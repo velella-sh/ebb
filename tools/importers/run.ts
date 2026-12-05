@@ -3,11 +3,12 @@
 //   node dist/tools/importers/run.js --list
 //   node dist/tools/importers/run.js <importer-id> [--out drafts.json] [--now YYYY-MM-DD]
 //                                    [--record responses.json | --replay responses.json]
+//   node dist/tools/importers/run.js go-2 --go-selection tools/importers/selection/go-top.json
 // PyPI importers also accept --pypi-selection FILE and --pypi-cache DIRECTORY.
 //
 // This is maintainer tooling and scheduled CI. Scans never use importers or the network.
 
-import { writeFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 
 import { REGISTRY_V2_SCHEMA_VERSION, isIsoDate, registryV2Issues } from "../../src/registry.js";
@@ -192,7 +193,9 @@ export async function execute(
     }
     return drafts;
   }
-  const githubToken = importer.id === "declared" ? (process.env.GH_TOKEN ?? process.env.GITHUB_TOKEN) : undefined;
+  const githubToken = ["declared", "actions-archived"].includes(importer.id)
+    ? (process.env.GH_TOKEN ?? process.env.GITHUB_TOKEN)
+    : undefined;
   let live = liveContext(now, undefined, githubToken);
   if (importer.id === "pypi-status" || importer.id === "pypi-inactive") {
     const { pypiHttpContext } = await import("./pypi-http.js");
@@ -261,6 +264,30 @@ export async function main(argv: string[]): Promise<number> {
     const { packages } = await readPypiSelection(values.get("--pypi-selection"));
     const names = [...PYPI_CANDIDATES, ...packages.map(({ name }) => name)];
     importer = id === "pypi-status" ? pypiStatus(names) : pypiInactive(names);
+  }
+  const goSelectionPath = values.get("--go-selection");
+  if (goSelectionPath) {
+    if (id !== "go-2") throw new ImporterError("--go-selection is only supported by go-2.");
+    const { rankedGoImporter } = await import("./go-ranked.js");
+    importer = await rankedGoImporter(goSelectionPath);
+  }
+
+  const nugetSelectionPath = values.get("--nuget-selection");
+  if (nugetSelectionPath) {
+    if (id !== "dotnet-2") throw new ImporterError("--nuget-selection is only supported by dotnet-2.");
+    const { parseNugetSelection, NUGET_TOP_COUNT } = await import("./selection/nuget-top.js");
+    const { nugetDeprecationImporterFor } = await import("./dotnet-2.js");
+    const selection = parseNugetSelection(JSON.parse(await readFile(nugetSelectionPath, "utf8")));
+    if (selection.packages.length === NUGET_TOP_COUNT) {
+      importer = nugetDeprecationImporterFor(selection.packages.map(({ id }) => id));
+    } else {
+      importer = nugetDeprecationImporterFor(
+        [],
+        [
+          `NuGet selection has ${selection.packages.length}/${NUGET_TOP_COUNT} names. Scanning explicit seeds only until the ranking is complete.`,
+        ],
+      );
+    }
   }
   const drafts = await execute(importer, {
     ...(values.has("--pypi-cache") ? { pypiCache: values.get("--pypi-cache")! } : {}),

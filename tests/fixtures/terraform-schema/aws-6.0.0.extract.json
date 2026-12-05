@@ -1,0 +1,28 @@
+{
+  "provider": "aws",
+  "version": "6.0.0",
+  "sha256": "4cd447b5c24f14553bd6e1a0e4fea3c7d7b218cbb2316a3d93f1c5cb562c181b",
+  "resource_schemas": {
+    "aws_s3_bucket_object": {
+      "deprecated": true,
+      "attributes": {
+        "key": {
+          "deprecated": true
+        }
+      }
+    },
+    "aws_api_gateway_deployment": {
+      "attributes": {
+        "id": {}
+      }
+    }
+  },
+  "data_source_schemas": {
+    "aws_s3_bucket_object": {
+      "deprecated": true,
+      "attributes": {
+        "key": {}
+      }
+    }
+  }
+}

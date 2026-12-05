@@ -2,9 +2,10 @@
  * `replacementFor(purl, version)`: the suggested replacement for a matched component version.
  */
 
-import { check, resolveCandidateRules } from "./check-core.js";
+import { check, resolveCandidateRules, type CheckMatch } from "./check-core.js";
 import type { ReplacementItem } from "./domain.js";
 import { normalizePurl, parsePurl } from "./purl.js";
+import type { RegistryV2Rule } from "./registry.js";
 
 const NPM_PACKAGE_PATTERN = /^(?:@[a-z0-9-~][a-z0-9._~-]*\/)?[a-z0-9-~][a-z0-9._~-]*(?:@[A-Za-z0-9._+-]+)?$/;
 const PYPI_PACKAGE_PATTERN = /^(?=.*[a-z])[A-Za-z0-9][A-Za-z0-9._-]*$/;
@@ -78,6 +79,21 @@ export function formatReplacement(purlOrName: string, ruleId: string, rawReplace
   return trimmed;
 }
 
+/** Evidence that the vendor provides no successor for a matched rule. */
+export type NoSuccessor = NonNullable<RegistryV2Rule["noSuccessor"]>;
+
+/** Guidance and structured evidence for a matched component version. */
+export interface ReplacementDetails {
+  /** The original replacement guidance, if the rule provides any. */
+  replacement: string | null;
+  /** Structured candidates, in the order the rule records them. */
+  replacements: ReplacementItem[];
+  /** A documented absence, when there is no structured candidate. */
+  noSuccessor?: NoSuccessor;
+}
+
+/** Returns guidance, structured candidates, and the vendor's documented absence when requested. */
+export function replacementFor(purl: string, version: string, options: { details: true }): ReplacementDetails;
 /**
  * Returns the replacement named by the highest-precedence matching lifecycle rule for
  * `purl` at `version`, or `null` when no matching rule provides a replacement.
@@ -86,12 +102,29 @@ export function formatReplacement(purlOrName: string, ruleId: string, rawReplace
  * validated via `src/purl.ts`. Non-package replacement guidance strings are preserved as-is.
  * Delegates rule resolution, ordering, and version matching to {@link check}.
  */
-export function replacementFor(purl: string, version: string): string | null {
+export function replacementFor(purl: string, version: string): string | null;
+export function replacementFor(
+  purl: string,
+  version: string,
+  options?: { details: true },
+): string | null | ReplacementDetails {
   const { matches } = check(purl, version);
   const match = matches.find((entry) => entry.replacement !== null && entry.replacement.trim() !== "");
-  if (!match || match.replacement === null) return null;
-  const formatted = formatReplacement(purl, match.ruleId, match.replacement);
-  return formatted === null || formatted.trim() === "" ? null : formatted;
+  const replacement = match?.replacement ? formatReplacement(purl, match.ruleId, match.replacement) : null;
+  if (!options?.details) return replacement;
+  const replacements = structuredCandidates(matches);
+  if (matches.length === 0 || replacements.length > 0) return { replacement, replacements };
+
+  const candidates = resolveCandidateRules(purl);
+  for (const { ruleId } of matches) {
+    const noSuccessor = candidates.find(({ id }) => id === ruleId)?.noSuccessor;
+    if (noSuccessor) return { replacement, replacements, noSuccessor: { ...noSuccessor } };
+  }
+  return { replacement, replacements };
+}
+
+function structuredCandidates(matches: readonly CheckMatch[]): ReplacementItem[] {
+  return [...(matches.find((entry) => entry.replacements?.length)?.replacements ?? [])];
 }
 
 /**
@@ -101,8 +134,5 @@ export function replacementFor(purl: string, version: string): string | null {
  * Delegates rule resolution, ordering, and version matching to {@link check}.
  */
 export function replacementsFor(purl: string, version: string): ReplacementItem[] {
-  const { matches } = check(purl, version);
-  const match = matches.find((entry) => entry.replacements && entry.replacements.length > 0);
-  if (!match || !match.replacements) return [];
-  return [...match.replacements];
+  return structuredCandidates(check(purl, version).matches);
 }

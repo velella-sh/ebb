@@ -1,0 +1,199 @@
+{
+  "runtime": "mariadb",
+  "purl": "pkg:docker/library/mariadb",
+  "registry": "container.json",
+  "scheduleUrl": "https://mariadb.org/about/#maintenance-policy",
+  "reviewedAt": "2026-12-05",
+  "sources": [
+    {
+      "title": "MariaDB Foundation maintenance policy",
+      "url": "https://mariadb.org/about/#maintenance-policy",
+      "accessedAt": "2026-12-05"
+    }
+  ],
+  "lines": [
+    {
+      "id": "5.1",
+      "sampleVersion": "5.1.0",
+      "lineVers": "vers:semver/>=5.1.0|<5.2.0",
+      "status": "ended",
+      "end": {
+        "date": "2015-02-01",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "5.2",
+      "sampleVersion": "5.2.0",
+      "lineVers": "vers:semver/>=5.2.0|<5.3.0",
+      "status": "ended",
+      "end": {
+        "date": "2015-11-10",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "5.3",
+      "sampleVersion": "5.3.0",
+      "lineVers": "vers:semver/>=5.3.0|<5.4.0",
+      "status": "ended",
+      "end": {
+        "date": "2017-03-01",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "5.5",
+      "sampleVersion": "5.5.0",
+      "lineVers": "vers:semver/>=5.5.0|<5.6.0",
+      "status": "ended",
+      "end": {
+        "date": "2020-04-11",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "10.0",
+      "sampleVersion": "10.0.0",
+      "lineVers": "vers:semver/>=10.0.0|<10.1.0",
+      "status": "ended",
+      "end": {
+        "date": "2019-03-31",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "10.1",
+      "sampleVersion": "10.1.0",
+      "lineVers": "vers:semver/>=10.1.0|<10.2.0",
+      "status": "ended",
+      "end": {
+        "date": "2020-10-17",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "10.2",
+      "sampleVersion": "10.2.0",
+      "lineVers": "vers:semver/>=10.2.0|<10.3.0",
+      "status": "ended",
+      "end": {
+        "date": "2022-05-23",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "10.3",
+      "sampleVersion": "10.3.0",
+      "lineVers": "vers:semver/>=10.3.0|<10.4.0",
+      "status": "ended",
+      "end": {
+        "date": "2023-05-25",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "10.4",
+      "sampleVersion": "10.4.0",
+      "lineVers": "vers:semver/>=10.4.0|<10.5.0",
+      "status": "ended",
+      "end": {
+        "date": "2024-06-18",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "10.5",
+      "sampleVersion": "10.5.0",
+      "lineVers": "vers:semver/>=10.5.0|<10.6.0",
+      "status": "ended",
+      "end": {
+        "date": "2025-06-24",
+        "precision": "day"
+      },
+      "extendedEnd": {
+        "date": "2025-07-16",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "10.6",
+      "sampleVersion": "10.6.0",
+      "lineVers": "vers:semver/>=10.6.0|<10.7.0",
+      "status": "ended",
+      "end": {
+        "date": "2026-07-06",
+        "precision": "day"
+      },
+      "extendedEnd": {
+        "date": "2029-08-23",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "10.11",
+      "sampleVersion": "10.11.0",
+      "lineVers": "vers:semver/>=10.11.0|<10.12.0",
+      "status": "supported",
+      "end": {
+        "date": "2028-02-16",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "11.4",
+      "sampleVersion": "11.4.0",
+      "lineVers": "vers:semver/>=11.4.0|<11.5.0",
+      "status": "supported",
+      "end": {
+        "date": "2029-05-29",
+        "precision": "day"
+      },
+      "extendedEnd": {
+        "date": "2033-01-16",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "11.8",
+      "sampleVersion": "11.8.0",
+      "lineVers": "vers:semver/>=11.8.0|<11.9.0",
+      "status": "supported",
+      "end": {
+        "date": "2028-06-04",
+        "precision": "day"
+      },
+      "extendedEnd": {
+        "date": "2033-10-22",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "12.3",
+      "sampleVersion": "12.3.0",
+      "lineVers": "vers:semver/>=12.3.0|<12.4.0",
+      "status": "supported",
+      "end": {
+        "date": "2029-06-12",
+        "precision": "day"
+      },
+      "extendedEnd": {
+        "date": "2034-11-03",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "13.0",
+      "sampleVersion": "13.0.0",
+      "lineVers": "vers:semver/>=13.0.0|<13.1.0",
+      "status": "policy"
+    },
+    {
+      "id": "13.1",
+      "sampleVersion": "13.1.0",
+      "lineVers": "vers:semver/>=13.1.0|<13.2.0",
+      "status": "policy"
+    }
+  ],
+  "scope": "database"
+}

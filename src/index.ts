@@ -9,6 +9,7 @@ import {
   checkReferenceDay,
   type CheckResult,
   type CheckStatus,
+  type VersionlessCheckResult,
   check as checkFromSubpath,
 } from "./check.js";
 import { getActiveDataSync } from "./data-source.js";
@@ -17,7 +18,7 @@ import { setNodeLoaderProvider } from "./data/load.js";
 // Connect active data resolver to the data loader subsystem in Node
 setNodeLoaderProvider(getActiveDataSync);
 
-export type { CheckEvent, CheckMatch, CheckOptions, CheckResult, CheckStatus };
+export type { CheckEvent, CheckMatch, CheckOptions, CheckResult, CheckStatus, VersionlessCheckResult };
 
 export {
   type CreateEbbOptions,
@@ -41,7 +42,17 @@ export function check(purlOrName: string, version: string, options?: CheckOption
  * @deprecated Use `check(purlOrName, version, { asOf })` instead.
  */
 export function check(purlOrName: string, version: string, asOf?: string): CheckResult;
-export function check(purlOrName: string, version: string, options?: CheckOptions | string): CheckResult {
+/** Uses the PURL's version if present, or checks rules that cover every version. */
+export function check(
+  purlOrName: string,
+  version?: string,
+  options?: CheckOptions,
+): CheckResult | VersionlessCheckResult;
+export function check(
+  purlOrName: string,
+  version?: string,
+  options?: CheckOptions | string,
+): CheckResult | VersionlessCheckResult {
   return checkFromSubpath(purlOrName, version, checkReferenceDay(options));
 }
 
@@ -76,7 +87,7 @@ export type { RuleConfidence } from "./confidence.js";
 export type { LifecycleEvent, RegistryV2Rule, Provenance, ProvenanceMethod } from "./registry.js";
 export type { DataSourceOptions } from "./data-source.js";
 export type { DataBundle } from "./data-bundle.js";
-export { replacementFor, replacementsFor } from "./replacement.js";
+export { replacementFor, replacementsFor, type ReplacementDetails, type NoSuccessor } from "./replacement.js";
 export type { Result, ResultEvent, ResultMatch, ResultStatus } from "./result.js";
 export {
   type Rule,

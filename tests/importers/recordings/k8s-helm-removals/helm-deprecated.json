@@ -1,0 +1,5300 @@
+{
+  "selectionDate": "2026-12-05",
+  "indexes": [
+    {
+      "repository": "prometheus-community",
+      "url": "https://prometheus-community.github.io/helm-charts/index.yaml",
+      "sha256": "8a0fc02c5cd21d4b66828e15c33a6bea6811cbbb77bd986fab9a13d2aa0b1e5c"
+    },
+    {
+      "repository": "cert-manager",
+      "url": "https://charts.jetstack.io/index.yaml",
+      "sha256": "7c8a6daafda8cc6a59ebec5574497c24172718c9c50e8a66c53a6f77aa982ec9"
+    },
+    {
+      "repository": "argo",
+      "url": "https://argoproj.github.io/argo-helm/index.yaml",
+      "sha256": "657d9d8a83c509e9fe8949f338601a5ea47df18277f219aa989651f86241594a"
+    },
+    {
+      "repository": "ingress-nginx",
+      "url": "https://kubernetes.github.io/ingress-nginx/index.yaml",
+      "sha256": "617abfccc490b76aeb4445cf0fc46a5d6736c14dc7b13ad2523313a6cc42a64f"
+    },
+    {
+      "repository": "grafana",
+      "url": "https://grafana.github.io/helm-charts/index.yaml",
+      "sha256": "4fd26ae04c1798068a48d2941989ab85c263b5eb3cd3edabbf6a7dd9f9a055ce"
+    },
+    {
+      "repository": "elastic",
+      "url": "https://helm.elastic.co/index.yaml",
+      "sha256": "45650dab2c4e50c9a808cce86aab506b15d46a579b2dcd7ef51e35b78b5b9457"
+    }
+  ],
+  "observations": [
+    {
+      "repository": "prometheus-community",
+      "name": "kube-prometheus-stack",
+      "newest": {
+        "version": "94.5.0",
+        "deprecated": false,
+        "created": "2026-12-04T15:04:20.639039249Z"
+      }
+    },
+    {
+      "repository": "prometheus-community",
+      "name": "prometheus",
+      "newest": {
+        "version": "31.0.2",
+        "deprecated": false,
+        "created": "2026-12-02T14:41:28.620964803Z"
+      }
+    },
+    {
+      "repository": "prometheus-community",
+      "name": "kube-state-metrics",
+      "newest": {
+        "version": "9.1.1",
+        "deprecated": false,
+        "created": "2026-12-01T19:30:42.785661397Z"
+      }
+    },
+    {
+      "repository": "prometheus-community",
+      "name": "prometheus-blackbox-exporter",
+      "newest": {
+        "version": "12.0.0",
+        "deprecated": false,
+        "created": "2026-11-25T09:37:11.137841189Z"
+      }
+    },
+    {
+      "repository": "prometheus-community",
+      "name": "alertmanager",
+      "newest": {
+        "version": "2.5.3",
+        "deprecated": false,
+        "created": "2026-12-02T14:36:54.852137532Z"
+      }
+    },
+    {
+      "repository": "prometheus-community",
+      "name": "prometheus-node-exporter",
+      "newest": {
+        "version": "6.0.0",
+        "deprecated": false,
+        "created": "2026-11-22T10:16:50.839587483Z"
+      }
+    },
+    {
+      "repository": "prometheus-community",
+      "name": "prometheus-postgres-exporter",
+      "newest": {
+        "version": "8.3.0",
+        "deprecated": false,
+        "created": "2026-11-18T19:24:41.624596578Z"
+      }
+    },
+    {
+      "repository": "prometheus-community",
+      "name": "prometheus-adapter",
+      "newest": {
+        "version": "5.4.2",
+        "deprecated": false,
+        "created": "2026-11-15T23:31:53.846381503Z"
+      }
+    },
+    {
+      "repository": "prometheus-community",
+      "name": "prometheus-operator-crds",
+      "newest": {
+        "version": "33.0.2",
+        "deprecated": false,
+        "created": "2026-11-11T02:02:20.085721241Z"
+      }
+    },
+    {
+      "repository": "prometheus-community",
+      "name": "prometheus-pushgateway",
+      "newest": {
+        "version": "3.11.2",
+        "deprecated": false,
+        "created": "2026-11-07T19:11:51.303935734Z"
+      }
+    },
+    {
+      "repository": "prometheus-community",
+      "name": "prometheus-redis-exporter",
+      "newest": {
+        "version": "6.39.0",
+        "deprecated": false,
+        "created": "2026-11-24T08:11:10.942551627Z"
+      }
+    },
+    {
+      "repository": "prometheus-community",
+      "name": "prometheus-elasticsearch-exporter",
+      "newest": {
+        "version": "8.3.0",
+        "deprecated": false,
+        "created": "2026-12-03T20:17:29.979989638Z"
+      }
+    },
+    {
+      "repository": "prometheus-community",
+      "name": "prometheus-mysql-exporter",
+      "newest": {
+        "version": "2.17.1",
+        "deprecated": false,
+        "created": "2026-11-05T22:54:21.966747379Z"
+      }
+    },
+    {
+      "repository": "prometheus-community",
+      "name": "prometheus-kafka-exporter",
+      "newest": {
+        "version": "4.2.0",
+        "deprecated": false,
+        "created": "2026-12-03T10:52:55.546313382Z"
+      }
+    },
+    {
+      "repository": "prometheus-community",
+      "name": "prometheus-mongodb-exporter",
+      "newest": {
+        "version": "4.1.0",
+        "deprecated": false,
+        "created": "2026-11-27T01:25:18.479464562Z"
+      }
+    },
+    {
+      "repository": "prometheus-community",
+      "name": "prometheus-snmp-exporter",
+      "newest": {
+        "version": "9.21.1",
+        "deprecated": false,
+        "created": "2026-11-11T01:58:24.715466913Z"
+      }
+    },
+    {
+      "repository": "prometheus-community",
+      "name": "prometheus-cloudwatch-exporter",
+      "newest": {
+        "version": "0.29.0",
+        "deprecated": false,
+        "created": "2026-10-29T22:26:26.355460516Z"
+      }
+    },
+    {
+      "repository": "prometheus-community",
+      "name": "prometheus-stackdriver-exporter",
+      "newest": {
+        "version": "5.3.0",
+        "deprecated": false,
+        "created": "2026-11-24T08:08:12.325773962Z"
+      }
+    },
+    {
+      "repository": "prometheus-community",
+      "name": "prometheus-nats-exporter",
+      "newest": {
+        "version": "2.23.4",
+        "deprecated": false,
+        "created": "2026-11-06T15:35:38.536194004Z"
+      }
+    },
+    {
+      "repository": "prometheus-community",
+      "name": "prometheus-rabbitmq-exporter",
+      "newest": {
+        "version": "2.1.3",
+        "deprecated": false,
+        "created": "2026-11-06T11:20:50.651333657Z"
+      }
+    },
+    {
+      "repository": "cert-manager",
+      "name": "cert-manager",
+      "reason": "No unambiguous newest chart entry with a creation timestamp"
+    },
+    {
+      "repository": "cert-manager",
+      "name": "trust-manager",
+      "newest": {
+        "version": "v0.26.0",
+        "deprecated": false,
+        "created": "2026-10-27T12:08:29.70226506Z"
+      }
+    },
+    {
+      "repository": "cert-manager",
+      "name": "cert-manager-csi-driver",
+      "newest": {
+        "version": "v0.16.1",
+        "deprecated": false,
+        "created": "2026-10-23T16:06:24.210191382Z"
+      }
+    },
+    {
+      "repository": "cert-manager",
+      "name": "cert-manager-istio-csr",
+      "newest": {
+        "version": "v0.19.1",
+        "deprecated": false,
+        "created": "2026-10-27T14:07:17.40237466Z"
+      }
+    },
+    {
+      "repository": "argo",
+      "name": "argo-cd",
+      "newest": {
+        "version": "10.20.4",
+        "deprecated": false,
+        "created": "2026-12-02T10:04:15.750949561Z"
+      }
+    },
+    {
+      "repository": "argo",
+      "name": "argo-workflows",
+      "reason": "No unambiguous newest chart entry with a creation timestamp"
+    },
+    {
+      "repository": "argo",
+      "name": "argocd-apps",
+      "newest": {
+        "version": "2.0.10",
+        "deprecated": false,
+        "created": "2026-11-24T15:19:00.046676624Z"
+      }
+    },
+    {
+      "repository": "argo",
+      "name": "argo-rollouts",
+      "newest": {
+        "version": "2.43.12",
+        "deprecated": false,
+        "created": "2026-11-09T13:30:55.167751477Z"
+      }
+    },
+    {
+      "repository": "argo",
+      "name": "argocd-image-updater",
+      "newest": {
+        "version": "1.5.0",
+        "deprecated": false,
+        "created": "2026-11-13T14:40:40.876322013Z"
+      }
+    },
+    {
+      "repository": "argo",
+      "name": "argo-events",
+      "newest": {
+        "version": "2.4.28",
+        "deprecated": false,
+        "created": "2026-11-09T02:16:06.438677567Z"
+      }
+    },
+    {
+      "repository": "argo",
+      "name": "argocd-notifications",
+      "newest": {
+        "version": "1.8.1",
+        "deprecated": true,
+        "created": "2022-04-22T09:42:55.767564976Z"
+      },
+      "affected": "all"
+    },
+    {
+      "repository": "argo",
+      "name": "argo",
+      "newest": {
+        "version": "1.0.0",
+        "deprecated": true,
+        "created": "2021-05-21T13:04:19.360025134Z"
+      },
+      "affected": "all"
+    },
+    {
+      "repository": "argo",
+      "name": "argocd-applicationset",
+      "newest": {
+        "version": "1.12.1",
+        "deprecated": true,
+        "created": "2022-04-22T09:42:55.611374103Z"
+      },
+      "affected": "all"
+    },
+    {
+      "repository": "ingress-nginx",
+      "name": "ingress-nginx",
+      "newest": {
+        "version": "4.15.1",
+        "deprecated": false,
+        "created": "2026-03-19T21:16:17.141043059Z"
+      }
+    },
+    {
+      "repository": "grafana",
+      "name": "grafana",
+      "newest": {
+        "version": "10.5.15",
+        "deprecated": true,
+        "created": "2026-01-30T07:10:18.070791735Z"
+      },
+      "affected": "all"
+    },
+    {
+      "repository": "grafana",
+      "name": "loki",
+      "newest": {
+        "version": "7.7.0",
+        "deprecated": false,
+        "created": "2026-11-19T00:56:27.896842962Z"
+      }
+    },
+    {
+      "repository": "grafana",
+      "name": "loki-stack",
+      "newest": {
+        "version": "2.10.3",
+        "deprecated": true,
+        "created": "2025-10-31T19:31:08.533100673Z"
+      },
+      "affected": "all"
+    },
+    {
+      "repository": "grafana",
+      "name": "promtail",
+      "newest": {
+        "version": "6.17.1",
+        "deprecated": true,
+        "created": "2025-10-31T19:25:03.238386449Z"
+      },
+      "affected": "all"
+    },
+    {
+      "repository": "grafana",
+      "name": "alloy",
+      "newest": {
+        "version": "1.16.0",
+        "deprecated": false,
+        "created": "2026-11-13T15:10:48.469469055Z"
+      }
+    },
+    {
+      "repository": "grafana",
+      "name": "mimir-distributed",
+      "newest": {
+        "version": "6.3.0-weekly.423",
+        "deprecated": false,
+        "created": "2026-11-30T10:33:30.163592786Z"
+      }
+    },
+    {
+      "repository": "grafana",
+      "name": "tempo",
+      "newest": {
+        "version": "1.24.4",
+        "deprecated": true,
+        "created": "2026-01-30T06:43:35.677165067Z"
+      },
+      "affected": "all"
+    },
+    {
+      "repository": "grafana",
+      "name": "k8s-monitoring",
+      "newest": {
+        "version": "4.6.2",
+        "deprecated": false,
+        "created": "2026-11-24T23:32:03.627509008Z"
+      },
+      "affected": [
+        "2.0.46",
+        "1.6.54"
+      ]
+    },
+    {
+      "repository": "grafana",
+      "name": "tempo-distributed",
+      "newest": {
+        "version": "1.61.3",
+        "deprecated": true,
+        "created": "2026-01-30T06:51:51.233786063Z"
+      },
+      "affected": "all"
+    },
+    {
+      "repository": "grafana",
+      "name": "loki-distributed",
+      "newest": {
+        "version": "0.80.6",
+        "deprecated": true,
+        "created": "2025-10-31T19:51:32.528230751Z"
+      },
+      "affected": "all"
+    },
+    {
+      "repository": "grafana",
+      "name": "grafana-agent",
+      "newest": {
+        "version": "0.44.2",
+        "deprecated": false,
+        "created": "2025-07-30T15:17:59.500003558Z"
+      }
+    },
+    {
+      "repository": "grafana",
+      "name": "lgtm-distributed",
+      "newest": {
+        "version": "3.0.1",
+        "deprecated": true,
+        "created": "2025-11-01T07:31:45.921104867Z"
+      },
+      "affected": "all"
+    },
+    {
+      "repository": "grafana",
+      "name": "pyroscope",
+      "newest": {
+        "version": "2.5.1",
+        "deprecated": false,
+        "created": "2026-12-03T19:26:54.078970654Z"
+      }
+    },
+    {
+      "repository": "grafana",
+      "name": "k6-operator",
+      "newest": {
+        "version": "4.7.0",
+        "deprecated": false,
+        "created": "2026-10-15T19:45:59.042721164Z"
+      }
+    },
+    {
+      "repository": "grafana",
+      "name": "oncall",
+      "newest": {
+        "version": "1.16.5",
+        "deprecated": false,
+        "created": "2025-08-26T13:15:13.871052451Z"
+      }
+    },
+    {
+      "repository": "grafana",
+      "name": "beyla",
+      "newest": {
+        "version": "1.16.21",
+        "deprecated": false,
+        "created": "2026-11-27T13:03:56.430809368Z"
+      }
+    },
+    {
+      "repository": "grafana",
+      "name": "grafana-agent-operator",
+      "newest": {
+        "version": "0.5.2",
+        "deprecated": true,
+        "created": "2025-11-01T22:03:57.625264635Z"
+      },
+      "affected": "all"
+    },
+    {
+      "repository": "grafana",
+      "name": "loki-simple-scalable",
+      "newest": {
+        "version": "1.8.11",
+        "deprecated": false,
+        "created": "2022-09-02T11:09:49.276350507Z"
+      }
+    },
+    {
+      "repository": "grafana",
+      "name": "grafana-operator",
+      "newest": {
+        "version": "5.26.0",
+        "deprecated": false,
+        "created": "2026-11-16T06:32:36.678213549Z"
+      }
+    },
+    {
+      "repository": "grafana",
+      "name": "alloy-operator",
+      "newest": {
+        "version": "0.10.0",
+        "deprecated": false,
+        "created": "2026-12-01T01:34:11.901186918Z"
+      }
+    },
+    {
+      "repository": "bitnami",
+      "name": "redis",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "postgresql",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "keycloak",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "rabbitmq",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "kafka",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "external-dns",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "mysql",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "mongodb",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "minio",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "nginx",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "thanos",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "wordpress",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "mariadb",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "elasticsearch",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "metrics-server",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "redis-cluster",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "postgresql-ha",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "metallb",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "spark",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "grafana",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "rabbitmq-cluster-operator",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "etcd",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "kubeapps",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "nginx-ingress-controller",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "kube-prometheus",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "odoo",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "zookeeper",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "fluentd",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "harbor",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "influxdb",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "kubernetes-event-exporter",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "clickhouse",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "ghost",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "airflow",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "mariadb-galera",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "phpmyadmin",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "cert-manager",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "cassandra",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "discourse",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "common",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "memcached",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "valkey",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "jenkins",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "mongodb-sharded",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "contour",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "kibana",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "argo-cd",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "kube-state-metrics",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "jupyterhub",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "tomcat",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "consul",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "grafana-loki",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "grafana-operator",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "moodle",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "redmine",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "sealed-secrets",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "drupal",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "logstash",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "matomo",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "pytorch",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "sonarqube",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "apache",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "oauth2-proxy",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "prometheus",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "schema-registry",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "spring-cloud-dataflow",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "dokuwiki",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "fluent-bit",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "owncloud",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "kong",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "mediawiki",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "nats",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "node-exporter",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "supabase",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "vault",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "flink",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "grafana-mimir",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "mastodon",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "mlflow",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "solr",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "apisix",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "gitea",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "grafana-tempo",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "joomla",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "keydb",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "prestashop",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "valkey-cluster",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "argo-workflows",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "aspnet-core",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "haproxy",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "magento",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "opensearch",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "parse",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "flux",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "milvus",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "mxnet",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami",
+      "name": "wildfly",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "traefik",
+      "name": "traefik",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "k8s-dashboard",
+      "name": "kubernetes-dashboard",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "metrics-server",
+      "name": "metrics-server",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "hashicorp",
+      "name": "vault",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "hashicorp",
+      "name": "consul",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "hashicorp",
+      "name": "terraform",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "hashicorp",
+      "name": "vault-secrets-operator",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "hashicorp",
+      "name": "waypoint",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "gitlab",
+      "name": "gitlab",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "gitlab",
+      "name": "gitlab-runner",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "gitlab",
+      "name": "gitlab-agent",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "gitlab",
+      "name": "gitlab-operator",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "harbor",
+      "name": "harbor",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "jenkinsci",
+      "name": "jenkins",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "external-secrets-operator",
+      "name": "external-secrets",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "external-dns",
+      "name": "external-dns",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "longhorn",
+      "name": "longhorn",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "aws",
+      "name": "aws-load-balancer-controller",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "aws",
+      "name": "aws-node-termination-handler",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "aws",
+      "name": "aws-for-fluent-bit",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "aws",
+      "name": "aws-vpc-cni",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "aws",
+      "name": "csi-secrets-store-provider-aws",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "aws",
+      "name": "aws-cloudwatch-metrics",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "aws",
+      "name": "cni-metrics-helper",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "cilium",
+      "name": "cilium",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "cilium",
+      "name": "tetragon",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "apache-airflow",
+      "name": "airflow",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "elastic",
+      "name": "elasticsearch",
+      "newest": {
+        "version": "8.5.1",
+        "deprecated": false,
+        "created": "2022-11-16T15:16:41.757914136Z"
+      }
+    },
+    {
+      "repository": "elastic",
+      "name": "eck-operator",
+      "newest": {
+        "version": "3.5.0",
+        "deprecated": false,
+        "created": "2026-08-04T08:47:54.445391005Z"
+      }
+    },
+    {
+      "repository": "elastic",
+      "name": "kibana",
+      "newest": {
+        "version": "8.5.1",
+        "deprecated": false,
+        "created": "2022-11-16T15:16:41.761783543Z"
+      }
+    },
+    {
+      "repository": "elastic",
+      "name": "logstash",
+      "newest": {
+        "version": "8.5.1",
+        "deprecated": false,
+        "created": "2022-11-16T15:16:41.763422803Z"
+      }
+    },
+    {
+      "repository": "elastic",
+      "name": "filebeat",
+      "newest": {
+        "version": "8.5.1",
+        "deprecated": false,
+        "created": "2022-11-16T15:16:41.760150378Z"
+      }
+    },
+    {
+      "repository": "elastic",
+      "name": "metricbeat",
+      "newest": {
+        "version": "8.5.1",
+        "deprecated": false,
+        "created": "2022-11-16T15:16:41.766545284Z"
+      }
+    },
+    {
+      "repository": "elastic",
+      "name": "apm-server",
+      "newest": {
+        "version": "8.5.1",
+        "deprecated": false,
+        "created": "2022-11-16T15:16:41.666729191Z"
+      }
+    },
+    {
+      "repository": "elastic",
+      "name": "eck-stack",
+      "newest": {
+        "version": "0.20.0",
+        "deprecated": false,
+        "created": "2026-08-04T08:48:20.342092805Z"
+      }
+    },
+    {
+      "repository": "elastic",
+      "name": "eck-operator-crds",
+      "newest": {
+        "version": "3.5.0",
+        "deprecated": false,
+        "created": "2026-08-04T08:47:54.450417818Z"
+      }
+    },
+    {
+      "repository": "elastic",
+      "name": "eck-elasticsearch",
+      "newest": {
+        "version": "0.20.0",
+        "deprecated": false,
+        "created": "2026-08-04T08:48:20.333358574Z"
+      }
+    },
+    {
+      "repository": "vmware-tanzu",
+      "name": "velero",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "nextcloud",
+      "name": "nextcloud",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "cluster-autoscaler",
+      "name": "cluster-autoscaler",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "cluster-autoscaler",
+      "name": "vertical-pod-autoscaler",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "metallb",
+      "name": "metallb",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "kyverno",
+      "name": "kyverno",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "kyverno",
+      "name": "kyverno-policies",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "istio-official",
+      "name": "istiod",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "istio-official",
+      "name": "base",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "istio-official",
+      "name": "gateway",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "istio-official",
+      "name": "cni",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "istio-official",
+      "name": "ztunnel",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "istio-official",
+      "name": "ambient",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "cloudnative-pg",
+      "name": "cloudnative-pg",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "cloudnative-pg",
+      "name": "cluster",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "cloudnative-pg",
+      "name": "plugin-barman-cloud",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "rancher-stable",
+      "name": "rancher",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "sonarqube",
+      "name": "sonarqube",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "sonarqube",
+      "name": "sonarqube-lts",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "gitea",
+      "name": "gitea",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "fluent",
+      "name": "fluent-bit",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "fluent",
+      "name": "fluentd",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "fluent",
+      "name": "fluent-operator",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "datadog",
+      "name": "datadog",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "datadog",
+      "name": "datadog-operator",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "oauth2-proxy",
+      "name": "oauth2-proxy",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "runix",
+      "name": "pgadmin4",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "goauthentik",
+      "name": "authentik",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bitnami-labs",
+      "name": "sealed-secrets",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "nginx",
+      "name": "nginx-ingress",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "nginx",
+      "name": "nginx-service-mesh",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "kedacore",
+      "name": "keda",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "nfs-subdir-external-provisioner",
+      "name": "nfs-subdir-external-provisioner",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "artifact-hub",
+      "name": "artifact-hub",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "community-charts",
+      "name": "n8n",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "community-charts",
+      "name": "mlflow",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "community-charts",
+      "name": "cloudflared",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "community-charts",
+      "name": "outline",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "community-charts",
+      "name": "actualbudget",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "community-charts",
+      "name": "pypiserver",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "community-charts",
+      "name": "drone",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "community-charts",
+      "name": "kserve",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "mojo2600",
+      "name": "pihole",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "stakater",
+      "name": "reloader",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "argo-cd-oci",
+      "name": "argo-cd",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "descheduler",
+      "name": "descheduler",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "jaegertracing",
+      "name": "jaeger",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "jaegertracing",
+      "name": "jaeger-operator",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "jupyterhub",
+      "name": "jupyterhub",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "headlamp",
+      "name": "headlamp",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "pmint93",
+      "name": "metabase",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "nats",
+      "name": "nats",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "open-8gears",
+      "name": "n8n",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "sonatype",
+      "name": "nexus-repository-manager",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "sonatype",
+      "name": "nxrm-ha",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "sonatype",
+      "name": "nexus-iq-server",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "dex",
+      "name": "dex",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "renovate",
+      "name": "renovate",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "uptime-kuma",
+      "name": "uptime-kuma",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "kubeview",
+      "name": "kubeview",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "airflow-helm",
+      "name": "airflow",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "ollama-helm",
+      "name": "ollama",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "falcosecurity",
+      "name": "falco",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "falcosecurity",
+      "name": "falcosidekick",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "falcosecurity",
+      "name": "falco-exporter",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "kong",
+      "name": "kong",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "kong",
+      "name": "ingress",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "opentelemetry-helm",
+      "name": "opentelemetry-collector",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "opentelemetry-helm",
+      "name": "opentelemetry-operator",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "opentelemetry-helm",
+      "name": "opentelemetry-kube-stack",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "kvaps",
+      "name": "nfs-server-provisioner",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "superset",
+      "name": "superset",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "chartmuseum",
+      "name": "chartmuseum",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "grafana-community",
+      "name": "grafana",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "grafana-community",
+      "name": "loki",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "grafana-community",
+      "name": "tempo",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "grafana-community",
+      "name": "tempo-distributed",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "forgejo-helm",
+      "name": "forgejo",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "minio",
+      "name": "minio",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "rook",
+      "name": "rook-ceph",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "rook",
+      "name": "rook-ceph-cluster",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "dandydev-charts",
+      "name": "redis-ha",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "crossplane",
+      "name": "crossplane",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "twuni",
+      "name": "docker-registry",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "codecentric",
+      "name": "keycloak",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "codecentric",
+      "name": "keycloakx",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "codecentric",
+      "name": "mailhog",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "trivy-operator",
+      "name": "trivy-operator",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "trivy-operator",
+      "name": "trivy",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "victoriametrics",
+      "name": "victoria-metrics-k8s-stack",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "victoriametrics",
+      "name": "victoria-metrics-cluster",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "victoriametrics",
+      "name": "victoria-metrics-operator",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "victoriametrics",
+      "name": "victoria-logs-single",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "victoriametrics",
+      "name": "victoria-metrics-single",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "victoriametrics",
+      "name": "victoria-metrics-agent",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "victoriametrics",
+      "name": "victoria-metrics-alert",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "victoriametrics",
+      "name": "victoria-logs-collector",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "minecraft-server-charts",
+      "name": "minecraft",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "minecraft-server-charts",
+      "name": "minecraft-bedrock",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "minecraft-server-charts",
+      "name": "minecraft-proxy",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "opensearch-project-helm-charts",
+      "name": "opensearch",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "opensearch-project-helm-charts",
+      "name": "opensearch-dashboards",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "kured",
+      "name": "kured",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "kafka-ui",
+      "name": "kafka-ui",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "openebs",
+      "name": "openebs",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "helm-hass",
+      "name": "home-assistant",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "linkerd2",
+      "name": "linkerd2",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "linkerd2",
+      "name": "linkerd-viz",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "linkerd2",
+      "name": "linkerd-control-plane",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "linkerd2",
+      "name": "linkerd-crds",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "linkerd2",
+      "name": "linkerd-jaeger",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "linkerd2",
+      "name": "linkerd2-cni",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "linkerd2",
+      "name": "linkerd-multicluster",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "backstage",
+      "name": "backstage",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "cloudpirates-redis",
+      "name": "redis",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "open-webui",
+      "name": "open-webui",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "projectcalico",
+      "name": "tigera-operator",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "fairwinds-stable",
+      "name": "goldilocks",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "fairwinds-stable",
+      "name": "vpa",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "fairwinds-stable",
+      "name": "polaris",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "fairwinds-stable",
+      "name": "rbac-manager",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "fairwinds-stable",
+      "name": "gemini",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "fairwinds-stable",
+      "name": "helm-release-pruner",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "actions-runner-controller",
+      "name": "actions-runner-controller",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "airbyte",
+      "name": "airbyte",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "immich",
+      "name": "immich",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "strimzi-kafka-operator",
+      "name": "strimzi-kafka-operator",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "atlassian-data-center",
+      "name": "jira",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "atlassian-data-center",
+      "name": "confluence",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "atlassian-data-center",
+      "name": "bitbucket",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "atlassian-data-center",
+      "name": "crowd",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "atlassian-data-center",
+      "name": "bamboo",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "coredns",
+      "name": "coredns",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "vector",
+      "name": "vector",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "apisix",
+      "name": "apisix",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "apisix",
+      "name": "apisix-ingress-controller",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "apisix",
+      "name": "apisix-dashboard",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "qdrant",
+      "name": "qdrant",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "enix",
+      "name": "x509-certificate-exporter",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "enix",
+      "name": "kube-image-keeper",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "enix",
+      "name": "san-iscsi-csi",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "enix",
+      "name": "eck-exporter",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "enix",
+      "name": "cnpg-cluster",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "enix",
+      "name": "kube-router",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "trino",
+      "name": "trino",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "dagster",
+      "name": "dagster",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "ananace-charts",
+      "name": "matrix-synapse",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "ananace-charts",
+      "name": "lemmy",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "ananace-charts",
+      "name": "element-web",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "ananace-charts",
+      "name": "peertube",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "ananace-charts",
+      "name": "netbox",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "stevehipwell",
+      "name": "nexus3",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "stevehipwell",
+      "name": "plantuml",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "stevehipwell",
+      "name": "istio-operator",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "stevehipwell",
+      "name": "jira-software",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "stevehipwell",
+      "name": "thanos",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "stevehipwell",
+      "name": "confluence-server",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "stevehipwell",
+      "name": "fluentd-aggregator",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "stevehipwell",
+      "name": "sonarqube",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "aws-karpenter",
+      "name": "karpenter",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "cloudpirates-keycloak",
+      "name": "keycloak",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "zabbix-community",
+      "name": "zabbix",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "jfrog",
+      "name": "artifactory",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "jfrog",
+      "name": "artifactory-oss",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "jfrog",
+      "name": "artifactory-jcr",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "jfrog",
+      "name": "artifactory-ha",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "jfrog",
+      "name": "xray",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "jfrog",
+      "name": "jfrog-platform",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "kong-z",
+      "name": "graylog",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "netdata",
+      "name": "netdata",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "onepassword-connect",
+      "name": "connect",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "opencost",
+      "name": "opencost",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "policy-reporter",
+      "name": "policy-reporter",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "zitadel",
+      "name": "zitadel",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "deliveryhero",
+      "name": "node-problem-detector",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "deliveryhero",
+      "name": "locust",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "deliveryhero",
+      "name": "node-local-dns",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "deliveryhero",
+      "name": "cluster-overprovisioner",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "deliveryhero",
+      "name": "kube-downscaler",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "deliveryhero",
+      "name": "aws-ebs-csi-driver",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "deliveryhero",
+      "name": "metabase",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "deliveryhero",
+      "name": "k8s-resources",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "valkey",
+      "name": "valkey",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "fluxcd-community",
+      "name": "flux2",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "fluxcd-community",
+      "name": "flux2-sync",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "minio-official",
+      "name": "minio",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "openfaas",
+      "name": "openfaas",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "smallstep",
+      "name": "step-certificates",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "smallstep",
+      "name": "autocert",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "smallstep",
+      "name": "step-issuer",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "open-metadata",
+      "name": "openmetadata",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "docker-postfix",
+      "name": "mail",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "strimzi",
+      "name": "strimzi-kafka-operator",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "gissilabs",
+      "name": "vaultwarden",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "drone",
+      "name": "drone",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "drone",
+      "name": "drone-runner-kube",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "netbox",
+      "name": "netbox",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "sagikazarmark",
+      "name": "sftpgo",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "sagikazarmark",
+      "name": "dex-k8s-authenticator",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "enapter",
+      "name": "keydb",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "rocketchat-server",
+      "name": "rocketchat",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "cloudpirates-postgres",
+      "name": "postgres",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "redpanda-data",
+      "name": "redpanda",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "redpanda-data",
+      "name": "console",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "redpanda-data",
+      "name": "operator",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "zammad",
+      "name": "zammad",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "gatekeeper",
+      "name": "gatekeeper",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "helm-openldap",
+      "name": "openldap-stack-ha",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "helm-openldap",
+      "name": "openldap",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "piraeus-charts",
+      "name": "snapshot-controller",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "piraeus-charts",
+      "name": "snapshot-validation-webhook",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "oteemo-charts",
+      "name": "sonarqube",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "crowdsec",
+      "name": "crowdsec",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "tyk-helm",
+      "name": "tyk-pro",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "tyk-helm",
+      "name": "tyk-headless",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "tyk-helm",
+      "name": "tyk-hybrid",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "mariadb-operator",
+      "name": "mariadb-operator",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "mariadb-operator",
+      "name": "mariadb-operator-crds",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "podinfo",
+      "name": "podinfo",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "camunda",
+      "name": "camunda-platform",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "semaphoreui",
+      "name": "semaphore",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "apache-solr",
+      "name": "solr-operator",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "apache-solr",
+      "name": "solr",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "kasten",
+      "name": "k10",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "mailu",
+      "name": "mailu",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "influxdata",
+      "name": "influxdb2",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "influxdata",
+      "name": "telegraf",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "influxdata",
+      "name": "influxdb",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "ceph-csi",
+      "name": "ceph-csi-cephfs",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "ceph-csi",
+      "name": "ceph-csi-rbd",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "coder-v2",
+      "name": "coder",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "chaos-mesh",
+      "name": "chaos-mesh",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "wiremind",
+      "name": "clamav",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "wiremind",
+      "name": "karma",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "wiremind",
+      "name": "cerebro",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "wiremind",
+      "name": "elasticsearch-cluster",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "wiremind",
+      "name": "istio-operator",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "wiremind",
+      "name": "clair",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "wiremind",
+      "name": "druid",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "csi-driver-nfs",
+      "name": "csi-driver-nfs",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "datahub",
+      "name": "datahub",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "cloudpirates-rabbitmq",
+      "name": "rabbitmq",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "emberstack",
+      "name": "reflector",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "loft",
+      "name": "vcluster",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "portainer",
+      "name": "portainer",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bootc",
+      "name": "netbox",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "opsmx",
+      "name": "spinnaker",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "atlantis",
+      "name": "atlantis",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "kubecost",
+      "name": "cost-analyzer",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "milvus",
+      "name": "milvus",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "dependencytrack",
+      "name": "dependency-track",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "meshery",
+      "name": "meshery",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "meshery",
+      "name": "meshery-operator",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "flagger",
+      "name": "flagger",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "allegroai",
+      "name": "clearml",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "codefresh-gitops-runtime",
+      "name": "gitops-runtime",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "penpot",
+      "name": "penpot",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "weblate",
+      "name": "weblate",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "cockroachdb",
+      "name": "cockroachdb",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "containeroo",
+      "name": "local-path-provisioner",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "containeroo",
+      "name": "cloudflare-operator",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "jouve",
+      "name": "mailpit",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "seaweedfs",
+      "name": "seaweedfs",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "signoz",
+      "name": "signoz",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "signoz",
+      "name": "k8s-infra",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "openfga",
+      "name": "openfga",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "hirosystems",
+      "name": "bitcoin-core",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "hirosystems",
+      "name": "stacks-blockchain",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "hirosystems",
+      "name": "stacks-blockchain-api",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "cowboysysop",
+      "name": "flowise",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "cowboysysop",
+      "name": "mongo-express",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "cowboysysop",
+      "name": "vertical-pod-autoscaler",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "cowboysysop",
+      "name": "kroki",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "cowboysysop",
+      "name": "kubeview",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "cowboysysop",
+      "name": "lighthouse-ci",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "cowboysysop",
+      "name": "whoami",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "node-red",
+      "name": "node-red",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "mongodb-helm-charts",
+      "name": "community-operator",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "keel",
+      "name": "keel",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "groundhog2k",
+      "name": "postgres",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "groundhog2k",
+      "name": "rabbitmq",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "groundhog2k",
+      "name": "redis",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "groundhog2k",
+      "name": "wordpress",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "groundhog2k",
+      "name": "graylog",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "groundhog2k",
+      "name": "nextcloud",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "groundhog2k",
+      "name": "valkey",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "fission-charts",
+      "name": "fission-all",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "nginx-gateway-fabric",
+      "name": "nginx-gateway-fabric",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "dragonfly",
+      "name": "dragonfly",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "forgejo-runner",
+      "name": "forgejo-runner",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "ygqygq2",
+      "name": "nacos",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "ygqygq2",
+      "name": "zipkin",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "emqx-operator",
+      "name": "emqx",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "emqx-operator",
+      "name": "emqx-operator",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "rancher-latest",
+      "name": "rancher",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "kubeshark-helm-charts",
+      "name": "kubeshark",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "rustfs",
+      "name": "rustfs",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "stackgres-charts",
+      "name": "stackgres-operator",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "douban",
+      "name": "dify",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "cloudpirates-mariadb",
+      "name": "mariadb",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "mattermost",
+      "name": "mattermost-team-edition",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "mattermost",
+      "name": "mattermost-operator",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "openbao",
+      "name": "openbao",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "adwerx",
+      "name": "awx",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "cetic",
+      "name": "nifi",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "cetic",
+      "name": "postgresql",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "cetic",
+      "name": "zabbix",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "cetic",
+      "name": "swaggerui",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "cetic",
+      "name": "adminer",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "secret-store-csi-driver",
+      "name": "secrets-store-csi-driver",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "vaultwarden",
+      "name": "vaultwarden",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "kestra",
+      "name": "kestra",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "langfuse-k8s",
+      "name": "langfuse",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "thanos-community",
+      "name": "thanos",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "nicholaswilde",
+      "name": "code-server",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "nicholaswilde",
+      "name": "diun",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "nicholaswilde",
+      "name": "hedgedoc",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "nicholaswilde",
+      "name": "etherpad",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "jitsi-meet",
+      "name": "jitsi-meet",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "cloudpirates-mongodb",
+      "name": "mongodb",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "opensearch-operator",
+      "name": "opensearch-operator",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "gabe565",
+      "name": "vaultwarden",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "gabe565",
+      "name": "headscale",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "gabe565",
+      "name": "paperless-ngx",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "gabe565",
+      "name": "homer",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "gabe565",
+      "name": "miniflux",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "gabe565",
+      "name": "bookstack",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "percona",
+      "name": "pxc-operator",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "percona",
+      "name": "pxc-db",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "percona",
+      "name": "pmm",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "eugen",
+      "name": "rundeck",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "meilisearch-kubernetes",
+      "name": "meilisearch",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "sumologic",
+      "name": "sumologic",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "infracloudio",
+      "name": "botkube",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "democratic-csi",
+      "name": "democratic-csi",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "eclipse-che",
+      "name": "eclipse-che",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "cloudpirates-minio",
+      "name": "minio",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "cloudpirates-valkey",
+      "name": "valkey",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "akhq",
+      "name": "akhq",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "beryju-org",
+      "name": "guacamole",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "wso2",
+      "name": "mysql",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "mysql-operator",
+      "name": "mysql-operator",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "mysql-operator",
+      "name": "mysql-innodbcluster",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "minio-operator",
+      "name": "operator",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "minio-operator",
+      "name": "tenant",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "apache",
+      "name": "pulsar",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "teleport-agent-kube",
+      "name": "teleport-cluster",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "teleport-agent-kube",
+      "name": "teleport-kube-agent",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "unleash",
+      "name": "unleash",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "verdaccio",
+      "name": "verdaccio",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "okteto",
+      "name": "okteto",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "openproject-helm-charts",
+      "name": "openproject",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "yourls",
+      "name": "yourls",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "dify-helm",
+      "name": "dify",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "appscode",
+      "name": "kubed",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "appscode",
+      "name": "config-syncer",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "datawire",
+      "name": "ambassador",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "datawire",
+      "name": "telepresence",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "datawire",
+      "name": "emissary-ingress",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "datawire",
+      "name": "edge-stack",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "couchdb",
+      "name": "couchdb",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "ory",
+      "name": "hydra",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "ory",
+      "name": "kratos",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "ory",
+      "name": "keto",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "ory",
+      "name": "oathkeeper",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "kiali",
+      "name": "kiali-server",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "newrelic",
+      "name": "nri-bundle",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "prometheus-msteams",
+      "name": "prometheus-msteams",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "proxmox-csi",
+      "name": "proxmox-csi-plugin",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "fairwinds-incubator",
+      "name": "timescaledb-single",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "kubevela",
+      "name": "vela-core",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "vllm-production-stack",
+      "name": "vllm-stack",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "gocd",
+      "name": "gocd",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "homarr-labs",
+      "name": "homarr",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "k8sgpt",
+      "name": "k8sgpt-operator",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "k8tz",
+      "name": "k8tz",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "node-feature-discovery",
+      "name": "node-feature-discovery",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "sftpgo",
+      "name": "sftpgo",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "backube-helm-charts",
+      "name": "volsync",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "backube-helm-charts",
+      "name": "scribe",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "concourse",
+      "name": "concourse",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "dynatrace",
+      "name": "dynatrace-operator",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "verwilst",
+      "name": "rocketchat",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "wazuh-helm-morgoved",
+      "name": "wazuh",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "armory",
+      "name": "armory-spinnaker-operator",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "gadsme",
+      "name": "cube",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "gadsme",
+      "name": "cubestore",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "dapr",
+      "name": "dapr",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "erpnext",
+      "name": "erpnext",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "kokuwa",
+      "name": "fluentd-elasticsearch",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "apache-hadoop-helm",
+      "name": "hadoop",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "cloudposse",
+      "name": "istio",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "cloudposse",
+      "name": "superset",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "cloudposse",
+      "name": "openvpn",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "temporalio",
+      "name": "temporal",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "zot",
+      "name": "zot",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "gadget",
+      "name": "gadget",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "hpe-storage",
+      "name": "hpe-csi-driver",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "kwatch",
+      "name": "kwatch",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "ngrok",
+      "name": "ngrok-operator",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "open-feature-operator",
+      "name": "open-feature-operator",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "netapp-trident",
+      "name": "trident-operator",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "weaviate",
+      "name": "weaviate",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "nicklasfrahm-argocd",
+      "name": "argocd",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "chatwoot",
+      "name": "chatwoot",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "kubitodev",
+      "name": "cloudflared",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "kubitodev",
+      "name": "outline",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "kubitodev",
+      "name": "servarr",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "kubitodev",
+      "name": "kubernetes-cloudflare-ddns",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "kubitodev",
+      "name": "searxng",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "csi-driver-smb",
+      "name": "csi-driver-smb",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "geek-cookbook",
+      "name": "home-assistant",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "geek-cookbook",
+      "name": "mosquitto",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "k8gb",
+      "name": "k8gb",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "k8up",
+      "name": "k8up",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "aws-karpenter-crd",
+      "name": "karpenter-crd",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "neo4j-helm-charts",
+      "name": "neo4j",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "anza-labs",
+      "name": "pocket-id",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "flux-operator",
+      "name": "flux-operator",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "rimusz",
+      "name": "gcloud-sqlproxy",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "rimusz",
+      "name": "hostpath-provisioner",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "gitlab-jh",
+      "name": "gitlab",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "imgproxy",
+      "name": "imgproxy",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "kargo",
+      "name": "kargo",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "redash",
+      "name": "redash",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "halkeye",
+      "name": "synapse",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "halkeye",
+      "name": "element-web",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "halkeye",
+      "name": "element-im",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "halkeye",
+      "name": "freshrss",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "connector",
+      "name": "connector",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "kube-starrocks",
+      "name": "kube-starrocks",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "kube-starrocks",
+      "name": "starrocks",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "oneuptime",
+      "name": "oneuptime",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "rasa",
+      "name": "rasa",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "telepresence-oss",
+      "name": "telepresence-oss",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "cert-manager-webhook-ovh",
+      "name": "cert-manager-webhook-ovh",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "evryfs-oss",
+      "name": "dependency-track",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "factorio-server-charts",
+      "name": "factorio-server-charts",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "falcon-helm",
+      "name": "falcon-sensor",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "maikumori",
+      "name": "gotenberg",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "volker-raschek",
+      "name": "homeassistant",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "utkuozdemir",
+      "name": "jellyfin",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "utkuozdemir",
+      "name": "transmission-openvpn",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "utkuozdemir",
+      "name": "plex",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "utkuozdemir",
+      "name": "dontstarvetogether",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "utkuozdemir",
+      "name": "filebrowser",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "ebrianne",
+      "name": "local-path-provisioner",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "ebrianne",
+      "name": "cert-manager-webhook-duckdns",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "jaconi",
+      "name": "netbird",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "jaconi",
+      "name": "coturn",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "openclaw-helm",
+      "name": "openclaw",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "stenic",
+      "name": "openvpn-as",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "mogenius",
+      "name": "renovate-operator",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "stalwart-mail",
+      "name": "stalwart-mail",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "yugabyte",
+      "name": "yugabyte",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "aws-ebs-csi-driver",
+      "name": "aws-ebs-csi-driver",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "dask",
+      "name": "dask",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "dgraph",
+      "name": "dgraph",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "dgraph",
+      "name": "dgraph-lambda",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "litellm",
+      "name": "litellm-helm",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "localstack",
+      "name": "localstack",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "banzaicloud-stable",
+      "name": "logging-operator",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "banzaicloud-stable",
+      "name": "cadence",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "banzaicloud-stable",
+      "name": "nodejs",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "banzaicloud-stable",
+      "name": "thanos",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "postgres-operator",
+      "name": "postgres-operator",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "choerodon",
+      "name": "skywalking",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "choerodon",
+      "name": "kube-prometheus",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "choerodon",
+      "name": "nfs-subdir-external-provisioner",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "vikunja",
+      "name": "vikunja",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "amd-gpu-helm",
+      "name": "amd-gpu",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "authelia",
+      "name": "authelia",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "flagsmith",
+      "name": "flagsmith",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "glasskube",
+      "name": "glasskube-operator",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "makeplane",
+      "name": "plane-ce",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "cloudhippie",
+      "name": "ansible-semaphore",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "cloudhippie",
+      "name": "yopass",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "camel-k",
+      "name": "camel-k",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "komodor",
+      "name": "helm-dashboard",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "linkerd2-edge",
+      "name": "linkerd-viz",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "linkerd2-edge",
+      "name": "linkerd-control-plane",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "linkerd2-edge",
+      "name": "linkerd-crds",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "mssql",
+      "name": "mssql",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "netatlas",
+      "name": "netatlas",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "oobeya",
+      "name": "oobeya",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "opa-kube-mgmt",
+      "name": "opa-kube-mgmt",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "prefect",
+      "name": "prefect-server",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "prefect",
+      "name": "prefect-worker",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "main",
+      "name": "raw",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "main",
+      "name": "manifests",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "oxyno-zeta",
+      "name": "s3-proxy",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "spiffe",
+      "name": "spire",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "wireguard",
+      "name": "wireguard",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "docker-mailserver",
+      "name": "docker-mailserver",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "mvisonneau",
+      "name": "gitlab-ci-pipelines-exporter",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "mvisonneau",
+      "name": "tailscale-relay",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "gpu-operator",
+      "name": "gpu-operator",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "kube-prometheus-stack-oci",
+      "name": "kube-prometheus-stack",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "kubescape",
+      "name": "kubescape-operator",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "kube-vip",
+      "name": "kube-vip",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "milvus-helm",
+      "name": "milvus",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "outline",
+      "name": "outline",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "privatebin",
+      "name": "privatebin",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "ot-container-kit",
+      "name": "redis-operator",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "rocketmq",
+      "name": "rocketmq",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "t3n",
+      "name": "snipeit",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "t3n",
+      "name": "mosquitto",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "graviteeio",
+      "name": "apim3",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "codefresh-onprem",
+      "name": "codefresh",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "dash0-operator",
+      "name": "dash0-operator",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "element-server-suite-community",
+      "name": "matrix-stack",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "piped-kubernetes",
+      "name": "piped",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "stackstorm",
+      "name": "stackstorm-ha",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "rm3l",
+      "name": "adguard-home",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "apicurio-registry-helm",
+      "name": "apicurio-registry",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "avisto",
+      "name": "cloudbeaver",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "avisto",
+      "name": "wazuh-agent",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "collabora-online",
+      "name": "collabora-online",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "couchbase",
+      "name": "couchbase-operator",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "cloudpirates-etcd",
+      "name": "etcd",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "sinextra",
+      "name": "github-actions-runner",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "hlib",
+      "name": "hlib",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "kubelauncher",
+      "name": "kafka",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "kubelauncher",
+      "name": "memcached",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "kubelauncher",
+      "name": "mysql",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "kubelauncher",
+      "name": "postgresql",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "kubelauncher",
+      "name": "cassandra",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "kubelauncher",
+      "name": "etcd",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "kubelauncher",
+      "name": "keycloak",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "kubelauncher",
+      "name": "kubectl",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "kubelauncher",
+      "name": "mariadb",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "kubelauncher",
+      "name": "mongodb",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "kubelauncher",
+      "name": "openldap",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "kubelauncher",
+      "name": "rabbitmq",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "kubelauncher",
+      "name": "redis",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "kubelauncher",
+      "name": "zookeeper",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "jkroepke",
+      "name": "keycloak-config-cli",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "external-secrets",
+      "name": "kubernetes-external-secrets",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "lakefs",
+      "name": "lakefs",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "memgraph",
+      "name": "memgraph",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "cloudpirates-nginx",
+      "name": "nginx",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "openclaw",
+      "name": "openclaw",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "cloudpirates-rabbitmq-cluster-operator",
+      "name": "rabbitmq-cluster-operator",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "pree-helm-charts",
+      "name": "radarr",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "pree-helm-charts",
+      "name": "sonarr",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "pree-helm-charts",
+      "name": "prowlarr",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "spegel",
+      "name": "spegel",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "tokens-studio",
+      "name": "supabase",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "otwld",
+      "name": "velero-ui",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "wekan",
+      "name": "wekan",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "cloudpirates-zookeeper",
+      "name": "zookeeper",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "altinity-clickhouse-operator",
+      "name": "altinity-clickhouse-operator",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bytebase",
+      "name": "bytebase",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "contour",
+      "name": "contour",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "glitchtip",
+      "name": "glitchtip",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "kubernetes-replicator",
+      "name": "kubernetes-replicator",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "naps",
+      "name": "mosquitto",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "multi-juicer",
+      "name": "multi-juicer",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "nativelink",
+      "name": "nativelink",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "prefapp-helm",
+      "name": "prefapp-helm",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "kiwigrid",
+      "name": "prometheus-thanos",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "questdb",
+      "name": "questdb",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "sentry",
+      "name": "sentry",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "woodpecker-ci",
+      "name": "woodpecker",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "carlosjgp",
+      "name": "zipkin",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "codefresh-runner",
+      "name": "cf-runtime",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "hivemq",
+      "name": "hivemq-operator",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "apache-polaris",
+      "name": "polaris",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "zilla",
+      "name": "zilla",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "cloudflare",
+      "name": "cloudflare-ddns",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "neuvectorcharts",
+      "name": "core",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "csi-secrets-store-provider-azure",
+      "name": "csi-secrets-store-provider-azure",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "joxit",
+      "name": "docker-registry-ui",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "doris",
+      "name": "doris",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "doris",
+      "name": "doris-operator",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "druid-helm",
+      "name": "druid",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "excalidraw",
+      "name": "excalidraw",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "gopaddle-lite",
+      "name": "gopaddle",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "companyinfo",
+      "name": "helmet",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "m0nsterrr-homepage",
+      "name": "homepage",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "rock8s",
+      "name": "integration-operator",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "jaeger-all-in-one",
+      "name": "jaeger-all-in-one",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "kubeblocks",
+      "name": "kubeblocks",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "haproxytech",
+      "name": "kubernetes-ingress",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "kuma",
+      "name": "kuma",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "one-acre-fund",
+      "name": "mautic",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "ntfy",
+      "name": "ntfy",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "touk",
+      "name": "nussknacker",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "octopus",
+      "name": "octopus",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "arldka",
+      "name": "prometheus-operator",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "artur9010",
+      "name": "renterd",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "cloudpirates-rustfs",
+      "name": "rustfs",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "sealed-secrets",
+      "name": "sealed-secrets",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "sorry-cypress",
+      "name": "sorry-cypress",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "stirling-pdf",
+      "name": "stirling-pdf-chart",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "cloudpirates-timescaledb",
+      "name": "timescaledb",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "fold",
+      "name": "bitcoind",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "budibase",
+      "name": "budibase",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "blakeblackshear",
+      "name": "frigate",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "twin",
+      "name": "gatus",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "dsri-helm-charts",
+      "name": "jupyterlab",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "dsri-helm-charts",
+      "name": "webapp",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "n8n",
+      "name": "n8n",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "neo4j-helm",
+      "name": "neo4j",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "moikot",
+      "name": "nfs-client-provisioner",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "beeinventor",
+      "name": "nsq",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "cloud-provider-openstack",
+      "name": "openstack-cinder-csi",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "cloud-provider-openstack",
+      "name": "openstack-cloud-controller-manager",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "fmjstudios",
+      "name": "paperless-ngx",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "purelb",
+      "name": "purelb",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "quickwit",
+      "name": "quickwit",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "apowerb",
+      "name": "apowerb-chart",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "appsemble",
+      "name": "appsemble",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "connaisseur",
+      "name": "connaisseur",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "ilum",
+      "name": "ilum",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "korifi",
+      "name": "korifi",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "kube-green-official",
+      "name": "kube-green",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "kubewarden",
+      "name": "kubewarden-controller",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "memphis",
+      "name": "memphis",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "microcks",
+      "name": "microcks",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "monica",
+      "name": "monica",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "n8n-io",
+      "name": "n8n",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "nautobot",
+      "name": "nautobot",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "ortelius",
+      "name": "ortelius",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "skyhook",
+      "name": "radar",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "relution",
+      "name": "relution",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "tailing-sidecar-operator",
+      "name": "tailing-sidecar-operator",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "tbmq-helm-chart",
+      "name": "tbmq-cluster",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "snowplow-devops",
+      "name": "aws-load-balancer-controller-crds",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "alekc",
+      "name": "caddy",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "alekc",
+      "name": "phpmyadmin",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "alekc",
+      "name": "home-assistant",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "alekc",
+      "name": "sonarr",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "obeone",
+      "name": "cyberchef",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "obeone",
+      "name": "nfs-server",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "obeone",
+      "name": "technitium-dnsserver",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "dependabot-gitlab",
+      "name": "dependabot-gitlab",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "massdriver",
+      "name": "elixir-phoenix",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "massdriver",
+      "name": "ruby-on-rails",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "helmforge",
+      "name": "envoy-gateway",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "helmforge",
+      "name": "keycloak",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "helmforge",
+      "name": "n8n",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "helmforge",
+      "name": "pihole",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "helmforge",
+      "name": "docmost",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "helmforge",
+      "name": "wordpress",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "gogatekeeper",
+      "name": "gatekeeper",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "dmunozv04",
+      "name": "guacamole",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "adfinis",
+      "name": "hedgedoc",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "adfinis",
+      "name": "argoconfig",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "helm-charts-oci-proxy",
+      "name": "helm-charts-oci-proxy",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "cf-common",
+      "name": "helm-common",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "sstarcher",
+      "name": "helm-exporter",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "oben01",
+      "name": "homarr",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "beluga-cloud",
+      "name": "jellyfin",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "lakekeeper",
+      "name": "lakekeeper",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "f3k-tech",
+      "name": "libretranslate",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "codechem",
+      "name": "mastodon",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "codechem",
+      "name": "penpot",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "microfunctions",
+      "name": "microfunctions",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "linogics",
+      "name": "n8n",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "paperless-ngx",
+      "name": "paperless-ngx",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "ntppool",
+      "name": "smtp",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "ntppool",
+      "name": "geoip",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "preferred-ai",
+      "name": "solr",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "sops-operator",
+      "name": "sops-operator",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "platform9-community",
+      "name": "spring-petclinic-cloud",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "stolon",
+      "name": "stolon",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "sysdiglabs",
+      "name": "sysdig-deploy",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "lemontech",
+      "name": "temporal",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "kube-ops",
+      "name": "traefik",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "kube-ops",
+      "name": "grafana",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "christianhuth",
+      "name": "umami",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "christianhuth",
+      "name": "freshrss",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "waldo-vision",
+      "name": "umami",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "valkey-redis",
+      "name": "valkey",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "slybase-wordpress",
+      "name": "wordpress",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "andrenarchy",
+      "name": "zigbee2mqtt",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "andrenarchy",
+      "name": "home-assistant",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "logdna",
+      "name": "agent",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bifrost",
+      "name": "bifrost",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "camunda-community-hub",
+      "name": "camunda-bpm-platform",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "cloudbees",
+      "name": "cloudbees-core",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "deploy-code-server",
+      "name": "code-server",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "codimd",
+      "name": "codimd",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "devtron",
+      "name": "devtron-operator",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "ealenn",
+      "name": "echo-server",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "envoy-gateway",
+      "name": "gateway-helm",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "gaffer",
+      "name": "hdfs",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "higress",
+      "name": "higress",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "kafka",
+      "name": "kafka",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "litmuschaos",
+      "name": "litmus",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "loki",
+      "name": "loki",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "kubegemsapp",
+      "name": "nacos",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "kubegemsapp",
+      "name": "skywalking",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "netrisai",
+      "name": "netris-controller",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "nfs-ganesha-server-and-external-provisioner",
+      "name": "nfs-server-provisioner",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "nuclio",
+      "name": "nuclio",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "puppetserver",
+      "name": "puppetserver",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "rlex",
+      "name": "pyrra",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "retool",
+      "name": "retool",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "selenium3",
+      "name": "selenium3",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "microsoft",
+      "name": "spark",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "openmined",
+      "name": "syft",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "k8s-home-lab-repo",
+      "name": "syncthing",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "tailscale",
+      "name": "tailscale-operator",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "ververica",
+      "name": "ververica-platform",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "zigbee2mqtt",
+      "name": "zigbee2mqtt",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "astarte",
+      "name": "astarte-operator",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "azure-api-management",
+      "name": "azure-api-management-gateway",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "beaverdeck",
+      "name": "beaverdeck",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "projectcapsule",
+      "name": "capsule",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "coder",
+      "name": "coder",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "epinio",
+      "name": "epinio",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "gluu",
+      "name": "gluu",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "graylog2",
+      "name": "graylog",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "iomete",
+      "name": "iomete-data-plane-enterprise",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "janssen-auth-server",
+      "name": "janssen",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "lifecycle-toolkit",
+      "name": "keptn",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "kubelet-csr-approver",
+      "name": "kubelet-csr-approver",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "libredb-studio",
+      "name": "libredb-studio",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "lightrun-helm-chart",
+      "name": "lightrun-helm-chart",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "mercure",
+      "name": "mercure",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "kuoss",
+      "name": "myip",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "kuoss",
+      "name": "venti-stack",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "fosrl",
+      "name": "newt",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "opencost-oci",
+      "name": "opencost",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "redis-enterprise-operator-official",
+      "name": "redis-enterprise-operator",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "solarwinds",
+      "name": "swo-k8s-collector",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "strangebee-helm",
+      "name": "thehive",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "rhdh-chart",
+      "name": "backstage",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "ckotzbauer",
+      "name": "cadvisor",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "cerbos",
+      "name": "cerbos",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "clutersecret",
+      "name": "cluster-secret",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "convoy",
+      "name": "convoy",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "zekker6",
+      "name": "docuseal",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bigdata-charts",
+      "name": "dolphinscheduler",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bigdata-charts",
+      "name": "hadoop",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "isotoma",
+      "name": "efs-provisioner",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "mkhpalm",
+      "name": "etcd",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "ethereum-helm-charts",
+      "name": "geth",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "gotify",
+      "name": "gotify",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "hasura-extra",
+      "name": "hasura",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "stackable-hbase-operator",
+      "name": "hbase-operator",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "djjudas21",
+      "name": "heimdall",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "instana",
+      "name": "instana-agent",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "instana",
+      "name": "instana-autotrace-webhook",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "intel",
+      "name": "intel-device-plugins-gpu",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "invoiceninja",
+      "name": "invoiceninja",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "loeken-at-home",
+      "name": "jellyfin",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "mox",
+      "name": "jira-software",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "kerbernetes",
+      "name": "kerbernetes",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "kor",
+      "name": "kor",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "getindata",
+      "name": "kubeflow-pipelines",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "kube-logging",
+      "name": "logging-operator",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "cloudeteer-helm-charts",
+      "name": "m365-exporter",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "cloudpirates-memcached",
+      "name": "memcached",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "k8sonlab",
+      "name": "mosquitto",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "nginx-ingress-chart",
+      "name": "nginx-ingress",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "olm",
+      "name": "olm",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "speedtest",
+      "name": "openspeedtest",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "suda",
+      "name": "personal-ovpn",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "icoretech",
+      "name": "pgbouncer",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "py-kube-downscaler",
+      "name": "py-kube-downscaler",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "qualys-helm-chart",
+      "name": "qcs-sensor",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "redisinsight-gui",
+      "name": "redisinsight",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "heywood8-helm-charts",
+      "name": "redisinsight",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "redisinsight-secure",
+      "name": "redisinsight-secure",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "kir4h",
+      "name": "registry-creds",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "sigstore",
+      "name": "rekor",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "ectobit",
+      "name": "rspamd",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "rstudio",
+      "name": "rstudio-connect",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "bakito",
+      "name": "sealed-secrets-web",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "sops-secrets-operator",
+      "name": "sops-secrets-operator",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "olehrgf",
+      "name": "spring-boot-microservice",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "truenas-csp",
+      "name": "truenas-csp",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "vault-operator",
+      "name": "vault-operator",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "sitewhere",
+      "name": "warp10",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "wazuh-helm",
+      "name": "wazuh",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "azure-workload-identity",
+      "name": "workload-identity-webhook",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "aekondratiev",
+      "name": "zabbix-server",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "gomods",
+      "name": "athens-proxy",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "aws-web-service",
+      "name": "aws-web-service",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "novum-rgi-charts",
+      "name": "awx",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "awx-operator-helm",
+      "name": "awx-operator",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "cortex",
+      "name": "cortex",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "stable-crossplane",
+      "name": "crossplane",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "k8s-csi-s3",
+      "name": "csi-s3",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "fonos",
+      "name": "fonos",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "hcloud",
+      "name": "hcloud-csi",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "aqua-helm",
+      "name": "kube-enforcer",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "lunar",
+      "name": "lunar-proxy",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "edu",
+      "name": "metallb",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "missing-container-metrics",
+      "name": "missing-container-metrics",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "mongoose",
+      "name": "mongooseim",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "simcube",
+      "name": "mssqlserver-2022",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "nessie",
+      "name": "nessie",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "cnieg",
+      "name": "passbolt",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "passbolt",
+      "name": "passbolt",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "colearendt",
+      "name": "postgrest",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "reposilite",
+      "name": "reposilite",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "blackfire",
+      "name": "selenium",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "selenium-grid",
+      "name": "selenium-grid",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "servarr",
+      "name": "servarr",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "snyk",
+      "name": "snyk-monitor",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "nimbolus",
+      "name": "system-upgrade-controller",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "uffizzi-controller",
+      "name": "uffizzi-controller",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "duyet",
+      "name": "uptime-kuma",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "vsphere-tmm",
+      "name": "vsphere-csi",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "cloudnativeapp",
+      "name": "weave-scope",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "abcdesktop",
+      "name": "abcdesktop",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "axelix",
+      "name": "axelix",
+      "reason": "Publisher index URL awaits verification"
+    },
+    {
+      "repository": "evolves",
+      "name": "backup",
+      "reason": "Publisher index URL awaits verification"
+    }
+  ]
+}

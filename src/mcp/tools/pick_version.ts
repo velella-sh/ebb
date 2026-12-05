@@ -39,7 +39,7 @@ export const pickVersionTool: McpTool = {
     outputSchema: {
       type: "object",
       properties: {
-        purl: { type: "string" },
+        purl: { type: ["string", "null"] },
         asOf: { type: "string" },
         lines: { type: "array" },
         recommendation: { type: ["object", "null"] },

@@ -1,5 +1,6 @@
 import { check } from "../../src/index.js";
-import type { RunnerMode } from "./runner.js";
+import type { RunnerKind, RunnerMode } from "./runner.js";
+import type { ToolCall } from "./trace.js";
 
 export interface EvalTask {
   id: string;
@@ -273,4 +274,88 @@ export function computeScore(agent: string, mode: RunnerMode, picks: PickEvaluat
     deprecationRatePct,
     picks,
   };
+}
+
+export interface ToolTask {
+  id: string;
+  category: string;
+  ecosystem: string;
+  prompt: string;
+  expectTool: string;
+  toolInput: Record<string, unknown>;
+  expectFact: { path: Array<string | number>; value: string | number | boolean | null; answer: string };
+}
+
+export interface ToolTaskScore {
+  id: string;
+  tool: string;
+  called: boolean;
+  validInput: boolean;
+  correctFact: boolean;
+  used: ToolCall[];
+}
+
+export interface ToolRepetition {
+  agent: string;
+  model: string;
+  agentVersion: string;
+  date: string;
+  runnerKind: RunnerKind;
+  scores: ToolTaskScore[];
+}
+
+function valueAt(value: unknown, path: ToolTask["expectFact"]["path"]): unknown {
+  for (const key of path) {
+    if (typeof value !== "object" || value === null || !Object.hasOwn(value, key)) return undefined;
+    value = (value as Record<string | number, unknown>)[key];
+  }
+  return value;
+}
+
+export function scoreToolTask(
+  task: ToolTask,
+  trace: readonly ToolCall[],
+  answer: string,
+  validateInput: (args: unknown) => boolean,
+): ToolTaskScore {
+  const expected = trace.filter(({ name }) => name === task.expectTool);
+  const valid = expected.filter((call) => validateInput(call.arguments));
+  const comparable = (text: string) => text.toLowerCase().replace(/[-\s]+/gu, " ");
+  const fact = comparable(task.expectFact.answer);
+  const escaped = fact.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
+  const pattern = new RegExp(`(?<!\\w|\\d\\.|not )${escaped}(?!\\w|\\.\\d)`, "u");
+  return {
+    id: task.id,
+    tool: task.expectTool,
+    called: expected.length > 0,
+    validInput: valid.length > 0,
+    correctFact: pattern.test(comparable(answer)) && valid.some(
+      (call) => !call.isError && valueAt(call.structuredContent, task.expectFact.path) === task.expectFact.value,
+    ),
+    used: trace.slice(),
+  };
+}
+
+export function summarizeToolRepetitions(repetitions: readonly ToolRepetition[]) {
+  const tools = [...new Set(repetitions.flatMap(({ scores }) => scores.map(({ tool }) => tool)))].sort();
+  return tools.map((tool) => {
+    const series = repetitions
+      .map(({ scores }) => scores.filter((score) => score.tool === tool))
+      .filter((scores) => scores.length > 0);
+    const metric = (key: "called" | "validInput" | "correctFact") => {
+      const percentages = series.map((scores) => 100 * scores.filter((score) => score[key]).length / scores.length);
+      return {
+        mean: percentages.reduce((sum, rate) => sum + rate, 0) / percentages.length,
+        min: Math.min(...percentages),
+        max: Math.max(...percentages),
+      };
+    };
+    return {
+      tool,
+      called: metric("called"),
+      validInput: metric("validInput"),
+      correctFact: metric("correctFact"),
+      failures: series.flatMap((scores) => scores.filter((score) => !score.correctFact)),
+    };
+  });
 }

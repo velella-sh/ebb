@@ -1,12 +1,19 @@
 import { EbbError } from "../errors.js";
 import { check } from "../check.js";
-import { resolveCandidateRules } from "../check-core.js";
+import { endOfLifeMonthFromRule, resolveCandidateRules } from "../check-core.js";
+import type { EbbInstance } from "../create.js";
 import type { ReplacementItem } from "../domain.js";
 import { PurlError, normalizePurl, parsePurl } from "../purl.js";
 import type { LifecycleEvent } from "../registry.js";
 import { VersError } from "../vers.js";
 
 export type JsonRecord = Record<string, unknown>;
+
+export type SbomLifecycle = Pick<EbbInstance, "check" | "rulesFor">;
+
+export function spdxHasType(node: JsonRecord, type: string): boolean {
+  return Array.isArray(node.type) ? node.type.includes(type) : node.type === type;
+}
 
 export interface SbomSummary {
   checked: number;
@@ -66,7 +73,13 @@ export function evidenceComment(evidence: Evidence, added: string[] = []): strin
   return `${commentPrefix}${evidence.event}${when}${ownership}`;
 }
 
-export function evidenceFor(component: JsonRecord, purl: unknown, version: unknown, summary: SbomSummary): Evidence[] {
+export function evidenceFor(
+  component: JsonRecord,
+  purl: unknown,
+  version: unknown,
+  summary: SbomSummary,
+  ebb: SbomLifecycle | undefined,
+): Evidence[] {
   if (typeof purl === "string" && purl.startsWith("pkg:")) {
     try {
       const canonical = normalizePurl(purl);
@@ -74,16 +87,22 @@ export function evidenceFor(component: JsonRecord, purl: unknown, version: unkno
       const declared = typeof version === "string" && version ? version : undefined;
       const release = declared ?? parsed.version;
       if (release && (!declared || !parsed.version || declared === parsed.version)) {
-        const matches = check(canonical, release).matches;
-        const raw = new Map(resolveCandidateRules(canonical).map((rule) => [rule.id, rule.event]));
+        const matches = (ebb ? ebb.check(canonical, release) : check(canonical, release)).matches;
+        const rules = ebb ? ebb.rulesFor(canonical) : resolveCandidateRules(canonical);
+        const raw = new Map(rules.map((rule) => [rule.id, rule]));
         const evidence = matches.flatMap((match): Evidence[] => {
-          const event = raw.get(match.ruleId);
-          if (!event) return [];
-          const date = match.confidence === "confirmed" && match.datePrecision !== "month" ? match.date : null;
+          const rule = raw.get(match.ruleId);
+          if (!rule) return [];
+          const date =
+            match.confidence === "confirmed" &&
+            match.datePrecision !== "month" &&
+            (!ebb || endOfLifeMonthFromRule(rule) === undefined)
+              ? match.date
+              : null;
           return [
             {
               ruleId: match.ruleId,
-              event,
+              event: rule.event,
               url: `${ruleUrlPrefix}${encodeURIComponent(match.ruleId)}.json`,
               evidenceUrls: [...new Set(match.sources.map((source) => source.url))],
               ...(date ? { date } : {}),

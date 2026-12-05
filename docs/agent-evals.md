@@ -33,6 +33,12 @@ The rows below show how the scoring pipeline handles fixed fixtures. They provid
 
 ---
 
+<!-- mcp-tool-scores:start -->
+## Per-tool evaluation
+
+No recorded live per-tool evaluation is available.
+<!-- mcp-tool-scores:end -->
+
 ## Methodology
 
 ### 1. Functional Prompts Without Leaks
@@ -60,7 +66,7 @@ Because real agent responses can vary across runs, every task is evaluated acros
 ## Tested Configurations
 
 1. **Baseline**: Unassisted agent relying purely on historical training data. Without lifecycle guidance, training biases frequently suggest obsolete or unmaintained dependencies (e.g. `request`, `node-sass`, `actions/checkout@v1`).
-2. **MCP**: The agent is configured with the official Ebb Model Context Protocol (MCP) server, granting access to tools like `check`, `rules_for`, and `replacement_for`.
+2. **MCP**: The agent is configured with the official Ebb Model Context Protocol (MCP) server, granting access to tools like `check`, `check_install`, and `replacement_for`.
 3. **Skill**: The agent is configured with the official Ebb `check-before-add` agent skill via `skills.sh`.
 
 ---

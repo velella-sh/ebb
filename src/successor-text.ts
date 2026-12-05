@@ -18,7 +18,7 @@ export function classifySuccessor(purl: string, replacement: string): SuccessorK
     return "needs-review";
   }
   if (
-    /^(?:none|n\/a|no (?:supported |direct |known )?(?:replacement|successor|alternative|major|version)\b)/iu.test(
+    /^(?:(?:none|n\/a)\b|(?:the vendor names )?no (?:(?:supported|direct|known) )?(?:replacement|successor|alternative|major|version)\b)/iu.test(
       replacement,
     )
   )
@@ -54,4 +54,14 @@ export function classifySuccessor(purl: string, replacement: string): SuccessorK
   )
     return "product";
   return "needs-review";
+}
+
+export function hasUnstructuredNamedSuccessor(rule: Record<string, unknown>): boolean {
+  return (
+    (rule.event === "deprecated" || rule.event === "end-of-support" || rule.event === "end-of-life") &&
+    typeof rule.purl === "string" &&
+    typeof rule.replacement === "string" &&
+    (!Array.isArray(rule.replacements) || rule.replacements.length === 0) &&
+    ["installable-package", "same-component-line"].includes(classifySuccessor(rule.purl, rule.replacement.trim()))
+  );
 }

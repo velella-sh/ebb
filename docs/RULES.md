@@ -410,6 +410,40 @@ Dates are real calendar dates written `YYYY-MM-DD`; timestamps are rejected.
 
 If the source's wording fits two events, use the earlier one and quote the source in `summary`.
 
+### Deadline evidence
+
+| Event | Date to record in `deadline` |
+| --- | --- |
+| `deprecated`, `removed` | Release day of the version in which the source says deprecation or removal occurred. |
+| `end-of-support`, `end-of-life`, `end-of-active-support`, `end-of-extended-support` | Vendor-announced end of that support phase. |
+| `scheduled-end-of-life` | Announced future end of support or life. This event requires a date. |
+
+Keep existing dates unless the evidence justifies a correction. For a documented event without a date, record
+`noDeadline` with its `reason`, the cited `source` URL and the `checkedAt` day:
+
+| Reason | Example |
+| --- | --- |
+| `vendor-states-no-date` | The maintainer announces deprecation and explicitly says the date has yet to be determined. |
+| `vendor-gives-no-date` | The package registry confirms that a version is deprecated and publishes the maintainer's notice without naming a date or a deprecating release. |
+
+A partial or unreachable source needs review. Package upload timestamps, source access days and pull-request merge days
+supply no lifecycle date by themselves.
+
+#### Version-anchored
+
+For deprecation or removal, verify the release named for that exact event in the vendor notice, then confirm the day
+in the vendor's release history. Documentation, warnings at runtime and removal can occur in different releases.
+
+#### End date to research
+
+For an end event, look for the authoritative schedule for the affected line. The audit also sends other unresolved
+events without a clear version or likely undated registry notice to this class.
+
+#### Likely no vendor date
+
+Check the maintainer's changelog, repository and announcement for the matched release or day. Confirm affected
+versions and the event from the cited source before adding an absence marker.
+
 ## Evidence policy
 
 - Every rule needs an authoritative, versioned source: maintainer release notes, an official support or end-of-life policy, a registry deprecation flag, or platform documentation.

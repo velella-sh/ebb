@@ -1,0 +1,126 @@
+{
+  "runtime": "powershell",
+  "purl": "pkg:generic/powershell",
+  "registry": "shell.json",
+  "scheduleUrl": "https://learn.microsoft.com/en-us/powershell/scripting/install/powershell-support-lifecycle",
+  "reviewedAt": "2026-12-05",
+  "sources": [
+    {
+      "title": "PowerShell support lifecycle",
+      "url": "https://learn.microsoft.com/en-us/powershell/scripting/install/powershell-support-lifecycle",
+      "accessedAt": "2026-12-05"
+    }
+  ],
+  "lines": [
+    {
+      "id": "6.0",
+      "sampleVersion": "6.0.0",
+      "firstReleased": "2018-01-20",
+      "status": "ended",
+      "lineVers": "vers:semver/>=6.0.0|<6.1.0",
+      "end": {
+        "date": "2019-02-13",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "6.1",
+      "sampleVersion": "6.1.0",
+      "firstReleased": "2018-09-13",
+      "status": "ended",
+      "lineVers": "vers:semver/>=6.1.0|<6.2.0",
+      "end": {
+        "date": "2019-09-28",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "6.2",
+      "sampleVersion": "6.2.0",
+      "firstReleased": "2019-03-29",
+      "status": "ended",
+      "lineVers": "vers:semver/>=6.2.0|<6.3.0",
+      "end": {
+        "date": "2020-09-04",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "7.0",
+      "sampleVersion": "7.0.0",
+      "firstReleased": "2020-03-04",
+      "status": "ended",
+      "lineVers": "vers:semver/>=7.0.0|<7.1.0",
+      "end": {
+        "date": "2022-12-03",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "7.1",
+      "sampleVersion": "7.1.0",
+      "firstReleased": "2020-11-11",
+      "status": "ended",
+      "lineVers": "vers:semver/>=7.1.0|<7.2.0",
+      "end": {
+        "date": "2022-05-08",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "7.2",
+      "sampleVersion": "7.2.0",
+      "firstReleased": "2021-11-08",
+      "status": "ended",
+      "lineVers": "vers:semver/>=7.2.0|<7.3.0",
+      "end": {
+        "date": "2024-11-08",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "7.3",
+      "sampleVersion": "7.3.0",
+      "firstReleased": "2022-11-09",
+      "status": "ended",
+      "lineVers": "vers:semver/>=7.3.0|<7.4.0",
+      "end": {
+        "date": "2024-05-08",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "7.4",
+      "sampleVersion": "7.4.0",
+      "firstReleased": "2023-11-16",
+      "status": "ended",
+      "lineVers": "vers:semver/>=7.4.0|<7.5.0",
+      "end": {
+        "date": "2026-11-10",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "7.5",
+      "sampleVersion": "7.5.0",
+      "firstReleased": "2025-01-23",
+      "status": "ended",
+      "lineVers": "vers:semver/>=7.5.0|<7.6.0",
+      "end": {
+        "date": "2026-11-10",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "7.6",
+      "sampleVersion": "7.6.0",
+      "firstReleased": "2026-03-18",
+      "status": "supported",
+      "lineVers": "vers:semver/>=7.6.0|<7.7.0",
+      "end": {
+        "date": "2028-11-14",
+        "precision": "day"
+      }
+    }
+  ]
+}

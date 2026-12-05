@@ -4,14 +4,16 @@ This document provides a concise reference for all public functions and types ex
 
 ## Main Entry Points
 
-### `check(purlOrName, version, asOf?)`
-Judges a package at `version` against the active lifecycle rules without network access.
+### `check(purlOrName, version?, options?)`
+Checks a package against the active lifecycle rules without network access.
 
 - **Parameters:**
   - `purlOrName`: A valid Package URL (e.g. `pkg:npm/left-pad`) or a recognized product name (e.g. `node`).
-  - `version`: The version string to evaluate.
-  - `asOf` *(optional)*: A target date (`YYYY-MM-DD`) to evaluate future or past status.
-- **Returns:** [`CheckResult`](../TYPES.md#checkresult)
+  - `version` *(optional)*: The version to evaluate. An explicit version overrides a version in the PURL.
+  - `options` *(optional)*: `{ asOf?: string }` with a UTC reference day (`YYYY-MM-DD`) for deadlines. Pass `undefined` for `version` to use the PURL's version with these options.
+- **Returns:** [`CheckResult`](../TYPES.md#checkresult) when a version is available, or [`VersionlessCheckResult`](../TYPES.md#versionlesscheckresult) when it is unknown.
+
+The root, browser, and scoped `createEbb()` checks all support an embedded or unknown version. For example, `check("pkg:npm/request@2.88.2")` checks that release, and `check("pkg:npm/request")` reports the package-wide deprecation. If only version-specific rules exist, the verdict is `version-dependent`. If no component rules exist, the verdict is `no-data`.
 
 ### `checkAll(items)`
 Batch evaluation of multiple package URLs and versions.

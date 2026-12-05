@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "ebb.importer-recording.v1",
+  "importer": "packagist-list",
+  "recordedAt": "2026-12-05",
+  "responses": [
+    {
+      "url": "https://packagist.org/packages/list.json?fields[]=abandoned",
+      "accept": "application/json",
+      "body": "{\"packages\":{\"doctrine/annotations\":{\"abandoned\":true},\"doctrine/cache\":{\"abandoned\":true},\"fzaninotto/faker\":{\"abandoned\":true},\"monolog/monolog\":{\"abandoned\":false},\"sensiolabs/security-checker\":{\"abandoned\":\"https://github.com/fabpot/local-php-security-checker\"},\"swiftmailer/swiftmailer\":{\"abandoned\":\"symfony/mailer\"},\"symfony/debug\":{\"abandoned\":\"symfony/error-handler\"},\"zendframework/zend-stdlib\":{\"abandoned\":\"laminas/laminas-stdlib\"},\"symfony/mailer\":{\"abandoned\":false},\"symfony/error-handler\":{\"abandoned\":false},\"laminas/laminas-stdlib\":{\"abandoned\":false},\"psr/http-factory\":{\"abandoned\":false}}}"
+    }
+  ]
+}

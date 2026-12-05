@@ -1,0 +1,236 @@
+import { readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { createHash } from "node:crypto";
+import { parse } from "yaml";
+import { compareStrictSemver, isValidStrictSemver } from "../../src/vers/semver.js";
+import { isoDate } from "./canonical.js";
+import type { HelmSelection } from "./selection/helm-top.js";
+import type { DraftRule, Importer, ImporterContext } from "./types.js";
+
+interface Release {
+  version: string;
+  deprecated: boolean;
+  created?: string;
+  description?: string;
+}
+export interface HelmObservation {
+  repository: string;
+  name: string;
+  newest?: Release;
+  affected?: "all" | string[];
+  successor?: string;
+  reason?: string;
+}
+export interface HelmEvidence {
+  selectionDate: string;
+  indexes: { repository: string; url: string; sha256: string }[];
+  observations: HelmObservation[];
+}
+
+const versionText = (version: unknown) =>
+  typeof version === "string" && isValidStrictSemver(version) ? version : undefined;
+const release = (entry: Record<string, unknown> | null): Release | undefined => {
+  const version = versionText(entry?.version);
+  if (!version || (entry?.deprecated !== undefined && typeof entry.deprecated !== "boolean")) return undefined;
+  const created =
+    typeof entry?.created === "string" && Number.isFinite(Date.parse(entry.created)) ? entry.created : undefined;
+  const description = typeof entry?.description === "string" ? entry.description : undefined;
+  return {
+    version,
+    deprecated: entry?.deprecated === true,
+    ...(created ? { created } : {}),
+    ...(description ? { description } : {}),
+  };
+};
+
+function releases(value: unknown): Release[] | undefined {
+  if (!Array.isArray(value) || !value.length) return undefined;
+  const entries = value.map(release);
+  if (!entries.every((entry): entry is Release => entry !== undefined)) return undefined;
+  const sorted = entries.sort((a, b) => compareStrictSemver(b.version, a.version));
+  if (
+    sorted.some((entry, index) => {
+      const prior = sorted[index - 1];
+      return prior && compareStrictSemver(entry.version, prior.version) === 0 && entry.deprecated !== prior.deprecated;
+    })
+  )
+    return undefined;
+  return sorted;
+}
+
+function replacement(
+  repository: string,
+  name: string,
+  description: string,
+  index: Record<string, unknown>,
+): string | undefined {
+  const matches = [
+    ...description.matchAll(
+      /\b(?:use|migrate to|replaced by)\s+[`'"]?([a-z0-9._-]+\/[a-z0-9._-]+)[`'"]?(?![a-z0-9._/-])/giu,
+    ),
+  ];
+  const names = new Set(
+    matches.flatMap(([, target]) => {
+      const [targetRepo, targetName] = target!.split("/");
+      return targetRepo === repository &&
+        targetName &&
+        targetName !== name &&
+        releases(index[targetName])?.[0]?.deprecated === false
+        ? [targetName]
+        : [];
+    }),
+  );
+  return names.size === 1 ? [...names][0] : undefined;
+}
+
+export function readHelmIndex(repository: string, selected: readonly string[], text: string): HelmObservation[] {
+  const index = (parse(text) as { entries?: unknown } | null)?.entries;
+  if (!index || typeof index !== "object" || Array.isArray(index))
+    throw new Error("Missing entries in publisher index.yaml.");
+  const entries = index as Record<string, unknown>;
+  return selected.map((name) => {
+    const chart = { repository, name };
+    const versions = releases(Object.hasOwn(entries, name) ? entries[name] : undefined);
+    const latest = versions?.[0];
+    if (!versions || !latest || !latest.created)
+      return { ...chart, reason: "No unambiguous newest chart entry with a creation timestamp" };
+    const flagged = versions.filter(({ deprecated }) => deprecated);
+    const { description: _description, ...newest } = latest;
+    if (!flagged.length) return { ...chart, newest };
+    const reasons = new Set(
+      flagged.map(({ description }) => replacement(repository, name, description ?? "", entries)),
+    );
+    const successor = reasons.size === 1 ? [...reasons][0] : undefined;
+    return {
+      ...chart,
+      newest,
+      affected: latest.deprecated ? "all" : [...new Set(flagged.map(({ version }) => version.split("+")[0]!))],
+      ...(successor ? { successor } : {}),
+    };
+  });
+}
+
+/** Only pass independently reviewed publisher URLs. Artifact Hub's repository field is discovery input. */
+export async function collectHelmEvidence(
+  selection: HelmSelection,
+  approvedPublishers: Readonly<Record<string, string>>,
+  context: ImporterContext,
+): Promise<HelmEvidence> {
+  const indexes: HelmEvidence["indexes"] = [];
+  const observations: HelmObservation[] = [];
+  const chartNames = new Map<string, string[]>();
+  for (const [repository, name] of selection.charts) {
+    const names = chartNames.get(repository) ?? [];
+    names.push(name);
+    chartNames.set(repository, names);
+  }
+  for (const [repository, names] of chartNames) {
+    const approved = Object.hasOwn(approvedPublishers, repository) ? approvedPublishers[repository] : undefined;
+    if (!approved || approved !== selection.repositories[repository] || !approved.startsWith("https://")) {
+      observations.push(
+        ...names.map((name) => ({ repository, name, reason: "Publisher index URL awaits verification" })),
+      );
+      continue;
+    }
+    const url = `${approved.replace(/\/$/u, "")}/index.yaml`;
+    try {
+      const text = await context.fetchText(url, { redirect: "same-origin" });
+      const observed = readHelmIndex(repository, names, text);
+      indexes.push({ repository, url, sha256: createHash("sha256").update(text).digest("hex") });
+      observations.push(...observed);
+    } catch (error) {
+      const reason = error instanceof Error ? error.message : String(error);
+      observations.push(
+        ...names.map((name) => ({ repository, name, reason: `Publisher index could not be inspected: ${reason}` })),
+      );
+    }
+  }
+  return { selectionDate: selection.checkedAt, indexes, observations };
+}
+
+export function helmChartPurl(repository: string, name: string): string {
+  return `pkg:generic/helm-chart/${repository}/${name}`;
+}
+
+export function helmDeprecatedImporter(evidence: HelmEvidence): Importer {
+  return {
+    id: "helm-deprecated",
+    ecosystem: "kubernetes",
+    provenanceMethod: "upstream",
+    description: "Chart deprecations explicitly flagged in Helm publisher indexes",
+    sources: evidence.indexes.map(({ repository, url }) => ({ title: `${repository} Helm chart index`, url })),
+    async import(context) {
+      const rules: DraftRule[] = [];
+      const notes: string[] = [];
+      const urls = new Map(evidence.indexes.map(({ repository, url }) => [repository, url]));
+      for (const { repository, name, newest, affected, successor, reason } of evidence.observations) {
+        if (reason) notes.push(`${repository}/${name}: ${reason}`);
+        const url = urls.get(repository);
+        if (!newest || !affected || !url) continue;
+        const latest = affected === "all";
+        const purl = helmChartPurl(repository, name);
+        rules.push({
+          id: `kubernetes.helm-chart.${repository}.${name}.deprecated`,
+          ecosystem: "kubernetes",
+          purl,
+          vers: `vers:semver/${latest ? "*" : [...affected].sort(compareStrictSemver).join("|")}`,
+          event: "deprecated",
+          severity: "medium",
+          title: `${repository}/${name} Helm chart ${latest ? "is deprecated" : "has deprecated versions"}`,
+          summary: latest
+            ? `The publisher marks the newest chart version (${newest.version}) deprecated.`
+            : "The publisher marks the listed older chart versions deprecated.",
+          sources: [
+            { title: `${repository} Helm chart index`, url, accessedAt: isoDate(context.now) },
+            {
+              title: `${repository}/${name} on Artifact Hub`,
+              url: `https://artifacthub.io/packages/helm/${repository}/${name}`,
+              accessedAt: isoDate(context.now),
+            },
+          ],
+          ...(successor
+            ? {
+                replacements: [
+                  {
+                    purl: helmChartPurl(repository, successor),
+                    kind: "alternative",
+                    name: `${repository}/${successor}`,
+                  },
+                ],
+              }
+            : {}),
+        });
+      }
+      return { notes, rules };
+    },
+  };
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const [selectionFile, directory, output] = process.argv.slice(2);
+  if (!selectionFile || !directory || !output)
+    throw new Error("Usage: helm-deprecated <selection> <recorded publisher index directory> <output>");
+  const selection = JSON.parse(readFileSync(selectionFile, "utf8")) as HelmSelection;
+  const files = new Map(
+    readdirSync(directory)
+      .filter((file) => file.endsWith(".yaml"))
+      .map((file) => [file.slice(0, -5), join(directory, file)]),
+  );
+  const approved = Object.fromEntries([...files.keys()].map((name) => [name, selection.repositories[name]]));
+  const urls = new Map(
+    [...files].flatMap(([name, path]) => {
+      const source = selection.repositories[name];
+      return source ? [[`${source.replace(/\/$/u, "")}/index.yaml`, path]] : [];
+    }),
+  );
+  const report = await collectHelmEvidence(selection, approved as Record<string, string>, {
+    now: new Date(selection.checkedAt),
+    async fetchText(url) {
+      const path = urls.get(url);
+      if (!path) throw new Error(`Missing locally captured index for ${url}`);
+      return readFileSync(path, "utf8");
+    },
+  });
+  writeFileSync(output, `${JSON.stringify(report, null, 2)}\n`);
+}

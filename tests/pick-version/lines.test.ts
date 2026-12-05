@@ -64,7 +64,7 @@ describe("release lines from VERS ranges", () => {
 
     const python = supportedVersions("python", { asOf: "2026-11-15" });
     assert.deepEqual(
-      python.lines.map((line) => line.id),
+      python.lines.slice(-5).map((line) => line.id),
       ["3.11", "3.12", "3.13", "3.14", "3.15"],
     );
     assert.equal(python.lines.find((line) => line.id === "3.11")?.endDate, "2027-10-31");
@@ -86,6 +86,35 @@ describe("release lines from VERS ranges", () => {
     assert.equal(dotnet.lines.find((line) => line.id === "11.0")?.ruleId, "dotnet.runtime.end-of-support-11.0");
     assert.equal(dotnet.lines.find((line) => line.id === "10.0")?.ruleId, "dotnet.runtime.end-of-support-10.0");
     assert.deepEqual(ids.slice(-2), ["10.0", "11.0"]);
+  });
+
+  it("lists only recorded dates for release lines fully covered by a grouped rule", () => {
+    const grouped = rule({
+      id: "example.grouped",
+      vers: "vers:semver/>=10.1.0|<14.0.0",
+      event: "scheduled-end-of-life",
+      deadline: "2030-01-01",
+    });
+    grouped["x-release-line-deadlines"] = {
+      "10": "2023-01-01", // The lower bound excludes part of this line.
+      "11": "2024-01-01",
+      "13": "2027-01-01",
+      "14": "2028-01-01", // Excluded by the upper bound.
+    };
+    const result = supportedVersions("pkg:npm/example", {
+      asOf: "2026-11-15",
+      rules: [grouped],
+    });
+    assert.deepEqual(
+      result.lines.map(({ id, endDate, status, event }) => [id, endDate, status, event]),
+      [
+        ["11.x", "2024-01-01", "ended", "end-of-life"],
+        ["13.x", "2027-01-01", "ending", "scheduled-end-of-life"],
+      ],
+    );
+    assert.equal(result.lines[0]?.vers, "vers:semver/>=11.0.0|<12.0.0");
+    assert.equal(result.lines[0]?.ruleId, grouped.id);
+    assert.ok(result.notes.some((note) => note.includes("12.x")));
   });
 
   it("keeps the most serious event when two rules name one line", () => {

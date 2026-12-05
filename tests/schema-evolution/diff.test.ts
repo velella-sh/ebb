@@ -90,6 +90,29 @@ test("conservatively handles open properties, pattern replacement and unordered 
   );
 });
 
+test("preserves an earlier property constraint as a union under an unchanged guard", () => {
+  const major = { properties: { version: { type: "string", pattern: "^[1-9][0-9]*$" } } };
+  const decimal = { properties: { version: { const: "3.1" } } };
+  const guard = { properties: { family: { const: "ubuntu" } } };
+  const before = catalog({ type: "object", if: guard, else: major });
+  const widened = catalog({ type: "object", if: guard, else: { anyOf: [major, decimal] } });
+  assert.deepEqual(
+    compareCatalogs(before, widened).map(({ class: changeClass, pointer }) => [changeClass, pointer]),
+    [["additive", "/else"]],
+  );
+  assert.ok(
+    compareCatalogs(
+      before,
+      catalog({ type: "object", if: guard, else: { anyOf: [major, decimal], required: ["version"] } }),
+    ).some(({ class: changeClass }) => changeClass === "breaking"),
+  );
+  assert.ok(
+    compareCatalogs(before, catalog({ type: "object", if: decimal, else: { anyOf: [major, decimal] } })).some(
+      ({ class: changeClass }) => changeClass === "unknown",
+    ),
+  );
+});
+
 test("a new file cannot silently reuse a published canonical schema ID", () => {
   const published = { $id: "https://example.invalid/schema", type: "object" };
   const old = catalog(published);

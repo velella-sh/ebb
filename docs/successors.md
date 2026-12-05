@@ -32,6 +32,8 @@ console.log(guidance, candidates[0]?.purl, rule?.requires?.python);
 
 The [MCP server](/mcp/) exposes the same guidance and candidates in the `replacement_for` tool. Use the rule returned by `rulesFor()` or the [static API](/static-api/) when you need the rule's evidence and runtime requirements.
 
+Pass `{ details: true }` to `replacementFor()` to read the guidance, candidates, and any documented absence together. A rule can carry `noSuccessor` when its cited vendor evidence states that no successor is named or documents a removal without a replacement. A matching absence appears with empty `replacements`, its reason, and its source URL. An empty list without that field leaves the evidence unresolved. `ebb replacement --json` and the MCP tool return the same fields. Symbol-level evidence stays available from `rulesFor()`.
+
 ## Evaluate a migration
 
 1. Match the source package and version, and read the relevant rule's sources and migration steps.
@@ -49,7 +51,7 @@ For older Spring Boot lines outside open-source support, the structured upgrade 
 
 ## Coverage
 
-The [successor audit](https://github.com/velella-sh/ebb/blob/main/tools/successors-audit.ts) inventories rules with text guidance and no structured items. Run `npm run build` and `node dist/tools/successors-audit.js --json` from a checkout to reproduce the counts or pass `--registry` to inspect a saved snapshot.
+The [successor audit](https://github.com/velella-sh/ebb/blob/main/tools/successors-audit.ts) counts structured targets, evidence of absence, text-only guidance, and rules with neither. Text classification flags possible evidence of absence for review. Run `npm run build` and `node dist/tools/successors-audit.js --json` from a checkout to reproduce the counts or pass `--registry` to inspect a saved snapshot. Add `--require-complete` to fail when any lifecycle rule lacks structured successor evidence.
 
 The following audit compares the 892-rule registry from November 28, 2026 before and after the structured successor update.
 

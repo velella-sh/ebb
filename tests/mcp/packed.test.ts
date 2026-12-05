@@ -58,6 +58,8 @@ describe("MCP packed tarball stdio", () => {
       assert.equal(installedPkg.name, rootPkg.name);
       assert.ok(readFileSync(join(installedRoot, "dist", "src", "cli.js"), "utf8").length > 0);
       assert.ok(readFileSync(join(installedRoot, "dist", "src", "mcp", "index.js"), "utf8").length > 0);
+      assert.throws(() => readFileSync(join(installedRoot, "conformance", "requirements.json")), { code: "ENOENT" });
+      assert.ok(readFileSync(join(installedRoot, "conformance", "vector.schema.json"), "utf8").length > 0);
 
       const binEbb = join(appDir, "node_modules", ".bin", "ebb");
       const purl = "pkg:npm/request@2.88.2";
@@ -107,6 +109,18 @@ describe("MCP packed tarball stdio", () => {
         "handshake serverInfo.version must match installed package.json",
       );
 
+      session.write({ jsonrpc: "2.0", id: "list", method: "tools/list" });
+      const available = (await session.waitForResponse("list")) as {
+        result: { tools: { name: string; description: string }[] };
+      };
+      const manifest = JSON.parse(readFileSync(join(repoRoot, "server.json"), "utf8"));
+      const snapshot = manifest._meta["io.modelcontextprotocol.registry/publisher-provided"].toolDescriptions;
+      assert.equal(available.result.tools.length, 10);
+      assert.deepEqual(
+        Object.fromEntries(available.result.tools.map(({ name, description }) => [name, description])),
+        snapshot,
+      );
+
       session.write({
         jsonrpc: "2.0",
         id: 2,
@@ -122,12 +136,18 @@ describe("MCP packed tarball stdio", () => {
       assert.equal(checkResp.result.isError, false);
       const payload = JSON.parse(checkResp.result.content[0]!.text) as {
         status: string;
-        matches: Array<{ canonicalUrl?: string; sources: Array<{ url: string }> }>;
+        matches: Array<{ date?: string | null; canonicalUrl?: string; sources: Array<{ url: string }> }>;
+        provenance: { sources: string[] };
       };
       assert.equal(payload.status, "deprecated");
       assert.equal(payload.matches[0]?.canonicalUrl, canonicalUrl);
       assert.ok(payload.matches[0]?.sources.some(({ url }) => url === source));
-      assert.deepEqual(checkResp.result.structuredContent, payload);
+      assert.deepEqual(checkResp.result.structuredContent, {
+        ...payload,
+        asOf: new Date().toISOString().slice(0, 10),
+        sourceUrls: payload.provenance.sources,
+        matches: payload.matches.map((match) => ({ ...match, deadline: match.date })),
+      });
 
       const go = "pkg:generic/golang";
       const version = "1.26.0";
@@ -160,8 +180,15 @@ describe("MCP packed tarball stdio", () => {
         result: { isError?: boolean; content: Array<{ text: string }>; structuredContent: unknown };
       };
       assert.ok(!prediction.result.isError);
-      assert.deepEqual(prediction.result.structuredContent, { prediction: installedPrediction });
-      assert.deepEqual(JSON.parse(prediction.result.content[0]!.text), prediction.result.structuredContent);
+      assert.deepEqual(prediction.result.structuredContent, {
+        prediction: installedPrediction,
+        purl: go,
+        version,
+        asOf: new Date().toISOString().slice(0, 10),
+        dataVersion: installedPrediction.dataVersion,
+        sourceUrls: installedPrediction.evidence.map(({ url }: { url: string }) => url),
+      });
+      assert.deepEqual(JSON.parse(prediction.result.content[0]!.text), { prediction: installedPrediction });
 
       session.write({
         jsonrpc: "2.0",

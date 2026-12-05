@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "ebb.importer-recording.v1",
+  "importer": "nuget-search",
+  "recordedAt": "2026-12-05",
+  "responses": [
+    {
+      "url": "https://azuresearch-usnc.nuget.org/query?q=&take=1000&skip=0&prerelease=false&semVerLevel=2.0.0",
+      "body": "{\"data\":[{\"id\":\"Newtonsoft.Json\",\"totalDownloads\":10038357843},{\"id\":\"Microsoft.Extensions.DependencyInjection\",\"totalDownloads\":8718022146}]}"
+    },
+    {
+      "url": "https://azuresearch-usnc.nuget.org/query?q=&take=1000&skip=1000&prerelease=false&semVerLevel=2.0.0",
+      "body": "{\"data\":[{\"id\":\"ServiceStack.Interfaces\",\"totalDownloads\":54813777},{\"id\":\"SQLitePCLRaw.lib.e_sqlite3.osx\",\"totalDownloads\":54843465}]}"
+    }
+  ],
+  "note": "Two rows projected from each official search result page at skip 0 and 1000."
+}

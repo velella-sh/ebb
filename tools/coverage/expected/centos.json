@@ -1,0 +1,37 @@
+{
+  "runtime": "centos",
+  "purl": "pkg:generic/centos",
+  "registry": "container.json",
+  "scheduleUrl": "https://www.centos.org/cl-vs-cs/",
+  "reviewedAt": "2026-12-05",
+  "sources": [
+    {
+      "title": "CentOS Linux and CentOS Stream lifecycle comparison",
+      "url": "https://www.centos.org/cl-vs-cs/",
+      "accessedAt": "2026-12-05"
+    }
+  ],
+  "lines": [
+    {
+      "id": "7",
+      "sampleVersion": "7.0.0",
+      "lineVers": "vers:semver/>=7.0.0|<8.0.0",
+      "status": "ended",
+      "end": {
+        "date": "2024-06-30",
+        "precision": "day"
+      }
+    },
+    {
+      "id": "8",
+      "sampleVersion": "8.0.0",
+      "lineVers": "vers:semver/>=8.0.0|<9.0.0",
+      "status": "ended",
+      "end": {
+        "date": "2021-12-31",
+        "precision": "day"
+      }
+    }
+  ],
+  "scope": "base-os"
+}

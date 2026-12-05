@@ -18,7 +18,7 @@ import { purlIdentity } from "../../src/purl.js";
 import { ruleCoversLineRange } from "../../src/rule-versions.js";
 
 export { ruleCoversLineRange } from "../../src/rule-versions.js";
-import { registryV2Issues, validateRegistryV2, type RegistryV2Rule } from "../../src/registry.js";
+import { deadlineForVersion, registryV2Issues, validateRegistryV2, type RegistryV2Rule } from "../../src/registry.js";
 import { versContains } from "../../src/vers.js";
 
 // Compiled to dist/tools/coverage/*.js — three levels up is the repository root.
@@ -61,6 +61,8 @@ export interface ExpectedLine {
   /** First public release of the line (YYYY-MM-DD), when known. */
   firstReleased?: string;
   end?: ExpectedEnd;
+  /** Optional extended end published alongside the standard end. */
+  extendedEnd?: ExpectedEnd;
   /**
    * ended — line has already ended per the official schedule.
    * supported — still supported; may require a scheduled rule when `end` is set.
@@ -75,6 +77,10 @@ export interface ExpectedRuntime {
   runtime: string;
   purl: string;
   registry: string;
+  /** Added product schedules are inputs for line coverage, outside the existing runtime forecast cohort. */
+  scope?: "database" | "base-os";
+  /** Product counterpart whose rules refer to this same upstream release policy. */
+  officialImage?: { purl: string; registry: string };
   scheduleUrl: string;
   reviewedAt: string;
   sources: ExpectedSource[];
@@ -190,7 +196,7 @@ export function assessRuntime(expected: ExpectedRuntime, rules: readonly Registr
         (rule) =>
           SCHEDULED_EVENTS.has(rule.event) &&
           line.end !== undefined &&
-          deadlineMatchesOfficial(rule.deadline, line.end),
+          deadlineMatchesOfficial(deadlineForVersion(rule, line.sampleVersion), line.end),
       );
 
       if (scheduledOk.length === 0) {
@@ -228,7 +234,9 @@ export function assessRuntime(expected: ExpectedRuntime, rules: readonly Registr
       // Ended lines with a scheduled covering rule still require that scheduled rule's date to match.
       const scheduled = covering.filter((rule) => SCHEDULED_EVENTS.has(rule.event));
       if (scheduled.length > 0) {
-        const matched = scheduled.filter((rule) => deadlineMatchesOfficial(rule.deadline, line.end!));
+        const matched = scheduled.filter((rule) =>
+          deadlineMatchesOfficial(deadlineForVersion(rule, line.sampleVersion), line.end!),
+        );
         if (matched.length === 0) {
           gaps.push({
             runtime: expected.runtime,
@@ -252,7 +260,7 @@ export function assessRuntime(expected: ExpectedRuntime, rules: readonly Registr
   };
 }
 
-export async function loadExpectedRuntimes(dir = EXPECTED_DIR): Promise<ExpectedRuntime[]> {
+export async function loadExpectedRuntimes(dir = EXPECTED_DIR, includeProducts = false): Promise<ExpectedRuntime[]> {
   // Official Actions scope and inventory live in this directory and are read by tools/coverage/actions.ts.
   const names = (await readdir(dir))
     .filter((name) => name.endsWith(".json") && !name.startsWith("github-actions"))
@@ -263,18 +271,23 @@ export async function loadExpectedRuntimes(dir = EXPECTED_DIR): Promise<Expected
     if (!value.runtime || !value.purl || !value.registry || !Array.isArray(value.lines)) {
       throw new Error(`${name} must be an ExpectedRuntime object`);
     }
-    out.push(value);
+    if (includeProducts || !value.scope) out.push(value);
   }
   return out;
 }
 
 export async function checkRuntimeCoverage(root = ROOT): Promise<CoverageReport> {
   const expectedDir = join(root, "tools/coverage/expected");
-  const expected = await loadExpectedRuntimes(expectedDir);
+  const expected = await loadExpectedRuntimes(expectedDir, true);
   const runtimes: RuntimeCoverage[] = [];
   for (const entry of expected) {
     const rules = await loadRegistryRulesForRoot(root, entry.registry, entry.purl);
     runtimes.push(assessRuntime(entry, rules));
+    if (entry.officialImage) {
+      const image = { ...entry, ...entry.officialImage, runtime: `${entry.runtime} (official image)` };
+      const imageRules = await loadRegistryRulesForRoot(root, image.registry, image.purl);
+      runtimes.push(assessRuntime(image, imageRules));
+    }
   }
   return { runtimes, complete: runtimes.every((r) => r.complete) };
 }

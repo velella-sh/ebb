@@ -1,4 +1,4 @@
-import { type Evidence, type JsonRecord, isRecord, profilePrefix, records } from "./model.js";
+import { type Evidence, type JsonRecord, isRecord, profilePrefix, records, spdxHasType } from "./model.js";
 
 const author = "urn:ebb:lifecycle:annotator";
 const annotationPrefix = "urn:ebb:lifecycle:annotation:";
@@ -35,7 +35,33 @@ function creationInfo(created: string, version: string): JsonRecord {
   return { type: "CreationInfo", specVersion: version, createdBy: [author], created };
 }
 
-export function spdx3Annotations(document: JsonRecord, graph: JsonRecord[], version: string, timestamp: string) {
+function references(value: unknown): unknown[] {
+  return value === undefined ? [] : Array.isArray(value) ? value : [value];
+}
+
+function memberId(value: unknown): unknown {
+  return isRecord(value) ? (value.spdxId ?? value["@id"]) : value;
+}
+
+function refreshMembership(node: JsonRecord, old: JsonRecord[], annotations: JsonRecord[]): void {
+  if (!spdxHasType(node, "SpdxDocument") || node.element === undefined) return;
+  const original = references(node.element);
+  const subjects = new Set([...original, ...references(node.rootElement)].map(memberId));
+  const desired = annotations.filter(({ subject }) => subjects.has(subject)).map(({ spdxId }) => spdxId);
+  const obsolete = new Set(old.map(({ spdxId }) => spdxId).filter((spdxId) => !desired.includes(spdxId)));
+  const members = original.filter((member) => !obsolete.has(memberId(member)));
+  const present = new Set(members.map(memberId));
+  if (desired.length) {
+    for (const id of [author, ...desired]) {
+      if (!present.has(id)) members.push(id);
+    }
+  }
+  if (members.length !== original.length || members.some((member, index) => member !== original[index])) {
+    node.element = members;
+  }
+}
+
+export function spdx3Annotations(graph: JsonRecord[], version: string, timestamp: string) {
   const old = graph.filter(
     (entry) =>
       entry.type === "Annotation" &&
@@ -80,7 +106,8 @@ export function spdx3Annotations(document: JsonRecord, graph: JsonRecord[], vers
           creationInfo: creationInfo(timestamp, version),
         });
       }
-      document["@graph"] = [...retained, ...annotations];
+      for (const node of retained) refreshMembership(node, old, annotations);
+      return [...retained, ...annotations];
     },
   };
 }

@@ -4,11 +4,14 @@ import { resolve } from "node:path";
 import { test } from "node:test";
 
 import { validateRegistryV2 } from "../../src/registry.js";
-import { NUGET_CANDIDATES } from "../../tools/importers/dotnet-candidates.js";
-import { nugetDeprecationImporter, obsoleteDate, registrationUrl } from "../../tools/importers/dotnet-2.js";
-import { execute } from "../../tools/importers/run.js";
+import { versContains } from "../../src/vers.js";
+import { NUGET_LEGACY_CANDIDATES as NUGET_CANDIDATES } from "../../tools/importers/dotnet-candidates.js";
+import { nugetDeprecationImporterFor, obsoleteDate, registrationUrl } from "../../tools/importers/dotnet-2.js";
+import { readRecording, replayContext } from "../../tools/importers/recording.js";
+import { execute, runImporter } from "../../tools/importers/run.js";
 import type { ImporterContext } from "../../tools/importers/types.js";
 
+const nugetDeprecationImporter = nugetDeprecationImporterFor([], [], NUGET_CANDIDATES);
 const recording = resolve("tests/importers/recordings/dotnet-2.json");
 
 function inline(packages: Record<string, unknown>, now = "2026-10-18"): ImporterContext {
@@ -32,7 +35,7 @@ const legacy = {
   alternatePackage: { id: "Azure.Storage.Common" },
 };
 
-test("dotnet-2 drafts a rule for each candidate whose every version is deprecated as legacy, offline", async () => {
+test("dotnet-2 replays recorded publisher flags and keeps exact range endpoints, offline", async () => {
   const drafts = await execute(nugetDeprecationImporter, { replay: recording });
   assert.deepEqual(
     drafts.rules.map((rule) => rule.id),
@@ -40,11 +43,13 @@ test("dotnet-2 drafts a rule for each candidate whose every version is deprecate
       "dotnet.package.microsoft-azure-documentdb.deprecated",
       "dotnet.package.microsoft-azure-servicebus.deprecated",
       "dotnet.package.microsoft-azure-storage-blob.deprecated",
+      "dotnet.package.system-data-sqlclient.deprecated-4-6-0",
       "dotnet.package.windowsazure-storage.deprecated",
     ],
   );
   const storage = drafts.rules.find((rule) => rule.purl === "pkg:nuget/WindowsAzure.Storage")!;
-  assert.equal(storage.vers, "vers:nuget/*");
+  assert.ok(versContains(storage.vers, "9.3.3"));
+  assert.ok(!versContains(storage.vers, "9.4.0"));
   assert.equal(storage.event, "deprecated");
   assert.equal(storage.deadline, "2023-03-31");
   assert.equal(storage.replacement, "Azure.Storage.Common");
@@ -54,10 +59,13 @@ test("dotnet-2 drafts a rule for each candidate whose every version is deprecate
     drafts.rules.find((rule) => rule.purl === "pkg:nuget/Microsoft.Azure.ServiceBus")!.deadline,
     "2026-09-30",
   );
-  assert.match(drafts.notes.join("\n"), /System\.Data\.SqlClient: only 2 of \d+ versions are deprecated/);
+  assert.equal(
+    drafts.rules.find((rule) => rule.purl === "pkg:nuget/System.Data.SqlClient")!.vers,
+    "vers:nuget/>=4.6.0|<=4.6.1",
+  );
 });
 
-test("the committed NuGet deprecation rules match what the importer drafts from the recording", async () => {
+test("the committed NuGet rules retain their IDs and dates in the more specific drafts", async () => {
   const drafts = (await execute(nugetDeprecationImporter, { replay: recording })).rules;
   const registry = validateRegistryV2(JSON.parse(await readFile("registry/dotnet.json", "utf8")));
   const committed = registry.rules.filter((rule) => rule.purl.startsWith("pkg:nuget/") && rule.event === "deprecated");
@@ -65,12 +73,12 @@ test("the committed NuGet deprecation rules match what the importer drafts from 
   for (const rule of committed) {
     const draft = drafts.find((candidate) => candidate.id === rule.id);
     assert.ok(draft, `${rule.id} is drafted by the importer`);
-    for (const field of ["purl", "vers", "event", "deadline"] as const)
+    for (const field of ["purl", "event", "deadline"] as const)
       assert.deepEqual(rule[field], draft[field], `${rule.id} ${field}`);
   }
 });
 
-test("dotnet-2 drafts nothing for a partly deprecated package, a non-legacy reason, or an unlisted package, and says why", async () => {
+test("dotnet-2 drafts only the flagged range and skips a single broken, unlisted, or unflagged release", async () => {
   const id = (name: string) => registrationUrl(name);
   const candidates = NUGET_CANDIDATES.slice(0, 4);
   const responses: Record<string, unknown> = {
@@ -83,21 +91,23 @@ test("dotnet-2 drafts nothing for a partly deprecated package, a non-legacy reas
   const out = await nugetDeprecationImporter.import(inline(responses));
   assert.deepEqual(
     out.rules.map((rule) => rule.purl),
-    [`pkg:nuget/${NUGET_CANDIDATES[4]}`],
+    [`pkg:nuget/${NUGET_CANDIDATES[0]}`, `pkg:nuget/${NUGET_CANDIDATES[4]}`],
   );
   const notes = out.notes.join("\n");
-  assert.match(notes, /only 1 of 2 versions are deprecated/);
-  assert.match(notes, /deprecated for CriticalBugs, not as legacy/);
-  assert.match(notes, /NuGet lists no versions/);
-  assert.match(notes, /none of its 1 versions is deprecated/);
+  assert.equal(out.rules[0]!.vers, "vers:nuget/1.0.0");
+  assert.equal(notes.split("\n").length, 3);
 });
 
 test("dotnet-2 follows linked pages and stops the run on a failed request", async () => {
-  const linked = (name: string) => ({ items: [{ "@id": `https://example.test/${name}/page0.json` }] });
+  const linked = (name: string) => ({
+    items: [{ "@id": registrationUrl(name).replace("index.json", "page/1.0.0/1.0.0.json") }],
+  });
   const responses: Record<string, unknown> = {};
   for (const name of NUGET_CANDIDATES) {
     responses[registrationUrl(name)] = linked(name);
-    responses[`https://example.test/${name}/page0.json`] = { items: [leaf("1.0.0", legacy)] };
+    responses[registrationUrl(name).replace("index.json", "page/1.0.0/1.0.0.json")] = {
+      items: [leaf("1.0.0", legacy)],
+    };
   }
   assert.equal((await nugetDeprecationImporter.import(inline(responses))).rules.length, NUGET_CANDIDATES.length);
   await assert.rejects(
@@ -109,6 +119,44 @@ test("dotnet-2 follows linked pages and stops the run on a failed request", asyn
     }),
     /HTTP 503/,
   );
+});
+
+test("recorded NEST, xunit, ADAL and the MVC old range produce reviewable drafts with valid sources", async () => {
+  const ids = ["NEST", "xunit", "Microsoft.IdentityModel.Clients.ActiveDirectory", "Microsoft.AspNetCore.Mvc"];
+  const context = replayContext(await readRecording("tests/importers/recordings/nuget-deprecation.json"));
+  const drafts = await runImporter(nugetDeprecationImporterFor(ids, [], []), context);
+  const nest = drafts.rules.find((rule) => rule.purl === "pkg:nuget/NEST")!;
+  assert.equal(nest.vers, "vers:nuget/7.17.5");
+  assert.equal(nest.replacements?.[0]?.purl, "pkg:nuget/Elastic.Clients.Elasticsearch");
+  assert.equal(nest.replacements?.[0]?.vers, "vers:nuget/*");
+  assert.match(nest.summary, /Legacy/);
+  assert.equal(nest.provenance.reviewer, "pending-review");
+  assert.equal(nest.confidence, "likely");
+  assert.deepEqual(
+    nest.sources.map(({ url }) => url),
+    ["https://www.nuget.org/packages/NEST", registrationUrl("NEST")],
+  );
+  assert.ok(
+    drafts.rules
+      .find((rule) => rule.purl === "pkg:nuget/xunit")
+      ?.replacements?.some((entry) => entry.name === "xunit.v3"),
+  );
+  assert.ok(drafts.rules.some((rule) => rule.purl === "pkg:nuget/Microsoft.IdentityModel.Clients.ActiveDirectory"));
+  assert.ok(
+    drafts.rules.some((rule) => rule.purl === "pkg:nuget/Microsoft.AspNetCore.Mvc" && versContains(rule.vers, "2.0.4")),
+  );
+});
+
+test("dotnet-2 leaves a malformed publisher successor interval for review", async () => {
+  const name = "Example";
+  const issue = { reasons: ["Legacy"], alternatePackage: { id: "Supported", range: 42 } };
+  const draft = await nugetDeprecationImporterFor([name], [], []).import(
+    inline({
+      [registrationUrl(name)]: registration(leaf("1.0", issue)),
+    }),
+  );
+  assert.equal(draft.rules[0]?.replacements, undefined);
+  assert.match(draft.notes[0]!, /alternate package or version range requires review/);
 });
 
 test("obsoleteDate reads the Azure SDK wording and nothing else", () => {

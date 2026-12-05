@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { runCli } from "../src/cli.js";
+import { getDataLoader, setDataLoader } from "../src/data/load.js";
+import type { RegistryV2 } from "../src/registry.js";
 import { isColorSupported, createColors } from "../src/cli/format/color.js";
 
 function createMockIo(stdinData?: string) {
@@ -85,6 +87,55 @@ describe("CLI output formatting and snapshots", () => {
     assert.ok(out.includes("npmjs.com/package/request"));
     // Offing hint is removed
     assert.equal(out.includes("Offing can fix this"), false);
+  });
+
+  it("shows the marker only for explicit missing date evidence in check text", async (t) => {
+    const original = getDataLoader();
+    t.after(() => setDataLoader(original));
+    const fixture = {
+      schemaVersion: "ebb.registry.v2",
+      ecosystem: "npm",
+      rules: [
+        {
+          id: "fixture.deadline.deprecated",
+          ecosystem: "npm",
+          purl: "pkg:npm/deadline-fixture",
+          vers: "vers:npm/*",
+          event: "deprecated",
+          severity: "low",
+          title: "Deadline fixture",
+          summary: "An offline formatting fixture.",
+          sources: [{ title: "Fixture notice", url: "https://example.com/fixture", accessedAt: "2025-01-01" }],
+          provenance: { observedAt: "2025-01-01", reviewedAt: "2025-01-01", reviewer: "fixture", method: "manual" },
+        },
+      ],
+    } satisfies RegistryV2;
+    const run = async (extra: Pick<RegistryV2["rules"][number], "deadline" | "noDeadline">, flags: string[] = []) => {
+      const readSync = (path: string) =>
+        path === "registry/npm.json"
+          ? { ...fixture, rules: fixture.rules.map((rule) => ({ ...rule, ...extra })) }
+          : original.readSync?.(path);
+      setDataLoader({ readSync, read: async (path) => readSync(path) });
+      const mock = createMockIo();
+      assert.equal(await runCli(["check", "pkg:npm/deadline-fixture@1.0.0", "--no-color", ...flags], mock.io), 1);
+      return mock.stdout;
+    };
+    const previous = await run({});
+    assert.match(previous, /  Event: deprecated/);
+    const noDeadline = {
+      reason: "vendor-gives-no-date",
+      source: "https://example.com/fixture",
+      checkedAt: "2025-01-02",
+    } as const;
+    assert.equal(
+      await run({ noDeadline }),
+      previous.replace("  Event: deprecated\n", "  Event: deprecated\n  Deadline: no date announced by the vendor\n"),
+    );
+    assert.doesNotMatch(await run({ deadline: "2025-01-02" }), /no date announced by the vendor/);
+    assert.deepEqual(
+      JSON.parse(await run({ noDeadline }, ["--format", "json"])),
+      JSON.parse(await run({}, ["--format", "json"])),
+    );
   });
 
   it("shows days left for scheduled events in text output", async () => {

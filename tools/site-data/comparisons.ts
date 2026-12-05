@@ -10,6 +10,7 @@ const fields = [
   { field: "extendedSupport", label: "Extended support ends" },
   { field: "replacement", label: "Replacement" },
 ];
+const compareFields = directiveData(fields, "'");
 
 export function supportRules(vers: string, rules: readonly RegistryV2Rule[]) {
   const standard: RegistryV2Rule[] = [];
@@ -66,7 +67,7 @@ export function comparisonPages(
         productSlug: product.slug,
         dataVersion,
         lines: ids,
-        comparison: `::compare{from="release-lines" ids="${directiveData(ids)}" fields="${directiveData(fields)}"}`,
+        comparison: `::compare{from="release-lines" ids="${directiveData(ids)}" fields='${compareFields}'}`,
       });
     }
   }

@@ -1,30 +1,65 @@
-/** Inventory text successors for human review without changing any rules. */
+/** Inventory successor coverage for human review without changing any rules. */
 import { readFile, readdir } from "node:fs/promises";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import type { RegistryV2Rule } from "../src/registry.js";
+import { needsSuccessor } from "./rule-checks/successor.js";
 import { classifySuccessor, type SuccessorKind, successorKinds } from "../src/successor-text.js";
 
 export { successorKinds };
 
 export const compareText = (a: string, b: string): number => (a < b ? -1 : Number(a > b));
 
+interface CoverageCounts {
+  rules: number;
+  structured: number;
+  noSuccessor: number;
+  textOnly: number;
+  neither: number;
+}
+
 export function auditSuccessors(rules: readonly RegistryV2Rule[]) {
   const counts = Object.fromEntries(successorKinds.map((kind) => [kind, 0])) as Record<SuccessorKind, number>;
+  const coverage: CoverageCounts = { rules: rules.length, structured: 0, noSuccessor: 0, textOnly: 0, neither: 0 };
   const rows = [];
-  const ecosystems: Record<string, { rules: number; textOnly: number }> = Object.create(null);
+  const missing = [];
+  const ecosystems: Record<string, CoverageCounts> = Object.create(null);
   for (const rule of [...rules].sort((a, b) => compareText(a.ecosystem, b.ecosystem) || compareText(a.id, b.id))) {
-    const ecosystem = (ecosystems[rule.ecosystem] ??= { rules: 0, textOnly: 0 });
+    const ecosystem = (ecosystems[rule.ecosystem] ??= {
+      rules: 0,
+      structured: 0,
+      noSuccessor: 0,
+      textOnly: 0,
+      neither: 0,
+    });
     ecosystem.rules++;
     const replacement = rule.replacement?.trim();
-    if (!replacement || rule.replacements?.length) continue;
+    const category = rule.replacements?.length
+      ? "structured"
+      : rule.noSuccessor
+        ? "noSuccessor"
+        : replacement
+          ? "textOnly"
+          : "neither";
+    ecosystem[category]++;
+    coverage[category]++;
+    if (needsSuccessor(rule.event, rule.replacements, rule.noSuccessor)) {
+      missing.push({ ecosystem: rule.ecosystem, ruleId: rule.id });
+    }
+    if (category !== "textOnly" || !replacement) continue;
     const classification = classifySuccessor(rule.purl, replacement);
     counts[classification]++;
-    ecosystem.textOnly++;
-    rows.push({ ecosystem: rule.ecosystem, ruleId: rule.id, purl: rule.purl, replacement, classification });
+    rows.push({
+      ecosystem: rule.ecosystem,
+      ruleId: rule.id,
+      purl: rule.purl,
+      replacement,
+      classification,
+      ...(classification === "no-target" ? { reviewNoSuccessor: true } : {}),
+    });
   }
-  return { rules: rules.length, textOnly: rows.length, counts, ecosystems, rows };
+  return { rules: rules.length, textOnly: rows.length, counts, coverage, ecosystems, rows, missing };
 }
 
 export function markdownText(value: string): string {
@@ -38,7 +73,11 @@ export function markdownText(value: string): string {
 async function main(args: string[]) {
   const { values } = parseArgs({
     args,
-    options: { registry: { type: "string", default: "registry" }, json: { type: "boolean" } },
+    options: {
+      registry: { type: "string", default: "registry" },
+      json: { type: "boolean" },
+      "require-complete": { type: "boolean" },
+    },
   });
   const files = (await readdir(values.registry)).filter((file) => file.endsWith(".json")).sort();
   const rules = [];
@@ -48,20 +87,28 @@ async function main(args: string[]) {
   }
   if (!rules.length) throw new Error("No registry rules were loaded.");
   const audit = auditSuccessors(rules);
+  if (values["require-complete"] && audit.missing.length > 0) {
+    for (const row of audit.missing)
+      console.error(`${row.ecosystem}: ${row.ruleId} has no structured successor evidence`);
+    process.exitCode = 1;
+  }
   if (values.json) {
     console.log(JSON.stringify(audit, null, 2));
     return;
   }
   const lines = [
-    "# Text-only successor audit",
+    "# Successor coverage audit",
     "",
     `${audit.textOnly} of ${audit.rules} rules have a text-only successor field.`,
     "",
     ...successorKinds.map((kind) => `- ${kind}: ${audit.counts[kind]}`),
     "",
-    "| Ecosystem | Rules | Text-only |",
-    "| --- | ---: | ---: |",
-    ...Object.entries(audit.ecosystems).map(([name, { rules, textOnly }]) => `| ${name} | ${rules} | ${textOnly} |`),
+    "| Ecosystem | Rules | Structured | Explicit absence | Text-only | Neither |",
+    "| --- | ---: | ---: | ---: | ---: | ---: |",
+    ...Object.entries(audit.ecosystems).map(
+      ([name, { rules, structured, noSuccessor, textOnly, neither }]) =>
+        `| ${name} | ${rules} | ${structured} | ${noSuccessor} | ${textOnly} | ${neither} |`,
+    ),
     "",
     "| Ecosystem | Rule | Component | Candidate class | Replacement text |",
     "| --- | --- | --- | --- | --- |",

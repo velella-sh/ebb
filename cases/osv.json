@@ -1,0 +1,16 @@
+{
+  "cases": [
+    {
+      "purl": "pkg:npm/request",
+      "version": "2.88.2",
+      "rules": ["npm.package.request.deprecated", "osv.npm.request"]
+    },
+    {
+      "purl": "pkg:pypi/pycrypto",
+      "version": "2.6.1",
+      "rules": ["osv.pypi.pycrypto", "python.package.pycrypto.obsolete"]
+    },
+    { "purl": "pkg:npm/undici", "version": "7.0.0", "rules": [] },
+    { "purl": "pkg:pypi/pycryptodome", "version": "3.23.0", "rules": [] }
+  ]
+}

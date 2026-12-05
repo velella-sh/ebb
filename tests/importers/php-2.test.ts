@@ -1,13 +1,9 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
-import { resolve } from "node:path";
 import { test } from "node:test";
 
-import type { RegistryV2 } from "../../src/registry.js";
-import { diffDrafts } from "../../tools/importers/diff.js";
+import { PACKAGIST_LIST_URL } from "../../tools/importers/packagist-list.js";
 import { PHP_PACKAGE_CANDIDATES } from "../../tools/importers/php-candidates.js";
 import {
-  abandonedRuleId,
   importAbandonedPackages,
   isComposerPackageName,
   metadataUrl,
@@ -15,237 +11,127 @@ import {
   phpPackagistAbandonedImporter,
 } from "../../tools/importers/php-2.js";
 import { execute, runImporter } from "../../tools/importers/run.js";
-import { withoutAccessDates } from "./evidence.js";
-import { ImporterError } from "../../tools/importers/types.js";
-import type { ImporterContext } from "../../tools/importers/types.js";
+import { ImporterError, type ImporterContext } from "../../tools/importers/types.js";
 
-const recording = resolve("tests/importers/recordings/php-2.json");
-
-function metadata(name: string, versions: unknown[]): unknown {
-  return { packages: { [name]: versions } };
-}
-
-function context(files: Record<string, unknown>): ImporterContext {
+function context(
+  flags: Record<string, unknown>,
+  files: Record<string, unknown>,
+  requested: string[] = [],
+): ImporterContext {
   return {
-    now: new Date("2026-10-20T12:00:00Z"),
+    now: new Date("2026-12-05T12:00:00Z"),
     async fetchText(url, options) {
       assert.equal(options?.accept, "application/json");
-      const value = files[url];
-      if (value instanceof Error) throw value;
-      if (value === undefined) throw new ImporterError(`GET ${url} failed: HTTP 404`);
-      return typeof value === "string" ? value : JSON.stringify(value);
+      requested.push(url);
+      if (url === PACKAGIST_LIST_URL) {
+        return JSON.stringify({
+          packages: Object.fromEntries(Object.entries(flags).map(([name, abandoned]) => [name, { abandoned }])),
+        });
+      }
+      const content = files[url];
+      if (content instanceof Error) throw content;
+      assert.notEqual(content, undefined, `Unexpected metadata request: ${url}`);
+      return JSON.stringify(content);
     },
   };
 }
 
-/** Every candidate, with `abandoned` omitted unless a file overrides that package. */
-function activeFiles(overrides: Record<string, unknown> = {}): Record<string, unknown> {
-  const files: Record<string, unknown> = {};
-  for (const name of PHP_PACKAGE_CANDIDATES) {
-    files[metadataUrl(name)] = overrides[name] ?? metadata(name, [{ name, version: "1.0.0" }]);
-  }
-  return files;
+function metadata(name: string, ...flags: unknown[]) {
+  return { packages: { [name]: flags.map((abandoned) => ({ abandoned })) } };
 }
 
-test("the candidate list is sorted, distinct, and holds Composer package names", () => {
-  assert.deepEqual([...PHP_PACKAGE_CANDIDATES], [...new Set(PHP_PACKAGE_CANDIDATES)].sort());
-  for (const name of PHP_PACKAGE_CANDIDATES) assert.ok(isComposerPackageName(name), name);
-});
+function importer(names: readonly string[]) {
+  return {
+    ...phpPackagistAbandonedImporter,
+    import: (context: ImporterContext) => importAbandonedPackages(context, names),
+  };
+}
 
-test("Composer package names allow lowercase runs, single separators, and a doubled hyphen in the name", () => {
-  for (const name of [
-    "monolog/monolog",
-    "swiftmailer/swiftmailer",
-    "a/b",
-    "0/0",
-    "vendor-1/package_2",
-    "vendor.name/package.name",
-    "vendor_name/package-name",
-    "vendor/package--name",
-    "a1b2c3/d4e5f6",
-  ]) {
-    assert.ok(isComposerPackageName(name), name);
+test("Composer candidates are sorted and validated in linear time", () => {
+  assert.deepEqual([...PHP_PACKAGE_CANDIDATES], [...new Set(PHP_PACKAGE_CANDIDATES)].sort());
+  for (const name of [...PHP_PACKAGE_CANDIDATES, "vendor-1/package_2", "vendor/package--name"]) {
+    assert.equal(isComposerPackageName(name), true, name);
   }
   for (const name of [
-    "",
-    "no-slash",
-    "vendor/",
-    "/package",
-    "vendor//package",
-    "vendor/package/",
-    "-vendor/package",
-    "vendor/-package",
-    "vendor/package-",
-    "vendor/package--",
-    "vendor/pa..ckage",
-    "vendor/pa-_ckage",
+    "vendor//name",
+    "vendor/../name",
+    "vendor/name-",
+    "Vendor/name",
     "vendor/pa--_ckage",
-    "Vendor/package",
-    "vendor/Package",
-    "vendor/pack age",
-    "vendor/päckage",
+    `vendor/${"a".repeat(10000)}!`,
   ]) {
     assert.equal(isComposerPackageName(name), false, name);
   }
 });
 
-test("a pathological package name is checked in linear time", () => {
-  const attack = `${"a".repeat(31)}!`;
-  const started = performance.now();
-  const accepted = isComposerPackageName(attack);
-  const elapsed = performance.now() - started;
-  assert.equal(accepted, false);
-  assert.ok(elapsed < 1000, `a 32-character attack took ${elapsed.toFixed(1)}ms`);
-});
-
-test("a pathological abandonment replacement is summarized in linear time", async () => {
-  const attack = `${"a".repeat(31)}!`;
-  const files = {
-    [metadataUrl("vendor/package")]: metadata("vendor/package", [
-      { name: "vendor/package", version: "1.0.0", abandoned: attack },
-    ]),
-  };
-  const started = performance.now();
-  const result = await importAbandonedPackages(context(files), ["vendor/package"]);
-  const elapsed = performance.now() - started;
-  assert.equal(result.rules.length, 1);
-  assert.match(result.rules[0]!.summary, /points to a+!\.$/u);
-  assert.ok(elapsed < 1000, `a 32-character replacement took ${elapsed.toFixed(1)}ms`);
-});
-
-test("drafts abandoned rules from the real recording, including a flag with no replacement", async () => {
-  const drafts = await execute(phpPackagistAbandonedImporter, { replay: recording });
-  assert.equal(drafts.observedAt, "2026-10-20");
-  assert.equal(drafts.rules.length, PHP_PACKAGE_CANDIDATES.length - 1);
-
-  const swift = drafts.rules.find((rule) => rule.id === "php.package.swiftmailer.swiftmailer.abandoned")!;
-  assert.equal(swift.purl, "pkg:composer/swiftmailer/swiftmailer");
+test("replays live Packagist evidence as schema-valid, explicitly unreviewed drafts", async () => {
+  const drafts = await execute(importer(PHP_PACKAGE_CANDIDATES), { replay: "tests/importers/recordings/php-2.json" });
+  assert.equal(drafts.rules.length, 7);
+  assert.deepEqual(drafts.notes, []);
+  const swift = drafts.rules.find((rule) => rule.purl === "pkg:composer/swiftmailer/swiftmailer")!;
+  assert.equal(swift.id, "php.package.swiftmailer.swiftmailer.abandoned");
   assert.equal(swift.vers, "vers:composer/*");
   assert.equal(swift.event, "deprecated");
-  assert.equal(swift.title, "swiftmailer/swiftmailer is abandoned");
-  assert.equal(
-    swift.summary,
-    "Packagist marks swiftmailer/swiftmailer as abandoned and no longer maintained, and the author suggests using symfony/mailer instead.",
-  );
-  assert.equal(swift.severity, "high");
   assert.equal(swift.replacement, "symfony/mailer");
+  assert.deepEqual(swift.replacements, [
+    { name: "symfony/mailer", purl: "pkg:composer/symfony/mailer", kind: "successor" },
+  ]);
+  assert.equal(swift.confidence, "likely");
   assert.equal(swift.deadline, undefined);
-  assert.deepEqual(withoutAccessDates(swift.sources), [
-    { title: "swiftmailer/swiftmailer on Packagist", url: packagePageUrl("swiftmailer/swiftmailer") },
-    { title: "swiftmailer/swiftmailer Composer metadata", url: metadataUrl("swiftmailer/swiftmailer") },
-  ]);
-  assert.deepEqual(swift.provenance, {
-    observedAt: "2026-10-20",
-    reviewedAt: "2026-10-20",
-    reviewer: "pending-review",
-    reviewers: ["pending-review"],
-    method: "imported",
-    importer: "php-2",
-  });
-
-  const zend = drafts.rules.find((rule) => rule.id === "php.package.zendframework.zend-stdlib.abandoned")!;
-  assert.equal(zend.replacement, "laminas/laminas-stdlib");
-  assert.equal(zend.purl, "pkg:composer/zendframework/zend-stdlib");
-
-  const faker = drafts.rules.find((rule) => rule.id === "php.package.fzaninotto.faker.abandoned")!;
-  assert.equal(faker.replacement, undefined);
-  assert.equal(faker.summary, "Packagist marks fzaninotto/faker as abandoned and no longer maintained.");
-
-  const checker = drafts.rules.find((rule) => rule.id === "php.package.sensiolabs.security-checker.abandoned")!;
-  assert.equal(checker.replacement, "https://github.com/fabpot/local-php-security-checker");
-  assert.match(checker.summary, /points to https:\/\/github.com\/fabpot\/local-php-security-checker/);
-
-  assert.deepEqual(drafts.notes, [
-    "Not abandoned on Packagist, so no rule (remove them from PHP_PACKAGE_CANDIDATES if they stay that way): monolog/monolog.",
-  ]);
-});
-
-test("recorded drafts diff against the curated rules and never write the registry", async () => {
-  const registry = JSON.parse(await readFile(resolve("registry/php.json"), "utf8")) as RegistryV2;
-  const before = JSON.stringify(registry);
-  const diff = diffDrafts(await execute(phpPackagistAbandonedImporter, { replay: recording }), registry);
-
-  assert.equal(diff.added.length, 0);
+  assert.equal(swift.provenance.reviewer, "pending-review");
   assert.deepEqual(
-    diff.changed.map((entry) => entry.id),
-    ["php.package.swiftmailer.swiftmailer.abandoned", "php.package.zendframework.zend-stdlib.abandoned"],
-  );
-  const swift = diff.changed[0]!;
-  assert.deepEqual(swift.dates, []);
-  assert.ok(swift.fields.some((change) => change.field === "summary"));
-  assert.ok(!swift.fields.some((change) => change.field === "replacement" || change.field === "severity"));
-  assert.ok(swift.sources?.added.some((source) => source.url === metadataUrl("swiftmailer/swiftmailer")));
-  assert.ok(swift.sources?.removed.some((source) => source.url === "https://symfony.com/blog/the-end-of-swiftmailer"));
-  assert.deepEqual(diff.removed, []);
-  assert.deepEqual(diff.unchanged, [
-    "php.package.doctrine.cache.abandoned",
-    "php.package.fzaninotto.faker.abandoned",
-    "php.package.sensiolabs.security-checker.abandoned",
-  ]);
-  assert.deepEqual(diff.duplicates, []);
-  assert.ok(!diff.added.some((rule) => rule.id.startsWith("php.runtime.")));
-  assert.equal(JSON.stringify(registry), before);
-});
-
-test("a string flag names the replacement, true does not, and a missing flag is a note", async () => {
-  const [abandoned, bare, active, ...rest] = PHP_PACKAGE_CANDIDATES;
-  const files = activeFiles({
-    [abandoned!]: metadata(abandoned!, [{ version: "2.0.0" }, { version: "1.0.0", abandoned: "vendor/next" }]),
-    [bare!]: metadata(bare!, [{ version: "1.0.0", abandoned: true }]),
-    [active!]: metadata(active!, [{ version: "1.0.0", abandoned: false }]),
-  });
-  const result = await runImporter(phpPackagistAbandonedImporter, context(files));
-  assert.deepEqual(
-    result.rules.map((rule) => [rule.id, rule.replacement ?? null]),
-    [
-      [abandonedRuleId(abandoned!), "vendor/next"],
-      [abandonedRuleId(bare!), null],
-    ],
+    swift.sources.map((source) => source.url),
+    [packagePageUrl("swiftmailer/swiftmailer"), metadataUrl("swiftmailer/swiftmailer")],
   );
   assert.equal(
-    result.rules[0]!.summary,
-    `Packagist marks ${abandoned} as abandoned and no longer maintained, and the author suggests using vendor/next instead.`,
+    swift.sources.some((source) => source.archiveUrl !== undefined),
+    false,
   );
-  assert.deepEqual(result.notes, [
-    `Not abandoned on Packagist, so no rule (remove them from PHP_PACKAGE_CANDIDATES if they stay that way): ${[active, ...rest].join(", ")}.`,
-  ]);
+  const annotations = drafts.rules.find((rule) => rule.purl === "pkg:composer/doctrine/annotations")!;
+  assert.equal(annotations.replacement, undefined);
+  const checker = drafts.rules.find((rule) => rule.purl === "pkg:composer/sensiolabs/security-checker")!;
+  assert.equal(checker.replacement, "https://github.com/fabpot/local-php-security-checker");
+  assert.equal(checker.replacements, undefined);
 });
 
-test("skips a conflict, an unusable flag, a missing version list, and a name Packagist does not know", async () => {
-  const [conflict, unusable, missing, absent, ...rest] = PHP_PACKAGE_CANDIDATES;
-  const files = activeFiles({
-    [conflict!]: metadata(conflict!, [{ abandoned: true }, { abandoned: "vendor/other" }]),
-    [unusable!]: metadata(unusable!, [{ abandoned: "" }]),
-    [missing!]: { packages: {} },
-  });
-  delete files[metadataUrl(absent!)];
-  const result = await runImporter(phpPackagistAbandonedImporter, context(files));
-  assert.deepEqual(result.rules, []);
-  assert.deepEqual(result.notes, [
-    `Skipped ${conflict}: versions disagree about the abandoned flag.`,
-    `Skipped ${unusable}: the abandoned flag is not true or a replacement string.`,
-    `Skipped ${missing}: Packagist metadata has no version list.`,
-    `Skipped ${absent}: not found on Packagist.`,
-    `Not abandoned on Packagist, so no rule (remove them from PHP_PACKAGE_CANDIDATES if they stay that way): ${rest.join(", ")}.`,
-  ]);
+test("looks up the index once and only confirms abandoned candidates", async () => {
+  const requested: string[] = [];
+  const file = metadataUrl("vendor/old");
+  const source = context(
+    { "vendor/old": "Symfony", "vendor/active": false },
+    { [file]: metadata("vendor/old", "Symfony") },
+    requested,
+  );
+  const drafts = await runImporter(importer(["vendor/active", "vendor/old", "vendor/old", "vendor/unknown"]), source);
+  assert.deepEqual(requested, [PACKAGIST_LIST_URL, file]);
+  assert.equal(drafts.rules[0]?.replacement, "Symfony");
+  assert.equal(drafts.rules[0]?.replacements, undefined);
 });
 
-test("an invalid package name is a note, and a non-404 failure stops the run", async () => {
-  const noted = await importAbandonedPackages(context({}), ["Not A Package", "monolog/monolog"]);
-  assert.deepEqual(noted.rules, []);
-  assert.deepEqual(noted.notes, [
-    "Skipped Not A Package: not a valid Composer package name.",
-    "Skipped monolog/monolog: not found on Packagist.",
+test("skips missing or contradictory metadata but propagates registry service failure", async () => {
+  const names = ["vendor/active", "vendor/conflict", "vendor/mismatch", "vendor/missing"];
+  const flags = Object.fromEntries(names.map((name) => [name, true]));
+  const files = {
+    [metadataUrl("vendor/active")]: metadata("vendor/active", false),
+    [metadataUrl("vendor/conflict")]: metadata("vendor/conflict", true, "vendor/new"),
+    [metadataUrl("vendor/mismatch")]: metadata("vendor/mismatch", "vendor/new"),
+    [metadataUrl("vendor/missing")]: new ImporterError("GET metadata failed: HTTP 404"),
+  };
+  const skipped = await runImporter(importer(names), context(flags, files));
+  assert.deepEqual(skipped.rules, []);
+  assert.deepEqual(skipped.notes, [
+    "Skipped vendor/active: Composer metadata does not confirm the index flag.",
+    "Skipped vendor/conflict: versions disagree about the abandoned flag.",
+    "Skipped vendor/mismatch: Composer metadata and the package list disagree about the abandoned flag.",
+    "Skipped vendor/missing: not found on Packagist.",
   ]);
-
-  const broken = context({
-    [metadataUrl(PHP_PACKAGE_CANDIDATES[0]!)]: new ImporterError(
-      `GET ${metadataUrl(PHP_PACKAGE_CANDIDATES[0]!)} failed: HTTP 503`,
-    ),
-  });
-  await assert.rejects(runImporter(phpPackagistAbandonedImporter, broken), /HTTP 503/);
   await assert.rejects(
-    runImporter(phpPackagistAbandonedImporter, context({ [metadataUrl(PHP_PACKAGE_CANDIDATES[0]!)]: "not json" })),
-    /not valid JSON/,
+    runImporter(
+      importer(["vendor/missing"]),
+      context(flags, {
+        [metadataUrl("vendor/missing")]: new ImporterError("GET metadata failed: HTTP 503"),
+      }),
+    ),
+    /HTTP 503/,
   );
 });

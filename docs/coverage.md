@@ -74,6 +74,14 @@ node dist/tools/coverage/runtimes.js
 
 The checker reads only local expected JSON and `registry/`. It does not fetch the network. Exit code `0` means complete, `1` means at least one in-scope runtime still has a gap (the docs table is still written with `--write-docs`), and `2` means a checker or write error.
 
+## Grouped release rules
+
+The release-line audit recorded six grouped rules with individual dates and 47 without on December 5, 2026. Run `node dist/tools/release-lines-audit.js` after building to list the grouped rules, misleading single-line titles, and coverage gaps. Official GitHub Actions have their own coverage inventory.
+
+The database and base operating-system snapshots under `tools/coverage/expected/` record support dates from project sources. If a database and its official image already have rules based on the same upstream engine policy, the report checks the two identities separately. Operating-system support and independent image policies have separate scopes. A month-only date remains month precision in the reviewed list, and a policy without a dated end stays undated.
+
+`ebb versions` lists a dated line from a grouped rule when that rule's range covers the whole line. The line uses the recorded date, while versions lacking individual evidence keep their existing undated result. The audit still lists the underlying grouped rule and its VERS range.
+
 ## Infrastructure lifecycle coverage
 
 The [infrastructure API](https://velella.sh/ebb/api/v1/infrastructure.json) lists the lifecycle rules for these products. Pass the PURL for the release or support scope you are checking to `check(purl, version)`. A product without a rule has no recorded lifecycle verdict.
@@ -242,6 +250,52 @@ A candidate check installs the built npm tarball and validates representative ma
 The [generated coverage report](coverage-report.md) carries the current tables, signed snapshot totals and recorded gaps. The [dated inventory evidence at 2156bf4](https://github.com/velella-sh/ebb/blob/2156bf4/docs/coverage-inventories.md) keeps the original per-product source notes, investigated dates, first-batch identifiers and before/after counts for reproducibility.
 
 Compare exact PURLs across all registries in an identified checkout and a pinned signed bundle. Count rules for each PURL, including a zero when no rule covers the product. Record evidence access day, release identifiers and checksums, and describe each known gap before proposing new ranges. Treat the archived counts as dated observations. Match and nonmatch examples come from published versions where available, with synthetic comparator boundaries labeled separately. Compare the installed tarball with signed site API examples.
+
+### Top 20 gaps
+
+The 2026-12-05 UTC ranking used main at [3a48ff6](https://github.com/velella-sh/ebb/tree/3a48ff6b98fe7cf4e7cabfd64c49afc856347cf6) and the [December 4 coverage artifact](https://github.com/velella-sh/ebb/actions/runs/47286959499). The 754 published gap keys include 583 absent from the checkout report, comprising 545 text successor entries, 37 release-line entries and one stale-rule entry. This compares report keys. It leaves questions about vendor evidence and any change in report classification to the relevant review batch. The checkout reports 230 total gaps and the scoped ranking yields 50 rows. A replay using the registry and issue inputs at [5456c11](https://github.com/velella-sh/ebb/tree/5456c115d9e41528e5b8490ea1fc4ef54eaa9f66) reproduced the counts and all 20 rows in the same order.
+
+The [ranking tool](https://github.com/velella-sh/ebb/blob/main/tools/coverage/rank.ts) scores the documented UTC day, distinct linked open requests, and a cited evidence URL. Existing stale reviews are immediately due. Month-only or absent boundaries contribute no date urgency. Ties use the known distance to the boundary and then the stable gap key. The [machine-readable inventory](https://github.com/velella-sh/ebb/blob/main/tools/coverage/inventory-gaps.json) transcribes the unresolved portions of the [dated source notes](https://github.com/velella-sh/ebb/blob/2156bf4/docs/coverage-inventories.md). Where a covered phase can be checked, the tool requires the full affected range and the same event and day.
+
+The queue records candidate work, the vendor phase and the published date precision. Adding a rule requires a verified archive, explicit confidence and a review record. The four Rust sources still identify the crates as unmaintained. Their existing review dates remain until the re-review is recorded. The previously stale Rust toolchain rule was reviewed on 2026-11-28.
+
+| Rank | Gap | Registry | Batch | Score | Evidence |
+| ---: | --- | --- | --- | ---: | --- |
+| 1 | `mariadb-community-10.6` | `database.json` | `gaps-to-rules-4` | 367 | [Source](https://mariadb.org/about/#maintenance-policy) |
+| 2 | `rust.crate.ansi-term.unmaintained` | `rust.json` | `gaps-to-rules-7` | 367 | [Source](https://rustsec.org/advisories/RUSTSEC-2021-0139.html) |
+| 3 | `rust.crate.atty.unmaintained` | `rust.json` | `gaps-to-rules-7` | 367 | [Source](https://rustsec.org/advisories/RUSTSEC-2024-0375.html) |
+| 4 | `rust.crate.failure.unmaintained` | `rust.json` | `gaps-to-rules-7` | 367 | [Source](https://rustsec.org/advisories/RUSTSEC-2020-0036.html) |
+| 5 | `rust.crate.tempdir.unmaintained` | `rust.json` | `gaps-to-rules-7` | 367 | [Source](https://rustsec.org/advisories/RUSTSEC-2018-0017.html) |
+| 6 | `azure-postgresql-14-standard` | `database.json` | `gaps-to-rules-4` | 310 | [Source](https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/concepts-version-policy#support-policy) |
+| 7 | `cloud-sql-postgresql-14-extended-start` | `database.json` | `gaps-to-rules-4` | 309 | [Source](https://docs.cloud.google.com/sql/docs/postgres/db-versions) |
+| 8 | `mariadb-community-10.11` | `database.json` | `gaps-to-rules-4` | 2 | [Source](https://mariadb.org/about/#maintenance-policy) |
+| 9 | `aurora-15-standard` | `database.json` | `gaps-to-rules-4` | 2 | [Source](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html) |
+| 10 | `mariadb-community-11.8` | `database.json` | `gaps-to-rules-4` | 2 | [Source](https://mariadb.org/about/#maintenance-policy) |
+| 11 | `mariadb-community-11.4` | `database.json` | `gaps-to-rules-4` | 2 | [Source](https://mariadb.org/about/#maintenance-policy) |
+| 12 | `mariadb-community-12.3` | `database.json` | `gaps-to-rules-4` | 2 | [Source](https://mariadb.org/about/#maintenance-policy) |
+| 13 | `cloud-sql-postgresql-14-deprecation` | `database.json` | `gaps-to-rules-4` | 2 | [Source](https://docs.cloud.google.com/sql/docs/postgres/db-versions) |
+| 14 | `aurora-15-extended` | `database.json` | `gaps-to-rules-4` | 2 | [Source](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html) |
+| 15 | `azure-postgresql-14-extended` | `database.json` | `gaps-to-rules-4` | 1 | [Source](https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/extended-support) |
+| 16 | `ef6-6.0` | `dotnet.json` | `gaps-to-rules-5` | 1 | [Source](https://learn.microsoft.com/en-us/ef/efcore-and-ef6/support) |
+| 17 | `ef6-6.1` | `dotnet.json` | `gaps-to-rules-5` | 1 | [Source](https://learn.microsoft.com/en-us/ef/efcore-and-ef6/support) |
+| 18 | `ef6-6.2` | `dotnet.json` | `gaps-to-rules-5` | 1 | [Source](https://learn.microsoft.com/en-us/ef/efcore-and-ef6/support) |
+| 19 | `ef6-6.3` | `dotnet.json` | `gaps-to-rules-5` | 1 | [Source](https://learn.microsoft.com/en-us/ef/efcore-and-ef6/support) |
+| 20 | `ef6-6.4` | `dotnet.json` | `gaps-to-rules-5` | 1 | [Source](https://learn.microsoft.com/en-us/ef/efcore-and-ef6/support) |
+
+The managed-database research confirms the Aurora 15 standard boundary and the narrower paid tier currently naming 15.10. Azure confirms the PostgreSQL 14 standard end and describes Extended Support separately. The Extended Support page gives no PostgreSQL 14 end day. Cloud SQL labels its February 2027 phase transition and February 2030 deprecation separately. MariaDB candidate days come from the Foundation’s Community column, and the proposed rule scope still needs review against the binary and source release notes. Microsoft confirms EF6 6.0–6.4 are unsupported and gives no end day. [Aurora](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html) · [Azure](https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/extended-support) · [Cloud SQL](https://docs.cloud.google.com/sql/docs/postgres/db-versions) · [MariaDB](https://mariadb.org/about/#maintenance-policy) · [EF6](https://learn.microsoft.com/en-us/ef/efcore-and-ef6/support)
+
+The Rust review read the original advisory and linked project notice for each crate. The failure and tempdir repositories are archived. The ansi_term maintainer’s notice and atty’s committed documentation are the primary starting points for reviewing the other two rules. [failure](https://github.com/rust-lang-deprecated/failure/pull/347) · [tempdir](https://github.com/rust-lang-deprecated/tempdir/pull/46) · [ansi_term](https://github.com/ogham/rust-ansi-term/issues/72) · [atty](https://github.com/softprops/atty/commit/5bfdbe9e48c6ca6a4909e8d5b04f5e843a257e93)
+
+The current checked-in importer drafts yield zero unreviewed additions after the registry and acknowledgment comparison. The importer batch can use the same filter when it receives new drafts. MySQL 8.4 remains in the ranked queue. Oracle describes separate Premier and Extended support, and the Community identity still needs its own confirmed day. Rows outside the defined database, .NET, importer and stale-review batches stay in the ranked output. [MySQL release model](https://dev.mysql.com/doc/refman/8.4/en/mysql-releases.html)
+
+The archived coverage artifact holds the baseline `coverage-report.json` with SHA-256 `f6fa6c8ce2953693f7c8fc7f4cf1a94d9755ea0481cd322db310416ed1412a58`. The product-request and open importer-issue snapshots were both empty on the reference run. From the pinned registry checkout with this ranker available, run:
+
+```sh
+node dist/tools/coverage/rank.js --as-of 2026-12-05 \
+  --checkout 3a48ff6b98fe7cf4e7cabfd64c49afc856347cf6 \
+  --baseline /tmp/coverage-report.json --out /tmp/coverage-rank.json \
+  --top /tmp/top-gaps.json
+```
 
 ### Databases
 

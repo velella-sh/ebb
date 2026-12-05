@@ -8,6 +8,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: pre-commit-e2e-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
   pre-commit-e2e:
     name: Pre-commit Hook E2E
@@ -20,7 +24,7 @@ jobs:
           fetch-depth: 0
 
       - name: Setup Node
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
 
@@ -33,7 +37,7 @@ jobs:
         run: |
           npm ci
           npm run build
-          pip install pre-commit==3.8.0
+          python -m pip install --require-hashes -r .github/requirements/pre-commit.txt
 
       - name: Test pre-commit hook in clean repository
         run: |

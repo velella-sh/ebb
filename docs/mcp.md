@@ -150,6 +150,12 @@ The server provides these tools over JSON-RPC 2.0:
 | `sources_of` | Call to inspect authoritative sources, archive snapshot URLs, health status, and review provenance for a lifecycle rule. |
 | `upcoming` | Call before planning upgrades to list scheduled deprecation and end-of-life deadlines within a time window. |
 
+### Common structured fields
+
+Every successful built-in tool reports `asOf` and `dataVersion` in `structuredContent`. `asOf` is the input reference day for date-aware queries. For queries without a date input, it is the UTC day of the request. `dataVersion` identifies the dataset in the response. `diff` uses the destination version or `null` for an unversioned file, and compatibility and prediction tools identify their bundled evidence.
+
+Where available, `sourceUrls` lists evidence URLs as strings. Detailed `sources`, `evidence` and `provenance` objects retain their existing fields. Lifecycle matches in `check`, `check_all` and `check_install` use `deadline`, with the old `date` alias kept for compatibility. Older clients can continue parsing text results.
+
 ### `check`
 Call before installing or upgrading a package or runtime version. Checks against known end-of-life and deprecation dates.
 

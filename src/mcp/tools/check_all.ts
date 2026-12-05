@@ -1,6 +1,6 @@
 import { EbbError } from "../../errors.js";
 import { asOf, checkAll, type CheckAllItem } from "../../index.js";
-import { formatCheckAllResult, toolError } from "../format.js";
+import { formatCheckAllResult, toolError, withLifecycleFields } from "../format.js";
 import type { McpTool, McpToolResult } from "../types.js";
 import { extractPurlAndVersion } from "./check.js";
 import { isIsoDate } from "../../registry.js";
@@ -92,7 +92,7 @@ export const checkAllTool: McpTool = {
         results: { type: "array" },
         summary: { type: "object" },
         provenance: { type: "object" },
-        dataVersion: { type: "string" },
+        sourceUrls: { type: "array", items: { type: "string" } },
       },
       required: ["results", "summary", "provenance"],
     },
@@ -127,7 +127,11 @@ export const checkAllTool: McpTool = {
             text: JSON.stringify(result, null, 2),
           },
         ],
-        structuredContent: result as unknown as Record<string, unknown>,
+        structuredContent: {
+          ...result,
+          sourceUrls: result.provenance.sources,
+          results: result.results.map((entry) => ("provenance" in entry ? withLifecycleFields(entry) : entry)),
+        },
         isError: false,
       };
     } catch (err) {

@@ -31,6 +31,9 @@ export function check(purlOrName: string, version: string, options?: CheckOption
 export function check(purlOrName: string, version: string, asOf?: string): CheckResult;
 
 // @public
+export function check(purlOrName: string, version?: string, options?: CheckOptions): CheckResult | VersionlessCheckResult;
+
+// @public
 export function checkAll(items: Iterable<CheckAllItem>, options?: CheckOptions): CheckAllResult;
 
 // @public
@@ -123,6 +126,7 @@ export interface EbbInstance {
     check(purlOrName: string, version: string, options?: CheckOptions): CheckResult;
     // @deprecated
     check(purlOrName: string, version: string, asOf?: string): CheckResult;
+    check(purlOrName: string, version?: string, options?: CheckOptions): CheckResult | VersionlessCheckResult;
     checkAll(items: Iterable<CheckAllItem>): CheckAllResult;
     readonly loadedEcosystems: readonly string[];
     replacementFor(purl: string, version: string): string | null;
@@ -154,6 +158,9 @@ export interface EvidenceSource {
 //
 // @public
 export type LifecycleEvent = (typeof lifecycleEvents)[number];
+
+// @public
+export type NoSuccessor = NonNullable<RegistryV2Rule["noSuccessor"]>;
 
 // @public
 export function preload(ecosystems?: readonly string[]): Promise<void>;
@@ -273,6 +280,18 @@ export interface ReleaseLine {
 
 // @public
 export type ReleaseLineStatus = "ended" | "ending" | "no-known-end";
+
+// @public
+export interface ReplacementDetails {
+    noSuccessor?: NoSuccessor;
+    replacement: string | null;
+    replacements: ReplacementItem[];
+}
+
+// @public
+export function replacementFor(purl: string, version: string, options: {
+    details: true;
+}): ReplacementDetails;
 
 // @public
 export function replacementFor(purl: string, version: string): string | null;
@@ -511,6 +530,15 @@ export interface UpcomingResult {
     readonly items: UpcomingItem[];
     readonly until: string;
     readonly within: string;
+}
+
+// @public
+export interface VersionlessCheckResult {
+    asOf?: string;
+    candidateRuleIds?: string[];
+    matches: CheckMatch[];
+    status: Exclude<CheckStatus, "ok"> | "version-dependent" | "no-data";
+    version: null;
 }
 
 // @public

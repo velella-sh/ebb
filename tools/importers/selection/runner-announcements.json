@@ -1,0 +1,141 @@
+{
+  "source": "https://github.com/actions/runner-images/blob/237b61eac51a84fe74d93db2fa0b93a812d3803d/README.md",
+  "observedAt": "2026-12-05",
+  "evidence": [
+    {
+      "url": "https://raw.githubusercontent.com/actions/runner-images/main/README.md",
+      "sha256": "602bdf1fe8f61569c2defb1546e5c59736990493983b920d88fdf08b21489d77"
+    },
+    {
+      "url": "https://api.github.com/repos/actions/runner-images/issues/3287",
+      "sha256": "3604e3fb1c83f5e5821cd257281e7a9677697d18755942f1909cb60dd80ed6da"
+    },
+    {
+      "url": "https://api.github.com/repos/actions/runner-images/issues/5238",
+      "sha256": "4fd0d27f32a17e09541135077e888e1575e7945329f2426493915ef3f9ae0dde"
+    },
+    {
+      "url": "https://api.github.com/repos/actions/runner-images/issues/5583",
+      "sha256": "abeb65b76c48b6f7a4933487fb5fa53635f88247366eea82656cdbfb5a42870f"
+    },
+    {
+      "url": "https://api.github.com/repos/actions/runner-images/issues/6002",
+      "sha256": "2d70ed5283488600a1fc899f1e89c8911752413b08119ae007c2494db4d55d53"
+    },
+    {
+      "url": "https://api.github.com/repos/actions/runner-images/issues/10721",
+      "sha256": "af382da2fbeb38df3e53424a3bd1dd1c2e3c4630d782e31ab5322d29a52d1fcc"
+    },
+    {
+      "url": "https://api.github.com/repos/actions/runner-images/issues/11101",
+      "sha256": "173c6e540cc85f61940d26ce10183d2223d55bdda948690ec836de2ac8824693"
+    },
+    {
+      "url": "https://api.github.com/repos/actions/runner-images/issues/12045",
+      "sha256": "88d8b24ad67d8bd3330412241dd24fb5d25f4b4a5228f1d4deda7bfa2a36a865"
+    },
+    {
+      "url": "https://api.github.com/repos/actions/runner-images/issues/13046",
+      "sha256": "a3dda38282ca8eaf4d3fbd3f32fad099225a5f51213145cfbad18b36874c0701"
+    },
+    {
+      "url": "https://api.github.com/repos/actions/runner-images/issues/13518",
+      "sha256": "153c8b84fa65a96c37c821027c7acc4128b07a9feaf63d4d2e1ba2a745c5c937"
+    },
+    {
+      "url": "https://api.github.com/repos/actions/runner-images/issues/14254",
+      "sha256": "f8d3936a0235c263138d3e0f551276f2757d472e33b72cd7d87119597938088d"
+    },
+    {
+      "url": "https://api.github.com/repos/actions/runner-images/issues/15456",
+      "sha256": "2041b6ec28c679a13a3f67b5af69596b181183355b022dbd2f0645c14bf9d25d"
+    }
+  ],
+  "rows": [
+    {
+      "issue": 3287,
+      "label": "ubuntu-16.04",
+      "deadline": "2021-09-20"
+    },
+    {
+      "issue": 5238,
+      "label": "windows-2016",
+      "deadline": "2022-04-01"
+    },
+    {
+      "issue": 5583,
+      "label": "macos-10.15",
+      "deadline": "2022-12-01"
+    },
+    {
+      "issue": 6002,
+      "label": "ubuntu-18.04",
+      "reason": "GitHub's issue headline and Target date disagree (April 3 and April 1, 2023)."
+    },
+    {
+      "issue": 10721,
+      "label": "macos-12",
+      "deadline": "2024-12-03"
+    },
+    {
+      "issue": 11101,
+      "label": "ubuntu-20.04",
+      "deadline": "2025-04-15"
+    },
+    {
+      "issue": 12045,
+      "label": "windows-2019",
+      "deadline": "2025-06-30"
+    },
+    {
+      "issue": 13046,
+      "label": "macos-13",
+      "reason": "GitHub's issue body and Target date disagree (December 8 and December 4, 2025)."
+    },
+    {
+      "issue": 13518,
+      "label": "macos-14",
+      "deadline": "2026-11-02"
+    },
+    {
+      "issue": 13518,
+      "label": "macos-14-large",
+      "deadline": "2026-11-02"
+    },
+    {
+      "issue": 13518,
+      "label": "macos-14-xlarge",
+      "deadline": "2026-11-02"
+    },
+    {
+      "issue": 14254,
+      "label": "ubuntu-22.04",
+      "deadline": "2027-04-17"
+    },
+    {
+      "issue": 14254,
+      "label": "ubuntu-22.04-arm",
+      "deadline": "2027-04-17"
+    },
+    {
+      "issue": 15456,
+      "label": "macos-15",
+      "deadline": "2027-11-29"
+    },
+    {
+      "issue": 15456,
+      "label": "macos-15-intel",
+      "deadline": "2027-11-29"
+    },
+    {
+      "issue": 15456,
+      "label": "macos-15-large",
+      "deadline": "2027-11-29"
+    },
+    {
+      "issue": 15456,
+      "label": "macos-15-xlarge",
+      "deadline": "2027-11-29"
+    }
+  ]
+}

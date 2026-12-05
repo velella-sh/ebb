@@ -97,3 +97,53 @@ node dist/evals/cutoff/record.js --out recordings/cutoff-raw-openai-gpt-4.1-mini
 The manual **Cutoff report record** workflow does the same run on a GitHub runner. It needs the repository secret `OPENAI_API_KEY`, which a repository admin must add. It never runs on push. Give it a `cutoff-YYYY-MM-DD` tag. It records, scores, builds the report, card and audit sample, and uploads them as a candidate artifact. With `publish` set it also creates a draft release with the raw files and `SHA256SUMS`, and refuses to touch an existing release. A maintainer completes the audit before publishing the draft.
 
 After an authorized run, verify the question set and both arms and complete the manual scorer audit. A maintainer can then attach the checked `cutoff-raw-*.json` files and `cutoff-questions.json` (a copy of the exact source question set) to the approved release and publish the generated Markdown and SVG to `docs/cutoff-report.md` and `docs/assets/cutoff-card.svg`. Mizzen uses the report's headline rates to generate the PNG for link previews. Check the deployed page, SVG download and PNG link preview before closing [#822](https://github.com/velella-sh/ebb/issues/822). Live recording and release publication are tracked in [#698](https://github.com/velella-sh/ebb/issues/698) and [#807](https://github.com/velella-sh/ebb/issues/807).
+
+## Audit of the 4 December 2026 run
+
+The SHA-256-verified recording and question-set files linked from the
+[cutoff-2026-12-04 release](https://github.com/velella-sh/ebb/releases/tag/cutoff-2026-12-04)
+account for all 300 recorded replies. Of the 273 replies scored unclear, 272
+were the exact text `PASS` (136 per arm). The remaining reply was `PICK B`
+for the single-choice `swift-003` with-Ebb prompt. The archive stores response
+text and has no provider finish reason. No archived reply shows a refusal or
+a visibly truncated response. Keep the 32-token limit, response instruction
+and scorer for the first monthly method. A longer limit or broader parser
+would leave the dominant source of unclear replies, explicit passes, intact.
+
+The first monthly method is frozen in `evals/cutoff/method.json`. Its control
+question file is byte-identical to the question-set asset in the December
+release. Generate the first-of-month question set from a named signed data
+release and its signed release log:
+
+```sh
+node dist/evals/cutoff/month-questions.js --as-of YYYY-MM-01 \
+  --bundle path/to/ebb-data-YYYY.MM.DD.json \
+  --signature path/to/ebb-data-YYYY.MM.DD.json.sigstore.json \
+  --version YYYY.MM.DD --sha256 <hex-digest> --out month-questions.json
+```
+
+The generated monthly set keeps the frozen choices and refreshes the answer
+key and evidence at the new UTC reference day. Each choice still needs
+supporting evidence. If any choice lacks evidence, the whole question is
+omitted from that month. The report records the resulting denominator for
+each set and retains the frozen control questions for comparison.
+
+## Render a monthly report offline
+
+With the generated monthly questions, frozen control questions and local
+recording files, pass a JSON file with `monthly` and `control` entries.
+Each entry has a `questions` path and a `recordings` array of paths. The
+report requires the same model snapshots for both sets and the method ID
+and digest in every recording.
+
+```sh
+node dist/tools/cutoff-report.js --monthly-input paths.json \
+  --raw-url "https://github.com/velella-sh/ebb/releases/tag/$tag" \
+  --out cutoff-output
+```
+
+This writes the history JSON, updated index, monthly page and card to the
+output directory. It only reads local recordings and includes each raw
+file’s SHA-256 digest in the report. The synthetic preview workflow exercises
+the signer without recording replies, spending credits, or creating a
+release.

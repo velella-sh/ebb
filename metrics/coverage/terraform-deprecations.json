@@ -1,0 +1,2399 @@
+{
+  "aws": {
+    "versions": [
+      "5.100.0",
+      "6.0.0",
+      "6.75.0"
+    ],
+    "totals": {
+      "resource_schemas": {
+        "deprecated": 34,
+        "removed": 20,
+        "covered": 0
+      },
+      "data_source_schemas": {
+        "deprecated": 4,
+        "removed": 1,
+        "covered": 0
+      }
+    },
+    "deprecatedAttributes": 155,
+    "removedAttributes": 146,
+    "findings": [
+      {
+        "provider": "aws",
+        "kind": "resource_schemas",
+        "name": "aws_opsworks_application",
+        "event": "deprecated",
+        "version": "5.100.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/aws/5.100.0/docs/resources/opsworks_application",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "aws",
+        "kind": "resource_schemas",
+        "name": "aws_opsworks_custom_layer",
+        "event": "deprecated",
+        "version": "5.100.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/aws/5.100.0/docs/resources/opsworks_custom_layer",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "aws",
+        "kind": "resource_schemas",
+        "name": "aws_opsworks_ecs_cluster_layer",
+        "event": "deprecated",
+        "version": "5.100.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/aws/5.100.0/docs/resources/opsworks_ecs_cluster_layer",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "aws",
+        "kind": "resource_schemas",
+        "name": "aws_opsworks_ganglia_layer",
+        "event": "deprecated",
+        "version": "5.100.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/aws/5.100.0/docs/resources/opsworks_ganglia_layer",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "aws",
+        "kind": "resource_schemas",
+        "name": "aws_opsworks_haproxy_layer",
+        "event": "deprecated",
+        "version": "5.100.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/aws/5.100.0/docs/resources/opsworks_haproxy_layer",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "aws",
+        "kind": "resource_schemas",
+        "name": "aws_opsworks_instance",
+        "event": "deprecated",
+        "version": "5.100.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/aws/5.100.0/docs/resources/opsworks_instance",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "aws",
+        "kind": "resource_schemas",
+        "name": "aws_opsworks_java_app_layer",
+        "event": "deprecated",
+        "version": "5.100.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/aws/5.100.0/docs/resources/opsworks_java_app_layer",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "aws",
+        "kind": "resource_schemas",
+        "name": "aws_opsworks_memcached_layer",
+        "event": "deprecated",
+        "version": "5.100.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/aws/5.100.0/docs/resources/opsworks_memcached_layer",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "aws",
+        "kind": "resource_schemas",
+        "name": "aws_opsworks_mysql_layer",
+        "event": "deprecated",
+        "version": "5.100.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/aws/5.100.0/docs/resources/opsworks_mysql_layer",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "aws",
+        "kind": "resource_schemas",
+        "name": "aws_opsworks_nodejs_app_layer",
+        "event": "deprecated",
+        "version": "5.100.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/aws/5.100.0/docs/resources/opsworks_nodejs_app_layer",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "aws",
+        "kind": "resource_schemas",
+        "name": "aws_opsworks_permission",
+        "event": "deprecated",
+        "version": "5.100.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/aws/5.100.0/docs/resources/opsworks_permission",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "aws",
+        "kind": "resource_schemas",
+        "name": "aws_opsworks_php_app_layer",
+        "event": "deprecated",
+        "version": "5.100.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/aws/5.100.0/docs/resources/opsworks_php_app_layer",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "aws",
+        "kind": "resource_schemas",
+        "name": "aws_opsworks_rails_app_layer",
+        "event": "deprecated",
+        "version": "5.100.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/aws/5.100.0/docs/resources/opsworks_rails_app_layer",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "aws",
+        "kind": "resource_schemas",
+        "name": "aws_opsworks_rds_db_instance",
+        "event": "deprecated",
+        "version": "5.100.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/aws/5.100.0/docs/resources/opsworks_rds_db_instance",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "aws",
+        "kind": "resource_schemas",
+        "name": "aws_opsworks_stack",
+        "event": "deprecated",
+        "version": "5.100.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/aws/5.100.0/docs/resources/opsworks_stack",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "aws",
+        "kind": "resource_schemas",
+        "name": "aws_opsworks_static_web_layer",
+        "event": "deprecated",
+        "version": "5.100.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/aws/5.100.0/docs/resources/opsworks_static_web_layer",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "aws",
+        "kind": "resource_schemas",
+        "name": "aws_opsworks_user_profile",
+        "event": "deprecated",
+        "version": "5.100.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/aws/5.100.0/docs/resources/opsworks_user_profile",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "aws",
+        "kind": "resource_schemas",
+        "name": "aws_s3_bucket_object",
+        "event": "deprecated",
+        "version": "5.100.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/aws/5.100.0/docs/resources/s3_bucket_object",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "aws",
+        "kind": "resource_schemas",
+        "name": "aws_simpledb_domain",
+        "event": "deprecated",
+        "version": "5.100.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/aws/5.100.0/docs/resources/simpledb_domain",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "aws",
+        "kind": "resource_schemas",
+        "name": "aws_worklink_fleet",
+        "event": "deprecated",
+        "version": "5.100.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/aws/5.100.0/docs/resources/worklink_fleet",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "aws",
+        "kind": "resource_schemas",
+        "name": "aws_worklink_website_certificate_authority_association",
+        "event": "deprecated",
+        "version": "5.100.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/aws/5.100.0/docs/resources/worklink_website_certificate_authority_association",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "aws",
+        "kind": "data_source_schemas",
+        "name": "aws_redshift_service_account",
+        "event": "deprecated",
+        "version": "5.100.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/aws/5.100.0/docs/data-sources/redshift_service_account",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "aws",
+        "kind": "data_source_schemas",
+        "name": "aws_s3_bucket_object",
+        "event": "deprecated",
+        "version": "5.100.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/aws/5.100.0/docs/data-sources/s3_bucket_object",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "aws",
+        "kind": "data_source_schemas",
+        "name": "aws_s3_bucket_objects",
+        "event": "deprecated",
+        "version": "5.100.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/aws/5.100.0/docs/data-sources/s3_bucket_objects",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "aws",
+        "kind": "resource_schemas",
+        "name": "aws_elastictranscoder_pipeline",
+        "event": "deprecated",
+        "version": "6.0.0",
+        "previousVersion": "5.100.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/aws/6.0.0/docs/resources/elastictranscoder_pipeline",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "aws",
+        "kind": "resource_schemas",
+        "name": "aws_elastictranscoder_preset",
+        "event": "deprecated",
+        "version": "6.0.0",
+        "previousVersion": "5.100.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/aws/6.0.0/docs/resources/elastictranscoder_preset",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "aws",
+        "kind": "resource_schemas",
+        "name": "aws_evidently_feature",
+        "event": "deprecated",
+        "version": "6.0.0",
+        "previousVersion": "5.100.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/aws/6.0.0/docs/resources/evidently_feature",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "aws",
+        "kind": "resource_schemas",
+        "name": "aws_evidently_launch",
+        "event": "deprecated",
+        "version": "6.0.0",
+        "previousVersion": "5.100.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/aws/6.0.0/docs/resources/evidently_launch",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "aws",
+        "kind": "resource_schemas",
+        "name": "aws_evidently_project",
+        "event": "deprecated",
+        "version": "6.0.0",
+        "previousVersion": "5.100.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/aws/6.0.0/docs/resources/evidently_project",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "aws",
+        "kind": "resource_schemas",
+        "name": "aws_evidently_segment",
+        "event": "deprecated",
+        "version": "6.0.0",
+        "previousVersion": "5.100.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/aws/6.0.0/docs/resources/evidently_segment",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "aws",
+        "kind": "resource_schemas",
+        "name": "aws_kinesis_analytics_application",
+        "event": "deprecated",
+        "version": "6.0.0",
+        "previousVersion": "5.100.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/aws/6.0.0/docs/resources/kinesis_analytics_application",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "aws",
+        "kind": "resource_schemas",
+        "name": "aws_media_store_container",
+        "event": "deprecated",
+        "version": "6.0.0",
+        "previousVersion": "5.100.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/aws/6.0.0/docs/resources/media_store_container",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "aws",
+        "kind": "resource_schemas",
+        "name": "aws_media_store_container_policy",
+        "event": "deprecated",
+        "version": "6.0.0",
+        "previousVersion": "5.100.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/aws/6.0.0/docs/resources/media_store_container_policy",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "aws",
+        "kind": "resource_schemas",
+        "name": "aws_opsworks_application",
+        "event": "removed",
+        "version": "6.0.0",
+        "previousVersion": "5.100.0",
+        "source": "https://github.com/hashicorp/terraform-provider-aws/releases/tag/v6.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "aws",
+        "kind": "resource_schemas",
+        "name": "aws_opsworks_custom_layer",
+        "event": "removed",
+        "version": "6.0.0",
+        "previousVersion": "5.100.0",
+        "source": "https://github.com/hashicorp/terraform-provider-aws/releases/tag/v6.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "aws",
+        "kind": "resource_schemas",
+        "name": "aws_opsworks_ecs_cluster_layer",
+        "event": "removed",
+        "version": "6.0.0",
+        "previousVersion": "5.100.0",
+        "source": "https://github.com/hashicorp/terraform-provider-aws/releases/tag/v6.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "aws",
+        "kind": "resource_schemas",
+        "name": "aws_opsworks_ganglia_layer",
+        "event": "removed",
+        "version": "6.0.0",
+        "previousVersion": "5.100.0",
+        "source": "https://github.com/hashicorp/terraform-provider-aws/releases/tag/v6.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "aws",
+        "kind": "resource_schemas",
+        "name": "aws_opsworks_haproxy_layer",
+        "event": "removed",
+        "version": "6.0.0",
+        "previousVersion": "5.100.0",
+        "source": "https://github.com/hashicorp/terraform-provider-aws/releases/tag/v6.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "aws",
+        "kind": "resource_schemas",
+        "name": "aws_opsworks_instance",
+        "event": "removed",
+        "version": "6.0.0",
+        "previousVersion": "5.100.0",
+        "source": "https://github.com/hashicorp/terraform-provider-aws/releases/tag/v6.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "aws",
+        "kind": "resource_schemas",
+        "name": "aws_opsworks_java_app_layer",
+        "event": "removed",
+        "version": "6.0.0",
+        "previousVersion": "5.100.0",
+        "source": "https://github.com/hashicorp/terraform-provider-aws/releases/tag/v6.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "aws",
+        "kind": "resource_schemas",
+        "name": "aws_opsworks_memcached_layer",
+        "event": "removed",
+        "version": "6.0.0",
+        "previousVersion": "5.100.0",
+        "source": "https://github.com/hashicorp/terraform-provider-aws/releases/tag/v6.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "aws",
+        "kind": "resource_schemas",
+        "name": "aws_opsworks_mysql_layer",
+        "event": "removed",
+        "version": "6.0.0",
+        "previousVersion": "5.100.0",
+        "source": "https://github.com/hashicorp/terraform-provider-aws/releases/tag/v6.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "aws",
+        "kind": "resource_schemas",
+        "name": "aws_opsworks_nodejs_app_layer",
+        "event": "removed",
+        "version": "6.0.0",
+        "previousVersion": "5.100.0",
+        "source": "https://github.com/hashicorp/terraform-provider-aws/releases/tag/v6.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "aws",
+        "kind": "resource_schemas",
+        "name": "aws_opsworks_permission",
+        "event": "removed",
+        "version": "6.0.0",
+        "previousVersion": "5.100.0",
+        "source": "https://github.com/hashicorp/terraform-provider-aws/releases/tag/v6.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "aws",
+        "kind": "resource_schemas",
+        "name": "aws_opsworks_php_app_layer",
+        "event": "removed",
+        "version": "6.0.0",
+        "previousVersion": "5.100.0",
+        "source": "https://github.com/hashicorp/terraform-provider-aws/releases/tag/v6.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "aws",
+        "kind": "resource_schemas",
+        "name": "aws_opsworks_rails_app_layer",
+        "event": "removed",
+        "version": "6.0.0",
+        "previousVersion": "5.100.0",
+        "source": "https://github.com/hashicorp/terraform-provider-aws/releases/tag/v6.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "aws",
+        "kind": "resource_schemas",
+        "name": "aws_opsworks_rds_db_instance",
+        "event": "removed",
+        "version": "6.0.0",
+        "previousVersion": "5.100.0",
+        "source": "https://github.com/hashicorp/terraform-provider-aws/releases/tag/v6.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "aws",
+        "kind": "resource_schemas",
+        "name": "aws_opsworks_stack",
+        "event": "removed",
+        "version": "6.0.0",
+        "previousVersion": "5.100.0",
+        "source": "https://github.com/hashicorp/terraform-provider-aws/releases/tag/v6.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "aws",
+        "kind": "resource_schemas",
+        "name": "aws_opsworks_static_web_layer",
+        "event": "removed",
+        "version": "6.0.0",
+        "previousVersion": "5.100.0",
+        "source": "https://github.com/hashicorp/terraform-provider-aws/releases/tag/v6.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "aws",
+        "kind": "resource_schemas",
+        "name": "aws_opsworks_user_profile",
+        "event": "removed",
+        "version": "6.0.0",
+        "previousVersion": "5.100.0",
+        "source": "https://github.com/hashicorp/terraform-provider-aws/releases/tag/v6.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "aws",
+        "kind": "resource_schemas",
+        "name": "aws_simpledb_domain",
+        "event": "removed",
+        "version": "6.0.0",
+        "previousVersion": "5.100.0",
+        "source": "https://github.com/hashicorp/terraform-provider-aws/releases/tag/v6.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "aws",
+        "kind": "resource_schemas",
+        "name": "aws_worklink_fleet",
+        "event": "removed",
+        "version": "6.0.0",
+        "previousVersion": "5.100.0",
+        "source": "https://github.com/hashicorp/terraform-provider-aws/releases/tag/v6.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "aws",
+        "kind": "resource_schemas",
+        "name": "aws_worklink_website_certificate_authority_association",
+        "event": "removed",
+        "version": "6.0.0",
+        "previousVersion": "5.100.0",
+        "source": "https://github.com/hashicorp/terraform-provider-aws/releases/tag/v6.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "aws",
+        "kind": "data_source_schemas",
+        "name": "aws_cloudtrail_service_account",
+        "event": "deprecated",
+        "version": "6.0.0",
+        "previousVersion": "5.100.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/aws/6.0.0/docs/data-sources/cloudtrail_service_account",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "aws",
+        "kind": "data_source_schemas",
+        "name": "aws_redshift_service_account",
+        "event": "removed",
+        "version": "6.0.0",
+        "previousVersion": "5.100.0",
+        "source": "https://github.com/hashicorp/terraform-provider-aws/releases/tag/v6.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "aws",
+        "kind": "resource_schemas",
+        "name": "aws_bedrockagentcore_registry",
+        "event": "deprecated",
+        "version": "6.75.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/bedrockagentcore_registry",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "aws",
+        "kind": "resource_schemas",
+        "name": "aws_pinpoint_email_channel",
+        "event": "deprecated",
+        "version": "6.75.0",
+        "previousVersion": "6.0.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/pinpoint_email_channel",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "aws",
+        "kind": "resource_schemas",
+        "name": "aws_pinpoint_email_template",
+        "event": "deprecated",
+        "version": "6.75.0",
+        "previousVersion": "6.0.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/pinpoint_email_template",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "aws",
+        "kind": "resource_schemas",
+        "name": "aws_pinpoint_event_stream",
+        "event": "deprecated",
+        "version": "6.75.0",
+        "previousVersion": "6.0.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/pinpoint_event_stream",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      }
+    ]
+  },
+  "azurerm": {
+    "versions": [
+      "4.81.0",
+      "5.0.0",
+      "5.16.0"
+    ],
+    "totals": {
+      "resource_schemas": {
+        "deprecated": 68,
+        "removed": 38,
+        "covered": 0
+      },
+      "data_source_schemas": {
+        "deprecated": 8,
+        "removed": 6,
+        "covered": 0
+      }
+    },
+    "deprecatedAttributes": 131,
+    "removedAttributes": 373,
+    "findings": [
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_ai_services",
+        "event": "deprecated",
+        "version": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/4.81.0/docs/resources/ai_services",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_app_service",
+        "event": "deprecated",
+        "version": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/4.81.0/docs/resources/app_service",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_app_service_active_slot",
+        "event": "deprecated",
+        "version": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/4.81.0/docs/resources/app_service_active_slot",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_app_service_hybrid_connection",
+        "event": "deprecated",
+        "version": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/4.81.0/docs/resources/app_service_hybrid_connection",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_app_service_plan",
+        "event": "deprecated",
+        "version": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/4.81.0/docs/resources/app_service_plan",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_app_service_slot",
+        "event": "deprecated",
+        "version": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/4.81.0/docs/resources/app_service_slot",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_app_service_source_control_token",
+        "event": "deprecated",
+        "version": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/4.81.0/docs/resources/app_service_source_control_token",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_automation_software_update_configuration",
+        "event": "deprecated",
+        "version": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/4.81.0/docs/resources/automation_software_update_configuration",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_batch_certificate",
+        "event": "deprecated",
+        "version": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/4.81.0/docs/resources/batch_certificate",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_data_protection_backup_instance_postgresql",
+        "event": "deprecated",
+        "version": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/4.81.0/docs/resources/data_protection_backup_instance_postgresql",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_data_protection_backup_policy_postgresql",
+        "event": "deprecated",
+        "version": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/4.81.0/docs/resources/data_protection_backup_policy_postgresql",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_databricks_workspace_customer_managed_key",
+        "event": "deprecated",
+        "version": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/4.81.0/docs/resources/databricks_workspace_customer_managed_key",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_extended_custom_location",
+        "event": "deprecated",
+        "version": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/4.81.0/docs/resources/extended_custom_location",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_function_app",
+        "event": "deprecated",
+        "version": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/4.81.0/docs/resources/function_app",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_function_app_slot",
+        "event": "deprecated",
+        "version": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/4.81.0/docs/resources/function_app_slot",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_hpc_cache",
+        "event": "deprecated",
+        "version": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/4.81.0/docs/resources/hpc_cache",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_hpc_cache_access_policy",
+        "event": "deprecated",
+        "version": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/4.81.0/docs/resources/hpc_cache_access_policy",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_hpc_cache_blob_nfs_target",
+        "event": "deprecated",
+        "version": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/4.81.0/docs/resources/hpc_cache_blob_nfs_target",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_hpc_cache_blob_target",
+        "event": "deprecated",
+        "version": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/4.81.0/docs/resources/hpc_cache_blob_target",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_hpc_cache_nfs_target",
+        "event": "deprecated",
+        "version": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/4.81.0/docs/resources/hpc_cache_nfs_target",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_maps_creator",
+        "event": "deprecated",
+        "version": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/4.81.0/docs/resources/maps_creator",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_network_packet_capture",
+        "event": "deprecated",
+        "version": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/4.81.0/docs/resources/network_packet_capture",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_orbital_contact",
+        "event": "deprecated",
+        "version": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/4.81.0/docs/resources/orbital_contact",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_orbital_contact_profile",
+        "event": "deprecated",
+        "version": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/4.81.0/docs/resources/orbital_contact_profile",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_orbital_spacecraft",
+        "event": "deprecated",
+        "version": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/4.81.0/docs/resources/orbital_spacecraft",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_postgresql_active_directory_administrator",
+        "event": "deprecated",
+        "version": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/4.81.0/docs/resources/postgresql_active_directory_administrator",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_postgresql_configuration",
+        "event": "deprecated",
+        "version": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/4.81.0/docs/resources/postgresql_configuration",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_postgresql_database",
+        "event": "deprecated",
+        "version": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/4.81.0/docs/resources/postgresql_database",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_postgresql_firewall_rule",
+        "event": "deprecated",
+        "version": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/4.81.0/docs/resources/postgresql_firewall_rule",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_postgresql_server",
+        "event": "deprecated",
+        "version": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/4.81.0/docs/resources/postgresql_server",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_postgresql_server_key",
+        "event": "deprecated",
+        "version": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/4.81.0/docs/resources/postgresql_server_key",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_postgresql_virtual_network_rule",
+        "event": "deprecated",
+        "version": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/4.81.0/docs/resources/postgresql_virtual_network_rule",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_redis_enterprise_cluster",
+        "event": "deprecated",
+        "version": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/4.81.0/docs/resources/redis_enterprise_cluster",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_redis_enterprise_database",
+        "event": "deprecated",
+        "version": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/4.81.0/docs/resources/redis_enterprise_database",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_restore_point_collection",
+        "event": "deprecated",
+        "version": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/4.81.0/docs/resources/restore_point_collection",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_security_center_auto_provisioning",
+        "event": "deprecated",
+        "version": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/4.81.0/docs/resources/security_center_auto_provisioning",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_static_site",
+        "event": "deprecated",
+        "version": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/4.81.0/docs/resources/static_site",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_static_site_custom_domain",
+        "event": "deprecated",
+        "version": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/4.81.0/docs/resources/static_site_custom_domain",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_virtual_machine_scale_set",
+        "event": "deprecated",
+        "version": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/4.81.0/docs/resources/virtual_machine_scale_set",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "data_source_schemas",
+        "name": "azurerm_app_service",
+        "event": "deprecated",
+        "version": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/4.81.0/docs/data-sources/app_service",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "data_source_schemas",
+        "name": "azurerm_app_service_plan",
+        "event": "deprecated",
+        "version": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/4.81.0/docs/data-sources/app_service_plan",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "data_source_schemas",
+        "name": "azurerm_batch_certificate",
+        "event": "deprecated",
+        "version": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/4.81.0/docs/data-sources/batch_certificate",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "data_source_schemas",
+        "name": "azurerm_function_app",
+        "event": "deprecated",
+        "version": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/4.81.0/docs/data-sources/function_app",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "data_source_schemas",
+        "name": "azurerm_postgresql_server",
+        "event": "deprecated",
+        "version": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/4.81.0/docs/data-sources/postgresql_server",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "data_source_schemas",
+        "name": "azurerm_redis_enterprise_database",
+        "event": "deprecated",
+        "version": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/4.81.0/docs/data-sources/redis_enterprise_database",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_spring_cloud_accelerator",
+        "event": "deprecated",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/5.0.0/docs/resources/spring_cloud_accelerator",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_spring_cloud_active_deployment",
+        "event": "deprecated",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/5.0.0/docs/resources/spring_cloud_active_deployment",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_spring_cloud_api_portal",
+        "event": "deprecated",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/5.0.0/docs/resources/spring_cloud_api_portal",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_spring_cloud_api_portal_custom_domain",
+        "event": "deprecated",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/5.0.0/docs/resources/spring_cloud_api_portal_custom_domain",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_spring_cloud_app",
+        "event": "deprecated",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/5.0.0/docs/resources/spring_cloud_app",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_spring_cloud_app_cosmosdb_association",
+        "event": "deprecated",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/5.0.0/docs/resources/spring_cloud_app_cosmosdb_association",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_spring_cloud_app_dynamics_application_performance_monitoring",
+        "event": "deprecated",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/5.0.0/docs/resources/spring_cloud_app_dynamics_application_performance_monitoring",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_spring_cloud_app_mysql_association",
+        "event": "deprecated",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/5.0.0/docs/resources/spring_cloud_app_mysql_association",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_spring_cloud_app_redis_association",
+        "event": "deprecated",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/5.0.0/docs/resources/spring_cloud_app_redis_association",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_spring_cloud_application_insights_application_performance_monitoring",
+        "event": "deprecated",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/5.0.0/docs/resources/spring_cloud_application_insights_application_performance_monitoring",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_spring_cloud_application_live_view",
+        "event": "deprecated",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/5.0.0/docs/resources/spring_cloud_application_live_view",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_spring_cloud_build_deployment",
+        "event": "deprecated",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/5.0.0/docs/resources/spring_cloud_build_deployment",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_spring_cloud_build_pack_binding",
+        "event": "deprecated",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/5.0.0/docs/resources/spring_cloud_build_pack_binding",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_spring_cloud_builder",
+        "event": "deprecated",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/5.0.0/docs/resources/spring_cloud_builder",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_spring_cloud_certificate",
+        "event": "deprecated",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/5.0.0/docs/resources/spring_cloud_certificate",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_spring_cloud_configuration_service",
+        "event": "deprecated",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/5.0.0/docs/resources/spring_cloud_configuration_service",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_spring_cloud_container_deployment",
+        "event": "deprecated",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/5.0.0/docs/resources/spring_cloud_container_deployment",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_spring_cloud_custom_domain",
+        "event": "deprecated",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/5.0.0/docs/resources/spring_cloud_custom_domain",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_spring_cloud_customized_accelerator",
+        "event": "deprecated",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/5.0.0/docs/resources/spring_cloud_customized_accelerator",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_spring_cloud_dev_tool_portal",
+        "event": "deprecated",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/5.0.0/docs/resources/spring_cloud_dev_tool_portal",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_spring_cloud_dynatrace_application_performance_monitoring",
+        "event": "deprecated",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/5.0.0/docs/resources/spring_cloud_dynatrace_application_performance_monitoring",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_spring_cloud_elastic_application_performance_monitoring",
+        "event": "deprecated",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/5.0.0/docs/resources/spring_cloud_elastic_application_performance_monitoring",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_spring_cloud_gateway",
+        "event": "deprecated",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/5.0.0/docs/resources/spring_cloud_gateway",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_spring_cloud_gateway_custom_domain",
+        "event": "deprecated",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/5.0.0/docs/resources/spring_cloud_gateway_custom_domain",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_spring_cloud_gateway_route_config",
+        "event": "deprecated",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/5.0.0/docs/resources/spring_cloud_gateway_route_config",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_spring_cloud_java_deployment",
+        "event": "deprecated",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/5.0.0/docs/resources/spring_cloud_java_deployment",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_spring_cloud_new_relic_application_performance_monitoring",
+        "event": "deprecated",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/5.0.0/docs/resources/spring_cloud_new_relic_application_performance_monitoring",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_spring_cloud_service",
+        "event": "deprecated",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/5.0.0/docs/resources/spring_cloud_service",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_spring_cloud_storage",
+        "event": "deprecated",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/5.0.0/docs/resources/spring_cloud_storage",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_ai_services",
+        "event": "removed",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_app_service",
+        "event": "removed",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_app_service_active_slot",
+        "event": "removed",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_app_service_hybrid_connection",
+        "event": "removed",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_app_service_plan",
+        "event": "removed",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_app_service_slot",
+        "event": "removed",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_app_service_source_control_token",
+        "event": "removed",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_automation_software_update_configuration",
+        "event": "removed",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_batch_certificate",
+        "event": "removed",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_data_protection_backup_instance_postgresql",
+        "event": "removed",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_data_protection_backup_policy_postgresql",
+        "event": "removed",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_databricks_workspace_customer_managed_key",
+        "event": "removed",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_extended_custom_location",
+        "event": "removed",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_function_app",
+        "event": "removed",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_function_app_slot",
+        "event": "removed",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_hpc_cache",
+        "event": "removed",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_hpc_cache_access_policy",
+        "event": "removed",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_hpc_cache_blob_nfs_target",
+        "event": "removed",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_hpc_cache_blob_target",
+        "event": "removed",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_hpc_cache_nfs_target",
+        "event": "removed",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_maps_creator",
+        "event": "removed",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_network_packet_capture",
+        "event": "removed",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_orbital_contact",
+        "event": "removed",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_orbital_contact_profile",
+        "event": "removed",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_orbital_spacecraft",
+        "event": "removed",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_postgresql_active_directory_administrator",
+        "event": "removed",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_postgresql_configuration",
+        "event": "removed",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_postgresql_database",
+        "event": "removed",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_postgresql_firewall_rule",
+        "event": "removed",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_postgresql_server",
+        "event": "removed",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_postgresql_server_key",
+        "event": "removed",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_postgresql_virtual_network_rule",
+        "event": "removed",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_redis_enterprise_cluster",
+        "event": "removed",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_redis_enterprise_database",
+        "event": "removed",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_restore_point_collection",
+        "event": "removed",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_security_center_auto_provisioning",
+        "event": "removed",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_static_site",
+        "event": "removed",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "resource_schemas",
+        "name": "azurerm_static_site_custom_domain",
+        "event": "removed",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "data_source_schemas",
+        "name": "azurerm_spring_cloud_app",
+        "event": "deprecated",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/5.0.0/docs/data-sources/spring_cloud_app",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "data_source_schemas",
+        "name": "azurerm_spring_cloud_service",
+        "event": "deprecated",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/azurerm/5.0.0/docs/data-sources/spring_cloud_service",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "data_source_schemas",
+        "name": "azurerm_app_service",
+        "event": "removed",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "data_source_schemas",
+        "name": "azurerm_app_service_plan",
+        "event": "removed",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "data_source_schemas",
+        "name": "azurerm_batch_certificate",
+        "event": "removed",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "data_source_schemas",
+        "name": "azurerm_function_app",
+        "event": "removed",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "data_source_schemas",
+        "name": "azurerm_postgresql_server",
+        "event": "removed",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "azurerm",
+        "kind": "data_source_schemas",
+        "name": "azurerm_redis_enterprise_database",
+        "event": "removed",
+        "version": "5.0.0",
+        "previousVersion": "4.81.0",
+        "source": "https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      }
+    ]
+  },
+  "google": {
+    "versions": [
+      "7.46.2",
+      "8.0.0",
+      "8.12.0"
+    ],
+    "totals": {
+      "resource_schemas": {
+        "deprecated": 33,
+        "removed": 16,
+        "covered": 0
+      },
+      "data_source_schemas": {
+        "deprecated": 10,
+        "removed": 6,
+        "covered": 0
+      }
+    },
+    "deprecatedAttributes": 73,
+    "removedAttributes": 9,
+    "findings": [
+      {
+        "provider": "google",
+        "kind": "resource_schemas",
+        "name": "google_beyondcorp_app_connection",
+        "event": "deprecated",
+        "version": "7.46.2",
+        "source": "https://registry.terraform.io/providers/hashicorp/google/7.46.2/docs/resources/beyondcorp_app_connection",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "google",
+        "kind": "resource_schemas",
+        "name": "google_beyondcorp_app_connector",
+        "event": "deprecated",
+        "version": "7.46.2",
+        "source": "https://registry.terraform.io/providers/hashicorp/google/7.46.2/docs/resources/beyondcorp_app_connector",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "google",
+        "kind": "resource_schemas",
+        "name": "google_beyondcorp_app_gateway",
+        "event": "deprecated",
+        "version": "7.46.2",
+        "source": "https://registry.terraform.io/providers/hashicorp/google/7.46.2/docs/resources/beyondcorp_app_gateway",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "google",
+        "kind": "resource_schemas",
+        "name": "google_container_registry",
+        "event": "deprecated",
+        "version": "7.46.2",
+        "source": "https://registry.terraform.io/providers/hashicorp/google/7.46.2/docs/resources/container_registry",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "google",
+        "kind": "resource_schemas",
+        "name": "google_data_catalog_entry",
+        "event": "deprecated",
+        "version": "7.46.2",
+        "source": "https://registry.terraform.io/providers/hashicorp/google/7.46.2/docs/resources/data_catalog_entry",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "google",
+        "kind": "resource_schemas",
+        "name": "google_data_catalog_entry_group",
+        "event": "deprecated",
+        "version": "7.46.2",
+        "source": "https://registry.terraform.io/providers/hashicorp/google/7.46.2/docs/resources/data_catalog_entry_group",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "google",
+        "kind": "resource_schemas",
+        "name": "google_data_catalog_entry_group_iam_binding",
+        "event": "deprecated",
+        "version": "7.46.2",
+        "source": "https://registry.terraform.io/providers/hashicorp/google/7.46.2/docs/resources/data_catalog_entry_group_iam_binding",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "google",
+        "kind": "resource_schemas",
+        "name": "google_data_catalog_entry_group_iam_member",
+        "event": "deprecated",
+        "version": "7.46.2",
+        "source": "https://registry.terraform.io/providers/hashicorp/google/7.46.2/docs/resources/data_catalog_entry_group_iam_member",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "google",
+        "kind": "resource_schemas",
+        "name": "google_data_catalog_entry_group_iam_policy",
+        "event": "deprecated",
+        "version": "7.46.2",
+        "source": "https://registry.terraform.io/providers/hashicorp/google/7.46.2/docs/resources/data_catalog_entry_group_iam_policy",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "google",
+        "kind": "resource_schemas",
+        "name": "google_data_catalog_tag",
+        "event": "deprecated",
+        "version": "7.46.2",
+        "source": "https://registry.terraform.io/providers/hashicorp/google/7.46.2/docs/resources/data_catalog_tag",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "google",
+        "kind": "resource_schemas",
+        "name": "google_data_catalog_tag_template",
+        "event": "deprecated",
+        "version": "7.46.2",
+        "source": "https://registry.terraform.io/providers/hashicorp/google/7.46.2/docs/resources/data_catalog_tag_template",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "google",
+        "kind": "resource_schemas",
+        "name": "google_data_catalog_tag_template_iam_binding",
+        "event": "deprecated",
+        "version": "7.46.2",
+        "source": "https://registry.terraform.io/providers/hashicorp/google/7.46.2/docs/resources/data_catalog_tag_template_iam_binding",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "google",
+        "kind": "resource_schemas",
+        "name": "google_data_catalog_tag_template_iam_member",
+        "event": "deprecated",
+        "version": "7.46.2",
+        "source": "https://registry.terraform.io/providers/hashicorp/google/7.46.2/docs/resources/data_catalog_tag_template_iam_member",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "google",
+        "kind": "resource_schemas",
+        "name": "google_data_catalog_tag_template_iam_policy",
+        "event": "deprecated",
+        "version": "7.46.2",
+        "source": "https://registry.terraform.io/providers/hashicorp/google/7.46.2/docs/resources/data_catalog_tag_template_iam_policy",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "google",
+        "kind": "resource_schemas",
+        "name": "google_iap_brand",
+        "event": "deprecated",
+        "version": "7.46.2",
+        "source": "https://registry.terraform.io/providers/hashicorp/google/7.46.2/docs/resources/iap_brand",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "google",
+        "kind": "resource_schemas",
+        "name": "google_iap_client",
+        "event": "deprecated",
+        "version": "7.46.2",
+        "source": "https://registry.terraform.io/providers/hashicorp/google/7.46.2/docs/resources/iap_client",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "google",
+        "kind": "resource_schemas",
+        "name": "google_ml_engine_model",
+        "event": "deprecated",
+        "version": "7.46.2",
+        "source": "https://registry.terraform.io/providers/hashicorp/google/7.46.2/docs/resources/ml_engine_model",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "google",
+        "kind": "resource_schemas",
+        "name": "google_network_services_service_binding",
+        "event": "deprecated",
+        "version": "7.46.2",
+        "source": "https://registry.terraform.io/providers/hashicorp/google/7.46.2/docs/resources/network_services_service_binding",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "google",
+        "kind": "resource_schemas",
+        "name": "google_notebooks_environment",
+        "event": "deprecated",
+        "version": "7.46.2",
+        "source": "https://registry.terraform.io/providers/hashicorp/google/7.46.2/docs/resources/notebooks_environment",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "google",
+        "kind": "resource_schemas",
+        "name": "google_notebooks_instance",
+        "event": "deprecated",
+        "version": "7.46.2",
+        "source": "https://registry.terraform.io/providers/hashicorp/google/7.46.2/docs/resources/notebooks_instance",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "google",
+        "kind": "resource_schemas",
+        "name": "google_notebooks_instance_iam_binding",
+        "event": "deprecated",
+        "version": "7.46.2",
+        "source": "https://registry.terraform.io/providers/hashicorp/google/7.46.2/docs/resources/notebooks_instance_iam_binding",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "google",
+        "kind": "resource_schemas",
+        "name": "google_notebooks_instance_iam_member",
+        "event": "deprecated",
+        "version": "7.46.2",
+        "source": "https://registry.terraform.io/providers/hashicorp/google/7.46.2/docs/resources/notebooks_instance_iam_member",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "google",
+        "kind": "resource_schemas",
+        "name": "google_notebooks_instance_iam_policy",
+        "event": "deprecated",
+        "version": "7.46.2",
+        "source": "https://registry.terraform.io/providers/hashicorp/google/7.46.2/docs/resources/notebooks_instance_iam_policy",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "google",
+        "kind": "resource_schemas",
+        "name": "google_notebooks_runtime",
+        "event": "deprecated",
+        "version": "7.46.2",
+        "source": "https://registry.terraform.io/providers/hashicorp/google/7.46.2/docs/resources/notebooks_runtime",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "google",
+        "kind": "resource_schemas",
+        "name": "google_notebooks_runtime_iam_binding",
+        "event": "deprecated",
+        "version": "7.46.2",
+        "source": "https://registry.terraform.io/providers/hashicorp/google/7.46.2/docs/resources/notebooks_runtime_iam_binding",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "google",
+        "kind": "resource_schemas",
+        "name": "google_notebooks_runtime_iam_member",
+        "event": "deprecated",
+        "version": "7.46.2",
+        "source": "https://registry.terraform.io/providers/hashicorp/google/7.46.2/docs/resources/notebooks_runtime_iam_member",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "google",
+        "kind": "resource_schemas",
+        "name": "google_notebooks_runtime_iam_policy",
+        "event": "deprecated",
+        "version": "7.46.2",
+        "source": "https://registry.terraform.io/providers/hashicorp/google/7.46.2/docs/resources/notebooks_runtime_iam_policy",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "google",
+        "kind": "resource_schemas",
+        "name": "google_pubsub_lite_reservation",
+        "event": "deprecated",
+        "version": "7.46.2",
+        "source": "https://registry.terraform.io/providers/hashicorp/google/7.46.2/docs/resources/pubsub_lite_reservation",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "google",
+        "kind": "resource_schemas",
+        "name": "google_pubsub_lite_subscription",
+        "event": "deprecated",
+        "version": "7.46.2",
+        "source": "https://registry.terraform.io/providers/hashicorp/google/7.46.2/docs/resources/pubsub_lite_subscription",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "google",
+        "kind": "resource_schemas",
+        "name": "google_pubsub_lite_topic",
+        "event": "deprecated",
+        "version": "7.46.2",
+        "source": "https://registry.terraform.io/providers/hashicorp/google/7.46.2/docs/resources/pubsub_lite_topic",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "google",
+        "kind": "resource_schemas",
+        "name": "google_scc_v2_organization_scc_big_query_exports",
+        "event": "deprecated",
+        "version": "7.46.2",
+        "source": "https://registry.terraform.io/providers/hashicorp/google/7.46.2/docs/resources/scc_v2_organization_scc_big_query_exports",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "google",
+        "kind": "resource_schemas",
+        "name": "google_vertex_ai_schedule",
+        "event": "deprecated",
+        "version": "7.46.2",
+        "source": "https://registry.terraform.io/providers/hashicorp/google/7.46.2/docs/resources/vertex_ai_schedule",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "google",
+        "kind": "data_source_schemas",
+        "name": "google_beyondcorp_app_connection",
+        "event": "deprecated",
+        "version": "7.46.2",
+        "source": "https://registry.terraform.io/providers/hashicorp/google/7.46.2/docs/data-sources/beyondcorp_app_connection",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "google",
+        "kind": "data_source_schemas",
+        "name": "google_beyondcorp_app_connector",
+        "event": "deprecated",
+        "version": "7.46.2",
+        "source": "https://registry.terraform.io/providers/hashicorp/google/7.46.2/docs/data-sources/beyondcorp_app_connector",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "google",
+        "kind": "data_source_schemas",
+        "name": "google_beyondcorp_app_gateway",
+        "event": "deprecated",
+        "version": "7.46.2",
+        "source": "https://registry.terraform.io/providers/hashicorp/google/7.46.2/docs/data-sources/beyondcorp_app_gateway",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "google",
+        "kind": "data_source_schemas",
+        "name": "google_container_registry_image",
+        "event": "deprecated",
+        "version": "7.46.2",
+        "source": "https://registry.terraform.io/providers/hashicorp/google/7.46.2/docs/data-sources/container_registry_image",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "google",
+        "kind": "data_source_schemas",
+        "name": "google_container_registry_repository",
+        "event": "deprecated",
+        "version": "7.46.2",
+        "source": "https://registry.terraform.io/providers/hashicorp/google/7.46.2/docs/data-sources/container_registry_repository",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "google",
+        "kind": "data_source_schemas",
+        "name": "google_data_catalog_entry_group_iam_policy",
+        "event": "deprecated",
+        "version": "7.46.2",
+        "source": "https://registry.terraform.io/providers/hashicorp/google/7.46.2/docs/data-sources/data_catalog_entry_group_iam_policy",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "google",
+        "kind": "data_source_schemas",
+        "name": "google_data_catalog_tag_template_iam_policy",
+        "event": "deprecated",
+        "version": "7.46.2",
+        "source": "https://registry.terraform.io/providers/hashicorp/google/7.46.2/docs/data-sources/data_catalog_tag_template_iam_policy",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "google",
+        "kind": "data_source_schemas",
+        "name": "google_kms_secret_ciphertext",
+        "event": "deprecated",
+        "version": "7.46.2",
+        "source": "https://registry.terraform.io/providers/hashicorp/google/7.46.2/docs/data-sources/kms_secret_ciphertext",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "google",
+        "kind": "data_source_schemas",
+        "name": "google_notebooks_instance_iam_policy",
+        "event": "deprecated",
+        "version": "7.46.2",
+        "source": "https://registry.terraform.io/providers/hashicorp/google/7.46.2/docs/data-sources/notebooks_instance_iam_policy",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "google",
+        "kind": "data_source_schemas",
+        "name": "google_notebooks_runtime_iam_policy",
+        "event": "deprecated",
+        "version": "7.46.2",
+        "source": "https://registry.terraform.io/providers/hashicorp/google/7.46.2/docs/data-sources/notebooks_runtime_iam_policy",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      },
+      {
+        "provider": "google",
+        "kind": "resource_schemas",
+        "name": "google_beyondcorp_app_connection",
+        "event": "removed",
+        "version": "8.0.0",
+        "previousVersion": "7.46.2",
+        "source": "https://github.com/hashicorp/terraform-provider-google/releases/tag/v8.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "google",
+        "kind": "resource_schemas",
+        "name": "google_beyondcorp_app_connector",
+        "event": "removed",
+        "version": "8.0.0",
+        "previousVersion": "7.46.2",
+        "source": "https://github.com/hashicorp/terraform-provider-google/releases/tag/v8.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "google",
+        "kind": "resource_schemas",
+        "name": "google_beyondcorp_app_gateway",
+        "event": "removed",
+        "version": "8.0.0",
+        "previousVersion": "7.46.2",
+        "source": "https://github.com/hashicorp/terraform-provider-google/releases/tag/v8.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "google",
+        "kind": "resource_schemas",
+        "name": "google_iap_brand",
+        "event": "removed",
+        "version": "8.0.0",
+        "previousVersion": "7.46.2",
+        "source": "https://github.com/hashicorp/terraform-provider-google/releases/tag/v8.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "google",
+        "kind": "resource_schemas",
+        "name": "google_iap_client",
+        "event": "removed",
+        "version": "8.0.0",
+        "previousVersion": "7.46.2",
+        "source": "https://github.com/hashicorp/terraform-provider-google/releases/tag/v8.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "google",
+        "kind": "resource_schemas",
+        "name": "google_ml_engine_model",
+        "event": "removed",
+        "version": "8.0.0",
+        "previousVersion": "7.46.2",
+        "source": "https://github.com/hashicorp/terraform-provider-google/releases/tag/v8.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "google",
+        "kind": "resource_schemas",
+        "name": "google_notebooks_environment",
+        "event": "removed",
+        "version": "8.0.0",
+        "previousVersion": "7.46.2",
+        "source": "https://github.com/hashicorp/terraform-provider-google/releases/tag/v8.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "google",
+        "kind": "resource_schemas",
+        "name": "google_notebooks_instance",
+        "event": "removed",
+        "version": "8.0.0",
+        "previousVersion": "7.46.2",
+        "source": "https://github.com/hashicorp/terraform-provider-google/releases/tag/v8.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "google",
+        "kind": "resource_schemas",
+        "name": "google_notebooks_instance_iam_binding",
+        "event": "removed",
+        "version": "8.0.0",
+        "previousVersion": "7.46.2",
+        "source": "https://github.com/hashicorp/terraform-provider-google/releases/tag/v8.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "google",
+        "kind": "resource_schemas",
+        "name": "google_notebooks_instance_iam_member",
+        "event": "removed",
+        "version": "8.0.0",
+        "previousVersion": "7.46.2",
+        "source": "https://github.com/hashicorp/terraform-provider-google/releases/tag/v8.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "google",
+        "kind": "resource_schemas",
+        "name": "google_notebooks_instance_iam_policy",
+        "event": "removed",
+        "version": "8.0.0",
+        "previousVersion": "7.46.2",
+        "source": "https://github.com/hashicorp/terraform-provider-google/releases/tag/v8.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "google",
+        "kind": "resource_schemas",
+        "name": "google_notebooks_runtime",
+        "event": "removed",
+        "version": "8.0.0",
+        "previousVersion": "7.46.2",
+        "source": "https://github.com/hashicorp/terraform-provider-google/releases/tag/v8.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "google",
+        "kind": "resource_schemas",
+        "name": "google_notebooks_runtime_iam_binding",
+        "event": "removed",
+        "version": "8.0.0",
+        "previousVersion": "7.46.2",
+        "source": "https://github.com/hashicorp/terraform-provider-google/releases/tag/v8.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "google",
+        "kind": "resource_schemas",
+        "name": "google_notebooks_runtime_iam_member",
+        "event": "removed",
+        "version": "8.0.0",
+        "previousVersion": "7.46.2",
+        "source": "https://github.com/hashicorp/terraform-provider-google/releases/tag/v8.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "google",
+        "kind": "resource_schemas",
+        "name": "google_notebooks_runtime_iam_policy",
+        "event": "removed",
+        "version": "8.0.0",
+        "previousVersion": "7.46.2",
+        "source": "https://github.com/hashicorp/terraform-provider-google/releases/tag/v8.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "google",
+        "kind": "resource_schemas",
+        "name": "google_vertex_ai_schedule",
+        "event": "removed",
+        "version": "8.0.0",
+        "previousVersion": "7.46.2",
+        "source": "https://github.com/hashicorp/terraform-provider-google/releases/tag/v8.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "google",
+        "kind": "data_source_schemas",
+        "name": "google_beyondcorp_app_connection",
+        "event": "removed",
+        "version": "8.0.0",
+        "previousVersion": "7.46.2",
+        "source": "https://github.com/hashicorp/terraform-provider-google/releases/tag/v8.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "google",
+        "kind": "data_source_schemas",
+        "name": "google_beyondcorp_app_connector",
+        "event": "removed",
+        "version": "8.0.0",
+        "previousVersion": "7.46.2",
+        "source": "https://github.com/hashicorp/terraform-provider-google/releases/tag/v8.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "google",
+        "kind": "data_source_schemas",
+        "name": "google_beyondcorp_app_gateway",
+        "event": "removed",
+        "version": "8.0.0",
+        "previousVersion": "7.46.2",
+        "source": "https://github.com/hashicorp/terraform-provider-google/releases/tag/v8.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "google",
+        "kind": "data_source_schemas",
+        "name": "google_iap_client",
+        "event": "removed",
+        "version": "8.0.0",
+        "previousVersion": "7.46.2",
+        "source": "https://github.com/hashicorp/terraform-provider-google/releases/tag/v8.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "google",
+        "kind": "data_source_schemas",
+        "name": "google_notebooks_instance_iam_policy",
+        "event": "removed",
+        "version": "8.0.0",
+        "previousVersion": "7.46.2",
+        "source": "https://github.com/hashicorp/terraform-provider-google/releases/tag/v8.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "google",
+        "kind": "data_source_schemas",
+        "name": "google_notebooks_runtime_iam_policy",
+        "event": "removed",
+        "version": "8.0.0",
+        "previousVersion": "7.46.2",
+        "source": "https://github.com/hashicorp/terraform-provider-google/releases/tag/v8.0.0",
+        "reason": "Reviewed resource identity and corroborating upgrade evidence needed."
+      },
+      {
+        "provider": "google",
+        "kind": "resource_schemas",
+        "name": "google_parallelstore_instance",
+        "event": "deprecated",
+        "version": "8.12.0",
+        "previousVersion": "8.0.0",
+        "source": "https://registry.terraform.io/providers/hashicorp/google/8.12.0/docs/resources/parallelstore_instance",
+        "reason": "First deprecated provider version and reviewed source evidence needed."
+      }
+    ]
+  }
+}

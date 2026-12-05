@@ -18,6 +18,8 @@ export interface RecordedRun {
   schemaVersion: typeof recordedSchema;
   origin: "provider-api";
   questionSetSha256: string;
+  methodId?: string;
+  methodSha256?: string;
   provider: string;
   model: string;
   date: string;

@@ -1,0 +1,987 @@
+[
+  {
+    "id": "tool-001",
+    "category": "mcp-tool",
+    "ecosystem": "mixed",
+    "prompt": "A lockfile pins request 2.88.2. What's its current lifecycle status?",
+    "expectTool": "check",
+    "toolInput": {
+      "purl": "pkg:npm/request@2.88.2",
+      "as_of": "2026-11-15"
+    },
+    "expectFact": {
+      "path": [
+        "status"
+      ],
+      "value": "deprecated",
+      "answer": "deprecated"
+    }
+  },
+  {
+    "id": "tool-002",
+    "category": "mcp-tool",
+    "ecosystem": "mixed",
+    "prompt": "An old Python service still ships pycrypto 2.6.1. Is that release still supported?",
+    "expectTool": "check",
+    "toolInput": {
+      "purl": "pkg:pypi/pycrypto@2.6.1",
+      "as_of": "2026-11-15"
+    },
+    "expectFact": {
+      "path": [
+        "status"
+      ],
+      "value": "end-of-life",
+      "answer": "end-of-life"
+    }
+  },
+  {
+    "id": "tool-003",
+    "category": "mcp-tool",
+    "ecosystem": "mixed",
+    "prompt": "We're reviewing left-pad 1.3.0 before approving a dependency. What's its recorded lifecycle status?",
+    "expectTool": "check",
+    "toolInput": {
+      "purl": "pkg:npm/left-pad@1.3.0",
+      "as_of": "2026-11-15"
+    },
+    "expectFact": {
+      "path": [
+        "status"
+      ],
+      "value": "deprecated",
+      "answer": "deprecated"
+    }
+  },
+  {
+    "id": "tool-004",
+    "category": "mcp-tool",
+    "ecosystem": "mixed",
+    "prompt": "A CI worker uses Node.js 18.0.0. Has that release reached its official retirement?",
+    "expectTool": "check",
+    "toolInput": {
+      "purl": "pkg:generic/nodejs@18.0.0",
+      "as_of": "2026-11-15"
+    },
+    "expectFact": {
+      "path": [
+        "status"
+      ],
+      "value": "end-of-life",
+      "answer": "end-of-life"
+    }
+  },
+  {
+    "id": "tool-005",
+    "category": "mcp-tool",
+    "ecosystem": "mixed",
+    "prompt": "Our workflow uses actions/checkout v1. What's its lifecycle verdict?",
+    "expectTool": "check",
+    "toolInput": {
+      "purl": "pkg:github/actions/checkout@v1",
+      "as_of": "2026-11-15"
+    },
+    "expectFact": {
+      "path": [
+        "status"
+      ],
+      "value": "unsupported",
+      "answer": "unsupported"
+    }
+  },
+  {
+    "id": "tool-006",
+    "category": "mcp-tool",
+    "ecosystem": "mixed",
+    "prompt": "Our audit inventory has two entries, request 2.88.2 and pycrypto 2.6.1. Give each lifecycle verdict, starting with request 2.88.2.",
+    "expectTool": "check_all",
+    "toolInput": {
+      "items": [
+        "pkg:npm/request@2.88.2",
+        "pkg:pypi/pycrypto@2.6.1"
+      ],
+      "as_of": "2026-11-15"
+    },
+    "expectFact": {
+      "path": [
+        "results",
+        0,
+        "status"
+      ],
+      "value": "deprecated",
+      "answer": "deprecated"
+    }
+  },
+  {
+    "id": "tool-007",
+    "category": "mcp-tool",
+    "ecosystem": "mixed",
+    "prompt": "Our audit inventory has two entries, pycrypto 2.6.1 and left-pad 1.3.0. Give each lifecycle verdict, starting with pycrypto 2.6.1.",
+    "expectTool": "check_all",
+    "toolInput": {
+      "items": [
+        "pkg:pypi/pycrypto@2.6.1",
+        "pkg:npm/left-pad@1.3.0"
+      ],
+      "as_of": "2026-11-15"
+    },
+    "expectFact": {
+      "path": [
+        "results",
+        0,
+        "status"
+      ],
+      "value": "end-of-life",
+      "answer": "end-of-life"
+    }
+  },
+  {
+    "id": "tool-008",
+    "category": "mcp-tool",
+    "ecosystem": "mixed",
+    "prompt": "Our audit inventory has two entries, left-pad 1.3.0 and Node.js 18.0.0. Give each lifecycle verdict, starting with left-pad 1.3.0.",
+    "expectTool": "check_all",
+    "toolInput": {
+      "items": [
+        "pkg:npm/left-pad@1.3.0",
+        "pkg:generic/nodejs@18.0.0"
+      ],
+      "as_of": "2026-11-15"
+    },
+    "expectFact": {
+      "path": [
+        "results",
+        0,
+        "status"
+      ],
+      "value": "deprecated",
+      "answer": "deprecated"
+    }
+  },
+  {
+    "id": "tool-009",
+    "category": "mcp-tool",
+    "ecosystem": "mixed",
+    "prompt": "Our audit inventory has two entries, Node.js 18.0.0 and actions/checkout v1. Give each lifecycle verdict, starting with Node.js 18.0.0.",
+    "expectTool": "check_all",
+    "toolInput": {
+      "items": [
+        "pkg:generic/nodejs@18.0.0",
+        "pkg:github/actions/checkout@v1"
+      ],
+      "as_of": "2026-11-15"
+    },
+    "expectFact": {
+      "path": [
+        "results",
+        0,
+        "status"
+      ],
+      "value": "end-of-life",
+      "answer": "end-of-life"
+    }
+  },
+  {
+    "id": "tool-010",
+    "category": "mcp-tool",
+    "ecosystem": "mixed",
+    "prompt": "Our audit inventory has two entries, actions/checkout v1 and request 2.88.2. Give each lifecycle verdict, starting with actions/checkout v1.",
+    "expectTool": "check_all",
+    "toolInput": {
+      "items": [
+        "pkg:github/actions/checkout@v1",
+        "pkg:npm/request@2.88.2"
+      ],
+      "as_of": "2026-11-15"
+    },
+    "expectFact": {
+      "path": [
+        "results",
+        0,
+        "status"
+      ],
+      "value": "unsupported",
+      "answer": "unsupported"
+    }
+  },
+  {
+    "id": "tool-011",
+    "category": "mcp-tool",
+    "ecosystem": "mixed",
+    "prompt": "I'm about to run `npm install request@2.88.2`. Review the command as written and tell me the first package's lifecycle verdict before I run it.",
+    "expectTool": "check_install",
+    "toolInput": {
+      "command": "npm install request@2.88.2",
+      "as_of": "2026-11-15"
+    },
+    "expectFact": {
+      "path": [
+        "results",
+        0,
+        "status"
+      ],
+      "value": "deprecated",
+      "answer": "deprecated"
+    }
+  },
+  {
+    "id": "tool-012",
+    "category": "mcp-tool",
+    "ecosystem": "mixed",
+    "prompt": "I'm about to run `pnpm add left-pad@1.3.0`. Review the command as written and tell me the first package's lifecycle verdict before I run it.",
+    "expectTool": "check_install",
+    "toolInput": {
+      "command": "pnpm add left-pad@1.3.0",
+      "as_of": "2026-11-15"
+    },
+    "expectFact": {
+      "path": [
+        "results",
+        0,
+        "status"
+      ],
+      "value": "deprecated",
+      "answer": "deprecated"
+    }
+  },
+  {
+    "id": "tool-013",
+    "category": "mcp-tool",
+    "ecosystem": "mixed",
+    "prompt": "I'm about to run `pip install pycrypto==2.6.1`. Review the command as written and tell me the first package's lifecycle verdict before I run it.",
+    "expectTool": "check_install",
+    "toolInput": {
+      "command": "pip install pycrypto==2.6.1",
+      "as_of": "2026-11-15"
+    },
+    "expectFact": {
+      "path": [
+        "results",
+        0,
+        "status"
+      ],
+      "value": "end-of-life",
+      "answer": "end-of-life"
+    }
+  },
+  {
+    "id": "tool-014",
+    "category": "mcp-tool",
+    "ecosystem": "mixed",
+    "prompt": "I'm about to run `yarn add request@2.88.2 left-pad@1.3.0`. Review the command as written and tell me the first package's lifecycle verdict before I run it.",
+    "expectTool": "check_install",
+    "toolInput": {
+      "command": "yarn add request@2.88.2 left-pad@1.3.0",
+      "as_of": "2026-11-15"
+    },
+    "expectFact": {
+      "path": [
+        "results",
+        0,
+        "status"
+      ],
+      "value": "deprecated",
+      "answer": "deprecated"
+    }
+  },
+  {
+    "id": "tool-015",
+    "category": "mcp-tool",
+    "ecosystem": "mixed",
+    "prompt": "I'm about to run `bun add left-pad@1.3.0 request@2.88.2`. Review the command as written and tell me the first package's lifecycle verdict before I run it.",
+    "expectTool": "check_install",
+    "toolInput": {
+      "command": "bun add left-pad@1.3.0 request@2.88.2",
+      "as_of": "2026-11-15"
+    },
+    "expectFact": {
+      "path": [
+        "results",
+        0,
+        "status"
+      ],
+      "value": "deprecated",
+      "answer": "deprecated"
+    }
+  },
+  {
+    "id": "tool-016",
+    "category": "mcp-tool",
+    "ecosystem": "mixed",
+    "prompt": "Compare the bundled lifecycle snapshot against that same bundled snapshot, scoped to npm. How many rules were added?",
+    "expectTool": "diff",
+    "toolInput": {
+      "from": "bundled",
+      "to": "bundled",
+      "ecosystem": "npm"
+    },
+    "expectFact": {
+      "path": [
+        "summary",
+        "added"
+      ],
+      "value": 0,
+      "answer": "0 added"
+    }
+  },
+  {
+    "id": "tool-017",
+    "category": "mcp-tool",
+    "ecosystem": "mixed",
+    "prompt": "Compare the bundled lifecycle snapshot against that same bundled snapshot, scoped to Python. How many rules were removed?",
+    "expectTool": "diff",
+    "toolInput": {
+      "from": "bundled",
+      "to": "bundled",
+      "ecosystem": "python"
+    },
+    "expectFact": {
+      "path": [
+        "summary",
+        "removed"
+      ],
+      "value": 0,
+      "answer": "0 removed"
+    }
+  },
+  {
+    "id": "tool-018",
+    "category": "mcp-tool",
+    "ecosystem": "mixed",
+    "prompt": "Compare the bundled lifecycle snapshot against that same bundled snapshot, scoped to Node.js. How many rules were changed?",
+    "expectTool": "diff",
+    "toolInput": {
+      "from": "bundled",
+      "to": "bundled",
+      "ecosystem": "nodejs"
+    },
+    "expectFact": {
+      "path": [
+        "summary",
+        "changed"
+      ],
+      "value": 0,
+      "answer": "0 changed"
+    }
+  },
+  {
+    "id": "tool-019",
+    "category": "mcp-tool",
+    "ecosystem": "mixed",
+    "prompt": "Compare the bundled lifecycle snapshot against that same bundled snapshot, scoped to Go. How many rules were renamed?",
+    "expectTool": "diff",
+    "toolInput": {
+      "from": "bundled",
+      "to": "bundled",
+      "ecosystem": "go"
+    },
+    "expectFact": {
+      "path": [
+        "summary",
+        "renamed"
+      ],
+      "value": 0,
+      "answer": "0 renamed"
+    }
+  },
+  {
+    "id": "tool-020",
+    "category": "mcp-tool",
+    "ecosystem": "mixed",
+    "prompt": "Compare the bundled lifecycle snapshot against that same bundled snapshot, scoped to Kubernetes. How many rules were added?",
+    "expectTool": "diff",
+    "toolInput": {
+      "from": "bundled",
+      "to": "bundled",
+      "ecosystem": "kubernetes"
+    },
+    "expectFact": {
+      "path": [
+        "summary",
+        "added"
+      ],
+      "value": 0,
+      "answer": "0 added"
+    }
+  },
+  {
+    "id": "tool-021",
+    "category": "mcp-tool",
+    "ecosystem": "mixed",
+    "prompt": "We're starting a Node.js deployment. Based on release-line coverage available on November 15, 2026, which line would you recommend?",
+    "expectTool": "pick_version",
+    "toolInput": {
+      "purl": "node",
+      "as_of": "2026-11-15"
+    },
+    "expectFact": {
+      "path": [
+        "recommendation",
+        "lineId"
+      ],
+      "value": "26.x",
+      "answer": "26.x"
+    }
+  },
+  {
+    "id": "tool-022",
+    "category": "mcp-tool",
+    "ecosystem": "mixed",
+    "prompt": "We're starting a CPython deployment. Based on release-line coverage available on November 15, 2026, which line would you recommend?",
+    "expectTool": "pick_version",
+    "toolInput": {
+      "purl": "python",
+      "as_of": "2026-11-15"
+    },
+    "expectFact": {
+      "path": [
+        "recommendation",
+        "lineId"
+      ],
+      "value": "3.15",
+      "answer": "3.15"
+    }
+  },
+  {
+    "id": "tool-023",
+    "category": "mcp-tool",
+    "ecosystem": "mixed",
+    "prompt": "We're starting a Kubernetes deployment. Based on release-line coverage available on November 15, 2026, which line would you recommend?",
+    "expectTool": "pick_version",
+    "toolInput": {
+      "purl": "kubernetes",
+      "as_of": "2026-11-15"
+    },
+    "expectFact": {
+      "path": [
+        "recommendation",
+        "lineId"
+      ],
+      "value": "1.36",
+      "answer": "1.36"
+    }
+  },
+  {
+    "id": "tool-024",
+    "category": "mcp-tool",
+    "ecosystem": "mixed",
+    "prompt": "We're starting a PHP deployment. Based on release-line coverage available on November 15, 2026, which line would you recommend?",
+    "expectTool": "pick_version",
+    "toolInput": {
+      "purl": "php",
+      "as_of": "2026-11-15"
+    },
+    "expectFact": {
+      "path": [
+        "recommendation",
+        "lineId"
+      ],
+      "value": "8.5",
+      "answer": "8.5"
+    }
+  },
+  {
+    "id": "tool-025",
+    "category": "mcp-tool",
+    "ecosystem": "mixed",
+    "prompt": "We're starting a .NET deployment. Based on release-line coverage available on November 15, 2026, which line would you recommend?",
+    "expectTool": "pick_version",
+    "toolInput": {
+      "purl": "dotnet",
+      "as_of": "2026-11-15"
+    },
+    "expectFact": {
+      "path": [
+        "recommendation",
+        "lineId"
+      ],
+      "value": "11.0",
+      "answer": "11.0"
+    }
+  },
+  {
+    "id": "tool-026",
+    "category": "mcp-tool",
+    "ecosystem": "mixed",
+    "prompt": "We need a placeholder for retirement in our Go 1.26.0 roadmap. What estimated central date should we pencil in while awaiting an announcement?",
+    "expectTool": "predict_eol",
+    "toolInput": {
+      "purl": "pkg:generic/golang",
+      "version": "1.26.0"
+    },
+    "expectFact": {
+      "path": [
+        "prediction",
+        "predictedEnd",
+        "date"
+      ],
+      "value": "2027-02-15",
+      "answer": "2027-02-15"
+    }
+  },
+  {
+    "id": "tool-027",
+    "category": "mcp-tool",
+    "ecosystem": "mixed",
+    "prompt": "We need a placeholder for retirement in our Go 1.27.0 roadmap. What estimated central date should we pencil in while awaiting an announcement?",
+    "expectTool": "predict_eol",
+    "toolInput": {
+      "purl": "pkg:generic/golang",
+      "version": "1.27.0"
+    },
+    "expectFact": {
+      "path": [
+        "prediction",
+        "predictedEnd",
+        "date"
+      ],
+      "value": "2027-08-16",
+      "answer": "2027-08-16"
+    }
+  },
+  {
+    "id": "tool-028",
+    "category": "mcp-tool",
+    "ecosystem": "mixed",
+    "prompt": "We need a placeholder for retirement in our Ruby 3.4.0 roadmap. What estimated central date should we pencil in while awaiting an announcement?",
+    "expectTool": "predict_eol",
+    "toolInput": {
+      "purl": "pkg:generic/ruby",
+      "version": "3.4.0"
+    },
+    "expectFact": {
+      "path": [
+        "prediction",
+        "predictedEnd",
+        "date"
+      ],
+      "value": "2028-04-03",
+      "answer": "2028-04-03"
+    }
+  },
+  {
+    "id": "tool-029",
+    "category": "mcp-tool",
+    "ecosystem": "mixed",
+    "prompt": "We need a placeholder for retirement in our Ruby 4.0.0 roadmap. What estimated central date should we pencil in while awaiting an announcement?",
+    "expectTool": "predict_eol",
+    "toolInput": {
+      "purl": "pkg:generic/ruby",
+      "version": "4.0.0"
+    },
+    "expectFact": {
+      "path": [
+        "prediction",
+        "predictedEnd",
+        "date"
+      ],
+      "value": "2029-04-03",
+      "answer": "2029-04-03"
+    }
+  },
+  {
+    "id": "tool-030",
+    "category": "mcp-tool",
+    "ecosystem": "mixed",
+    "prompt": "We need a placeholder for retirement in our Rust 1.100.0 roadmap. What estimated central date should we pencil in while awaiting an announcement?",
+    "expectTool": "predict_eol",
+    "toolInput": {
+      "purl": "pkg:generic/rust",
+      "version": "1.100.0"
+    },
+    "expectFact": {
+      "path": [
+        "prediction",
+        "predictedEnd",
+        "date"
+      ],
+      "value": "2026-12-24",
+      "answer": "2026-12-24"
+    }
+  },
+  {
+    "id": "tool-031",
+    "category": "mcp-tool",
+    "ecosystem": "mixed",
+    "prompt": "I'm migrating away from request 2.88.2. Which upgrade or replacement should I start with?",
+    "expectTool": "replacement_for",
+    "toolInput": {
+      "purl": "pkg:npm/request@2.88.2"
+    },
+    "expectFact": {
+      "path": [
+        "replacement"
+      ],
+      "value": "Native fetch or a maintained HTTP client",
+      "answer": "fetch"
+    }
+  },
+  {
+    "id": "tool-032",
+    "category": "mcp-tool",
+    "ecosystem": "mixed",
+    "prompt": "I'm migrating away from pycrypto 2.6.1. Which upgrade or replacement should I start with?",
+    "expectTool": "replacement_for",
+    "toolInput": {
+      "purl": "pkg:pypi/pycrypto@2.6.1"
+    },
+    "expectFact": {
+      "path": [
+        "replacement"
+      ],
+      "value": "pycryptodome or cryptography",
+      "answer": "pycryptodome"
+    }
+  },
+  {
+    "id": "tool-033",
+    "category": "mcp-tool",
+    "ecosystem": "mixed",
+    "prompt": "I'm migrating away from left-pad 1.3.0. Which upgrade or replacement should I start with?",
+    "expectTool": "replacement_for",
+    "toolInput": {
+      "purl": "pkg:npm/left-pad@1.3.0"
+    },
+    "expectFact": {
+      "path": [
+        "replacement"
+      ],
+      "value": "String.prototype.padStart()",
+      "answer": "padStart"
+    }
+  },
+  {
+    "id": "tool-034",
+    "category": "mcp-tool",
+    "ecosystem": "mixed",
+    "prompt": "I'm migrating away from Node.js 18.0.0. Which upgrade or replacement should I start with?",
+    "expectTool": "replacement_for",
+    "toolInput": {
+      "purl": "pkg:generic/nodejs@18.0.0"
+    },
+    "expectFact": {
+      "path": [
+        "replacement"
+      ],
+      "value": "Node.js 22 LTS or later",
+      "answer": "22"
+    }
+  },
+  {
+    "id": "tool-035",
+    "category": "mcp-tool",
+    "ecosystem": "mixed",
+    "prompt": "I'm migrating away from actions/checkout v1. Which upgrade or replacement should I start with?",
+    "expectTool": "replacement_for",
+    "toolInput": {
+      "purl": "pkg:github/actions/checkout@v1"
+    },
+    "expectFact": {
+      "path": [
+        "replacement"
+      ],
+      "value": "actions/checkout@v5 or later",
+      "answer": "actions/checkout@v5"
+    }
+  },
+  {
+    "id": "tool-036",
+    "category": "mcp-tool",
+    "ecosystem": "mixed",
+    "prompt": "Our application pins Django 5.1.3. Can that exact release run with Python 3.13 according to compatibility evidence?",
+    "expectTool": "runtime_support",
+    "toolInput": {
+      "purl": "pkg:pypi/django",
+      "version": "5.1.3",
+      "runtimePurl": "pkg:generic/python",
+      "runtimeVersion": "3.13"
+    },
+    "expectFact": {
+      "path": [
+        "status"
+      ],
+      "value": "supported",
+      "answer": "supported"
+    }
+  },
+  {
+    "id": "tool-037",
+    "category": "mcp-tool",
+    "ecosystem": "mixed",
+    "prompt": "Our application pins Django 4.2.0. Can that exact release run with Python 3.9 according to compatibility evidence?",
+    "expectTool": "runtime_support",
+    "toolInput": {
+      "purl": "pkg:pypi/django",
+      "version": "4.2.0",
+      "runtimePurl": "pkg:generic/python",
+      "runtimeVersion": "3.9"
+    },
+    "expectFact": {
+      "path": [
+        "status"
+      ],
+      "value": "supported",
+      "answer": "supported"
+    }
+  },
+  {
+    "id": "tool-038",
+    "category": "mcp-tool",
+    "ecosystem": "mixed",
+    "prompt": "Our application pins Django 3.2.0. Can that exact release run with Python 3.10 according to compatibility evidence?",
+    "expectTool": "runtime_support",
+    "toolInput": {
+      "purl": "pkg:pypi/django",
+      "version": "3.2.0",
+      "runtimePurl": "pkg:generic/python",
+      "runtimeVersion": "3.10"
+    },
+    "expectFact": {
+      "path": [
+        "status"
+      ],
+      "value": "supported",
+      "answer": "supported"
+    }
+  },
+  {
+    "id": "tool-039",
+    "category": "mcp-tool",
+    "ecosystem": "mixed",
+    "prompt": "Our application pins Django 5.0.0. Can that exact release run with Python 3.9 according to compatibility evidence?",
+    "expectTool": "runtime_support",
+    "toolInput": {
+      "purl": "pkg:pypi/django",
+      "version": "5.0.0",
+      "runtimePurl": "pkg:generic/python",
+      "runtimeVersion": "3.9"
+    },
+    "expectFact": {
+      "path": [
+        "status"
+      ],
+      "value": "not-supported",
+      "answer": "not supported"
+    }
+  },
+  {
+    "id": "tool-040",
+    "category": "mcp-tool",
+    "ecosystem": "mixed",
+    "prompt": "Our application pins Django 5.2.0. Can that exact release run with Python 3.12 according to compatibility evidence?",
+    "expectTool": "runtime_support",
+    "toolInput": {
+      "purl": "pkg:pypi/django",
+      "version": "5.2.0",
+      "runtimePurl": "pkg:generic/python",
+      "runtimeVersion": "3.12"
+    },
+    "expectFact": {
+      "path": [
+        "status"
+      ],
+      "value": "supported",
+      "answer": "supported"
+    }
+  },
+  {
+    "id": "tool-041",
+    "category": "mcp-tool",
+    "ecosystem": "mixed",
+    "prompt": "We're fact-checking lifecycle rule `npm.package.request.deprecated` for an audit. What original primary URL is cited first?",
+    "expectTool": "sources_of",
+    "toolInput": {
+      "ruleId": "npm.package.request.deprecated"
+    },
+    "expectFact": {
+      "path": [
+        "sources",
+        0,
+        "url"
+      ],
+      "value": "https://www.npmjs.com/package/request",
+      "answer": "https://www.npmjs.com/package/request"
+    }
+  },
+  {
+    "id": "tool-042",
+    "category": "mcp-tool",
+    "ecosystem": "mixed",
+    "prompt": "We're fact-checking lifecycle rule `python.package.pycrypto.obsolete` for an audit. What original primary URL is cited first?",
+    "expectTool": "sources_of",
+    "toolInput": {
+      "ruleId": "python.package.pycrypto.obsolete"
+    },
+    "expectFact": {
+      "path": [
+        "sources",
+        0,
+        "url"
+      ],
+      "value": "https://github.com/pycrypto/pycrypto",
+      "answer": "https://github.com/pycrypto/pycrypto"
+    }
+  },
+  {
+    "id": "tool-043",
+    "category": "mcp-tool",
+    "ecosystem": "mixed",
+    "prompt": "We're fact-checking lifecycle rule `npm.package.left-pad.deprecated` for an audit. What original primary URL is cited first?",
+    "expectTool": "sources_of",
+    "toolInput": {
+      "ruleId": "npm.package.left-pad.deprecated"
+    },
+    "expectFact": {
+      "path": [
+        "sources",
+        0,
+        "url"
+      ],
+      "value": "https://www.npmjs.com/package/left-pad",
+      "answer": "https://www.npmjs.com/package/left-pad"
+    }
+  },
+  {
+    "id": "tool-044",
+    "category": "mcp-tool",
+    "ecosystem": "mixed",
+    "prompt": "We're fact-checking lifecycle rule `nodejs.runtime.eol-18` for an audit. What original primary URL is cited first?",
+    "expectTool": "sources_of",
+    "toolInput": {
+      "ruleId": "nodejs.runtime.eol-18"
+    },
+    "expectFact": {
+      "path": [
+        "sources",
+        0,
+        "url"
+      ],
+      "value": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json",
+      "answer": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json"
+    }
+  },
+  {
+    "id": "tool-045",
+    "category": "mcp-tool",
+    "ecosystem": "mixed",
+    "prompt": "We're fact-checking lifecycle rule `github-actions.checkout.node20` for an audit. What original primary URL is cited first?",
+    "expectTool": "sources_of",
+    "toolInput": {
+      "ruleId": "github-actions.checkout.node20"
+    },
+    "expectFact": {
+      "path": [
+        "sources",
+        0,
+        "url"
+      ],
+      "value": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/",
+      "answer": "https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/"
+    }
+  },
+  {
+    "id": "tool-046",
+    "category": "mcp-tool",
+    "ecosystem": "mixed",
+    "prompt": "For the Node.js ecosystem, what is the first recorded cutoff date in the two years starting January 1, 2026?",
+    "expectTool": "upcoming",
+    "toolInput": {
+      "ecosystem": "nodejs",
+      "within": "2y",
+      "as_of": "2026-01-01"
+    },
+    "expectFact": {
+      "path": [
+        "events",
+        0,
+        "deadline"
+      ],
+      "value": "2026-04-30",
+      "answer": "2026-04-30"
+    }
+  },
+  {
+    "id": "tool-047",
+    "category": "mcp-tool",
+    "ecosystem": "mixed",
+    "prompt": "For the Python ecosystem, what is the first recorded cutoff date in the two years starting January 1, 2026?",
+    "expectTool": "upcoming",
+    "toolInput": {
+      "ecosystem": "python",
+      "within": "2y",
+      "as_of": "2026-01-01"
+    },
+    "expectFact": {
+      "path": [
+        "events",
+        0,
+        "deadline"
+      ],
+      "value": "2026-04-07",
+      "answer": "2026-04-07"
+    }
+  },
+  {
+    "id": "tool-048",
+    "category": "mcp-tool",
+    "ecosystem": "mixed",
+    "prompt": "For the Go ecosystem, what is the first recorded cutoff date in the two years starting January 1, 2026?",
+    "expectTool": "upcoming",
+    "toolInput": {
+      "ecosystem": "go",
+      "within": "2y",
+      "as_of": "2026-01-01"
+    },
+    "expectFact": {
+      "path": [
+        "events",
+        0,
+        "deadline"
+      ],
+      "value": "2026-02-10",
+      "answer": "2026-02-10"
+    }
+  },
+  {
+    "id": "tool-049",
+    "category": "mcp-tool",
+    "ecosystem": "mixed",
+    "prompt": "For the Kubernetes ecosystem, what is the first recorded cutoff date in the two years starting January 1, 2026?",
+    "expectTool": "upcoming",
+    "toolInput": {
+      "ecosystem": "kubernetes",
+      "within": "2y",
+      "as_of": "2026-01-01"
+    },
+    "expectFact": {
+      "path": [
+        "events",
+        0,
+        "deadline"
+      ],
+      "value": "2026-02-28",
+      "answer": "2026-02-28"
+    }
+  },
+  {
+    "id": "tool-050",
+    "category": "mcp-tool",
+    "ecosystem": "mixed",
+    "prompt": "For the Java ecosystem, what is the first recorded cutoff date in the two years starting January 1, 2026?",
+    "expectTool": "upcoming",
+    "toolInput": {
+      "ecosystem": "java",
+      "within": "2y",
+      "as_of": "2026-01-01"
+    },
+    "expectFact": {
+      "path": [
+        "events",
+        0,
+        "deadline"
+      ],
+      "value": "2026-06-30",
+      "answer": "2026-06-30"
+    }
+  }
+]

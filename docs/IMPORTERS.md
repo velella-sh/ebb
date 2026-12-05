@@ -63,27 +63,29 @@ The drafting jobs have read-only permissions. Proposal jobs can push their draft
 
 | Importer | Registry | Reads | Candidate list |
 |---|---|---|---|
+| `actions-archived` | `github-actions` | The GitHub archive flag for repositories with a root Action manifest. Only the owner README can name a successor, and only an active Action is accepted. | `tools/importers/selection/actions-top.json` |
 | `android-1` | `android` | The Google Play target API level requirement page: one draft per form-factor floor for new apps/updates and for existing-app availability, with `x-android.formFactors` so a detector can avoid Wear / Automotive / TV / XR false positives. Before the stated starting date the drafts are `scheduled-end-of-life`; on or after it they are `end-of-support`. Not scheduled in the weekly workflow: developer.android.com rejects automated requests (HTTP 403); a maintainer runs it by hand against a captured copy (`--replay` or a local HTML file). | none |
 | `ci-images-1` | `ci-images` | The runner-images README and the announcement issues it links, filtered to Azure DevOps: Azure Pipelines hosted images that are scheduled for removal or have been retired. | none |
 | `cle` | `java` | The [Apache Maven release catalog CLE](https://release-catalog.apache.org/maven/cle.json), using the catalog software ID. Archive events draft removals scoped to the ASF’s primary download servers. See [CLE import and version details](https://velella.sh/ebb/cle/#importing). | none |
 | `container-official-images` | `container` | The vendors' own Node.js and Python schedules: one "and older" `end-of-life` rule per image. The Docker Official Images files are read only to note which end-of-life lines still have published tags; they carry no lifecycle data. PostgreSQL, MySQL, and Ruby image rules stay hand-written. | none |
+| `container-tags` | `container` | Joins version-bearing Docker Official Images aliases to dated PHP, Go, Ruby, Rust, PostgreSQL, and Eclipse Temurin product rules. Manual Tomcat 8.5 evidence comes from Apache. Git commit and blobs pin tag declarations. A tag declaration does not establish support. The weekly matrix entry is pending archive, confidence, and review requirements. | `tools/importers/selection/official-images-policy.json` |
 | `cpp-1` | `cpp` | The `cmake_minimum_required` "Changed in version" notes: CMake policy-floor removals and deprecations, with deadlines from the matching Kitware GitHub release. Overlapping floors collapse so a removal wins and a remaining deprecation becomes a band above it. | none |
 | `dart-1` | `dart` | The pub.dev package API: direct candidate packages whose publisher set `isDiscontinued`. A valid `replacedBy` package becomes replacement guidance. The package-wide flag produces `vers:semver/*`; scans remain offline and use only reviewed registry data. | `tools/importers/dart-1.ts` |
 | `database-1` | `database` | The PostgreSQL versioning policy table: one `end-of-life` rule per major version 10 or later that the page marks unsupported and whose final release date has passed. Majors still supported, or ending in the future, are noted, not drafted. The replacement is the oldest supported major with more than a year left. | none |
 | `database-2` | `database` | The endoflife.date index for Redis and MongoDB Server: one `end-of-life` rule per `major.minor` release line (Redis 5 and later, MongoDB 4 and later) whose end date has passed. A product is drafted only when endoflife.date links the vendor's own support policy, which is the first source; lines with no end date, or an end date in the future, are noted, not drafted. | none |
 | `declared` | `declared` | Validates lifecycle declarations pinned to the latest npm or PyPI release commit and drafts their Ebb milestones. If a checked-in vendor rule overlaps a declaration for the same milestone, the draft notes describe both sources for review. Set `GH_TOKEN` for live runs beyond the unauthenticated GitHub API limit. | `tools/importers/declared-candidates.ts` |
 | `dotnet-1` | `dotnet` | The official .NET releases index: one `end-of-support` rule per release line whose end-of-life date has passed, each with its date. Lines that end in the future are noted, not drafted. | none |
-| `dotnet-2` | `dotnet` | The NuGet registration API: one `deprecated` rule per candidate package whose every listed version the publisher deprecated as legacy, with the alternate package it names. | `tools/importers/dotnet-candidates.ts` |
+| `dotnet-2` | `dotnet` | The NuGet registration API: drafts publisher-flagged ranges of stable listed versions, keeps reason, message and alternate range, and requires a complete major for CriticalBugs-only notices. The weekly check uses explicit seeds by default. Setting `EBB_NUGET_RANKED=true` enables draft PRs and monthly ranking refresh, with ranked scanning only from a complete 5,000-name selection. | `tools/importers/dotnet-candidates.ts`, `tools/importers/selection/nuget-top.json` |
 | `endoflife-date` | `container` | The endoflife.date API v1 as an index over a sorted candidate list: one "and older" `end-of-life` rule per official Docker image. A product is drafted only with an official image and a release-policy link to the vendor's own page, which becomes the first source; endoflife.date is cited only as an index. | `tools/importers/endoflife-candidates.ts` |
 | `go-1` | `go` | The Go release history and support policy: one `end-of-support` rule per Go release line that has lost support, from the "two newest major releases" policy. | none |
-| `go-2` | `go` | The Go module proxy: direct modules whose latest `go.mod` carries an official `// Deprecated:` comment. | `tools/importers/go-2.ts` |
+| `go-2` | `go` | Official Go proxy deprecations for six reviewed modules. An optional [ranked selection](https://github.com/velella-sh/ebb/blob/main/tools/importers/selection/go-top.json) adds explicit version retractions. | `tools/importers/go-2.ts` |
 | `java-1` | `java` | The Oracle Java SE Support Roadmap and the Eclipse Temurin support page: one `end-of-support` rule per group of non-LTS JDK feature releases whose last Premier Support month is over, citing Temurin where it lists a release as EOSL. LTS releases are never drafted. The sources give a month, so the rules have no `deadline`. | none |
 | `java-2` | `java` | Maven Central: dependencies whose own POM declares a `<relocation>` to new coordinates, found by walking down from the newest version while each POM keeps the same relocation. A relocation that only changes the version is skipped. | `tools/importers/maven-candidates.ts` |
 | `kubernetes-1` | `kubernetes` | The Kubernetes Deprecated API Migration Guide: one `removed` rule per group, kind, and API version the guide says is no longer served. The guide names the release, not a date, so the `deadline` is the date of that release's announcement on kubernetes.io, from a small dated table in the importer. | none |
 | `kubernetes-2` | `kubernetes` | The Kubernetes release history: one `end-of-life` rule per minor release among the five newest whose published end-of-life date has passed. These rules describe Kubernetes itself (`pkg:generic/kubernetes`), not an API version, and no detector reads them yet. Not scheduled in the weekly workflow until one does; run it by hand. | none |
 | `nodejs-schedule` | `nodejs` | The Node.js Release Working Group's `schedule.json`: one `end-of-life` rule per release line from v18 whose end date has passed. | none |
 | `php-1` | `php` | The PHP release-branch JSON (`/releases/branches.php`), the machine-readable form of the [supported versions](https://www.php.net/supported-versions.php) / eol tables: one `end-of-life` rule per branch from 7.0 whose security-support end date has passed. Older lines are noted and skipped. Replacement is the lowest branch still in active support (`state: stable`), not security-only. | none |
-| `php-2` | `php` | Packagist Composer metadata: one `deprecated` rule per direct candidate package whose `abandoned` flag is set. A string flag becomes `replacement` (a package name or the URL the author gave). `true` drafts a rule with no replacement. The flag is package-wide, so the version range is `vers:composer/*`. | `tools/importers/php-candidates.ts` |
+| `php-2` | `php` | [Packagist list](https://packagist.org/apidoc#list-packages) and the committed top 5,000 selection, plus direct dependencies in `php-candidates.ts`. Composer metadata confirms each `deprecated` draft. | Ranked packages and watched direct dependencies |
 | `python-release-cycle` | `python` | `peps.python.org/api/release-cycle.json`: the single "Python X.Y and older" runtime rule the Python detector reads. | none |
 | `npm-deprecated` | `npm` | `registry.npmjs.org/<name>/latest`: packages whose latest version carries a deprecation notice. | `tools/importers/npm-candidates.ts` |
 | `osv` | `osv` | The OSV query API: for each candidate lifecycle rule, advisory ids whose affected ranges for that package name no fixed version. Drafts land in `registry/osv.json` and ship in the [data bundle](DATA.md); scans attach them to matching findings as `advisoryIds` offline. | `tools/importers/osv-candidates.ts` |
@@ -100,8 +102,8 @@ The drafting jobs have read-only permissions. Proposal jobs can push their draft
 | `shell-1` | `shell` | The PowerShell support lifecycle end-of-support tables: one `end-of-life` rule per PowerShell 7 release whose date has passed, plus one rule for all of PowerShell 6. Releases still supported are noted, not drafted. Windows PowerShell follows the Windows lifecycle and is never drafted. The replacement is the oldest release with more than a year of support left. | none |
 | `swift-1` | `swift` | Apple's App Store upcoming-requirements listing: one `end-of-support` rule per Xcode upload floor band (versions below each dated "built with Xcode N" minimum). iOS/iPadOS deployment-target, notary, and tvOS-only entries are noted and skipped. | none |
 | `terraform-1` | `terraform` | The `hashicorp/terraform` GitHub releases: one `end-of-support` rule per 1.x release line that is no longer one of the two most recent, with the date of the `.0` release two lines later as its deadline. Lines still inside that window are noted, not drafted. The window comes from the HashiCorp support policy, which the importer links but does not read. | none |
-| `terraform-2` | `terraform` | The major-version upgrade guides of the `aws` (6), `azurerm` (4.0), and `google` (6.0.0) providers. The guides describe resource and argument changes, not provider-version support, so this importer drafts no rule: it reports each dated service or resource lifecycle statement as a note. Not scheduled in the weekly workflow, because it has nothing to draft; run it by hand. | `tools/importers/terraform-2.ts` |
-| `runner-images` | `github-runners` | The runner-images README and the announcement issues it links: images GitHub is deprecating or has retired. | none |
+| `terraform-2` | `terraform` | The major-version upgrade guides of the `aws` (6), `azurerm` (4.0), and `google` (6.0.0) providers. The guides describe resource and argument changes, not provider-version support, so this importer drafts no rule: it reports dated service or resource lifecycle statements and explicitly named replacements in the guide section. Run it by hand to review the resulting evidence. | `tools/importers/terraform-2.ts` |
+| `runner-images` | `github-actions` | GitHub-hosted runner retirement announcements. Each exact label has a `pkg:generic/github-runner/<label>` rule, scheduled until its announced day and removed beginning that day. | none |
 
 The monthly PyPI selection refresh pins the [30-day download export](https://github.com/hugovk/top-pypi-packages) and takes the first 5,000 distinct PEP 503 names. The publisher queries [ClickPy](https://github.com/ClickHouse/clickpy), whose documented input is PyPI's public BigQuery download data. The selection supplies names and order. The importers read lifecycle evidence directly from PyPI. Index markers take precedence over classifier and summary evidence. A release upload day describes the release, and the draft carries no deprecation deadline. The live importer reads serially, respects server cooldown, and can revalidate a compact Simple response with its ETag on the next run. Failed reads are listed in the draft notes. The `EBB_PYPI_RANKED` repository variable enables ranked weekly review pull requests and the monthly selection refresh after production validation. A maintainer can run either importer with `--pypi-selection tools/importers/selection/pypi-top.json`. Without it, the command uses the curated candidates.
 
@@ -112,12 +114,44 @@ node dist/tools/importers/pypi-audit.js /tmp/pypi-observations.json /tmp/ebb-pyp
 node dist/tools/coverage/pypi-inactive.js /tmp/pypi-observations.json
 ```
 
-Some registries have no list of what is deprecated (pub.dev, npm, PyPI, and Packagist expose a flag per package), so those importers check a **candidate list**. To widen coverage, add a name to the list in a pull request: one line, in sorted order. A candidate that is not deprecated produces no rule, and the importer names it in its notes so it can be removed.
+Some registries have no list of what is deprecated (pub.dev, npm, and PyPI expose a flag per package), so those importers check a **candidate list**. To widen coverage, add a name to the list in a pull request: one line, in sorted order. A candidate that is not deprecated produces no rule, and the importer names it in its notes so it can be removed.
 
-Two importers have limits worth knowing:
+Set the repository variable `EBB_PACKAGIST_RANKED` to `true` to enable the weekly Packagist draft and monthly selection proposal. A manual selection refresh produces a read-only artifact. Packagist orders the selection by weekly downloads. The stored count for the last package is the lifetime count returned on that row. The [coverage file](https://github.com/velella-sh/ebb/blob/main/metrics/coverage/packagist-abandoned.json) counts package-wide deprecation and exact structured successors from the committed snapshot.
 
-- `runner-images` drafts rules for a `github-runners` ecosystem that has no registry file and no detector yet, because no consumer reads `runs-on:` labels yet. Its drafts have no effect until one exists.
+The weekly Action retirement drafts and monthly selection refresh require the repository variable `EBB_ACTION_RETIREMENTS` to equal `true`. Enable them after the archive, confidence, and review requirements are in place and the initial rules are approved. The [Action selection workflow](https://github.com/velella-sh/ebb/actions/workflows/actions-top.yml) refreshes the 100-star threshold across GitHub's `github-actions`, `github-action`, and `actions` topics and opens a selection-only draft pull request. The runtime registry and inventory continue to supply reviewed Actions below the threshold. A repository archive maps to `end-of-life` for all versions without a deadline. Finish the archive capture and the review trail before accepting a draft. The [archive and runner coverage report](https://github.com/velella-sh/ebb/blob/main/metrics/coverage/actions-archived.json) counts only committed registry rules. A matching runner label or a source conflict is recorded even after GitHub removes the label from its live README. To regenerate it, run `node dist/tools/coverage/actions-archived.js` after building.
+
 - `github-actions-runtime` relies on a small table of retired Node.js runtimes in `tools/importers/github-actions.ts`. Each row is a dated fact with the GitHub post that states it. Add a row, with its source, when GitHub retires another runtime.
+
+The [NuGet search API](https://learn.microsoft.com/en-us/nuget/api/search-query-service-resource#search-for-packages)
+documents a maximum `skip` of 3,000 and `take` of 1,000. The five requested pages yielded 4,000 distinct IDs on
+2026-12-05, with an empty fifth page. The monthly workflow preserves the previous selection when a complete
+snapshot cannot be built. The checked-in report shows search flags for the latest version and registration
+evidence for the recorded sample. Full-selection coverage requires complete registration observations.
+
+## Terraform provider schemas
+
+The [monthly schema workflow](https://github.com/velella-sh/ebb/actions/workflows/terraform-schema.yml) records the first and last observed stable release of the current major and the last of the previous major for each of the three supported HashiCorp providers. Each schema artifact identifies its exact provider version and the SHA-256 verified against the package listed in the [Terraform Registry](https://registry.terraform.io/). The workflow uses a fresh minimal configuration and an isolated local provider mirror. It produces evidence artifacts with read-only repository permissions.
+
+The offline report reads only those snapshots. It separates resource and data-source lifecycle flags from attribute counts, and reports a removal only where the item appears in the previous major's last recorded schema and is absent from the next major's first schema. A deprecation flag proves the item was deprecated by the sampled version. A guide or fully bounded consecutive releases must establish the first affected version before a rule can use that lower bound.
+
+For example, the pinned [AWS v4 guide](https://github.com/hashicorp/terraform-provider-aws/blob/v4.0.0/website/docs/guides/version-4-upgrade.html.md#resource-aws_s3_bucket_object) explicitly names `aws_s3_object` for `aws_s3_bucket_object`. The [AzureRM v4 guide](https://github.com/hashicorp/terraform-provider-azurerm/blob/v4.0.0/website/docs/guides/4.0-upgrade-guide.html.markdown#azurerm_graph_account) records the `azurerm_graph_account` removal and names `azurerm_graph_services_account`. The pinned [Google v7 guide](https://github.com/hashicorp/terraform-provider-google/blob/v7.0.0/website/docs/guides/version_7_upgrade.html.markdown#resource-google_beyondcorp_application-is-now-removed) names the successor to `google_beyondcorp_application`. Scope includes the provider and distinguishes resources, data sources and attributes even if they reuse a name. The Terraform PURL decision and evidence checks in [#1286](https://github.com/velella-sh/ebb/issues/1286) precede registry promotion.
+
+## Recorded Kubernetes gates and Helm charts
+
+The Kubernetes recorder reads English feature-gate front matter from a local checkout of a pinned website commit. It keeps the published gate name, final stage and version, and source-file digest. Older removals and ambiguous versions remain visible in the report. Drafts for removal in 1.25 or later use the release announcement date and the Kubernetes minor version as their lower bound.
+
+The Helm selection uses Artifact Hub for chart names, repository URLs and star rank. The publisher's `index.yaml` supplies the deprecation flag. A newest flagged entry applies to the whole chart under Helm's deprecation policy. Flags confined to older entries apply only to those exact versions. The recorder keeps a chart entry's creation timestamp as discovery evidence. A deprecation deadline requires an explicit publisher date. An explicitly named active chart in the same repository can be a successor. [Helm chart deprecation policy](https://helm.sh/docs/v3/topics/charts/#deprecating-charts)
+
+These commands produce evidence files for local review. Stage the search responses in numeric offset order. Put independently checked publisher indexes in the input directory as `<repository>.yaml`.
+
+```bash
+node dist/tools/importers/kubernetes-gates.js "$GATE_SOURCE_DIR" "$WEBSITE_COMMIT" tests/importers/recordings/k8s-helm-removals/kubernetes-gates.json
+node dist/tools/importers/selection/helm-top.js "$OBSERVED_DAY" tools/importers/selection/helm-top.json "${SEARCH_PAGES[@]}"
+node dist/tools/importers/helm-deprecated.js tools/importers/selection/helm-top.json "$PUBLISHER_INDEX_DIR" tests/importers/recordings/k8s-helm-removals/helm-deprecated.json
+node dist/tools/coverage/k8s-helm-removals.js
+```
+
+The first report covers 490 gate records and a ranked selection of 1,000 charts. Six independently inspected publisher indexes yielded 62 chart observations, including 11 chart-wide flags and one older-version-only flag. The report lists each unverified chart as a gap. The gate and chart consumers use `pkg:generic/kubernetes/feature-gate/APIListChunking` and `pkg:generic/helm-chart/grafana/loki-stack`, keeping feature and chart identities distinct from the host project repositories.
 
 ## Writing an importer
 
@@ -177,8 +211,90 @@ Export the importer and add it to the list in [`tools/importers/index.ts`](https
 
 `npm run check` already verifies that every committed recording is valid and named for its importer, that no bundled rule is still `pending-review`, and that `npm test` includes tests in subdirectories.
 
+## Official container image tag inventory
+
+[Docker Official Images](https://github.com/docker-library/official-images/tree/4487920cec492d70ce10bf7e1a5cf8a6fd463014/library) records image definitions. Registry retention requires separate evidence. The pinned inventory covers 141 image definitions. It distinguishes vendor policies, product rules linked by stable ID, and files whose dated vendor policy could not be verified. Tag aliases qualify only when each declaring block resolves to the same explicit version. Distro, architecture, and unversioned aliases provide no lifecycle date. A grouped product rule must have a verified date for the selected release line.
+
+The current files omit `php:7.4-apache`, `tomcat:8.5`, and `golang:1.21`. Separate historical snapshots prove the spellings were once declared. They are used for offline fixtures only. PHP and Go dates come from their existing reviewed product rules. The Apache Tomcat project gives 31 March 2024 for the 8.5 branch. [PHP end-of-life table](https://www.php.net/eol.php) · [Go release history](https://go.dev/doc/devel/release) · [Apache Tomcat 8.5 notice](https://tomcat.apache.org/tomcat-85-eol.html)
+
+Reproduce the offline report with `node dist/tools/coverage/container-tags.js`. The separate `container-tags-capture` command fetches each policy-bearing image definition at the recorded commit, checks the Git blob, and writes the snapshot for review. The inventory and coverage describe the exact checked-in snapshot, including policy pages whose support periods or version mapping still need review.
+
 ## What importers are not
 
 - They do not decide what is true. A source can be wrong or ambiguous; the reviewer decides.
 - They do not run on a schedule yet. Scheduling importers to open data pull requests is a separate step.
 - They do not touch scans. A repository scan uses only the bundled registry and never the network.
+
+## Managed Kubernetes and database calendars
+
+The [calendar inventory](https://github.com/velella-sh/ebb/blob/main/tools/importers/managed/calendars.json)
+maps 15 AWS, Google Cloud, and Azure products to one PURL and one target registry per product.
+The baseline counts record the first capture and its registry snapshot. The recordings preserve the vendor table cells and retrieval day. The coverage report uses
+only those recordings and checked-in registries.
+
+```sh
+npm run build
+node dist/tools/importers/managed.js aws kubernetes > /tmp/managed-aws-kubernetes.json
+node dist/tools/coverage/managed-versions.js
+```
+
+Pass `--live` after the registry to read the official tables instead of the recordings.
+The command writes pending-review drafts to stdout. Kubernetes and database outputs run
+separately because the draft validator and weekly diff target one registry at a time.
+The weekly workflow can publish these drafts once the archive, confidence, and review requirements
+are available and the existing IDs have been reconciled.
+
+A published month or quarter stays visible in coverage with no inferred day. An extended support start,
+deprecation, forced upgrade date, and end of paid support carry different meanings. Drafts require
+a day-level date for the selected event and an unambiguous product version range. Edition-specific
+SQL Server rows, conditional Oracle upgrade dates, vendor build suffixes outside the numeric VERS scheme,
+and Aurora's paid-support eligibility remain explicit in the report.
+
+The current recordings omit EKS 1.31 and GKE 1.30. AKS 1.29 shows the standard and LTS endpoints at month
+precision. Keep existing historical registry evidence for those lines and verify it independently before
+consolidating data. The Terraform registry currently repeats four EKS, five GKE, and six AKS rules.
+Its ranges and dates agree with the corresponding Kubernetes rules. The two legacy PURLs
+`pkg:generic/google-kubernetes-engine` and `pkg:generic/azure-kubernetes-service` will need aliases verified
+against the vendored package before the duplicate rules are removed.
+
+## Rehearse a ranked npm deprecation import
+
+The selection tool takes package names from the public sampling catalogs and expands only their latest manifest dependencies. It ranks the resulting sample by npm's official weekly download counts. The selection identifies both pinned input revisions, their SHA-256 digests, the request date and the shared download window. It does not claim to rank every package on npm.
+
+The larger catalog comes from npm search candidates. The second catalog covers popular names missed by the first. Neither catalog supplies lifecycle facts. The abbreviated npm registry packuments supply the publisher messages and their exact version flags. Source reads stay capped at eight new requests per second, honor Retry-After, and fail without writing a selection if a full set of observations cannot be gathered. The optional cache lets the selection command continue from same-day successful reads.
+
+```sh
+npm run build --silent
+node dist/tools/importers/selection/npm-top.js --cache /tmp/ebb-npm-selection
+node dist/tools/importers/npm-versions.js --mode latest --out /tmp/ebb-npm-latest.json
+node dist/tools/importers/npm-versions.js --mode versions --out /tmp/ebb-npm-versions.json
+node dist/tools/coverage/npm-deprecated.js --latest /tmp/ebb-npm-latest.json --versions /tmp/ebb-npm-versions.json
+```
+
+The version importer groups adjacent majors only when all their observed stable releases are flagged. It leaves out incomplete majors and gaps. If a latest flag leaves older releases unflagged, the package draft retains only the correctly flagged versions. Publisher text stays in the draft. The importer attaches a structured replacement only after checking that target's latest registry manifest.
+
+Both rehearsal modes write drafts with pending reviewer provenance. Archive evidence and review belong to the maintainer acceptance step. The regular weekly importer continues to use its existing hand-reviewed candidate list until the ranked inventory and evidence requirements are complete.
+
+The [ranked npm workflow](https://github.com/velella-sh/ebb/actions/workflows/npm-ranked.yml) is disabled unless the repository explicitly sets `EBB_NPM_RANKED=true`. The monthly path can propose a PR for the selection file only. The weekly path requires that committed selection and uploads draft and coverage artifacts with read-only repository permissions.
+
+## Go module selection and retractions
+
+The monthly selection searches the 1,000 most-starred Go repositories returned by
+[GitHub Search](https://docs.github.com/en/rest/search/search#search-repositories). Each root `go.mod` contributes
+at most once per required module. Indirect requirements count. A `replace` directive does not add another
+requirement. Repository names, default branches and manifest SHA-256 digests are recorded alongside the ranking.
+The GitHub list and default branches can change between refreshes.
+
+The default `go-2` run reads deprecations for the six reviewed modules. Passing `--go-selection tools/importers/selection/go-top.json` also reads the ranked modules and drafts retractions. A retraction drafts a
+`deprecated` event limited to the exact versions or inclusive ranges the author retracted. Its rationale
+comes from the directive's comments. Neither a deprecation paragraph nor a retraction sets an Ebb deadline.
+A replacement must be named by the author and resolve to its own non-deprecated module on the Go proxy.
+The maintainer confirms each draft's archive and review evidence before applying it.
+
+The [coverage snapshot](https://github.com/velella-sh/ebb/blob/main/metrics/coverage/go-module-deprecated.json)
+separates the ranking size from the number of modules whose metadata was examined. This keeps incomplete
+metadata reads out of the verified coverage denominator.
+
+The [ranked Go workflow](https://github.com/velella-sh/ebb/actions/workflows/go-selection.yml)
+requires `EBB_GO_RANKED=true` on the default branch. The monthly run uploads a selection for review.
+The weekly run uses the committed selection and uploads drafts. Both jobs have read-only repository permissions.

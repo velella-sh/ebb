@@ -1,0 +1,532 @@
+[
+  {
+    "vendor": "aws",
+    "product": "Amazon EKS",
+    "registry": "kubernetes",
+    "purl": "pkg:generic/amazon-eks",
+    "tables": [
+      {
+        "headers": [
+          "Kubernetes version",
+          "Upstream release",
+          "Amazon EKS release",
+          "End of standard support",
+          "End of extended support"
+        ],
+        "mode": "major-minor",
+        "standard": 3,
+        "extended": 4,
+        "url": "https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html",
+        "start": 2
+      }
+    ],
+    "baseline": {
+      "readAt": "2026-12-05",
+      "datedRows": 6,
+      "existingRules": 7
+    }
+  },
+  {
+    "vendor": "aws",
+    "product": "Amazon RDS for PostgreSQL",
+    "registry": "database",
+    "purl": "pkg:generic/aws-rds/postgres",
+    "tables": [
+      {
+        "headers": [
+          "PostgreSQL major version",
+          "Community release date",
+          "RDS release date",
+          "Community end of life date",
+          "RDS end of standard support date",
+          "RDS start of Extended Support year 1 pricing",
+          "RDS start of Extended Support year 3 pricing",
+          "RDS end of Extended Support date"
+        ],
+        "mode": "major",
+        "standard": 4,
+        "extended": 7,
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
+        "start": 2
+      },
+      {
+        "headers": [
+          "PostgreSQL minor engine version",
+          "Community release date",
+          "RDS release date",
+          "RDS end of standard support date"
+        ],
+        "mode": "exact",
+        "standard": 3,
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
+        "start": 2
+      },
+      {
+        "headers": [
+          "Minor engine version",
+          "Community release date",
+          "RDS release date",
+          "RDS end of Extended Support date"
+        ],
+        "mode": "vendor-build",
+        "extended": 3,
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
+        "start": 2
+      }
+    ],
+    "scheme": "intdot",
+    "baseline": {
+      "readAt": "2026-12-05",
+      "datedRows": 41,
+      "existingRules": 8
+    }
+  },
+  {
+    "vendor": "aws",
+    "product": "Amazon RDS for MySQL",
+    "registry": "database",
+    "purl": "pkg:generic/aws-rds/mysql",
+    "tables": [
+      {
+        "headers": [
+          "MySQL major version",
+          "Community release date",
+          "RDS release date",
+          "Community end of life date",
+          "RDS end of standard support date",
+          "RDS start of Extended Support year 1 pricing date",
+          "RDS start of Extended Support year 3 pricing date",
+          "RDS end of Extended Support date"
+        ],
+        "mode": "major-minor",
+        "standard": 4,
+        "extended": 7,
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html",
+        "start": 2
+      },
+      {
+        "headers": [
+          "MySQL engine version",
+          "Community release date",
+          "RDS release date",
+          "RDS end of standard support date"
+        ],
+        "mode": "exact",
+        "standard": 3,
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html",
+        "start": 2
+      },
+      {
+        "headers": [
+          "MySQL engine version",
+          "Community release date",
+          "RDS release date",
+          "RDS end of Extended Support date"
+        ],
+        "mode": "vendor-build",
+        "extended": 3,
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html",
+        "start": 2
+      }
+    ],
+    "scheme": "intdot",
+    "baseline": {
+      "readAt": "2026-12-05",
+      "datedRows": 24,
+      "existingRules": 2
+    }
+  },
+  {
+    "vendor": "aws",
+    "product": "Amazon RDS for MariaDB",
+    "registry": "database",
+    "purl": "pkg:generic/aws-rds/mariadb",
+    "tables": [
+      {
+        "headers": [
+          "MariaDB major version",
+          "Community release date",
+          "RDS release date",
+          "Community end of life date",
+          "RDS end of standard support date"
+        ],
+        "mode": "major-minor",
+        "standard": 4,
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html",
+        "start": 2
+      },
+      {
+        "headers": [
+          "MariaDB engine version",
+          "Community release date",
+          "RDS release date",
+          "RDS end of standard support date"
+        ],
+        "mode": "exact",
+        "standard": 3,
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html",
+        "start": 2
+      }
+    ],
+    "scheme": "intdot",
+    "baseline": {
+      "readAt": "2026-12-05",
+      "datedRows": 13,
+      "existingRules": 0
+    }
+  },
+  {
+    "vendor": "aws",
+    "product": "Amazon RDS for SQL Server",
+    "registry": "database",
+    "purl": "pkg:generic/aws-rds/sql-server",
+    "tables": [
+      {
+        "headers": [
+          "SQL Server major version",
+          "Microsoft End Of Support date",
+          "Expected date for upgrading to a newer version"
+        ],
+        "mode": "qualification",
+        "standard": 2,
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/SQLServer.Concepts.General.VersionPolicy.html"
+      }
+    ],
+    "baseline": {
+      "readAt": "2026-12-05",
+      "datedRows": 0,
+      "existingRules": 0
+    }
+  },
+  {
+    "vendor": "aws",
+    "product": "Amazon RDS for Oracle",
+    "registry": "database",
+    "purl": "pkg:generic/aws-rds/oracle",
+    "tables": [
+      {
+        "headers": ["Oracle Database major release version", "Expected date for upgrading to a newer version"],
+        "mode": "qualification",
+        "standard": 1,
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_UpgradeDBInstance.Oracle.Overview.html"
+      }
+    ],
+    "baseline": {
+      "readAt": "2026-12-05",
+      "datedRows": 0,
+      "existingRules": 0
+    }
+  },
+  {
+    "vendor": "aws",
+    "product": "Amazon Aurora PostgreSQL",
+    "registry": "database",
+    "purl": "pkg:generic/aws-aurora/postgresql",
+    "tables": [
+      {
+        "headers": [
+          "PostgreSQL major version",
+          "Community release date",
+          "Community end of life date",
+          "Aurora major version",
+          "Aurora PostgreSQL LTS version",
+          "Aurora release date",
+          "Aurora end of standard support date",
+          "Start of RDS Extended Support year 1 pricing",
+          "Start of RDS Extended Support year 3 pricing",
+          "End of RDS Extended Support date",
+          "Minor versions eligible for RDS Extended Support"
+        ],
+        "mode": "major",
+        "standard": 6,
+        "extended": 9,
+        "qualifiedExtended": true,
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
+        "start": 5
+      },
+      {
+        "headers": [
+          "PostgreSQL minor engine version",
+          "Community release date",
+          "Aurora release date",
+          "Aurora end of standard support date"
+        ],
+        "mode": "exact",
+        "standard": 3,
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
+        "start": 2
+      }
+    ],
+    "scheme": "intdot",
+    "baseline": {
+      "readAt": "2026-12-05",
+      "datedRows": 47,
+      "existingRules": 4
+    }
+  },
+  {
+    "vendor": "aws",
+    "product": "Amazon Aurora MySQL",
+    "registry": "database",
+    "purl": "pkg:generic/aws-aurora/mysql",
+    "tables": [
+      {
+        "headers": [
+          "Community major version",
+          "Aurora major version",
+          "Community end of life date",
+          "Aurora end of standard support date",
+          "RDS start of Extended Support year 1 pricing date",
+          "RDS start of Extended Support year 3 pricing date",
+          "RDS end of Extended Support date",
+          "Minor versions eligible for RDS Extended Support"
+        ],
+        "mode": "major-minor",
+        "standard": 3,
+        "extended": 6,
+        "qualifiedExtended": true,
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraMySQLReleaseNotes/AuroraMySQL.release-calendars.html"
+      },
+      {
+        "headers": ["Aurora MySQL version", "Aurora MySQL release date", "Aurora MySQL end of standard support date"],
+        "mode": "compatibility",
+        "standard": 3,
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraMySQLReleaseNotes/AuroraMySQL.release-calendars.html",
+        "start": 1
+      }
+    ],
+    "scheme": "intdot",
+    "baseline": {
+      "readAt": "2026-12-05",
+      "datedRows": 3,
+      "existingRules": 2
+    }
+  },
+  {
+    "vendor": "google",
+    "product": "Google Kubernetes Engine",
+    "registry": "kubernetes",
+    "purl": "pkg:generic/google-gke",
+    "tables": [
+      {
+        "headers": [
+          "Minor version ( release date )",
+          "Rapid",
+          "Regular",
+          "Stable",
+          "Extended",
+          "End of standard support (formerly end of life )",
+          "End of extended support"
+        ],
+        "mode": "major-minor",
+        "standard": 9,
+        "extended": 10,
+        "columns": 11,
+        "headerRows": 2,
+        "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
+        "start": 3
+      }
+    ],
+    "baseline": {
+      "readAt": "2026-12-05",
+      "datedRows": 7,
+      "existingRules": 5
+    }
+  },
+  {
+    "vendor": "google",
+    "product": "Cloud SQL for PostgreSQL",
+    "registry": "database",
+    "purl": "pkg:generic/google-cloud-sql-postgresql",
+    "tables": [
+      {
+        "headers": [
+          "Major version",
+          "Minor version",
+          "Regular support start date",
+          "Extended support start date",
+          "Deprecation date"
+        ],
+        "mode": "major",
+        "standard": 3,
+        "extended": 4,
+        "versionPrefix": "PostgreSQL ",
+        "standardBoundary": "extended-start",
+        "url": "https://docs.cloud.google.com/sql/docs/db-versions"
+      }
+    ],
+    "baseline": {
+      "readAt": "2026-12-05",
+      "datedRows": 9,
+      "existingRules": 2
+    }
+  },
+  {
+    "vendor": "google",
+    "product": "Cloud SQL for MySQL",
+    "registry": "database",
+    "purl": "pkg:generic/google-cloud-sql-mysql",
+    "tables": [
+      {
+        "headers": [
+          "Major version",
+          "Minor version",
+          "Regular support start date",
+          "Extended support start date",
+          "Deprecation date"
+        ],
+        "mode": "major-minor",
+        "standard": 3,
+        "extended": 4,
+        "versionPrefix": "MySQL ",
+        "standardBoundary": "extended-start",
+        "url": "https://docs.cloud.google.com/sql/docs/db-versions"
+      }
+    ],
+    "baseline": {
+      "readAt": "2026-12-05",
+      "datedRows": 3,
+      "existingRules": 1
+    }
+  },
+  {
+    "vendor": "google",
+    "product": "Cloud SQL for SQL Server",
+    "registry": "database",
+    "purl": "pkg:generic/google-cloud-sql-sql-server",
+    "tables": [
+      {
+        "headers": [
+          "Major version",
+          "Minor version",
+          "Support start date",
+          "Mainstream support end date",
+          "Extended support end date"
+        ],
+        "mode": "qualification",
+        "standard": 3,
+        "extended": 4,
+        "versionPrefix": "SQL Server ",
+        "url": "https://docs.cloud.google.com/sql/docs/db-versions"
+      }
+    ],
+    "baseline": {
+      "readAt": "2026-12-05",
+      "datedRows": 15,
+      "existingRules": 0
+    }
+  },
+  {
+    "vendor": "azure",
+    "product": "Azure Kubernetes Service",
+    "registry": "kubernetes",
+    "purl": "pkg:generic/azure-aks",
+    "tables": [
+      {
+        "headers": [
+          "Kubernetes version",
+          "Upstream release",
+          "AKS preview",
+          "AKS GA",
+          "End of life",
+          "Platform support",
+          "Platform-initiated upgrade"
+        ],
+        "mode": "major-minor",
+        "standard": 4,
+        "url": "https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions",
+        "start": 3
+      },
+      {
+        "headers": [
+          "Kubernetes version",
+          "Upstream release",
+          "AKS preview",
+          "AKS GA",
+          "End of life",
+          "LTS End of life",
+          "Platform-initiated upgrade"
+        ],
+        "mode": "major-minor",
+        "standard": 4,
+        "extended": 5,
+        "url": "https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions",
+        "start": 3
+      }
+    ],
+    "baseline": {
+      "readAt": "2026-12-05",
+      "datedRows": 2,
+      "existingRules": 7
+    }
+  },
+  {
+    "vendor": "azure",
+    "product": "Azure Database for PostgreSQL flexible server",
+    "registry": "database",
+    "purl": "pkg:generic/azure-database-postgresql",
+    "tables": [
+      {
+        "headers": [
+          "PostgreSQL Version",
+          "What's New",
+          "Azure Standard Support Start Date",
+          "Azure Standard Support End Date"
+        ],
+        "mode": "major",
+        "standard": 3,
+        "url": "https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-version-policy",
+        "start": 2
+      },
+      {
+        "headers": [
+          "PostgreSQL Version",
+          "Azure Standard Support Start Date",
+          "Community Retirement Date",
+          "Azure Standard Support End Date",
+          "Extended Support Start Date",
+          "Extended Support End Date"
+        ],
+        "mode": "major",
+        "standard": 3,
+        "extended": 5,
+        "url": "https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/extended-support",
+        "start": 1
+      }
+    ],
+    "baseline": {
+      "readAt": "2026-12-05",
+      "datedRows": 13,
+      "existingRules": 1
+    }
+  },
+  {
+    "vendor": "azure",
+    "product": "Azure Database for MySQL flexible server",
+    "registry": "database",
+    "purl": "pkg:generic/azure-database-mysql",
+    "tables": [
+      {
+        "headers": [
+          "Version",
+          "What's New",
+          "Azure Support Start Date",
+          "Community Retirement Date",
+          "Azure Standard Support End Date",
+          "Azure Extended Support Start Date",
+          "Azure Extended Support End Date"
+        ],
+        "mode": "major-minor",
+        "standard": 4,
+        "extended": 6,
+        "url": "https://learn.microsoft.com/en-us/azure/mysql/flexible-server/concepts-supported-versions",
+        "start": 2
+      }
+    ],
+    "baseline": {
+      "readAt": "2026-12-05",
+      "datedRows": 2,
+      "existingRules": 1
+    }
+  }
+]

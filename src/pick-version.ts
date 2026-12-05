@@ -1,6 +1,6 @@
 /**
  * `supportedVersions`: which release lines Ebb knows, and which one it would take.
- * A line is named only when a rule's VERS range is exactly one release step. Ebb does not
+ * A line is named by a single-step VERS range or a recorded line deadline. Ebb does not
  * invent lines it has no rule for, and it does not call a line supported.
  */
 
@@ -8,10 +8,10 @@ import { CheckError, resolveCandidateRules } from "./check-core.js";
 import { EbbError } from "./errors.js";
 import { productsFromRules, rankProductsForName } from "./product-name.js";
 import { normalizePurl, parsePurl, purlIdentity } from "./purl.js";
-import { isComponentRule, isIsoDate, lifecycleEventPrecedence } from "./registry.js";
+import { deadlineForVersion, isComponentRule, isIsoDate, lifecycleEventPrecedence } from "./registry.js";
 import type { LifecycleEvent, RegistryV2Rule } from "./registry.js";
 import { daysLeft } from "./result.js";
-import { releaseLineFromVers } from "./rule-versions.js";
+import { releaseLineFromVers, ruleCoversLineRange } from "./rule-versions.js";
 import { parseVers, versContains, versionScheme } from "./vers.js";
 
 /** How far ahead an end date must sit before Ebb will recommend that line. */
@@ -83,8 +83,8 @@ function utcToday(): string {
   return new Date().toISOString().slice(0, 10);
 }
 
-function effectiveEvent(rule: RegistryV2Rule, asOf: string): LifecycleEvent {
-  if (rule.event === "scheduled-end-of-life" && rule.deadline !== undefined && rule.deadline <= asOf) {
+function effectiveEvent(rule: RegistryV2Rule, deadline: string | undefined, asOf: string): LifecycleEvent {
+  if (rule.event === "scheduled-end-of-life" && deadline !== undefined && deadline <= asOf) {
     return "end-of-life";
   }
   return rule.event;
@@ -160,14 +160,45 @@ interface BuiltLine {
   readonly scheme: string;
 }
 
-function chooseRule(current: RegistryV2Rule | undefined, candidate: RegistryV2Rule, asOf: string): RegistryV2Rule {
+interface LineCandidate {
+  readonly rule: RegistryV2Rule;
+  readonly lower: string;
+  readonly scheme: string;
+  readonly vers: string;
+  readonly deadline: string | undefined;
+}
+
+function chooseLine(current: LineCandidate | undefined, candidate: LineCandidate, asOf: string): LineCandidate {
   if (!current) return candidate;
-  const byEvent = seriousness(effectiveEvent(candidate, asOf)) - seriousness(effectiveEvent(current, asOf));
+  const byEvent =
+    seriousness(effectiveEvent(candidate.rule, candidate.deadline, asOf)) -
+    seriousness(effectiveEvent(current.rule, current.deadline, asOf));
   if (byEvent !== 0) return byEvent < 0 ? candidate : current;
   const candidateDate = candidate.deadline ?? "9999-12-31";
   const currentDate = current.deadline ?? "9999-12-31";
   if (candidateDate !== currentDate) return candidateDate < currentDate ? candidate : current;
-  return candidate.id < current.id ? candidate : current;
+  return candidate.rule.id < current.rule.id ? candidate : current;
+}
+
+function addDatedLines(rule: RegistryV2Rule, byLine: Map<string, LineCandidate>, asOf: string): void {
+  const deadlines = Object.entries(rule["x-release-line-deadlines"] ?? {});
+  if (deadlines.length === 0) return;
+  const { scheme } = parseVers(rule.vers);
+  for (const [line, deadline] of deadlines) {
+    const [major, minor] = line.split(".").map(Number);
+    if (!Number.isSafeInteger(major) || major === undefined || !isIsoDate(deadline)) continue;
+    if (minor === undefined && deadlines.some(([key, day]) => key.startsWith(`${major}.`) && day !== deadline)) {
+      continue;
+    }
+    if (minor !== undefined && !Number.isSafeInteger(minor)) continue;
+    const id = minor === undefined ? `${major}.x` : line;
+    const lower = minor === undefined ? `${major}.0.0` : `${major}.${minor}.0`;
+    const upper = minor === undefined ? `${major + 1}.0.0` : `${major}.${minor + 1}.0`;
+    const vers = `vers:${scheme}/>=${lower}|<${upper}`;
+    if (ruleCoversLineRange(rule.vers, vers)) {
+      byLine.set(id, chooseLine(byLine.get(id), { rule, lower, scheme, vers, deadline }, asOf));
+    }
+  }
 }
 
 const MAX_GAP_NOTES = 20;
@@ -315,7 +346,7 @@ function evaluate(
     return emptyResult(selected.purl, asOf, note);
   }
 
-  const byLine = new Map<string, { rule: RegistryV2Rule; lower: string; scheme: string }>();
+  const byLine = new Map<string, LineCandidate>();
   const below: string[] = [];
   const above: string[] = [];
   const residual: string[] = [];
@@ -324,7 +355,8 @@ function evaluate(
 
   for (const rule of visible) {
     const bounds = releaseLineFromVers(rule.vers);
-    if (!bounds) {
+    if (!bounds || (bounds.id === "*" && rule["x-release-line-deadlines"])) {
+      addDatedLines(rule, byLine, asOf);
       residual.push(rule.vers);
       const kind = unboundedKind(rule.vers);
       if (kind === "below") below.push(rule.id);
@@ -335,25 +367,27 @@ function evaluate(
       }
       continue;
     }
-    const current = byLine.get(bounds.id);
-    byLine.set(bounds.id, {
-      rule: chooseRule(current?.rule, rule, asOf),
+    const candidate = {
+      rule,
       lower: bounds.lower,
       scheme: bounds.scheme,
-    });
+      vers: rule.vers,
+      deadline: deadlineForVersion(rule, bounds.lower),
+    };
+    byLine.set(bounds.id, chooseLine(byLine.get(bounds.id), candidate, asOf));
   }
 
   const built = sortBuilt(
     [...byLine.entries()].map(([id, chosen]) => {
-      const event = effectiveEvent(chosen.rule, asOf);
-      const endDate = chosen.rule.deadline ?? null;
+      const event = effectiveEvent(chosen.rule, chosen.deadline, asOf);
+      const endDate = chosen.deadline ?? null;
       return {
         lower: chosen.lower,
         scheme: chosen.scheme,
         line: {
           id,
-          vers: chosen.rule.vers,
-          status: lineStatus(event, chosen.rule.deadline, asOf),
+          vers: chosen.vers,
+          status: lineStatus(event, chosen.deadline, asOf),
           endDate,
           ruleId: chosen.rule.id,
           event,

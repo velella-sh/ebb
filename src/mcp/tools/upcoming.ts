@@ -40,6 +40,7 @@ export const upcomingTool: McpTool = {
       properties: {
         asOf: { type: "string" },
         count: { type: "number" },
+        sourceUrls: { type: "array", items: { type: "string" } },
         events: { type: "array" },
       },
       required: ["asOf", "count", "events"],
@@ -87,7 +88,10 @@ export const upcomingTool: McpTool = {
             text: JSON.stringify(result, null, 2),
           },
         ],
-        structuredContent: result as unknown as Record<string, unknown>,
+        structuredContent: {
+          ...result,
+          sourceUrls: Array.from(new Set(result.events.flatMap(({ sources }) => sources.map(({ url }) => url)))),
+        },
         isError: false,
       };
     } catch (err) {

@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { isIsoDate } from "../../src/registry.js";
 import { isoDate } from "./canonical.js";
 import { fetchJson } from "./types.js";
@@ -64,88 +65,191 @@ export function parseImageTable(readme: string): ImageRow[] {
 }
 
 interface Announcement {
-  title?: string;
-  body?: string;
-  html_url?: string;
+  number: number;
+  title: string;
+  body: string;
 }
 
-const slug = (text: string) =>
-  text
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
+interface ReviewedAnnouncement {
+  issue: number;
+  labels: string[];
+  // A dated historical interpretation is valid only for the exact reviewed body.
+  bodySha256?: string;
+  deadline?: string;
+  reason?: string;
+}
 
-/** `macOS 14` and `macOS 14 Arm64` share one announcement; the family is the first name with its architecture suffix dropped. */
-const family = (image: string) => image.replace(/\s+arm64$/i, "");
-
-export const runnerImagesImporter: Importer = {
-  id: "runner-images",
-  ecosystem: "github-runners",
-  description: "GitHub-hosted runner images that GitHub has announced it is deprecating or has retired",
-  sources: [
-    { title: "GitHub-hosted runner images", url: README_PAGE },
-    { title: "Image deprecation policy", url: "https://github.com/actions/runner-images#image-deprecation-policy" },
-  ],
-
-  async import(context) {
-    const today = isoDate(context.now);
-    const rules: DraftRule[] = [];
-    const notes: string[] = [];
-
-    const readme = await context.fetchText(RUNNER_IMAGES_README_URL);
-    const rows = parseImageTable(readme);
-    if (rows.length === 0)
-      throw new Error("The runner-images README has no Available Images table this importer can read.");
-
-    const byIssue = new Map<number, ImageRow[]>();
-    for (const row of rows)
-      if (row.issue !== undefined) byIssue.set(row.issue, [...(byIssue.get(row.issue) ?? []), row]);
-    if (byIssue.size === 0) notes.push("No image in the README is marked deprecated.");
-
-    for (const [issue, group] of [...byIssue].sort(([a], [b]) => a - b)) {
-      const name = family(group[0]!.image);
-      const labels = [...new Set(group.flatMap((row) => row.labels))].sort();
-      const announcement = await fetchJson<Announcement>(
-        context,
-        `https://api.github.com/repos/${REPO}/issues/${issue}`,
-        { accept: GITHUB_JSON },
-      );
-
-      const target = /###\s*Target date\s*\n([\s\S]*?)(?=\n###|$)/.exec(announcement.body ?? "")?.[1] ?? "";
-      const deprecation = parseLongDate(/^\s*Deprecation:\s*(.+)$/m.exec(target)?.[1] ?? "");
-      const retirement = parseLongDate(/^\s*Retirement:\s*(.+)$/m.exec(target)?.[1] ?? "");
-      if (!deprecation && !retirement) {
-        notes.push(`Skipped ${name} (issue #${issue}): its announcement has no readable Target date section.`);
-        continue;
-      }
-
-      const retired = retirement !== undefined && retirement <= today;
-      const both = deprecation !== undefined && retirement !== undefined;
-      const dates = both
-        ? `deprecated the ${name} runner images from ${deprecation} and ${retired ? "retired" : "retires"} them on ${retirement}`
-        : deprecation
-          ? `deprecated the ${name} runner images from ${deprecation}`
-          : `${retired ? "retired" : "retires"} the ${name} runner images on ${retirement}`;
-      rules.push({
-        id: `github-runners.${slug(name)}`,
-        ecosystem: "github-runners",
-        purl: `pkg:generic/github-runner/${slug(name)}`,
-        vers: "vers:semver/*",
-        event: retired ? "removed" : "deprecated",
-        title: `${name} runner images are ${retired ? "retired" : "deprecated"}`,
-        summary: `GitHub ${dates}. Jobs that use ${labels.map((label) => `\`${label}\``).join(", ")} ${retired ? "no longer run" : "stop running once the images are retired"}.`,
-        severity: "high",
-        ...(retirement ? { deadline: retirement } : {}),
-        sources: [
-          {
-            title: `Announcement: ${announcement.title ?? `${name} runner image deprecation`}`.slice(0, 200),
-            url: announcement.html_url ?? `https://github.com/${REPO}/issues/${issue}`,
-          },
-          { title: "GitHub-hosted runner images", url: README_PAGE },
-        ],
-        "x-github-runners": { labels },
-      });
-    }
-    return { rules, notes };
+const reviewedAnnouncements: readonly ReviewedAnnouncement[] = [
+  {
+    issue: 3287,
+    labels: ["ubuntu-16.04"],
+    deadline: "2021-09-20",
+    bodySha256: "33074468d9996e1a637ceda8530ff62e437a4b58c2e50ee842ef77e431132f66",
   },
-};
+  { issue: 5238, labels: ["windows-2016"] },
+  { issue: 5583, labels: ["macos-10.15"] },
+  {
+    issue: 6002,
+    labels: ["ubuntu-18.04"],
+    reason: "GitHub's issue headline and Target date disagree (April 3 and April 1, 2023).",
+  },
+  { issue: 10721, labels: ["macos-12"] },
+  { issue: 11101, labels: ["ubuntu-20.04"] },
+  { issue: 12045, labels: ["windows-2019"] },
+  {
+    issue: 13046,
+    labels: ["macos-13"],
+    reason: "GitHub's issue body and Target date disagree (December 8 and December 4, 2025).",
+  },
+  { issue: 13518, labels: ["macos-14", "macos-14-large", "macos-14-xlarge"] },
+  { issue: 14254, labels: ["ubuntu-22.04", "ubuntu-22.04-arm"] },
+  { issue: 15456, labels: ["macos-15", "macos-15-intel", "macos-15-large", "macos-15-xlarge"] },
+];
+
+const labelPattern = /^(?:ubuntu|macos|windows|xcode)-[0-9][a-z0-9.-]*$/;
+const section = (body: string, heading: string) =>
+  new RegExp(`^###\\s*${heading}\\s*$([\\s\\S]*?)(?=^### |(?![\\s\\S]))`, "im").exec(body)?.[1]?.trim() ?? "";
+
+function readDay(text: string): string | undefined {
+  const iso = /\b\d{4}-\d{2}-\d{2}\b/.exec(text)?.[0];
+  const short = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(text.trim());
+  const day = iso ?? (short && `${short[3]}-${short[1]!.padStart(2, "0")}-${short[2]!.padStart(2, "0")}`);
+  return day && isIsoDate(day) ? day : parseLongDate(text);
+}
+
+/** A date qualified for GitHub Actions wins over a general or Azure-only date. */
+export function runnerRetirementDate(body: string): string | undefined {
+  const lines = section(body, "Target date")
+    .replace(/~~[^~]+~~|(?<!~)~[^~]+~/g, "")
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean);
+  const github = lines.filter((line) => /^GitHub(?: Actions)?(?:\s*\([^)]*\))?\s*[:-]/i.test(line));
+  const general = lines.flatMap((line, index) => {
+    const named = /^(?:-\s*)?(?:Final )?Retirement(?:\s+date)?(?:\s*\([^)]*\))?:\s*(.*)$/i.exec(line);
+    if (named) return [named[1] || lines[index + 1] || ""];
+    return lines.length === 1 && /^(?:[0-9]|[A-Z][a-z]+\s+[0-9])/u.test(line) ? [line] : [];
+  });
+  const dates = new Set((github.length > 0 ? github : general).map(readDay).filter((day) => day !== undefined));
+  return dates.size === 1 ? dates.values().next().value : undefined;
+}
+
+export const runnerPurl = (label: string) => `pkg:generic/github-runner/${label}`;
+
+export interface RunnerAnnouncementStatus {
+  issue: number;
+  label: string;
+  deadline?: string;
+  reason?: string;
+}
+
+export async function collectRunnerAnnouncements(
+  context: Parameters<Importer["import"]>[0],
+  reviewed: readonly ReviewedAnnouncement[],
+): Promise<{ rows: RunnerAnnouncementStatus[]; responses: Map<number, Announcement> }> {
+  const readme = await context.fetchText(RUNNER_IMAGES_README_URL);
+  const table = parseImageTable(readme);
+  if (table.length === 0)
+    throw new Error("The runner-images README has no Available Images table this importer can read.");
+
+  const byIssue = new Map<number, ReviewedAnnouncement>(
+    reviewed.map((entry) => [entry.issue, { ...entry, labels: [...entry.labels] }]),
+  );
+  for (const { issue, labels } of table) {
+    if (issue === undefined) continue;
+    const entry = byIssue.get(issue);
+    if (entry) entry.labels.push(...labels);
+    else byIssue.set(issue, { issue, labels: [...labels] });
+  }
+  const responses = new Map<number, Announcement>();
+  const rows: RunnerAnnouncementStatus[] = [];
+  for (const [issue, entry] of [...byIssue].sort(([left], [right]) => left - right)) {
+    const announcement = await fetchJson<Announcement>(
+      context,
+      `https://api.github.com/repos/${REPO}/issues/${issue}`,
+      {
+        accept: GITHUB_JSON,
+      },
+    );
+    if (
+      announcement.number !== issue ||
+      typeof announcement.title !== "string" ||
+      typeof announcement.body !== "string"
+    )
+      throw new Error(`Invalid runner announcement #${issue}.`);
+    responses.set(issue, announcement);
+    const deadline = entry.deadline
+      ? createHash("sha256").update(announcement.body).digest("hex") === entry.bodySha256
+        ? entry.deadline
+        : undefined
+      : runnerRetirementDate(announcement.body);
+    const supportsGitHub =
+      entry.deadline !== undefined ||
+      /-\s*\[x\]\s*GitHub Actions/i.test(section(announcement.body, "Platforms affected")) ||
+      /GitHub Actions/.test(section(announcement.body, "Breaking changes"));
+    const reason =
+      entry.reason ??
+      (!supportsGitHub
+        ? "The announcement does not verify GitHub Actions as an affected platform."
+        : !deadline
+          ? "The announcement has no unambiguous GitHub Actions retirement day."
+          : undefined);
+    for (const label of [...new Set(entry.labels)].filter((label) => labelPattern.test(label)).sort())
+      rows.push({ issue, label, ...(reason ? { reason } : { deadline: deadline! }) });
+  }
+  return { rows, responses };
+}
+
+export function createRunnerImagesImporter(reviewed = reviewedAnnouncements): Importer {
+  return {
+    id: "runner-images",
+    ecosystem: "github-actions",
+    description: "GitHub-hosted runner labels with an announced retirement date",
+    sources: [{ title: "GitHub-hosted runner images", url: README_PAGE }],
+    async import(context) {
+      const today = isoDate(context.now);
+      const { rows, responses } = await collectRunnerAnnouncements(context, reviewed);
+      const rules: DraftRule[] = [];
+      const notes: string[] = [];
+      for (const { issue, label, deadline, reason } of rows) {
+        if (reason || !deadline) {
+          notes.push(`${label} (#${issue}): ${reason}`);
+          continue;
+        }
+        // Reissued announcements must cite one retirement day per label.
+        const existing = rules.find((rule) => rule.purl === runnerPurl(label));
+        if (existing) {
+          if (existing.deadline !== deadline) throw new Error(`Conflicting retirement dates for ${label}.`);
+          continue;
+        }
+        const retired = deadline <= today;
+        rules.push({
+          id: `github-actions.runner.${label.replaceAll(".", "-")}`,
+          ecosystem: "github-actions",
+          purl: runnerPurl(label),
+          vers: "vers:semver/*",
+          event: retired ? "removed" : "scheduled-end-of-life",
+          title: `GitHub Actions runner ${label} is ${retired ? "retired" : "scheduled for removal"}`,
+          summary: `GitHub's announcement dates the retirement of the ${label} hosted runner label to ${deadline}.`,
+          severity: retired ? "high" : "low",
+          deadline,
+          confidence: "likely",
+          sources: [
+            {
+              title: responses.get(issue)!.title.slice(0, 200),
+              url: `https://github.com/${REPO}/issues/${issue}`,
+            },
+          ],
+          "x-github-runners": { labels: [label] },
+        });
+      }
+      return { rules, notes };
+    },
+  };
+}
+
+export const runnerImagesImporter = createRunnerImagesImporter();
+
+export async function runnerCoverageInputs(context: Parameters<Importer["import"]>[0]) {
+  return (await collectRunnerAnnouncements(context, reviewedAnnouncements)).rows;
+}

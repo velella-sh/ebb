@@ -114,11 +114,11 @@ export function buildLineText(inputs: LineTextInputs): { title: string; summary:
   return { title, summary };
 }
 
-/** Quotes a JSON array for a Markdown directive's double-quoted attribute. */
-export function directiveData(items: readonly unknown[]): string {
+/** Quotes a JSON array for a Markdown directive attribute. */
+export function directiveData(items: readonly unknown[], quote: '"' | "'" = '"'): string {
   return JSON.stringify(items)
     .replaceAll("&", "&amp;")
-    .replaceAll('"', "&quot;")
+    .replaceAll(quote, quote === '"' ? "&quot;" : "&#39;")
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;");
 }

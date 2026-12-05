@@ -8,7 +8,8 @@ import { pathToFileURL } from "node:url";
 
 import { exploreLifecycle, type ExplorerData } from "../tools/site-data/explorer.js";
 import { createEbb } from "../src/create.js";
-import type { RegistryV2Rule } from "../src/registry.js";
+import { isComponentRule, type RegistryV2Rule } from "../src/registry.js";
+import { releaseLineFromVers } from "../src/rule-versions.js";
 import { canonicalRuleUrl } from "../src/site-routes.js";
 import { upcoming } from "../src/upcoming.js";
 import type { comparisonPages } from "../tools/site-data/comparisons.js";
@@ -476,12 +477,26 @@ test("signed site data verifies the pinned bundle, builds deterministic records 
   }
   assert.ok(!check(line.purl, "22.0.0").matches.some(({ ruleId }: { ruleId: string }) => ruleId === line.ruleId));
 
-  const comparisons = JSON.parse(await readFile(join(first, "comparisons.json"), "utf8")) as ReturnType<
-    typeof comparisonPages
-  >;
+  const comparisonSource = await readFile(join(first, "comparisons.json"));
+  assert.ok(comparisonSource.byteLength <= 2 * 1024 * 1024, "comparison data must fit Mizzen's source limit");
+  const comparisons = JSON.parse(comparisonSource.toString("utf8")) as ReturnType<typeof comparisonPages>;
   assert.equal(new Set(comparisons.map(({ id }) => id)).size, comparisons.length);
   const lineCounts = new Map<string, number>();
-  for (const { product } of sortedReleaseLines) lineCounts.set(product, (lineCounts.get(product) ?? 0) + 1);
+  const explicitByProduct = new Map<string, Set<string>>();
+  const rulesById = new Map(rules.map((rule) => [rule.id, rule]));
+  for (const { id, rules: componentRuleIds } of sourceProducts) {
+    const ids = new Set<string>();
+    for (const ruleId of componentRuleIds) {
+      const rule = rulesById.get(ruleId);
+      if (!rule || !isComponentRule(rule) || rule.provenance.observedAt > asOf) continue;
+      const line = releaseLineFromVers(rule.vers);
+      if (line) ids.add(line.id);
+    }
+    explicitByProduct.set(id, ids);
+  }
+  for (const { product, line } of sortedReleaseLines) {
+    if (explicitByProduct.get(product)?.has(line)) lineCounts.set(product, (lineCounts.get(product) ?? 0) + 1);
+  }
   assert.equal(
     comparisons.length,
     [...lineCounts.values()].reduce((count, total) => count + (total * (total - 1)) / 2, 0),
@@ -491,6 +506,7 @@ test("signed site data verifies the pinned bundle, builds deterministic records 
     for (const id of pair.lines) {
       const line = sortedReleaseLines.find((record: { id: string }) => record.id === id);
       assert.equal(line.product, pair.product);
+      assert.ok(explicitByProduct.get(pair.product)?.has(line.line));
     }
   }
 

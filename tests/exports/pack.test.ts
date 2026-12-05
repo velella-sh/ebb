@@ -68,6 +68,7 @@ test("every exported entry point installs and loads cleanly from a packed tarbal
     assert.ok(subpaths.length >= 40, `expected >= 40 dist/src subpaths in tarball, found ${subpaths.length}`);
 
     const verifyScript = join(appDir, "verify.mjs");
+    const imageVectors = JSON.parse(await readFile(join(repoRoot, "conformance/vectors/image-variants.json"), "utf8"));
     const infrastructureCases = JSON.parse(await readFile(join(repoRoot, "cases/infrastructure.json"), "utf8")).cases;
     await writeFile(
       verifyScript,
@@ -139,6 +140,15 @@ const affectedPins = forecast.groups.flatMap(({ events }) =>
 assert.deepEqual(affectedPins, [["lazygit", "2025-11-01"]]);
 
 const browser = await import("@velella/ebb/browser");
+const scopedCheck = root.createEbb({ ecosystems: ["npm", "github-actions"] }).check;
+for (const evaluate of [root.check, browser.check, scopedCheck]) {
+  const checkout = "pkg:github/actions/checkout";
+  assert.deepEqual(evaluate(checkout + "@4.0.0"), evaluate(checkout, "4.0.0"));
+  assert.equal(evaluate(checkout + "@4.0.0", "5.0.0").status, "ok");
+  assert.equal(evaluate("pkg:npm/request").status, "deprecated");
+  assert.equal(evaluate(checkout).status, "version-dependent");
+  assert.equal(evaluate("pkg:npm/ebb-versionless-test-unknown").status, "no-data");
+}
 for (const { purl, version, rules } of ${JSON.stringify(infrastructureCases)}) {
   for (const api of [root, browser]) {
     assert.deepEqual(api.check(purl, version).matches.map(({ ruleId }) => ruleId).sort(), rules.toSorted());
@@ -172,7 +182,9 @@ assert.ok(!Object.hasOwn(update.rules, "github-actions-shas"));
 
 const images = await import("@velella/ebb/image-variants");
 assert.equal(images.baseImageOf("pkg:docker/library/node", "22").purl, "pkg:generic/debian");
-assert.equal(images.codename("ubuntu", "noble").version, "24.04");
+for (const { family, name, version } of ${JSON.stringify(imageVectors.codenames)}) {
+  assert.equal(images.codename(family, name)?.version ?? null, version, name);
+}
 
 const mcp = await import("@velella/ebb/mcp");
 assert.equal(typeof mcp.McpServer, "function");

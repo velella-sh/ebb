@@ -29,6 +29,14 @@ export interface FormattedCheckResult extends Omit<CheckResult, "matches"> {
   ecosystemRules?: number;
 }
 
+export function withLifecycleFields<T extends Pick<FormattedCheckResult, "matches" | "provenance">>(result: T) {
+  return {
+    ...result,
+    sourceUrls: result.provenance.sources,
+    matches: result.matches.map((match) => ({ ...match, deadline: match.date })),
+  };
+}
+
 interface IndexedRuleMeta {
   reviewer: string | null;
   reviewedAt: string | null;

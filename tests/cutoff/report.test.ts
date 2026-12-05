@@ -6,6 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { renderPrompt } from "../../evals/cutoff/context.js";
+import { methodSha256, readMethod } from "../../evals/cutoff/method.js";
 import { readQuestions } from "../../evals/cutoff/questions.js";
 import {
   arms,
@@ -14,7 +15,7 @@ import {
   recordedSchema,
   scoreRecorded,
 } from "../../evals/cutoff/recorded.js";
-import { renderRecordedReport, wilson } from "../../tools/cutoff-report.js";
+import { measureCutoffMonth, renderCutoffHistory, renderRecordedReport, wilson } from "../../tools/cutoff-report.js";
 
 const source = await readQuestions("evals/cutoff/questions.json");
 const set = { ...source, questions: source.questions.slice(0, 12) };
@@ -104,4 +105,58 @@ test("Wilson intervals retain exact boundary rates and match a two-sided referen
     wilson(5, 10).map((value) => value.toFixed(5)),
     ["0.23659", "0.76341"],
   );
+});
+
+test("three fixture months produce stable history, Wilson rates, month pages, and a card without crossing method IDs", async () => {
+  const method = await readMethod();
+  const firstMonth = { ...set, asOf: "2026-11-01" };
+  const monthlyRun = {
+    ...run,
+    methodId: method.id,
+    methodSha256: methodSha256(method),
+    questionSetSha256: questionSetSha256(firstMonth),
+    answers: run.answers.map((answer) => ({
+      ...answer,
+      prompt: renderPrompt(firstMonth, firstMonth.questions.find(({ id }) => id === answer.questionId)!, answer.arm),
+    })),
+  };
+  const staged = { asset: "cutoff-raw-fixture.json", sha256: "a".repeat(64) };
+  const first = measureCutoffMonth(
+    method,
+    {
+      monthly: { questions: firstMonth, recordings: [{ ...staged, run: monthlyRun }] },
+      control: {
+        questions: set,
+        recordings: [{ ...staged, run: { ...run, methodId: method.id, methodSha256: methodSha256(method) } }],
+      },
+    },
+    "https://github.com/velella-sh/ebb/releases/tag/cutoff-2026-11-12",
+  );
+  const second = { ...first, month: "2026-12", date: "2026-12-01" };
+  const third = {
+    ...first,
+    month: "2027-01",
+    date: "2027-01-01",
+    method: { ...first.method, id: "ebb-cutoff-monthly-v2" },
+  };
+  const rendered = renderCutoffHistory([second, first, third])!;
+  assert.deepEqual(rendered, renderCutoffHistory([first, second, third]));
+  assert.match(rendered.trendSection, /### ebb-cutoff-monthly-v1[\s\S]+### ebb-cutoff-monthly-v2/u);
+  assert.match(rendered.trendSection, /#### test-provider\/fixture-primary/u);
+  assert.match(rendered.monthPage, /permalink: \/cutoff-report\/2027-01\//u);
+  assert.match(rendered.monthPage, /Signed data 2026\.11\.11/u);
+  assert.match(rendered.monthPage, /releases\/download\/cutoff-2026-11-12\/cutoff-raw-fixture\.json/u);
+  assert.match(rendered.svg, /width="1200" height="630".*aria-labelledby="cutoff-title cutoff-desc"/u);
+  assert.doesNotMatch(rendered.svg, /change from/u);
+  assert.match(renderCutoffHistory([first, second])!.svg, /change from 2026-11/u);
+});
+
+test("the legacy report rejects mixing a monthly method with an unversioned recording", () => {
+  const withMethod = {
+    ...run,
+    model: "fixture-monthly",
+    methodId: "ebb-cutoff-monthly-v1",
+    methodSha256: "a".repeat(64),
+  };
+  assert.throws(() => renderRecordedReport(set, [run, withMethod], rawUrl), /different cutoff methods/u);
 });

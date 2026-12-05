@@ -1,0 +1,37 @@
+{
+  "provider": "aws",
+  "version": "5.100.0",
+  "sha256": "1589a2266af699cbd5d80737a0fe02e54ec9cf2ca54e7e00ac51c7359056f274",
+  "resource_schemas": {
+    "aws_s3_bucket_object": {
+      "deprecated": true,
+      "attributes": {
+        "key": {
+          "deprecated": true
+        }
+      }
+    },
+    "aws_opsworks_application": {
+      "deprecated": true,
+      "attributes": {
+        "name": {}
+      }
+    },
+    "aws_api_gateway_deployment": {
+      "attributes": {
+        "invoke_url": {
+          "deprecated": true
+        },
+        "id": {}
+      }
+    }
+  },
+  "data_source_schemas": {
+    "aws_s3_bucket_object": {
+      "deprecated": true,
+      "attributes": {
+        "key": {}
+      }
+    }
+  }
+}

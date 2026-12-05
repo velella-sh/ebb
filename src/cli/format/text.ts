@@ -5,7 +5,7 @@ import type { RegistryV2Rule } from "../../registry.js";
 import type { RecentResult } from "../../recent.js";
 import type { UpcomingResult } from "../../upcoming.js";
 import type { DataStatus } from "../../data-status.js";
-import type { ReplacementItem } from "../../domain.js";
+import type { ReplacementDetails } from "../../replacement-core.js";
 import { canonicalRuleUrl } from "../../site-routes.js";
 import { createColors, type Colors } from "./color.js";
 
@@ -14,6 +14,7 @@ export interface TextFormatOptions {
   noHint?: boolean | undefined;
   dataStatus?: DataStatus | undefined;
   asOf?: string | undefined;
+  noDeadlineRuleIds?: ReadonlySet<string> | undefined;
 }
 
 export function formatCheckText(
@@ -62,6 +63,9 @@ export function formatCheckText(
     const dateStr = match.date ? ` (${match.date})` : "";
     const daysStr = match.daysLeft !== null && match.daysLeft !== undefined ? ` [${match.daysLeft} days left]` : "";
     lines.push(`  Event: ${match.event}${dateStr}${daysStr}`);
+    if (!match.date && options?.noDeadlineRuleIds?.has(match.ruleId)) {
+      lines.push("  Deadline: no date announced by the vendor");
+    }
 
     if (match.replacement) {
       lines.push(`  Replacement: ${match.replacement}`);
@@ -193,12 +197,16 @@ export function formatCheckAllText(
 export function formatReplacementText(
   purl: string,
   version: string,
-  replacement: string | null,
-  replacements?: readonly ReplacementItem[],
+  { replacement, replacements, noSuccessor }: ReplacementDetails,
 ): string {
+  if (noSuccessor) {
+    const lines = [`The vendor names no successor for ${purl}@${version}.`, `  Source: ${noSuccessor.source}`];
+    if (replacement) lines.push(replacement);
+    return `${lines.join("\n")}\n`;
+  }
   if (replacement) {
     const lines = [replacement];
-    if (replacements && replacements.length > 0) {
+    if (replacements.length > 0) {
       for (const item of replacements) {
         const versStr = item.vers ? ` (${item.vers})` : "";
         const noteStr = item.note ? ` - ${item.note}` : "";
