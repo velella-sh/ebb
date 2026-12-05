@@ -1,7 +1,7 @@
 {
   "importer": "python-release-cycle",
   "ecosystem": "python",
-  "observedAt": "2026-11-10",
+  "observedAt": "2026-12-05",
   "rules": [
     {
       "id": "python.runtime.eol-3.10-and-older",
@@ -18,23 +18,27 @@
         {
           "title": "Status of Python versions",
           "url": "https://devguide.python.org/versions/",
-          "accessedAt": "2026-11-10"
+          "accessedAt": "2026-12-05"
         },
         {
           "title": "Python release cycle (machine-readable)",
           "url": "https://peps.python.org/api/release-cycle.json",
-          "accessedAt": "2026-11-10"
+          "accessedAt": "2026-12-05"
         },
         {
           "title": "PEP 619 — Python 3.10 release schedule",
           "url": "https://peps.python.org/pep-0619/",
-          "accessedAt": "2026-11-10"
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
-        "observedAt": "2026-11-10",
-        "reviewedAt": "2026-11-10",
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
         "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "imported",
         "importer": "python-release-cycle"
       },
       "migration": {
@@ -74,6 +78,21 @@
       "x-python": {
         "kind": "runtime",
         "maximumVersion": "3.10"
+      },
+      "x-release-line-deadlines": {
+        "2.6": "2013-10-29",
+        "2.7": "2020-01-01",
+        "3.0": "2009-06-27",
+        "3.1": "2012-04-09",
+        "3.2": "2016-02-20",
+        "3.3": "2017-09-29",
+        "3.4": "2019-03-18",
+        "3.5": "2020-09-30",
+        "3.6": "2021-12-23",
+        "3.7": "2023-06-27",
+        "3.8": "2024-10-07",
+        "3.9": "2025-10-31",
+        "3.10": "2026-10-01"
       }
     },
     {
@@ -91,23 +110,27 @@
         {
           "title": "Status of Python versions",
           "url": "https://devguide.python.org/versions/",
-          "accessedAt": "2026-11-10"
+          "accessedAt": "2026-12-05"
         },
         {
           "title": "Python release cycle (machine-readable)",
           "url": "https://peps.python.org/api/release-cycle.json",
-          "accessedAt": "2026-11-10"
+          "accessedAt": "2026-12-05"
         },
         {
           "title": "PEP 664 — Python 3.11 release schedule",
           "url": "https://peps.python.org/pep-0664/",
-          "accessedAt": "2026-11-10"
+          "accessedAt": "2026-12-05"
         }
       ],
       "provenance": {
-        "observedAt": "2026-11-10",
-        "reviewedAt": "2026-11-10",
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
         "reviewer": "pending-review",
+        "reviewers": [
+          "pending-review"
+        ],
+        "method": "imported",
         "importer": "python-release-cycle"
       },
       "migration": {
