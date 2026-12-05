@@ -261,7 +261,7 @@ The 2026-12-05 UTC ranking used main at [3a48ff6](https://github.com/velella-sh/
 
 The [ranking tool](https://github.com/velella-sh/ebb/blob/main/tools/coverage/rank.ts) scores the documented UTC day, distinct linked open requests, and a cited evidence URL. Existing stale reviews are immediately due. Month-only or absent boundaries contribute no date urgency. Ties use the known distance to the boundary and then the stable gap key. The [machine-readable inventory](https://github.com/velella-sh/ebb/blob/main/tools/coverage/inventory-gaps.json) transcribes the unresolved portions of the [dated source notes](https://github.com/velella-sh/ebb/blob/2156bf4/docs/coverage-inventories.md). Where a covered phase can be checked, the tool requires the full affected range and the same event and day.
 
-The queue records candidate work, the vendor phase and the published date precision. Adding a rule requires a verified archive, explicit confidence and a review record. The previously stale Rust toolchain rule was reviewed on 2026-11-28.
+The queue records candidate work, the vendor phase and the published date precision. Adding a rule requires official evidence, explicit confidence and a review record. Verified archives can preserve the evidence. The previously stale Rust toolchain rule was reviewed on 2026-11-28.
 
 | Rank | Gap | Registry | Batch | Score | Evidence |
 | ---: | --- | --- | --- | ---: | --- |

@@ -13924,6 +13924,2527 @@
         "reason": "vendor-names-none",
         "source": "https://pypi.org/simple/rsa/"
       }
+    },
+    {
+      "id": "python.package.apify-shared.deprecated",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/apify-shared",
+      "vers": "vers:pypi/*",
+      "event": "deprecated",
+      "title": "apify-shared is deprecated on PyPI",
+      "summary": "DEPRECATED - Tools and constants shared across Apify projects.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "apify-shared latest release metadata",
+          "url": "https://pypi.org/pypi/apify-shared/json",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "pypi-inactive",
+        "importerVersion": "1",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "registry-v2@2"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "pypi-source-review@1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "PyPI’s latest-release metadata contains the Inactive classifier without an effective deprecation date.",
+      "x-pypi": {
+        "evidence": {
+          "version": "2.3.0",
+          "uploadedAt": "2026-08-03",
+          "classifier": true,
+          "notice": "DEPRECATED - Tools and constants shared across Apify projects."
+        },
+        "statusUrl": "https://pypi.org/simple/apify-shared/"
+      },
+      "x-python": {
+        "kind": "package",
+        "package": "apify-shared"
+      },
+      "replacements": [
+        {
+          "purl": "pkg:pypi/apify",
+          "name": "apify",
+          "kind": "alternative",
+          "note": "Use the Actor constants in the Apify SDK."
+        },
+        {
+          "purl": "pkg:pypi/apify-client",
+          "name": "apify-client",
+          "kind": "alternative",
+          "note": "Use the resource models in the Apify client."
+        }
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "PyPI publishes the package’s latest release metadata."
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/pypi/apify-shared/json",
+        "checkedAt": "2026-12-05"
+      }
+    },
+    {
+      "id": "python.package.azure-mgmt-batchai.deprecated",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/azure-mgmt-batchai",
+      "vers": "vers:pypi/*",
+      "event": "deprecated",
+      "title": "azure-mgmt-batchai is deprecated on PyPI",
+      "summary": "PyPI lists azure-mgmt-batchai 7.0.0 as Development Status :: 7 - Inactive.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "azure-mgmt-batchai latest release metadata",
+          "url": "https://pypi.org/pypi/azure-mgmt-batchai/json",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "pypi-inactive",
+        "importerVersion": "1",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "registry-v2@2"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "pypi-source-review@1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "PyPI’s latest-release metadata contains the Inactive classifier without an effective deprecation date.",
+      "x-pypi": {
+        "evidence": {
+          "version": "7.0.0",
+          "uploadedAt": "2024-10-31",
+          "classifier": true
+        },
+        "statusUrl": "https://pypi.org/simple/azure-mgmt-batchai/"
+      },
+      "x-python": {
+        "kind": "package",
+        "package": "azure-mgmt-batchai"
+      },
+      "replacements": [
+        {
+          "purl": "pkg:pypi/azureml-core",
+          "name": "azureml-core",
+          "kind": "successor"
+        }
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "PyPI publishes the package’s latest release metadata."
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/pypi/azure-mgmt-batchai/json",
+        "checkedAt": "2026-12-05"
+      }
+    },
+    {
+      "id": "python.package.azure-mgmt-media.deprecated",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/azure-mgmt-media",
+      "vers": "vers:pypi/*",
+      "event": "deprecated",
+      "title": "azure-mgmt-media is deprecated on PyPI",
+      "summary": "PyPI lists azure-mgmt-media 10.2.1 as Development Status :: 7 - Inactive.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "azure-mgmt-media latest release metadata",
+          "url": "https://pypi.org/pypi/azure-mgmt-media/json",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "pypi-inactive",
+        "importerVersion": "1",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "registry-v2@2"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "pypi-source-review@1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "PyPI’s latest-release metadata contains the Inactive classifier without an effective deprecation date.",
+      "x-pypi": {
+        "evidence": {
+          "version": "10.2.1",
+          "uploadedAt": "2025-06-03",
+          "classifier": true
+        },
+        "statusUrl": "https://pypi.org/simple/azure-mgmt-media/"
+      },
+      "x-python": {
+        "kind": "package",
+        "package": "azure-mgmt-media"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "PyPI publishes the package’s latest release metadata."
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/pypi/azure-mgmt-media/json",
+        "checkedAt": "2026-12-05"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://pypi.org/pypi/azure-mgmt-media/json"
+      }
+    },
+    {
+      "id": "python.package.azure-mgmt-scheduler.deprecated",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/azure-mgmt-scheduler",
+      "vers": "vers:pypi/*",
+      "event": "deprecated",
+      "title": "azure-mgmt-scheduler is deprecated on PyPI",
+      "summary": "PyPI lists azure-mgmt-scheduler 7.0.0 as Development Status :: 7 - Inactive.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "azure-mgmt-scheduler latest release metadata",
+          "url": "https://pypi.org/pypi/azure-mgmt-scheduler/json",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "pypi-inactive",
+        "importerVersion": "1",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "registry-v2@2"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "pypi-source-review@1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "PyPI’s latest-release metadata contains the Inactive classifier without an effective deprecation date.",
+      "x-pypi": {
+        "evidence": {
+          "version": "7.0.0",
+          "uploadedAt": "2024-10-31",
+          "classifier": true
+        },
+        "statusUrl": "https://pypi.org/simple/azure-mgmt-scheduler/"
+      },
+      "x-python": {
+        "kind": "package",
+        "package": "azure-mgmt-scheduler"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "PyPI publishes the package’s latest release metadata."
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/pypi/azure-mgmt-scheduler/json",
+        "checkedAt": "2026-12-05"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://pypi.org/pypi/azure-mgmt-scheduler/json"
+      }
+    },
+    {
+      "id": "python.package.azure-mgmt.deprecated",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/azure-mgmt",
+      "vers": "vers:pypi/>=5.0.0",
+      "event": "deprecated",
+      "title": "azure-mgmt is deprecated on PyPI",
+      "summary": "The publisher deprecates the azure-mgmt metapackage starting with version 5.0.0 and directs users to the individual service packages.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "azure-mgmt latest release metadata",
+          "url": "https://pypi.org/pypi/azure-mgmt/json",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "pypi-inactive",
+        "importerVersion": "1",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "registry-v2@2"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "pypi-source-review@1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "PyPI’s latest-release metadata contains the Inactive classifier without an effective deprecation date.",
+      "x-pypi": {
+        "evidence": {
+          "version": "5.0.0",
+          "uploadedAt": "2020-04-08",
+          "classifier": true
+        },
+        "statusUrl": "https://pypi.org/simple/azure-mgmt/"
+      },
+      "x-python": {
+        "kind": "package",
+        "package": "azure-mgmt"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "PyPI publishes the package’s latest release metadata."
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/pypi/azure-mgmt/json",
+        "checkedAt": "2026-12-05"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://pypi.org/pypi/azure-mgmt/json"
+      }
+    },
+    {
+      "id": "python.package.azure-servicemanagement-legacy.deprecated",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/azure-servicemanagement-legacy",
+      "vers": "vers:pypi/*",
+      "event": "deprecated",
+      "title": "azure-servicemanagement-legacy is deprecated on PyPI",
+      "summary": "PyPI lists azure-servicemanagement-legacy 0.20.8 as Development Status :: 7 - Inactive.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "azure-servicemanagement-legacy latest release metadata",
+          "url": "https://pypi.org/pypi/azure-servicemanagement-legacy/json",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "pypi-inactive",
+        "importerVersion": "1",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "registry-v2@2"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "pypi-source-review@1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "PyPI’s latest-release metadata contains the Inactive classifier without an effective deprecation date.",
+      "x-pypi": {
+        "evidence": {
+          "version": "0.20.8",
+          "uploadedAt": "2024-11-01",
+          "classifier": true
+        },
+        "statusUrl": "https://pypi.org/simple/azure-servicemanagement-legacy/"
+      },
+      "x-python": {
+        "kind": "package",
+        "package": "azure-servicemanagement-legacy"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "PyPI publishes the package’s latest release metadata."
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/pypi/azure-servicemanagement-legacy/json",
+        "checkedAt": "2026-12-05"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://pypi.org/pypi/azure-servicemanagement-legacy/json"
+      }
+    },
+    {
+      "id": "python.package.azure.deprecated",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/azure",
+      "vers": "vers:pypi/>=5.0.0",
+      "event": "deprecated",
+      "title": "azure is deprecated on PyPI",
+      "summary": "The publisher deprecates the azure metapackage starting with version 5.0.0 and directs users to the individual service packages.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "azure latest release metadata",
+          "url": "https://pypi.org/pypi/azure/json",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "pypi-inactive",
+        "importerVersion": "1",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "registry-v2@2"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "pypi-source-review@1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "PyPI’s latest-release metadata contains the Inactive classifier without an effective deprecation date.",
+      "x-pypi": {
+        "evidence": {
+          "version": "5.0.0",
+          "uploadedAt": "2020-04-08",
+          "classifier": true
+        },
+        "statusUrl": "https://pypi.org/simple/azure/"
+      },
+      "x-python": {
+        "kind": "package",
+        "package": "azure"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "PyPI publishes the package’s latest release metadata."
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/pypi/azure/json",
+        "checkedAt": "2026-12-05"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://pypi.org/pypi/azure/json"
+      }
+    },
+    {
+      "id": "python.package.bumpversion.deprecated",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/bumpversion",
+      "vers": "vers:pypi/*",
+      "event": "deprecated",
+      "title": "bumpversion is deprecated on PyPI",
+      "summary": "PyPI lists bumpversion 0.6.0 as Development Status :: 7 - Inactive.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "bumpversion latest release metadata",
+          "url": "https://pypi.org/pypi/bumpversion/json",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "pypi-inactive",
+        "importerVersion": "1",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "registry-v2@2"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "pypi-source-review@1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "PyPI’s latest-release metadata contains the Inactive classifier without an effective deprecation date.",
+      "x-pypi": {
+        "evidence": {
+          "version": "0.6.0",
+          "uploadedAt": "2020-05-14",
+          "classifier": true
+        },
+        "statusUrl": "https://pypi.org/simple/bumpversion/"
+      },
+      "x-python": {
+        "kind": "package",
+        "package": "bumpversion"
+      },
+      "replacements": [
+        {
+          "purl": "pkg:pypi/bump2version",
+          "name": "bump2version",
+          "kind": "alternative"
+        }
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "PyPI publishes the package’s latest release metadata."
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/pypi/bumpversion/json",
+        "checkedAt": "2026-12-05"
+      }
+    },
+    {
+      "id": "python.package.daytona-sdk.deprecated",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/daytona-sdk",
+      "vers": "vers:pypi/*",
+      "event": "deprecated",
+      "title": "daytona-sdk is deprecated on PyPI",
+      "summary": "Deprecated: please migrate to the 'daytona' package. This alias is being phased out.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "daytona-sdk latest release metadata",
+          "url": "https://pypi.org/pypi/daytona-sdk/json",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "pypi-inactive",
+        "importerVersion": "1",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "registry-v2@2"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "pypi-source-review@1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "PyPI’s latest-release metadata contains the Inactive classifier without an effective deprecation date.",
+      "x-pypi": {
+        "evidence": {
+          "version": "0.238.0",
+          "uploadedAt": "2026-12-04",
+          "classifier": true,
+          "notice": "Deprecated: please migrate to the 'daytona' package. This alias is being phased out."
+        },
+        "statusUrl": "https://pypi.org/simple/daytona-sdk/"
+      },
+      "x-python": {
+        "kind": "package",
+        "package": "daytona-sdk"
+      },
+      "replacements": [
+        {
+          "purl": "pkg:pypi/daytona",
+          "name": "daytona",
+          "kind": "successor",
+          "vers": "vers:pypi/<1",
+          "note": "Follow the publisher’s recommendation to migrate to Daytona 0.x."
+        }
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "PyPI publishes the package’s latest release metadata."
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/pypi/daytona-sdk/json",
+        "checkedAt": "2026-12-05"
+      }
+    },
+    {
+      "id": "python.package.mkdocs-material.deprecated",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/mkdocs-material",
+      "vers": "vers:pypi/*",
+      "event": "deprecated",
+      "title": "mkdocs-material is deprecated on PyPI",
+      "summary": "PyPI lists mkdocs-material 9.8.2 as Development Status :: 7 - Inactive.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "mkdocs-material latest release metadata",
+          "url": "https://pypi.org/pypi/mkdocs-material/json",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "pypi-inactive",
+        "importerVersion": "1",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "registry-v2@2"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "pypi-source-review@1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "PyPI’s latest-release metadata contains the Inactive classifier without an effective deprecation date.",
+      "x-pypi": {
+        "evidence": {
+          "version": "9.8.2",
+          "uploadedAt": "2026-11-19",
+          "classifier": true
+        },
+        "statusUrl": "https://pypi.org/simple/mkdocs-material/"
+      },
+      "x-python": {
+        "kind": "package",
+        "package": "mkdocs-material"
+      },
+      "replacements": [
+        {
+          "purl": "pkg:pypi/zensical",
+          "name": "zensical",
+          "kind": "successor"
+        }
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "PyPI publishes the package’s latest release metadata."
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/pypi/mkdocs-material/json",
+        "checkedAt": "2026-12-05"
+      }
+    },
+    {
+      "id": "python.package.msrestazure.deprecated",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/msrestazure",
+      "vers": "vers:pypi/*",
+      "event": "deprecated",
+      "title": "msrestazure is deprecated on PyPI",
+      "summary": "PyPI lists msrestazure 0.6.4.post1 as Development Status :: 7 - Inactive.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "msrestazure latest release metadata",
+          "url": "https://pypi.org/pypi/msrestazure/json",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "pypi-inactive",
+        "importerVersion": "1",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "registry-v2@2"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "pypi-source-review@1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "PyPI’s latest-release metadata contains the Inactive classifier without an effective deprecation date.",
+      "x-pypi": {
+        "evidence": {
+          "version": "0.6.4.post1",
+          "uploadedAt": "2024-04-10",
+          "classifier": true
+        },
+        "statusUrl": "https://pypi.org/simple/msrestazure/"
+      },
+      "x-python": {
+        "kind": "package",
+        "package": "msrestazure"
+      },
+      "replacements": [
+        {
+          "purl": "pkg:pypi/azure-identity",
+          "name": "azure-identity",
+          "kind": "alternative",
+          "note": "Replaces the authentication helpers."
+        }
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "PyPI publishes the package’s latest release metadata."
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/pypi/msrestazure/json",
+        "checkedAt": "2026-12-05"
+      }
+    },
+    {
+      "id": "python.package.neptune-fetcher.deprecated",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/neptune-fetcher",
+      "vers": "vers:pypi/*",
+      "event": "deprecated",
+      "title": "neptune-fetcher is deprecated on PyPI",
+      "summary": "PyPI lists neptune-fetcher 0.23.0 as Development Status :: 7 - Inactive.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "neptune-fetcher latest release metadata",
+          "url": "https://pypi.org/pypi/neptune-fetcher/json",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "pypi-inactive",
+        "importerVersion": "1",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "registry-v2@2"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "pypi-source-review@1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "PyPI’s latest-release metadata contains the Inactive classifier without an effective deprecation date.",
+      "x-pypi": {
+        "evidence": {
+          "version": "0.23.0",
+          "uploadedAt": "2025-09-18",
+          "classifier": true
+        },
+        "statusUrl": "https://pypi.org/simple/neptune-fetcher/"
+      },
+      "x-python": {
+        "kind": "package",
+        "package": "neptune-fetcher"
+      },
+      "replacements": [
+        {
+          "purl": "pkg:pypi/neptune-query",
+          "name": "neptune-query",
+          "kind": "successor"
+        }
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "PyPI publishes the package’s latest release metadata."
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/pypi/neptune-fetcher/json",
+        "checkedAt": "2026-12-05"
+      }
+    },
+    {
+      "id": "python.package.oauth2client.deprecated",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/oauth2client",
+      "vers": "vers:pypi/*",
+      "event": "deprecated",
+      "title": "oauth2client is deprecated on PyPI",
+      "summary": "PyPI lists oauth2client 4.1.3 as Development Status :: 7 - Inactive.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "oauth2client latest release metadata",
+          "url": "https://pypi.org/pypi/oauth2client/json",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "pypi-inactive",
+        "importerVersion": "1",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "registry-v2@2"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "pypi-source-review@1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "PyPI’s latest-release metadata contains the Inactive classifier without an effective deprecation date.",
+      "x-pypi": {
+        "evidence": {
+          "version": "4.1.3",
+          "uploadedAt": "2018-09-07",
+          "classifier": true
+        },
+        "statusUrl": "https://pypi.org/simple/oauth2client/"
+      },
+      "x-python": {
+        "kind": "package",
+        "package": "oauth2client"
+      },
+      "replacements": [
+        {
+          "purl": "pkg:pypi/google-auth",
+          "name": "google-auth",
+          "kind": "alternative"
+        },
+        {
+          "purl": "pkg:pypi/oauthlib",
+          "name": "oauthlib",
+          "kind": "alternative"
+        }
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "PyPI publishes the package’s latest release metadata."
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/pypi/oauth2client/json",
+        "checkedAt": "2026-12-05"
+      }
+    },
+    {
+      "id": "python.package.pynvml.deprecated",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/pynvml",
+      "vers": "vers:pypi/*",
+      "event": "deprecated",
+      "title": "pynvml is deprecated on PyPI",
+      "summary": "PyPI lists pynvml 13.0.1 as Development Status :: 7 - Inactive.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "pynvml latest release metadata",
+          "url": "https://pypi.org/pypi/pynvml/json",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "pypi-inactive",
+        "importerVersion": "1",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "registry-v2@2"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "pypi-source-review@1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "PyPI’s latest-release metadata contains the Inactive classifier without an effective deprecation date.",
+      "x-pypi": {
+        "evidence": {
+          "version": "13.0.1",
+          "uploadedAt": "2025-09-05",
+          "classifier": true
+        },
+        "statusUrl": "https://pypi.org/simple/pynvml/"
+      },
+      "x-python": {
+        "kind": "package",
+        "package": "pynvml"
+      },
+      "replacements": [
+        {
+          "purl": "pkg:pypi/nvidia-ml-py",
+          "name": "nvidia-ml-py",
+          "kind": "alternative",
+          "note": "Use NVIDIA’s official NVML bindings."
+        }
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "PyPI publishes the package’s latest release metadata."
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/pypi/pynvml/json",
+        "checkedAt": "2026-12-05"
+      }
+    },
+    {
+      "id": "python.package.pytest-forked.deprecated",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/pytest-forked",
+      "vers": "vers:pypi/*",
+      "event": "deprecated",
+      "title": "pytest-forked is deprecated on PyPI",
+      "summary": "PyPI lists pytest-forked 1.7.5 as Development Status :: 7 - Inactive.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "pytest-forked latest release metadata",
+          "url": "https://pypi.org/pypi/pytest-forked/json",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "pypi-inactive",
+        "importerVersion": "1",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "registry-v2@2"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "pypi-source-review@1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "PyPI’s latest-release metadata contains the Inactive classifier without an effective deprecation date.",
+      "x-pypi": {
+        "evidence": {
+          "version": "1.7.5",
+          "uploadedAt": "2026-08-08",
+          "classifier": true
+        },
+        "statusUrl": "https://pypi.org/simple/pytest-forked/"
+      },
+      "x-python": {
+        "kind": "package",
+        "package": "pytest-forked"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "PyPI publishes the package’s latest release metadata."
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/pypi/pytest-forked/json",
+        "checkedAt": "2026-12-05"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://pypi.org/pypi/pytest-forked/json"
+      }
+    },
+    {
+      "id": "python.package.python-chess.deprecated",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/python-chess",
+      "vers": "vers:pypi/*",
+      "event": "deprecated",
+      "title": "python-chess is deprecated on PyPI",
+      "summary": "PyPI lists python-chess 1.999 as Development Status :: 7 - Inactive.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "python-chess latest release metadata",
+          "url": "https://pypi.org/pypi/python-chess/json",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "pypi-inactive",
+        "importerVersion": "1",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "registry-v2@2"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "pypi-source-review@1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "PyPI’s latest-release metadata contains the Inactive classifier without an effective deprecation date.",
+      "x-pypi": {
+        "evidence": {
+          "version": "1.999",
+          "uploadedAt": "2020-10-26",
+          "classifier": true
+        },
+        "statusUrl": "https://pypi.org/simple/python-chess/"
+      },
+      "x-python": {
+        "kind": "package",
+        "package": "python-chess"
+      },
+      "replacements": [
+        {
+          "purl": "pkg:pypi/chess",
+          "name": "chess",
+          "kind": "successor"
+        }
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "PyPI publishes the package’s latest release metadata."
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/pypi/python-chess/json",
+        "checkedAt": "2026-12-05"
+      }
+    },
+    {
+      "id": "python.package.sqlglotrs.deprecated",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/sqlglotrs",
+      "vers": "vers:pypi/*",
+      "event": "deprecated",
+      "title": "sqlglotrs is deprecated on PyPI",
+      "summary": "Deprecated: use sqlglotc instead",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "sqlglotrs latest release metadata",
+          "url": "https://pypi.org/pypi/sqlglotrs/json",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "pypi-inactive",
+        "importerVersion": "1",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "registry-v2@2"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "pypi-source-review@1"
+          }
+        ]
+      },
+      "confidence": "tentative",
+      "confidenceNote": "The package summary contains an explicit notice without an index marker or Inactive classifier.",
+      "replacements": [
+        {
+          "purl": "pkg:pypi/sqlglotc",
+          "name": "sqlglotc",
+          "kind": "successor"
+        }
+      ],
+      "x-pypi": {
+        "evidence": {
+          "version": "0.13.0",
+          "uploadedAt": "2026-02-23",
+          "classifier": false,
+          "notice": "Deprecated: use sqlglotc instead"
+        },
+        "statusUrl": "https://pypi.org/simple/sqlglotrs/"
+      },
+      "x-python": {
+        "kind": "package",
+        "package": "sqlglotrs"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "PyPI publishes the package’s latest release metadata."
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/pypi/sqlglotrs/json",
+        "checkedAt": "2026-12-05"
+      }
+    },
+    {
+      "id": "python.package.supafunc.deprecated",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/supafunc",
+      "vers": "vers:pypi/*",
+      "event": "deprecated",
+      "title": "supafunc is deprecated on PyPI",
+      "summary": "PyPI lists supafunc 0.10.2 as Development Status :: 7 - Inactive.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "supafunc latest release metadata",
+          "url": "https://pypi.org/pypi/supafunc/json",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "pypi-inactive",
+        "importerVersion": "1",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "registry-v2@2"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "pypi-source-review@1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "PyPI’s latest-release metadata contains the Inactive classifier without an effective deprecation date.",
+      "x-pypi": {
+        "evidence": {
+          "version": "0.10.2",
+          "uploadedAt": "2025-08-08",
+          "classifier": true
+        },
+        "statusUrl": "https://pypi.org/simple/supafunc/"
+      },
+      "x-python": {
+        "kind": "package",
+        "package": "supafunc"
+      },
+      "replacements": [
+        {
+          "purl": "pkg:pypi/supabase-functions",
+          "name": "supabase-functions",
+          "kind": "successor"
+        }
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "PyPI publishes the package’s latest release metadata."
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/pypi/supafunc/json",
+        "checkedAt": "2026-12-05"
+      }
+    },
+    {
+      "id": "python.package.svgwrite.deprecated",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/svgwrite",
+      "vers": "vers:pypi/*",
+      "event": "deprecated",
+      "title": "svgwrite is deprecated on PyPI",
+      "summary": "PyPI lists svgwrite 1.4.3 as Development Status :: 7 - Inactive.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "svgwrite latest release metadata",
+          "url": "https://pypi.org/pypi/svgwrite/json",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "pypi-inactive",
+        "importerVersion": "1",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "registry-v2@2"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "pypi-source-review@1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "PyPI’s latest-release metadata contains the Inactive classifier without an effective deprecation date.",
+      "x-pypi": {
+        "evidence": {
+          "version": "1.4.3",
+          "uploadedAt": "2022-07-14",
+          "classifier": true
+        },
+        "statusUrl": "https://pypi.org/simple/svgwrite/"
+      },
+      "x-python": {
+        "kind": "package",
+        "package": "svgwrite"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "PyPI publishes the package’s latest release metadata."
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/pypi/svgwrite/json",
+        "checkedAt": "2026-12-05"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://pypi.org/pypi/svgwrite/json"
+      }
+    },
+    {
+      "id": "python.package.adal.archived",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/adal",
+      "vers": "vers:pypi/*",
+      "event": "end-of-life",
+      "title": "adal is archived on PyPI",
+      "summary": "PyPI marks adal as archived: the project does not expect to be updated in the future.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "adal project status (PyPI Simple API)",
+          "url": "https://pypi.org/simple/adal/",
+          "accessedAt": "2026-12-05"
+        },
+        {
+          "title": "adal publisher metadata on PyPI",
+          "url": "https://pypi.org/pypi/adal/json",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "pypi-status",
+        "importerVersion": "1",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "registry-v2@2"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "pypi-source-review@1"
+          }
+        ]
+      },
+      "x-python": {
+        "kind": "package",
+        "package": "adal"
+      },
+      "replacements": [
+        {
+          "purl": "pkg:pypi/msal",
+          "name": "msal",
+          "kind": "successor"
+        }
+      ],
+      "confidence": "likely",
+      "confidenceNote": "PyPI’s Simple API identifies the project as archived without an effective date.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/simple/adal/",
+        "checkedAt": "2026-12-05"
+      }
+    },
+    {
+      "id": "python.package.aioredis.archived",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/aioredis",
+      "vers": "vers:pypi/*",
+      "event": "end-of-life",
+      "title": "aioredis is archived on PyPI",
+      "summary": "PyPI marks aioredis as archived: the project does not expect to be updated in the future.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "aioredis project status (PyPI Simple API)",
+          "url": "https://pypi.org/simple/aioredis/",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "pypi-status",
+        "importerVersion": "1",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "registry-v2@2"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "pypi-source-review@1"
+          }
+        ]
+      },
+      "x-python": {
+        "kind": "package",
+        "package": "aioredis"
+      },
+      "confidence": "likely",
+      "confidenceNote": "PyPI’s Simple API identifies the project as archived without an effective date.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "PyPI is the sole publisher of this project status marker."
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/simple/aioredis/",
+        "checkedAt": "2026-12-05"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://pypi.org/simple/aioredis/"
+      }
+    },
+    {
+      "id": "python.package.asyncio-mqtt.archived",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/asyncio-mqtt",
+      "vers": "vers:pypi/*",
+      "event": "end-of-life",
+      "title": "asyncio-mqtt is archived on PyPI",
+      "summary": "PyPI marks asyncio-mqtt as archived: the project does not expect to be updated in the future.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "asyncio-mqtt project status (PyPI Simple API)",
+          "url": "https://pypi.org/simple/asyncio-mqtt/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261205195743id_/https://pypi.org/simple/asyncio-mqtt/",
+          "archivedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "pypi-status",
+        "importerVersion": "1",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "registry-v2@2"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "pypi-source-review@1"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "wayback-replay@1"
+          }
+        ]
+      },
+      "x-python": {
+        "kind": "package",
+        "package": "asyncio-mqtt"
+      },
+      "confidence": "likely",
+      "confidenceNote": "PyPI’s Simple API identifies the project as archived without an effective date.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "PyPI is the sole publisher of this project status marker."
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/simple/asyncio-mqtt/",
+        "checkedAt": "2026-12-05"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://pypi.org/simple/asyncio-mqtt/"
+      }
+    },
+    {
+      "id": "python.package.azure-applicationinsights.archived",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/azure-applicationinsights",
+      "vers": "vers:pypi/*",
+      "event": "end-of-life",
+      "title": "azure-applicationinsights is archived on PyPI",
+      "summary": "PyPI marks azure-applicationinsights as archived: the project does not expect to be updated in the future.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "azure-applicationinsights project status (PyPI Simple API)",
+          "url": "https://pypi.org/simple/azure-applicationinsights/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261205195815id_/https://pypi.org/simple/azure-applicationinsights/",
+          "archivedAt": "2026-12-05"
+        },
+        {
+          "title": "azure-applicationinsights publisher metadata on PyPI",
+          "url": "https://pypi.org/pypi/azure-applicationinsights/json",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "pypi-status",
+        "importerVersion": "1",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "registry-v2@2"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "pypi-source-review@1"
+          }
+        ]
+      },
+      "x-python": {
+        "kind": "package",
+        "package": "azure-applicationinsights"
+      },
+      "replacements": [
+        {
+          "purl": "pkg:pypi/azure-monitor-query",
+          "name": "azure-monitor-query",
+          "kind": "successor"
+        }
+      ],
+      "confidence": "likely",
+      "confidenceNote": "PyPI’s Simple API identifies the project as archived without an effective date.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/simple/azure-applicationinsights/",
+        "checkedAt": "2026-12-05"
+      }
+    },
+    {
+      "id": "python.package.azure-loganalytics.archived",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/azure-loganalytics",
+      "vers": "vers:pypi/*",
+      "event": "end-of-life",
+      "title": "azure-loganalytics is archived on PyPI",
+      "summary": "PyPI marks azure-loganalytics as archived: the project does not expect to be updated in the future.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "azure-loganalytics project status (PyPI Simple API)",
+          "url": "https://pypi.org/simple/azure-loganalytics/",
+          "accessedAt": "2026-12-05"
+        },
+        {
+          "title": "azure-loganalytics publisher metadata on PyPI",
+          "url": "https://pypi.org/pypi/azure-loganalytics/json",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "pypi-status",
+        "importerVersion": "1",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "registry-v2@2"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "pypi-source-review@1"
+          }
+        ]
+      },
+      "x-python": {
+        "kind": "package",
+        "package": "azure-loganalytics"
+      },
+      "replacements": [
+        {
+          "purl": "pkg:pypi/azure-monitor-query",
+          "name": "azure-monitor-query",
+          "kind": "successor"
+        }
+      ],
+      "confidence": "likely",
+      "confidenceNote": "PyPI’s Simple API identifies the project as archived without an effective date.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/simple/azure-loganalytics/",
+        "checkedAt": "2026-12-05"
+      }
+    },
+    {
+      "id": "python.package.botbuilder-core.archived",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/botbuilder-core",
+      "vers": "vers:pypi/*",
+      "event": "end-of-life",
+      "title": "botbuilder-core is archived on PyPI",
+      "summary": "PyPI marks botbuilder-core as archived: the project does not expect to be updated in the future.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "botbuilder-core project status (PyPI Simple API)",
+          "url": "https://pypi.org/simple/botbuilder-core/",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "pypi-status",
+        "importerVersion": "1",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "registry-v2@2"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "pypi-source-review@1"
+          }
+        ]
+      },
+      "x-python": {
+        "kind": "package",
+        "package": "botbuilder-core"
+      },
+      "confidence": "likely",
+      "confidenceNote": "PyPI’s Simple API identifies the project as archived without an effective date.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "PyPI is the sole publisher of this project status marker."
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/simple/botbuilder-core/",
+        "checkedAt": "2026-12-05"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://pypi.org/simple/botbuilder-core/"
+      }
+    },
+    {
+      "id": "python.package.botbuilder-schema.archived",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/botbuilder-schema",
+      "vers": "vers:pypi/*",
+      "event": "end-of-life",
+      "title": "botbuilder-schema is archived on PyPI",
+      "summary": "PyPI marks botbuilder-schema as archived: the project does not expect to be updated in the future.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "botbuilder-schema project status (PyPI Simple API)",
+          "url": "https://pypi.org/simple/botbuilder-schema/",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "pypi-status",
+        "importerVersion": "1",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "registry-v2@2"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "pypi-source-review@1"
+          }
+        ]
+      },
+      "x-python": {
+        "kind": "package",
+        "package": "botbuilder-schema"
+      },
+      "confidence": "likely",
+      "confidenceNote": "PyPI’s Simple API identifies the project as archived without an effective date.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "PyPI is the sole publisher of this project status marker."
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/simple/botbuilder-schema/",
+        "checkedAt": "2026-12-05"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://pypi.org/simple/botbuilder-schema/"
+      }
+    },
+    {
+      "id": "python.package.botframework-connector.archived",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/botframework-connector",
+      "vers": "vers:pypi/*",
+      "event": "end-of-life",
+      "title": "botframework-connector is archived on PyPI",
+      "summary": "PyPI marks botframework-connector as archived: the project does not expect to be updated in the future.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "botframework-connector project status (PyPI Simple API)",
+          "url": "https://pypi.org/simple/botframework-connector/",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "pypi-status",
+        "importerVersion": "1",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "registry-v2@2"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "pypi-source-review@1"
+          }
+        ]
+      },
+      "x-python": {
+        "kind": "package",
+        "package": "botframework-connector"
+      },
+      "confidence": "likely",
+      "confidenceNote": "PyPI’s Simple API identifies the project as archived without an effective date.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "PyPI is the sole publisher of this project status marker."
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/simple/botframework-connector/",
+        "checkedAt": "2026-12-05"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://pypi.org/simple/botframework-connector/"
+      }
+    },
+    {
+      "id": "python.package.braintrust-langchain.archived",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/braintrust-langchain",
+      "vers": "vers:pypi/*",
+      "event": "end-of-life",
+      "title": "braintrust-langchain is archived on PyPI",
+      "summary": "PyPI marks braintrust-langchain as archived: the project does not expect to be updated in the future.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "braintrust-langchain project status (PyPI Simple API)",
+          "url": "https://pypi.org/simple/braintrust-langchain/",
+          "accessedAt": "2026-12-05"
+        },
+        {
+          "title": "braintrust-langchain publisher metadata on PyPI",
+          "url": "https://pypi.org/pypi/braintrust-langchain/json",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "pypi-status",
+        "importerVersion": "1",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "registry-v2@2"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "pypi-source-review@1"
+          }
+        ]
+      },
+      "x-python": {
+        "kind": "package",
+        "package": "braintrust-langchain"
+      },
+      "replacements": [
+        {
+          "purl": "pkg:pypi/braintrust",
+          "name": "braintrust",
+          "kind": "successor"
+        }
+      ],
+      "confidence": "likely",
+      "confidenceNote": "PyPI’s Simple API identifies the project as archived without an effective date.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/simple/braintrust-langchain/",
+        "checkedAt": "2026-12-05"
+      }
+    },
+    {
+      "id": "python.package.brotlipy.archived",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/brotlipy",
+      "vers": "vers:pypi/*",
+      "event": "end-of-life",
+      "title": "brotlipy is archived on PyPI",
+      "summary": "PyPI marks brotlipy as archived: the project does not expect to be updated in the future.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "brotlipy project status (PyPI Simple API)",
+          "url": "https://pypi.org/simple/brotlipy/",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "pypi-status",
+        "importerVersion": "1",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "registry-v2@2"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "pypi-source-review@1"
+          }
+        ]
+      },
+      "x-python": {
+        "kind": "package",
+        "package": "brotlipy"
+      },
+      "confidence": "likely",
+      "confidenceNote": "PyPI’s Simple API identifies the project as archived without an effective date.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "PyPI is the sole publisher of this project status marker."
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/simple/brotlipy/",
+        "checkedAt": "2026-12-05"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://pypi.org/simple/brotlipy/"
+      }
+    },
+    {
+      "id": "python.package.compact-json.archived",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/compact-json",
+      "vers": "vers:pypi/*",
+      "event": "end-of-life",
+      "title": "compact-json is archived on PyPI",
+      "summary": "PyPI marks compact-json as archived: the project does not expect to be updated in the future.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "compact-json project status (PyPI Simple API)",
+          "url": "https://pypi.org/simple/compact-json/",
+          "accessedAt": "2026-12-05"
+        },
+        {
+          "title": "compact-json publisher metadata on PyPI",
+          "url": "https://pypi.org/pypi/compact-json/json",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "pypi-status",
+        "importerVersion": "1",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "registry-v2@2"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "pypi-source-review@1"
+          }
+        ]
+      },
+      "x-python": {
+        "kind": "package",
+        "package": "compact-json"
+      },
+      "replacements": [
+        {
+          "purl": "pkg:pypi/fractured-json",
+          "name": "fractured-json",
+          "kind": "successor"
+        }
+      ],
+      "confidence": "likely",
+      "confidenceNote": "PyPI’s Simple API identifies the project as archived without an effective date.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/simple/compact-json/",
+        "checkedAt": "2026-12-05"
+      }
+    },
+    {
+      "id": "python.package.gotrue.archived",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/gotrue",
+      "vers": "vers:pypi/*",
+      "event": "end-of-life",
+      "title": "gotrue is archived on PyPI",
+      "summary": "PyPI marks gotrue archived. Supabase states that updates ceased on August 7, 2025.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "gotrue project status (PyPI Simple API)",
+          "url": "https://pypi.org/simple/gotrue/",
+          "accessedAt": "2026-12-05"
+        },
+        {
+          "title": "gotrue publisher metadata on PyPI",
+          "url": "https://pypi.org/pypi/gotrue/json",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "pypi-status",
+        "importerVersion": "1",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "registry-v2@2"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "pypi-source-review@1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "pypi-source-review@1"
+          }
+        ]
+      },
+      "x-python": {
+        "kind": "package",
+        "package": "gotrue"
+      },
+      "replacements": [
+        {
+          "purl": "pkg:pypi/supabase-auth",
+          "name": "supabase-auth",
+          "kind": "successor"
+        }
+      ],
+      "confidence": "likely",
+      "confidenceNote": "The publisher supplies a date in its PyPI project description and the Simple API confirms the archive status.",
+      "deadline": "2025-08-07"
+    },
+    {
+      "id": "python.package.grpc-stubs.archived",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/grpc-stubs",
+      "vers": "vers:pypi/*",
+      "event": "end-of-life",
+      "title": "grpc-stubs is archived on PyPI",
+      "summary": "PyPI marks grpc-stubs archived. The publisher dated its archive announcement April 28, 2025.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "grpc-stubs project status (PyPI Simple API)",
+          "url": "https://pypi.org/simple/grpc-stubs/",
+          "accessedAt": "2026-12-05"
+        },
+        {
+          "title": "grpc-stubs publisher metadata on PyPI",
+          "url": "https://pypi.org/pypi/grpc-stubs/json",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "pypi-status",
+        "importerVersion": "1",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "registry-v2@2"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "pypi-source-review@1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "pypi-source-review@1"
+          }
+        ]
+      },
+      "x-python": {
+        "kind": "package",
+        "package": "grpc-stubs"
+      },
+      "replacements": [
+        {
+          "purl": "pkg:pypi/types-grpcio",
+          "name": "types-grpcio",
+          "kind": "successor"
+        }
+      ],
+      "confidence": "likely",
+      "confidenceNote": "The publisher supplies a date in its PyPI project description and the Simple API confirms the archive status.",
+      "deadline": "2025-04-28"
+    },
+    {
+      "id": "python.package.langchain-community.archived",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/langchain-community",
+      "vers": "vers:pypi/*",
+      "event": "end-of-life",
+      "title": "langchain-community is archived on PyPI",
+      "summary": "PyPI marks langchain-community as archived: the project does not expect to be updated in the future.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "langchain-community project status (PyPI Simple API)",
+          "url": "https://pypi.org/simple/langchain-community/",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "pypi-status",
+        "importerVersion": "1",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "registry-v2@2"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "pypi-source-review@1"
+          }
+        ]
+      },
+      "x-python": {
+        "kind": "package",
+        "package": "langchain-community"
+      },
+      "confidence": "likely",
+      "confidenceNote": "PyPI’s Simple API identifies the project as archived without an effective date.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "PyPI is the sole publisher of this project status marker."
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/simple/langchain-community/",
+        "checkedAt": "2026-12-05"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://pypi.org/simple/langchain-community/"
+      }
+    },
+    {
+      "id": "python.package.langchain-experimental.archived",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/langchain-experimental",
+      "vers": "vers:pypi/*",
+      "event": "end-of-life",
+      "title": "langchain-experimental is archived on PyPI",
+      "summary": "PyPI marks langchain-experimental as archived: the project does not expect to be updated in the future.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "langchain-experimental project status (PyPI Simple API)",
+          "url": "https://pypi.org/simple/langchain-experimental/",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "pypi-status",
+        "importerVersion": "1",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "registry-v2@2"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "pypi-source-review@1"
+          }
+        ]
+      },
+      "x-python": {
+        "kind": "package",
+        "package": "langchain-experimental"
+      },
+      "confidence": "likely",
+      "confidenceNote": "PyPI’s Simple API identifies the project as archived without an effective date.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "PyPI is the sole publisher of this project status marker."
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/simple/langchain-experimental/",
+        "checkedAt": "2026-12-05"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://pypi.org/simple/langchain-experimental/"
+      }
+    },
+    {
+      "id": "python.package.plotly-express.archived",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/plotly-express",
+      "vers": "vers:pypi/*",
+      "event": "end-of-life",
+      "title": "plotly-express is archived on PyPI",
+      "summary": "PyPI marks plotly-express as archived: the project does not expect to be updated in the future.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "plotly-express project status (PyPI Simple API)",
+          "url": "https://pypi.org/simple/plotly-express/",
+          "accessedAt": "2026-12-05"
+        },
+        {
+          "title": "plotly-express publisher metadata on PyPI",
+          "url": "https://pypi.org/pypi/plotly-express/json",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "pypi-status",
+        "importerVersion": "1",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "registry-v2@2"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "pypi-source-review@1"
+          }
+        ]
+      },
+      "x-python": {
+        "kind": "package",
+        "package": "plotly-express"
+      },
+      "replacements": [
+        {
+          "purl": "pkg:pypi/plotly",
+          "name": "plotly",
+          "kind": "successor",
+          "vers": "vers:pypi/>=4",
+          "note": "Use plotly.express, included in Plotly.py 4 and later."
+        }
+      ],
+      "confidence": "likely",
+      "confidenceNote": "PyPI’s Simple API identifies the project as archived without an effective date.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/simple/plotly-express/",
+        "checkedAt": "2026-12-05"
+      }
+    },
+    {
+      "id": "python.package.typed-ast.archived",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/typed-ast",
+      "vers": "vers:pypi/*",
+      "event": "end-of-life",
+      "title": "typed-ast is archived on PyPI",
+      "summary": "PyPI marks typed-ast as archived: the project does not expect to be updated in the future.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "typed-ast project status (PyPI Simple API)",
+          "url": "https://pypi.org/simple/typed-ast/",
+          "accessedAt": "2026-12-05"
+        },
+        {
+          "title": "typed-ast publisher metadata on PyPI",
+          "url": "https://pypi.org/pypi/typed-ast/json",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "pypi-status",
+        "importerVersion": "1",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "registry-v2@2"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "pypi-source-review@1"
+          }
+        ]
+      },
+      "x-python": {
+        "kind": "package",
+        "package": "typed-ast"
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/python-ast",
+          "name": "python-ast",
+          "kind": "alternative",
+          "note": "Use the Python standard-library ast module."
+        }
+      ],
+      "confidence": "likely",
+      "confidenceNote": "PyPI’s Simple API identifies the project as archived without an effective date.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/simple/typed-ast/",
+        "checkedAt": "2026-12-05"
+      }
+    },
+    {
+      "id": "python.package.verspec.archived",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/verspec",
+      "vers": "vers:pypi/*",
+      "event": "end-of-life",
+      "title": "verspec is archived on PyPI",
+      "summary": "PyPI marks verspec as archived: the project does not expect to be updated in the future.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "verspec project status (PyPI Simple API)",
+          "url": "https://pypi.org/simple/verspec/",
+          "accessedAt": "2026-12-05"
+        },
+        {
+          "title": "verspec publisher metadata on PyPI",
+          "url": "https://pypi.org/pypi/verspec/json",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "pypi-status",
+        "importerVersion": "1",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "registry-v2@2"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "pypi-source-review@1"
+          }
+        ]
+      },
+      "x-python": {
+        "kind": "package",
+        "package": "verspec"
+      },
+      "replacements": [
+        {
+          "purl": "pkg:pypi/inversion",
+          "name": "inversion",
+          "kind": "successor"
+        }
+      ],
+      "confidence": "likely",
+      "confidenceNote": "PyPI’s Simple API identifies the project as archived without an effective date.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/simple/verspec/",
+        "checkedAt": "2026-12-05"
+      }
     }
   ]
 }

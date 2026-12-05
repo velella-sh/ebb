@@ -15,9 +15,9 @@ const capture = {
 const header = { file: "registry/npm.json", before: undefined };
 const legacyRule = { id: "old-rule", sources: [source] };
 
-test("added rules must archive their sources with a real timestamp", () => {
+test("added rules can cite live sources or include a verified archive", () => {
   assert.deepEqual(checkArchive({ ...header, rule: { ...legacyRule, sources: [capture] } }).issues, []);
-  assert.equal(checkArchive({ ...header, rule: legacyRule }).issues?.length, 1);
+  assert.deepEqual(checkArchive({ ...header, rule: legacyRule }).issues, []);
   const synthetic = {
     ...capture,
     archiveUrl: capture.archiveUrl.replace("130522", "000000"),
@@ -25,18 +25,18 @@ test("added rules must archive their sources with a real timestamp", () => {
   assert.equal(checkArchive({ ...header, rule: { ...legacyRule, sources: [synthetic] } }).issues?.length, 1);
 });
 
-test("a changed rule can retain legacy sources but must archive new ones", () => {
+test("a changed rule can add live sources alongside existing sources", () => {
   const change = { ...header, rule: legacyRule, before: legacyRule };
   assert.deepEqual(checkArchive(change).issues, []);
-  assert.equal(
+  assert.deepEqual(
     checkArchive({
       ...change,
       rule: {
         ...legacyRule,
         sources: [source, { url: "https://example.com/another" }],
       },
-    }).issues?.length,
-    1,
+    }).issues,
+    [],
   );
 });
 

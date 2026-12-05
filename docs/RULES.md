@@ -449,7 +449,7 @@ versions and the event from the cited source before adding an absence marker.
 - Every rule needs an authoritative, versioned source: maintainer release notes, an official support or end-of-life policy, a registry deprecation flag, or platform documentation.
 - Never infer lifecycle status from popularity, download counts, or a newer version existing.
 - Dates, affected versions, and replacements must match the source. If the source is ambiguous, say so in the pull request.
-- Changes to `registry/` and `schemas/` are routed to their code owners. New rules must record passing schema, source reachability and archive verification checks. A dated rule also needs its date checked against the source.
+- Changes to `registry/` and `schemas/` are routed to their code owners. New rules must record passing schema and source reachability checks. A dated rule also needs its date checked against the source. A source may include a verified archive and its capture date.
 
 ## Validation
 

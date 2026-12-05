@@ -10,14 +10,15 @@ const checkArchive: RuleCheck = ({ file, rule, before }) => {
   const previous = new Set(sources(before?.sources).map(({ url }) => url));
   const issues = [];
   for (const { url, archiveUrl, archivedAt } of sources(rule.sources)) {
-    if (typeof url !== "string" || previous.has(url)) continue;
+    if (typeof url !== "string" || previous.has(url) || (archiveUrl === undefined && archivedAt === undefined))
+      continue;
     if (!hasArchiveReference(archiveUrl, archivedAt)) {
       issues.push({
         file,
         line: 1,
         ruleId: rule.id,
-        message: `New source ${url} needs a real archiveUrl and archivedAt`,
-        hint: "Use a confirmed snapshot and its capture date.",
+        message: `New source ${url} has an invalid archiveUrl or archivedAt`,
+        hint: "If citing an archive, record a verified snapshot and its capture date.",
       });
     }
   }

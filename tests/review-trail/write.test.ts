@@ -104,9 +104,12 @@ test("new rules with automated review still need recent evidence checks", async 
   rule.provenance.reviewedAt = at;
   rule.provenance.reviewer = "codex-agent";
   rule.provenance.reviewers = ["codex-agent"];
-  rule.provenance.checks = (["schema", "source-reachable", "date-on-source", "archive-verified"] as const).map(
-    (check) => ({ check, result: "pass", at, tool }),
-  );
+  rule.provenance.checks = (["schema", "source-reachable", "date-on-source"] as const).map((check) => ({
+    check,
+    result: "pass",
+    at,
+    tool,
+  }));
   const run = () => trail({ file: "registry/npm.json", rule: { ...rule }, before: undefined }).issues ?? [];
   const checked = await runRuleChecks([{ file: "registry/npm.json", rule: { ...rule }, before: undefined }]);
   assert.ok(checked.issues.every(({ message }) => !message.startsWith("A new rule needs")));

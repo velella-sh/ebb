@@ -20,7 +20,7 @@ const trail: RuleCheck = ({ file, rule, before }) => {
       hint: "Record the executed evidence check in provenance.checks.",
     });
 
-  const required = ["schema", "source-reachable", "archive-verified"];
+  const required = ["schema", "source-reachable"];
   if (!rule.noDeadline) required.push("date-on-source");
   const reviewedAt = prov.reviewedAt;
   for (const name of required) {

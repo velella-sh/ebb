@@ -8,10 +8,11 @@ import { REGISTRY_V2_SCHEMA_VERSION, type RegistryV2 } from "../../src/registry.
 import { lintRuleFiles } from "../../src/rule-lint.js";
 import { hasArchiveReference } from "../../tools/archive-reference.js";
 import { measurePypiInactive, selectionForPypiObservations } from "../../tools/coverage/pypi-inactive.js";
+import { diffDrafts } from "../../tools/importers/diff.js";
 import type { PypiObservations } from "../../tools/importers/pypi-audit.js";
 import { type DraftRegistry, PENDING_REVIEWER } from "../../tools/importers/types.js";
 
-test("the PyPI review batch covers each recorded gap and lints as pending drafts", async (t) => {
+test("both PyPI review batches lint and each recorded flag has a registry rule", async (t) => {
   const directory = await mkdtemp(join(tmpdir(), "ebb-pypi-review-"));
   t.after(() => rm(directory, { recursive: true, force: true }));
   const readJson = async (path: string) => JSON.parse(await readFile(path, "utf8"));
@@ -30,26 +31,14 @@ test("the PyPI review batch covers each recorded gap and lints as pending drafts
   assert.equal(measured.checked, 5000);
   assert.equal(measured.selected, 5000);
   assert.equal(measured.complete, false);
-  const reviewed = registry.rules.filter(({ provenance }) => provenance.reviewer === "codex-agent");
-  const counts = {
-    archived: 4 + reviewed.filter(({ provenance }) => provenance.importer === "pypi-status").length,
-    inactive:
-      1 +
-      reviewed.filter(
-        ({ provenance, confidence }) => provenance.importer === "pypi-inactive" && confidence !== "tentative",
-      ).length,
-    notice: reviewed.filter(
-      ({ provenance, confidence }) => provenance.importer === "pypi-inactive" && confidence === "tentative",
-    ).length,
-  };
   assert.deepEqual(measured.totals, {
-    archived: { flagged: 25, covered: counts.archived },
+    archived: { flagged: 25, covered: 25 },
     deprecated: { flagged: 0, covered: 0 },
     quarantined: { flagged: 0, covered: 0 },
-    "inactive-classifier": { flagged: 25, covered: counts.inactive },
-    "summary-notice": { flagged: 1, covered: counts.notice },
+    "inactive-classifier": { flagged: 25, covered: 25 },
+    "summary-notice": { flagged: 1, covered: 1 },
   });
-  assert.equal(measured.missing.length + counts.archived + counts.inactive + counts.notice - 5, 46);
+  assert.deepEqual(measured.missing, []);
   assert.deepEqual(measured.failed, [
     {
       name: "aaaaaaaaa",
@@ -62,10 +51,10 @@ test("the PyPI review batch covers each recorded gap and lints as pending drafts
 
   const rules = [...inactive.rules, ...status.rules];
   const identities = rules.map(({ purl }) => purl);
-  const uncovered = new Set(measured.missing.map(({ name }) => `pkg:pypi/${name}`));
-  assert.deepEqual(new Set(identities), uncovered);
+  assert.equal(identities.length, 46);
   assert.equal(new Set(identities).size, rules.length);
   for (const draft of [inactive, status]) {
+    assert.deepEqual(diffDrafts(draft, registry).added, []);
     assert.ok(
       draft.rules.every(
         (rule) =>
