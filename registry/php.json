@@ -1933,7 +1933,11 @@
           "vers": "vers:composer/>=13.0.0|<14.0.0-0",
           "note": "Requires PHP 8.3 or later. The support policy lists bug fixes until Q3 2027 and security fixes until 2028-03-17."
         }
-      ]
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Laravel publishes its release support policy dates solely in its official release documentation."
+      }
     },
     {
       "id": "php.package.laravel.framework-12.end-of-support",
@@ -1987,7 +1991,11 @@
           "vers": "vers:composer/>=13.0.0|<14.0.0-0",
           "note": "Requires PHP 8.3 or later. The support policy lists bug fixes until Q3 2027 and security fixes until 2028-03-17."
         }
-      ]
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Laravel publishes its release support policy dates solely in its official release documentation."
+      }
     },
     {
       "id": "php.package.laravel.framework-13.end-of-support",
@@ -2003,14 +2011,14 @@
         {
           "title": "Laravel support policy",
           "url": "https://laravel.com/docs/13.x/releases#support-policy",
-          "accessedAt": "2026-12-02",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20260810131253/https://laravel.com/docs/13.x/releases",
           "archivedAt": "2026-08-10"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-02",
-        "reviewedAt": "2026-12-02",
+        "reviewedAt": "2026-12-06",
         "reviewer": "codex-agent",
         "method": "manual",
         "checks": [
@@ -2029,7 +2037,11 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record, no second official document or sole-publisher note."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record, no second official document or sole-publisher note.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Laravel publishes its release support policy dates solely in its official release documentation."
+      }
     },
     {
       "id": "php.package.swiftmailer.swiftmailer.abandoned",

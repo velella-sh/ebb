@@ -1578,14 +1578,14 @@
         {
           "title": "saroku rename notice",
           "url": "https://pypi.org/project/saroku/",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://pypi.org/project/saroku/",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
+        "reviewedAt": "2026-12-06",
         "reviewer": "arminazimi",
         "reviewers": [
           "arminazimi"
@@ -1638,7 +1638,11 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "PyPI publishes the package's own project description, which is the only document stating this notice."
+      }
     },
     {
       "id": "python.package.seofleet-cli.deprecated",
@@ -1654,14 +1658,14 @@
         {
           "title": "seofleet-cli deprecation notice",
           "url": "https://pypi.org/project/seofleet-cli/",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://pypi.org/project/seofleet-cli/",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
+        "reviewedAt": "2026-12-06",
         "reviewer": "arminazimi",
         "reviewers": [
           "arminazimi"
@@ -1707,7 +1711,11 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "PyPI publishes the package's own project description, which is the only document stating this notice."
+      }
     },
     {
       "id": "python.package.superlinked-server.deprecated",
@@ -1821,14 +1829,14 @@
         {
           "title": "goobook maintenance notice",
           "url": "https://pypi.org/project/goobook/",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20260418104420/https://pypi.org/project/goobook/",
           "archivedAt": "2026-04-18"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-10-16",
+        "reviewedAt": "2026-12-06",
         "reviewer": "arminazimi",
         "reviewers": [
           "arminazimi"
@@ -1867,7 +1875,11 @@
         "package": "goobook"
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "PyPI publishes the package's own project description, which is the only document stating this notice."
+      }
     },
     {
       "id": "python.package.imagej.deprecated",
@@ -7376,14 +7388,19 @@
         {
           "title": "Django supported versions",
           "url": "https://www.djangoproject.com/download/#supported-versions",
-          "accessedAt": "2026-12-02",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261126231850/https://www.djangoproject.com/download/",
           "archivedAt": "2026-11-26"
+        },
+        {
+          "title": "Django 6.0 released",
+          "url": "https://www.djangoproject.com/weblog/2025/dec/03/django-60-released/",
+          "accessedAt": "2026-12-06"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-02",
-        "reviewedAt": "2026-12-02",
+        "reviewedAt": "2026-12-06",
         "reviewer": "codex-agent",
         "method": "manual",
         "checks": [
@@ -7418,14 +7435,19 @@
         {
           "title": "Django supported versions",
           "url": "https://www.djangoproject.com/download/#supported-versions",
-          "accessedAt": "2026-12-02",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261126231850/https://www.djangoproject.com/download/",
           "archivedAt": "2026-11-26"
+        },
+        {
+          "title": "Django 6.1 released",
+          "url": "https://www.djangoproject.com/weblog/2026/aug/05/django-61-released/",
+          "accessedAt": "2026-12-06"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-02",
-        "reviewedAt": "2026-12-02",
+        "reviewedAt": "2026-12-06",
         "reviewer": "codex-agent",
         "method": "manual",
         "checks": [
@@ -7472,14 +7494,14 @@
         {
           "title": "urllib3 v2 Migration Guide: Sunsetting urllib3 1.26.x",
           "url": "https://urllib3.readthedocs.io/en/stable/v2-migration-guide.html#sunsetting-urllib3-1-26-x",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://raw.githubusercontent.com/urllib3/urllib3/90afd7d87cb348c16094cc24493971324be928a0/docs/v2-migration-guide.rst",
           "archivedAt": "2026-12-02"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-02",
-        "reviewedAt": "2026-12-05",
+        "reviewedAt": "2026-12-06",
         "reviewer": "codex-agent",
         "method": "manual",
         "checks": [
@@ -7506,6 +7528,10 @@
         "reason": "vendor-gives-no-date",
         "source": "https://urllib3.readthedocs.io/en/stable/v2-migration-guide.html#sunsetting-urllib3-1-26-x",
         "checkedAt": "2026-12-05"
+      },
+      "singleSource": {
+        "reason": "second-source-unavailable",
+        "note": "The urllib3 v2 migration guide is the only official document found that states 1.26.x is no longer maintained."
       }
     },
     {

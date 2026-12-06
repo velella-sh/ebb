@@ -84,13 +84,13 @@ Two documents can come from the same official publisher. The second document mus
 <!-- source-independence: start -->
 | Coverage | Baseline (2026-12-05) | After (2026-12-06) |
 | --- | ---: | ---: |
-| Rules | 922 | 2381 |
-| One independent source | 516 | 1399 |
-| Two or more independent sources | 406 | 982 |
+| Rules | 922 | 2666 |
+| One independent source | 516 | 1620 |
+| Two or more independent sources | 406 | 1046 |
 | No independent source | 0 | 0 |
 | Cite an aggregator | 31 | 31 |
-| Sole publisher recorded | 0 | 1283 |
-| Second source unavailable | 0 | 6 |
+| Sole publisher recorded | 0 | 1461 |
+| Second source unavailable | 0 | 162 |
 <!-- source-independence: end -->
 
 The machine-readable reports give a per-registry breakdown for the [baseline](https://github.com/velella-sh/ebb/blob/main/metrics/sources/baseline-2026-12.json) and the [0.2.2 candidate](https://github.com/velella-sh/ebb/blob/main/metrics/sources/after-0.2.2.json).

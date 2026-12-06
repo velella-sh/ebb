@@ -1,14 +1,14 @@
 {
   "checkedAt": "2026-12-06",
   "totals": {
-    "rules": 2381,
-    "oneIndependent": 1399,
-    "twoOrMoreIndependent": 982,
+    "rules": 2666,
+    "oneIndependent": 1620,
+    "twoOrMoreIndependent": 1046,
     "noIndependent": 0,
     "citesAggregator": 31,
     "singleSourceReasons": {
-      "sole-publisher": 1283,
-      "second-source-unavailable": 6
+      "sole-publisher": 1461,
+      "second-source-unavailable": 162
     }
   },
   "registries": [
@@ -20,7 +20,7 @@
       "noIndependent": 0,
       "citesAggregator": 0,
       "singleSourceReasons": {
-        "sole-publisher": 0,
+        "sole-publisher": 6,
         "second-source-unavailable": 0
       }
     },
@@ -32,19 +32,19 @@
       "noIndependent": 0,
       "citesAggregator": 0,
       "singleSourceReasons": {
-        "sole-publisher": 0,
+        "sole-publisher": 2,
         "second-source-unavailable": 0
       }
     },
     {
       "file": "container.json",
-      "rules": 62,
-      "oneIndependent": 17,
-      "twoOrMoreIndependent": 45,
+      "rules": 90,
+      "oneIndependent": 44,
+      "twoOrMoreIndependent": 46,
       "noIndependent": 0,
       "citesAggregator": 0,
       "singleSourceReasons": {
-        "sole-publisher": 0,
+        "sole-publisher": 44,
         "second-source-unavailable": 0
       }
     },
@@ -74,14 +74,14 @@
     },
     {
       "file": "database.json",
-      "rules": 51,
-      "oneIndependent": 8,
-      "twoOrMoreIndependent": 43,
+      "rules": 193,
+      "oneIndependent": 147,
+      "twoOrMoreIndependent": 46,
       "noIndependent": 0,
       "citesAggregator": 26,
       "singleSourceReasons": {
-        "sole-publisher": 0,
-        "second-source-unavailable": 0
+        "sole-publisher": 28,
+        "second-source-unavailable": 122
       }
     },
     {
@@ -92,20 +92,20 @@
       "noIndependent": 0,
       "citesAggregator": 0,
       "singleSourceReasons": {
-        "sole-publisher": 0,
+        "sole-publisher": 4,
         "second-source-unavailable": 0
       }
     },
     {
       "file": "dotnet.json",
-      "rules": 822,
-      "oneIndependent": 672,
-      "twoOrMoreIndependent": 150,
+      "rules": 827,
+      "oneIndependent": 675,
+      "twoOrMoreIndependent": 152,
       "noIndependent": 0,
       "citesAggregator": 0,
       "singleSourceReasons": {
-        "sole-publisher": 668,
-        "second-source-unavailable": 0
+        "sole-publisher": 670,
+        "second-source-unavailable": 5
       }
     },
     {
@@ -122,13 +122,13 @@
     },
     {
       "file": "github-actions.json",
-      "rules": 54,
-      "oneIndependent": 2,
-      "twoOrMoreIndependent": 52,
+      "rules": 120,
+      "oneIndependent": 17,
+      "twoOrMoreIndependent": 103,
       "noIndependent": 0,
       "citesAggregator": 0,
       "singleSourceReasons": {
-        "sole-publisher": 0,
+        "sole-publisher": 17,
         "second-source-unavailable": 0
       }
     },
@@ -140,7 +140,7 @@
       "noIndependent": 0,
       "citesAggregator": 0,
       "singleSourceReasons": {
-        "sole-publisher": 194,
+        "sole-publisher": 201,
         "second-source-unavailable": 0
       }
     },
@@ -152,32 +152,32 @@
       "noIndependent": 0,
       "citesAggregator": 0,
       "singleSourceReasons": {
-        "sole-publisher": 0,
-        "second-source-unavailable": 0
+        "sole-publisher": 8,
+        "second-source-unavailable": 1
       }
     },
     {
       "file": "java.json",
-      "rules": 40,
-      "oneIndependent": 12,
+      "rules": 50,
+      "oneIndependent": 22,
       "twoOrMoreIndependent": 28,
       "noIndependent": 0,
       "citesAggregator": 0,
       "singleSourceReasons": {
-        "sole-publisher": 10,
+        "sole-publisher": 22,
         "second-source-unavailable": 0
       }
     },
     {
       "file": "kubernetes.json",
-      "rules": 274,
-      "oneIndependent": 21,
+      "rules": 294,
+      "oneIndependent": 41,
       "twoOrMoreIndependent": 253,
       "noIndependent": 0,
       "citesAggregator": 0,
       "singleSourceReasons": {
-        "sole-publisher": 0,
-        "second-source-unavailable": 0
+        "sole-publisher": 16,
+        "second-source-unavailable": 25
       }
     },
     {
@@ -218,26 +218,26 @@
     },
     {
       "file": "php.json",
-      "rules": 251,
-      "oneIndependent": 229,
+      "rules": 260,
+      "oneIndependent": 238,
       "twoOrMoreIndependent": 22,
       "noIndependent": 0,
       "citesAggregator": 0,
       "singleSourceReasons": {
-        "sole-publisher": 226,
+        "sole-publisher": 238,
         "second-source-unavailable": 0
       }
     },
     {
       "file": "python.json",
       "rules": 184,
-      "oneIndependent": 57,
-      "twoOrMoreIndependent": 127,
+      "oneIndependent": 55,
+      "twoOrMoreIndependent": 129,
       "noIndependent": 0,
       "citesAggregator": 0,
       "singleSourceReasons": {
-        "sole-publisher": 50,
-        "second-source-unavailable": 1
+        "sole-publisher": 53,
+        "second-source-unavailable": 2
       }
     },
     {
@@ -248,7 +248,7 @@
       "noIndependent": 0,
       "citesAggregator": 0,
       "singleSourceReasons": {
-        "sole-publisher": 0,
+        "sole-publisher": 3,
         "second-source-unavailable": 0
       }
     },
@@ -261,7 +261,7 @@
       "citesAggregator": 0,
       "singleSourceReasons": {
         "sole-publisher": 0,
-        "second-source-unavailable": 0
+        "second-source-unavailable": 2
       }
     },
     {
@@ -284,7 +284,7 @@
       "noIndependent": 0,
       "citesAggregator": 0,
       "singleSourceReasons": {
-        "sole-publisher": 71,
+        "sole-publisher": 76,
         "second-source-unavailable": 0
       }
     },
@@ -296,7 +296,7 @@
       "noIndependent": 0,
       "citesAggregator": 0,
       "singleSourceReasons": {
-        "sole-publisher": 0,
+        "sole-publisher": 7,
         "second-source-unavailable": 0
       }
     },
@@ -308,15 +308,15 @@
       "noIndependent": 0,
       "citesAggregator": 0,
       "singleSourceReasons": {
-        "sole-publisher": 0,
+        "sole-publisher": 2,
         "second-source-unavailable": 0
       }
     },
     {
       "file": "terraform.json",
-      "rules": 18,
+      "rules": 23,
       "oneIndependent": 0,
-      "twoOrMoreIndependent": 18,
+      "twoOrMoreIndependent": 23,
       "noIndependent": 0,
       "citesAggregator": 5,
       "singleSourceReasons": {

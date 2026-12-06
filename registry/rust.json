@@ -559,6 +559,10 @@
         "reason": "vendor-gives-no-date",
         "source": "https://rustsec.org/advisories/RUSTSEC-2024-0375.html",
         "checkedAt": "2026-12-06"
+      },
+      "singleSource": {
+        "reason": "second-source-unavailable",
+        "note": "The RustSec advisory is the only official security database document found that states this crate is unmaintained."
       }
     },
     {
@@ -643,6 +647,10 @@
         "reason": "vendor-gives-no-date",
         "source": "https://rustsec.org/advisories/RUSTSEC-2021-0139.html",
         "checkedAt": "2026-12-06"
+      },
+      "singleSource": {
+        "reason": "second-source-unavailable",
+        "note": "The RustSec advisory is the only official security database document found that states this crate is unmaintained."
       }
     }
   ]

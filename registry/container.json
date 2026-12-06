@@ -3918,6 +3918,10 @@
       "noSuccessor": {
         "reason": "vendor-names-none",
         "source": "https://docs.aws.amazon.com/linux/al2023/ug/release-cadence.html"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "AWS publishes the Amazon Linux 2023 active support date solely in its release cadence documentation."
       }
     },
     {
@@ -3937,6 +3941,11 @@
           "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261125140820/https://docs.aws.amazon.com/linux/al2023/ug/release-cadence.html",
           "archivedAt": "2026-11-25"
+        },
+        {
+          "title": "Amazon Linux 2023 FAQs",
+          "url": "https://aws.amazon.com/linux/amazon-linux-2023/faqs/",
+          "accessedAt": "2026-12-06"
         }
       ],
       "provenance": {
@@ -4016,6 +4025,10 @@
       "noSuccessor": {
         "reason": "vendor-names-none",
         "source": "https://alpinelinux.org/releases/"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Alpine Linux publishes its branch support dates solely on its releases page."
       }
     },
     {
@@ -4070,7 +4083,11 @@
           "vers": "vers:semver/>=3.24.0|<3.25.0",
           "note": "The Alpine release schedule lists 3.24 with support until 2028-06-01. Check each installed package repository."
         }
-      ]
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Alpine Linux publishes its branch support dates solely on its releases page."
+      }
     },
     {
       "id": "container.host-alpine.eol-3.22",
@@ -4124,7 +4141,11 @@
           "vers": "vers:semver/>=3.23.0|<3.24.0",
           "note": "The Alpine release schedule lists 3.23 with support until 2027-11-01. Check each installed package repository."
         }
-      ]
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Alpine Linux publishes its branch support dates solely on its releases page."
+      }
     },
     {
       "id": "container.host-alpine.end-of-support-3.21",
@@ -4178,7 +4199,11 @@
           "vers": "vers:semver/>=3.22.0|<3.23.0",
           "note": "The Alpine release schedule lists 3.22 with support until 2027-05-01. Check each installed package repository."
         }
-      ]
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Alpine Linux publishes its branch support dates solely on its releases page."
+      }
     },
     {
       "id": "container.host-alpine.eol-3.20-and-older",
@@ -4204,14 +4229,14 @@
         {
           "title": "Alpine Linux releases",
           "url": "https://alpinelinux.org/releases/",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261126103318/https://alpinelinux.org/releases/",
           "archivedAt": "2026-11-26"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
-        "reviewedAt": "2026-12-05",
+        "reviewedAt": "2026-12-06",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -4289,6 +4314,10 @@
         "3.18": "2025-05-09",
         "3.19": "2025-11-01",
         "3.20": "2026-04-01"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Alpine Linux publishes its branch support dates solely on its releases page."
       }
     },
     {
@@ -4528,6 +4557,10 @@
       "noSuccessor": {
         "reason": "vendor-names-none",
         "source": "https://ubuntu.com/about/release-cycle"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Canonical publishes Ubuntu Legacy add-on extended support end dates solely on its release cycle page."
       }
     },
     {
@@ -4579,6 +4612,10 @@
       "noSuccessor": {
         "reason": "vendor-names-none",
         "source": "https://ubuntu.com/about/release-cycle"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Canonical publishes Ubuntu Legacy add-on extended support end dates solely on its release cycle page."
       }
     },
     {
@@ -4630,6 +4667,10 @@
       "noSuccessor": {
         "reason": "vendor-names-none",
         "source": "https://ubuntu.com/about/release-cycle"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Canonical publishes Ubuntu Legacy add-on extended support end dates solely on its release cycle page."
       }
     },
     {
@@ -4687,6 +4728,10 @@
       "noSuccessor": {
         "reason": "vendor-names-none",
         "source": "https://ubuntu.com/about/release-cycle"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Canonical publishes Ubuntu Legacy add-on extended support end dates solely on its release cycle page."
       }
     },
     {
@@ -4738,6 +4783,10 @@
       "noSuccessor": {
         "reason": "vendor-names-none",
         "source": "https://ubuntu.com/about/release-cycle"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Canonical publishes Ubuntu Legacy add-on extended support end dates solely on its release cycle page."
       }
     },
     {
@@ -4789,6 +4838,10 @@
       "noSuccessor": {
         "reason": "vendor-names-none",
         "source": "https://ubuntu.com/about/release-cycle"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Canonical publishes Ubuntu Legacy add-on extended support end dates solely on its release cycle page."
       }
     },
     {
@@ -4840,6 +4893,10 @@
       "noSuccessor": {
         "reason": "vendor-names-none",
         "source": "https://ubuntu.com/about/release-cycle"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Canonical publishes Ubuntu Legacy add-on extended support end dates solely on its release cycle page."
       }
     },
     {
@@ -4866,14 +4923,14 @@
         {
           "title": "Red Hat product life cycles",
           "url": "https://access.redhat.com/support/policy/updates/errata",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261127091543/https://access.redhat.com/support/policy/updates/errata",
           "archivedAt": "2026-11-27"
         }
       ],
       "provenance": {
         "observedAt": "2026-11-27",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-06",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -4902,7 +4959,11 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Red Hat publishes RHEL 7 Extended Life Cycle Support dates on its errata support policy page."
+      }
     },
     {
       "id": "container.debian.extended-support-10",
@@ -5029,6 +5090,10 @@
       "noSuccessor": {
         "reason": "vendor-names-none",
         "source": "https://wiki.debian.org/LTS/Extended"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The Debian Extended LTS page is the sole official schedule for Debian 11 ELTS dates."
       }
     },
     {
@@ -5086,6 +5151,10 @@
       "noSuccessor": {
         "reason": "vendor-names-none",
         "source": "https://wiki.debian.org/LTS/Extended"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The Debian Extended LTS page is the sole official schedule for Debian 11 ELTS dates."
       }
     },
     {

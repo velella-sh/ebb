@@ -199,7 +199,11 @@
           "vers": "vers:semver/>=4.0.0|<5.0.0",
           "note": "Helm's Helm 3 end-of-life notice urges all users to migrate to Helm 4."
         }
-      ]
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The Helm project publishes the Helm 3 end-of-life timeline solely in its official blog announcement."
+      }
     },
     {
       "id": "infrastructure.helm.eol-3",
@@ -260,7 +264,11 @@
           "vers": "vers:semver/>=4.0.0|<5.0.0",
           "note": "Helm's Helm 3 end-of-life notice urges all users to migrate to Helm 4."
         }
-      ]
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The Helm project publishes the Helm 3 end-of-life timeline solely in its official blog announcement."
+      }
     },
     {
       "id": "infrastructure.odoo-enterprise.end-of-standard-support-15",
@@ -675,7 +683,11 @@
           "vers": "vers:semver/>=6.1.0|<6.2.0",
           "note": "kernel.org lists 6.1 as a longterm kernel with projected EOL Dec 2027; projected dates are not fixed."
         }
-      ]
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "kernel.org is the sole upstream publisher of Linux LTS projected end-of-life dates."
+      }
     },
     {
       "id": "infrastructure.linux.lts-eol-5.15",
@@ -738,7 +750,11 @@
           "vers": "vers:semver/>=6.1.0|<6.2.0",
           "note": "kernel.org lists 6.1 as a longterm kernel with projected EOL Dec 2027; projected dates are not fixed."
         }
-      ]
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "kernel.org is the sole upstream publisher of Linux LTS projected end-of-life dates."
+      }
     },
     {
       "id": "infrastructure.linux.lts-eol-6.1",
@@ -801,7 +817,11 @@
           "vers": "vers:semver/>=6.6.0|<6.7.0",
           "note": "kernel.org lists 6.6 as a longterm kernel with projected EOL Dec 2027; projected dates are not fixed."
         }
-      ]
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "kernel.org is the sole upstream publisher of Linux LTS projected end-of-life dates."
+      }
     },
     {
       "id": "infrastructure.linux.lts-eol-6.6",
@@ -864,7 +884,11 @@
           "vers": "vers:semver/>=6.12.0|<6.13.0",
           "note": "kernel.org lists 6.12 as a longterm kernel with projected EOL Dec 2028; projected dates are not fixed."
         }
-      ]
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "kernel.org is the sole upstream publisher of Linux LTS projected end-of-life dates."
+      }
     },
     {
       "id": "infrastructure.linux.lts-eol-6.12",
@@ -927,7 +951,11 @@
           "vers": "vers:semver/>=6.18.0|<6.19.0",
           "note": "kernel.org lists 6.18 as a longterm kernel with projected EOL Dec 2028; projected dates are not fixed. It shares the 6.12 projected EOL."
         }
-      ]
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "kernel.org is the sole upstream publisher of Linux LTS projected end-of-life dates."
+      }
     },
     {
       "id": "infrastructure.linux.lts-eol-6.18",
@@ -985,6 +1013,10 @@
       "noSuccessor": {
         "reason": "vendor-names-none",
         "source": "https://www.kernel.org/releases.html"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "kernel.org is the sole upstream publisher of Linux LTS projected end-of-life dates."
       }
     },
     {
@@ -1359,7 +1391,11 @@
           "kind": "alternative",
           "note": "The maintenance-mode notice points users to MinIO AIStor for enterprise support and actively maintained versions."
         }
-      ]
+      ],
+      "singleSource": {
+        "reason": "second-source-unavailable",
+        "note": "The MinIO repository commit is the only official document found that states Community Edition entered maintenance mode."
+      }
     },
     {
       "id": "infrastructure.minio-community-binary.end-of-support",
