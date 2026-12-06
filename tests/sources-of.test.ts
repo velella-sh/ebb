@@ -14,7 +14,7 @@ describe("sourcesOf", () => {
     assert.equal(result.ecosystem, "npm");
     assert.equal(result.purl, "pkg:npm/request");
     assert.equal(result.event, "deprecated");
-    assert.equal(result.reviewer, "arminazimi");
+    assert.equal(result.reviewer, "claude-agent");
     assert.ok(result.reviewedAt);
     assert.ok(result.observedAt);
     assert.ok(Array.isArray(result.sources));
@@ -298,7 +298,7 @@ describe("sourcesOf", () => {
       const out = io.getStdout();
       assert.ok(out.includes("Rule: npm.package.request.deprecated"));
       assert.ok(out.includes("Ecosystem: npm"));
-      assert.ok(out.includes("Reviewer: arminazimi"));
+      assert.ok(out.includes("Reviewer: arminazimi, claude-agent"));
       assert.ok(out.includes("Sources ("));
       assert.ok(out.includes("https://"));
     });

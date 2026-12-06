@@ -30,7 +30,7 @@ describe("MCP provenance (sources and reviewer)", () => {
     const firstMatch = parsed.matches[0];
     assert.ok(firstMatch);
     assert.ok(firstMatch.reviewer, "Expected reviewer to be defined on match");
-    assert.equal(firstMatch.reviewer, "arminazimi");
+    assert.equal(firstMatch.reviewer, "claude-agent");
     assert.ok(Array.isArray(firstMatch.sources));
     assert.ok(firstMatch.sources.length > 0);
     assert.ok(firstMatch.sources[0].url.startsWith("https://"));
@@ -40,7 +40,7 @@ describe("MCP provenance (sources and reviewer)", () => {
     assert.ok(parsed.provenance.sources.length > 0);
     assert.ok(parsed.provenance.sources.some((s: string) => s.includes("npmjs.com/package/request")));
     assert.ok(Array.isArray(parsed.provenance.reviewers));
-    assert.ok(parsed.provenance.reviewers.includes("arminazimi"));
+    assert.ok(parsed.provenance.reviewers.includes("claude-agent"));
   });
 
   it("check_all tool includes sources and reviewers across batch", async () => {
@@ -68,7 +68,7 @@ describe("MCP provenance (sources and reviewer)", () => {
     assert.ok(Array.isArray(parsed.provenance.sources));
     assert.ok(parsed.provenance.sources.length > 0);
     assert.ok(Array.isArray(parsed.provenance.reviewers));
-    assert.ok(parsed.provenance.reviewers.includes("arminazimi"));
+    assert.ok(parsed.provenance.reviewers.includes("claude-agent"));
   });
 
   it("returns empty sources and reviewers when no rules match", async () => {
