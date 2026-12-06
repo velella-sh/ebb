@@ -577,7 +577,7 @@
       "vers": "vers:semver/>=3.7.0|<3.8.0",
       "event": "end-of-support",
       "title": "Dart 3.7 no longer receives security updates",
-      "summary": "The Dart security policy commits security updates only for the most recent stable SDK release. Dart 3.7 stopped being that release when Dart 3.8 shipped on 2025-05-14.",
+      "summary": "The Dart security policy commits security updates only for the most recent stable SDK release. Dart 3.7 stopped being that release when Dart 3.8 shipped on 2025-05-20.",
       "severity": "high",
       "replacement": "Dart 3.14 or later",
       "replacements": [
@@ -589,26 +589,26 @@
           "note": "Dart publishes security updates for its latest stable release. Dart 3.14 was released on 2026-11-11."
         }
       ],
-      "deadline": "2025-05-14",
+      "deadline": "2025-05-20",
       "sources": [
         {
           "title": "Dart security policy",
           "url": "https://dart.dev/security",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261120042040/https://dart.dev/security",
           "archivedAt": "2026-11-20"
         },
         {
           "title": "Dart changelog",
           "url": "https://dart.dev/changelog",
-          "accessedAt": "2026-11-28",
-          "archiveUrl": "https://web.archive.org/web/20261120021106/https://dart.dev/changelog",
-          "archivedAt": "2026-11-20"
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261206092506/https://dart.dev/changelog",
+          "archivedAt": "2026-12-06"
         }
       ],
       "provenance": {
         "observedAt": "2026-11-07",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-06",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -630,9 +630,9 @@
           },
           {
             "check": "date-on-source",
-            "result": "fail",
-            "at": "2026-11-30",
-            "tool": "review-trail@cee2d49"
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "vendor-drift@397b7c2d"
           }
         ]
       },
@@ -680,8 +680,10 @@
           }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "x-ical": {
+        "sequence": 1
+      },
+      "confidence": "confirmed"
     },
     {
       "id": "dart.sdk.end-of-support-3.6",
@@ -916,7 +918,7 @@
       "vers": "vers:semver/>=3.4.0|<3.5.0",
       "event": "end-of-support",
       "title": "Dart 3.4 no longer receives security updates",
-      "summary": "The Dart security policy commits security updates only for the most recent stable SDK release. Dart 3.4 stopped being that release when Dart 3.5 shipped on 2024-08-07.",
+      "summary": "The Dart security policy commits security updates only for the most recent stable SDK release. Dart 3.4 stopped being that release when Dart 3.5 shipped on 2024-08-06.",
       "severity": "high",
       "replacement": "Dart 3.14 or later",
       "replacements": [
@@ -928,26 +930,26 @@
           "note": "Dart publishes security updates for its latest stable release. Dart 3.14 was released on 2026-11-11."
         }
       ],
-      "deadline": "2024-08-07",
+      "deadline": "2024-08-06",
       "sources": [
         {
           "title": "Dart security policy",
           "url": "https://dart.dev/security",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261120042040/https://dart.dev/security",
           "archivedAt": "2026-11-20"
         },
         {
           "title": "Dart changelog",
           "url": "https://dart.dev/changelog",
-          "accessedAt": "2026-11-28",
-          "archiveUrl": "https://web.archive.org/web/20261120021106/https://dart.dev/changelog",
-          "archivedAt": "2026-11-20"
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261206092506/https://dart.dev/changelog",
+          "archivedAt": "2026-12-06"
         }
       ],
       "provenance": {
         "observedAt": "2026-11-07",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-06",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -969,9 +971,9 @@
           },
           {
             "check": "date-on-source",
-            "result": "fail",
-            "at": "2026-11-30",
-            "tool": "review-trail@cee2d49"
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "vendor-drift@397b7c2d"
           }
         ]
       },
@@ -1019,8 +1021,10 @@
           }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "x-ical": {
+        "sequence": 1
+      },
+      "confidence": "confirmed"
     },
     {
       "id": "dart.sdk.end-of-support-3.3",
@@ -1255,7 +1259,7 @@
       "vers": "vers:semver/>=3.1.0|<3.2.0",
       "event": "end-of-support",
       "title": "Dart 3.1 no longer receives security updates",
-      "summary": "The Dart security policy commits security updates only for the most recent stable SDK release. Dart 3.1 stopped being that release when Dart 3.2 shipped on 2023-12-06.",
+      "summary": "The Dart security policy commits security updates only for the most recent stable SDK release. Dart 3.1 stopped being that release when Dart 3.2 shipped on 2023-11-15.",
       "severity": "high",
       "replacement": "Dart 3.14 or later",
       "replacements": [
@@ -1267,26 +1271,26 @@
           "note": "Dart publishes security updates for its latest stable release. Dart 3.14 was released on 2026-11-11."
         }
       ],
-      "deadline": "2023-12-06",
+      "deadline": "2023-11-15",
       "sources": [
         {
           "title": "Dart security policy",
           "url": "https://dart.dev/security",
-          "accessedAt": "2026-11-28",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261120042040/https://dart.dev/security",
           "archivedAt": "2026-11-20"
         },
         {
           "title": "Dart changelog",
           "url": "https://dart.dev/changelog",
-          "accessedAt": "2026-11-28",
-          "archiveUrl": "https://web.archive.org/web/20261120021106/https://dart.dev/changelog",
-          "archivedAt": "2026-11-20"
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261206092506/https://dart.dev/changelog",
+          "archivedAt": "2026-12-06"
         }
       ],
       "provenance": {
         "observedAt": "2026-11-07",
-        "reviewedAt": "2026-11-28",
+        "reviewedAt": "2026-12-06",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -1308,9 +1312,9 @@
           },
           {
             "check": "date-on-source",
-            "result": "fail",
-            "at": "2026-11-30",
-            "tool": "review-trail@cee2d49"
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "vendor-drift@397b7c2d"
           }
         ]
       },
@@ -1358,8 +1362,10 @@
           }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "x-ical": {
+        "sequence": 1
+      },
+      "confidence": "confirmed"
     },
     {
       "id": "dart.sdk.end-of-support-3.0",
