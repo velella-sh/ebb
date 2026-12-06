@@ -5832,10 +5832,10 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
       "singleSource": {
         "reason": "sole-publisher",
-        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+        "note": "The vendor is the sole publisher of its support schedule."
       },
       "noSuccessor": {
         "reason": "vendor-names-none",
@@ -5892,10 +5892,10 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
       "singleSource": {
         "reason": "sole-publisher",
-        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+        "note": "The vendor is the sole publisher of its support schedule."
       },
       "noSuccessor": {
         "reason": "vendor-names-none",
@@ -5952,18 +5952,17 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
       "singleSource": {
         "reason": "sole-publisher",
-        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+        "note": "The vendor is the sole publisher of its support schedule."
       },
       "replacements": [
         {
           "purl": "pkg:docker/library/mariadb",
-          "name": "A newer release line",
+          "name": "Newer release line",
           "kind": "upgrade",
-          "vers": "vers:semver/>=10.12.0",
-          "note": "Move to a newer release line that the vendor schedule still lists as supported."
+          "vers": "vers:semver/>=10.12.0"
         }
       ]
     },
@@ -6017,18 +6016,17 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
       "singleSource": {
         "reason": "sole-publisher",
-        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+        "note": "The vendor is the sole publisher of its support schedule."
       },
       "replacements": [
         {
           "purl": "pkg:docker/library/mariadb",
-          "name": "A newer release line",
+          "name": "Newer release line",
           "kind": "upgrade",
-          "vers": "vers:semver/>=11.5.0",
-          "note": "Move to a newer release line that the vendor schedule still lists as supported."
+          "vers": "vers:semver/>=11.5.0"
         }
       ]
     },
@@ -6082,18 +6080,17 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
       "singleSource": {
         "reason": "sole-publisher",
-        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+        "note": "The vendor is the sole publisher of its support schedule."
       },
       "replacements": [
         {
           "purl": "pkg:docker/library/mariadb",
-          "name": "A newer release line",
+          "name": "Newer release line",
           "kind": "upgrade",
-          "vers": "vers:semver/>=11.9.0",
-          "note": "Move to a newer release line that the vendor schedule still lists as supported."
+          "vers": "vers:semver/>=11.9.0"
         }
       ]
     },
@@ -6147,10 +6144,10 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
       "singleSource": {
         "reason": "sole-publisher",
-        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+        "note": "The vendor is the sole publisher of its support schedule."
       },
       "noSuccessor": {
         "reason": "vendor-names-none",
@@ -6207,18 +6204,17 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
       "singleSource": {
         "reason": "sole-publisher",
-        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+        "note": "The vendor is the sole publisher of its support schedule."
       },
       "replacements": [
         {
           "purl": "pkg:docker/library/postgres",
-          "name": "A newer release line",
+          "name": "Newer release line",
           "kind": "upgrade",
-          "vers": "vers:semver/>=16.0.0",
-          "note": "Move to a newer release line that the vendor schedule still lists as supported."
+          "vers": "vers:semver/>=16.0.0"
         }
       ]
     },
@@ -6272,18 +6268,17 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
       "singleSource": {
         "reason": "sole-publisher",
-        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+        "note": "The vendor is the sole publisher of its support schedule."
       },
       "replacements": [
         {
           "purl": "pkg:docker/library/postgres",
-          "name": "A newer release line",
+          "name": "Newer release line",
           "kind": "upgrade",
-          "vers": "vers:semver/>=17.0.0",
-          "note": "Move to a newer release line that the vendor schedule still lists as supported."
+          "vers": "vers:semver/>=17.0.0"
         }
       ]
     },
@@ -6337,18 +6332,17 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
       "singleSource": {
         "reason": "sole-publisher",
-        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+        "note": "The vendor is the sole publisher of its support schedule."
       },
       "replacements": [
         {
           "purl": "pkg:docker/library/postgres",
-          "name": "A newer release line",
+          "name": "Newer release line",
           "kind": "upgrade",
-          "vers": "vers:semver/>=18.0.0",
-          "note": "Move to a newer release line that the vendor schedule still lists as supported."
+          "vers": "vers:semver/>=18.0.0"
         }
       ]
     },
@@ -6402,18 +6396,17 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
       "singleSource": {
         "reason": "sole-publisher",
-        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+        "note": "The vendor is the sole publisher of its support schedule."
       },
       "replacements": [
         {
           "purl": "pkg:docker/library/postgres",
-          "name": "A newer release line",
+          "name": "Newer release line",
           "kind": "upgrade",
-          "vers": "vers:semver/>=19.0.0",
-          "note": "Move to a newer release line that the vendor schedule still lists as supported."
+          "vers": "vers:semver/>=19.0.0"
         }
       ]
     },
@@ -6467,10 +6460,10 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
       "singleSource": {
         "reason": "sole-publisher",
-        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+        "note": "The vendor is the sole publisher of its support schedule."
       },
       "noSuccessor": {
         "reason": "vendor-names-none",
@@ -6527,18 +6520,17 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
       "singleSource": {
         "reason": "sole-publisher",
-        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+        "note": "The vendor is the sole publisher of its support schedule."
       },
       "replacements": [
         {
           "purl": "pkg:docker/library/redis",
-          "name": "A newer release line",
+          "name": "Newer release line",
           "kind": "upgrade",
-          "vers": "vers:semver/>=7.3.0",
-          "note": "Move to a newer release line that the vendor schedule still lists as supported."
+          "vers": "vers:semver/>=7.3.0"
         }
       ]
     },
@@ -6592,18 +6584,17 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
       "singleSource": {
         "reason": "sole-publisher",
-        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+        "note": "The vendor is the sole publisher of its support schedule."
       },
       "replacements": [
         {
           "purl": "pkg:docker/library/redis",
-          "name": "A newer release line",
+          "name": "Newer release line",
           "kind": "upgrade",
-          "vers": "vers:semver/>=7.5.0",
-          "note": "Move to a newer release line that the vendor schedule still lists as supported."
+          "vers": "vers:semver/>=7.5.0"
         }
       ]
     },
@@ -6657,18 +6648,17 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
       "singleSource": {
         "reason": "sole-publisher",
-        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+        "note": "The vendor is the sole publisher of its support schedule."
       },
       "replacements": [
         {
           "purl": "pkg:docker/library/redis",
-          "name": "A newer release line",
+          "name": "Newer release line",
           "kind": "upgrade",
-          "vers": "vers:semver/>=8.1.0",
-          "note": "Move to a newer release line that the vendor schedule still lists as supported."
+          "vers": "vers:semver/>=8.1.0"
         }
       ]
     },
@@ -6722,18 +6712,17 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
       "singleSource": {
         "reason": "sole-publisher",
-        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+        "note": "The vendor is the sole publisher of its support schedule."
       },
       "replacements": [
         {
           "purl": "pkg:docker/library/redis",
-          "name": "A newer release line",
+          "name": "Newer release line",
           "kind": "upgrade",
-          "vers": "vers:semver/>=8.3.0",
-          "note": "Move to a newer release line that the vendor schedule still lists as supported."
+          "vers": "vers:semver/>=8.3.0"
         }
       ]
     },
@@ -6787,18 +6776,17 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
       "singleSource": {
         "reason": "sole-publisher",
-        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+        "note": "The vendor is the sole publisher of its support schedule."
       },
       "replacements": [
         {
           "purl": "pkg:docker/library/redis",
-          "name": "A newer release line",
+          "name": "Newer release line",
           "kind": "upgrade",
-          "vers": "vers:semver/>=8.5.0",
-          "note": "Move to a newer release line that the vendor schedule still lists as supported."
+          "vers": "vers:semver/>=8.5.0"
         }
       ]
     },
@@ -6852,18 +6840,17 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
       "singleSource": {
         "reason": "sole-publisher",
-        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+        "note": "The vendor is the sole publisher of its support schedule."
       },
       "replacements": [
         {
           "purl": "pkg:docker/library/redis",
-          "name": "A newer release line",
+          "name": "Newer release line",
           "kind": "upgrade",
-          "vers": "vers:semver/>=8.7.0",
-          "note": "Move to a newer release line that the vendor schedule still lists as supported."
+          "vers": "vers:semver/>=8.7.0"
         }
       ]
     },
@@ -6917,10 +6904,10 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
       "singleSource": {
         "reason": "sole-publisher",
-        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+        "note": "The vendor is the sole publisher of its support schedule."
       },
       "noSuccessor": {
         "reason": "vendor-names-none",
@@ -6977,18 +6964,17 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
       "singleSource": {
         "reason": "sole-publisher",
-        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+        "note": "The vendor is the sole publisher of its support schedule."
       },
       "replacements": [
         {
           "purl": "pkg:generic/rhel",
-          "name": "A newer release line",
+          "name": "Newer release line",
           "kind": "upgrade",
-          "vers": "vers:semver/>=8.4.0",
-          "note": "Move to a newer release line that the vendor schedule still lists as supported."
+          "vers": "vers:semver/>=8.4.0"
         }
       ]
     },
@@ -7042,18 +7028,17 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
       "singleSource": {
         "reason": "sole-publisher",
-        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+        "note": "The vendor is the sole publisher of its support schedule."
       },
       "replacements": [
         {
           "purl": "pkg:generic/rhel",
-          "name": "A newer release line",
+          "name": "Newer release line",
           "kind": "upgrade",
-          "vers": "vers:semver/>=8.6.0",
-          "note": "Move to a newer release line that the vendor schedule still lists as supported."
+          "vers": "vers:semver/>=8.6.0"
         }
       ]
     },
@@ -7107,18 +7092,17 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
       "singleSource": {
         "reason": "sole-publisher",
-        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+        "note": "The vendor is the sole publisher of its support schedule."
       },
       "replacements": [
         {
           "purl": "pkg:generic/rhel",
-          "name": "A newer release line",
+          "name": "Newer release line",
           "kind": "upgrade",
-          "vers": "vers:semver/>=8.8.0",
-          "note": "Move to a newer release line that the vendor schedule still lists as supported."
+          "vers": "vers:semver/>=8.8.0"
         }
       ]
     },
@@ -7172,18 +7156,17 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
       "singleSource": {
         "reason": "sole-publisher",
-        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+        "note": "The vendor is the sole publisher of its support schedule."
       },
       "replacements": [
         {
           "purl": "pkg:generic/rhel",
-          "name": "A newer release line",
+          "name": "Newer release line",
           "kind": "upgrade",
-          "vers": "vers:semver/>=8.10.0",
-          "note": "Move to a newer release line that the vendor schedule still lists as supported."
+          "vers": "vers:semver/>=8.10.0"
         }
       ]
     },
@@ -7237,18 +7220,17 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
       "singleSource": {
         "reason": "sole-publisher",
-        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+        "note": "The vendor is the sole publisher of its support schedule."
       },
       "replacements": [
         {
           "purl": "pkg:generic/rhel",
-          "name": "A newer release line",
+          "name": "Newer release line",
           "kind": "upgrade",
-          "vers": "vers:semver/>=9.2.0",
-          "note": "Move to a newer release line that the vendor schedule still lists as supported."
+          "vers": "vers:semver/>=9.2.0"
         }
       ]
     },
@@ -7302,18 +7284,17 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
       "singleSource": {
         "reason": "sole-publisher",
-        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+        "note": "The vendor is the sole publisher of its support schedule."
       },
       "replacements": [
         {
           "purl": "pkg:generic/rhel",
-          "name": "A newer release line",
+          "name": "Newer release line",
           "kind": "upgrade",
-          "vers": "vers:semver/>=9.4.0",
-          "note": "Move to a newer minor release that the vendor schedule still lists as supported."
+          "vers": "vers:semver/>=9.4.0"
         }
       ]
     },
@@ -7367,18 +7348,17 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
       "singleSource": {
         "reason": "sole-publisher",
-        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+        "note": "The vendor is the sole publisher of its support schedule."
       },
       "replacements": [
         {
           "purl": "pkg:generic/sles",
-          "name": "A newer release line",
+          "name": "Newer release line",
           "kind": "upgrade",
-          "vers": "vers:semver/>=15.8.0",
-          "note": "Move to a newer release line that the vendor schedule still lists as supported."
+          "vers": "vers:semver/>=15.8.0"
         }
       ]
     },
@@ -7432,18 +7412,17 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
       "singleSource": {
         "reason": "sole-publisher",
-        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+        "note": "The vendor is the sole publisher of its support schedule."
       },
       "replacements": [
         {
           "purl": "pkg:generic/sles",
-          "name": "A newer release line",
+          "name": "Newer release line",
           "kind": "upgrade",
-          "vers": "vers:semver/>=16.1.0",
-          "note": "Move to a newer release line that the vendor schedule still lists as supported."
+          "vers": "vers:semver/>=16.1.0"
         }
       ]
     },
@@ -7497,10 +7476,10 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
       "singleSource": {
         "reason": "sole-publisher",
-        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+        "note": "The vendor is the sole publisher of its support schedule."
       },
       "noSuccessor": {
         "reason": "vendor-names-none",
@@ -7557,10 +7536,10 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "Single vendor schedule read on the review day; no second official document or human reviewer on record.",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
       "singleSource": {
         "reason": "sole-publisher",
-        "note": "The vendor publishes the support schedule for its own releases and is the only authoritative publisher of these dates."
+        "note": "The vendor is the sole publisher of its support schedule."
       },
       "noSuccessor": {
         "reason": "vendor-names-none",
