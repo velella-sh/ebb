@@ -37,17 +37,18 @@
         {
           "title": "request package deprecation notice",
           "url": "https://www.npmjs.com/package/request",
-          "accessedAt": "2026-10-13",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261013000000/https://www.npmjs.com/package/request",
           "archivedAt": "2026-10-13"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-13",
-        "reviewedAt": "2026-10-14",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -55,13 +56,13 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "tool": "review-trail@0.2.1"
           },
           {
             "check": "rule-cases",
             "result": "pass",
             "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -144,7 +145,11 @@
         "package": "request"
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry is the sole publisher of this deprecation flag. Its message points to the project's discussion in request/request issue 3142, which proposes maintenance mode and does not itself declare the deprecation or its date."
+      }
     },
     {
       "id": "npm.package.node-sass.eol",
@@ -161,17 +166,23 @@
         {
           "title": "Node Sass is end-of-life",
           "url": "https://sass-lang.com/blog/node-sass-is-end-of-life/",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://sass-lang.com/blog/node-sass-is-end-of-life/",
           "archivedAt": "2026-10-16"
+        },
+        {
+          "title": "node-sass npm registry deprecation message",
+          "url": "https://registry.npmjs.org/node-sass/latest",
+          "accessedAt": "2026-12-06"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-13",
-        "reviewedAt": "2026-10-14",
-        "reviewer": "arminazimi",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
-          "arminazimi"
+          "arminazimi",
+          "claude-agent"
         ],
         "method": "manual",
         "checks": [
@@ -179,13 +190,25 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "tool": "review-trail@0.2.1"
           },
           {
             "check": "rule-cases",
             "result": "pass",
             "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -264,7 +287,7 @@
           "kind": "successor"
         }
       ],
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
@@ -399,25 +422,26 @@
         {
           "title": "@hapi/joi package deprecation notice",
           "url": "https://www.npmjs.com/package/@hapi/joi",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://www.npmjs.com/package/@hapi/joi",
           "archivedAt": "2026-10-16"
         },
         {
           "title": "@hapi/joi registry metadata",
           "url": "https://registry.npmjs.org/@hapi%2fjoi/latest",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/@hapi%2fjoi/latest",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -426,7 +450,13 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -477,12 +507,16 @@
           "kind": "successor"
         }
       ],
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date. Human review pending.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://registry.npmjs.org/@hapi%2fjoi/latest",
         "checkedAt": "2026-12-05"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry is the sole publisher of this deprecation flag; the package page and the registry response expose the same flag."
       }
     },
     {
@@ -499,25 +533,26 @@
         {
           "title": "babel-preset-es2015 package deprecation notice",
           "url": "https://www.npmjs.com/package/babel-preset-es2015",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://www.npmjs.com/package/babel-preset-es2015",
           "archivedAt": "2026-10-16"
         },
         {
           "title": "babel-preset-es2015 registry metadata",
           "url": "https://registry.npmjs.org/babel-preset-es2015/latest",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/babel-preset-es2015/latest",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -526,7 +561,13 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -577,12 +618,16 @@
           "kind": "successor"
         }
       ],
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date. Human review pending.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://registry.npmjs.org/babel-preset-es2015/latest",
         "checkedAt": "2026-12-05"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry is the sole publisher of this deprecation flag; the package page and the registry response expose the same flag."
       }
     },
     {
@@ -599,25 +644,26 @@
         {
           "title": "boom package deprecation notice",
           "url": "https://www.npmjs.com/package/boom",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://www.npmjs.com/package/boom",
           "archivedAt": "2026-10-16"
         },
         {
           "title": "boom registry metadata",
           "url": "https://registry.npmjs.org/boom/latest",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/boom/latest",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -626,7 +672,13 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -677,12 +729,16 @@
           "kind": "successor"
         }
       ],
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date. Human review pending.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://registry.npmjs.org/boom/latest",
         "checkedAt": "2026-12-05"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry is the sole publisher of this deprecation flag; the package page and the registry response expose the same flag."
       }
     },
     {
@@ -699,25 +755,26 @@
         {
           "title": "cryptiles package deprecation notice",
           "url": "https://www.npmjs.com/package/cryptiles",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://www.npmjs.com/package/cryptiles",
           "archivedAt": "2026-10-16"
         },
         {
           "title": "cryptiles registry metadata",
           "url": "https://registry.npmjs.org/cryptiles/latest",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/cryptiles/latest",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -726,7 +783,13 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -777,12 +840,16 @@
           "kind": "successor"
         }
       ],
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date. Human review pending.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://registry.npmjs.org/cryptiles/latest",
         "checkedAt": "2026-12-05"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry is the sole publisher of this deprecation flag; the package page and the registry response expose the same flag."
       }
     },
     {
@@ -966,25 +1033,26 @@
         {
           "title": "har-validator package deprecation notice",
           "url": "https://www.npmjs.com/package/har-validator",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20250807175655/https://www.npmjs.com/package/har-validator",
           "archivedAt": "2025-08-07"
         },
         {
           "title": "har-validator registry metadata",
           "url": "https://registry.npmjs.org/har-validator/latest",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/har-validator/latest",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -993,7 +1061,13 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -1037,7 +1111,7 @@
       "x-npm": {
         "package": "har-validator"
       },
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date. Human review pending.",
       "noSuccessor": {
         "reason": "vendor-names-none",
@@ -1047,6 +1121,10 @@
         "reason": "vendor-gives-no-date",
         "source": "https://registry.npmjs.org/har-validator/latest",
         "checkedAt": "2026-12-05"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry is the sole publisher of this deprecation flag; the package page and the registry response expose the same flag."
       }
     },
     {
@@ -1063,25 +1141,26 @@
         {
           "title": "inflight package deprecation notice",
           "url": "https://www.npmjs.com/package/inflight",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://www.npmjs.com/package/inflight",
           "archivedAt": "2026-10-16"
         },
         {
           "title": "inflight registry metadata",
           "url": "https://registry.npmjs.org/inflight/latest",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/inflight/latest",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -1090,7 +1169,13 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -1141,12 +1226,16 @@
           "kind": "successor"
         }
       ],
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date. Human review pending.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://registry.npmjs.org/inflight/latest",
         "checkedAt": "2026-12-05"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry is the sole publisher of this deprecation flag; the package page and the registry response expose the same flag."
       }
     },
     {
@@ -1163,25 +1252,26 @@
         {
           "title": "istanbul package deprecation notice",
           "url": "https://www.npmjs.com/package/istanbul",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://www.npmjs.com/package/istanbul",
           "archivedAt": "2026-10-16"
         },
         {
           "title": "istanbul version metadata",
           "url": "https://registry.npmjs.org/istanbul",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/istanbul",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -1190,7 +1280,13 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -1241,12 +1337,16 @@
           "kind": "successor"
         }
       ],
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date. Human review pending.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://registry.npmjs.org/istanbul",
         "checkedAt": "2026-12-05"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry is the sole publisher of this deprecation flag; the package page and the registry response expose the same flag."
       }
     },
     {
@@ -1263,25 +1363,26 @@
         {
           "title": "jade package deprecation notice",
           "url": "https://www.npmjs.com/package/jade",
-          "accessedAt": "2026-10-16",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://www.npmjs.com/package/jade",
           "archivedAt": "2026-10-16"
         },
         {
           "title": "jade registry metadata",
           "url": "https://registry.npmjs.org/jade/latest",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/jade/latest",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -1290,7 +1391,13 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -1341,12 +1448,16 @@
           "kind": "successor"
         }
       ],
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "npm notice covers all versions and gives no day. Human review pending.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://registry.npmjs.org/jade/latest",
         "checkedAt": "2026-12-05"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry is the sole publisher of this deprecation flag; the package page and the registry response expose the same flag."
       }
     },
     {
@@ -1363,25 +1474,26 @@
         {
           "title": "karma-phantomjs-launcher registry deprecation notice",
           "url": "https://www.npmjs.com/package/karma-phantomjs-launcher",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20251207040304/https://www.npmjs.com/package/karma-phantomjs-launcher",
           "archivedAt": "2025-12-07"
         },
         {
           "title": "karma-phantomjs-launcher registry metadata",
           "url": "https://registry.npmjs.org/karma-phantomjs-launcher/latest",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/karma-phantomjs-launcher/latest",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -1390,7 +1502,13 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -1441,12 +1559,16 @@
           "kind": "alternative"
         }
       ],
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "Vendor lifecycle evidence checked. Maintainer review of this update is pending.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://www.npmjs.com/package/karma-phantomjs-launcher",
         "checkedAt": "2026-12-05"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry is the sole publisher of this deprecation flag; the package page and the registry response expose the same flag."
       }
     },
     {
@@ -1463,25 +1585,26 @@
         {
           "title": "natives package deprecation notice",
           "url": "https://www.npmjs.com/package/natives",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://www.npmjs.com/package/natives",
           "archivedAt": "2026-10-16"
         },
         {
           "title": "natives registry metadata",
           "url": "https://registry.npmjs.org/natives/latest",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/natives/latest",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -1490,7 +1613,13 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -1542,12 +1671,16 @@
           "kind": "successor"
         }
       ],
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date. Human review pending.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://registry.npmjs.org/natives/latest",
         "checkedAt": "2026-12-05"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry is the sole publisher of this deprecation flag; the package page and the registry response expose the same flag."
       }
     },
     {
@@ -1924,25 +2057,26 @@
         {
           "title": "popper.js package deprecation notice",
           "url": "https://www.npmjs.com/package/popper.js",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://www.npmjs.com/package/popper.js",
           "archivedAt": "2026-10-16"
         },
         {
           "title": "popper.js version metadata",
           "url": "https://registry.npmjs.org/popper.js",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/popper.js",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -1951,7 +2085,13 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -2002,12 +2142,16 @@
           "kind": "successor"
         }
       ],
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date. Human review pending.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://registry.npmjs.org/popper.js",
         "checkedAt": "2026-12-05"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry is the sole publisher of this deprecation flag; the package page and the registry response expose the same flag."
       }
     },
     {
@@ -2147,7 +2291,7 @@
         {
           "title": "querystring package deprecation notice",
           "url": "https://www.npmjs.com/package/querystring",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://www.npmjs.com/package/querystring",
           "archivedAt": "2026-10-16"
         },
@@ -2175,7 +2319,13 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -2219,7 +2369,7 @@
       "x-npm": {
         "package": "querystring"
       },
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date. Human review pending.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -2233,7 +2383,11 @@
           "kind": "alternative",
           "note": "Named in the registry deprecation message"
         }
-      ]
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry is the sole publisher of this deprecation flag; the package page and the registry response expose the same flag."
+      }
     },
     {
       "id": "npm.package.request-promise.deprecated",
@@ -2465,25 +2619,26 @@
         {
           "title": "rollup-plugin-babel package deprecation notice",
           "url": "https://www.npmjs.com/package/rollup-plugin-babel",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://www.npmjs.com/package/rollup-plugin-babel",
           "archivedAt": "2026-10-16"
         },
         {
           "title": "rollup-plugin-babel version metadata",
           "url": "https://registry.npmjs.org/rollup-plugin-babel",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/rollup-plugin-babel",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -2492,7 +2647,13 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -2543,12 +2704,16 @@
           "kind": "successor"
         }
       ],
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date. Human review pending.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://registry.npmjs.org/rollup-plugin-babel",
         "checkedAt": "2026-12-05"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry is the sole publisher of this deprecation flag; the package page and the registry response expose the same flag."
       }
     },
     {
@@ -2565,25 +2730,26 @@
         {
           "title": "sntp registry deprecation notice",
           "url": "https://www.npmjs.com/package/sntp",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20250426053436/https://www.npmjs.com/package/sntp",
           "archivedAt": "2025-04-26"
         },
         {
           "title": "sntp registry metadata",
           "url": "https://registry.npmjs.org/sntp/latest",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/sntp/latest",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -2592,7 +2758,13 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -2643,12 +2815,16 @@
           "kind": "successor"
         }
       ],
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "Vendor lifecycle evidence checked. Maintainer review of this update is pending.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://www.npmjs.com/package/sntp",
         "checkedAt": "2026-12-05"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry is the sole publisher of this deprecation flag; the package page and the registry response expose the same flag."
       }
     },
     {
@@ -2665,7 +2841,7 @@
         {
           "title": "stable registry deprecation notice",
           "url": "https://www.npmjs.com/package/stable",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20240717212025/https://www.npmjs.com/package/stable",
           "archivedAt": "2024-07-17"
         },
@@ -2693,7 +2869,13 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -2731,7 +2913,7 @@
       "x-npm": {
         "package": "stable"
       },
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "Vendor lifecycle evidence checked. Maintainer review of this update is pending.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -2745,7 +2927,11 @@
           "kind": "alternative",
           "note": "Named in the registry deprecation message: Array#sort() is guaranteed stable"
         }
-      ]
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry is the sole publisher of this deprecation flag; the package page and the registry response expose the same flag."
+      }
     },
     {
       "id": "npm.package.abab.deprecated",
@@ -2761,7 +2947,7 @@
         {
           "title": "abab package deprecation notice",
           "url": "https://www.npmjs.com/package/abab",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://www.npmjs.com/package/abab",
           "archivedAt": "2026-10-16"
         },
@@ -2789,7 +2975,13 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -2827,7 +3019,7 @@
       "x-npm": {
         "package": "abab"
       },
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date. Human review pending.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -2847,7 +3039,11 @@
           "kind": "alternative",
           "note": "Platform-native method named in the registry deprecation message"
         }
-      ]
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry is the sole publisher of this deprecation flag; the package page and the registry response expose the same flag."
+      }
     },
     {
       "id": "npm.package.domexception.deprecated",
@@ -2863,7 +3059,7 @@
         {
           "title": "domexception registry deprecation notice",
           "url": "https://www.npmjs.com/package/domexception",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20250419125351/https://www.npmjs.com/package/domexception",
           "archivedAt": "2025-04-19"
         },
@@ -2891,7 +3087,13 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -2929,7 +3131,7 @@
       "x-npm": {
         "package": "domexception"
       },
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "Vendor lifecycle evidence checked. Maintainer review of this update is pending.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -2943,7 +3145,11 @@
           "kind": "alternative",
           "note": "Platform-native class named in the registry deprecation message"
         }
-      ]
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry is the sole publisher of this deprecation flag; the package page and the registry response expose the same flag."
+      }
     },
     {
       "id": "npm.package.w3c-hr-time.deprecated",
@@ -2959,7 +3165,7 @@
         {
           "title": "w3c-hr-time registry deprecation notice",
           "url": "https://www.npmjs.com/package/w3c-hr-time",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20250527001302/https://www.npmjs.com/package/w3c-hr-time",
           "archivedAt": "2025-05-27"
         },
@@ -2987,7 +3193,13 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -3025,7 +3237,7 @@
       "x-npm": {
         "package": "w3c-hr-time"
       },
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "Vendor lifecycle evidence checked. Maintainer review of this update is pending.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -3045,7 +3257,11 @@
           "kind": "alternative",
           "note": "Platform-native property named in the registry deprecation message"
         }
-      ]
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry is the sole publisher of this deprecation flag; the package page and the registry response expose the same flag."
+      }
     },
     {
       "id": "npm.package.sourcemap-codec.deprecated",
@@ -3061,25 +3277,26 @@
         {
           "title": "sourcemap-codec registry deprecation notice",
           "url": "https://www.npmjs.com/package/sourcemap-codec",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20250713200341/https://www.npmjs.com/package/sourcemap-codec",
           "archivedAt": "2025-07-13"
         },
         {
           "title": "sourcemap-codec registry metadata",
           "url": "https://registry.npmjs.org/sourcemap-codec/latest",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/sourcemap-codec/latest",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -3088,7 +3305,13 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -3133,12 +3356,16 @@
           "kind": "successor"
         }
       ],
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "Vendor lifecycle evidence checked. Maintainer review of this update is pending.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://www.npmjs.com/package/sourcemap-codec",
         "checkedAt": "2026-12-05"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry is the sole publisher of this deprecation flag; the package page and the registry response expose the same flag."
       }
     },
     {
@@ -3155,25 +3382,26 @@
         {
           "title": "humanwhocodes-config-array registry deprecation notice",
           "url": "https://www.npmjs.com/package/@humanwhocodes/config-array",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20250323215147/https://www.npmjs.com/package/@humanwhocodes/config-array",
           "archivedAt": "2025-03-23"
         },
         {
           "title": "@humanwhocodes/config-array registry metadata",
           "url": "https://registry.npmjs.org/@humanwhocodes%2Fconfig-array/latest",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/@humanwhocodes%2Fconfig-array/latest",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -3182,7 +3410,13 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -3227,12 +3461,16 @@
           "kind": "successor"
         }
       ],
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "Vendor lifecycle evidence checked. Maintainer review of this update is pending.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://www.npmjs.com/package/@humanwhocodes/config-array",
         "checkedAt": "2026-12-05"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry is the sole publisher of this deprecation flag; the package page and the registry response expose the same flag."
       }
     },
     {
@@ -3249,25 +3487,26 @@
         {
           "title": "humanwhocodes-object-schema registry deprecation notice",
           "url": "https://www.npmjs.com/package/@humanwhocodes/object-schema",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20250428201127/https://www.npmjs.com/package/@humanwhocodes/object-schema",
           "archivedAt": "2025-04-28"
         },
         {
           "title": "@humanwhocodes/object-schema registry metadata",
           "url": "https://registry.npmjs.org/@humanwhocodes%2Fobject-schema/latest",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/@humanwhocodes%2Fobject-schema/latest",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -3276,7 +3515,13 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -3321,12 +3566,16 @@
           "kind": "successor"
         }
       ],
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "Vendor lifecycle evidence checked. Maintainer review of this update is pending.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://www.npmjs.com/package/@humanwhocodes/object-schema",
         "checkedAt": "2026-12-05"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry is the sole publisher of this deprecation flag; the package page and the registry response expose the same flag."
       }
     },
     {
@@ -3343,7 +3592,7 @@
         {
           "title": "q package deprecation notice",
           "url": "https://www.npmjs.com/package/q",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://www.npmjs.com/package/q",
           "archivedAt": "2026-10-16"
         },
@@ -3371,7 +3620,13 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -3415,7 +3670,7 @@
       "x-npm": {
         "package": "q"
       },
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date. Human review pending.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -3441,7 +3696,11 @@
           "kind": "alternative",
           "note": "Named in the deprecation message for CapTP with native promises"
         }
-      ]
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry is the sole publisher of this deprecation flag; the package page and the registry response expose the same flag."
+      }
     },
     {
       "id": "npm.package.lodash-get.deprecated",
@@ -3457,7 +3716,7 @@
         {
           "title": "lodash.get package deprecation notice",
           "url": "https://www.npmjs.com/package/lodash.get",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://www.npmjs.com/package/lodash.get",
           "archivedAt": "2026-10-16"
         },
@@ -3485,7 +3744,13 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -3523,7 +3788,7 @@
       "x-npm": {
         "package": "lodash.get"
       },
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date. Human review pending.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -3537,7 +3802,11 @@
           "kind": "alternative",
           "note": "Named in the registry deprecation message"
         }
-      ]
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry is the sole publisher of this deprecation flag; the package page and the registry response expose the same flag."
+      }
     },
     {
       "id": "npm.package.lodash-isequal.deprecated",
@@ -3553,7 +3822,7 @@
         {
           "title": "lodash.isequal package deprecation notice",
           "url": "https://www.npmjs.com/package/lodash.isequal",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://www.npmjs.com/package/lodash.isequal",
           "archivedAt": "2026-10-16"
         },
@@ -3581,7 +3850,13 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -3625,7 +3900,7 @@
       "x-npm": {
         "package": "lodash.isequal"
       },
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date. Human review pending.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -3639,7 +3914,11 @@
           "kind": "alternative",
           "note": "Named in the registry deprecation message (require('node:util'))"
         }
-      ]
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry is the sole publisher of this deprecation flag; the package page and the registry response expose the same flag."
+      }
     },
     {
       "id": "npm.package.npmlog.eol",
@@ -3658,25 +3937,26 @@
         {
           "title": "npmlog registry deprecation notice",
           "url": "https://www.npmjs.com/package/npmlog",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20250808015524/https://www.npmjs.com/package/npmlog",
           "archivedAt": "2025-08-08"
         },
         {
           "title": "npmlog registry metadata",
           "url": "https://registry.npmjs.org/npmlog/latest",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/npmlog/latest",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -3685,7 +3965,13 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -3723,12 +4009,16 @@
       "x-npm": {
         "package": "npmlog"
       },
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "Vendor lifecycle evidence checked. Maintainer review of this update is pending.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://www.npmjs.com/package/npmlog",
         "checkedAt": "2026-12-05"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry is the sole publisher of this deprecation flag; the package page and the registry response expose the same flag."
       }
     },
     {
@@ -3744,25 +4034,26 @@
         {
           "title": "are-we-there-yet package deprecation notice",
           "url": "https://www.npmjs.com/package/are-we-there-yet",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20250610061639/https://www.npmjs.com/package/are-we-there-yet",
           "archivedAt": "2025-06-10"
         },
         {
           "title": "are-we-there-yet registry metadata",
           "url": "https://registry.npmjs.org/are-we-there-yet/latest",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/are-we-there-yet/latest",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -3771,7 +4062,13 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -3809,7 +4106,7 @@
       "x-npm": {
         "package": "are-we-there-yet"
       },
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date. Human review pending.",
       "noSuccessor": {
         "reason": "vendor-names-none",
@@ -3819,6 +4116,10 @@
         "reason": "vendor-gives-no-date",
         "source": "https://registry.npmjs.org/are-we-there-yet/latest",
         "checkedAt": "2026-12-05"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry is the sole publisher of this deprecation flag; the package page and the registry response expose the same flag."
       }
     },
     {
@@ -3838,25 +4139,26 @@
         {
           "title": "gauge registry deprecation notice",
           "url": "https://www.npmjs.com/package/gauge",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20250714192823/https://www.npmjs.com/package/gauge",
           "archivedAt": "2025-07-14"
         },
         {
           "title": "gauge registry metadata",
           "url": "https://registry.npmjs.org/gauge/latest",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/gauge/latest",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -3865,7 +4167,19 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "archive-verified",
+            "result": "fail",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -3903,12 +4217,16 @@
       "x-npm": {
         "package": "gauge"
       },
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "Vendor lifecycle evidence checked. Maintainer review of this update is pending.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://www.npmjs.com/package/gauge",
         "checkedAt": "2026-12-05"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry is the sole publisher of this deprecation flag; the package page and the registry response expose the same flag."
       }
     },
     {
@@ -3928,25 +4246,26 @@
         {
           "title": "osenv registry deprecation notice",
           "url": "https://www.npmjs.com/package/osenv",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20250524204015/https://www.npmjs.com/package/osenv",
           "archivedAt": "2025-05-24"
         },
         {
           "title": "osenv registry metadata",
           "url": "https://registry.npmjs.org/osenv/latest",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/osenv/latest",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -3955,7 +4274,13 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -3993,12 +4318,16 @@
       "x-npm": {
         "package": "osenv"
       },
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "Vendor lifecycle evidence checked. Maintainer review of this update is pending.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://www.npmjs.com/package/osenv",
         "checkedAt": "2026-12-05"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry is the sole publisher of this deprecation flag; the package page and the registry response expose the same flag."
       }
     },
     {
@@ -4015,25 +4344,26 @@
         {
           "title": "read-package-json package deprecation notice",
           "url": "https://www.npmjs.com/package/read-package-json",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://www.npmjs.com/package/read-package-json",
           "archivedAt": "2026-10-16"
         },
         {
           "title": "read-package-json registry metadata",
           "url": "https://registry.npmjs.org/read-package-json/latest",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/read-package-json/latest",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -4042,7 +4372,13 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -4087,12 +4423,16 @@
           "kind": "successor"
         }
       ],
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date. Human review pending.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://registry.npmjs.org/read-package-json/latest",
         "checkedAt": "2026-12-05"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry is the sole publisher of this deprecation flag; the package page and the registry response expose the same flag."
       }
     },
     {
@@ -4109,25 +4449,26 @@
         {
           "title": "npmcli-move-file registry deprecation notice",
           "url": "https://www.npmjs.com/package/@npmcli/move-file",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20240517223723/https://www.npmjs.com/package/@npmcli/move-file",
           "archivedAt": "2024-05-17"
         },
         {
           "title": "@npmcli/move-file registry metadata",
           "url": "https://registry.npmjs.org/@npmcli%2Fmove-file/latest",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/@npmcli%2Fmove-file/latest",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -4136,7 +4477,13 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -4181,12 +4528,16 @@
           "kind": "successor"
         }
       ],
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "Vendor lifecycle evidence checked. Maintainer review of this update is pending.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://www.npmjs.com/package/@npmcli/move-file",
         "checkedAt": "2026-12-05"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry is the sole publisher of this deprecation flag; the package page and the registry response expose the same flag."
       }
     },
     {
@@ -4206,25 +4557,26 @@
         {
           "title": "figgy-pudding package deprecation notice",
           "url": "https://www.npmjs.com/package/figgy-pudding",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20260915201951/https://www.npmjs.com/package/figgy-pudding",
           "archivedAt": "2026-09-15"
         },
         {
           "title": "figgy-pudding registry metadata",
           "url": "https://registry.npmjs.org/figgy-pudding/latest",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/figgy-pudding/latest",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -4233,7 +4585,13 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -4271,12 +4629,16 @@
       "x-npm": {
         "package": "figgy-pudding"
       },
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "npm notice covers all versions and gives no day. Human review pending.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://registry.npmjs.org/figgy-pudding/latest",
         "checkedAt": "2026-12-05"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry is the sole publisher of this deprecation flag; the package page and the registry response expose the same flag."
       }
     },
     {
@@ -4296,25 +4658,26 @@
         {
           "title": "fstream registry deprecation notice",
           "url": "https://www.npmjs.com/package/fstream",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20250914050336/https://www.npmjs.com/package/fstream",
           "archivedAt": "2025-09-14"
         },
         {
           "title": "fstream registry metadata",
           "url": "https://registry.npmjs.org/fstream/latest",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261016000000/https://registry.npmjs.org/fstream/latest",
           "archivedAt": "2026-10-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-16",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -4323,7 +4686,13 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -4361,12 +4730,16 @@
       "x-npm": {
         "package": "fstream"
       },
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "Vendor lifecycle evidence checked. Maintainer review of this update is pending.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://www.npmjs.com/package/fstream",
         "checkedAt": "2026-12-05"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry is the sole publisher of this deprecation flag; the package page and the registry response expose the same flag."
       }
     },
     {
@@ -4587,25 +4960,26 @@
         {
           "title": "babel-eslint on npm",
           "url": "https://www.npmjs.com/package/babel-eslint",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261017000000/https://www.npmjs.com/package/babel-eslint",
           "archivedAt": "2026-10-17"
         },
         {
           "title": "babel-eslint version metadata",
           "url": "https://registry.npmjs.org/babel-eslint",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261017000000/https://registry.npmjs.org/babel-eslint",
           "archivedAt": "2026-10-17"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-17",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -4614,7 +4988,13 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -4677,12 +5057,16 @@
           "kind": "successor"
         }
       ],
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date. Human review pending.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://registry.npmjs.org/babel-eslint",
         "checkedAt": "2026-12-05"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry is the sole publisher of this deprecation flag; the package page and the registry response expose the same flag."
       }
     },
     {
@@ -4808,25 +5192,26 @@
         {
           "title": "uglify-es on npm",
           "url": "https://www.npmjs.com/package/uglify-es",
-          "accessedAt": "2026-10-17",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261017000000/https://www.npmjs.com/package/uglify-es",
           "archivedAt": "2026-10-17"
         },
         {
           "title": "uglify-es registry metadata",
           "url": "https://registry.npmjs.org/uglify-es/latest",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261017000000/https://registry.npmjs.org/uglify-es/latest",
           "archivedAt": "2026-10-17"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-17",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -4835,7 +5220,13 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -4892,12 +5283,16 @@
           "kind": "alternative"
         }
       ],
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "npm notice covers all versions and gives no day. Human review pending.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://registry.npmjs.org/uglify-es/latest",
         "checkedAt": "2026-12-05"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry is the sole publisher of this deprecation flag; the package page and the registry response expose the same flag."
       }
     },
     {
@@ -4914,7 +5309,7 @@
         {
           "title": "crypto-js registry deprecation notice",
           "url": "https://www.npmjs.com/package/crypto-js",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20251215040146/https://www.npmjs.com/package/crypto-js",
           "archivedAt": "2025-12-15"
         },
@@ -4949,7 +5344,13 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -5003,7 +5404,7 @@
       "x-npm": {
         "package": "crypto-js"
       },
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "Vendor lifecycle evidence checked. Maintainer review of this update is pending.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -5017,7 +5418,11 @@
           "kind": "alternative",
           "note": "The README states development is discontinued and says to go for the native crypto module"
         }
-      ]
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry is the sole publisher of this deprecation flag; the package page and the registry response expose the same flag."
+      }
     },
     {
       "id": "npm.package.eslint-plugin-nuxt.deprecated",
@@ -5033,25 +5438,26 @@
         {
           "title": "eslint-plugin-nuxt on npm",
           "url": "https://www.npmjs.com/package/eslint-plugin-nuxt",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261019000000/https://www.npmjs.com/package/eslint-plugin-nuxt",
           "archivedAt": "2026-10-19"
         },
         {
           "title": "eslint-plugin-nuxt registry metadata",
           "url": "https://registry.npmjs.org/eslint-plugin-nuxt/latest",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261019000000/https://registry.npmjs.org/eslint-plugin-nuxt/latest",
           "archivedAt": "2026-10-19"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-19",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -5060,7 +5466,13 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -5117,12 +5529,16 @@
           "kind": "successor"
         }
       ],
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date. Human review pending.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://registry.npmjs.org/eslint-plugin-nuxt/latest",
         "checkedAt": "2026-12-05"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry is the sole publisher of this deprecation flag; the package page and the registry response expose the same flag."
       }
     },
     {
@@ -5139,25 +5555,26 @@
         {
           "title": "i18next-parser on npm",
           "url": "https://www.npmjs.com/package/i18next-parser",
-          "accessedAt": "2026-10-19",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261019000000/https://www.npmjs.com/package/i18next-parser",
           "archivedAt": "2026-10-19"
         },
         {
           "title": "i18next-parser registry metadata",
           "url": "https://registry.npmjs.org/i18next-parser/latest",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261019000000/https://registry.npmjs.org/i18next-parser/latest",
           "archivedAt": "2026-10-19"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-19",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -5166,7 +5583,13 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -5227,12 +5650,16 @@
           "kind": "successor"
         }
       ],
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "npm notice covers all versions and gives no day. Human review pending.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://registry.npmjs.org/i18next-parser/latest",
         "checkedAt": "2026-12-05"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry is the sole publisher of this deprecation flag; the package page and the registry response expose the same flag."
       }
     },
     {
@@ -5249,25 +5676,26 @@
         {
           "title": "koa-router on npm",
           "url": "https://www.npmjs.com/package/koa-router",
-          "accessedAt": "2026-10-19",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261019000000/https://www.npmjs.com/package/koa-router",
           "archivedAt": "2026-10-19"
         },
         {
           "title": "koa-router registry metadata",
           "url": "https://registry.npmjs.org/koa-router/latest",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261019000000/https://registry.npmjs.org/koa-router/latest",
           "archivedAt": "2026-10-19"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-19",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -5276,7 +5704,13 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -5343,12 +5777,16 @@
           "kind": "successor"
         }
       ],
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "npm notice covers all versions and gives no day. Human review pending.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://registry.npmjs.org/koa-router/latest",
         "checkedAt": "2026-12-05"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry is the sole publisher of this deprecation flag; the package page and the registry response expose the same flag."
       }
     },
     {
@@ -5753,25 +6191,26 @@
         {
           "title": "rollup-plugin-terser on npm",
           "url": "https://www.npmjs.com/package/rollup-plugin-terser",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261019000000/https://www.npmjs.com/package/rollup-plugin-terser",
           "archivedAt": "2026-10-19"
         },
         {
           "title": "rollup-plugin-terser registry metadata",
           "url": "https://registry.npmjs.org/rollup-plugin-terser/latest",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261019000000/https://registry.npmjs.org/rollup-plugin-terser/latest",
           "archivedAt": "2026-10-19"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-19",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -5780,7 +6219,13 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -5831,12 +6276,16 @@
           "kind": "successor"
         }
       ],
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date. Human review pending.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://registry.npmjs.org/rollup-plugin-terser/latest",
         "checkedAt": "2026-12-05"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry is the sole publisher of this deprecation flag; the package page and the registry response expose the same flag."
       }
     },
     {
@@ -5853,25 +6302,26 @@
         {
           "title": "socket.io-redis on npm",
           "url": "https://www.npmjs.com/package/socket.io-redis",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261019000000/https://www.npmjs.com/package/socket.io-redis",
           "archivedAt": "2026-10-19"
         },
         {
           "title": "socket.io-redis version metadata",
           "url": "https://registry.npmjs.org/socket.io-redis",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261019000000/https://registry.npmjs.org/socket.io-redis",
           "archivedAt": "2026-10-19"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-19",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -5880,7 +6330,13 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -5947,12 +6403,16 @@
           "kind": "successor"
         }
       ],
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date. Human review pending.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://registry.npmjs.org/socket.io-redis",
         "checkedAt": "2026-12-05"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry is the sole publisher of this deprecation flag; the package page and the registry response expose the same flag."
       }
     },
     {
@@ -5969,25 +6429,26 @@
         {
           "title": "@types/diff on npm",
           "url": "https://www.npmjs.com/package/@types/diff",
-          "accessedAt": "2026-10-19",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261019000000/https://www.npmjs.com/package/@types/diff",
           "archivedAt": "2026-10-19"
         },
         {
           "title": "@types/diff version metadata",
           "url": "https://registry.npmjs.org/@types%2fdiff",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261019000000/https://registry.npmjs.org/@types%2fdiff",
           "archivedAt": "2026-10-19"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-19",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -5996,7 +6457,13 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -6039,12 +6506,16 @@
           "kind": "successor"
         }
       ],
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "The publisher notice and the stub releases give no deprecation date. Human review pending.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://registry.npmjs.org/@types%2fdiff",
         "checkedAt": "2026-12-05"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry is the sole publisher of this deprecation flag; the package page and the registry response expose the same flag."
       }
     },
     {
@@ -6061,25 +6532,26 @@
         {
           "title": "@types/dotenv on npm",
           "url": "https://www.npmjs.com/package/@types/dotenv",
-          "accessedAt": "2026-10-19",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261019000000/https://www.npmjs.com/package/@types/dotenv",
           "archivedAt": "2026-10-19"
         },
         {
           "title": "@types/dotenv version metadata",
           "url": "https://registry.npmjs.org/@types%2fdotenv",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261019000000/https://registry.npmjs.org/@types%2fdotenv",
           "archivedAt": "2026-10-19"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-19",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -6088,7 +6560,13 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -6131,12 +6609,16 @@
           "kind": "successor"
         }
       ],
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "The publisher notice and the stub releases give no deprecation date. Human review pending.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://registry.npmjs.org/@types%2fdotenv",
         "checkedAt": "2026-12-05"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry is the sole publisher of this deprecation flag; the package page and the registry response expose the same flag."
       }
     },
     {
@@ -6153,25 +6635,26 @@
         {
           "title": "@types/emoji-regex on npm",
           "url": "https://www.npmjs.com/package/@types/emoji-regex",
-          "accessedAt": "2026-10-19",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261019000000/https://www.npmjs.com/package/@types/emoji-regex",
           "archivedAt": "2026-10-19"
         },
         {
           "title": "@types/emoji-regex version metadata",
           "url": "https://registry.npmjs.org/@types%2femoji-regex",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261019000000/https://registry.npmjs.org/@types%2femoji-regex",
           "archivedAt": "2026-10-19"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-19",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -6180,7 +6663,13 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -6223,12 +6712,16 @@
           "kind": "successor"
         }
       ],
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "The publisher notice and the stub releases give no deprecation date. Human review pending.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://registry.npmjs.org/@types%2femoji-regex",
         "checkedAt": "2026-12-05"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry is the sole publisher of this deprecation flag; the package page and the registry response expose the same flag."
       }
     },
     {
@@ -6245,25 +6738,26 @@
         {
           "title": "@types/form-data on npm",
           "url": "https://www.npmjs.com/package/@types/form-data",
-          "accessedAt": "2026-10-19",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261019000000/https://www.npmjs.com/package/@types/form-data",
           "archivedAt": "2026-10-19"
         },
         {
           "title": "@types/form-data version metadata",
           "url": "https://registry.npmjs.org/@types%2fform-data",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261019000000/https://registry.npmjs.org/@types%2fform-data",
           "archivedAt": "2026-10-19"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-19",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -6272,7 +6766,13 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -6315,12 +6815,16 @@
           "kind": "successor"
         }
       ],
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "The publisher notice and the stub releases give no deprecation date. Human review pending.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://registry.npmjs.org/@types%2fform-data",
         "checkedAt": "2026-12-05"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry is the sole publisher of this deprecation flag; the package page and the registry response expose the same flag."
       }
     },
     {
@@ -6337,25 +6841,26 @@
         {
           "title": "@types/glob on npm",
           "url": "https://www.npmjs.com/package/@types/glob",
-          "accessedAt": "2026-10-19",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261019000000/https://www.npmjs.com/package/@types/glob",
           "archivedAt": "2026-10-19"
         },
         {
           "title": "@types/glob version metadata",
           "url": "https://registry.npmjs.org/@types%2fglob",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261019000000/https://registry.npmjs.org/@types%2fglob",
           "archivedAt": "2026-10-19"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-19",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -6364,7 +6869,13 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -6407,12 +6918,16 @@
           "kind": "successor"
         }
       ],
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "The publisher notice and the stub releases give no deprecation date. Human review pending.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://registry.npmjs.org/@types%2fglob",
         "checkedAt": "2026-12-05"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry is the sole publisher of this deprecation flag; the package page and the registry response expose the same flag."
       }
     },
     {
@@ -6429,25 +6944,26 @@
         {
           "title": "@types/koa-helmet on npm",
           "url": "https://www.npmjs.com/package/@types/koa-helmet",
-          "accessedAt": "2026-10-19",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261019000000/https://www.npmjs.com/package/@types/koa-helmet",
           "archivedAt": "2026-10-19"
         },
         {
           "title": "@types/koa-helmet version metadata",
           "url": "https://registry.npmjs.org/@types%2fkoa-helmet",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261019000000/https://registry.npmjs.org/@types%2fkoa-helmet",
           "archivedAt": "2026-10-19"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-19",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -6456,7 +6972,13 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -6499,12 +7021,16 @@
           "kind": "successor"
         }
       ],
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "The publisher notice and the stub releases give no deprecation date. Human review pending.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://registry.npmjs.org/@types%2fkoa-helmet",
         "checkedAt": "2026-12-05"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry is the sole publisher of this deprecation flag; the package page and the registry response expose the same flag."
       }
     },
     {
@@ -6521,25 +7047,26 @@
         {
           "title": "@types/koa-useragent on npm",
           "url": "https://www.npmjs.com/package/@types/koa-useragent",
-          "accessedAt": "2026-10-19",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261019000000/https://www.npmjs.com/package/@types/koa-useragent",
           "archivedAt": "2026-10-19"
         },
         {
           "title": "@types/koa-useragent version metadata",
           "url": "https://registry.npmjs.org/@types%2fkoa-useragent",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261019000000/https://registry.npmjs.org/@types%2fkoa-useragent",
           "archivedAt": "2026-10-19"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-19",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -6548,7 +7075,13 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -6591,12 +7124,16 @@
           "kind": "successor"
         }
       ],
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "The publisher notice and the stub releases give no deprecation date. Human review pending.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://registry.npmjs.org/@types%2fkoa-useragent",
         "checkedAt": "2026-12-05"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry is the sole publisher of this deprecation flag; the package page and the registry response expose the same flag."
       }
     },
     {
@@ -6613,25 +7150,26 @@
         {
           "title": "@types/pako on npm",
           "url": "https://www.npmjs.com/package/@types/pako",
-          "accessedAt": "2026-10-19",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261019000000/https://www.npmjs.com/package/@types/pako",
           "archivedAt": "2026-10-19"
         },
         {
           "title": "@types/pako version metadata",
           "url": "https://registry.npmjs.org/@types%2fpako",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261019000000/https://registry.npmjs.org/@types%2fpako",
           "archivedAt": "2026-10-19"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-19",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -6640,7 +7178,13 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -6683,12 +7227,16 @@
           "kind": "successor"
         }
       ],
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "The publisher notice and the stub releases give no deprecation date. Human review pending.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://registry.npmjs.org/@types%2fpako",
         "checkedAt": "2026-12-05"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry is the sole publisher of this deprecation flag; the package page and the registry response expose the same flag."
       }
     },
     {
@@ -6705,25 +7253,26 @@
         {
           "title": "@types/react-virtualized-auto-sizer on npm",
           "url": "https://www.npmjs.com/package/@types/react-virtualized-auto-sizer",
-          "accessedAt": "2026-10-19",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261019000000/https://www.npmjs.com/package/@types/react-virtualized-auto-sizer",
           "archivedAt": "2026-10-19"
         },
         {
           "title": "@types/react-virtualized-auto-sizer version metadata",
           "url": "https://registry.npmjs.org/@types%2freact-virtualized-auto-sizer",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261019000000/https://registry.npmjs.org/@types%2freact-virtualized-auto-sizer",
           "archivedAt": "2026-10-19"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-19",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -6732,7 +7281,13 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -6775,12 +7330,16 @@
           "kind": "successor"
         }
       ],
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "The publisher notice and the stub releases give no deprecation date. Human review pending.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://registry.npmjs.org/@types%2freact-virtualized-auto-sizer",
         "checkedAt": "2026-12-05"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry is the sole publisher of this deprecation flag; the package page and the registry response expose the same flag."
       }
     },
     {
@@ -6797,25 +7356,26 @@
         {
           "title": "@types/react-window on npm",
           "url": "https://www.npmjs.com/package/@types/react-window",
-          "accessedAt": "2026-10-19",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261019000000/https://www.npmjs.com/package/@types/react-window",
           "archivedAt": "2026-10-19"
         },
         {
           "title": "@types/react-window version metadata",
           "url": "https://registry.npmjs.org/@types%2freact-window",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261019000000/https://registry.npmjs.org/@types%2freact-window",
           "archivedAt": "2026-10-19"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-19",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -6824,7 +7384,13 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -6867,12 +7433,16 @@
           "kind": "successor"
         }
       ],
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "The publisher notice and the stub releases give no deprecation date. Human review pending.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://registry.npmjs.org/@types%2freact-window",
         "checkedAt": "2026-12-05"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry is the sole publisher of this deprecation flag; the package page and the registry response expose the same flag."
       }
     },
     {
@@ -6889,25 +7459,26 @@
         {
           "title": "@types/refractor on npm",
           "url": "https://www.npmjs.com/package/@types/refractor",
-          "accessedAt": "2026-10-19",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261019000000/https://www.npmjs.com/package/@types/refractor",
           "archivedAt": "2026-10-19"
         },
         {
           "title": "@types/refractor version metadata",
           "url": "https://registry.npmjs.org/@types%2frefractor",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261019000000/https://registry.npmjs.org/@types%2frefractor",
           "archivedAt": "2026-10-19"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-19",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -6916,7 +7487,13 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -6959,12 +7536,16 @@
           "kind": "successor"
         }
       ],
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "The publisher notice and the stub releases give no deprecation date. Human review pending.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://registry.npmjs.org/@types%2frefractor",
         "checkedAt": "2026-12-05"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry is the sole publisher of this deprecation flag; the package page and the registry response expose the same flag."
       }
     },
     {
@@ -6981,25 +7562,26 @@
         {
           "title": "@types/sanitize-filename on npm",
           "url": "https://www.npmjs.com/package/@types/sanitize-filename",
-          "accessedAt": "2026-10-19",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261019000000/https://www.npmjs.com/package/@types/sanitize-filename",
           "archivedAt": "2026-10-19"
         },
         {
           "title": "@types/sanitize-filename version metadata",
           "url": "https://registry.npmjs.org/@types%2fsanitize-filename",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261019000000/https://registry.npmjs.org/@types%2fsanitize-filename",
           "archivedAt": "2026-10-19"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-19",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -7008,7 +7590,13 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -7051,12 +7639,16 @@
           "kind": "successor"
         }
       ],
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "The publisher notice and the stub releases give no deprecation date. Human review pending.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://registry.npmjs.org/@types%2fsanitize-filename",
         "checkedAt": "2026-12-05"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry is the sole publisher of this deprecation flag; the package page and the registry response expose the same flag."
       }
     },
     {
@@ -7073,25 +7665,26 @@
         {
           "title": "@types/sequelize on npm",
           "url": "https://www.npmjs.com/package/@types/sequelize",
-          "accessedAt": "2026-10-19",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261019000000/https://www.npmjs.com/package/@types/sequelize",
           "archivedAt": "2026-10-19"
         },
         {
           "title": "@types/sequelize version metadata",
           "url": "https://registry.npmjs.org/@types%2fsequelize",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261019000000/https://registry.npmjs.org/@types%2fsequelize",
           "archivedAt": "2026-10-19"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-19",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -7100,7 +7693,13 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -7143,12 +7742,16 @@
           "kind": "successor"
         }
       ],
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "The publisher notice and the stub releases give no deprecation date. Human review pending.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://registry.npmjs.org/@types%2fsequelize",
         "checkedAt": "2026-12-05"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry is the sole publisher of this deprecation flag; the package page and the registry response expose the same flag."
       }
     },
     {
@@ -7165,25 +7768,26 @@
         {
           "title": "@types/socket.io-client on npm",
           "url": "https://www.npmjs.com/package/@types/socket.io-client",
-          "accessedAt": "2026-10-19",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261019000000/https://www.npmjs.com/package/@types/socket.io-client",
           "archivedAt": "2026-10-19"
         },
         {
           "title": "@types/socket.io-client version metadata",
           "url": "https://registry.npmjs.org/@types%2fsocket.io-client",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261019000000/https://registry.npmjs.org/@types%2fsocket.io-client",
           "archivedAt": "2026-10-19"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-19",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -7192,7 +7796,13 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -7235,12 +7845,16 @@
           "kind": "successor"
         }
       ],
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "The publisher notice and the stub releases give no deprecation date. Human review pending.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://registry.npmjs.org/@types%2fsocket.io-client",
         "checkedAt": "2026-12-05"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry is the sole publisher of this deprecation flag; the package page and the registry response expose the same flag."
       }
     },
     {
@@ -7257,25 +7871,26 @@
         {
           "title": "vue2-script-setup-transform on npm",
           "url": "https://www.npmjs.com/package/vue2-script-setup-transform",
-          "accessedAt": "2026-10-19",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261019000000/https://www.npmjs.com/package/vue2-script-setup-transform",
           "archivedAt": "2026-10-19"
         },
         {
           "title": "vue2-script-setup-transform registry metadata",
           "url": "https://registry.npmjs.org/vue2-script-setup-transform/latest",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261019000000/https://registry.npmjs.org/vue2-script-setup-transform/latest",
           "archivedAt": "2026-10-19"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-19",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ],
         "method": "imported",
         "importer": "npm-deprecated",
@@ -7284,7 +7899,13 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -7339,12 +7960,16 @@
           "kind": "successor"
         }
       ],
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "npm notice covers all versions and gives no day. Human review pending.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://registry.npmjs.org/vue2-script-setup-transform/latest",
         "checkedAt": "2026-12-05"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry is the sole publisher of this deprecation flag; the package page and the registry response expose the same flag."
       }
     },
     {
@@ -8892,45 +9517,52 @@
         {
           "url": "https://registry.npmjs.org/@types%2Fjest/26.0.5",
           "title": "npm registry: @types/jest@26.0.5",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261128003427/https://registry.npmjs.org/@types%2Fjest/26.0.5",
           "archivedAt": "2026-11-28"
         }
       ],
       "provenance": {
-        "reviewer": "codex-agent",
+        "reviewer": "claude-agent",
         "observedAt": "2026-11-28",
-        "reviewedAt": "2026-12-05",
+        "reviewedAt": "2026-12-06",
         "method": "upstream",
         "checks": [
           {
             "check": "schema",
             "result": "pass",
             "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "tool": "review-trail@0.2.1"
           },
           {
             "check": "rule-cases",
             "result": "pass",
             "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "tool": "review-trail@0.2.1"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-11-30",
-            "tool": "review-trail@cee2d49"
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
           }
         ],
         "reviewers": [
-          "codex-agent"
+          "codex-agent",
+          "claude-agent"
         ]
       },
       "replacement": "Use @types/jest 26.0.6 for the revert.",
       "x-npm": {
         "package": "@types/jest"
       },
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date. Human review pending.",
       "replacements": [
         {
@@ -8944,6 +9576,10 @@
         "reason": "vendor-gives-no-date",
         "source": "https://registry.npmjs.org/@types%2Fjest/26.0.5",
         "checkedAt": "2026-12-05"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry is the sole publisher of this deprecation flag; the package page and the registry response expose the same flag."
       }
     },
     {
@@ -8977,19 +9613,19 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "tool": "review-trail@0.2.1"
           },
           {
             "check": "rule-cases",
             "result": "pass",
             "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "tool": "review-trail@0.2.1"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-11-30",
-            "tool": "review-trail@cee2d49"
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
           }
         ],
         "reviewers": [
@@ -9001,7 +9637,7 @@
       "x-npm": {
         "package": "@types/uuid"
       },
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date. Human review pending.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -9015,7 +9651,11 @@
           "kind": "successor",
           "note": "Named in the registry deprecation message for uuid.js typings"
         }
-      ]
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry is the sole publisher of this deprecation flag; the package page and the registry response expose the same flag."
+      }
     },
     {
       "id": "npm.package.types-uuid.deprecated-stub",

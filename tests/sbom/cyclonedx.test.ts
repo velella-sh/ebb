@@ -55,7 +55,7 @@ test("a likely rule retains its SBOM evidence without a definitive milestone", (
   const input = {
     bomFormat: "CycloneDX",
     specVersion: "1.6",
-    components: [{ name: "node-sass", purl: "pkg:npm/node-sass@9.0.0" }],
+    components: [{ name: "gulp-util", purl: "pkg:npm/gulp-util@3.0.8" }],
   };
   const { document, summary } = enrichSbom(input);
   const component = (
@@ -66,7 +66,7 @@ test("a likely rule retains its SBOM evidence without a definitive milestone", (
   assert.equal(summary.enriched, 1);
   assert.ok(
     component?.properties.some(
-      ({ name, value }) => name === "ebb:lifecycle:ruleId" && value === "npm.package.node-sass.eol",
+      ({ name, value }) => name === "ebb:lifecycle:ruleId" && value === "npm.package.gulp-util.deprecated",
     ),
   );
   assert.equal(

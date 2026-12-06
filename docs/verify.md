@@ -82,15 +82,15 @@ The snapshot as of 2026-12-05 contained 922 rules. Of those, 432 had one entry i
 Two documents can come from the same official publisher. The second document must state the claim itself. A mirrored page, a link to the original statement, or a guide that only explains how to read a registry flag adds no independent evidence.
 
 <!-- source-independence: start -->
-| Coverage | Baseline (2026-12-05) | After (2026-12-05) |
+| Coverage | Baseline (2026-12-05) | After (2026-12-06) |
 | --- | ---: | ---: |
-| Rules | 922 | 922 |
-| One independent source | 516 | 369 |
-| Two or more independent sources | 406 | 553 |
+| Rules | 922 | 2381 |
+| One independent source | 516 | 1399 |
+| Two or more independent sources | 406 | 982 |
 | No independent source | 0 | 0 |
 | Cite an aggregator | 31 | 31 |
-| Sole publisher recorded | 0 | 5 |
-| Second source unavailable | 0 | 5 |
+| Sole publisher recorded | 0 | 1283 |
+| Second source unavailable | 0 | 6 |
 <!-- source-independence: end -->
 
 The machine-readable reports give a per-registry breakdown for the [baseline](https://github.com/velella-sh/ebb/blob/main/metrics/sources/baseline-2026-12.json) and the [0.2.2 candidate](https://github.com/velella-sh/ebb/blob/main/metrics/sources/after-0.2.2.json).

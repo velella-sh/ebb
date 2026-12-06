@@ -7,7 +7,7 @@ permalink: /size/
 
 # Package Size and Budget
 
-The npm package has no runtime dependencies. CI enforces both limits in [package.json](https://github.com/velella-sh/ebb/blob/main/package.json). The compressed npm tarball may be at most 690,000 bytes (`ebb.sizeBudget`). Its extracted files may total at most 7,300,000 bytes (`ebb.unpackedSizeBudget`).
+The npm package has no runtime dependencies. CI enforces both limits in [package.json](https://github.com/velella-sh/ebb/blob/main/package.json). The compressed npm tarball may be at most 715,000 bytes (`ebb.sizeBudget`). Its extracted files may total at most 7,800,000 bytes (`ebb.unpackedSizeBudget`).
 
 Consumers can import `@velella/ebb/data/<ecosystem>` to bundle a single ecosystem. See the [dated performance measurements](/benchmarks/) for application bundle sizes and timings.
 
@@ -52,3 +52,5 @@ The Kubernetes gate and Helm chart preview measured 4,665,768 unpacked npm bytes
 The candidate with the full Helm import and 194 additional Go rules measured 565,629 packed bytes and 5,190,796 unpacked bytes. The gzipped API index and combined API data reached 80,376 and 273,000 bytes. The API limits for these two files are 84 KiB and 275 KiB.
 
 The full NuGet cohort ships 793 additional deprecation ranges in the offline registry. The measured candidate contained 672,727 packed npm bytes and 7,170,227 unpacked bytes. Its gzip API index and all-rules response measured 126,811 and 369,051 bytes. Generated site data measured 13,285,359 bytes. The adjusted limits reserve 690,000 packed bytes, 7,300,000 unpacked bytes, 128 KiB for the gzip API index, 40 KiB for the gzip search index, 368 KiB for the gzip all-rules response, and 13 MiB for site data.
+
+The Packagist abandoned-package cohort ships 226 additional offline rules. The measured candidate contained 701,130 packed npm bytes and 7,713,943 unpacked bytes. Its gzip API index and all-rules response measured 147,248 and 402,946 bytes. Generated site data measured 14,691,630 bytes. The adjusted limits reserve 715,000 packed bytes, 7,800,000 unpacked bytes, 152 KiB for the gzip API index, 44 KiB for the gzip search index, 400 KiB for the gzip all-rules response, and 15 MiB for site data.

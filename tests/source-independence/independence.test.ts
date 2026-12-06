@@ -15,7 +15,7 @@ test("independence ignores fragments, query strings, and trailing slashes", () =
   );
 });
 
-test("npm metadata, PyPI project status, and GitHub blob/raw views count once", () => {
+test("npm metadata, PyPI project status, Packagist metadata, and GitHub blob/raw views count once", () => {
   assert.deepEqual(
     evidenceCoverage(
       sources(
@@ -23,11 +23,13 @@ test("npm metadata, PyPI project status, and GitHub blob/raw views count once", 
         "https://registry.npmjs.org/@foo%2Fbar/latest",
         "https://pypi.org/project/My_Package/#history",
         "https://pypi.org/simple/my-package/",
+        "https://packagist.org/packages/Vendor/Pkg",
+        "https://repo.packagist.org/p2/vendor/pkg.json",
         "https://github.com/org/repo/blob/main/schedule.json",
         "https://raw.githubusercontent.com/org/repo/main/schedule.json",
       ),
     ),
-    { independent: 3, citesAggregator: false },
+    { independent: 4, citesAggregator: false },
   );
 });
 
