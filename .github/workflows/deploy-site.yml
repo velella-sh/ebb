@@ -40,21 +40,12 @@ jobs:
         with:
           node-version: "24"
       - name: Install the site tools
-        env:
-          # Use the pinned Mizzen source until an npm release includes doctor --out.
-          MIZZEN_COMMIT: "24af1e61f9c48be6cfe731ccec55ccd187e971a0"
         run: |
-          mizzen_source="$RUNNER_TEMP/mizzen-source"
-          mkdir "$mizzen_source"
-          curl -fsSL "https://codeload.github.com/velella-sh/mizzen/tar.gz/$MIZZEN_COMMIT" -o "$RUNNER_TEMP/mizzen-source.tar.gz"
-          tar -xzf "$RUNNER_TEMP/mizzen-source.tar.gz" --strip-components=1 -C "$mizzen_source"
-          (cd "$mizzen_source" && npm ci --no-audit --no-fund)
-          mizzen_pack=$(cd "$mizzen_source" && npm pack --silent --pack-destination "$RUNNER_TEMP")
           echo "EBB_SITE_TOOLS=$RUNNER_TEMP/site-tools/node_modules" >> "$GITHUB_ENV"
           mkdir "$RUNNER_TEMP/site-tools"
           cd "$RUNNER_TEMP/site-tools"
           npm init -y >/dev/null
-          npm install --no-audit --no-fund --save-exact "$RUNNER_TEMP/$mizzen_pack" @velella/lateen@0.2.8 @velella/ebb@0.2.0 playwright@1.65.1
+          npm install --no-audit --no-fund --save-exact @velella/mizzen@0.2.9 @velella/lateen@0.2.8 @velella/ebb@0.2.0 playwright@1.65.1
       - name: Install dependencies
         run: npm ci
       - name: Publish coverage tables into the docs
