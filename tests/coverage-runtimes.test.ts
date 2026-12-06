@@ -448,6 +448,29 @@ test("check() and upcoming() preserve month precision for Python 3.11–3.16", a
   }
 });
 
+test("check() and upcoming() preserve month precision for Ubuntu standard support", async () => {
+  const { check, upcoming } = await import("../src/index.js");
+  const asOf = "2026-12-06";
+  const calendar = upcoming({ within: "5y", ecosystem: "container", asOf });
+  for (const [line, version, month] of [
+    ["22.04", "22.4.0", "2027-05"],
+    ["24.04", "24.4.0", "2029-05"],
+    ["26.04", "26.4.0", "2031-05"],
+    ["26.10", "26.10.0", "2027-07"],
+  ] as const) {
+    const ruleId = `container.host-ubuntu.eol-${line}`;
+    const match = check("pkg:generic/ubuntu", version, asOf).matches.find((item) => item.ruleId === ruleId);
+    assert.ok(match, `missing lifecycle match for Ubuntu ${line}`);
+    assert.equal(match.date?.slice(0, 7), month, ruleId);
+    assert.equal(match.datePrecision, "month", ruleId);
+
+    const milestone = calendar.items.find((item) => item.ruleId === ruleId);
+    assert.ok(milestone, `missing upcoming milestone for Ubuntu ${line}`);
+    assert.equal(milestone.deadline.slice(0, 7), month, ruleId);
+    assert.equal(milestone.datePrecision, "month", ruleId);
+  }
+});
+
 test("check() and upcoming() cover scheduled Node.js 27", async () => {
   const { check, upcoming } = await import("../src/index.js");
   const result = check("pkg:generic/nodejs", "27.0.0");
