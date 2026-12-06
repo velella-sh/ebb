@@ -47,6 +47,26 @@
     },
     {
       "purl": "pkg:generic/mysql",
+      "version": "5.1.0",
+      "rules": ["database.mysql.end-of-life-5.1"]
+    },
+    {
+      "purl": "pkg:generic/mysql",
+      "version": "5.2.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/mysql",
+      "version": "5.5.0",
+      "rules": ["database.mysql.end-of-life-5.5"]
+    },
+    {
+      "purl": "pkg:generic/mysql",
+      "version": "5.6.0",
+      "rules": ["database.mysql.end-of-life-5.6"]
+    },
+    {
+      "purl": "pkg:generic/mysql",
       "version": "5.7.0",
       "rules": ["database.mysql.end-of-life-5.7"]
     },

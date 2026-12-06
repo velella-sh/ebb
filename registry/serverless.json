@@ -745,8 +745,8 @@
       "purl": "pkg:generic/aws-lambda-runtime/nodejs22.x",
       "vers": "vers:semver/*",
       "event": "scheduled-end-of-life",
-      "title": "AWS Lambda Node.js 22 runtime reaches end of life on 2027-04-30",
-      "summary": "The AWS Lambda runtimes table lists nodejs22.x as supported with a projected deprecation date of 2027-04-30. After that date AWS no longer applies security or other updates to that managed runtime.",
+      "title": "AWS Lambda Node.js 22 runtime reaches end of life on 2027-05-30",
+      "summary": "The AWS Lambda runtimes table lists nodejs22.x as supported with a projected deprecation date of 2027-05-30. After that date AWS no longer applies security or other updates to that managed runtime.",
       "severity": "low",
       "replacement": "nodejs24.x",
       "replacements": [
@@ -757,26 +757,24 @@
           "note": "AWS lists this identifier as a supported Lambda runtime. Validate the function and dependencies before changing runtimes."
         }
       ],
-      "deadline": "2027-04-30",
+      "deadline": "2027-05-30",
       "sources": [
         {
           "title": "AWS Lambda runtimes",
           "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
-          "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
-          "archivedAt": "2026-11-29"
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261205002239/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+          "archivedAt": "2026-12-05"
         },
         {
-          "title": "AWS Compute: Lambda runtime migration and deprecation dates",
-          "url": "https://aws.amazon.com/blogs/compute/upgrading-lambda-function-runtimes-at-scale-with-aws-transform-custom/",
-          "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20260815175924/https://aws.amazon.com/blogs/compute/upgrading-lambda-function-runtimes-at-scale-with-aws-transform-custom/",
-          "archivedAt": "2026-08-15"
+          "title": "Building Lambda Event Functions with Node.js",
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-nodejs.html",
+          "accessedAt": "2026-12-06"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
-        "reviewedAt": "2026-12-05",
+        "reviewedAt": "2026-12-06",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -801,6 +799,18 @@
             "result": "fail",
             "at": "2026-11-30",
             "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "vendor-drift@397b7c2d"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "vendor-drift@397b7c2d"
           }
         ]
       },
@@ -831,8 +841,10 @@
           }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidence": "confirmed",
+      "x-ical": {
+        "sequence": 1
+      }
     },
     {
       "id": "serverless.aws-lambda.python3.14",

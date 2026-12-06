@@ -15173,8 +15173,8 @@
       "purl": "pkg:generic/mysql",
       "vers": "vers:semver/>=5.1.0|<5.2.0",
       "event": "end-of-life",
-      "title": "MySQL 5.1 is end-of-life",
-      "summary": "MySQL 5.1 reached end of life on 2013-12-31 and no longer receives security or bug fixes from Oracle.",
+      "title": "MySQL 5.1 entered Oracle Sustaining Support",
+      "summary": "Oracle moved MySQL 5.1 to Sustaining Support on 2013-12-31. This phase provides access to existing fixes and security updates.",
       "severity": "high",
       "replacement": "MySQL 8.4 LTS or later",
       "replacements": [
@@ -15206,9 +15206,10 @@
       "provenance": {
         "observedAt": "2026-12-06",
         "reviewedAt": "2026-12-06",
-        "reviewer": "antigravity-agent",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "antigravity-agent"
+          "antigravity-agent",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -15245,7 +15246,7 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record."
+      "confidenceNote": "The Oracle notice confirms the transition date. The review was automated."
     },
     {
       "id": "database.mysql.end-of-life-5.5",
@@ -15253,8 +15254,8 @@
       "purl": "pkg:generic/mysql",
       "vers": "vers:semver/>=5.5.0|<5.6.0",
       "event": "end-of-life",
-      "title": "MySQL 5.5 is end-of-life",
-      "summary": "MySQL 5.5 reached end of life on 2018-12-31 and no longer receives security or bug fixes from Oracle.",
+      "title": "MySQL 5.5 entered Oracle Sustaining Support",
+      "summary": "Oracle moved MySQL 5.5 to Sustaining Support on 2018-12-31. This phase provides access to existing fixes and security updates.",
       "severity": "high",
       "replacement": "MySQL 8.4 LTS or later",
       "replacements": [
@@ -15286,9 +15287,10 @@
       "provenance": {
         "observedAt": "2026-12-06",
         "reviewedAt": "2026-12-06",
-        "reviewer": "antigravity-agent",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "antigravity-agent"
+          "antigravity-agent",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -15325,7 +15327,7 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record."
+      "confidenceNote": "The Oracle notice confirms the transition date. The review was automated."
     },
     {
       "id": "database.mysql.end-of-life-5.6",
@@ -15333,8 +15335,8 @@
       "purl": "pkg:generic/mysql",
       "vers": "vers:semver/>=5.6.0|<5.7.0",
       "event": "end-of-life",
-      "title": "MySQL 5.6 is end-of-life",
-      "summary": "MySQL 5.6 reached end of life on 2021-02-01 and no longer receives security or bug fixes from Oracle.",
+      "title": "MySQL 5.6 entered Oracle Sustaining Support",
+      "summary": "Oracle moved MySQL 5.6 to Sustaining Support on 2021-02-01. This phase provides access to existing fixes and security updates.",
       "severity": "high",
       "replacement": "MySQL 8.4 LTS or later",
       "replacements": [
@@ -15366,9 +15368,10 @@
       "provenance": {
         "observedAt": "2026-12-06",
         "reviewedAt": "2026-12-06",
-        "reviewer": "antigravity-agent",
+        "reviewer": "codex-agent",
         "reviewers": [
-          "antigravity-agent"
+          "antigravity-agent",
+          "codex-agent"
         ],
         "method": "manual",
         "checks": [
@@ -15405,7 +15408,7 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record."
+      "confidenceNote": "The Oracle notice confirms the transition date. The review was automated."
     }
   ]
 }

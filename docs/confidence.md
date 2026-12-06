@@ -75,9 +75,9 @@ The previous reader could derive `confirmed` from an official-source URL and a r
 | ruby | 19 / 0 | 0 / 19 | 0 / 0 | 0 |
 | rust | 5 / 1 | 1 / 6 | 0 / 0 | 0 |
 | scala | 3 / 5 | 0 / 4 | 0 / 0 | 0 |
-| serverless | 138 / 99 | 0 / 39 | 0 / 0 | 0 |
+| serverless | 138 / 100 | 0 / 38 | 0 / 0 | 0 |
 | shell | 5 / 1 | 2 / 7 | 0 / 0 | 0 |
 | swift | 3 / 3 | 0 / 3 | 0 / 0 | 0 |
 | terraform | 23 / 5 | 10 / 18 | 0 / 0 | 0 |
-| **Total** | 726 / 462 | 190 / 2221 | 6 / 7 | 0 |
+| **Total** | 726 / 463 | 190 / 2220 | 6 / 7 | 0 |
 <!-- ebb-confidence-counts:end -->
