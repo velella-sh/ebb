@@ -585,14 +585,14 @@ export async function generateStaticApi(options: GenerateStaticApiOptions): Prom
     ecosystemsCount: rulesByEcosystem.size,
     rules: sortedAllRules,
   };
-  const allJson = JSON.stringify(sortKeys(allDoc), null, 2);
+  const allJson = JSON.stringify(sortKeys(allDoc));
   const allGzip = gzipSync(Buffer.from(allJson, "utf8"));
   const allWithGzip = {
     ...sortKeys(allDoc),
     rawBytes: Buffer.byteLength(allJson, "utf8"),
     gzipBytes: allGzip.length,
   };
-  const finalAllJson = JSON.stringify(sortKeys(allWithGzip), null, 2);
+  const finalAllJson = JSON.stringify(sortKeys(allWithGzip));
   await writeFile(join(outDir, "all.json"), finalAllJson, "utf8");
 
   // 5. Generate index.json

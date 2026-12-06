@@ -118,8 +118,8 @@ Every valid entry in `results` has the schema documented in [Result model](resul
           "title": "Node Sass is end-of-life",
           "url": "https://sass-lang.com/blog/node-sass-is-end-of-life/",
           "accessedAt": "2026-12-06",
-          "archiveUrl": "https://web.archive.org/web/20261016000000/https://sass-lang.com/blog/node-sass-is-end-of-life/",
-          "archivedAt": "2026-10-16"
+          "archiveUrl": "https://web.archive.org/web/20260818133648/https://sass-lang.com/blog/node-sass-is-end-of-life/",
+          "archivedAt": "2026-08-18"
         },
         {
           "title": "node-sass npm registry deprecation message",
@@ -148,8 +148,8 @@ Every valid entry in `results` has the schema documented in [Result model](resul
           "title": "node-sass package deprecation notice",
           "url": "https://www.npmjs.com/package/node-sass",
           "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20261030000000/https://www.npmjs.com/package/node-sass",
-          "archivedAt": "2026-10-30"
+          "archiveUrl": "https://web.archive.org/web/20260323153635/https://www.npmjs.com/package/node-sass",
+          "archivedAt": "2026-03-23"
         },
         {
           "title": "node-sass registry metadata",

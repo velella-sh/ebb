@@ -108,8 +108,18 @@ Maintainers and contributors can review automated heal pull requests with the fo
 
 ## Archive coverage
 
-The December 5, 2026 baseline had 1,662 evidence source rows. Of those, 1,292 had synthetic Wayback URLs and 370 lacked an archive URL. The coverage report counts confirmed references in the rule data, including each rule that reuses a source. Run `node dist/tools/archive-sources.js --report` after building Ebb to see the current counts.
+The coverage report counts confirmed references in the rule data, including each rule that reuses a source. A reference is confirmed when its Wayback URL carries a real capture timestamp and the matching `archivedAt` day. Run `node dist/tools/archive-sources.js --report` after building Ebb to see the current counts.
 
-The latest verification batch raised coverage from 1,812 to 1,854 of 2,524 source rows (71.79% to 73.45%). The coverage command exits unsuccessfully until every source row carries a confirmed archive reference. The test suite validates archive metadata when present; a live source can still be cited without an archive.
+| Measurement | Source rows | Confirmed references | Coverage |
+| --- | ---: | ---: | ---: |
+| Baseline, December 5, 2026 (synthetic URLs only) | 1,662 | 0 (1,292 synthetic) | 0% |
+| Before the December 6, 2026 backfill | 4,717 | 3,514 | 74.50% |
+| After the backfill | 4,717 | 4,420 | 93.70% |
+
+The backfill replaced synthetic timestamps with captures the Wayback index lists and that replay at the exact timestamp. 297 source rows (242 distinct URLs) still have no confirmed capture: 108 rows keep a synthetic timestamp and 189 rows have no archive URL. Wayback's capture request endpoint answered HTTP 520 for every request during the backfill, so pages the index did not already list stayed unarchived. The coverage command exits unsuccessfully until every source row carries a confirmed reference, and the test suite does not yet require full coverage.
 
 The weekly archive workflow looks up existing captures and requests a new capture when the index reports none. Each run processes a bounded batch and requires a successful replay at the indexed URL and capture time before it proposes captures in one pull request. The workflow report lists URLs it could not verify and captures more than 30 days from the source's recorded access date.
+
+### Checking the packed package
+
+`node dist/tools/verify-packed-archives.js` packs the working tree, installs the tarball in a clean project, runs `sourcesOf()` on one rule per registry file and fetches 20 random archive URLs from the packed data. Each fetch must answer 200 with the recorded `Memento-Datetime`. The command reads archive references only from the packed data, never from the working tree, and exits unsuccessfully while any checked source lacks an `archiveUrl` or any fetch fails. Pass `--count <n>` or `--seed <n>` to change the sample.
