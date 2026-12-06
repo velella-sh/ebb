@@ -134,15 +134,15 @@ test("common vendor date spellings retain precision and reject impossible dates"
 });
 
 test("date changes produce one draft body, and malformed or ambiguous data becomes review evidence", () => {
-  assert.deepEqual(compare(table("April 30, 2027"), [selector], byId), { drift: [], errors: [] });
-  const moved = compare(table("May 30, 2027"), [selector], byId);
+  assert.deepEqual(compare(table("May 30, 2027"), [selector], byId), { drift: [], errors: [] });
+  const moved = compare(table("June 30, 2027"), [selector], byId);
   assert.deepEqual(moved.errors, []);
-  assert.equal(moved.drift[0]?.observed, "2027-05-30");
+  assert.equal(moved.drift[0]?.observed, "2027-06-30");
   const capture = { url: `https://web.archive.org/web/20261205080701/${LAMBDA}`, day: "2026-12-05" };
   const body = prBody(LAMBDA, moved.drift, capture);
-  assert.match(body, /2027-04-30.*2027-05-30.*May 30, 2027/);
+  assert.match(body, /2027-05-30.*2027-06-30.*June 30, 2027/);
   assert.ok(body.includes(documentKey(LAMBDA)));
-  assert.equal(compare(table("May 2027"), [selector], byId).drift[0]?.dayPrecision, false);
+  assert.equal(compare(table("June 2027"), [selector], byId).drift[0]?.dayPrecision, false);
   assert.equal(compare(table("May 30, 2027 or June 15, 2027"), [selector], byId).errors.length, 1);
   assert.equal(
     compare(table("June 15, 2027").replace("Deprecation date", "New header"), [selector], byId).errors.length,
