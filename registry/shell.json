@@ -776,6 +776,89 @@
         "reason": "sole-publisher",
         "note": "Microsoft publishes the PowerShell support lifecycle dates solely on its official support lifecycle page."
       }
+    },
+    {
+      "id": "shell.powershell.scheduled-eol-7.6",
+      "ecosystem": "shell",
+      "purl": "pkg:generic/powershell",
+      "vers": "vers:semver/>=7.6.0|<7.7.0-0",
+      "event": "scheduled-end-of-life",
+      "title": "PowerShell 7.6 LTS reaches end of support on 2028-11-14",
+      "summary": "Microsoft's PowerShell support lifecycle states that PowerShell 7.6 LTS is supported until November 14, 2028.",
+      "severity": "low",
+      "replacement": "A newer supported PowerShell release when available",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://learn.microsoft.com/powershell/scripting/install/powershell-support-lifecycle"
+      },
+      "deadline": "2028-11-14",
+      "sources": [
+        {
+          "title": "PowerShell support lifecycle",
+          "url": "https://learn.microsoft.com/powershell/scripting/install/powershell-support-lifecycle",
+          "accessedAt": "2026-12-06"
+        },
+        {
+          "title": "PowerShell support lifecycle (MicrosoftDocs/PowerShell-Docs)",
+          "url": "https://raw.githubusercontent.com/MicrosoftDocs/PowerShell-Docs/0c1f3090b1f33a1bfb99510ffbfa2b724f4911d8/reference/docs-conceptual/install/PowerShell-Support-Lifecycle.md",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "Plan to upgrade PowerShell 7.6 LTS to the succeeding LTS release before November 14, 2028."
+        ],
+        "steps": [
+          {
+            "id": "plan-upgrade",
+            "title": "Plan the PowerShell 7.6 upgrade",
+            "instructions": "Track the succeeding PowerShell LTS release and update scripts, module manifests, and container tags before 2028-11-14.",
+            "targets": "declaration"
+          }
+        ],
+        "verification": [
+          {
+            "command": "pwsh -NoProfile -Command \"$PSVersionTable\"",
+            "purpose": "Confirm the active PowerShell version and edition."
+          }
+        ]
+      },
+      "confidence": "confirmed"
     }
   ]
 }

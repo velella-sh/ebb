@@ -656,6 +656,104 @@
         "reason": "vendor-names-none",
         "source": "https://rustsec.org/advisories/RUSTSEC-2021-0139.html"
       }
+    },
+    {
+      "id": "rust.toolchain.end-of-support-1.100.0",
+      "ecosystem": "rust",
+      "purl": "pkg:generic/rust",
+      "vers": "vers:semver/1.100.0",
+      "event": "end-of-support",
+      "title": "Rust 1.100.0 is no longer supported",
+      "summary": "The Rust project only provides support and security updates for the most recent stable release. Rust 1.100.1 was published on 2026-11-27, superseding 1.100.0.",
+      "severity": "medium",
+      "replacement": "Rust 1.100.1 or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/rust",
+          "name": "Rust 1.100.1",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=1.100.1|<1.101.0",
+          "note": "Install the current stable toolchain with rustup update stable."
+        }
+      ],
+      "deadline": "2026-11-27",
+      "sources": [
+        {
+          "title": "Rust security policy",
+          "url": "https://www.rust-lang.org/policies/security",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261113152656/https://rust-lang.org/policies/security/",
+          "archivedAt": "2026-11-13"
+        },
+        {
+          "title": "Announcing Rust 1.100.1",
+          "url": "https://blog.rust-lang.org/2026/11/27/Rust-1.100.1/",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261127235123/https://blog.rust-lang.org/2026/11/27/Rust-1.100.1/",
+          "archivedAt": "2026-11-27"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "Keep the toolchain in rust-toolchain(.toml), CI, and container images on the latest stable release."
+        ],
+        "steps": [
+          {
+            "id": "update-toolchain-pin",
+            "title": "Raise the pinned toolchain",
+            "instructions": "Update the pinned toolchain from 1.100.0 to 1.100.1 or `stable`.",
+            "targets": "declaration"
+          }
+        ],
+        "verification": [
+          {
+            "command": "rustc --version",
+            "purpose": "Confirm the active toolchain is 1.100.1 or newer."
+          }
+        ]
+      },
+      "confidence": "confirmed"
     }
   ]
 }

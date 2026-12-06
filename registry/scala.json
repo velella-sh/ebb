@@ -335,6 +335,689 @@
       },
       "confidence": "likely",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+    },
+    {
+      "id": "scala.runtime.eol-3.3",
+      "ecosystem": "scala",
+      "purl": "pkg:generic/scala",
+      "vers": "vers:semver/>=3.3.0|<3.4.0",
+      "event": "scheduled-end-of-life",
+      "title": "Scala 3.3 LTS reaches end-of-life in September 2027",
+      "summary": "The Scala project's development guarantees page and Scala 3.9 LTS announcement state that Scala 3.3 LTS is supported until September 2027 (month precision).",
+      "severity": "low",
+      "replacement": "Scala 3.9 LTS",
+      "replacements": [
+        {
+          "purl": "pkg:generic/scala",
+          "name": "Scala 3.9 LTS",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=3.9.0|<3.10.0",
+          "note": "Scala 3.9 is the succeeding LTS series."
+        }
+      ],
+      "deadline": "2027-09-30",
+      "sources": [
+        {
+          "title": "Scala development guarantees",
+          "url": "https://www.scala-lang.org/development/",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260810141406/https://www.scala-lang.org/development/",
+          "archivedAt": "2026-08-10"
+        },
+        {
+          "title": "Scala 3.9 LTS released",
+          "url": "https://www.scala-lang.org/news/3.9/",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261021113721/https://www.scala-lang.org/news/3.9/",
+          "archivedAt": "2026-10-21"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "fail",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "Keep .scala-version, build.sbt scalaVersion, CI matrices, and container images on one supported Scala 3 LTS or Next line.",
+          "Confirm dependencies publish for the target Scala 3 line and re-resolve with sbt after changing the runtime."
+        ],
+        "steps": [
+          {
+            "id": "update-scala-declaration",
+            "title": "Raise the Scala version",
+            "instructions": "Plan to raise the reported declaration from Scala 3.3 LTS to Scala 3.9 LTS before September 2027.",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-scala-surfaces",
+            "title": "Align other Scala version surfaces",
+            "instructions": "Update .scala-version, build.sbt scalaVersion, CI matrices, and Dockerfile Scala images so they agree.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "scala -version",
+            "purpose": "Confirm the active Scala runtime is the intended release."
+          },
+          {
+            "command": "sbt -Dsbt.supershell=false compile",
+            "purpose": "Compile the project on the new Scala."
+          },
+          {
+            "command": "sbt -Dsbt.supershell=false test",
+            "purpose": "Run the sbt test suite on the new Scala."
+          }
+        ]
+      },
+      "x-scala": {
+        "kind": "runtime",
+        "endOfLifeMonth": "2027-09"
+      },
+      "confidence": "likely",
+      "confidenceNote": "Scala 3.3 LTS deadline is published at month precision (September 2027); date-on-source checks for an exact day."
+    },
+    {
+      "id": "scala.runtime.eos-3.4",
+      "ecosystem": "scala",
+      "purl": "pkg:generic/scala",
+      "vers": "vers:semver/>=3.4.0|<3.5.0",
+      "event": "end-of-support",
+      "title": "Scala 3.4 no longer receives patches",
+      "summary": "The Scala project's development guarantees page states that a non-LTS Scala 3 minor receives patches only until the next minor ships. Scala 3.5.0 was released on 2024-08-22.",
+      "severity": "high",
+      "replacement": "Scala 3.3 LTS or Scala 3.9 LTS",
+      "replacements": [
+        {
+          "purl": "pkg:generic/scala",
+          "name": "Scala 3.9 LTS",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=3.9.0|<3.10.0",
+          "note": "Scala 3.9 is the current LTS series."
+        }
+      ],
+      "deadline": "2024-08-22",
+      "sources": [
+        {
+          "title": "Scala development guarantees",
+          "url": "https://www.scala-lang.org/development/",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260810141406/https://www.scala-lang.org/development/",
+          "archivedAt": "2026-08-10"
+        },
+        {
+          "title": "Scala 3.5.0 release",
+          "url": "https://www.scala-lang.org/download/3.5.0.html",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261105010733/https://www.scala-lang.org/download/3.5.0.html",
+          "archivedAt": "2026-11-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "Keep .scala-version, build.sbt scalaVersion, CI matrices, and container images on one supported Scala 3 LTS or Next line.",
+          "Confirm dependencies publish for the target Scala 3 line and re-resolve with sbt after changing the runtime."
+        ],
+        "steps": [
+          {
+            "id": "update-scala-declaration",
+            "title": "Raise the Scala version",
+            "instructions": "Change the reported declaration from Scala 3.4 to a supported release (see the replacement).",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-scala-surfaces",
+            "title": "Align other Scala version surfaces",
+            "instructions": "Update .scala-version, build.sbt scalaVersion, CI matrices, and Dockerfile Scala images so they agree.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "scala -version",
+            "purpose": "Confirm the active Scala runtime is the intended release."
+          },
+          {
+            "command": "sbt -Dsbt.supershell=false compile",
+            "purpose": "Compile the project on the new Scala."
+          },
+          {
+            "command": "sbt -Dsbt.supershell=false test",
+            "purpose": "Run the sbt test suite on the new Scala."
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "scala.runtime.eos-3.5",
+      "ecosystem": "scala",
+      "purl": "pkg:generic/scala",
+      "vers": "vers:semver/>=3.5.0|<3.6.0",
+      "event": "end-of-support",
+      "title": "Scala 3.5 no longer receives patches",
+      "summary": "The Scala project's development guarantees page states that a non-LTS Scala 3 minor receives patches only until the next minor ships. Scala 3.6.2, the first stable 3.6 release, was published on 2024-12-10.",
+      "severity": "high",
+      "replacement": "Scala 3.3 LTS or Scala 3.9 LTS",
+      "replacements": [
+        {
+          "purl": "pkg:generic/scala",
+          "name": "Scala 3.9 LTS",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=3.9.0|<3.10.0",
+          "note": "Scala 3.9 is the current LTS series."
+        }
+      ],
+      "deadline": "2024-12-10",
+      "sources": [
+        {
+          "title": "Scala development guarantees",
+          "url": "https://www.scala-lang.org/development/",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260810141406/https://www.scala-lang.org/development/",
+          "archivedAt": "2026-08-10"
+        },
+        {
+          "title": "Scala 3.6.2 release",
+          "url": "https://scala-lang.org/download/3.6.2.html",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261105010734/https://scala-lang.org/download/3.6.2.html",
+          "archivedAt": "2026-11-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "Keep .scala-version, build.sbt scalaVersion, CI matrices, and container images on one supported Scala 3 LTS or Next line.",
+          "Confirm dependencies publish for the target Scala 3 line and re-resolve with sbt after changing the runtime."
+        ],
+        "steps": [
+          {
+            "id": "update-scala-declaration",
+            "title": "Raise the Scala version",
+            "instructions": "Change the reported declaration from Scala 3.5 to a supported release (see the replacement).",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-scala-surfaces",
+            "title": "Align other Scala version surfaces",
+            "instructions": "Update .scala-version, build.sbt scalaVersion, CI matrices, and Dockerfile Scala images so they agree.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "scala -version",
+            "purpose": "Confirm the active Scala runtime is the intended release."
+          },
+          {
+            "command": "sbt -Dsbt.supershell=false compile",
+            "purpose": "Compile the project on the new Scala."
+          },
+          {
+            "command": "sbt -Dsbt.supershell=false test",
+            "purpose": "Run the sbt test suite on the new Scala."
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "scala.runtime.eos-3.6",
+      "ecosystem": "scala",
+      "purl": "pkg:generic/scala",
+      "vers": "vers:semver/>=3.6.0|<3.7.0",
+      "event": "end-of-support",
+      "title": "Scala 3.6 no longer receives patches",
+      "summary": "The Scala project's development guarantees page states that a non-LTS Scala 3 minor receives patches only until the next minor ships. Scala 3.7.0 was released on 2025-05-07.",
+      "severity": "high",
+      "replacement": "Scala 3.3 LTS or Scala 3.9 LTS",
+      "replacements": [
+        {
+          "purl": "pkg:generic/scala",
+          "name": "Scala 3.9 LTS",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=3.9.0|<3.10.0",
+          "note": "Scala 3.9 is the current LTS series."
+        }
+      ],
+      "deadline": "2025-05-07",
+      "sources": [
+        {
+          "title": "Scala development guarantees",
+          "url": "https://www.scala-lang.org/development/",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260810141406/https://www.scala-lang.org/development/",
+          "archivedAt": "2026-08-10"
+        },
+        {
+          "title": "Scala 3.7.0 release",
+          "url": "https://www.scala-lang.org/download/3.7.0.html",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261015012202/https://www.scala-lang.org/download/3.7.0.html",
+          "archivedAt": "2026-10-15"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "Keep .scala-version, build.sbt scalaVersion, CI matrices, and container images on one supported Scala 3 LTS or Next line.",
+          "Confirm dependencies publish for the target Scala 3 line and re-resolve with sbt after changing the runtime."
+        ],
+        "steps": [
+          {
+            "id": "update-scala-declaration",
+            "title": "Raise the Scala version",
+            "instructions": "Change the reported declaration from Scala 3.6 to a supported release (see the replacement).",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-scala-surfaces",
+            "title": "Align other Scala version surfaces",
+            "instructions": "Update .scala-version, build.sbt scalaVersion, CI matrices, and Dockerfile Scala images so they agree.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "scala -version",
+            "purpose": "Confirm the active Scala runtime is the intended release."
+          },
+          {
+            "command": "sbt -Dsbt.supershell=false compile",
+            "purpose": "Compile the project on the new Scala."
+          },
+          {
+            "command": "sbt -Dsbt.supershell=false test",
+            "purpose": "Run the sbt test suite on the new Scala."
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "scala.runtime.eos-3.7",
+      "ecosystem": "scala",
+      "purl": "pkg:generic/scala",
+      "vers": "vers:semver/>=3.7.0|<3.8.0",
+      "event": "end-of-support",
+      "title": "Scala 3.7 no longer receives patches",
+      "summary": "The Scala project's development guarantees page states that a non-LTS Scala 3 minor receives patches only until the next minor ships. The public Scala 3.8 release announcement was published on 2026-01-22.",
+      "severity": "high",
+      "replacement": "Scala 3.3 LTS or Scala 3.9 LTS",
+      "replacements": [
+        {
+          "purl": "pkg:generic/scala",
+          "name": "Scala 3.9 LTS",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=3.9.0|<3.10.0",
+          "note": "Scala 3.9 is the current LTS series."
+        }
+      ],
+      "deadline": "2026-01-22",
+      "sources": [
+        {
+          "title": "Scala development guarantees",
+          "url": "https://www.scala-lang.org/development/",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260810141406/https://www.scala-lang.org/development/",
+          "archivedAt": "2026-08-10"
+        },
+        {
+          "title": "Scala 3.8 release announcement",
+          "url": "https://www.scala-lang.org/news/3.8/",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261023112916/https://www.scala-lang.org/news/3.8/",
+          "archivedAt": "2026-10-23"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "Keep .scala-version, build.sbt scalaVersion, CI matrices, and container images on one supported Scala 3 LTS or Next line.",
+          "Confirm dependencies publish for the target Scala 3 line and re-resolve with sbt after changing the runtime."
+        ],
+        "steps": [
+          {
+            "id": "update-scala-declaration",
+            "title": "Raise the Scala version",
+            "instructions": "Change the reported declaration from Scala 3.7 to a supported release (see the replacement).",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-scala-surfaces",
+            "title": "Align other Scala version surfaces",
+            "instructions": "Update .scala-version, build.sbt scalaVersion, CI matrices, and Dockerfile Scala images so they agree.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "scala -version",
+            "purpose": "Confirm the active Scala runtime is the intended release."
+          },
+          {
+            "command": "sbt -Dsbt.supershell=false compile",
+            "purpose": "Compile the project on the new Scala."
+          },
+          {
+            "command": "sbt -Dsbt.supershell=false test",
+            "purpose": "Run the sbt test suite on the new Scala."
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "scala.runtime.eos-3.8",
+      "ecosystem": "scala",
+      "purl": "pkg:generic/scala",
+      "vers": "vers:semver/>=3.8.0|<3.9.0",
+      "event": "end-of-support",
+      "title": "Scala 3.8 no longer receives patches",
+      "summary": "The Scala project's development guarantees page states that a non-LTS Scala 3 minor receives patches only until the next minor ships. Scala 3.9.0 LTS was released on 2026-09-03.",
+      "severity": "high",
+      "replacement": "Scala 3.9 LTS",
+      "replacements": [
+        {
+          "purl": "pkg:generic/scala",
+          "name": "Scala 3.9 LTS",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=3.9.0|<3.10.0",
+          "note": "Scala 3.9 is the current LTS series."
+        }
+      ],
+      "deadline": "2026-09-03",
+      "sources": [
+        {
+          "title": "Scala development guarantees",
+          "url": "https://www.scala-lang.org/development/",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260810141406/https://www.scala-lang.org/development/",
+          "archivedAt": "2026-08-10"
+        },
+        {
+          "title": "Scala 3.9.0 LTS release",
+          "url": "https://www.scala-lang.org/download/3.9.0.html",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261025095207/https://www.scala-lang.org/download/3.9.0.html",
+          "archivedAt": "2026-10-25"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "Keep .scala-version, build.sbt scalaVersion, CI matrices, and container images on one supported Scala 3 LTS or Next line.",
+          "Confirm dependencies publish for the target Scala 3 line and re-resolve with sbt after changing the runtime."
+        ],
+        "steps": [
+          {
+            "id": "update-scala-declaration",
+            "title": "Raise the Scala version",
+            "instructions": "Change the reported declaration from Scala 3.8 to a supported release (see the replacement).",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-scala-surfaces",
+            "title": "Align other Scala version surfaces",
+            "instructions": "Update .scala-version, build.sbt scalaVersion, CI matrices, and Dockerfile Scala images so they agree.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "scala -version",
+            "purpose": "Confirm the active Scala runtime is the intended release."
+          },
+          {
+            "command": "sbt -Dsbt.supershell=false compile",
+            "purpose": "Compile the project on the new Scala."
+          },
+          {
+            "command": "sbt -Dsbt.supershell=false test",
+            "purpose": "Run the sbt test suite on the new Scala."
+          }
+        ]
+      },
+      "confidence": "confirmed"
     }
   ]
 }

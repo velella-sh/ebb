@@ -40,7 +40,8 @@ test("Rust toolchains retain the support deadline for their release line", async
     ["1.98.1", ["2026-10-01"]],
     ["1.99.0", ["2026-11-12"]],
     ["1.99.1", ["2026-11-12"]],
-    ["1.100.0", []],
+    ["1.100.0", ["2026-11-27"]],
+    ["1.100.1", []],
   ] as const) {
     const matching = toolchains.filter((rule) => versContains(rule.vers, version));
     assert.deepEqual(

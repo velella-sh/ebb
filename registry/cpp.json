@@ -471,6 +471,279 @@
           "note": "The CMake 3.31 notes advise projects to use find_library() instead (policy CMP0173)."
         }
       ]
+    },
+    {
+      "id": "cpp.cmake.generator.visual-studio-14-2015.deprecated",
+      "ecosystem": "cpp",
+      "purl": "pkg:generic/cmake-generator/visual-studio-14-2015",
+      "vers": "vers:semver/>=4.2.0|<4.5.0",
+      "event": "deprecated",
+      "title": "The Visual Studio 14 2015 generator is deprecated in CMake 4.2",
+      "summary": "CMake 4.2.0 deprecated the Visual Studio 14 2015 generator on 2025-11-19 ahead of its removal in CMake 4.5.0.",
+      "severity": "medium",
+      "replacement": "Visual Studio 17 2022 or NMake Makefiles",
+      "replacements": [
+        {
+          "purl": "pkg:generic/cmake-generator/visual-studio-17-2022",
+          "name": "Visual Studio 17 2022 generator",
+          "kind": "alternative",
+          "note": "Use a supported Visual Studio generator."
+        },
+        {
+          "purl": "pkg:generic/cmake-generator/nmake-makefiles",
+          "name": "NMake Makefiles generator",
+          "kind": "alternative",
+          "note": "Alternative Makefile-based generator for MSVC toolchains."
+        }
+      ],
+      "deadline": "2025-11-19",
+      "sources": [
+        {
+          "title": "CMake 4.2 release notes",
+          "url": "https://cmake.org/cmake/help/v4.2/release/4.2.html",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260714161155/https://cmake.org/cmake/help/v4.2/release/4.2.html",
+          "archivedAt": "2026-07-14"
+        },
+        {
+          "title": "CMake 4.2.0 release",
+          "url": "https://github.com/Kitware/CMake/releases/tag/v4.2.0",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "Update CMake presets, CI matrix generator names, and documented configure commands together."
+        ],
+        "steps": [
+          {
+            "id": "replace-vs-2015-generator",
+            "title": "Replace the Visual Studio 14 2015 generator",
+            "instructions": "Change the generator name from Visual Studio 14 2015 to a supported Visual Studio generator.",
+            "targets": "declaration"
+          }
+        ],
+        "verification": [
+          {
+            "command": "cmake -G \"Visual Studio 17 2022\" -S . -B build",
+            "purpose": "Configure with a supported Visual Studio generator."
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "cpp.cmake.generator.visual-studio-14-2015.removed",
+      "ecosystem": "cpp",
+      "purl": "pkg:generic/cmake-generator/visual-studio-14-2015",
+      "vers": "vers:semver/>=4.5.0",
+      "event": "removed",
+      "title": "The Visual Studio 14 2015 generator is removed in CMake 4.5",
+      "summary": "CMake 4.5.0 removed the Visual Studio 14 2015 generator on 2026-11-12. Projects and presets that still name that generator cannot configure on CMake 4.5 or newer.",
+      "severity": "high",
+      "replacement": "Visual Studio 17 2022 or NMake Makefiles",
+      "replacements": [
+        {
+          "purl": "pkg:generic/cmake-generator/visual-studio-17-2022",
+          "name": "Visual Studio 17 2022 generator",
+          "kind": "alternative",
+          "note": "Use a supported Visual Studio generator."
+        },
+        {
+          "purl": "pkg:generic/cmake-generator/nmake-makefiles",
+          "name": "NMake Makefiles generator",
+          "kind": "alternative",
+          "note": "Alternative Makefile-based generator for MSVC toolchains."
+        }
+      ],
+      "deadline": "2026-11-12",
+      "sources": [
+        {
+          "title": "CMake 4.5 release notes",
+          "url": "https://raw.githubusercontent.com/Kitware/CMake/f3a3cb0c6542ee497d8e9ec85f3603acb64736ca/Help/release/4.5.rst",
+          "accessedAt": "2026-12-06"
+        },
+        {
+          "title": "CMake 4.5.0 release",
+          "url": "https://github.com/Kitware/CMake/releases/tag/v4.5.0",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "Update CMake presets, CI matrix generator names, and documented configure commands together."
+        ],
+        "steps": [
+          {
+            "id": "replace-vs-2015-generator",
+            "title": "Replace the Visual Studio 14 2015 generator",
+            "instructions": "Change the generator name from Visual Studio 14 2015 to a supported Visual Studio generator.",
+            "targets": "declaration"
+          }
+        ],
+        "verification": [
+          {
+            "command": "cmake -G \"Visual Studio 17 2022\" -S . -B build",
+            "purpose": "Configure with a supported Visual Studio generator."
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "cpp.cmake.module.find-wxwidgets.wxwidgets-use-file.deprecated",
+      "ecosystem": "cpp",
+      "purl": "pkg:generic/cmake-module/find-wxwidgets/wxWidgets_USE_FILE",
+      "vers": "vers:semver/>=4.2.0",
+      "event": "deprecated",
+      "title": "The FindwxWidgets wxWidgets_USE_FILE result variable is deprecated in CMake 4.2",
+      "summary": "CMake 4.2.0 deprecated the wxWidgets_USE_FILE result variable of the FindwxWidgets module on 2025-11-19. The FindwxWidgets module itself remains available.",
+      "severity": "medium",
+      "replacement": "Imported wxWidgets targets or target_link_libraries()",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://cmake.org/cmake/help/v4.2/release/4.2.html"
+      },
+      "deadline": "2025-11-19",
+      "sources": [
+        {
+          "title": "CMake 4.2 release notes",
+          "url": "https://cmake.org/cmake/help/v4.2/release/4.2.html",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260714161155/https://cmake.org/cmake/help/v4.2/release/4.2.html",
+          "archivedAt": "2026-07-14"
+        },
+        {
+          "title": "CMake 4.2.0 release",
+          "url": "https://github.com/Kitware/CMake/releases/tag/v4.2.0",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "Keep find_package(wxWidgets) and remove include(${wxWidgets_USE_FILE}) usage."
+        ],
+        "steps": [
+          {
+            "id": "replace-wxwidgets-use-file",
+            "title": "Remove wxWidgets_USE_FILE inclusion",
+            "instructions": "Link against wxWidgets targets or use wxWidgets_INCLUDE_DIRS and wxWidgets_DEFINITIONS directly instead of include(${wxWidgets_USE_FILE}).",
+            "targets": "declaration"
+          }
+        ],
+        "verification": [
+          {
+            "command": "cmake -S . -B build -Wdev",
+            "purpose": "Configure with developer warnings and confirm no FindwxWidgets deprecation warning is emitted."
+          }
+        ]
+      },
+      "confidence": "confirmed"
     }
   ]
 }

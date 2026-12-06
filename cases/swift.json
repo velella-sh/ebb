@@ -29,6 +29,26 @@
       "purl": "pkg:generic/ios",
       "version": "13.0.0",
       "rules": []
+    },
+    {
+      "purl": "pkg:generic/ios-sdk",
+      "version": "16.4.0",
+      "rules": ["swift.app-store.ios-sdk-below-17"]
+    },
+    {
+      "purl": "pkg:generic/ios-sdk",
+      "version": "17.5.0",
+      "rules": ["swift.app-store.ios-sdk-17"]
+    },
+    {
+      "purl": "pkg:generic/ios-sdk",
+      "version": "18.5.0",
+      "rules": ["swift.app-store.ios-sdk-18-through-25"]
+    },
+    {
+      "purl": "pkg:generic/ios-sdk",
+      "version": "26.0.0",
+      "rules": []
     }
   ]
 }

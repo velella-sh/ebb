@@ -19,6 +19,28 @@
       "version": "3.31.0",
       "rules": ["cpp.cmake.module.cmake-find-frameworks.deprecated"]
     },
-    { "purl": "pkg:generic/cmake-module/find-zlib", "version": "4.0.0", "rules": [] }
+    { "purl": "pkg:generic/cmake-module/find-zlib", "version": "4.0.0", "rules": [] },
+    { "purl": "pkg:generic/cmake-generator/visual-studio-14-2015", "version": "4.1.0", "rules": [] },
+    {
+      "purl": "pkg:generic/cmake-generator/visual-studio-14-2015",
+      "version": "4.2.0",
+      "rules": ["cpp.cmake.generator.visual-studio-14-2015.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/cmake-generator/visual-studio-14-2015",
+      "version": "4.5.0",
+      "rules": ["cpp.cmake.generator.visual-studio-14-2015.removed"]
+    },
+    { "purl": "pkg:generic/cmake-module/find-wxwidgets", "version": "4.2.0", "rules": [] },
+    {
+      "purl": "pkg:generic/cmake-module/find-wxwidgets/wxWidgets_USE_FILE",
+      "version": "4.1.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/cmake-module/find-wxwidgets/wxWidgets_USE_FILE",
+      "version": "4.2.0",
+      "rules": ["cpp.cmake.module.find-wxwidgets.wxwidgets-use-file.deprecated"]
+    }
   ]
 }

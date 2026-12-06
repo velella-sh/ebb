@@ -137,7 +137,13 @@ test("diff against the curated registry reports additions and leaves below-15 fo
   // The iOS deployment-target rule is curated by hand: the listing's "must target iOS" articles are skipped by design.
   assert.deepEqual(
     registry.rules.map((rule) => rule.id).filter((id) => !drafts.rules.some((draft) => draft.id === id)),
-    ["swift.xcode.app-store-below-15", "swift.app-store.ios-below-13"],
+    [
+      "swift.xcode.app-store-below-15",
+      "swift.app-store.ios-below-13",
+      "swift.app-store.ios-sdk-below-17",
+      "swift.app-store.ios-sdk-17",
+      "swift.app-store.ios-sdk-18-through-25",
+    ],
   );
   // The listing supplies the rule-wide deadline. The reviewer keeps the separate Xcode 16
   // minimum notice because it establishes the earlier cutoff for Xcode 15.

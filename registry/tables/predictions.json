@@ -1,7 +1,7 @@
 {
   "schemaVersion": "ebb.prediction.v1",
   "dataVersion": "2026.11.28",
-  "inputSha256": "356126481fa9ac4ffeeb31e751a2139907843490e7e2edaa8501aef8384d1d46",
+  "inputSha256": "2e460e768d0f4d299af4a4f5fe1772b41b38b02946ca501364595cf26eda3452",
   "predictions": [
     {
       "purl": "pkg:generic/golang",
@@ -275,6 +275,168 @@
           "accessedAt": "2026-11-28",
           "line": "1.101",
           "firstReleased": "2026-12-24"
+        }
+      ],
+      "confidence": "medium",
+      "modelVersion": "1.0.0",
+      "dataVersion": "2026.11.28"
+    },
+    {
+      "purl": "pkg:generic/scala",
+      "line": "3.10",
+      "lineVers": "vers:semver/>=3.10.0|<3.11.0",
+      "method": "cadence",
+      "predictedEnd": {
+        "date": "2027-04-30",
+        "low": "2027-01-30",
+        "high": "2027-08-26",
+        "precision": "month"
+      },
+      "evidence": [
+        {
+          "kind": "history",
+          "url": "https://www.scala-lang.org/development/",
+          "accessedAt": "2026-12-05",
+          "line": "3.0",
+          "firstReleased": "2021-05-13",
+          "end": "2021-10-18"
+        },
+        {
+          "kind": "history",
+          "url": "https://www.scala-lang.org/development/",
+          "accessedAt": "2026-12-05",
+          "line": "3.1",
+          "firstReleased": "2021-10-18",
+          "end": "2022-09-01"
+        },
+        {
+          "kind": "history",
+          "url": "https://www.scala-lang.org/development/",
+          "accessedAt": "2026-12-05",
+          "line": "3.2",
+          "firstReleased": "2022-09-01",
+          "end": "2023-05-30"
+        },
+        {
+          "kind": "history",
+          "url": "https://www.scala-lang.org/development/",
+          "accessedAt": "2026-12-05",
+          "line": "3.4",
+          "firstReleased": "2024-02-29",
+          "end": "2024-08-22"
+        },
+        {
+          "kind": "history",
+          "url": "https://www.scala-lang.org/development/",
+          "accessedAt": "2026-12-05",
+          "line": "3.5",
+          "firstReleased": "2024-08-22",
+          "end": "2024-12-10"
+        },
+        {
+          "kind": "history",
+          "url": "https://www.scala-lang.org/development/",
+          "accessedAt": "2026-12-05",
+          "line": "3.6",
+          "firstReleased": "2024-12-10",
+          "end": "2025-05-07"
+        },
+        {
+          "kind": "history",
+          "url": "https://www.scala-lang.org/development/",
+          "accessedAt": "2026-12-05",
+          "line": "3.7",
+          "firstReleased": "2025-05-07",
+          "end": "2026-01-22"
+        },
+        {
+          "kind": "history",
+          "url": "https://www.scala-lang.org/development/",
+          "accessedAt": "2026-12-05",
+          "line": "3.8",
+          "firstReleased": "2026-01-22",
+          "end": "2026-09-03"
+        }
+      ],
+      "confidence": "medium",
+      "modelVersion": "1.0.0",
+      "dataVersion": "2026.11.28"
+    },
+    {
+      "purl": "pkg:generic/scala",
+      "line": "3.9",
+      "lineVers": "vers:semver/>=3.9.0|<3.10.0",
+      "method": "cadence",
+      "predictedEnd": {
+        "date": "2027-03-22",
+        "low": "2026-12-22",
+        "high": "2027-07-18",
+        "precision": "month"
+      },
+      "evidence": [
+        {
+          "kind": "history",
+          "url": "https://www.scala-lang.org/development/",
+          "accessedAt": "2026-12-05",
+          "line": "3.0",
+          "firstReleased": "2021-05-13",
+          "end": "2021-10-18"
+        },
+        {
+          "kind": "history",
+          "url": "https://www.scala-lang.org/development/",
+          "accessedAt": "2026-12-05",
+          "line": "3.1",
+          "firstReleased": "2021-10-18",
+          "end": "2022-09-01"
+        },
+        {
+          "kind": "history",
+          "url": "https://www.scala-lang.org/development/",
+          "accessedAt": "2026-12-05",
+          "line": "3.2",
+          "firstReleased": "2022-09-01",
+          "end": "2023-05-30"
+        },
+        {
+          "kind": "history",
+          "url": "https://www.scala-lang.org/development/",
+          "accessedAt": "2026-12-05",
+          "line": "3.4",
+          "firstReleased": "2024-02-29",
+          "end": "2024-08-22"
+        },
+        {
+          "kind": "history",
+          "url": "https://www.scala-lang.org/development/",
+          "accessedAt": "2026-12-05",
+          "line": "3.5",
+          "firstReleased": "2024-08-22",
+          "end": "2024-12-10"
+        },
+        {
+          "kind": "history",
+          "url": "https://www.scala-lang.org/development/",
+          "accessedAt": "2026-12-05",
+          "line": "3.6",
+          "firstReleased": "2024-12-10",
+          "end": "2025-05-07"
+        },
+        {
+          "kind": "history",
+          "url": "https://www.scala-lang.org/development/",
+          "accessedAt": "2026-12-05",
+          "line": "3.7",
+          "firstReleased": "2025-05-07",
+          "end": "2026-01-22"
+        },
+        {
+          "kind": "history",
+          "url": "https://www.scala-lang.org/development/",
+          "accessedAt": "2026-12-05",
+          "line": "3.8",
+          "firstReleased": "2026-01-22",
+          "end": "2026-09-03"
         }
       ],
       "confidence": "medium",

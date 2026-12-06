@@ -199,13 +199,58 @@ export function recordingSvg(transcript: string): string {
   }
   const lines = [`$ ${command.slice(command.indexOf("npx -y"))}`, ...result];
   const xml = (line: string) => line.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
-  const height = 60 + lines.length * 22;
+  const formatLine = (line: string, index: number): string => {
+    const y = index === 0 ? 0 : index * 18 + 2;
+    if (line.startsWith("$ ")) {
+      return `<text y="${y}"><tspan class="prompt">$</tspan> <tspan class="cmd">${xml(line.slice(2))}</tspan></text>`;
+    }
+    if (line.startsWith("✖ ")) {
+      return `<text y="${y}"><tspan class="err">${xml(line)}</tspan></text>`;
+    }
+    const rule = /^( {2}Rule: )(\S+)(.*)$/u.exec(line);
+    if (rule) {
+      return `<text y="${y}" fill="#bac2de">${xml(rule[1]!)}<tspan class="rule">${xml(rule[2]!)}</tspan>${xml(rule[3]!)}</text>`;
+    }
+    const replacement = /^( {2}Replacement: )(.*)$/u.exec(line);
+    if (replacement) {
+      return `<text y="${y}" fill="#bac2de">${xml(replacement[1]!)}<tspan class="rec">${xml(replacement[2]!)}</tspan></text>`;
+    }
+    if (line.startsWith("    - ") || line.startsWith("Data: ")) {
+      return `<text y="${y}" class="muted">${xml(line)}</text>`;
+    }
+    return `<text y="${y}" fill="#bac2de">${xml(line)}</text>`;
+  };
+  const width = 860;
+  const height = 84 + lines.length * 18;
   return [
-    `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="${height}" viewBox="0 0 1000 ${height}">`,
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}">`,
     "<title>Recorded Ebb quickstart</title>",
-    '<rect width="100%" height="100%" rx="12" fill="#1e1e2e"/>',
-    '<g fill="#cdd6f4" font-family="monospace" font-size="15" xml:space="preserve">',
-    ...lines.map((line, index) => `<text x="24" y="${38 + index * 22}">${xml(line)}</text>`),
+    "<defs>",
+    "  <style>",
+    "    .window-bg { fill: #1e1e2e; rx: 10px; }",
+    "    .title-bar { fill: #181825; }",
+    "    .btn-red { fill: #f38ba8; }",
+    "    .btn-yellow { fill: #f9e2af; }",
+    "    .btn-green { fill: #a6e3a1; }",
+    '    .title-text { fill: #cdd6f4; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 13px; font-weight: 500; }',
+    '    .term-text { font-family: "JetBrains Mono", Menlo, Monaco, "Courier New", monospace; font-size: 13px; line-height: 1.45; }',
+    "    .prompt { fill: #a6e3a1; font-weight: bold; }",
+    "    .cmd { fill: #cdd6f4; font-weight: 600; }",
+    "    .err { fill: #f38ba8; font-weight: bold; }",
+    "    .muted { fill: #6c7086; }",
+    "    .rule { fill: #89b4fa; }",
+    "    .rec { fill: #f9e2af; font-weight: bold; }",
+    "  </style>",
+    "</defs>",
+    `<rect class="window-bg" width="${width}" height="${height}"/>`,
+    `<rect class="title-bar" width="${width}" height="38" rx="10"/>`,
+    `<rect class="title-bar" y="28" width="${width}" height="10"/>`,
+    '<circle class="btn-red" cx="24" cy="19" r="6"/>',
+    '<circle class="btn-yellow" cx="44" cy="19" r="6"/>',
+    '<circle class="btn-green" cx="64" cy="19" r="6"/>',
+    '<text class="title-text" x="430" y="24" text-anchor="middle">terminal — ebb demo</text>',
+    '<g class="term-text" transform="translate(24, 62)" xml:space="preserve">',
+    ...lines.map(formatLine),
     "</g>",
     "</svg>",
     "",

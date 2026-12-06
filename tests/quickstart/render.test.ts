@@ -53,6 +53,8 @@ test("the recording takes the last complete screen and escapes transcript charac
   );
   assert.equal(svg.split(command).length, 2);
   assert.match(svg, /&lt;checked&gt;/u);
+  assert.match(svg, /\.window-bg/u);
+  assert.match(svg, /terminal — ebb demo/u);
   assert.doesNotMatch(svg, /user@machine|\/tmp\/private|──/u);
   assert.throws(() => recordingSvg(`$ ${command}\n`), /did not record the lifecycle verdict/u);
 });

@@ -36,6 +36,16 @@
       "rules": ["serverless.aws-lambda.nodejs22.x"]
     },
     {
+      "purl": "pkg:generic/aws-lambda-runtime/nodejs22.x",
+      "version": "22.0.0",
+      "rules": ["serverless.aws-lambda.nodejs22.x"]
+    },
+    {
+      "purl": "pkg:generic/aws-lambda-runtime/nodejs26.x",
+      "version": "26.0.0",
+      "rules": []
+    },
+    {
       "purl": "pkg:generic/aws-lambda-runtime/python3.14",
       "version": "1.0.0",
       "rules": ["serverless.aws-lambda.python3.14"]

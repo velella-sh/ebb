@@ -567,6 +567,115 @@
         "reason": "sole-publisher",
         "note": "Google Play publishes its target API level requirements solely on its target SDK requirements page."
       }
+    },
+    {
+      "id": "android.target-sdk.new-apps.default-below-36",
+      "ecosystem": "android",
+      "purl": "pkg:generic/android/targetSdk",
+      "vers": "vers:intdot/<36",
+      "event": "end-of-support",
+      "title": "Google Play requires targetSdk 36+ for new phone and tablet apps and updates",
+      "summary": "Starting August 31, 2026, new apps and app updates must target Android 16 (API level 36) or higher to be submitted to Google Play (default phone and tablet apps; Wear OS, Automotive, TV, and XR have separate thresholds).",
+      "severity": "high",
+      "replacement": "targetSdk 36 or higher (new apps and app updates; default phone and tablet apps)",
+      "replacements": [
+        {
+          "purl": "pkg:generic/android/targetSdk",
+          "name": "targetSdk 36 or higher",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=36",
+          "note": "Set targetSdk to API level 36 or above for new apps and updates targeting default phone and tablet form factors."
+        }
+      ],
+      "deadline": "2026-08-31",
+      "sources": [
+        {
+          "title": "Meet Google Play's target API level requirement",
+          "url": "https://developer.android.com/google/play/requirements/target-sdk",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261201203406/https://developer.android.com/google/play/requirements/target-sdk",
+          "archivedAt": "2026-12-01"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "Raising targetSdk can change platform behavior; read the Android 16 behavior-changes documentation before shipping."
+        ],
+        "steps": [
+          {
+            "id": "raise-target-sdk",
+            "title": "Raise targetSdk to 36 or higher",
+            "instructions": "Change the reported targetSdk in build.gradle(.kts) (or the version-catalog key or variable that supplies it) to 36 or higher.",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-target-sdk-surfaces",
+            "title": "Align other targetSdk declarations",
+            "instructions": "Update every other module defaultConfig, product flavor, and version-catalog key that still pins a targetSdk below 36.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "./gradlew assembleDebug",
+            "purpose": "Build a debug APK with the raised targetSdk."
+          }
+        ]
+      },
+      "x-android": {
+        "declaration": "targetSdk",
+        "audience": "new-apps-and-updates",
+        "formFactors": [
+          "default"
+        ],
+        "minApiLevel": 36
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Google Play publishes its target API level requirements solely on its target SDK requirements page."
+      },
+      "confidence": "confirmed"
     }
   ]
 }

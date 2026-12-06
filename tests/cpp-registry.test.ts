@@ -9,16 +9,16 @@ import { versContains } from "../src/vers/index.js";
 // Compiled to dist/tests/, two levels below the package root.
 const packageRoot = join(import.meta.dirname, "..", "..");
 
-const CMAKE_ORG = /^https:\/\/cmake\.org\/cmake\/help\/latest\//;
+const CMAKE_ORG = /^https:\/\/(?:cmake\.org\/cmake\/help\/|raw\.githubusercontent\.com\/Kitware\/CMake\/)/;
 const KITWARE_RELEASE = /^https:\/\/github\.com\/Kitware\/CMake\/releases\/tag\/v[\d.]+$/;
 
 async function rules() {
   return validateRegistryV2(JSON.parse(await readFile(join(packageRoot, "registry/cpp.json"), "utf8"))).rules;
 }
 
-test("the C and C++ registry has five valid rules, each citing cmake.org or a Kitware release", async () => {
+test("the C and C++ registry has eight valid rules, each citing cmake.org or a Kitware release", async () => {
   const all = await rules();
-  assert.equal(all.length, 5);
+  assert.equal(all.length, 8);
   for (const rule of all) {
     assert.ok(
       rule.sources.every((source) => source.url.startsWith("https://")),

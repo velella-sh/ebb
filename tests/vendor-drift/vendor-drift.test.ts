@@ -71,7 +71,8 @@ test("split Xcode announcements cover and replay only their assigned release lin
   const apple2025 = "https://developer.apple.com/news/?id=9s0rgdy9";
   const apple2026 = "https://developer.apple.com/news/upcoming-requirements/?id=04282026a";
   const rule = byId.get("swift.xcode.app-store-15-through-25")!;
-  const prior = locators[apple2025]![0]!;
+  const rawPrior = locators[apple2025]![0]!;
+  const prior = { ...rawPrior, targets: rawPrior.targets.filter(({ ruleId }) => ruleId === rule.id) };
   const newer = locators[apple2026]!.find((entry) => entry.targets.some(({ ruleId }) => ruleId === rule.id))!;
   const notices = { [apple2025]: [prior], [apple2026]: [newer] };
   validateLocators(notices, [rule]);
@@ -133,15 +134,15 @@ test("common vendor date spellings retain precision and reject impossible dates"
 });
 
 test("date changes produce one draft body, and malformed or ambiguous data becomes review evidence", () => {
-  assert.deepEqual(compare(table("April 30, 2027"), [selector], byId), { drift: [], errors: [] });
-  const moved = compare(table("May 30, 2027"), [selector], byId);
+  assert.deepEqual(compare(table("May 30, 2027"), [selector], byId), { drift: [], errors: [] });
+  const moved = compare(table("June 30, 2027"), [selector], byId);
   assert.deepEqual(moved.errors, []);
-  assert.equal(moved.drift[0]?.observed, "2027-05-30");
+  assert.equal(moved.drift[0]?.observed, "2027-06-30");
   const capture = { url: `https://web.archive.org/web/20261205080701/${LAMBDA}`, day: "2026-12-05" };
   const body = prBody(LAMBDA, moved.drift, capture);
-  assert.match(body, /2027-04-30.*2027-05-30.*May 30, 2027/);
+  assert.match(body, /2027-05-30.*2027-06-30.*June 30, 2027/);
   assert.ok(body.includes(documentKey(LAMBDA)));
-  assert.equal(compare(table("May 2027"), [selector], byId).drift[0]?.dayPrecision, false);
+  assert.equal(compare(table("June 2027"), [selector], byId).drift[0]?.dayPrecision, false);
   assert.equal(compare(table("May 30, 2027 or June 15, 2027"), [selector], byId).errors.length, 1);
   assert.equal(
     compare(table("June 15, 2027").replace("Deprecation date", "New header"), [selector], byId).errors.length,

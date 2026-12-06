@@ -46,7 +46,7 @@ const SOURCE_DEADLINES = {
   "serverless.aws-lambda.nodejs16.x": { deadline: "2024-06-12", source: AWS_RUNTIMES, identifier: "nodejs16.x" },
   "serverless.aws-lambda.nodejs18.x": { deadline: "2025-09-01", source: AWS_RUNTIMES, identifier: "nodejs18.x" },
   "serverless.aws-lambda.nodejs20.x": { deadline: "2026-04-30", source: AWS_RUNTIMES, identifier: "nodejs20.x" },
-  "serverless.aws-lambda.nodejs22.x": { deadline: "2027-04-30", source: AWS_RUNTIMES, identifier: "nodejs22.x" },
+  "serverless.aws-lambda.nodejs22.x": { deadline: "2027-05-30", source: AWS_RUNTIMES, identifier: "nodejs22.x" },
   "serverless.aws-lambda.nodejs24.x": { deadline: "2028-04-30", source: AWS_RUNTIMES, identifier: "nodejs24.x" },
   "serverless.aws-lambda.nodejs4.3": { deadline: "2020-03-05", source: AWS_RUNTIMES, identifier: "nodejs4.3" },
   "serverless.aws-lambda.nodejs4.3-edge": {
