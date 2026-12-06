@@ -131,6 +131,10 @@ jobs:
             --report "$assets/edge-results.json" -- node conformance/adapters/ebb-js.mjs
           jq -e --argjson count "$(jq length vectors.json)" \
             '.pass == $count and .fail == 0 and .skipped == 0' "$assets/edge-results.json"
+          EBB_OFFLINE=1 ./node_modules/.bin/ebb conformance consumer --profiles signed-distribution \
+            --vectors conformance/vectors/distribution.json --report "$assets/distribution-results.json" \
+            -- node conformance/adapters/ebb-js.mjs
+          jq -e '.pass > 0 and .fail == 0 and .skipped == 0' "$assets/distribution-results.json"
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
