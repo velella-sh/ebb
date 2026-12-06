@@ -13,16 +13,18 @@
       ],
       "recordedRows": 6,
       "datedRows": 6,
-      "existingRules": 7,
-      "exactDatedRules": 5,
+      "existingRules": 14,
+      "exactDatedRules": 12,
       "rows": [
         {
           "version": "1.37",
           "source": "https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html",
           "standard": "December 1, 2027",
           "extended": "December 1, 2028",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard",
+            "extended"
+          ]
         },
         {
           "version": "1.36",
@@ -30,9 +32,9 @@
           "standard": "August 2, 2027",
           "extended": "August 2, 2028",
           "coveredPhases": [
-            "standard"
-          ],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+            "standard",
+            "extended"
+          ]
         },
         {
           "version": "1.35",
@@ -40,9 +42,9 @@
           "standard": "March 27, 2027",
           "extended": "March 27, 2028",
           "coveredPhases": [
-            "standard"
-          ],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+            "standard",
+            "extended"
+          ]
         },
         {
           "version": "1.34",
@@ -50,9 +52,9 @@
           "standard": "December 2, 2026",
           "extended": "December 2, 2027",
           "coveredPhases": [
-            "standard"
-          ],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+            "standard",
+            "extended"
+          ]
         },
         {
           "version": "1.33",
@@ -60,9 +62,9 @@
           "standard": "July 29, 2026",
           "extended": "July 29, 2027",
           "coveredPhases": [
-            "standard"
-          ],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+            "standard",
+            "extended"
+          ]
         },
         {
           "version": "1.32",
@@ -70,9 +72,9 @@
           "standard": "March 23, 2026",
           "extended": "March 23, 2027",
           "coveredPhases": [
-            "standard"
-          ],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+            "standard",
+            "extended"
+          ]
         }
       ]
     },
@@ -89,32 +91,38 @@
       ],
       "recordedRows": 68,
       "datedRows": 41,
-      "existingRules": 8,
-      "exactDatedRules": 7,
+      "existingRules": 33,
+      "exactDatedRules": 32,
       "rows": [
         {
           "version": "18",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "standard": "28 February 2031",
           "extended": "28 February 2034",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard",
+            "extended"
+          ]
         },
         {
           "version": "17",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "standard": "28 February 2030",
           "extended": "28 February 2033",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard",
+            "extended"
+          ]
         },
         {
           "version": "16",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "standard": "28 February 2029",
           "extended": "29 February 2032",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard",
+            "extended"
+          ]
         },
         {
           "version": "15",
@@ -132,9 +140,9 @@
           "standard": "28 February 2027",
           "extended": "28 February 2030",
           "coveredPhases": [
-            "standard"
-          ],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+            "standard",
+            "extended"
+          ]
         },
         {
           "version": "13",
@@ -142,9 +150,9 @@
           "standard": "28 February 2026",
           "extended": "28 February 2029",
           "coveredPhases": [
-            "standard"
-          ],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+            "standard",
+            "extended"
+          ]
         },
         {
           "version": "12",
@@ -152,9 +160,9 @@
           "standard": "28 February 2025",
           "extended": "29 February 2028",
           "coveredPhases": [
-            "standard"
-          ],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+            "standard",
+            "extended"
+          ]
         },
         {
           "version": "11",
@@ -162,9 +170,9 @@
           "standard": "29 February 2024",
           "extended": "31 March 2027",
           "coveredPhases": [
-            "standard"
-          ],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+            "standard",
+            "extended"
+          ]
         },
         {
           "version": "10",
@@ -271,15 +279,17 @@
           "version": "17.6",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "standard": "31 October 2026",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "17.5",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "standard": "31 October 2026",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "16.16",
@@ -327,15 +337,17 @@
           "version": "16.10",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "standard": "31 October 2026",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "16.9",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "standard": "31 October 2026",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "15.20",
@@ -383,15 +395,17 @@
           "version": "15.14",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "standard": "31 October 2026",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "15.13",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "standard": "31 October 2026",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "14.25",
@@ -404,29 +418,33 @@
           "version": "14.24",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "standard": "February 28, 2027",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "14.23",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "standard": "28 February 2027",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "14.22",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "standard": "28 February 2027",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "14.21",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "standard": "28 February 2027",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "14.20",
@@ -439,36 +457,41 @@
           "version": "14.19",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "standard": "31 October 2026",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "14.18",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "standard": "31 October 2026",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "13.23",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "standard": "28 February 2026",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "12.22",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "standard": "28 February 2025",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "11.22",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "standard": "29 February 2024",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "13.23-rds.20260819",
@@ -604,24 +627,28 @@
       ],
       "recordedRows": 24,
       "datedRows": 24,
-      "existingRules": 2,
-      "exactDatedRules": 2,
+      "existingRules": 18,
+      "exactDatedRules": 18,
       "rows": [
         {
           "version": "9.7",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html",
           "standard": "31 July 2031",
           "extended": "31 July 2034",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard",
+            "extended"
+          ]
         },
         {
           "version": "8.4",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html",
           "standard": "31 July 2029",
           "extended": "31 July 2032",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard",
+            "extended"
+          ]
         },
         {
           "version": "8.0",
@@ -629,9 +656,9 @@
           "standard": "31 July 2026",
           "extended": "31 July 2029",
           "coveredPhases": [
-            "standard"
-          ],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+            "standard",
+            "extended"
+          ]
         },
         {
           "version": "5.7",
@@ -639,79 +666,89 @@
           "standard": "29 February 2024",
           "extended": "30 June 2029",
           "coveredPhases": [
-            "standard"
-          ],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+            "standard",
+            "extended"
+          ]
         },
         {
           "version": "9.7.4",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html",
           "standard": "18 November 2027",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "8.4.13",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html",
           "standard": "17 November 2027",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "8.4.11",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html",
           "standard": "21 August 2027",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "8.4.10",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html",
           "standard": "7 July 2027",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "8.4.9",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html",
           "standard": "8 May 2027",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "8.4.8",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html",
           "standard": "3 February 2027",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "8.4.7",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html",
           "standard": "30 November 2026",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "8.4.6",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html",
           "standard": "31 October 2026",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "8.4.5",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html",
           "standard": "31 October 2026",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "8.0.46",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html",
           "standard": "31 July 2026",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "8.0.46-RDS.20260908",
@@ -798,8 +835,8 @@
       ],
       "recordedRows": 33,
       "datedRows": 13,
-      "existingRules": 0,
-      "exactDatedRules": 0,
+      "existingRules": 13,
+      "exactDatedRules": 13,
       "rows": [
         {
           "version": "12.3",
@@ -833,15 +870,17 @@
           "version": "10.6",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html",
           "standard": "31 December 2026",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "10.5",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html",
           "standard": "31 August 2026",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "12.3.3",
@@ -882,15 +921,17 @@
           "version": "11.8.5",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html",
           "standard": "31 October 2026",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "11.8.3",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html",
           "standard": "31 October 2026",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "11.4.13",
@@ -917,22 +958,25 @@
           "version": "11.4.9",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html",
           "standard": "31 October 2026",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "11.4.8",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html",
           "standard": "31 October 2026",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "11.4.7",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html",
           "standard": "31 October 2026",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "10.11.19",
@@ -959,43 +1003,49 @@
           "version": "10.11.15",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html",
           "standard": "31 October 2026",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "10.11.14",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html",
           "standard": "31 October 2026",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "10.11.13",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html",
           "standard": "31 October 2026",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "10.6.28",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html",
           "standard": "31 December 2026",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "10.6.27",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html",
           "standard": "31 December 2026",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "10.6.25",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html",
           "standard": "31 December 2026",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "10.6.24",
@@ -1139,8 +1189,8 @@
       ],
       "recordedRows": 47,
       "datedRows": 47,
-      "existingRules": 4,
-      "exactDatedRules": 4,
+      "existingRules": 49,
+      "exactDatedRules": 47,
       "rows": [
         {
           "version": "11",
@@ -1192,7 +1242,9 @@
           "standard": "29 February 2028",
           "extended": "28 February 2031",
           "extendedReason": "Paid tier covers only the vendor's listed eligible minor versions.",
-          "coveredPhases": [],
+          "coveredPhases": [
+            "standard"
+          ],
           "reason": "A calendar phase has no exact range and date in the target registry."
         },
         {
@@ -1201,7 +1253,9 @@
           "standard": "28 February 2029",
           "extended": "28 February 2032",
           "extendedReason": "Paid tier covers only the vendor's listed eligible minor versions.",
-          "coveredPhases": [],
+          "coveredPhases": [
+            "standard"
+          ],
           "reason": "A calendar phase has no exact range and date in the target registry."
         },
         {
@@ -1210,7 +1264,9 @@
           "standard": "28 February 2030",
           "extended": "28 February 2033",
           "extendedReason": "Paid tier covers only the vendor's listed eligible minor versions.",
-          "coveredPhases": [],
+          "coveredPhases": [
+            "standard"
+          ],
           "reason": "A calendar phase has no exact range and date in the target registry."
         },
         {
@@ -1219,281 +1275,322 @@
           "standard": "28 February 2031",
           "extended": "28 February 2034",
           "extendedReason": "Paid tier covers only the vendor's listed eligible minor versions.",
-          "coveredPhases": [],
+          "coveredPhases": [
+            "standard"
+          ],
           "reason": "A calendar phase has no exact range and date in the target registry."
         },
         {
           "version": "18.6",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "standard": "28 February 2028",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "18.4",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "standard": "31 December 2027",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "18.3",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "standard": "30 November 2027",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "17.11",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "standard": "28 February 2028",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "17.10",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "standard": "31 December 2027",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "17.9",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "standard": "30 September 2027",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "17.7",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "standard": "28 February 2030",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "17.6",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "standard": "30 April 2027",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "17.5",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "standard": "31 December 2026",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "17.4",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "standard": "30 November 2026",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "16.15",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "standard": "28 February 2028",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "16.14",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "standard": "31 December 2027",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "16.13",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "standard": "30 September 2027",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "16.11",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "standard": "31 May 2027",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "16.10",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "standard": "30 April 2027",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "16.9",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "standard": "31 December 2026",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "16.8",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "standard": "28 February 2029",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "15.19",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "standard": "28 February 2028",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "15.18",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "standard": "31 December 2027",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "15.17",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "standard": "30 September 2027",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "15.15",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "standard": "31 May 2027",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "15.14",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "standard": "30 April 2027",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "15.13",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "standard": "31 December 2026",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "15.12",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "standard": "30 November 2026",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "15.10",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "standard": "29 February 2028",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "14.24",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "standard": "28 February 2027",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "14.23",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "standard": "28 February 2027",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "14.22",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "standard": "28 February 2027",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "14.20",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "standard": "28 February 2027",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "14.19",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "standard": "28 February 2027",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "14.18",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "standard": "31 December 2026",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "14.17",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "standard": "30 November 2026",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "14.6",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "standard": "28 February 2027",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "13.23",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "standard": "28 February 2026",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "13.9",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "standard": "28 February 2026",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "12.22",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "standard": "28 February 2025",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "12.9",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "standard": "28 February 2025",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "11.21",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "standard": "29 February 2024",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "11.9",
           "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "standard": "29 February 2024",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         }
       ]
     },
@@ -1510,8 +1607,8 @@
       ],
       "recordedRows": 18,
       "datedRows": 3,
-      "existingRules": 2,
-      "exactDatedRules": 2,
+      "existingRules": 3,
+      "exactDatedRules": 3,
       "rows": [
         {
           "version": "8.4",
@@ -1528,7 +1625,9 @@
           "standard": "30 April 2028",
           "extended": "31 July 2029",
           "extendedReason": "Paid tier covers only the vendor's listed eligible minor versions.",
-          "coveredPhases": [],
+          "coveredPhases": [
+            "standard"
+          ],
           "reason": "A calendar phase has no exact range and date in the target registry."
         },
         {
@@ -1651,16 +1750,18 @@
       ],
       "recordedRows": 7,
       "datedRows": 7,
-      "existingRules": 5,
-      "exactDatedRules": 2,
+      "existingRules": 17,
+      "exactDatedRules": 14,
       "rows": [
         {
           "version": "1.31",
           "source": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
           "standard": "2026-01-16",
           "extended": "2026-10-22",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard",
+            "extended"
+          ]
         },
         {
           "version": "1.32",
@@ -1668,9 +1769,9 @@
           "standard": "2026-04-27",
           "extended": "2027-02-11",
           "coveredPhases": [
-            "standard"
-          ],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+            "standard",
+            "extended"
+          ]
         },
         {
           "version": "1.33",
@@ -1678,41 +1779,49 @@
           "standard": "2026-08-12",
           "extended": "2027-06-12",
           "coveredPhases": [
-            "standard"
-          ],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+            "standard",
+            "extended"
+          ]
         },
         {
           "version": "1.34",
           "source": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
           "standard": "2027-01-25",
           "extended": "2027-11-25",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard",
+            "extended"
+          ]
         },
         {
           "version": "1.35",
           "source": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
           "standard": "2027-04-11",
           "extended": "2028-02-11",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard",
+            "extended"
+          ]
         },
         {
           "version": "1.36",
           "source": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
           "standard": "2027-08-09",
           "extended": "2028-06-09",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard",
+            "extended"
+          ]
         },
         {
           "version": "1.37",
           "source": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
           "standard": "2027-12-22",
           "extended": "2028-10-22",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard",
+            "extended"
+          ]
         }
       ]
     },
@@ -1729,7 +1838,7 @@
       ],
       "recordedRows": 10,
       "datedRows": 9,
-      "existingRules": 2,
+      "existingRules": 4,
       "exactDatedRules": 0,
       "rows": [
         {
@@ -2023,8 +2132,8 @@
       ],
       "recordedRows": 17,
       "datedRows": 2,
-      "existingRules": 7,
-      "exactDatedRules": 1,
+      "existingRules": 8,
+      "exactDatedRules": 2,
       "rows": [
         {
           "version": "1.32",
@@ -2088,8 +2197,9 @@
           "source": "https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions",
           "standard": "Aug 22, 2025",
           "extended": "Jul 2026",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "1.31",
@@ -2175,8 +2285,8 @@
       ],
       "recordedRows": 13,
       "datedRows": 13,
-      "existingRules": 1,
-      "exactDatedRules": 0,
+      "existingRules": 13,
+      "exactDatedRules": 12,
       "rows": [
         {
           "version": "19",
@@ -2189,89 +2299,105 @@
           "version": "18",
           "source": "https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-version-policy",
           "standard": "14-Nov-2030",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "17",
           "source": "https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-version-policy",
           "standard": "8-Nov-2029",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "16",
           "source": "https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-version-policy",
           "standard": "9-Nov-2028",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "15",
           "source": "https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-version-policy",
           "standard": "11-Nov-2027",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "14",
           "source": "https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-version-policy",
           "standard": "31-Jan-2027",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "13",
           "source": "https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-version-policy",
           "standard": "31-Jul-2026",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "12",
           "source": "https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-version-policy",
           "standard": "31-Jul-2026",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "11",
           "source": "https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-version-policy",
           "standard": "31-Jul-2026",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard"
+          ]
         },
         {
           "version": "11",
           "source": "https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/extended-support",
           "standard": "July 31, 2026",
           "extended": "March 31, 2027",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard",
+            "extended"
+          ]
         },
         {
           "version": "12",
           "source": "https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/extended-support",
           "standard": "July 31, 2026",
           "extended": "November 13, 2027",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard",
+            "extended"
+          ]
         },
         {
           "version": "13",
           "source": "https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/extended-support",
           "standard": "July 31, 2026",
           "extended": "November 12, 2028",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard",
+            "extended"
+          ]
         },
         {
           "version": "14",
           "source": "https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/extended-support",
           "standard": "January 31, 2027",
           "extended": "November 11, 2029",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard",
+            "extended"
+          ]
         }
       ]
     },
@@ -2288,8 +2414,8 @@
       ],
       "recordedRows": 2,
       "datedRows": 2,
-      "existingRules": 1,
-      "exactDatedRules": 1,
+      "existingRules": 4,
+      "exactDatedRules": 4,
       "rows": [
         {
           "version": "5.7",
@@ -2297,17 +2423,19 @@
           "standard": "September 30, 2026",
           "extended": "March 31, 2029",
           "coveredPhases": [
-            "standard"
-          ],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+            "standard",
+            "extended"
+          ]
         },
         {
           "version": "8.0",
           "source": "https://learn.microsoft.com/en-us/azure/mysql/flexible-server/concepts-supported-versions",
           "standard": "January 31, 2027",
           "extended": "May 31, 2029",
-          "coveredPhases": [],
-          "reason": "A calendar phase has no exact range and date in the target registry."
+          "coveredPhases": [
+            "standard",
+            "extended"
+          ]
         }
       ]
     }

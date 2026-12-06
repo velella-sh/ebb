@@ -2,7 +2,7 @@
   "asOf": "2026-04-01",
   "within": "90d",
   "since": "2026-01-01",
-  "count": 24,
+  "count": 28,
   "items": [
     {
       "ruleId": "container.alpine.eol-3.20-and-older",
@@ -469,6 +469,72 @@
       "reviewedAt": "2026-11-28"
     },
     {
+      "ruleId": "database.managed.aws-aurora.postgresql.13.23.standard",
+      "purl": "pkg:generic/aws-aurora/postgresql",
+      "ecosystem": "database",
+      "event": "end-of-support",
+      "title": "Amazon Aurora PostgreSQL 13.23 reaches the end of standard support",
+      "severity": "high",
+      "deadline": "2026-02-28",
+      "daysAgo": 32,
+      "estimated": false,
+      "replacement": null,
+      "sources": [
+        {
+          "title": "Amazon Aurora PostgreSQL calendar, 13.23: standard support",
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261129073710/https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
+          "archivedAt": "2026-11-29"
+        }
+      ],
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "ruleId": "database.managed.aws-aurora.postgresql.13.9.standard",
+      "purl": "pkg:generic/aws-aurora/postgresql",
+      "ecosystem": "database",
+      "event": "end-of-support",
+      "title": "Amazon Aurora PostgreSQL 13.9 reaches the end of standard support",
+      "severity": "high",
+      "deadline": "2026-02-28",
+      "daysAgo": 32,
+      "estimated": false,
+      "replacement": null,
+      "sources": [
+        {
+          "title": "Amazon Aurora PostgreSQL calendar, 13.9: standard support",
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261129073710/https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
+          "archivedAt": "2026-11-29"
+        }
+      ],
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "ruleId": "database.managed.aws-rds.postgres.13.23.standard",
+      "purl": "pkg:generic/aws-rds/postgres",
+      "ecosystem": "database",
+      "event": "end-of-support",
+      "title": "Amazon RDS for PostgreSQL 13.23 reaches the end of standard support",
+      "severity": "high",
+      "deadline": "2026-02-28",
+      "daysAgo": 32,
+      "estimated": false,
+      "replacement": null,
+      "sources": [
+        {
+          "title": "Amazon RDS for PostgreSQL calendar, 13.23: standard support",
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
+          "archivedAt": "2026-12-02"
+        }
+      ],
+      "reviewedAt": "2026-12-06"
+    },
+    {
       "ruleId": "kubernetes.release.end-of-life-1.32",
       "purl": "pkg:generic/kubernetes",
       "ecosystem": "kubernetes",
@@ -677,6 +743,26 @@
         }
       ],
       "reviewedAt": "2026-11-28"
+    },
+    {
+      "ruleId": "kubernetes.managed.google-gke.1.31.0.standard",
+      "purl": "pkg:generic/google-gke",
+      "ecosystem": "kubernetes",
+      "event": "end-of-support",
+      "title": "Google Kubernetes Engine 1.31 reaches the end of standard support",
+      "severity": "high",
+      "deadline": "2026-01-16",
+      "daysAgo": 75,
+      "estimated": false,
+      "replacement": "Plan an upgrade to Google Kubernetes Engine 1.37.",
+      "sources": [
+        {
+          "title": "Google Kubernetes Engine calendar, 1.31: standard support",
+          "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "reviewedAt": "2026-12-06"
     }
   ]
 }

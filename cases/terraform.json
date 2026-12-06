@@ -3,17 +3,17 @@
     {
       "purl": "pkg:generic/amazon-eks",
       "version": "1.33.0",
-      "rules": ["kubernetes.amazon-eks.1-33"]
+      "rules": ["kubernetes.amazon-eks.1-33", "kubernetes.managed.amazon-eks.1.33.0.extended"]
     },
     {
       "purl": "pkg:generic/amazon-eks",
       "version": "1.34.0",
-      "rules": ["kubernetes.amazon-eks.1-34"]
+      "rules": ["kubernetes.amazon-eks.1-34", "kubernetes.managed.amazon-eks.1.34.0.extended"]
     },
     {
       "purl": "pkg:generic/amazon-eks",
       "version": "1.32.0",
-      "rules": ["kubernetes.amazon-eks.1-32"]
+      "rules": ["kubernetes.amazon-eks.1-32", "kubernetes.managed.amazon-eks.1.32.0.extended"]
     },
     {
       "purl": "pkg:generic/amazon-eks",
@@ -23,17 +23,17 @@
     {
       "purl": "pkg:generic/google-kubernetes-engine",
       "version": "1.33.0",
-      "rules": ["kubernetes.google-gke.1.33"]
+      "rules": ["kubernetes.google-gke.1.33", "kubernetes.managed.google-gke.1.33.0.extended"]
     },
     {
       "purl": "pkg:generic/google-kubernetes-engine",
       "version": "1.34.0",
-      "rules": []
+      "rules": ["kubernetes.managed.google-gke.1.34.0.standard", "kubernetes.managed.google-gke.1.34.0.extended"]
     },
     {
       "purl": "pkg:generic/google-kubernetes-engine",
       "version": "1.32.0",
-      "rules": ["kubernetes.google-gke.1.32"]
+      "rules": ["kubernetes.google-gke.1.32", "kubernetes.managed.google-gke.1.32.0.extended"]
     },
     {
       "purl": "pkg:generic/azure-kubernetes-service",
@@ -207,7 +207,11 @@
     {
       "purl": "pkg:generic/google-kubernetes-engine",
       "version": "1.31.0",
-      "rules": ["kubernetes.google-gke.1.31"]
+      "rules": [
+        "kubernetes.google-gke.1.31",
+        "kubernetes.managed.google-gke.1.31.0.standard",
+        "kubernetes.managed.google-gke.1.31.0.extended"
+      ]
     },
     {
       "purl": "pkg:generic/google-kubernetes-engine",
@@ -222,7 +226,7 @@
     {
       "purl": "pkg:generic/azure-kubernetes-service",
       "version": "1.30.0",
-      "rules": ["kubernetes.azure-aks.1-30"]
+      "rules": ["kubernetes.azure-aks.1-30", "kubernetes.managed.azure-aks.1.30.0.standard"]
     },
     {
       "purl": "pkg:generic/azure-kubernetes-service",

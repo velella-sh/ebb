@@ -1,4 +1,4 @@
-Recent deadlines within 90d (as of 2026-04-01, since 2026-01-01): 24 events
+Recent deadlines within 90d (as of 2026-04-01, since 2026-01-01): 28 events
 
 - 2026-04-01 (0d ago) [high] pkg:docker/library/alpine
     Rule: container.alpine.eol-3.20-and-older (end-of-life) - Alpine Linux image release lines 3.20 and older are end-of-life
@@ -50,6 +50,12 @@ Recent deadlines within 90d (as of 2026-04-01, since 2026-01-01): 24 events
 - 2026-02-28 (32d ago) [high] pkg:generic/aws-rds/postgres
     Rule: database.aws-rds-postgres.end-of-support-13 (end-of-support) - RDS for PostgreSQL 13 is past end of standard support
     Replacement: PostgreSQL 15 or later
+- 2026-02-28 (32d ago) [high] pkg:generic/aws-aurora/postgresql
+    Rule: database.managed.aws-aurora.postgresql.13.23.standard (end-of-support) - Amazon Aurora PostgreSQL 13.23 reaches the end of standard support
+- 2026-02-28 (32d ago) [high] pkg:generic/aws-aurora/postgresql
+    Rule: database.managed.aws-aurora.postgresql.13.9.standard (end-of-support) - Amazon Aurora PostgreSQL 13.9 reaches the end of standard support
+- 2026-02-28 (32d ago) [high] pkg:generic/aws-rds/postgres
+    Rule: database.managed.aws-rds.postgres.13.23.standard (end-of-support) - Amazon RDS for PostgreSQL 13.23 reaches the end of standard support
 - 2026-02-28 (32d ago) [high] pkg:generic/kubernetes
     Rule: kubernetes.release.end-of-life-1.32 (end-of-life) - Kubernetes 1.32 is end-of-life
     Replacement: Kubernetes 1.34 or later
@@ -70,3 +76,6 @@ Recent deadlines within 90d (as of 2026-04-01, since 2026-01-01): 24 events
 - 2026-01-31 (60d ago) [high] pkg:generic/aws-elasticache/redis
     Rule: database.aws-elasticache-redis.end-of-support-5 (end-of-support) - ElastiCache for Redis OSS 5 is past end of standard support
     Replacement: Valkey or Redis OSS 7.1 or later
+- 2026-01-16 (75d ago) [high] pkg:generic/google-gke
+    Rule: kubernetes.managed.google-gke.1.31.0.standard (end-of-support) - Google Kubernetes Engine 1.31 reaches the end of standard support
+    Replacement: Plan an upgrade to Google Kubernetes Engine 1.37.

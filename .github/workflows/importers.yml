@@ -129,8 +129,7 @@ jobs:
           && (matrix.importer != 'php-2' || vars.EBB_PACKAGIST_RANKED == 'true')
           && (matrix.importer != 'container-tags' || vars.EBB_CONTAINER_TAGS == 'true')
           && (!startsWith(matrix.importer, 'managed-')
-          || (vars.EBB_MANAGED_CALENDARS == 'true'
-          && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)))
+          || github.ref == format('refs/heads/{0}', github.event.repository.default_branch))
         env:
           IMPORTER: ${{ matrix.importer }}
           GH_TOKEN: ${{ contains(fromJSON('["actions-archived","container-tags","terraform-1"]'), matrix.importer) && github.token || '' }}
@@ -303,8 +302,7 @@ jobs:
           steps.fetch.outcome == 'success'
           && (matrix.importer != 'php-2' || vars.EBB_PACKAGIST_RANKED == 'true')
           && (!startsWith(matrix.importer, 'managed-')
-          || (vars.EBB_MANAGED_CALENDARS == 'true'
-          && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)))
+          || github.ref == format('refs/heads/{0}', github.event.repository.default_branch))
           && (!contains(fromJSON('["kubernetes-gates","helm-deprecated"]'), matrix.importer)
           || (vars.EBB_K8S_HELM_REMOVALS == 'true' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)))
           && ((!startsWith(matrix.importer, 'pypi-') && !contains(fromJSON('["actions-archived","runner-images","php-2","container-tags"]'), matrix.importer))

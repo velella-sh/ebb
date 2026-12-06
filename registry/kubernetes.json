@@ -23153,6 +23153,1106 @@
         "reason": "vendor-names-none",
         "source": "https://steve.hipwell.xyz/helm-charts/index.yaml"
       }
+    },
+    {
+      "id": "kubernetes.managed.amazon-eks.1.32.0.extended",
+      "ecosystem": "kubernetes",
+      "purl": "pkg:generic/amazon-eks",
+      "vers": "vers:semver/>=1.32.0|<1.33.0",
+      "event": "end-of-extended-support",
+      "title": "Amazon EKS 1.32 reaches the end of extended support",
+      "summary": "Amazon EKS lists 2027-03-23 as the extended support boundary for 1.32.",
+      "severity": "low",
+      "deadline": "2027-03-23",
+      "sources": [
+        {
+          "title": "Amazon EKS calendar, 1.32: extended support",
+          "url": "https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261120100244/https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html",
+          "archivedAt": "2026-11-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "managed-aws-kubernetes",
+        "checks": [
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "managed-calendars-recording@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "managed-calendars-parser@0.2.1"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "ebb-lint-rules@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The provider calendar supplies the date. Corroboration is pending.",
+      "singleSource": {
+        "reason": "second-source-unavailable",
+        "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
+      }
+    },
+    {
+      "id": "kubernetes.managed.amazon-eks.1.33.0.extended",
+      "ecosystem": "kubernetes",
+      "purl": "pkg:generic/amazon-eks",
+      "vers": "vers:semver/>=1.33.0|<1.34.0",
+      "event": "end-of-extended-support",
+      "title": "Amazon EKS 1.33 reaches the end of extended support",
+      "summary": "Amazon EKS lists 2027-07-29 as the extended support boundary for 1.33.",
+      "severity": "low",
+      "deadline": "2027-07-29",
+      "sources": [
+        {
+          "title": "Amazon EKS calendar, 1.33: extended support",
+          "url": "https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261120100244/https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html",
+          "archivedAt": "2026-11-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "managed-aws-kubernetes",
+        "checks": [
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "managed-calendars-recording@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "managed-calendars-parser@0.2.1"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "ebb-lint-rules@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The provider calendar supplies the date. Corroboration is pending.",
+      "singleSource": {
+        "reason": "second-source-unavailable",
+        "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
+      }
+    },
+    {
+      "id": "kubernetes.managed.amazon-eks.1.34.0.extended",
+      "ecosystem": "kubernetes",
+      "purl": "pkg:generic/amazon-eks",
+      "vers": "vers:semver/>=1.34.0|<1.35.0",
+      "event": "end-of-extended-support",
+      "title": "Amazon EKS 1.34 reaches the end of extended support",
+      "summary": "Amazon EKS lists 2027-12-02 as the extended support boundary for 1.34.",
+      "severity": "low",
+      "deadline": "2027-12-02",
+      "sources": [
+        {
+          "title": "Amazon EKS calendar, 1.34: extended support",
+          "url": "https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261120100244/https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html",
+          "archivedAt": "2026-11-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "managed-aws-kubernetes",
+        "checks": [
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "managed-calendars-recording@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "managed-calendars-parser@0.2.1"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "ebb-lint-rules@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The provider calendar supplies the date. Corroboration is pending.",
+      "singleSource": {
+        "reason": "second-source-unavailable",
+        "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
+      }
+    },
+    {
+      "id": "kubernetes.managed.amazon-eks.1.35.0.extended",
+      "ecosystem": "kubernetes",
+      "purl": "pkg:generic/amazon-eks",
+      "vers": "vers:semver/>=1.35.0|<1.36.0",
+      "event": "end-of-extended-support",
+      "title": "Amazon EKS 1.35 reaches the end of extended support",
+      "summary": "Amazon EKS lists 2028-03-27 as the extended support boundary for 1.35.",
+      "severity": "low",
+      "deadline": "2028-03-27",
+      "sources": [
+        {
+          "title": "Amazon EKS calendar, 1.35: extended support",
+          "url": "https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261120100244/https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html",
+          "archivedAt": "2026-11-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "managed-aws-kubernetes",
+        "checks": [
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "managed-calendars-recording@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "managed-calendars-parser@0.2.1"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "ebb-lint-rules@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The provider calendar supplies the date. Corroboration is pending.",
+      "singleSource": {
+        "reason": "second-source-unavailable",
+        "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
+      }
+    },
+    {
+      "id": "kubernetes.managed.amazon-eks.1.36.0.extended",
+      "ecosystem": "kubernetes",
+      "purl": "pkg:generic/amazon-eks",
+      "vers": "vers:semver/>=1.36.0|<1.37.0",
+      "event": "end-of-extended-support",
+      "title": "Amazon EKS 1.36 reaches the end of extended support",
+      "summary": "Amazon EKS lists 2028-08-02 as the extended support boundary for 1.36.",
+      "severity": "low",
+      "deadline": "2028-08-02",
+      "sources": [
+        {
+          "title": "Amazon EKS calendar, 1.36: extended support",
+          "url": "https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261120100244/https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html",
+          "archivedAt": "2026-11-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "managed-aws-kubernetes",
+        "checks": [
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "managed-calendars-recording@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "managed-calendars-parser@0.2.1"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "ebb-lint-rules@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The provider calendar supplies the date. Corroboration is pending.",
+      "singleSource": {
+        "reason": "second-source-unavailable",
+        "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
+      }
+    },
+    {
+      "id": "kubernetes.managed.amazon-eks.1.37.0.extended",
+      "ecosystem": "kubernetes",
+      "purl": "pkg:generic/amazon-eks",
+      "vers": "vers:semver/>=1.37.0|<1.38.0",
+      "event": "end-of-extended-support",
+      "title": "Amazon EKS 1.37 reaches the end of extended support",
+      "summary": "Amazon EKS lists 2028-12-01 as the extended support boundary for 1.37.",
+      "severity": "low",
+      "deadline": "2028-12-01",
+      "sources": [
+        {
+          "title": "Amazon EKS calendar, 1.37: extended support",
+          "url": "https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261120100244/https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html",
+          "archivedAt": "2026-11-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "managed-aws-kubernetes",
+        "checks": [
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "managed-calendars-recording@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "managed-calendars-parser@0.2.1"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "ebb-lint-rules@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The provider calendar supplies the date. Corroboration is pending.",
+      "singleSource": {
+        "reason": "second-source-unavailable",
+        "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
+      }
+    },
+    {
+      "id": "kubernetes.managed.amazon-eks.1.37.0.standard",
+      "ecosystem": "kubernetes",
+      "purl": "pkg:generic/amazon-eks",
+      "vers": "vers:semver/>=1.37.0|<1.38.0",
+      "event": "scheduled-end-of-life",
+      "title": "Amazon EKS 1.37 reaches the end of standard support",
+      "summary": "Amazon EKS lists 2027-12-01 as the standard support boundary for 1.37.",
+      "severity": "low",
+      "deadline": "2027-12-01",
+      "sources": [
+        {
+          "title": "Amazon EKS calendar, 1.37: standard support",
+          "url": "https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261120100244/https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html",
+          "archivedAt": "2026-11-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "managed-aws-kubernetes",
+        "checks": [
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "managed-calendars-recording@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "managed-calendars-parser@0.2.1"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "ebb-lint-rules@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The provider calendar supplies the date. Corroboration is pending.",
+      "singleSource": {
+        "reason": "second-source-unavailable",
+        "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
+      }
+    },
+    {
+      "id": "kubernetes.managed.google-gke.1.31.0.extended",
+      "ecosystem": "kubernetes",
+      "purl": "pkg:generic/google-gke",
+      "vers": "vers:semver/>=1.31.0|<1.32.0",
+      "event": "end-of-extended-support",
+      "title": "Google Kubernetes Engine 1.31 reaches the end of extended support",
+      "summary": "Google Kubernetes Engine lists 2026-10-22 as the extended support boundary for 1.31.",
+      "severity": "low",
+      "deadline": "2026-10-22",
+      "sources": [
+        {
+          "title": "Google Kubernetes Engine calendar, 1.31: extended support",
+          "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "managed-google-kubernetes",
+        "checks": [
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "managed-calendars-recording@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "managed-calendars-parser@0.2.1"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "ebb-lint-rules@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The provider calendar supplies the date. Corroboration is pending.",
+      "singleSource": {
+        "reason": "second-source-unavailable",
+        "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
+      }
+    },
+    {
+      "id": "kubernetes.managed.google-gke.1.31.0.standard",
+      "ecosystem": "kubernetes",
+      "purl": "pkg:generic/google-gke",
+      "vers": "vers:semver/>=1.31.0|<1.32.0",
+      "event": "end-of-support",
+      "title": "Google Kubernetes Engine 1.31 reaches the end of standard support",
+      "summary": "Google Kubernetes Engine lists 2026-01-16 as the standard support boundary for 1.31.",
+      "severity": "high",
+      "replacement": "Plan an upgrade to Google Kubernetes Engine 1.37.",
+      "deadline": "2026-01-16",
+      "sources": [
+        {
+          "title": "Google Kubernetes Engine calendar, 1.31: standard support",
+          "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "managed-google-kubernetes",
+        "checks": [
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "managed-calendars-recording@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "managed-calendars-parser@0.2.1"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "ebb-lint-rules@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The provider calendar supplies the date. Corroboration is pending.",
+      "singleSource": {
+        "reason": "second-source-unavailable",
+        "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
+      }
+    },
+    {
+      "id": "kubernetes.managed.google-gke.1.32.0.extended",
+      "ecosystem": "kubernetes",
+      "purl": "pkg:generic/google-gke",
+      "vers": "vers:semver/>=1.32.0|<1.33.0",
+      "event": "end-of-extended-support",
+      "title": "Google Kubernetes Engine 1.32 reaches the end of extended support",
+      "summary": "Google Kubernetes Engine lists 2027-02-11 as the extended support boundary for 1.32.",
+      "severity": "low",
+      "deadline": "2027-02-11",
+      "sources": [
+        {
+          "title": "Google Kubernetes Engine calendar, 1.32: extended support",
+          "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "managed-google-kubernetes",
+        "checks": [
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "managed-calendars-recording@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "managed-calendars-parser@0.2.1"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "ebb-lint-rules@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The provider calendar supplies the date. Corroboration is pending.",
+      "singleSource": {
+        "reason": "second-source-unavailable",
+        "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
+      }
+    },
+    {
+      "id": "kubernetes.managed.google-gke.1.33.0.extended",
+      "ecosystem": "kubernetes",
+      "purl": "pkg:generic/google-gke",
+      "vers": "vers:semver/>=1.33.0|<1.34.0",
+      "event": "end-of-extended-support",
+      "title": "Google Kubernetes Engine 1.33 reaches the end of extended support",
+      "summary": "Google Kubernetes Engine lists 2027-06-12 as the extended support boundary for 1.33.",
+      "severity": "low",
+      "deadline": "2027-06-12",
+      "sources": [
+        {
+          "title": "Google Kubernetes Engine calendar, 1.33: extended support",
+          "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "managed-google-kubernetes",
+        "checks": [
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "managed-calendars-recording@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "managed-calendars-parser@0.2.1"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "ebb-lint-rules@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The provider calendar supplies the date. Corroboration is pending.",
+      "singleSource": {
+        "reason": "second-source-unavailable",
+        "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
+      }
+    },
+    {
+      "id": "kubernetes.managed.google-gke.1.34.0.extended",
+      "ecosystem": "kubernetes",
+      "purl": "pkg:generic/google-gke",
+      "vers": "vers:semver/>=1.34.0|<1.35.0",
+      "event": "end-of-extended-support",
+      "title": "Google Kubernetes Engine 1.34 reaches the end of extended support",
+      "summary": "Google Kubernetes Engine lists 2027-11-25 as the extended support boundary for 1.34.",
+      "severity": "low",
+      "deadline": "2027-11-25",
+      "sources": [
+        {
+          "title": "Google Kubernetes Engine calendar, 1.34: extended support",
+          "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "managed-google-kubernetes",
+        "checks": [
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "managed-calendars-recording@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "managed-calendars-parser@0.2.1"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "ebb-lint-rules@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The provider calendar supplies the date. Corroboration is pending.",
+      "singleSource": {
+        "reason": "second-source-unavailable",
+        "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
+      }
+    },
+    {
+      "id": "kubernetes.managed.google-gke.1.34.0.standard",
+      "ecosystem": "kubernetes",
+      "purl": "pkg:generic/google-gke",
+      "vers": "vers:semver/>=1.34.0|<1.35.0",
+      "event": "scheduled-end-of-life",
+      "title": "Google Kubernetes Engine 1.34 reaches the end of standard support",
+      "summary": "Google Kubernetes Engine lists 2027-01-25 as the standard support boundary for 1.34.",
+      "severity": "low",
+      "replacement": "Plan an upgrade to Google Kubernetes Engine 1.37.",
+      "deadline": "2027-01-25",
+      "sources": [
+        {
+          "title": "Google Kubernetes Engine calendar, 1.34: standard support",
+          "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "managed-google-kubernetes",
+        "checks": [
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "managed-calendars-recording@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "managed-calendars-parser@0.2.1"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "ebb-lint-rules@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The provider calendar supplies the date. Corroboration is pending.",
+      "singleSource": {
+        "reason": "second-source-unavailable",
+        "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
+      }
+    },
+    {
+      "id": "kubernetes.managed.google-gke.1.35.0.extended",
+      "ecosystem": "kubernetes",
+      "purl": "pkg:generic/google-gke",
+      "vers": "vers:semver/>=1.35.0|<1.36.0",
+      "event": "end-of-extended-support",
+      "title": "Google Kubernetes Engine 1.35 reaches the end of extended support",
+      "summary": "Google Kubernetes Engine lists 2028-02-11 as the extended support boundary for 1.35.",
+      "severity": "low",
+      "deadline": "2028-02-11",
+      "sources": [
+        {
+          "title": "Google Kubernetes Engine calendar, 1.35: extended support",
+          "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "managed-google-kubernetes",
+        "checks": [
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "managed-calendars-recording@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "managed-calendars-parser@0.2.1"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "ebb-lint-rules@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The provider calendar supplies the date. Corroboration is pending.",
+      "singleSource": {
+        "reason": "second-source-unavailable",
+        "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
+      }
+    },
+    {
+      "id": "kubernetes.managed.google-gke.1.35.0.standard",
+      "ecosystem": "kubernetes",
+      "purl": "pkg:generic/google-gke",
+      "vers": "vers:semver/>=1.35.0|<1.36.0",
+      "event": "scheduled-end-of-life",
+      "title": "Google Kubernetes Engine 1.35 reaches the end of standard support",
+      "summary": "Google Kubernetes Engine lists 2027-04-11 as the standard support boundary for 1.35.",
+      "severity": "low",
+      "replacement": "Plan an upgrade to Google Kubernetes Engine 1.37.",
+      "deadline": "2027-04-11",
+      "sources": [
+        {
+          "title": "Google Kubernetes Engine calendar, 1.35: standard support",
+          "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "managed-google-kubernetes",
+        "checks": [
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "managed-calendars-recording@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "managed-calendars-parser@0.2.1"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "ebb-lint-rules@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The provider calendar supplies the date. Corroboration is pending.",
+      "singleSource": {
+        "reason": "second-source-unavailable",
+        "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
+      }
+    },
+    {
+      "id": "kubernetes.managed.google-gke.1.36.0.extended",
+      "ecosystem": "kubernetes",
+      "purl": "pkg:generic/google-gke",
+      "vers": "vers:semver/>=1.36.0|<1.37.0",
+      "event": "end-of-extended-support",
+      "title": "Google Kubernetes Engine 1.36 reaches the end of extended support",
+      "summary": "Google Kubernetes Engine lists 2028-06-09 as the extended support boundary for 1.36.",
+      "severity": "low",
+      "deadline": "2028-06-09",
+      "sources": [
+        {
+          "title": "Google Kubernetes Engine calendar, 1.36: extended support",
+          "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "managed-google-kubernetes",
+        "checks": [
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "managed-calendars-recording@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "managed-calendars-parser@0.2.1"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "ebb-lint-rules@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The provider calendar supplies the date. Corroboration is pending.",
+      "singleSource": {
+        "reason": "second-source-unavailable",
+        "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
+      }
+    },
+    {
+      "id": "kubernetes.managed.google-gke.1.36.0.standard",
+      "ecosystem": "kubernetes",
+      "purl": "pkg:generic/google-gke",
+      "vers": "vers:semver/>=1.36.0|<1.37.0",
+      "event": "scheduled-end-of-life",
+      "title": "Google Kubernetes Engine 1.36 reaches the end of standard support",
+      "summary": "Google Kubernetes Engine lists 2027-08-09 as the standard support boundary for 1.36.",
+      "severity": "low",
+      "replacement": "Plan an upgrade to Google Kubernetes Engine 1.37.",
+      "deadline": "2027-08-09",
+      "sources": [
+        {
+          "title": "Google Kubernetes Engine calendar, 1.36: standard support",
+          "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "managed-google-kubernetes",
+        "checks": [
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "managed-calendars-recording@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "managed-calendars-parser@0.2.1"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "ebb-lint-rules@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The provider calendar supplies the date. Corroboration is pending.",
+      "singleSource": {
+        "reason": "second-source-unavailable",
+        "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
+      }
+    },
+    {
+      "id": "kubernetes.managed.google-gke.1.37.0.extended",
+      "ecosystem": "kubernetes",
+      "purl": "pkg:generic/google-gke",
+      "vers": "vers:semver/>=1.37.0|<1.38.0",
+      "event": "end-of-extended-support",
+      "title": "Google Kubernetes Engine 1.37 reaches the end of extended support",
+      "summary": "Google Kubernetes Engine lists 2028-10-22 as the extended support boundary for 1.37.",
+      "severity": "low",
+      "deadline": "2028-10-22",
+      "sources": [
+        {
+          "title": "Google Kubernetes Engine calendar, 1.37: extended support",
+          "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "managed-google-kubernetes",
+        "checks": [
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "managed-calendars-recording@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "managed-calendars-parser@0.2.1"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "ebb-lint-rules@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The provider calendar supplies the date. Corroboration is pending.",
+      "singleSource": {
+        "reason": "second-source-unavailable",
+        "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
+      }
+    },
+    {
+      "id": "kubernetes.managed.google-gke.1.37.0.standard",
+      "ecosystem": "kubernetes",
+      "purl": "pkg:generic/google-gke",
+      "vers": "vers:semver/>=1.37.0|<1.38.0",
+      "event": "scheduled-end-of-life",
+      "title": "Google Kubernetes Engine 1.37 reaches the end of standard support",
+      "summary": "Google Kubernetes Engine lists 2027-12-22 as the standard support boundary for 1.37.",
+      "severity": "low",
+      "deadline": "2027-12-22",
+      "sources": [
+        {
+          "title": "Google Kubernetes Engine calendar, 1.37: standard support",
+          "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "managed-google-kubernetes",
+        "checks": [
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "managed-calendars-recording@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "managed-calendars-parser@0.2.1"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "ebb-lint-rules@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The provider calendar supplies the date. Corroboration is pending.",
+      "singleSource": {
+        "reason": "second-source-unavailable",
+        "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
+      }
+    },
+    {
+      "id": "kubernetes.managed.azure-aks.1.30.0.standard",
+      "ecosystem": "kubernetes",
+      "purl": "pkg:generic/azure-aks",
+      "vers": "vers:semver/>=1.30.0|<1.31.0",
+      "event": "end-of-support",
+      "title": "Azure Kubernetes Service 1.30 reaches the end of standard support",
+      "summary": "Azure Kubernetes Service lists 2025-08-22 as the standard support boundary for 1.30.",
+      "severity": "high",
+      "deadline": "2025-08-22",
+      "sources": [
+        {
+          "title": "Azure Kubernetes Service calendar, 1.30: standard support",
+          "url": "https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261119191836/https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions",
+          "archivedAt": "2026-11-19"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "managed-azure-kubernetes",
+        "checks": [
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "managed-calendars-recording@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "managed-calendars-parser@0.2.1"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "ebb-lint-rules@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The provider calendar supplies the date. Corroboration is pending.",
+      "singleSource": {
+        "reason": "second-source-unavailable",
+        "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
+      }
     }
   ]
 }

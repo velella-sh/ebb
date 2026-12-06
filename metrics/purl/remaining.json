@@ -10,7 +10,7 @@
   },
   {
     "purl": "pkg:generic/amazon-eks",
-    "rules": 7,
+    "rules": 14,
     "reasonClass": "managed-service",
     "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
     "references": [
@@ -38,7 +38,7 @@
   },
   {
     "purl": "pkg:generic/aws-aurora/mysql",
-    "rules": 2,
+    "rules": 3,
     "reasonClass": "managed-service",
     "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
     "references": [
@@ -48,7 +48,7 @@
   },
   {
     "purl": "pkg:generic/aws-aurora/postgresql",
-    "rules": 6,
+    "rules": 49,
     "reasonClass": "managed-service",
     "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
     "references": [
@@ -587,8 +587,18 @@
     ]
   },
   {
+    "purl": "pkg:generic/aws-rds/mariadb",
+    "rules": 13,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
     "purl": "pkg:generic/aws-rds/mysql",
-    "rules": 2,
+    "rules": 18,
     "reasonClass": "managed-service",
     "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
     "references": [
@@ -598,7 +608,7 @@
   },
   {
     "purl": "pkg:generic/aws-rds/postgres",
-    "rules": 8,
+    "rules": 33,
     "reasonClass": "managed-service",
     "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
     "references": [
@@ -608,7 +618,7 @@
   },
   {
     "purl": "pkg:generic/azure-aks",
-    "rules": 7,
+    "rules": 8,
     "reasonClass": "managed-service",
     "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
     "references": [
@@ -678,7 +688,7 @@
   },
   {
     "purl": "pkg:generic/azure-database-mysql",
-    "rules": 1,
+    "rules": 4,
     "reasonClass": "managed-service",
     "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
     "references": [
@@ -688,7 +698,7 @@
   },
   {
     "purl": "pkg:generic/azure-database-postgresql",
-    "rules": 3,
+    "rules": 13,
     "reasonClass": "managed-service",
     "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
     "references": [
@@ -1572,7 +1582,7 @@
   },
   {
     "purl": "pkg:generic/google-gke",
-    "rules": 5,
+    "rules": 17,
     "reasonClass": "managed-service",
     "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
     "references": [
