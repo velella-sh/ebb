@@ -115,8 +115,9 @@ The coverage report counts confirmed references in the rule data, including each
 | Baseline, December 5, 2026 (synthetic URLs only) | 1,662 | 0 (1,292 synthetic) | 0% |
 | Before the December 6, 2026 backfill | 4,717 | 3,514 | 74.50% |
 | After the backfill | 4,717 | 4,420 | 93.70% |
+| Follow-up backfill & commit permalinks (December 6, 2026) | 4,781 | 4,543 | 95.02% |
 
-The backfill replaced synthetic timestamps with captures the Wayback index lists and that replay at the exact timestamp. 297 source rows (242 distinct URLs) still have no confirmed capture: 108 rows keep a synthetic timestamp and 189 rows have no archive URL. Wayback's capture request endpoint answered HTTP 520 for every request during the backfill, so pages the index did not already list stayed unarchived. The coverage command exits unsuccessfully until every source row carries a confirmed reference, and the test suite does not yet require full coverage.
+The backfill replaced synthetic timestamps with captures the Wayback index lists and that replay at the exact timestamp, and resolved GitHub and GitLab blob/raw URLs to immutable commit permalinks. 238 source rows still have no confirmed capture because Wayback's capture request endpoint answered HTTP 520 and `archive.ph` submission is CAPTCHA-gated, so pages without an existing index capture stayed unarchived. The coverage command exits unsuccessfully until every source row carries a confirmed reference, and the test suite does not yet require full coverage.
 
 The weekly archive workflow looks up existing captures and requests a new capture when the index reports none. Each run processes a bounded batch and requires a successful replay at the indexed URL and capture time before it proposes captures in one pull request. The workflow report lists URLs it could not verify and captures more than 30 days from the source's recorded access date.
 
