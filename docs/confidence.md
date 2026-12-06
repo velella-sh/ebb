@@ -53,15 +53,15 @@ The previous reader could derive `confirmed` from an official-source URL and a r
 <!-- ebb-confidence-counts:start -->
 | Registry | Confirmed | Likely | Tentative | Without explicit |
 |---|---:|---:|---:|---:|
-| android | 5 / 0 | 1 / 6 | 0 / 0 | 0 |
+| android | 5 / 1 | 1 / 6 | 0 / 0 | 0 |
 | ci-images | 5 / 0 | 0 / 5 | 0 / 0 | 0 |
 | container | 28 / 0 | 25 / 90 | 4 / 4 | 0 |
-| cpp | 5 / 0 | 0 / 5 | 0 / 0 | 0 |
+| cpp | 5 / 3 | 0 / 5 | 0 / 0 | 0 |
 | dart | 14 / 0 | 1 / 15 | 0 / 0 | 0 |
 | database | 16 / 0 | 33 / 194 | 2 / 2 | 0 |
 | deno | 8 / 0 | 0 / 8 | 0 / 0 | 0 |
 | dotnet | 14 / 0 | 9 / 827 | 0 / 0 | 0 |
-| elixir | 5 / 0 | 0 / 5 | 0 / 0 | 0 |
+| elixir | 5 / 2 | 0 / 5 | 0 / 0 | 0 |
 | github-actions | 54 / 0 | 0 / 120 | 0 / 0 | 0 |
 | go | 14 / 0 | 0 / 208 | 0 / 0 | 0 |
 | infrastructure | 0 / 0 | 22 / 22 | 0 / 0 | 0 |
@@ -73,11 +73,11 @@ The previous reader could derive `confirmed` from an official-source URL and a r
 | php | 25 / 235 | 0 / 25 | 0 / 0 | 0 |
 | python | 137 / 21 | 1 / 162 | 0 / 1 | 0 |
 | ruby | 19 / 0 | 0 / 19 | 0 / 0 | 0 |
-| rust | 5 / 0 | 1 / 6 | 0 / 0 | 0 |
-| scala | 3 / 0 | 0 / 3 | 0 / 0 | 0 |
+| rust | 5 / 1 | 1 / 6 | 0 / 0 | 0 |
+| scala | 3 / 5 | 0 / 4 | 0 / 0 | 0 |
 | serverless | 138 / 99 | 0 / 39 | 0 / 0 | 0 |
-| shell | 5 / 0 | 2 / 7 | 0 / 0 | 0 |
-| swift | 3 / 0 | 0 / 3 | 0 / 0 | 0 |
+| shell | 5 / 1 | 2 / 7 | 0 / 0 | 0 |
+| swift | 3 / 3 | 0 / 3 | 0 / 0 | 0 |
 | terraform | 23 / 5 | 10 / 18 | 0 / 0 | 0 |
-| **Total** | 726 / 443 | 190 / 2223 | 6 / 7 | 0 |
+| **Total** | 726 / 459 | 190 / 2224 | 6 / 7 | 0 |
 <!-- ebb-confidence-counts:end -->

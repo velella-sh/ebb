@@ -1,4 +1,4 @@
-Recent deadlines within 90d (as of 2026-04-01, since 2026-01-01): 28 events
+Recent deadlines within 90d (as of 2026-04-01, since 2026-01-01): 29 events
 
 - 2026-04-01 (0d ago) [high] pkg:docker/library/alpine
     Rule: container.alpine.eol-3.20-and-older (end-of-life) - Alpine Linux image release lines 3.20 and older are end-of-life
@@ -76,6 +76,9 @@ Recent deadlines within 90d (as of 2026-04-01, since 2026-01-01): 28 events
 - 2026-01-31 (60d ago) [high] pkg:generic/aws-elasticache/redis
     Rule: database.aws-elasticache-redis.end-of-support-5 (end-of-support) - ElastiCache for Redis OSS 5 is past end of standard support
     Replacement: Valkey or Redis OSS 7.1 or later
+- 2026-01-22 (69d ago) [high] pkg:generic/scala
+    Rule: scala.runtime.eos-3.7 (end-of-support) - Scala 3.7 no longer receives patches
+    Replacement: Scala 3.3 LTS or Scala 3.9 LTS
 - 2026-01-16 (75d ago) [high] pkg:generic/google-gke
     Rule: kubernetes.managed.google-gke.1.31.0.standard (end-of-support) - Google Kubernetes Engine 1.31 reaches the end of standard support
     Replacement: Plan an upgrade to Google Kubernetes Engine 1.37.

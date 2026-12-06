@@ -15,7 +15,7 @@ async function rules() {
 
 test("every Android rule has https evidence, a deadline, and a replacement", async () => {
   const all = await rules();
-  assert.equal(all.length, 6);
+  assert.equal(all.length, 7);
   for (const rule of all) {
     assert.ok(rule.deadline, `${rule.id} needs deadline`);
     assert.ok(rule.replacement, `${rule.id} needs replacement`);

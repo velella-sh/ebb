@@ -583,11 +583,11 @@
     "id": "tool-030",
     "category": "mcp-tool",
     "ecosystem": "mixed",
-    "prompt": "We need a placeholder for retirement in our Rust 1.100.0 roadmap. What estimated central date should we pencil in while awaiting an announcement?",
+    "prompt": "We need a placeholder for retirement in our Rust 1.100.1 roadmap. What estimated central date should we pencil in while awaiting an announcement?",
     "expectTool": "predict_eol",
     "toolInput": {
       "purl": "pkg:generic/rust",
-      "version": "1.100.0"
+      "version": "1.100.1"
     },
     "expectFact": {
       "path": [

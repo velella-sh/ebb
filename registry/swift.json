@@ -307,6 +307,291 @@
         "reason": "sole-publisher",
         "note": "Apple publishes App Store Xcode and SDK submission requirements solely on its developer news announcements page."
       }
+    },
+    {
+      "id": "swift.app-store.ios-sdk-below-17",
+      "ecosystem": "swift",
+      "purl": "pkg:generic/ios-sdk",
+      "vers": "vers:semver/<17.0.0",
+      "event": "end-of-support",
+      "title": "iOS SDK older than 17 is not accepted for App Store uploads",
+      "summary": "Starting April 29, 2024, apps uploaded to App Store Connect had to be built with Xcode 15 for the iOS 17 SDK or later.",
+      "severity": "high",
+      "replacement": "iOS 26 SDK or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/ios-sdk",
+          "name": "iOS 26 SDK or later",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=26.0.0",
+          "note": "App Store Connect requires the iOS 26 SDK or later starting April 28, 2026."
+        }
+      ],
+      "deadline": "2024-04-29",
+      "sources": [
+        {
+          "title": "App Store Connect upload requirement as of April 29, 2024",
+          "url": "https://developer.apple.com/news/?id=fxu2qp7b",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260917080503/https://developer.apple.com/news/?id=fxu2qp7b",
+          "archivedAt": "2026-09-17"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "Keep CI Xcode selections and local SDKs on a toolchain that includes the required iOS SDK for App Store uploads."
+        ],
+        "steps": [
+          {
+            "id": "raise-ios-sdk",
+            "title": "Build with a supported iOS SDK",
+            "instructions": "Update the Xcode and iOS SDK used for archive builds to iOS 26 SDK or later.",
+            "targets": "declaration"
+          }
+        ],
+        "verification": [
+          {
+            "command": "xcrun --sdk iphoneos --show-sdk-version",
+            "purpose": "Confirm the active iOS SDK meets the App Store Connect minimum."
+          }
+        ]
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Apple publishes App Store Xcode and SDK submission requirements solely on its developer news announcements page."
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "swift.app-store.ios-sdk-17",
+      "ecosystem": "swift",
+      "purl": "pkg:generic/ios-sdk",
+      "vers": "vers:semver/>=17.0.0|<18.0.0",
+      "event": "end-of-support",
+      "title": "iOS 17 SDK is not accepted for App Store uploads",
+      "summary": "Starting April 24, 2025, apps uploaded to App Store Connect had to be built with Xcode 16 for the iOS 18 SDK or later.",
+      "severity": "high",
+      "replacement": "iOS 26 SDK or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/ios-sdk",
+          "name": "iOS 26 SDK or later",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=26.0.0",
+          "note": "App Store Connect requires the iOS 26 SDK or later starting April 28, 2026."
+        }
+      ],
+      "deadline": "2025-04-24",
+      "sources": [
+        {
+          "title": "Get ready with the latest beta releases — Xcode 16 App Store submission requirement",
+          "url": "https://developer.apple.com/news/?id=9s0rgdy9",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261003174433/https://developer.apple.com/news/?id=9s0rgdy9",
+          "archivedAt": "2026-10-03"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "Keep CI Xcode selections and local SDKs on a toolchain that includes the required iOS SDK for App Store uploads."
+        ],
+        "steps": [
+          {
+            "id": "raise-ios-sdk",
+            "title": "Build with a supported iOS SDK",
+            "instructions": "Update the Xcode and iOS SDK used for archive builds to iOS 26 SDK or later.",
+            "targets": "declaration"
+          }
+        ],
+        "verification": [
+          {
+            "command": "xcrun --sdk iphoneos --show-sdk-version",
+            "purpose": "Confirm the active iOS SDK meets the App Store Connect minimum."
+          }
+        ]
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Apple publishes App Store Xcode and SDK submission requirements solely on its developer news announcements page."
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "swift.app-store.ios-sdk-18-through-25",
+      "ecosystem": "swift",
+      "purl": "pkg:generic/ios-sdk",
+      "vers": "vers:semver/>=18.0.0|<26.0.0",
+      "event": "end-of-support",
+      "title": "iOS 18 through 25 SDKs are not accepted for App Store uploads",
+      "summary": "Starting April 28, 2026, apps uploaded to App Store Connect must be built with Xcode 26 or later using the iOS 26 SDK or later.",
+      "severity": "high",
+      "replacement": "iOS 26 SDK or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/ios-sdk",
+          "name": "iOS 26 SDK or later",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=26.0.0",
+          "note": "App Store Connect requires the iOS 26 SDK or later starting April 28, 2026."
+        }
+      ],
+      "deadline": "2026-04-28",
+      "sources": [
+        {
+          "title": "App Store Connect SDK minimum as of April 2026",
+          "url": "https://developer.apple.com/news/?id=ueeok6yw",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261008104638/https://developer.apple.com/news/?id=ueeok6yw",
+          "archivedAt": "2026-10-08"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "Keep CI Xcode selections and local SDKs on a toolchain that includes the required iOS SDK for App Store uploads."
+        ],
+        "steps": [
+          {
+            "id": "raise-ios-sdk",
+            "title": "Build with a supported iOS SDK",
+            "instructions": "Update the Xcode and iOS SDK used for archive builds to iOS 26 SDK or later.",
+            "targets": "declaration"
+          }
+        ],
+        "verification": [
+          {
+            "command": "xcrun --sdk iphoneos --show-sdk-version",
+            "purpose": "Confirm the active iOS SDK meets the App Store Connect minimum."
+          }
+        ]
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Apple publishes App Store Xcode and SDK submission requirements solely on its developer news announcements page."
+      },
+      "confidence": "confirmed"
     }
   ]
 }

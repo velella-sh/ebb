@@ -40,6 +40,8 @@ Canonical PURL `pkg:github/elixir-lang/elixir`.
 
 Canonical PURL `pkg:github/erlang/otp`.
 
+- `elixir.erlang.eol-23`
+- `elixir.erlang.eol-24`
 - `elixir.erlang.eol-25`
 - `elixir.erlang.eol-26`
 
@@ -165,6 +167,7 @@ Canonical PURL `pkg:github/powershell/powershell`.
 - `shell.powershell.end-of-life-7.3`
 - `shell.powershell.end-of-life-7.4`
 - `shell.powershell.end-of-life-7.5`
+- `shell.powershell.scheduled-eol-7.6`
 
 ### `pkg:generic/python`
 
@@ -285,6 +288,7 @@ Canonical PURL `pkg:github/ruby/ruby`.
 
 Canonical PURL `pkg:github/rust-lang/rust`.
 
+- `rust.toolchain.end-of-support-1.100.0`
 - `rust.toolchain.end-of-support-1.98-and-older`
 - `rust.toolchain.end-of-support-1.99-and-older`
 

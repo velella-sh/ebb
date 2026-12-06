@@ -71,7 +71,8 @@ test("split Xcode announcements cover and replay only their assigned release lin
   const apple2025 = "https://developer.apple.com/news/?id=9s0rgdy9";
   const apple2026 = "https://developer.apple.com/news/upcoming-requirements/?id=04282026a";
   const rule = byId.get("swift.xcode.app-store-15-through-25")!;
-  const prior = locators[apple2025]![0]!;
+  const rawPrior = locators[apple2025]![0]!;
+  const prior = { ...rawPrior, targets: rawPrior.targets.filter(({ ruleId }) => ruleId === rule.id) };
   const newer = locators[apple2026]!.find((entry) => entry.targets.some(({ ruleId }) => ruleId === rule.id))!;
   const notices = { [apple2025]: [prior], [apple2026]: [newer] };
   validateLocators(notices, [rule]);

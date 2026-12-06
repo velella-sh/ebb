@@ -20,8 +20,11 @@ const trail: RuleCheck = ({ file, rule, before }) => {
       hint: "Record the executed evidence check in provenance.checks.",
     });
 
+  const hasMonthOnlyDeadline = Object.entries(rule).some(
+    ([key, value]) => key.startsWith("x-") && typeof record(value).endOfLifeMonth === "string",
+  );
   const required = ["schema", "source-reachable"];
-  if (!rule.noDeadline) required.push("date-on-source");
+  if (!rule.noDeadline && !hasMonthOnlyDeadline) required.push("date-on-source");
   const reviewedAt = prov.reviewedAt;
   for (const name of required) {
     if (

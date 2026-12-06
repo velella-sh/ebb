@@ -3,11 +3,16 @@
     {
       "purl": "pkg:generic/android/targetSdk",
       "version": "1.0.0",
-      "rules": ["android.target-sdk.existing.default-below-35"]
+      "rules": ["android.target-sdk.existing.default-below-35", "android.target-sdk.new-apps.default-below-36"]
     },
     {
       "purl": "pkg:generic/android/targetSdk",
       "version": "35",
+      "rules": ["android.target-sdk.new-apps.default-below-36"]
+    },
+    {
+      "purl": "pkg:generic/android/targetSdk",
+      "version": "36",
       "rules": []
     },
     {

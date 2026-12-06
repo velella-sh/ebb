@@ -29,7 +29,7 @@
   },
   {
     "purl": "pkg:generic/android/targetSdk",
-    "rules": 1,
+    "rules": 2,
     "reasonClass": "feature-or-setting",
     "reason": "This row names a feature, API or configurable platform requirement within a project. The project repository does not identify the individual feature.",
     "references": [
@@ -776,6 +776,15 @@
     ]
   },
   {
+    "purl": "pkg:generic/cmake-generator/visual-studio-14-2015",
+    "rules": 2,
+    "reasonClass": "feature-or-setting",
+    "reason": "This row names a feature, API or configurable platform requirement within a project. The project repository does not identify the individual feature.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
     "purl": "pkg:generic/cmake-module/cmake-find-frameworks",
     "rules": 1,
     "reasonClass": "feature-or-setting",
@@ -786,6 +795,15 @@
   },
   {
     "purl": "pkg:generic/cmake-module/find-gdal",
+    "rules": 1,
+    "reasonClass": "feature-or-setting",
+    "reason": "This row names a feature, API or configurable platform requirement within a project. The project repository does not identify the individual feature.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/cmake-module/find-wxwidgets/wxWidgets_USE_FILE",
     "rules": 1,
     "reasonClass": "feature-or-setting",
     "reason": "This row names a feature, API or configurable platform requirement within a project. The project repository does not identify the individual feature.",
@@ -2178,6 +2196,15 @@
   {
     "purl": "pkg:generic/ios",
     "rules": 1,
+    "reasonClass": "operating-system-distribution",
+    "reason": "The inventory identifies an upstream product scope; a matching package or repository identity has not been established.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/ios-sdk",
+    "rules": 3,
     "reasonClass": "operating-system-distribution",
     "reason": "The inventory identifies an upstream product scope; a matching package or repository identity has not been established.",
     "references": [
@@ -4083,7 +4110,7 @@
   },
   {
     "purl": "pkg:generic/scala",
-    "rules": 2,
+    "rules": 8,
     "reasonClass": "rejected-repository-candidate",
     "reason": "Scala 2 and Scala 3 have separate source repositories. The generic rules include releases from both.",
     "references": [
