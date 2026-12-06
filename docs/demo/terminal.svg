@@ -1,23 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="434" viewBox="0 0 1000 434">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 390" width="860" height="390">
 <title>Recorded Ebb quickstart</title>
-<rect width="100%" height="100%" rx="12" fill="#1e1e2e"/>
-<g fill="#cdd6f4" font-family="monospace" font-size="15" xml:space="preserve">
-<text x="24" y="38">$ npx -y --package ./ebb-release.tgz ebb check pkg:npm/request@2.88.2</text>
-<text x="24" y="60">✖ pkg:npm/request@2.88.2: deprecated</text>
-<text x="24" y="82">  Rule: npm.package.request.deprecated</text>
-<text x="24" y="104">  Lifecycle evidence: https://velella.sh/ebb/rules/npm-package-request-deprecated/</text>
-<text x="24" y="126">  Confidence: likely</text>
-<text x="24" y="148">  Event: deprecated (2020-02-11)</text>
-<text x="24" y="170">  Replacement: Native fetch or a maintained HTTP client</text>
-<text x="24" y="192">  Sources:</text>
-<text x="24" y="214">    - https://www.npmjs.com/package/request</text>
-<text x="24" y="236">  Rule: osv.npm.request</text>
-<text x="24" y="258">  Lifecycle evidence: https://velella.sh/ebb/rules/osv-npm-request/</text>
-<text x="24" y="280">  Confidence: confirmed</text>
-<text x="24" y="302">  Event: deprecated</text>
-<text x="24" y="324">  Deadline: no date announced by the vendor</text>
-<text x="24" y="346">  Sources:</text>
-<text x="24" y="368">    - https://osv.dev/vulnerability/GHSA-p8p7-x288-28g6</text>
-<text x="24" y="390">Data: bundled (0.2.1), 0d old (reviewed 2026-12-06)</text>
+<defs>
+  <style>
+    .window-bg { fill: #1e1e2e; rx: 10px; }
+    .title-bar { fill: #181825; }
+    .btn-red { fill: #f38ba8; }
+    .btn-yellow { fill: #f9e2af; }
+    .btn-green { fill: #a6e3a1; }
+    .title-text { fill: #cdd6f4; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 13px; font-weight: 500; }
+    .term-text { font-family: "JetBrains Mono", Menlo, Monaco, "Courier New", monospace; font-size: 13px; line-height: 1.45; }
+    .prompt { fill: #a6e3a1; font-weight: bold; }
+    .cmd { fill: #cdd6f4; font-weight: 600; }
+    .err { fill: #f38ba8; font-weight: bold; }
+    .muted { fill: #6c7086; }
+    .rule { fill: #89b4fa; }
+    .rec { fill: #f9e2af; font-weight: bold; }
+  </style>
+</defs>
+<rect class="window-bg" width="860" height="390"/>
+<rect class="title-bar" width="860" height="38" rx="10"/>
+<rect class="title-bar" y="28" width="860" height="10"/>
+<circle class="btn-red" cx="24" cy="19" r="6"/>
+<circle class="btn-yellow" cx="44" cy="19" r="6"/>
+<circle class="btn-green" cx="64" cy="19" r="6"/>
+<text class="title-text" x="430" y="24" text-anchor="middle">terminal — ebb demo</text>
+<g class="term-text" transform="translate(24, 62)" xml:space="preserve">
+<text y="0"><tspan class="prompt">$</tspan> <tspan class="cmd">npx -y --package ./ebb-release.tgz ebb check pkg:npm/request@2.88.2</tspan></text>
+<text y="20"><tspan class="err">✖ pkg:npm/request@2.88.2: deprecated</tspan></text>
+<text y="38" fill="#bac2de">  Rule: <tspan class="rule">npm.package.request.deprecated</tspan></text>
+<text y="56" fill="#bac2de">  Lifecycle evidence: https://velella.sh/ebb/rules/npm-package-request-deprecated/</text>
+<text y="74" fill="#bac2de">  Confidence: likely</text>
+<text y="92" fill="#bac2de">  Event: deprecated (2020-02-11)</text>
+<text y="110" fill="#bac2de">  Replacement: <tspan class="rec">Native fetch or a maintained HTTP client</tspan></text>
+<text y="128" fill="#bac2de">  Sources:</text>
+<text y="146" class="muted">    - https://www.npmjs.com/package/request</text>
+<text y="164" fill="#bac2de">  Rule: <tspan class="rule">osv.npm.request</tspan></text>
+<text y="182" fill="#bac2de">  Lifecycle evidence: https://velella.sh/ebb/rules/osv-npm-request/</text>
+<text y="200" fill="#bac2de">  Confidence: confirmed</text>
+<text y="218" fill="#bac2de">  Event: deprecated</text>
+<text y="236" fill="#bac2de">  Deadline: no date announced by the vendor</text>
+<text y="254" fill="#bac2de">  Sources:</text>
+<text y="272" class="muted">    - https://osv.dev/vulnerability/GHSA-p8p7-x288-28g6</text>
+<text y="290" class="muted">Data: bundled (0.2.1), 0d old (reviewed 2026-12-06)</text>
 </g>
 </svg>

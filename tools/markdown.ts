@@ -215,8 +215,9 @@ export function resolveInternalLink(
     if (existsSync(rootRelative)) {
       return { targetPath: rootRelative, anchor: cleanAnchor };
     }
-    // Also try checking inside docs/
-    const docsRelative = join(repoRoot, "docs", urlPath.slice(1));
+    // Also try checking inside docs/ (with optional /ebb/ site base prefix stripped)
+    const docsPath = urlPath.startsWith("/ebb/") ? urlPath.slice("/ebb/".length) : urlPath.slice(1);
+    const docsRelative = join(repoRoot, "docs", docsPath);
     if (existsSync(docsRelative)) {
       return { targetPath: docsRelative, anchor: cleanAnchor };
     }
