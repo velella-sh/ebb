@@ -387,7 +387,11 @@ export function remainingIdentities(rows: readonly AuditRow[], publishedAliases:
       (ecosystem === "container" && key !== "dockerfile")
     ) {
       reasonClass = "operating-system-distribution";
-    } else if (/^(android\/|cmake-(generator|module)\/|dockerfile$|github-actions\/|helm-repository\/)/u.test(key)) {
+    } else if (
+      /^(android\/|cmake-(generator|module)\/|dockerfile$|github-actions\/|hashicorp\/terraform-provider-|helm-repository\/)/u.test(
+        key,
+      )
+    ) {
       reasonClass = "feature-or-setting";
     } else if (row.references.length > 1 || /^(minio-community-binary|odoo-enterprise|xcode)$/u.test(key)) {
       reasonClass = "rejected-repository-candidate";

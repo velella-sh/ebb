@@ -283,6 +283,56 @@
       "purl": "pkg:generic/terraform",
       "version": "0.15.0",
       "rules": ["terraform.function.list-map", "terraform.syntax.interpolation-only"]
+    },
+    {
+      "purl": "pkg:generic/hashicorp/terraform-provider-aws/resource-attribute/aws_api_gateway_deployment.invoke_url",
+      "version": "6.0.0",
+      "rules": ["terraform.provider.aws.attribute.aws-api-gateway-deployment.invoke-url.removed"]
+    },
+    {
+      "purl": "pkg:generic/hashicorp/terraform-provider-aws/resource-attribute/aws_api_gateway_deployment.invoke_url",
+      "version": "5.100.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/hashicorp/terraform-provider-aws/data-source/aws_s3_bucket_object",
+      "version": "5.100.0",
+      "rules": ["terraform.provider.aws.data-source.aws-s3-bucket-object.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/hashicorp/terraform-provider-aws/data-source/aws_s3_bucket_object",
+      "version": "3.75.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/hashicorp/terraform-provider-aws/resource/aws_s3_bucket_object",
+      "version": "5.100.0",
+      "rules": ["terraform.provider.aws.resource.aws-s3-bucket-object.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/hashicorp/terraform-provider-aws/resource/aws_s3_bucket_object",
+      "version": "3.75.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/hashicorp/terraform-provider-azurerm/resource/azurerm_graph_account",
+      "version": "4.81.0",
+      "rules": ["terraform.provider.azurerm.resource.azurerm-graph-account.removed"]
+    },
+    {
+      "purl": "pkg:generic/hashicorp/terraform-provider-azurerm/resource/azurerm_graph_account",
+      "version": "3.117.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/hashicorp/terraform-provider-google/resource/google_beyondcorp_application",
+      "version": "7.46.2",
+      "rules": ["terraform.provider.google.resource.google-beyondcorp-application.removed"]
+    },
+    {
+      "purl": "pkg:generic/hashicorp/terraform-provider-google/resource/google_beyondcorp_application",
+      "version": "6.50.0",
+      "rules": []
     }
   ]
 }

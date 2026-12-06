@@ -7,7 +7,7 @@ permalink: /size/
 
 # Package Size and Budget
 
-The npm package has no runtime dependencies. CI enforces both limits in [package.json](https://github.com/velella-sh/ebb/blob/main/package.json). The compressed npm tarball may be at most 720,000 bytes (`ebb.sizeBudget`). Its extracted files may total at most 7,900,000 bytes (`ebb.unpackedSizeBudget`).
+The npm package has no runtime dependencies. CI enforces both limits in [package.json](https://github.com/velella-sh/ebb/blob/main/package.json). The compressed npm tarball may be at most 725,000 bytes (`ebb.sizeBudget`). Its extracted files may total at most 7,920,000 bytes (`ebb.unpackedSizeBudget`).
 
 Consumers can import `@velella/ebb/data/<ecosystem>` to bundle a single ecosystem. See the [dated performance measurements](/benchmarks/) for application bundle sizes and timings.
 
@@ -58,3 +58,5 @@ The Packagist abandoned-package cohort ships 226 additional offline rules. The m
 The runtime coverage cohort (Debian, MariaDB, MongoDB, PostgreSQL, Redis, RHEL and SLES lifecycle rules) raised the gzip all-rules response to 413,111 bytes. The limit for that response is now 417,300 bytes (about 1% headroom, `ebb.staticApiBudgets.allGzip`).
 
 The Wayback archive backfill adds about 900 `archiveUrl` and `archivedAt` fields to the shipped registry. The measured tarball is 717,546 packed bytes and 7,880,053 unpacked bytes. The limits are now 720,000 packed bytes and 7,900,000 unpacked bytes. The gzip all-rules response stays within its limit because `all.json` is written without indentation.
+
+The five reviewed Terraform provider deprecation and removal rules add 719,974 packed bytes and 7,906,496 unpacked bytes. The adjusted limits reserve 725,000 packed bytes and 7,920,000 unpacked bytes.
