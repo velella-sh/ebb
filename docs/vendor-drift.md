@@ -19,4 +19,4 @@ Each run computes the visible content fingerprint and compares it with the previ
 
 A draft pull request lists the rule IDs, recorded and observed dates, the words or value extracted from the source, and a fresh verified archive. Dates and calendar sequence changes are proposed in a separate branch. Record the source verification and passing checks before merging. The job summary also records sources that need review, including sources with missing headers or ambiguous dates.
 
-See the [vendor drift workflow runs](https://github.com/velella-sh/ebb/actions/workflows/vendor-drift.yml?query=event%3Aschedule+branch%3Amain) for the public job summaries and links to any draft changes.
+See the [vendor drift workflow runs](https://github.com/velella-sh/ebb/actions/workflows/vendor-drift.yml?query=event%3Aschedule+branch%3Amain) for the public job summaries and links to any draft changes. The initial run on `main` ([run 47632778273](https://github.com/velella-sh/ebb/actions/runs/47632778273), 2026-12-06) passed and recorded the baseline job summary with no drift pull requests opened.
