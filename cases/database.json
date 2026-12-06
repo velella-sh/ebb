@@ -632,6 +632,21 @@
       "purl": "pkg:generic/azure-database-postgresql",
       "version": "99.0.0",
       "rules": []
+    },
+    {
+      "purl": "pkg:generic/mysql",
+      "version": "5.1.73",
+      "rules": ["database.mysql.end-of-life-5.1"]
+    },
+    {
+      "purl": "pkg:generic/mysql",
+      "version": "5.5.62",
+      "rules": ["database.mysql.end-of-life-5.5"]
+    },
+    {
+      "purl": "pkg:generic/mysql",
+      "version": "5.6.51",
+      "rules": ["database.mysql.end-of-life-5.6"]
     }
   ]
 }

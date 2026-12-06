@@ -41,7 +41,11 @@ The table below is filled at documentation build time by `tools/coverage/runtime
 
 | Runtime | Status | Missing lines | Missing scheduled |
 | --- | --- | --- | --- |
+| alpine | complete | — | — |
+| amazon-linux | complete | — | — |
 | bun | limit | — | — |
+| centos | complete | — | — |
+| debian | complete | — | — |
 | deno | complete | — | — |
 | dotnet | complete | — | — |
 | go | complete | — | — |
@@ -50,11 +54,22 @@ The table below is filled at documentation build time by `tools/coverage/runtime
 | odoo-enterprise | complete | — | — |
 | linux | complete | — | — |
 | java | complete | — | — |
+| mariadb | complete | — | — |
+| mongodb | complete | — | — |
+| mysql | complete | — | — |
+| mysql (official image) | complete | — | — |
 | nodejs | complete | — | — |
 | php | complete | — | — |
+| postgresql | complete | — | — |
+| postgresql (official image) | complete | — | — |
 | python | complete | — | — |
+| redis | complete | — | — |
+| redis (official image) | complete | — | — |
+| rhel | complete | — | — |
 | ruby | complete | — | — |
 | rust | complete | — | — |
+| sles | complete | — | — |
+| ubuntu | complete | — | — |
 
 <!-- runtime-coverage:end -->
 
@@ -76,7 +91,7 @@ The checker reads only local expected JSON and `registry/`. It does not fetch th
 
 ## Grouped release rules
 
-The December 5, 2026 baseline counted six grouped rules with individual dates and 47 without. After comparing archived vendor calendars, the audit counts 39 grouped rules with dates and 14 without. The update added 354 line dates across 33 grouped rules, counting each rule's recorded dates separately. Run `node dist/tools/release-lines-audit.js` after building to list the grouped rules and coverage gaps. Official GitHub Actions have their own coverage inventory.
+The December 5, 2026 baseline counted six grouped rules with individual dates and 47 without. After comparing archived vendor calendars, the audit counts 43 grouped rules with dates and 14 without. The update added 354 line dates across 33 grouped rules, counting each rule's recorded dates separately. Run `node dist/tools/release-lines-audit.js` after building to list the grouped rules and coverage gaps. Official GitHub Actions have their own coverage inventory.
 
 The database and operating-system inventories record dates from project sources. If a database and its official image already have rules based on the same upstream engine policy, the report checks the two identities separately. Debian counts the end of Debian LTS for the grouped Debian rules. SUSE counts the end of General Support. RHEL counts the end of maintenance support. The Amazon Linux AMI date uses the end of its separate maintenance phase. When separate rules record standard support and final end of life, the checker compares each rule with its matching milestone. CentOS Linux and CentOS Stream have separate lifecycles. Traefik uses the end of security support when a separate security phase exists and the end of active support otherwise. Month-only dates retain month precision in the inventories.
 

@@ -4021,7 +4021,7 @@
   },
   {
     "purl": "pkg:generic/mysql",
-    "rules": 2,
+    "rules": 5,
     "reasonClass": "rejected-repository-candidate",
     "reason": "Oracle identifies this as the MySQL Server source, but repository tags include a mysql- prefix the semantic-version matcher cannot compare.",
     "references": [
@@ -4103,7 +4103,7 @@
   },
   {
     "purl": "pkg:generic/ubuntu",
-    "rules": 3,
+    "rules": 7,
     "reasonClass": "operating-system-distribution",
     "reason": "The scope is a base distribution or build-file feature. Published Docker/OCI images and distribution packages have separate identities.",
     "references": [

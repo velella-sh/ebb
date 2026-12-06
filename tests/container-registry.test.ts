@@ -20,7 +20,7 @@ test("container registry has fifty-seven image rules, two Dockerfile rules, and 
   const hosts = all.filter((rule) => rule.purl.startsWith("pkg:generic/") && rule.purl !== "pkg:generic/dockerfile");
   assert.equal(images.length, 57);
   assert.equal(dockerfile.length, 2);
-  assert.equal(hosts.length, 31);
+  assert.equal(hosts.length, 35);
   assert.equal(all.length, images.length + dockerfile.length + hosts.length);
   for (const rule of all) {
     assert.ok(rule.sources.every((source) => source.url.startsWith("https://")));
@@ -106,6 +106,10 @@ test("scheduled image and host lines have low-severity rules for exactly the sou
       ["container.host-sles.eol-16.0", "vers:semver/>=16.0.0|<16.1.0", "low", "2027-11-30"],
       ["container.host-sles.eol-16.1", "vers:semver/>=16.1.0|<16.2.0", "low", "2028-11-30"],
       ["container.debian.eol-13", "vers:semver/>=13.0.0|<14.0.0", "low", "2030-06-30"],
+      ["container.host-ubuntu.eol-22.04", "vers:semver/>=22.4.0|<22.5.0", "low", "2027-05-31"],
+      ["container.host-ubuntu.eol-24.04", "vers:semver/>=24.4.0|<24.5.0", "low", "2029-05-31"],
+      ["container.host-ubuntu.eol-26.04", "vers:semver/>=26.4.0|<26.5.0", "low", "2031-05-31"],
+      ["container.host-ubuntu.eol-26.10", "vers:semver/>=26.10.0|<26.11.0", "low", "2027-07-31"],
     ],
   );
   for (const [rule, version, affected] of [

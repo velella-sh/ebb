@@ -15166,6 +15166,150 @@
         "reason": "vendor-names-none",
         "source": "https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-version-policy"
       }
+    },
+    {
+      "id": "database.mysql.end-of-life-5.1",
+      "ecosystem": "database",
+      "purl": "pkg:generic/mysql",
+      "vers": "vers:semver/>=5.1.0|<5.2.0",
+      "event": "end-of-life",
+      "title": "MySQL 5.1 is end-of-life",
+      "summary": "MySQL 5.1 reached end of life on 2013-12-31 and no longer receives security or bug fixes from Oracle.",
+      "severity": "high",
+      "replacement": "MySQL 8.4 LTS or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/mysql",
+          "name": "MySQL 8.4 LTS",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=8.4.0|<8.5.0",
+          "note": "Oracle recommends MySQL 8.4 LTS. Review the supported upgrade path and back up data."
+        }
+      ],
+      "deadline": "2013-12-31",
+      "sources": [
+        {
+          "title": "MySQL release retirement and upgrade notices",
+          "url": "https://www.mysql.com/support/eol-notice.html",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261116134458/https://www.mysql.com/support/eol-notice.html",
+          "archivedAt": "2026-11-16"
+        },
+        {
+          "title": "MySQL supported platforms and lifecycle",
+          "url": "https://www.mysql.com/support/supportedplatforms/database.html",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261124083251/https://www.mysql.com/support/supportedplatforms/database.html",
+          "archivedAt": "2026-11-24"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "antigravity-agent",
+        "reviewers": [
+          "antigravity-agent"
+        ],
+        "method": "manual"
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record."
+    },
+    {
+      "id": "database.mysql.end-of-life-5.5",
+      "ecosystem": "database",
+      "purl": "pkg:generic/mysql",
+      "vers": "vers:semver/>=5.5.0|<5.6.0",
+      "event": "end-of-life",
+      "title": "MySQL 5.5 is end-of-life",
+      "summary": "MySQL 5.5 reached end of life on 2018-12-31 and no longer receives security or bug fixes from Oracle.",
+      "severity": "high",
+      "replacement": "MySQL 8.4 LTS or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/mysql",
+          "name": "MySQL 8.4 LTS",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=8.4.0|<8.5.0",
+          "note": "Oracle recommends MySQL 8.4 LTS. Review the supported upgrade path and back up data."
+        }
+      ],
+      "deadline": "2018-12-31",
+      "sources": [
+        {
+          "title": "MySQL release retirement and upgrade notices",
+          "url": "https://www.mysql.com/support/eol-notice.html",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261116134458/https://www.mysql.com/support/eol-notice.html",
+          "archivedAt": "2026-11-16"
+        },
+        {
+          "title": "MySQL supported platforms and lifecycle",
+          "url": "https://www.mysql.com/support/supportedplatforms/database.html",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261124083251/https://www.mysql.com/support/supportedplatforms/database.html",
+          "archivedAt": "2026-11-24"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "antigravity-agent",
+        "reviewers": [
+          "antigravity-agent"
+        ],
+        "method": "manual"
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record."
+    },
+    {
+      "id": "database.mysql.end-of-life-5.6",
+      "ecosystem": "database",
+      "purl": "pkg:generic/mysql",
+      "vers": "vers:semver/>=5.6.0|<5.7.0",
+      "event": "end-of-life",
+      "title": "MySQL 5.6 is end-of-life",
+      "summary": "MySQL 5.6 reached end of life on 2021-02-01 and no longer receives security or bug fixes from Oracle.",
+      "severity": "high",
+      "replacement": "MySQL 8.4 LTS or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/mysql",
+          "name": "MySQL 8.4 LTS",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=8.4.0|<8.5.0",
+          "note": "Oracle recommends MySQL 8.4 LTS. Review the supported upgrade path and back up data."
+        }
+      ],
+      "deadline": "2021-02-01",
+      "sources": [
+        {
+          "title": "MySQL release retirement and upgrade notices",
+          "url": "https://www.mysql.com/support/eol-notice.html",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261116134458/https://www.mysql.com/support/eol-notice.html",
+          "archivedAt": "2026-11-16"
+        },
+        {
+          "title": "MySQL supported platforms and lifecycle",
+          "url": "https://www.mysql.com/support/supportedplatforms/database.html",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261124083251/https://www.mysql.com/support/supportedplatforms/database.html",
+          "archivedAt": "2026-11-24"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "antigravity-agent",
+        "reviewers": [
+          "antigravity-agent"
+        ],
+        "method": "manual"
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record."
     }
   ]
 }

@@ -73,7 +73,7 @@
     {
       "purl": "pkg:generic/ubuntu",
       "version": "24.04",
-      "rules": []
+      "rules": ["container.host-ubuntu.eol-24.04"]
     },
     {
       "purl": "pkg:generic/amzn",
@@ -788,7 +788,7 @@
     {
       "purl": "pkg:generic/ubuntu",
       "version": "22.4.0",
-      "rules": ["container.host-ubuntu.extended-support-22.04"]
+      "rules": ["container.host-ubuntu.eol-22.04", "container.host-ubuntu.extended-support-22.04"]
     },
     {
       "purl": "pkg:generic/ubuntu",
@@ -798,7 +798,7 @@
     {
       "purl": "pkg:generic/ubuntu",
       "version": "24.4.0",
-      "rules": []
+      "rules": ["container.host-ubuntu.eol-24.04"]
     },
     {
       "purl": "pkg:generic/ubuntu",
@@ -808,7 +808,7 @@
     {
       "purl": "pkg:generic/ubuntu",
       "version": "26.4.0",
-      "rules": []
+      "rules": ["container.host-ubuntu.eol-26.04"]
     },
     {
       "purl": "pkg:generic/ubuntu",
@@ -818,7 +818,7 @@
     {
       "purl": "pkg:generic/ubuntu",
       "version": "26.10.0",
-      "rules": []
+      "rules": ["container.host-ubuntu.eol-26.10"]
     },
     {
       "purl": "pkg:generic/ubuntu",
