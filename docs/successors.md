@@ -55,6 +55,8 @@ The [successor audit](https://github.com/velella-sh/ebb/blob/main/tools/successo
 
 The 2026-12-05 successor candidate audit covered 922 rules. It found structured targets for 638 entries and explicit absence for 10. Another 181 carried text-only guidance, and 93 had neither field. The strict check reports 274 unresolved entries.
 
+After the full-coverage pass on 2026-12-06, the audit covers 2,666 rules: 1,491 carry structured `replacements`, 1,175 carry an explicit `noSuccessor` absence (`vendor-names-none` or `removed-without-replacement` with a cited source), 0 are text-only, and 0 have neither. `tests/successors/coverage.test.ts` enforces zero unresolved lifecycle rules in CI.
+
 The following audit compares the 892-rule registry from November 28, 2026 before and after the structured successor update.
 
 | Candidate class | Before | After |

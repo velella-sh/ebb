@@ -94,7 +94,11 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record, no second official document or sole-publisher note."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record, no second official document or sole-publisher note.",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core"
+      }
     },
     {
       "id": "dotnet.runtime.end-of-support-10.0",
@@ -185,7 +189,11 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record, no second official document or sole-publisher note."
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record, no second official document or sole-publisher note.",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core"
+      }
     },
     {
       "id": "dotnet.runtime.end-of-support-9.0",

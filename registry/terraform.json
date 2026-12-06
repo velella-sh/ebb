@@ -787,7 +787,7 @@
         {
           "title": "hashicorp/terraform release v0.12.14",
           "url": "https://github.com/hashicorp/terraform/releases/tag/v0.12.14",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261121075622/https://github.com/hashicorp/terraform/releases/tag/v0.12.14",
           "archivedAt": "2026-11-21"
         },
@@ -808,7 +808,7 @@
       ],
       "provenance": {
         "observedAt": "2026-10-31",
-        "reviewedAt": "2026-12-05",
+        "reviewedAt": "2026-12-06",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -863,7 +863,11 @@
       },
       "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
-      "deadline": "2019-11-13"
+      "deadline": "2019-11-13",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://github.com/hashicorp/terraform/releases/tag/v0.12.14"
+      }
     },
     {
       "id": "terraform.function.list-map",
@@ -879,7 +883,7 @@
         {
           "title": "Terraform 0.15 upgrade guide: legacy configuration language features",
           "url": "https://developer.hashicorp.com/terraform/language/v1.1.x/upgrade-guides/0-15",
-          "accessedAt": "2026-10-31",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261112104906/https://developer.hashicorp.com/terraform/language/v1.1.x/upgrade-guides/0-15",
           "archivedAt": "2026-11-12"
         },
@@ -907,7 +911,7 @@
       ],
       "provenance": {
         "observedAt": "2026-10-31",
-        "reviewedAt": "2026-12-05",
+        "reviewedAt": "2026-12-06",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -968,7 +972,11 @@
       },
       "confidence": "likely",
       "confidenceNote": "HashiCorp's upgrade guide identifies v0.15 as the removal release and the tagged changelog dates v0.15.0. Human review pending.",
-      "deadline": "2021-04-14"
+      "deadline": "2021-04-14",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://developer.hashicorp.com/terraform/language/v1.1.x/upgrade-guides/0-15"
+      }
     },
     {
       "id": "terraform.cli.end-of-support-1.0",

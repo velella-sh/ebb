@@ -2982,7 +2982,7 @@
         {
           "title": "Dockerfile reference: MAINTAINER (deprecated)",
           "url": "https://docs.docker.com/reference/dockerfile/#maintainer-deprecated",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261031042335/https://docs.docker.com/reference/dockerfile/",
           "archivedAt": "2026-10-31"
         },
@@ -3010,7 +3010,7 @@
       ],
       "provenance": {
         "observedAt": "2026-10-31",
-        "reviewedAt": "2026-12-05",
+        "reviewedAt": "2026-12-06",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -3058,7 +3058,11 @@
       },
       "confidence": "likely",
       "confidenceNote": "Docker identifies the version and release day. Human review pending.",
-      "deadline": "2017-01-18"
+      "deadline": "2017-01-18",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://docs.docker.com/reference/dockerfile/#maintainer-deprecated"
+      }
     },
     {
       "id": "container.dockerfile.legacy-env-format",
@@ -3074,7 +3078,7 @@
         {
           "title": "Docker build check: LegacyKeyValueFormat",
           "url": "https://docs.docker.com/reference/build-checks/legacy-key-value-format/",
-          "accessedAt": "2026-10-31",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261102210440/https://docs.docker.com/reference/build-checks/legacy-key-value-format/",
           "archivedAt": "2026-11-02"
         },
@@ -3102,7 +3106,7 @@
       ],
       "provenance": {
         "observedAt": "2026-10-31",
-        "reviewedAt": "2026-12-05",
+        "reviewedAt": "2026-12-06",
         "reviewer": "codex-agent",
         "reviewers": [
           "arminazimi",
@@ -3150,7 +3154,11 @@
       },
       "confidence": "likely",
       "confidenceNote": "Docker identifies Engine v20.10 as the deprecating release and dates v20.10.0. Human review pending.",
-      "deadline": "2020-12-08"
+      "deadline": "2020-12-08",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://docs.docker.com/reference/build-checks/legacy-key-value-format/"
+      }
     },
     {
       "id": "container.host-ubuntu.eol-22.04-and-older",

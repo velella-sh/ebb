@@ -651,6 +651,10 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "The RustSec advisory is the only official security database document found that states this crate is unmaintained."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://rustsec.org/advisories/RUSTSEC-2021-0139.html"
       }
     }
   ]

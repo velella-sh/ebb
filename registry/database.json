@@ -8214,7 +8214,7 @@
         {
           "title": "Amazon Aurora MySQL calendar, 8.0: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraMySQLReleaseNotes/AuroraMySQL.release-calendars.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261129073711/https://docs.aws.amazon.com/AmazonRDS/latest/AuroraMySQLReleaseNotes/AuroraMySQL.release-calendars.html",
           "archivedAt": "2026-11-29"
         }
@@ -8254,6 +8254,10 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraMySQLReleaseNotes/AuroraMySQL.release-calendars.html"
       }
     },
     {
@@ -8270,7 +8274,7 @@
         {
           "title": "Amazon Aurora PostgreSQL calendar, 11.21: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261129073710/https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "archivedAt": "2026-11-29"
         }
@@ -8310,7 +8314,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-aurora/postgresql",
+          "name": "Amazon Aurora PostgreSQL 16",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=16|<17"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-aurora.postgresql.11.9.standard",
@@ -8326,7 +8338,7 @@
         {
           "title": "Amazon Aurora PostgreSQL calendar, 11.9: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261129073710/https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "archivedAt": "2026-11-29"
         }
@@ -8366,7 +8378,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-aurora/postgresql",
+          "name": "Amazon Aurora PostgreSQL 16",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=16|<17"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-aurora.postgresql.12.22.standard",
@@ -8382,7 +8402,7 @@
         {
           "title": "Amazon Aurora PostgreSQL calendar, 12.22: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261129073710/https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "archivedAt": "2026-11-29"
         }
@@ -8422,7 +8442,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-aurora/postgresql",
+          "name": "Amazon Aurora PostgreSQL 16",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=16|<17"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-aurora.postgresql.12.9.standard",
@@ -8438,7 +8466,7 @@
         {
           "title": "Amazon Aurora PostgreSQL calendar, 12.9: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261129073710/https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "archivedAt": "2026-11-29"
         }
@@ -8478,7 +8506,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-aurora/postgresql",
+          "name": "Amazon Aurora PostgreSQL 16",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=16|<17"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-aurora.postgresql.13.23.standard",
@@ -8494,7 +8530,7 @@
         {
           "title": "Amazon Aurora PostgreSQL calendar, 13.23: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261129073710/https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "archivedAt": "2026-11-29"
         }
@@ -8534,7 +8570,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-aurora/postgresql",
+          "name": "Amazon Aurora PostgreSQL 16",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=16|<17"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-aurora.postgresql.13.9.standard",
@@ -8550,7 +8594,7 @@
         {
           "title": "Amazon Aurora PostgreSQL calendar, 13.9: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261129073710/https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "archivedAt": "2026-11-29"
         }
@@ -8590,7 +8634,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-aurora/postgresql",
+          "name": "Amazon Aurora PostgreSQL 16",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=16|<17"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-aurora.postgresql.14.17.standard",
@@ -8606,7 +8658,7 @@
         {
           "title": "Amazon Aurora PostgreSQL calendar, 14.17: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261129073710/https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "archivedAt": "2026-11-29"
         }
@@ -8646,7 +8698,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-aurora/postgresql",
+          "name": "Amazon Aurora PostgreSQL 16",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=16|<17"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-aurora.postgresql.14.18.standard",
@@ -8662,7 +8722,7 @@
         {
           "title": "Amazon Aurora PostgreSQL calendar, 14.18: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261129073710/https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "archivedAt": "2026-11-29"
         }
@@ -8702,7 +8762,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-aurora/postgresql",
+          "name": "Amazon Aurora PostgreSQL 16",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=16|<17"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-aurora.postgresql.14.19.standard",
@@ -8718,7 +8786,7 @@
         {
           "title": "Amazon Aurora PostgreSQL calendar, 14.19: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261129073710/https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "archivedAt": "2026-11-29"
         }
@@ -8758,7 +8826,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-aurora/postgresql",
+          "name": "Amazon Aurora PostgreSQL 16",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=16|<17"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-aurora.postgresql.14.20.standard",
@@ -8774,7 +8850,7 @@
         {
           "title": "Amazon Aurora PostgreSQL calendar, 14.20: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261129073710/https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "archivedAt": "2026-11-29"
         }
@@ -8814,7 +8890,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-aurora/postgresql",
+          "name": "Amazon Aurora PostgreSQL 16",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=16|<17"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-aurora.postgresql.14.22.standard",
@@ -8830,7 +8914,7 @@
         {
           "title": "Amazon Aurora PostgreSQL calendar, 14.22: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261129073710/https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "archivedAt": "2026-11-29"
         }
@@ -8870,7 +8954,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-aurora/postgresql",
+          "name": "Amazon Aurora PostgreSQL 16",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=16|<17"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-aurora.postgresql.14.23.standard",
@@ -8886,7 +8978,7 @@
         {
           "title": "Amazon Aurora PostgreSQL calendar, 14.23: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261129073710/https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "archivedAt": "2026-11-29"
         }
@@ -8926,7 +9018,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-aurora/postgresql",
+          "name": "Amazon Aurora PostgreSQL 16",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=16|<17"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-aurora.postgresql.14.24.standard",
@@ -8942,7 +9042,7 @@
         {
           "title": "Amazon Aurora PostgreSQL calendar, 14.24: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261129073710/https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "archivedAt": "2026-11-29"
         }
@@ -8982,7 +9082,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-aurora/postgresql",
+          "name": "Amazon Aurora PostgreSQL 16",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=16|<17"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-aurora.postgresql.14.6.standard",
@@ -8998,7 +9106,7 @@
         {
           "title": "Amazon Aurora PostgreSQL calendar, 14.6: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261129073710/https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "archivedAt": "2026-11-29"
         }
@@ -9038,7 +9146,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-aurora/postgresql",
+          "name": "Amazon Aurora PostgreSQL 16",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=16|<17"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-aurora.postgresql.15.10.standard",
@@ -9054,7 +9170,7 @@
         {
           "title": "Amazon Aurora PostgreSQL calendar, 15.10: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261129073710/https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "archivedAt": "2026-11-29"
         }
@@ -9094,7 +9210,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-aurora/postgresql",
+          "name": "Amazon Aurora PostgreSQL 16",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=16|<17"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-aurora.postgresql.15.12.standard",
@@ -9110,7 +9234,7 @@
         {
           "title": "Amazon Aurora PostgreSQL calendar, 15.12: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261129073710/https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "archivedAt": "2026-11-29"
         }
@@ -9150,7 +9274,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-aurora/postgresql",
+          "name": "Amazon Aurora PostgreSQL 16",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=16|<17"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-aurora.postgresql.15.13.standard",
@@ -9166,7 +9298,7 @@
         {
           "title": "Amazon Aurora PostgreSQL calendar, 15.13: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261129073710/https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "archivedAt": "2026-11-29"
         }
@@ -9206,7 +9338,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-aurora/postgresql",
+          "name": "Amazon Aurora PostgreSQL 16",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=16|<17"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-aurora.postgresql.15.14.standard",
@@ -9222,7 +9362,7 @@
         {
           "title": "Amazon Aurora PostgreSQL calendar, 15.14: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261129073710/https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "archivedAt": "2026-11-29"
         }
@@ -9262,7 +9402,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-aurora/postgresql",
+          "name": "Amazon Aurora PostgreSQL 16",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=16|<17"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-aurora.postgresql.15.15.standard",
@@ -9278,7 +9426,7 @@
         {
           "title": "Amazon Aurora PostgreSQL calendar, 15.15: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261129073710/https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "archivedAt": "2026-11-29"
         }
@@ -9318,7 +9466,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-aurora/postgresql",
+          "name": "Amazon Aurora PostgreSQL 16",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=16|<17"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-aurora.postgresql.15.17.standard",
@@ -9334,7 +9490,7 @@
         {
           "title": "Amazon Aurora PostgreSQL calendar, 15.17: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261129073710/https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "archivedAt": "2026-11-29"
         }
@@ -9374,7 +9530,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-aurora/postgresql",
+          "name": "Amazon Aurora PostgreSQL 16",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=16|<17"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-aurora.postgresql.15.18.standard",
@@ -9390,7 +9554,7 @@
         {
           "title": "Amazon Aurora PostgreSQL calendar, 15.18: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261129073710/https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "archivedAt": "2026-11-29"
         }
@@ -9430,7 +9594,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-aurora/postgresql",
+          "name": "Amazon Aurora PostgreSQL 16",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=16|<17"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-aurora.postgresql.15.19.standard",
@@ -9446,7 +9618,7 @@
         {
           "title": "Amazon Aurora PostgreSQL calendar, 15.19: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261129073710/https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "archivedAt": "2026-11-29"
         }
@@ -9486,7 +9658,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-aurora/postgresql",
+          "name": "Amazon Aurora PostgreSQL 16",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=16|<17"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-aurora.postgresql.15.standard",
@@ -9503,7 +9683,7 @@
         {
           "title": "Amazon Aurora PostgreSQL calendar, 15: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261129073710/https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "archivedAt": "2026-11-29"
         }
@@ -9543,7 +9723,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-aurora/postgresql",
+          "name": "Amazon Aurora PostgreSQL 16",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=16|<17"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-aurora.postgresql.16.10.standard",
@@ -9559,7 +9747,7 @@
         {
           "title": "Amazon Aurora PostgreSQL calendar, 16.10: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261129073710/https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "archivedAt": "2026-11-29"
         }
@@ -9599,7 +9787,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-aurora/postgresql",
+          "name": "Amazon Aurora PostgreSQL 17",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=17|<18"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-aurora.postgresql.16.11.standard",
@@ -9615,7 +9811,7 @@
         {
           "title": "Amazon Aurora PostgreSQL calendar, 16.11: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261129073710/https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "archivedAt": "2026-11-29"
         }
@@ -9655,7 +9851,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-aurora/postgresql",
+          "name": "Amazon Aurora PostgreSQL 17",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=17|<18"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-aurora.postgresql.16.13.standard",
@@ -9671,7 +9875,7 @@
         {
           "title": "Amazon Aurora PostgreSQL calendar, 16.13: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261129073710/https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "archivedAt": "2026-11-29"
         }
@@ -9711,7 +9915,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-aurora/postgresql",
+          "name": "Amazon Aurora PostgreSQL 17",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=17|<18"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-aurora.postgresql.16.14.standard",
@@ -9727,7 +9939,7 @@
         {
           "title": "Amazon Aurora PostgreSQL calendar, 16.14: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261129073710/https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "archivedAt": "2026-11-29"
         }
@@ -9767,7 +9979,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-aurora/postgresql",
+          "name": "Amazon Aurora PostgreSQL 17",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=17|<18"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-aurora.postgresql.16.15.standard",
@@ -9783,7 +10003,7 @@
         {
           "title": "Amazon Aurora PostgreSQL calendar, 16.15: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261129073710/https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "archivedAt": "2026-11-29"
         }
@@ -9823,7 +10043,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-aurora/postgresql",
+          "name": "Amazon Aurora PostgreSQL 17",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=17|<18"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-aurora.postgresql.16.8.standard",
@@ -9839,7 +10067,7 @@
         {
           "title": "Amazon Aurora PostgreSQL calendar, 16.8: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261129073710/https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "archivedAt": "2026-11-29"
         }
@@ -9879,7 +10107,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-aurora/postgresql",
+          "name": "Amazon Aurora PostgreSQL 17",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=17|<18"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-aurora.postgresql.16.9.standard",
@@ -9895,7 +10131,7 @@
         {
           "title": "Amazon Aurora PostgreSQL calendar, 16.9: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261129073710/https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "archivedAt": "2026-11-29"
         }
@@ -9935,7 +10171,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-aurora/postgresql",
+          "name": "Amazon Aurora PostgreSQL 17",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=17|<18"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-aurora.postgresql.16.standard",
@@ -9952,7 +10196,7 @@
         {
           "title": "Amazon Aurora PostgreSQL calendar, 16: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261129073710/https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "archivedAt": "2026-11-29"
         }
@@ -9992,7 +10236,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-aurora/postgresql",
+          "name": "Amazon Aurora PostgreSQL 17",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=17|<18"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-aurora.postgresql.17.10.standard",
@@ -10008,7 +10260,7 @@
         {
           "title": "Amazon Aurora PostgreSQL calendar, 17.10: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261129073710/https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "archivedAt": "2026-11-29"
         }
@@ -10048,7 +10300,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-aurora/postgresql",
+          "name": "Amazon Aurora PostgreSQL 18",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=18|<19"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-aurora.postgresql.17.11.standard",
@@ -10064,7 +10324,7 @@
         {
           "title": "Amazon Aurora PostgreSQL calendar, 17.11: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261129073710/https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "archivedAt": "2026-11-29"
         }
@@ -10104,7 +10364,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-aurora/postgresql",
+          "name": "Amazon Aurora PostgreSQL 18",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=18|<19"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-aurora.postgresql.17.4.standard",
@@ -10120,7 +10388,7 @@
         {
           "title": "Amazon Aurora PostgreSQL calendar, 17.4: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261129073710/https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "archivedAt": "2026-11-29"
         }
@@ -10160,7 +10428,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-aurora/postgresql",
+          "name": "Amazon Aurora PostgreSQL 18",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=18|<19"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-aurora.postgresql.17.5.standard",
@@ -10176,7 +10452,7 @@
         {
           "title": "Amazon Aurora PostgreSQL calendar, 17.5: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261129073710/https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "archivedAt": "2026-11-29"
         }
@@ -10216,7 +10492,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-aurora/postgresql",
+          "name": "Amazon Aurora PostgreSQL 18",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=18|<19"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-aurora.postgresql.17.6.standard",
@@ -10232,7 +10516,7 @@
         {
           "title": "Amazon Aurora PostgreSQL calendar, 17.6: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261129073710/https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "archivedAt": "2026-11-29"
         }
@@ -10272,7 +10556,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-aurora/postgresql",
+          "name": "Amazon Aurora PostgreSQL 18",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=18|<19"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-aurora.postgresql.17.7.standard",
@@ -10288,7 +10580,7 @@
         {
           "title": "Amazon Aurora PostgreSQL calendar, 17.7: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261129073710/https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "archivedAt": "2026-11-29"
         }
@@ -10328,7 +10620,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-aurora/postgresql",
+          "name": "Amazon Aurora PostgreSQL 18",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=18|<19"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-aurora.postgresql.17.9.standard",
@@ -10344,7 +10644,7 @@
         {
           "title": "Amazon Aurora PostgreSQL calendar, 17.9: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261129073710/https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "archivedAt": "2026-11-29"
         }
@@ -10384,7 +10684,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-aurora/postgresql",
+          "name": "Amazon Aurora PostgreSQL 18",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=18|<19"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-aurora.postgresql.17.standard",
@@ -10401,7 +10709,7 @@
         {
           "title": "Amazon Aurora PostgreSQL calendar, 17: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261129073710/https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "archivedAt": "2026-11-29"
         }
@@ -10441,7 +10749,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-aurora/postgresql",
+          "name": "Amazon Aurora PostgreSQL 18",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=18|<19"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-aurora.postgresql.18.3.standard",
@@ -10457,7 +10773,7 @@
         {
           "title": "Amazon Aurora PostgreSQL calendar, 18.3: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261129073710/https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "archivedAt": "2026-11-29"
         }
@@ -10497,6 +10813,10 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html"
       }
     },
     {
@@ -10513,7 +10833,7 @@
         {
           "title": "Amazon Aurora PostgreSQL calendar, 18.4: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261129073710/https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "archivedAt": "2026-11-29"
         }
@@ -10553,6 +10873,10 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html"
       }
     },
     {
@@ -10569,7 +10893,7 @@
         {
           "title": "Amazon Aurora PostgreSQL calendar, 18.6: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261129073710/https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "archivedAt": "2026-11-29"
         }
@@ -10609,6 +10933,10 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html"
       }
     },
     {
@@ -10625,7 +10953,7 @@
         {
           "title": "Amazon Aurora PostgreSQL calendar, 18: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261129073710/https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
           "archivedAt": "2026-11-29"
         }
@@ -10665,6 +10993,10 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html"
       }
     },
     {
@@ -10681,7 +11013,7 @@
         {
           "title": "Amazon RDS for MariaDB calendar, 10.11.13: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html",
-          "accessedAt": "2026-12-05"
+          "accessedAt": "2026-12-06"
         }
       ],
       "provenance": {
@@ -10719,7 +11051,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-rds/mariadb",
+          "name": "Amazon RDS for MariaDB 11.8",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=11.8|<11.9"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-rds.mariadb.10.11.14.standard",
@@ -10735,7 +11075,7 @@
         {
           "title": "Amazon RDS for MariaDB calendar, 10.11.14: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html",
-          "accessedAt": "2026-12-05"
+          "accessedAt": "2026-12-06"
         }
       ],
       "provenance": {
@@ -10773,7 +11113,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-rds/mariadb",
+          "name": "Amazon RDS for MariaDB 11.8",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=11.8|<11.9"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-rds.mariadb.10.11.15.standard",
@@ -10789,7 +11137,7 @@
         {
           "title": "Amazon RDS for MariaDB calendar, 10.11.15: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html",
-          "accessedAt": "2026-12-05"
+          "accessedAt": "2026-12-06"
         }
       ],
       "provenance": {
@@ -10827,7 +11175,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-rds/mariadb",
+          "name": "Amazon RDS for MariaDB 11.8",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=11.8|<11.9"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-rds.mariadb.10.5.standard",
@@ -10843,7 +11199,7 @@
         {
           "title": "Amazon RDS for MariaDB calendar, 10.5: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html",
-          "accessedAt": "2026-12-05"
+          "accessedAt": "2026-12-06"
         }
       ],
       "provenance": {
@@ -10881,7 +11237,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-rds/mariadb",
+          "name": "Amazon RDS for MariaDB 11.8",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=11.8|<11.9"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-rds.mariadb.10.6.25.standard",
@@ -10897,7 +11261,7 @@
         {
           "title": "Amazon RDS for MariaDB calendar, 10.6.25: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html",
-          "accessedAt": "2026-12-05"
+          "accessedAt": "2026-12-06"
         }
       ],
       "provenance": {
@@ -10935,7 +11299,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-rds/mariadb",
+          "name": "Amazon RDS for MariaDB 11.8",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=11.8|<11.9"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-rds.mariadb.10.6.27.standard",
@@ -10951,7 +11323,7 @@
         {
           "title": "Amazon RDS for MariaDB calendar, 10.6.27: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html",
-          "accessedAt": "2026-12-05"
+          "accessedAt": "2026-12-06"
         }
       ],
       "provenance": {
@@ -10989,7 +11361,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-rds/mariadb",
+          "name": "Amazon RDS for MariaDB 11.8",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=11.8|<11.9"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-rds.mariadb.10.6.28.standard",
@@ -11005,7 +11385,7 @@
         {
           "title": "Amazon RDS for MariaDB calendar, 10.6.28: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html",
-          "accessedAt": "2026-12-05"
+          "accessedAt": "2026-12-06"
         }
       ],
       "provenance": {
@@ -11043,7 +11423,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-rds/mariadb",
+          "name": "Amazon RDS for MariaDB 11.8",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=11.8|<11.9"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-rds.mariadb.10.6.standard",
@@ -11059,7 +11447,7 @@
         {
           "title": "Amazon RDS for MariaDB calendar, 10.6: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html",
-          "accessedAt": "2026-12-05"
+          "accessedAt": "2026-12-06"
         }
       ],
       "provenance": {
@@ -11097,7 +11485,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-rds/mariadb",
+          "name": "Amazon RDS for MariaDB 11.8",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=11.8|<11.9"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-rds.mariadb.11.4.7.standard",
@@ -11113,7 +11509,7 @@
         {
           "title": "Amazon RDS for MariaDB calendar, 11.4.7: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html",
-          "accessedAt": "2026-12-05"
+          "accessedAt": "2026-12-06"
         }
       ],
       "provenance": {
@@ -11151,7 +11547,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-rds/mariadb",
+          "name": "Amazon RDS for MariaDB 11.8",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=11.8|<11.9"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-rds.mariadb.11.4.8.standard",
@@ -11167,7 +11571,7 @@
         {
           "title": "Amazon RDS for MariaDB calendar, 11.4.8: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html",
-          "accessedAt": "2026-12-05"
+          "accessedAt": "2026-12-06"
         }
       ],
       "provenance": {
@@ -11205,7 +11609,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-rds/mariadb",
+          "name": "Amazon RDS for MariaDB 11.8",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=11.8|<11.9"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-rds.mariadb.11.4.9.standard",
@@ -11221,7 +11633,7 @@
         {
           "title": "Amazon RDS for MariaDB calendar, 11.4.9: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html",
-          "accessedAt": "2026-12-05"
+          "accessedAt": "2026-12-06"
         }
       ],
       "provenance": {
@@ -11259,7 +11671,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-rds/mariadb",
+          "name": "Amazon RDS for MariaDB 11.8",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=11.8|<11.9"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-rds.mariadb.11.8.3.standard",
@@ -11275,7 +11695,7 @@
         {
           "title": "Amazon RDS for MariaDB calendar, 11.8.3: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html",
-          "accessedAt": "2026-12-05"
+          "accessedAt": "2026-12-06"
         }
       ],
       "provenance": {
@@ -11313,6 +11733,10 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html"
       }
     },
     {
@@ -11329,7 +11753,7 @@
         {
           "title": "Amazon RDS for MariaDB calendar, 11.8.5: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html",
-          "accessedAt": "2026-12-05"
+          "accessedAt": "2026-12-06"
         }
       ],
       "provenance": {
@@ -11367,6 +11791,10 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html"
       }
     },
     {
@@ -11383,7 +11811,7 @@
         {
           "title": "Amazon RDS for MySQL calendar, 5.7: extended support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261124050639/https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html",
           "archivedAt": "2026-11-24"
         }
@@ -11423,6 +11851,10 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html"
       }
     },
     {
@@ -11439,7 +11871,7 @@
         {
           "title": "Amazon RDS for MySQL calendar, 8.0.46: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261124050639/https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html",
           "archivedAt": "2026-11-24"
         }
@@ -11479,7 +11911,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-rds/mysql",
+          "name": "Amazon RDS for MySQL 9.7",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=9.7|<9.8"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-rds.mysql.8.0.extended",
@@ -11495,7 +11935,7 @@
         {
           "title": "Amazon RDS for MySQL calendar, 8.0: extended support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261124050639/https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html",
           "archivedAt": "2026-11-24"
         }
@@ -11535,6 +11975,10 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html"
       }
     },
     {
@@ -11551,7 +11995,7 @@
         {
           "title": "Amazon RDS for MySQL calendar, 8.4.10: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261124050639/https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html",
           "archivedAt": "2026-11-24"
         }
@@ -11591,7 +12035,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-rds/mysql",
+          "name": "Amazon RDS for MySQL 9.7",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=9.7|<9.8"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-rds.mysql.8.4.11.standard",
@@ -11607,7 +12059,7 @@
         {
           "title": "Amazon RDS for MySQL calendar, 8.4.11: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261124050639/https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html",
           "archivedAt": "2026-11-24"
         }
@@ -11647,7 +12099,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-rds/mysql",
+          "name": "Amazon RDS for MySQL 9.7",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=9.7|<9.8"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-rds.mysql.8.4.13.standard",
@@ -11663,7 +12123,7 @@
         {
           "title": "Amazon RDS for MySQL calendar, 8.4.13: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261124050639/https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html",
           "archivedAt": "2026-11-24"
         }
@@ -11703,7 +12163,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-rds/mysql",
+          "name": "Amazon RDS for MySQL 9.7",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=9.7|<9.8"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-rds.mysql.8.4.5.standard",
@@ -11719,7 +12187,7 @@
         {
           "title": "Amazon RDS for MySQL calendar, 8.4.5: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261124050639/https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html",
           "archivedAt": "2026-11-24"
         }
@@ -11759,7 +12227,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-rds/mysql",
+          "name": "Amazon RDS for MySQL 9.7",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=9.7|<9.8"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-rds.mysql.8.4.6.standard",
@@ -11775,7 +12251,7 @@
         {
           "title": "Amazon RDS for MySQL calendar, 8.4.6: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261124050639/https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html",
           "archivedAt": "2026-11-24"
         }
@@ -11815,7 +12291,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-rds/mysql",
+          "name": "Amazon RDS for MySQL 9.7",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=9.7|<9.8"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-rds.mysql.8.4.7.standard",
@@ -11831,7 +12315,7 @@
         {
           "title": "Amazon RDS for MySQL calendar, 8.4.7: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261124050639/https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html",
           "archivedAt": "2026-11-24"
         }
@@ -11871,7 +12355,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-rds/mysql",
+          "name": "Amazon RDS for MySQL 9.7",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=9.7|<9.8"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-rds.mysql.8.4.8.standard",
@@ -11887,7 +12379,7 @@
         {
           "title": "Amazon RDS for MySQL calendar, 8.4.8: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261124050639/https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html",
           "archivedAt": "2026-11-24"
         }
@@ -11927,7 +12419,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-rds/mysql",
+          "name": "Amazon RDS for MySQL 9.7",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=9.7|<9.8"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-rds.mysql.8.4.9.standard",
@@ -11943,7 +12443,7 @@
         {
           "title": "Amazon RDS for MySQL calendar, 8.4.9: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261124050639/https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html",
           "archivedAt": "2026-11-24"
         }
@@ -11983,7 +12483,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-rds/mysql",
+          "name": "Amazon RDS for MySQL 9.7",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=9.7|<9.8"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-rds.mysql.8.4.extended",
@@ -11999,7 +12507,7 @@
         {
           "title": "Amazon RDS for MySQL calendar, 8.4: extended support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261124050639/https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html",
           "archivedAt": "2026-11-24"
         }
@@ -12039,6 +12547,10 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html"
       }
     },
     {
@@ -12056,7 +12568,7 @@
         {
           "title": "Amazon RDS for MySQL calendar, 8.4: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261124050639/https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html",
           "archivedAt": "2026-11-24"
         }
@@ -12096,7 +12608,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-rds/mysql",
+          "name": "Amazon RDS for MySQL 9.7",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=9.7|<9.8"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-rds.mysql.9.7.4.standard",
@@ -12112,7 +12632,7 @@
         {
           "title": "Amazon RDS for MySQL calendar, 9.7.4: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261124050639/https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html",
           "archivedAt": "2026-11-24"
         }
@@ -12152,6 +12672,10 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html"
       }
     },
     {
@@ -12168,7 +12692,7 @@
         {
           "title": "Amazon RDS for MySQL calendar, 9.7: extended support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261124050639/https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html",
           "archivedAt": "2026-11-24"
         }
@@ -12208,6 +12732,10 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html"
       }
     },
     {
@@ -12224,7 +12752,7 @@
         {
           "title": "Amazon RDS for MySQL calendar, 9.7: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261124050639/https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html",
           "archivedAt": "2026-11-24"
         }
@@ -12264,6 +12792,10 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html"
       }
     },
     {
@@ -12280,7 +12812,7 @@
         {
           "title": "Amazon RDS for PostgreSQL calendar, 11.22: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "archivedAt": "2026-12-02"
         }
@@ -12320,7 +12852,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-rds/postgres",
+          "name": "Amazon RDS for PostgreSQL 16",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=16|<17"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-rds.postgres.11.extended",
@@ -12336,7 +12876,7 @@
         {
           "title": "Amazon RDS for PostgreSQL calendar, 11: extended support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "archivedAt": "2026-12-02"
         }
@@ -12376,6 +12916,10 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html"
       }
     },
     {
@@ -12392,7 +12936,7 @@
         {
           "title": "Amazon RDS for PostgreSQL calendar, 12.22: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "archivedAt": "2026-12-02"
         }
@@ -12432,7 +12976,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-rds/postgres",
+          "name": "Amazon RDS for PostgreSQL 16",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=16|<17"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-rds.postgres.12.extended",
@@ -12448,7 +13000,7 @@
         {
           "title": "Amazon RDS for PostgreSQL calendar, 12: extended support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "archivedAt": "2026-12-02"
         }
@@ -12488,6 +13040,10 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html"
       }
     },
     {
@@ -12504,7 +13060,7 @@
         {
           "title": "Amazon RDS for PostgreSQL calendar, 13.23: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "archivedAt": "2026-12-02"
         }
@@ -12544,7 +13100,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-rds/postgres",
+          "name": "Amazon RDS for PostgreSQL 16",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=16|<17"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-rds.postgres.13.extended",
@@ -12560,7 +13124,7 @@
         {
           "title": "Amazon RDS for PostgreSQL calendar, 13: extended support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "archivedAt": "2026-12-02"
         }
@@ -12600,6 +13164,10 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html"
       }
     },
     {
@@ -12616,7 +13184,7 @@
         {
           "title": "Amazon RDS for PostgreSQL calendar, 14.18: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "archivedAt": "2026-12-02"
         }
@@ -12656,7 +13224,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-rds/postgres",
+          "name": "Amazon RDS for PostgreSQL 16",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=16|<17"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-rds.postgres.14.19.standard",
@@ -12672,7 +13248,7 @@
         {
           "title": "Amazon RDS for PostgreSQL calendar, 14.19: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "archivedAt": "2026-12-02"
         }
@@ -12712,7 +13288,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-rds/postgres",
+          "name": "Amazon RDS for PostgreSQL 16",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=16|<17"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-rds.postgres.14.21.standard",
@@ -12728,7 +13312,7 @@
         {
           "title": "Amazon RDS for PostgreSQL calendar, 14.21: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "archivedAt": "2026-12-02"
         }
@@ -12768,7 +13352,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-rds/postgres",
+          "name": "Amazon RDS for PostgreSQL 16",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=16|<17"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-rds.postgres.14.22.standard",
@@ -12784,7 +13376,7 @@
         {
           "title": "Amazon RDS for PostgreSQL calendar, 14.22: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "archivedAt": "2026-12-02"
         }
@@ -12824,7 +13416,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-rds/postgres",
+          "name": "Amazon RDS for PostgreSQL 16",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=16|<17"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-rds.postgres.14.23.standard",
@@ -12840,7 +13440,7 @@
         {
           "title": "Amazon RDS for PostgreSQL calendar, 14.23: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "archivedAt": "2026-12-02"
         }
@@ -12880,7 +13480,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-rds/postgres",
+          "name": "Amazon RDS for PostgreSQL 16",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=16|<17"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-rds.postgres.14.24.standard",
@@ -12896,7 +13504,7 @@
         {
           "title": "Amazon RDS for PostgreSQL calendar, 14.24: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "archivedAt": "2026-12-02"
         }
@@ -12936,7 +13544,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-rds/postgres",
+          "name": "Amazon RDS for PostgreSQL 16",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=16|<17"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-rds.postgres.14.extended",
@@ -12952,7 +13568,7 @@
         {
           "title": "Amazon RDS for PostgreSQL calendar, 14: extended support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "archivedAt": "2026-12-02"
         }
@@ -12992,6 +13608,10 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html"
       }
     },
     {
@@ -13008,7 +13628,7 @@
         {
           "title": "Amazon RDS for PostgreSQL calendar, 15.13: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "archivedAt": "2026-12-02"
         }
@@ -13048,7 +13668,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-rds/postgres",
+          "name": "Amazon RDS for PostgreSQL 16",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=16|<17"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-rds.postgres.15.14.standard",
@@ -13064,7 +13692,7 @@
         {
           "title": "Amazon RDS for PostgreSQL calendar, 15.14: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "archivedAt": "2026-12-02"
         }
@@ -13104,7 +13732,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-rds/postgres",
+          "name": "Amazon RDS for PostgreSQL 16",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=16|<17"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-rds.postgres.16.10.standard",
@@ -13120,7 +13756,7 @@
         {
           "title": "Amazon RDS for PostgreSQL calendar, 16.10: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "archivedAt": "2026-12-02"
         }
@@ -13160,7 +13796,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-rds/postgres",
+          "name": "Amazon RDS for PostgreSQL 17",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=17|<18"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-rds.postgres.16.9.standard",
@@ -13176,7 +13820,7 @@
         {
           "title": "Amazon RDS for PostgreSQL calendar, 16.9: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "archivedAt": "2026-12-02"
         }
@@ -13216,7 +13860,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-rds/postgres",
+          "name": "Amazon RDS for PostgreSQL 17",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=17|<18"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-rds.postgres.16.extended",
@@ -13232,7 +13884,7 @@
         {
           "title": "Amazon RDS for PostgreSQL calendar, 16: extended support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "archivedAt": "2026-12-02"
         }
@@ -13272,6 +13924,10 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html"
       }
     },
     {
@@ -13289,7 +13945,7 @@
         {
           "title": "Amazon RDS for PostgreSQL calendar, 16: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "archivedAt": "2026-12-02"
         }
@@ -13329,7 +13985,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-rds/postgres",
+          "name": "Amazon RDS for PostgreSQL 17",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=17|<18"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-rds.postgres.17.5.standard",
@@ -13345,7 +14009,7 @@
         {
           "title": "Amazon RDS for PostgreSQL calendar, 17.5: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "archivedAt": "2026-12-02"
         }
@@ -13385,7 +14049,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-rds/postgres",
+          "name": "Amazon RDS for PostgreSQL 18",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=18|<19"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-rds.postgres.17.6.standard",
@@ -13401,7 +14073,7 @@
         {
           "title": "Amazon RDS for PostgreSQL calendar, 17.6: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "archivedAt": "2026-12-02"
         }
@@ -13441,7 +14113,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-rds/postgres",
+          "name": "Amazon RDS for PostgreSQL 18",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=18|<19"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-rds.postgres.17.extended",
@@ -13457,7 +14137,7 @@
         {
           "title": "Amazon RDS for PostgreSQL calendar, 17: extended support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "archivedAt": "2026-12-02"
         }
@@ -13497,6 +14177,10 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html"
       }
     },
     {
@@ -13514,7 +14198,7 @@
         {
           "title": "Amazon RDS for PostgreSQL calendar, 17: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "archivedAt": "2026-12-02"
         }
@@ -13554,7 +14238,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-rds/postgres",
+          "name": "Amazon RDS for PostgreSQL 18",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=18|<19"
+        }
+      ]
     },
     {
       "id": "database.managed.aws-rds.postgres.18.extended",
@@ -13570,7 +14262,7 @@
         {
           "title": "Amazon RDS for PostgreSQL calendar, 18: extended support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "archivedAt": "2026-12-02"
         }
@@ -13610,6 +14302,10 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html"
       }
     },
     {
@@ -13626,7 +14322,7 @@
         {
           "title": "Amazon RDS for PostgreSQL calendar, 18: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
           "archivedAt": "2026-12-02"
         }
@@ -13666,6 +14362,10 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html"
       }
     },
     {
@@ -13682,7 +14382,7 @@
         {
           "title": "Azure Database for MySQL flexible server calendar, 5.7: extended support",
           "url": "https://learn.microsoft.com/en-us/azure/mysql/flexible-server/concepts-supported-versions",
-          "accessedAt": "2026-12-05"
+          "accessedAt": "2026-12-06"
         }
       ],
       "provenance": {
@@ -13720,6 +14420,10 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://learn.microsoft.com/en-us/azure/mysql/flexible-server/concepts-supported-versions"
       }
     },
     {
@@ -13736,7 +14440,7 @@
         {
           "title": "Azure Database for MySQL flexible server calendar, 8.0: extended support",
           "url": "https://learn.microsoft.com/en-us/azure/mysql/flexible-server/concepts-supported-versions",
-          "accessedAt": "2026-12-05"
+          "accessedAt": "2026-12-06"
         }
       ],
       "provenance": {
@@ -13774,6 +14478,10 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://learn.microsoft.com/en-us/azure/mysql/flexible-server/concepts-supported-versions"
       }
     },
     {
@@ -13790,7 +14498,7 @@
         {
           "title": "Azure Database for MySQL flexible server calendar, 8.0: standard support",
           "url": "https://learn.microsoft.com/en-us/azure/mysql/flexible-server/concepts-supported-versions",
-          "accessedAt": "2026-12-05"
+          "accessedAt": "2026-12-06"
         }
       ],
       "provenance": {
@@ -13828,6 +14536,10 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://learn.microsoft.com/en-us/azure/mysql/flexible-server/concepts-supported-versions"
       }
     },
     {
@@ -13844,7 +14556,7 @@
         {
           "title": "Azure Database for PostgreSQL flexible server calendar, 11: extended support",
           "url": "https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/extended-support",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20260731141722/https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/extended-support",
           "archivedAt": "2026-07-31"
         }
@@ -13884,6 +14596,10 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/extended-support"
       }
     },
     {
@@ -13901,7 +14617,7 @@
         {
           "title": "Azure Database for PostgreSQL flexible server calendar, 11: standard support",
           "url": "https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-version-policy",
-          "accessedAt": "2026-12-05"
+          "accessedAt": "2026-12-06"
         },
         {
           "title": "Azure Database for PostgreSQL flexible server calendar, 11: standard support",
@@ -13946,7 +14662,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/azure-database-postgresql",
+          "name": "Azure Database for PostgreSQL flexible server 16",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=16.0.0|<17.0.0"
+        }
+      ]
     },
     {
       "id": "database.managed.azure-database-postgresql.12.0.0.extended",
@@ -13962,7 +14686,7 @@
         {
           "title": "Azure Database for PostgreSQL flexible server calendar, 12: extended support",
           "url": "https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/extended-support",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20260731141722/https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/extended-support",
           "archivedAt": "2026-07-31"
         }
@@ -14002,6 +14726,10 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/extended-support"
       }
     },
     {
@@ -14019,7 +14747,7 @@
         {
           "title": "Azure Database for PostgreSQL flexible server calendar, 12: standard support",
           "url": "https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-version-policy",
-          "accessedAt": "2026-12-05"
+          "accessedAt": "2026-12-06"
         },
         {
           "title": "Azure Database for PostgreSQL flexible server calendar, 12: standard support",
@@ -14064,7 +14792,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/azure-database-postgresql",
+          "name": "Azure Database for PostgreSQL flexible server 16",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=16.0.0|<17.0.0"
+        }
+      ]
     },
     {
       "id": "database.managed.azure-database-postgresql.13.0.0.extended",
@@ -14080,7 +14816,7 @@
         {
           "title": "Azure Database for PostgreSQL flexible server calendar, 13: extended support",
           "url": "https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/extended-support",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20260731141722/https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/extended-support",
           "archivedAt": "2026-07-31"
         }
@@ -14120,6 +14856,10 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/extended-support"
       }
     },
     {
@@ -14137,7 +14877,7 @@
         {
           "title": "Azure Database for PostgreSQL flexible server calendar, 13: standard support",
           "url": "https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-version-policy",
-          "accessedAt": "2026-12-05"
+          "accessedAt": "2026-12-06"
         },
         {
           "title": "Azure Database for PostgreSQL flexible server calendar, 13: standard support",
@@ -14182,7 +14922,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/azure-database-postgresql",
+          "name": "Azure Database for PostgreSQL flexible server 16",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=16.0.0|<17.0.0"
+        }
+      ]
     },
     {
       "id": "database.managed.azure-database-postgresql.15.0.0.standard",
@@ -14199,7 +14947,7 @@
         {
           "title": "Azure Database for PostgreSQL flexible server calendar, 15: standard support",
           "url": "https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-version-policy",
-          "accessedAt": "2026-12-05"
+          "accessedAt": "2026-12-06"
         }
       ],
       "provenance": {
@@ -14237,7 +14985,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/azure-database-postgresql",
+          "name": "Azure Database for PostgreSQL flexible server 16",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=16.0.0|<17.0.0"
+        }
+      ]
     },
     {
       "id": "database.managed.azure-database-postgresql.16.0.0.standard",
@@ -14254,7 +15010,7 @@
         {
           "title": "Azure Database for PostgreSQL flexible server calendar, 16: standard support",
           "url": "https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-version-policy",
-          "accessedAt": "2026-12-05"
+          "accessedAt": "2026-12-06"
         }
       ],
       "provenance": {
@@ -14292,7 +15048,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/azure-database-postgresql",
+          "name": "Azure Database for PostgreSQL flexible server 17",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=17.0.0|<18.0.0"
+        }
+      ]
     },
     {
       "id": "database.managed.azure-database-postgresql.17.0.0.standard",
@@ -14309,7 +15073,7 @@
         {
           "title": "Azure Database for PostgreSQL flexible server calendar, 17: standard support",
           "url": "https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-version-policy",
-          "accessedAt": "2026-12-05"
+          "accessedAt": "2026-12-06"
         }
       ],
       "provenance": {
@@ -14347,7 +15111,15 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      }
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/azure-database-postgresql",
+          "name": "Azure Database for PostgreSQL flexible server 18",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=18.0.0|<19.0.0"
+        }
+      ]
     },
     {
       "id": "database.managed.azure-database-postgresql.18.0.0.standard",
@@ -14363,7 +15135,7 @@
         {
           "title": "Azure Database for PostgreSQL flexible server calendar, 18: standard support",
           "url": "https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-version-policy",
-          "accessedAt": "2026-12-05"
+          "accessedAt": "2026-12-06"
         }
       ],
       "provenance": {
@@ -14401,6 +15173,10 @@
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-version-policy"
       }
     }
   ]
