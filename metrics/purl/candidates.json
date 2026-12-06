@@ -48,6 +48,14 @@
     "reason": "The rules cover JDK support from multiple vendors. The OpenJDK development repository has its own build and GA tag conventions and does not identify those supported distributions."
   },
   {
+    "purl": "pkg:generic/mariadb",
+    "canonical": null,
+    "project": "https://github.com/MariaDB/server",
+    "tags": "https://github.com/MariaDB/server/tags",
+    "checkedAt": "2026-12-06",
+    "reason": "The repository is for MariaDB Server, but its tags include a mariadb- prefix the semantic-version matcher cannot compare."
+  },
+  {
     "purl": "pkg:generic/minio",
     "canonical": null,
     "project": "https://github.com/minio/minio",

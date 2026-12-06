@@ -5,9 +5,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 
-import { validateRegistryV2 } from "../../src/registry.js";
 import { hasArchiveReference } from "../../tools/archive-reference.js";
-import { PENDING_REVIEWER, type DraftRegistry } from "../../tools/importers/types.js";
+import { registryRules } from "../../tools/rule-cases.js";
 import { packageTarball } from "../package-tarball.js";
 
 const examples: Record<string, readonly [version: string, outside?: string]> = {
@@ -82,7 +81,7 @@ for (const { key, kind, component, version, outside, rule } of input.cases) {
 }
 `;
 
-test("the installed release checks each frozen gap and rehearses the pending rules offline", () => {
+test("the installed release checks each frozen gap and the reviewed rules offline", async () => {
   const ranking = JSON.parse(readFileSync("metrics/coverage/top-gaps.json", "utf8")) as {
     asOf: string;
     rows: {
@@ -97,12 +96,10 @@ test("the installed release checks each frozen gap and rehearses the pending rul
     Object.keys(examples),
     ranking.rows.map(({ key }) => key),
   );
-  const drafts = ["gaps-managed-database", "gaps-entity-framework"].flatMap((name) => {
-    const { ecosystem, rules } = JSON.parse(
-      readFileSync(`importer-drafts/review/${name}.json`, "utf8"),
-    ) as DraftRegistry;
-    return validateRegistryV2({ schemaVersion: "ebb.registry.v2", ecosystem, rules }).rules;
-  });
+  const ids = new Set(Object.keys(examples).map((key) => key));
+  const drafts = (await registryRules(process.cwd())).filter((rule) =>
+    [...ids].some((key) => rule.id.endsWith(`.${key}`)),
+  );
   const pending = new Map(drafts.map((rule) => [rule.id, rule]));
   const cases = ranking.rows.map((row) => {
     const [version, outside] = examples[row.key]!;
@@ -113,7 +110,7 @@ test("the installed release checks each frozen gap and rehearses the pending rul
     assert.ok(outside, row.key);
     pending.delete(id);
     assert.equal(rule.purl, row.component);
-    assert.equal(rule.provenance.reviewer, PENDING_REVIEWER);
+    assert.notEqual(rule.provenance.reviewer, "pending-review");
     assert.ok(rule.confidence, row.key);
     assert.ok(rule.sources.every(({ archiveUrl, archivedAt }) => hasArchiveReference(archiveUrl, archivedAt)));
     if (row.coveredBy) {
