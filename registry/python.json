@@ -1638,11 +1638,16 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
       "singleSource": {
         "reason": "sole-publisher",
         "note": "PyPI publishes the package's own project description, which is the only document stating this notice."
-      }
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/project/saroku/",
+        "checkedAt": "2026-12-06"
+      },
+      "confidenceNote": "The PyPI project page states the rename without an effective date; no second independent document is cited."
     },
     {
       "id": "python.package.seofleet-cli.deprecated",
@@ -1711,11 +1716,16 @@
         }
       ],
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
       "singleSource": {
         "reason": "sole-publisher",
         "note": "PyPI publishes the package's own project description, which is the only document stating this notice."
-      }
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/project/seofleet-cli/",
+        "checkedAt": "2026-12-06"
+      },
+      "confidenceNote": "The archived PyPI project page states the rename without an effective date; no second independent document is cited."
     },
     {
       "id": "python.package.superlinked-server.deprecated",
@@ -1875,7 +1885,6 @@
         "package": "goobook"
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
       "singleSource": {
         "reason": "sole-publisher",
         "note": "PyPI publishes the package's own project description, which is the only document stating this notice."
@@ -1883,7 +1892,13 @@
       "noSuccessor": {
         "reason": "vendor-names-none",
         "source": "https://pypi.org/project/goobook/"
-      }
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/project/goobook/",
+        "checkedAt": "2026-12-06"
+      },
+      "confidenceNote": "The PyPI project page states the package is unmaintained without an effective date; no second independent document is cited."
     },
     {
       "id": "python.package.imagej.deprecated",

@@ -818,11 +818,12 @@
         ]
       },
       "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
       "singleSource": {
         "reason": "sole-publisher",
         "note": "The project's Maven POM on Maven Central is the sole official declaration of relocation."
-      }
+      },
+      "deadline": "2024-01-02",
+      "confidenceNote": "The Maven POM declares the relocation in 2.1.0-alpha1 (published 2024-01-02); no second independent document is cited."
     },
     {
       "id": "java.maven.org.hibernate.hibernate-entitymanager.relocated",

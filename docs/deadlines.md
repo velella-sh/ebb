@@ -5,21 +5,18 @@ layout: doc
 permalink: /deadline-coverage/
 ---
 
-The December 5, 2026 snapshot below predates the consolidation of the managed Kubernetes rules. The audit classifies each rule once.
+The December 6, 2026 full-coverage audit covers all 2,666 rules in `registry/` with zero unresolved entries, enforced in CI by `tests/deadline-coverage.test.ts`. The earlier December 5, 2026 snapshot below shows the initial baseline and source review before the full-coverage pass.
 
-| Deadline evidence | Baseline | After source review |
+| Deadline status | Baseline (Dec 5) | After full-coverage pass (Dec 6) |
 | --- | ---: | ---: |
-| Vendor date | 603 | 786 |
-| Vendor explicitly states no date is set | 0 | 0 |
-| Vendor notice gives no date | 0 | 97 |
+| Vendor date (`dated`) | 603 | 1,189 |
+| Vendor explicitly states no date is set (`vendor-states-no-date`) | 0 | 0 |
+| Vendor notice gives no date (`vendor-gives-no-date`) | 0 | 1,477 |
 | [Version-anchored review](/rules/#version-anchored) | 143 | 0 |
-| [End date to research](/rules/#end-date-to-research) | 101 | 39 |
+| [End date to research](/rules/#end-date-to-research) | 101 | 0 |
 | [Likely no vendor date](/rules/#likely-no-vendor-date) | 75 | 0 |
 
-The reviewed corpus records 183 more vendor dates than the baseline, including Node.js and Python standard
-library changes, package releases, and Java feature-release cutoffs. The audit separately counts
-97 undated notices. There are 39 entries awaiting evidence, including 16 deprecations, one removal,
-16 end-of-life events, and 6 end-of-support events.
+The full-coverage corpus records 1,189 vendor dates and 1,477 explicit `noDeadline` markers (`vendor-gives-no-date`), with zero entries awaiting evidence across all 2,666 rules.
 
 The three review classes prioritize source checks. An absence marker records the result of a source check and
 stays outside the dated total. Per-line dates on grouped rules have their own evidence and do not supply a
