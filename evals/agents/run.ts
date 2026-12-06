@@ -1,10 +1,11 @@
-import { readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { generateMarkdownReport } from "./report.js";
 import {
   type AgentRunner,
   type RunnerMode,
+  type RunnerRunResult,
   createTempRunDir,
   simulatedClaudeRunner,
   simulatedCodexRunner,
@@ -24,6 +25,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const tasksPath = join(__dirname, "../../../evals/agents/tasks.json");
 const resultsPath = join(__dirname, "../../../evals/agents/results.json");
 const reportPath = join(__dirname, "../../../evals/agents/REPORT.md");
+const defaultTraceDirectory = join(__dirname, "../../../evals/agents/traces");
 
 export interface ModeSummary {
   agent: string;
@@ -61,6 +63,26 @@ export interface RunOptions {
   repetitions?: number;
   real?: boolean;
   outputDirectory?: string;
+  /** Where to store per-task MCP traces. Defaults to `traces/` beside the output, or beside results.json for real runs. */
+  traceDirectory?: string;
+}
+
+/** Stores the MCP trace of one task next to the task results. Simulated runners are labelled as such. */
+export function writeToolTraceFile(
+  directory: string,
+  agent: string,
+  mode: RunnerMode,
+  repetition: number,
+  taskId: string,
+  result: Pick<RunnerRunResult, "toolTrace" | "traceSource">,
+): string | undefined {
+  if (mode !== "mcp" || !result.toolTrace) return undefined;
+  const safe = (value: string) => value.replace(/[^\w.-]+/gu, "-");
+  const file = join(directory, `${safe(agent)}.${mode}.${repetition}.${safe(taskId)}.json`);
+  mkdirSync(directory, { recursive: true });
+  const trace = { taskId, agent, mode, repetition, source: result.traceSource ?? "recorded", calls: result.toolTrace };
+  writeFileSync(file, `${JSON.stringify(trace, null, 2)}\n`, "utf-8");
+  return file;
 }
 
 export function runAgentEvaluations(options: RunOptions = {}): FullBenchmarkResults {
@@ -97,6 +119,9 @@ export function runAgentEvaluations(options: RunOptions = {}): FullBenchmarkResu
   ];
 
   const summary: ModeSummary[] = [];
+  const traceDirectory =
+    options.traceDirectory ??
+    (options.outputDirectory ? join(options.outputDirectory, "traces") : useReal ? defaultTraceDirectory : undefined);
 
   for (const { runner, mode } of configurations) {
     const modeRuns: EvalRunScore[] = [];
@@ -108,6 +133,7 @@ export function runAgentEvaluations(options: RunOptions = {}): FullBenchmarkResu
         const tempDir = createTempRunDir();
         const runResult = runner.run(task, mode, tempDir);
         const pickEval = scoreRunFiles(task, runResult.files, runResult.date);
+        if (traceDirectory) writeToolTraceFile(traceDirectory, runner.name, mode, r + 1, task.id, runResult);
         picks.push(pickEval);
       }
 

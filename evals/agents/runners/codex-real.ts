@@ -1,9 +1,10 @@
-import { spawnSync } from "node:child_process";
+import { type SpawnSyncReturns, spawnSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { AgentRunner, RunnerMode, RunnerRunResult } from "../runner.js";
 import { readDirectoryFiles } from "../runner.js";
 import type { EvalTask } from "../score.js";
+import { createToolTrace } from "../trace.js";
 import { redactKeys } from "./claude-code-real.js";
 import { formatCodexPrompt } from "./codex.js";
 
@@ -51,34 +52,34 @@ export function createRealCodexRunner(): AgentRunner {
       const startTime = Date.now();
       const prompt = formatCodexPrompt(task, mode === "mcp");
 
-      // Mode-specific configuration: configure MCP through config file
-      if (mode === "mcp") {
-        const ebbBinPath = join(process.cwd(), "dist/src/bin.js");
+      // Mode-specific configuration: configure MCP through config file, wrapped so every tool call is recorded
+      const trace = mode === "mcp" ? createToolTrace() : undefined;
+      if (trace) {
         const codexConfigDir = join(workDir, ".codex");
         mkdirSync(codexConfigDir, { recursive: true });
 
-        const mcpConfig = {
-          mcpServers: {
-            ebb: {
-              command: "node",
-              args: [ebbBinPath, "mcp"],
-            },
-          },
-        };
+        const mcpConfig = { mcpServers: { ebb: trace.server } };
         writeFileSync(join(codexConfigDir, "config.json"), JSON.stringify(mcpConfig, null, 2), "utf-8");
         writeFileSync(join(workDir, ".mcp.json"), JSON.stringify(mcpConfig, null, 2), "utf-8");
       }
 
       const args = ["exec", prompt];
-      const execResult = spawnSync("codex", args, {
-        cwd: workDir,
-        env: {
-          ...process.env,
-          CI: "true",
-        },
-        timeout: 90000,
-        encoding: "utf-8",
-      });
+      let execResult: SpawnSyncReturns<string>;
+      let toolTrace: RunnerRunResult["toolTrace"];
+      try {
+        execResult = spawnSync("codex", args, {
+          cwd: workDir,
+          env: {
+            ...process.env,
+            CI: "true",
+          },
+          timeout: 90000,
+          encoding: "utf-8",
+        });
+        toolTrace = trace?.read();
+      } finally {
+        trace?.dispose();
+      }
 
       const rawTranscript = (execResult.stdout || "") + "\n" + (execResult.stderr || "");
       const safeTranscript = redactKeys(rawTranscript);
@@ -95,6 +96,7 @@ export function createRealCodexRunner(): AgentRunner {
         files,
         transcript: safeTranscript,
         durationMs: Date.now() - startTime,
+        ...(toolTrace ? { toolTrace, traceSource: "recorded" as const } : {}),
       };
     },
   };
