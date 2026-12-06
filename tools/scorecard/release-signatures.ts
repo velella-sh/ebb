@@ -14,6 +14,9 @@ const cutoffTag = /^cutoff-\d{4}-\d{2}-\d{2}$/;
 const scanTag = /^repo-scan-\d{4}-\d{2}-\d{2}$/;
 const softwareTag = /^v\d+\.\d+\.\d+(?:-[a-zA-Z0-9.-]+)?(?:\+[a-zA-Z0-9.-]+)?$/;
 
+// v0.2.1 shipped before conformance-asset.yml attested its archive; a hand-uploaded stub there can never verify.
+const unattestedConformance = new Set(["0.2.0", "0.2.1"]);
+
 type Kind = "data" | "software" | "cutoff" | "repo-scan";
 
 export interface ReleasePlan {
@@ -34,7 +37,8 @@ export function planRelease(tag: string, listing: string[]): ReleasePlan {
   } else if (softwareTag.test(tag)) {
     kind = "software";
     const version = tag.slice(1);
-    required = [`velella-ebb-${version}.tgz`, `ebb-conformance-${version}.tar.gz`];
+    required = [`velella-ebb-${version}.tgz`];
+    if (!unattestedConformance.has(version)) required.push(`ebb-conformance-${version}.tar.gz`);
   } else if (cutoffTag.test(tag) || scanTag.test(tag)) {
     kind = tag.startsWith("cutoff") ? "cutoff" : "repo-scan";
     required = ["SHA256SUMS", ...listing.filter((name) => name !== "SHA256SUMS" && !name.endsWith(suffix))];
@@ -42,12 +46,16 @@ export function planRelease(tag: string, listing: string[]): ReleasePlan {
   } else {
     throw new Error(`Unknown release signing policy for ${tag}`);
   }
+  const skipped =
+    kind === "software" && unattestedConformance.has(tag.slice(1)) ? `ebb-conformance-${tag.slice(1)}.tar.gz` : "";
   const assets = [
     ...new Set([
       ...required,
       ...listing.filter((name) => name.endsWith(suffix)).map((name) => name.slice(0, -suffix.length)),
     ]),
-  ].sort();
+  ]
+    .filter((name) => name !== skipped)
+    .sort();
   const missing = assets.flatMap((name) => [name, `${name}${suffix}`]).filter((name) => !available.has(name));
   return { kind, assets, missing };
 }

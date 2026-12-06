@@ -24,6 +24,8 @@ test("recorded data and software release assets have expected signatures", () =>
   const software = planRelease("v0.2.1", release("v0.2.1"));
   assert.deepEqual(software.missing, []);
   assert.ok(software.assets.includes("velella-ebb-0.2.1.tgz"));
+  assert.ok(!software.assets.includes("ebb-conformance-0.2.1.tar.gz"));
+  assert.ok(planRelease("v0.2.2", []).missing.includes("ebb-conformance-0.2.2.tar.gz"));
   assert.ok(planRelease("v0.2.2-rc.1+build.2", []).assets.includes("velella-ebb-0.2.2-rc.1+build.2.tgz"));
   assert.ok(planRelease("v0.2.0", []).missing.includes("velella-ebb-0.2.0.tgz"));
   const orphan = planRelease("v0.2.1", [...release("v0.2.1"), "extra.json.sigstore.json"]);
