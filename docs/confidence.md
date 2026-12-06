@@ -70,7 +70,7 @@ The previous reader could derive `confirmed` from an official-source URL and a r
 | nodejs | 79 / 4 | 4 / 79 | 0 / 0 | 0 |
 | npm | 22 / 58 | 68 / 32 | 0 / 0 | 0 |
 | osv | 0 / 1 | 2 / 1 | 0 / 0 | 0 |
-| php | 25 / 226 | 0 / 25 | 0 / 0 | 0 |
+| php | 25 / 235 | 0 / 25 | 0 / 0 | 0 |
 | python | 137 / 21 | 1 / 162 | 0 / 1 | 0 |
 | ruby | 19 / 0 | 0 / 19 | 0 / 0 | 0 |
 | rust | 5 / 0 | 1 / 6 | 0 / 0 | 0 |
@@ -79,5 +79,5 @@ The previous reader could derive `confirmed` from an official-source URL and a r
 | shell | 5 / 0 | 2 / 7 | 0 / 0 | 0 |
 | swift | 3 / 0 | 0 / 3 | 0 / 0 | 0 |
 | terraform | 23 / 5 | 10 / 18 | 0 / 0 | 0 |
-| **Total** | 726 / 434 | 190 / 2216 | 6 / 7 | 0 |
+| **Total** | 726 / 443 | 190 / 2216 | 6 / 7 | 0 |
 <!-- ebb-confidence-counts:end -->

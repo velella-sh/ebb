@@ -18834,6 +18834,634 @@
         "source": "https://packagist.org/packages/zendframework/zend-validator",
         "checkedAt": "2026-12-06"
       }
+    },
+    {
+      "id": "php.package.facebook.php-sdk-v4.abandoned",
+      "ecosystem": "php",
+      "purl": "pkg:composer/facebook/php-sdk-v4",
+      "vers": "vers:composer/*",
+      "event": "deprecated",
+      "title": "facebook/php-sdk-v4 is abandoned",
+      "summary": "Packagist marks facebook/php-sdk-v4 as abandoned and no longer maintained, and the author suggests using facebook/graph-sdk instead.",
+      "severity": "high",
+      "replacement": "facebook/graph-sdk",
+      "sources": [
+        {
+          "title": "facebook/php-sdk-v4 on Packagist",
+          "url": "https://packagist.org/packages/facebook/php-sdk-v4",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261205235903/https://packagist.org/packages/facebook/php-sdk-v4",
+          "archivedAt": "2026-12-05"
+        },
+        {
+          "title": "facebook/php-sdk-v4 Composer metadata",
+          "url": "https://repo.packagist.org/p2/facebook/php-sdk-v4.json",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "antigravity-agent",
+        "reviewers": [
+          "antigravity-agent"
+        ],
+        "method": "imported",
+        "importer": "php-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "confidenceNote": "Packagist directly confirms abandonment. Its metadata gives no abandonment date.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Packagist is the sole publisher of the abandoned flag; the package page and its Composer metadata expose the same flag."
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://packagist.org/packages/facebook/php-sdk-v4",
+        "checkedAt": "2026-12-06"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://packagist.org/packages/facebook/php-sdk-v4"
+      }
+    },
+    {
+      "id": "php.package.laravel.cloud-cli.abandoned",
+      "ecosystem": "php",
+      "purl": "pkg:composer/laravel/cloud-cli",
+      "vers": "vers:composer/*",
+      "event": "deprecated",
+      "title": "laravel/cloud-cli is abandoned",
+      "summary": "Packagist marks laravel/cloud-cli as abandoned and no longer maintained, and the author points to https://www.npmjs.com/package/@laravel/cloud-cli.",
+      "severity": "high",
+      "replacement": "https://www.npmjs.com/package/@laravel/cloud-cli",
+      "sources": [
+        {
+          "title": "laravel/cloud-cli on Packagist",
+          "url": "https://packagist.org/packages/laravel/cloud-cli",
+          "accessedAt": "2026-12-06"
+        },
+        {
+          "title": "laravel/cloud-cli Composer metadata",
+          "url": "https://repo.packagist.org/p2/laravel/cloud-cli.json",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "antigravity-agent",
+        "reviewers": [
+          "antigravity-agent"
+        ],
+        "method": "imported",
+        "importer": "php-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "confidenceNote": "Packagist directly confirms abandonment. Its metadata gives no abandonment date.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Packagist is the sole publisher of the abandoned flag; the package page and its Composer metadata expose the same flag."
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://packagist.org/packages/laravel/cloud-cli",
+        "checkedAt": "2026-12-06"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://packagist.org/packages/laravel/cloud-cli"
+      }
+    },
+    {
+      "id": "php.package.qossmic.deptrac-shim.abandoned",
+      "ecosystem": "php",
+      "purl": "pkg:composer/qossmic/deptrac-shim",
+      "vers": "vers:composer/*",
+      "event": "deprecated",
+      "title": "qossmic/deptrac-shim is abandoned",
+      "summary": "Packagist marks qossmic/deptrac-shim as abandoned and no longer maintained, and the author suggests using qossmic/deptrac instead.",
+      "severity": "high",
+      "replacement": "qossmic/deptrac",
+      "sources": [
+        {
+          "title": "qossmic/deptrac-shim on Packagist",
+          "url": "https://packagist.org/packages/qossmic/deptrac-shim",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260714044423/https://packagist.org/packages/qossmic/deptrac-shim",
+          "archivedAt": "2026-07-14"
+        },
+        {
+          "title": "qossmic/deptrac-shim Composer metadata",
+          "url": "https://repo.packagist.org/p2/qossmic/deptrac-shim.json",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "antigravity-agent",
+        "reviewers": [
+          "antigravity-agent"
+        ],
+        "method": "imported",
+        "importer": "php-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "confidenceNote": "Packagist directly confirms abandonment. Its metadata gives no abandonment date.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Packagist is the sole publisher of the abandoned flag; the package page and its Composer metadata expose the same flag."
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://packagist.org/packages/qossmic/deptrac-shim",
+        "checkedAt": "2026-12-06"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://packagist.org/packages/qossmic/deptrac-shim"
+      }
+    },
+    {
+      "id": "php.package.robloach.component-installer.abandoned",
+      "ecosystem": "php",
+      "purl": "pkg:composer/robloach/component-installer",
+      "vers": "vers:composer/*",
+      "event": "deprecated",
+      "title": "robloach/component-installer is abandoned",
+      "summary": "Packagist marks robloach/component-installer as abandoned and no longer maintained, and the author suggests using oomphinc/composer-installers-extender instead.",
+      "severity": "high",
+      "replacement": "oomphinc/composer-installers-extender",
+      "sources": [
+        {
+          "title": "robloach/component-installer on Packagist",
+          "url": "https://packagist.org/packages/robloach/component-installer",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260712184322/https://packagist.org/packages/robloach/component-installer",
+          "archivedAt": "2026-07-12"
+        },
+        {
+          "title": "robloach/component-installer Composer metadata",
+          "url": "https://repo.packagist.org/p2/robloach/component-installer.json",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "antigravity-agent",
+        "reviewers": [
+          "antigravity-agent"
+        ],
+        "method": "imported",
+        "importer": "php-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "confidenceNote": "Packagist directly confirms abandonment. Its metadata gives no abandonment date.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Packagist is the sole publisher of the abandoned flag; the package page and its Composer metadata expose the same flag."
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://packagist.org/packages/robloach/component-installer",
+        "checkedAt": "2026-12-06"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://packagist.org/packages/robloach/component-installer"
+      }
+    },
+    {
+      "id": "php.package.sensio.framework-extra-bundle.abandoned",
+      "ecosystem": "php",
+      "purl": "pkg:composer/sensio/framework-extra-bundle",
+      "vers": "vers:composer/*",
+      "event": "deprecated",
+      "title": "sensio/framework-extra-bundle is abandoned",
+      "summary": "Packagist marks sensio/framework-extra-bundle as abandoned and no longer maintained, and the author points to Symfony.",
+      "severity": "high",
+      "replacement": "Use Symfony instead",
+      "sources": [
+        {
+          "title": "sensio/framework-extra-bundle on Packagist",
+          "url": "https://packagist.org/packages/sensio/framework-extra-bundle",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260813124800/https://packagist.org/packages/sensio/framework-extra-bundle",
+          "archivedAt": "2026-08-13"
+        },
+        {
+          "title": "sensio/framework-extra-bundle Composer metadata",
+          "url": "https://repo.packagist.org/p2/sensio/framework-extra-bundle.json",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "antigravity-agent",
+        "reviewers": [
+          "antigravity-agent"
+        ],
+        "method": "imported",
+        "importer": "php-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "confidenceNote": "Packagist directly confirms abandonment. Its metadata gives no abandonment date.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Packagist is the sole publisher of the abandoned flag; the package page and its Composer metadata expose the same flag."
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://packagist.org/packages/sensio/framework-extra-bundle",
+        "checkedAt": "2026-12-06"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://packagist.org/packages/sensio/framework-extra-bundle"
+      }
+    },
+    {
+      "id": "php.package.zendframework.zend-config.abandoned",
+      "ecosystem": "php",
+      "purl": "pkg:composer/zendframework/zend-config",
+      "vers": "vers:composer/*",
+      "event": "deprecated",
+      "title": "zendframework/zend-config is abandoned",
+      "summary": "Packagist marks zendframework/zend-config as abandoned and no longer maintained, and the author suggests using laminas/laminas-config instead.",
+      "severity": "high",
+      "replacement": "laminas/laminas-config",
+      "sources": [
+        {
+          "title": "zendframework/zend-config on Packagist",
+          "url": "https://packagist.org/packages/zendframework/zend-config",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260811202141/https://packagist.org/packages/zendframework/zend-config",
+          "archivedAt": "2026-08-11"
+        },
+        {
+          "title": "zendframework/zend-config Composer metadata",
+          "url": "https://repo.packagist.org/p2/zendframework/zend-config.json",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "antigravity-agent",
+        "reviewers": [
+          "antigravity-agent"
+        ],
+        "method": "imported",
+        "importer": "php-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "confidenceNote": "Packagist directly confirms abandonment. Its metadata gives no abandonment date.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Packagist is the sole publisher of the abandoned flag; the package page and its Composer metadata expose the same flag."
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://packagist.org/packages/zendframework/zend-config",
+        "checkedAt": "2026-12-06"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://packagist.org/packages/zendframework/zend-config"
+      }
+    },
+    {
+      "id": "php.package.zendframework.zend-json.abandoned",
+      "ecosystem": "php",
+      "purl": "pkg:composer/zendframework/zend-json",
+      "vers": "vers:composer/*",
+      "event": "deprecated",
+      "title": "zendframework/zend-json is abandoned",
+      "summary": "Packagist marks zendframework/zend-json as abandoned and no longer maintained, and the author suggests using laminas/laminas-json instead.",
+      "severity": "high",
+      "replacement": "laminas/laminas-json",
+      "sources": [
+        {
+          "title": "zendframework/zend-json on Packagist",
+          "url": "https://packagist.org/packages/zendframework/zend-json",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260615082602/https://packagist.org/packages/zendframework/zend-json",
+          "archivedAt": "2026-06-15"
+        },
+        {
+          "title": "zendframework/zend-json Composer metadata",
+          "url": "https://repo.packagist.org/p2/zendframework/zend-json.json",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "antigravity-agent",
+        "reviewers": [
+          "antigravity-agent"
+        ],
+        "method": "imported",
+        "importer": "php-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "confidenceNote": "Packagist directly confirms abandonment. Its metadata gives no abandonment date.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Packagist is the sole publisher of the abandoned flag; the package page and its Composer metadata expose the same flag."
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://packagist.org/packages/zendframework/zend-json",
+        "checkedAt": "2026-12-06"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://packagist.org/packages/zendframework/zend-json"
+      }
+    },
+    {
+      "id": "php.package.zendframework.zend-loader.abandoned",
+      "ecosystem": "php",
+      "purl": "pkg:composer/zendframework/zend-loader",
+      "vers": "vers:composer/*",
+      "event": "deprecated",
+      "title": "zendframework/zend-loader is abandoned",
+      "summary": "Packagist marks zendframework/zend-loader as abandoned and no longer maintained, and the author suggests using laminas/laminas-loader instead.",
+      "severity": "high",
+      "replacement": "laminas/laminas-loader",
+      "sources": [
+        {
+          "title": "zendframework/zend-loader on Packagist",
+          "url": "https://packagist.org/packages/zendframework/zend-loader",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260812085750/https://packagist.org/packages/zendframework/zend-loader",
+          "archivedAt": "2026-08-12"
+        },
+        {
+          "title": "zendframework/zend-loader Composer metadata",
+          "url": "https://repo.packagist.org/p2/zendframework/zend-loader.json",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "antigravity-agent",
+        "reviewers": [
+          "antigravity-agent"
+        ],
+        "method": "imported",
+        "importer": "php-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "confidenceNote": "Packagist directly confirms abandonment. Its metadata gives no abandonment date.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Packagist is the sole publisher of the abandoned flag; the package page and its Composer metadata expose the same flag."
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://packagist.org/packages/zendframework/zend-loader",
+        "checkedAt": "2026-12-06"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://packagist.org/packages/zendframework/zend-loader"
+      }
+    },
+    {
+      "id": "php.package.zendframework.zend-mime.abandoned",
+      "ecosystem": "php",
+      "purl": "pkg:composer/zendframework/zend-mime",
+      "vers": "vers:composer/*",
+      "event": "deprecated",
+      "title": "zendframework/zend-mime is abandoned",
+      "summary": "Packagist marks zendframework/zend-mime as abandoned and no longer maintained, and the author suggests using laminas/laminas-mime instead.",
+      "severity": "high",
+      "replacement": "laminas/laminas-mime",
+      "sources": [
+        {
+          "title": "zendframework/zend-mime on Packagist",
+          "url": "https://packagist.org/packages/zendframework/zend-mime",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260316212225/https://packagist.org/packages/zendframework/zend-mime",
+          "archivedAt": "2026-03-16"
+        },
+        {
+          "title": "zendframework/zend-mime Composer metadata",
+          "url": "https://repo.packagist.org/p2/zendframework/zend-mime.json",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "antigravity-agent",
+        "reviewers": [
+          "antigravity-agent"
+        ],
+        "method": "imported",
+        "importer": "php-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "confidenceNote": "Packagist directly confirms abandonment. Its metadata gives no abandonment date.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Packagist is the sole publisher of the abandoned flag; the package page and its Composer metadata expose the same flag."
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://packagist.org/packages/zendframework/zend-mime",
+        "checkedAt": "2026-12-06"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://packagist.org/packages/zendframework/zend-mime"
+      }
     }
   ]
 }
