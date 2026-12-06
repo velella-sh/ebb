@@ -9,7 +9,15 @@ permalink: /quickstart/
 
 <!-- quickstart-time -->
 
-The [cold-start workflow](https://github.com/velella-sh/ebb/actions/workflows/quickstart-time.yml) measures the CLI from a fresh npm cache.
+Cold-start measurements for Ebb `0.2.1` candidate on 2026-12-06. Each runner used five fresh npm caches. [CI run](https://github.com/velella-sh/ebb/actions/runs/47658845275)
+
+| Runner | Node | Median (ms) | Range (ms) |
+| --- | --- | ---: | ---: |
+| darwin arm64 | v22.23.5 | 1503 | 1445–2188 |
+| linux x64 | v22.23.5 | 678 | 663–689 |
+| win32 x64 | v22.23.5 | 9672 | 8833–14585 |
+
+![Recorded Ebb quickstart](/ebb/demo/terminal.svg)
 
 <!-- /quickstart-time -->
 
