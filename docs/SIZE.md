@@ -7,7 +7,7 @@ permalink: /size/
 
 # Package Size and Budget
 
-The npm package has no runtime dependencies. CI enforces both limits in [package.json](https://github.com/velella-sh/ebb/blob/main/package.json). The compressed npm tarball may be at most 715,000 bytes (`ebb.sizeBudget`). Its extracted files may total at most 7,800,000 bytes (`ebb.unpackedSizeBudget`).
+The npm package has no runtime dependencies. CI enforces both limits in [package.json](https://github.com/velella-sh/ebb/blob/main/package.json). The compressed npm tarball may be at most 720,000 bytes (`ebb.sizeBudget`). Its extracted files may total at most 7,900,000 bytes (`ebb.unpackedSizeBudget`).
 
 Consumers can import `@velella/ebb/data/<ecosystem>` to bundle a single ecosystem. See the [dated performance measurements](/benchmarks/) for application bundle sizes and timings.
 
@@ -56,3 +56,5 @@ The full NuGet cohort ships 793 additional deprecation ranges in the offline reg
 The Packagist abandoned-package cohort ships 226 additional offline rules. The measured candidate contained 701,130 packed npm bytes and 7,713,943 unpacked bytes. Its gzip API index and all-rules response measured 147,248 and 402,946 bytes. Generated site data measured 14,691,630 bytes. The adjusted limits reserve 715,000 packed bytes, 7,800,000 unpacked bytes, 152 KiB for the gzip API index, 44 KiB for the gzip search index, 400 KiB for the gzip all-rules response, and 15 MiB for site data.
 
 The runtime coverage cohort (Debian, MariaDB, MongoDB, PostgreSQL, Redis, RHEL and SLES lifecycle rules) raised the gzip all-rules response to 413,111 bytes. The limit for that response is now 417,300 bytes (about 1% headroom, `ebb.staticApiBudgets.allGzip`).
+
+The Wayback archive backfill adds about 900 `archiveUrl` and `archivedAt` fields to the shipped registry. The measured tarball is 717,546 packed bytes and 7,880,053 unpacked bytes. The limits are now 720,000 packed bytes and 7,900,000 unpacked bytes. The gzip all-rules response stays within its limit because `all.json` is written without indentation.
