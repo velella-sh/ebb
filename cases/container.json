@@ -28,12 +28,12 @@
     {
       "purl": "pkg:generic/debian",
       "version": "13.0.0",
-      "rules": []
+      "rules": ["container.host-debian.end-of-active-support-13", "container.host-debian.eol-13"]
     },
     {
       "purl": "pkg:generic/debian",
       "version": "13.8",
-      "rules": []
+      "rules": ["container.host-debian.end-of-active-support-13", "container.host-debian.eol-13"]
     },
     {
       "purl": "pkg:generic/debian",
@@ -63,7 +63,7 @@
     {
       "purl": "pkg:generic/sles",
       "version": "15.7.0",
-      "rules": []
+      "rules": ["container.host-sles.eol-15.7"]
     },
     {
       "purl": "pkg:generic/ubuntu",
@@ -243,12 +243,12 @@
     {
       "purl": "pkg:docker/library/debian",
       "version": "13.0.0",
-      "rules": []
+      "rules": ["container.debian.eol-13"]
     },
     {
       "purl": "pkg:docker/library/debian",
       "version": "13.8",
-      "rules": []
+      "rules": ["container.debian.eol-13"]
     },
     {
       "purl": "pkg:docker/library/alpine",
@@ -278,7 +278,7 @@
     {
       "purl": "pkg:docker/library/mariadb",
       "version": "10.11.0",
-      "rules": []
+      "rules": ["container.mariadb.eol-10.11"]
     },
     {
       "purl": "pkg:docker/library/zookeeper",
@@ -563,6 +563,271 @@
     {
       "purl": "pkg:docker/library/tomcat",
       "version": "11.0.29",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/debian",
+      "version": "14.0.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:docker/library/mariadb",
+      "version": "10.12.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:docker/library/mariadb",
+      "version": "11.4.0",
+      "rules": ["container.mariadb.eol-11.4"]
+    },
+    {
+      "purl": "pkg:docker/library/mariadb",
+      "version": "11.5.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:docker/library/mariadb",
+      "version": "11.8.0",
+      "rules": ["container.mariadb.eol-11.8"]
+    },
+    {
+      "purl": "pkg:docker/library/mariadb",
+      "version": "11.9.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:docker/library/mariadb",
+      "version": "12.3.0",
+      "rules": ["container.mariadb.eol-12.3"]
+    },
+    {
+      "purl": "pkg:docker/library/mariadb",
+      "version": "12.4.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:docker/library/postgres",
+      "version": "15.0.0",
+      "rules": ["container.postgres.eol-15"]
+    },
+    {
+      "purl": "pkg:docker/library/postgres",
+      "version": "16.0.0",
+      "rules": ["container.postgres.eol-16"]
+    },
+    {
+      "purl": "pkg:docker/library/postgres",
+      "version": "17.0.0",
+      "rules": ["container.postgres.eol-17"]
+    },
+    {
+      "purl": "pkg:docker/library/postgres",
+      "version": "18.0.0",
+      "rules": ["container.postgres.eol-18"]
+    },
+    {
+      "purl": "pkg:docker/library/postgres",
+      "version": "19.0.0",
+      "rules": ["container.postgres.eol-19"]
+    },
+    {
+      "purl": "pkg:docker/library/postgres",
+      "version": "20.0.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:docker/library/redis",
+      "version": "7.2.0",
+      "rules": ["container.redis.eol-7.2"]
+    },
+    {
+      "purl": "pkg:docker/library/redis",
+      "version": "7.3.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:docker/library/redis",
+      "version": "7.4.0",
+      "rules": ["container.redis.eol-7.4"]
+    },
+    {
+      "purl": "pkg:docker/library/redis",
+      "version": "7.5.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:docker/library/redis",
+      "version": "8.0.0",
+      "rules": ["container.redis.eol-8.0"]
+    },
+    {
+      "purl": "pkg:docker/library/redis",
+      "version": "8.1.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:docker/library/redis",
+      "version": "8.2.0",
+      "rules": ["container.redis.eol-8.2"]
+    },
+    {
+      "purl": "pkg:docker/library/redis",
+      "version": "8.3.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:docker/library/redis",
+      "version": "8.4.0",
+      "rules": ["container.redis.eol-8.4"]
+    },
+    {
+      "purl": "pkg:docker/library/redis",
+      "version": "8.5.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:docker/library/redis",
+      "version": "8.6.0",
+      "rules": ["container.redis.eol-8.6"]
+    },
+    {
+      "purl": "pkg:docker/library/redis",
+      "version": "8.7.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:docker/library/redis",
+      "version": "8.8.0",
+      "rules": ["container.redis.eol-8.8"]
+    },
+    {
+      "purl": "pkg:docker/library/redis",
+      "version": "8.9.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/rhel",
+      "version": "8.3.0",
+      "rules": ["container.host-rhel.eol-8.3"]
+    },
+    {
+      "purl": "pkg:generic/rhel",
+      "version": "8.4.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/rhel",
+      "version": "8.5.0",
+      "rules": ["container.host-rhel.eol-8.5"]
+    },
+    {
+      "purl": "pkg:generic/rhel",
+      "version": "8.6.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/rhel",
+      "version": "8.7.0",
+      "rules": ["container.host-rhel.eol-8.7"]
+    },
+    {
+      "purl": "pkg:generic/rhel",
+      "version": "8.8.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/rhel",
+      "version": "8.9.0",
+      "rules": ["container.host-rhel.eol-8.9"]
+    },
+    {
+      "purl": "pkg:generic/rhel",
+      "version": "8.10.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/rhel",
+      "version": "9.1.0",
+      "rules": ["container.host-rhel.eol-9.1"]
+    },
+    {
+      "purl": "pkg:generic/rhel",
+      "version": "9.2.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/rhel",
+      "version": "9.3.0",
+      "rules": ["container.host-rhel.eol-9.3"]
+    },
+    {
+      "purl": "pkg:generic/rhel",
+      "version": "9.4.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/sles",
+      "version": "15.8.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/sles",
+      "version": "16.0.0",
+      "rules": ["container.host-sles.eol-16.0"]
+    },
+    {
+      "purl": "pkg:generic/sles",
+      "version": "16.1.0",
+      "rules": ["container.host-sles.eol-16.1"]
+    },
+    {
+      "purl": "pkg:generic/sles",
+      "version": "16.2.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/ubuntu",
+      "version": "22.4.0",
+      "rules": ["container.host-ubuntu.extended-support-22.04"]
+    },
+    {
+      "purl": "pkg:generic/ubuntu",
+      "version": "22.5.0",
+      "rules": ["container.host-ubuntu.extended-support-22.04"]
+    },
+    {
+      "purl": "pkg:generic/ubuntu",
+      "version": "24.4.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/ubuntu",
+      "version": "24.5.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/ubuntu",
+      "version": "26.4.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/ubuntu",
+      "version": "26.5.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/ubuntu",
+      "version": "26.10.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/ubuntu",
+      "version": "26.11.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:docker/library/debian",
+      "version": "14.0.0",
       "rules": []
     }
   ]

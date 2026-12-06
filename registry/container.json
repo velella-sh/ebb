@@ -5781,6 +5781,1770 @@
           "8.5.100-jre8-temurin-jammy"
         ]
       }
+    },
+    {
+      "id": "container.host-debian.end-of-active-support-13",
+      "ecosystem": "container",
+      "purl": "pkg:generic/debian",
+      "vers": "vers:semver/>=13.0.0|<14.0.0",
+      "event": "end-of-active-support",
+      "title": "Debian 13 full support ends on 2028-08-09",
+      "summary": "The Debian release page gives the initial three years of full Debian support for trixie until 2028-08-09. Long Term Support follows until 2030-06-30.",
+      "severity": "low",
+      "deadline": "2028-08-09",
+      "sources": [
+        {
+          "title": "Debian 13 (trixie) release information",
+          "url": "https://www.debian.org/releases/trixie/",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "claude-agent",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor is the sole publisher of its support schedule."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.debian.org/releases/trixie/"
+      }
+    },
+    {
+      "id": "container.host-debian.eol-13",
+      "ecosystem": "container",
+      "purl": "pkg:generic/debian",
+      "vers": "vers:semver/>=13.0.0|<14.0.0",
+      "event": "scheduled-end-of-life",
+      "title": "Debian 13 reaches end of life on 2030-06-30",
+      "summary": "The Debian release page gives two years of Long Term Support for trixie, until 2030-06-30, after full support ends on 2028-08-09.",
+      "severity": "low",
+      "deadline": "2030-06-30",
+      "sources": [
+        {
+          "title": "Debian 13 (trixie) release information",
+          "url": "https://www.debian.org/releases/trixie/",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "claude-agent",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor is the sole publisher of its support schedule."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.debian.org/releases/trixie/"
+      }
+    },
+    {
+      "id": "container.mariadb.eol-10.11",
+      "ecosystem": "container",
+      "purl": "pkg:docker/library/mariadb",
+      "vers": "vers:semver/>=10.11.0|<10.12.0",
+      "event": "scheduled-end-of-life",
+      "title": "MariaDB 10.11 image release line reaches end of life on 2028-02-16",
+      "summary": "The MariaDB Foundation maintenance policy lists 2028-02-16 as the community end of life for MariaDB 10.11.",
+      "severity": "low",
+      "deadline": "2028-02-16",
+      "sources": [
+        {
+          "title": "MariaDB Foundation maintenance policy",
+          "url": "https://mariadb.org/about/#maintenance-policy",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "claude-agent",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor is the sole publisher of its support schedule."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:docker/library/mariadb",
+          "name": "Newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=10.12.0"
+        }
+      ]
+    },
+    {
+      "id": "container.mariadb.eol-11.4",
+      "ecosystem": "container",
+      "purl": "pkg:docker/library/mariadb",
+      "vers": "vers:semver/>=11.4.0|<11.5.0",
+      "event": "scheduled-end-of-life",
+      "title": "MariaDB 11.4 image release line reaches end of life on 2029-05-29",
+      "summary": "The MariaDB Foundation maintenance policy lists 2029-05-29 as the community end of life for MariaDB 11.4.",
+      "severity": "low",
+      "deadline": "2029-05-29",
+      "sources": [
+        {
+          "title": "MariaDB Foundation maintenance policy",
+          "url": "https://mariadb.org/about/#maintenance-policy",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "claude-agent",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor is the sole publisher of its support schedule."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:docker/library/mariadb",
+          "name": "Newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=11.5.0"
+        }
+      ]
+    },
+    {
+      "id": "container.mariadb.eol-11.8",
+      "ecosystem": "container",
+      "purl": "pkg:docker/library/mariadb",
+      "vers": "vers:semver/>=11.8.0|<11.9.0",
+      "event": "scheduled-end-of-life",
+      "title": "MariaDB 11.8 image release line reaches end of life on 2028-06-04",
+      "summary": "The MariaDB Foundation maintenance policy lists 2028-06-04 as the community end of life for MariaDB 11.8.",
+      "severity": "low",
+      "deadline": "2028-06-04",
+      "sources": [
+        {
+          "title": "MariaDB Foundation maintenance policy",
+          "url": "https://mariadb.org/about/#maintenance-policy",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "claude-agent",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor is the sole publisher of its support schedule."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:docker/library/mariadb",
+          "name": "Newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=11.9.0"
+        }
+      ]
+    },
+    {
+      "id": "container.mariadb.eol-12.3",
+      "ecosystem": "container",
+      "purl": "pkg:docker/library/mariadb",
+      "vers": "vers:semver/>=12.3.0|<12.4.0",
+      "event": "scheduled-end-of-life",
+      "title": "MariaDB 12.3 image release line reaches end of life on 2029-06-12",
+      "summary": "The MariaDB Foundation maintenance policy lists 2029-06-12 as the community end of life for MariaDB 12.3.",
+      "severity": "low",
+      "deadline": "2029-06-12",
+      "sources": [
+        {
+          "title": "MariaDB Foundation maintenance policy",
+          "url": "https://mariadb.org/about/#maintenance-policy",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "claude-agent",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor is the sole publisher of its support schedule."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://mariadb.org/about/#maintenance-policy"
+      }
+    },
+    {
+      "id": "container.postgres.eol-15",
+      "ecosystem": "container",
+      "purl": "pkg:docker/library/postgres",
+      "vers": "vers:semver/>=15.0.0|<16.0.0",
+      "event": "scheduled-end-of-life",
+      "title": "PostgreSQL image release line 15 reaches end of life on 2027-11-11",
+      "summary": "The PostgreSQL versioning policy lists 2027-11-11 as the final release date for major version 15, which the official postgres image tags follow.",
+      "severity": "low",
+      "deadline": "2027-11-11",
+      "sources": [
+        {
+          "title": "PostgreSQL versioning policy",
+          "url": "https://www.postgresql.org/support/versioning/",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "claude-agent",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor is the sole publisher of its support schedule."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:docker/library/postgres",
+          "name": "Newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=16.0.0"
+        }
+      ]
+    },
+    {
+      "id": "container.postgres.eol-16",
+      "ecosystem": "container",
+      "purl": "pkg:docker/library/postgres",
+      "vers": "vers:semver/>=16.0.0|<17.0.0",
+      "event": "scheduled-end-of-life",
+      "title": "PostgreSQL image release line 16 reaches end of life on 2028-11-09",
+      "summary": "The PostgreSQL versioning policy lists 2028-11-09 as the final release date for major version 16, which the official postgres image tags follow.",
+      "severity": "low",
+      "deadline": "2028-11-09",
+      "sources": [
+        {
+          "title": "PostgreSQL versioning policy",
+          "url": "https://www.postgresql.org/support/versioning/",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "claude-agent",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor is the sole publisher of its support schedule."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:docker/library/postgres",
+          "name": "Newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=17.0.0"
+        }
+      ]
+    },
+    {
+      "id": "container.postgres.eol-17",
+      "ecosystem": "container",
+      "purl": "pkg:docker/library/postgres",
+      "vers": "vers:semver/>=17.0.0|<18.0.0",
+      "event": "scheduled-end-of-life",
+      "title": "PostgreSQL image release line 17 reaches end of life on 2029-11-08",
+      "summary": "The PostgreSQL versioning policy lists 2029-11-08 as the final release date for major version 17, which the official postgres image tags follow.",
+      "severity": "low",
+      "deadline": "2029-11-08",
+      "sources": [
+        {
+          "title": "PostgreSQL versioning policy",
+          "url": "https://www.postgresql.org/support/versioning/",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "claude-agent",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor is the sole publisher of its support schedule."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:docker/library/postgres",
+          "name": "Newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=18.0.0"
+        }
+      ]
+    },
+    {
+      "id": "container.postgres.eol-18",
+      "ecosystem": "container",
+      "purl": "pkg:docker/library/postgres",
+      "vers": "vers:semver/>=18.0.0|<19.0.0",
+      "event": "scheduled-end-of-life",
+      "title": "PostgreSQL image release line 18 reaches end of life on 2030-11-14",
+      "summary": "The PostgreSQL versioning policy lists 2030-11-14 as the final release date for major version 18, which the official postgres image tags follow.",
+      "severity": "low",
+      "deadline": "2030-11-14",
+      "sources": [
+        {
+          "title": "PostgreSQL versioning policy",
+          "url": "https://www.postgresql.org/support/versioning/",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "claude-agent",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor is the sole publisher of its support schedule."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:docker/library/postgres",
+          "name": "Newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=19.0.0"
+        }
+      ]
+    },
+    {
+      "id": "container.postgres.eol-19",
+      "ecosystem": "container",
+      "purl": "pkg:docker/library/postgres",
+      "vers": "vers:semver/>=19.0.0|<20.0.0",
+      "event": "scheduled-end-of-life",
+      "title": "PostgreSQL image release line 19 reaches end of life on 2031-11-19",
+      "summary": "The PostgreSQL versioning policy lists 2031-11-19 as the final release date for major version 19, which the official postgres image tags follow.",
+      "severity": "low",
+      "deadline": "2031-11-19",
+      "sources": [
+        {
+          "title": "PostgreSQL versioning policy",
+          "url": "https://www.postgresql.org/support/versioning/",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "claude-agent",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor is the sole publisher of its support schedule."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.postgresql.org/support/versioning/"
+      }
+    },
+    {
+      "id": "container.redis.eol-7.2",
+      "ecosystem": "container",
+      "purl": "pkg:docker/library/redis",
+      "vers": "vers:semver/>=7.2.0|<7.3.0",
+      "event": "scheduled-end-of-life",
+      "title": "Redis image release line 7.2 reaches end of life on 2029-12-01",
+      "summary": "The Redis Open Source version management page lists December 1, 2029 as the EOL date for Redis 7.2. Official redis image tags follow these release lines.",
+      "severity": "low",
+      "deadline": "2029-12-01",
+      "sources": [
+        {
+          "title": "Redis Open Source supported versions",
+          "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "claude-agent",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor is the sole publisher of its support schedule."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:docker/library/redis",
+          "name": "Newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=7.3.0"
+        }
+      ]
+    },
+    {
+      "id": "container.redis.eol-7.4",
+      "ecosystem": "container",
+      "purl": "pkg:docker/library/redis",
+      "vers": "vers:semver/>=7.4.0|<7.5.0",
+      "event": "scheduled-end-of-life",
+      "title": "Redis image release line 7.4 reaches end of life on 2029-12-01",
+      "summary": "The Redis Open Source version management page lists December 1, 2029 as the EOL date for Redis 7.4. Official redis image tags follow these release lines.",
+      "severity": "low",
+      "deadline": "2029-12-01",
+      "sources": [
+        {
+          "title": "Redis Open Source supported versions",
+          "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "claude-agent",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor is the sole publisher of its support schedule."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:docker/library/redis",
+          "name": "Newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=7.5.0"
+        }
+      ]
+    },
+    {
+      "id": "container.redis.eol-8.0",
+      "ecosystem": "container",
+      "purl": "pkg:docker/library/redis",
+      "vers": "vers:semver/>=8.0.0|<8.1.0",
+      "event": "end-of-life",
+      "title": "Redis image release line 8.0 is end-of-life",
+      "summary": "The Redis Open Source version management page lists December 1, 2026 as the EOL date for Redis 8.0. Official redis image tags follow these release lines.",
+      "severity": "high",
+      "deadline": "2026-12-01",
+      "sources": [
+        {
+          "title": "Redis Open Source supported versions",
+          "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "claude-agent",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor is the sole publisher of its support schedule."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:docker/library/redis",
+          "name": "Newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=8.1.0"
+        }
+      ]
+    },
+    {
+      "id": "container.redis.eol-8.2",
+      "ecosystem": "container",
+      "purl": "pkg:docker/library/redis",
+      "vers": "vers:semver/>=8.2.0|<8.3.0",
+      "event": "scheduled-end-of-life",
+      "title": "Redis image release line 8.2 reaches end of life on 2030-09-01",
+      "summary": "The Redis Open Source version management page lists September 1, 2030 as the EOL date for Redis 8.2. Official redis image tags follow these release lines.",
+      "severity": "low",
+      "deadline": "2030-09-01",
+      "sources": [
+        {
+          "title": "Redis Open Source supported versions",
+          "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "claude-agent",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor is the sole publisher of its support schedule."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:docker/library/redis",
+          "name": "Newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=8.3.0"
+        }
+      ]
+    },
+    {
+      "id": "container.redis.eol-8.4",
+      "ecosystem": "container",
+      "purl": "pkg:docker/library/redis",
+      "vers": "vers:semver/>=8.4.0|<8.5.0",
+      "event": "end-of-life",
+      "title": "Redis image release line 8.4 is end-of-life",
+      "summary": "The Redis Open Source version management page lists August 10, 2026 as the EOL date for Redis 8.4. Official redis image tags follow these release lines.",
+      "severity": "high",
+      "deadline": "2026-08-10",
+      "sources": [
+        {
+          "title": "Redis Open Source supported versions",
+          "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "claude-agent",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor is the sole publisher of its support schedule."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:docker/library/redis",
+          "name": "Newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=8.5.0"
+        }
+      ]
+    },
+    {
+      "id": "container.redis.eol-8.6",
+      "ecosystem": "container",
+      "purl": "pkg:docker/library/redis",
+      "vers": "vers:semver/>=8.6.0|<8.7.0",
+      "event": "end-of-life",
+      "title": "Redis image release line 8.6 is end-of-life",
+      "summary": "The Redis Open Source version management page lists November 25, 2026 as the EOL date for Redis 8.6. Official redis image tags follow these release lines.",
+      "severity": "high",
+      "deadline": "2026-11-25",
+      "sources": [
+        {
+          "title": "Redis Open Source supported versions",
+          "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "claude-agent",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor is the sole publisher of its support schedule."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:docker/library/redis",
+          "name": "Newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=8.7.0"
+        }
+      ]
+    },
+    {
+      "id": "container.redis.eol-8.8",
+      "ecosystem": "container",
+      "purl": "pkg:docker/library/redis",
+      "vers": "vers:semver/>=8.8.0|<8.9.0",
+      "event": "scheduled-end-of-life",
+      "title": "Redis image release line 8.8 reaches end of life on 2027-01-29",
+      "summary": "The Redis Open Source version management page lists January 29, 2027 as the EOL date for Redis 8.8. Official redis image tags follow these release lines.",
+      "severity": "low",
+      "deadline": "2027-01-29",
+      "sources": [
+        {
+          "title": "Redis Open Source supported versions",
+          "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "claude-agent",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor is the sole publisher of its support schedule."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/"
+      }
+    },
+    {
+      "id": "container.host-rhel.eol-8.3",
+      "ecosystem": "container",
+      "purl": "pkg:generic/rhel",
+      "vers": "vers:semver/>=8.3.0|<8.4.0",
+      "event": "end-of-support",
+      "title": "RHEL 8.3 is no longer supported",
+      "summary": "Red Hat's retired life-cycle dates list RHEL 8.3 as retired on May 31, 2021, under the non-EUS minor release listing.",
+      "severity": "high",
+      "deadline": "2021-05-31",
+      "sources": [
+        {
+          "title": "Red Hat retired release and Extended Update Support dates",
+          "url": "https://access.redhat.com/kb/4038291",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "claude-agent",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor is the sole publisher of its support schedule."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/rhel",
+          "name": "Newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=8.4.0"
+        }
+      ]
+    },
+    {
+      "id": "container.host-rhel.eol-8.5",
+      "ecosystem": "container",
+      "purl": "pkg:generic/rhel",
+      "vers": "vers:semver/>=8.5.0|<8.6.0",
+      "event": "end-of-support",
+      "title": "RHEL 8.5 is no longer supported",
+      "summary": "Red Hat's retired life-cycle dates list RHEL 8.5 as retired on May 31, 2022, under the non-EUS minor release listing.",
+      "severity": "high",
+      "deadline": "2022-05-31",
+      "sources": [
+        {
+          "title": "Red Hat retired release and Extended Update Support dates",
+          "url": "https://access.redhat.com/kb/4038291",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "claude-agent",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor is the sole publisher of its support schedule."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/rhel",
+          "name": "Newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=8.6.0"
+        }
+      ]
+    },
+    {
+      "id": "container.host-rhel.eol-8.7",
+      "ecosystem": "container",
+      "purl": "pkg:generic/rhel",
+      "vers": "vers:semver/>=8.7.0|<8.8.0",
+      "event": "end-of-support",
+      "title": "RHEL 8.7 is no longer supported",
+      "summary": "Red Hat's retired life-cycle dates list RHEL 8.7 as retired on May 31, 2023, under the non-EUS minor release listing.",
+      "severity": "high",
+      "deadline": "2023-05-31",
+      "sources": [
+        {
+          "title": "Red Hat retired release and Extended Update Support dates",
+          "url": "https://access.redhat.com/kb/4038291",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "claude-agent",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor is the sole publisher of its support schedule."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/rhel",
+          "name": "Newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=8.8.0"
+        }
+      ]
+    },
+    {
+      "id": "container.host-rhel.eol-8.9",
+      "ecosystem": "container",
+      "purl": "pkg:generic/rhel",
+      "vers": "vers:semver/>=8.9.0|<8.10.0",
+      "event": "end-of-support",
+      "title": "RHEL 8.9 is no longer supported",
+      "summary": "Red Hat's retired life-cycle dates list RHEL 8.9 as retired on May 31, 2024, under the non-EUS minor release listing.",
+      "severity": "high",
+      "deadline": "2024-05-31",
+      "sources": [
+        {
+          "title": "Red Hat retired release and Extended Update Support dates",
+          "url": "https://access.redhat.com/kb/4038291",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "claude-agent",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor is the sole publisher of its support schedule."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/rhel",
+          "name": "Newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=8.10.0"
+        }
+      ]
+    },
+    {
+      "id": "container.host-rhel.eol-9.1",
+      "ecosystem": "container",
+      "purl": "pkg:generic/rhel",
+      "vers": "vers:semver/>=9.1.0|<9.2.0",
+      "event": "end-of-support",
+      "title": "RHEL 9.1 is no longer supported",
+      "summary": "Red Hat's retired life-cycle dates list RHEL 9.1 as retired on May 31, 2023, under the non-EUS minor release listing.",
+      "severity": "high",
+      "deadline": "2023-05-31",
+      "sources": [
+        {
+          "title": "Red Hat retired release and Extended Update Support dates",
+          "url": "https://access.redhat.com/kb/4038291",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "claude-agent",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor is the sole publisher of its support schedule."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/rhel",
+          "name": "Newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=9.2.0"
+        }
+      ]
+    },
+    {
+      "id": "container.host-rhel.eol-9.3",
+      "ecosystem": "container",
+      "purl": "pkg:generic/rhel",
+      "vers": "vers:semver/>=9.3.0|<9.4.0",
+      "event": "end-of-support",
+      "title": "RHEL 9.3 is no longer supported",
+      "summary": "Red Hat's retired life-cycle dates list RHEL 9.3 as retired on April 30, 2024, under the non-EUS minor release listing.",
+      "severity": "high",
+      "deadline": "2024-04-30",
+      "sources": [
+        {
+          "title": "Red Hat retired release and Extended Update Support dates",
+          "url": "https://access.redhat.com/kb/4038291",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "claude-agent",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor is the sole publisher of its support schedule."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/rhel",
+          "name": "Newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=9.4.0"
+        }
+      ]
+    },
+    {
+      "id": "container.host-sles.eol-15.7",
+      "ecosystem": "container",
+      "purl": "pkg:generic/sles",
+      "vers": "vers:semver/>=15.7.0|<15.8.0",
+      "event": "scheduled-end-of-life",
+      "title": "SLES 15.7 reaches end of life on 2031-07-31",
+      "summary": "The SUSE lifecycle page lists general support for SUSE Linux Enterprise Server 15.7 ending on July 31, 2031. Long-term support ends on July 31, 2034.",
+      "severity": "low",
+      "deadline": "2031-07-31",
+      "sources": [
+        {
+          "title": "SUSE Linux Enterprise Server product lifecycle",
+          "url": "https://www.suse.com/lifecycle/",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "claude-agent",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor is the sole publisher of its support schedule."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/sles",
+          "name": "Newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=15.8.0"
+        }
+      ]
+    },
+    {
+      "id": "container.host-sles.eol-16.0",
+      "ecosystem": "container",
+      "purl": "pkg:generic/sles",
+      "vers": "vers:semver/>=16.0.0|<16.1.0",
+      "event": "scheduled-end-of-life",
+      "title": "SLES 16.0 reaches end of life on 2027-11-30",
+      "summary": "The SUSE lifecycle page lists general support for SUSE Linux Enterprise Server 16.0 ending on November 30, 2027. Long-term support ends on November 30, 2030.",
+      "severity": "low",
+      "deadline": "2027-11-30",
+      "sources": [
+        {
+          "title": "SUSE Linux Enterprise Server product lifecycle",
+          "url": "https://www.suse.com/lifecycle/",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "claude-agent",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor is the sole publisher of its support schedule."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/sles",
+          "name": "Newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=16.1.0"
+        }
+      ]
+    },
+    {
+      "id": "container.host-sles.eol-16.1",
+      "ecosystem": "container",
+      "purl": "pkg:generic/sles",
+      "vers": "vers:semver/>=16.1.0|<16.2.0",
+      "event": "scheduled-end-of-life",
+      "title": "SLES 16.1 reaches end of life on 2028-11-30",
+      "summary": "The SUSE lifecycle page lists general support for SUSE Linux Enterprise Server 16.1 ending on November 30, 2028. Long-term support ends on November 30, 2031.",
+      "severity": "low",
+      "deadline": "2028-11-30",
+      "sources": [
+        {
+          "title": "SUSE Linux Enterprise Server product lifecycle",
+          "url": "https://www.suse.com/lifecycle/",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "claude-agent",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor is the sole publisher of its support schedule."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.suse.com/lifecycle/"
+      }
+    },
+    {
+      "id": "container.debian.eol-13",
+      "ecosystem": "container",
+      "purl": "pkg:docker/library/debian",
+      "vers": "vers:semver/>=13.0.0|<14.0.0",
+      "event": "scheduled-end-of-life",
+      "title": "Debian 13 image long-term support ends on 2030-06-30",
+      "summary": "The Debian 13 Official Image uses the trixie release line. The Debian release page gives two years of Long Term Support for trixie, until 2030-06-30, after full support ends on 2028-08-09.",
+      "severity": "low",
+      "deadline": "2030-06-30",
+      "sources": [
+        {
+          "title": "Debian 13 (trixie) release information",
+          "url": "https://www.debian.org/releases/trixie/",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "claude-agent",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor is the sole publisher of its support schedule."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.debian.org/releases/trixie/"
+      }
     }
   ]
 }

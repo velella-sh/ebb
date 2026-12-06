@@ -19,6 +19,8 @@ export interface RunnerRunResult {
   transcript: string;
   durationMs?: number;
   toolTrace?: ToolCall[];
+  /** "recorded" traces come from the stdio server the agent used; "simulated" runners make no tool calls. */
+  traceSource?: "recorded" | "simulated";
 }
 
 export interface AgentRunner {
@@ -169,6 +171,8 @@ export function createSimulatedRunner(name: string, model: string, agentVersion:
         files,
         transcript,
         durationMs: Date.now() - startTime,
+        toolTrace: [],
+        traceSource: "simulated",
       };
     },
   };

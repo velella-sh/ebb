@@ -11,7 +11,7 @@ import {
   writeMcpScorecard,
   writeReportFromResults,
 } from "../evals/agents/report.js";
-import { runAgentEvaluations } from "../evals/agents/run.js";
+import { runAgentEvaluations, writeToolTraceFile } from "../evals/agents/run.js";
 import { runToolTask } from "../evals/agents/runners/tool-task.js";
 import { verifyToolTaskLimit } from "../evals/agents/tool-run.js";
 import { type AgentRunner, createTempRunDir, simulatedClaudeRunner } from "../evals/agents/runner.js";
@@ -520,6 +520,64 @@ if (${JSON.stringify(provider)} === "claude") {
     const persisted = readFileSync(join(directory, "trace.jsonl"), "utf8");
     assert.ok(!persisted.includes(secret) && !persisted.includes(root));
   }
+});
+
+test("the per-task real runners record MCP tool calls from a local stub agent and keep simulated traces labelled", {
+  skip: process.platform === "win32",
+}, (t) => {
+  const root = createTempRunDir();
+  const prior = { path: process.env.PATH, key: process.env.ANTHROPIC_API_KEY, openai: process.env.OPENAI_API_KEY };
+  const secret = "sk-stub-private-key-for-trace-test";
+  process.env.PATH = `${root}${delimiter}${prior.path ?? ""}`;
+  process.env.ANTHROPIC_API_KEY = secret;
+  process.env.OPENAI_API_KEY = secret;
+  t.after(() => {
+    for (const [name, value] of [
+      ["PATH", prior.path],
+      ["ANTHROPIC_API_KEY", prior.key],
+      ["OPENAI_API_KEY", prior.openai],
+    ] as const) {
+      if (value === undefined) delete process.env[name];
+      else process.env[name] = value;
+    }
+    rmSync(root, { recursive: true, force: true });
+  });
+  for (const binary of ["claude", "codex"]) {
+    writeFileSync(
+      join(root, binary),
+      String.raw`#!${process.execPath}
+const { execFileSync } = require("node:child_process");
+const { readFileSync } = require("node:fs");
+const { join } = require("node:path");
+if (process.argv[2] === "--version") process.exit(0);
+const config = JSON.parse(readFileSync(join(process.cwd(), ".mcp.json"), "utf8")).mcpServers.ebb;
+const request = { jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "check", arguments: { purl: "pkg:npm/request@2.88.2", note: process.cwd() + "/x " + process.env.ANTHROPIC_API_KEY } } };
+execFileSync(config.command, config.args, { input: JSON.stringify(request) + "\n", encoding: "utf8" });
+`,
+      { mode: 0o700 },
+    );
+  }
+  for (const runner of [createRealClaudeCodeRunner(), createRealCodexRunner()]) {
+    const workDir = createTempRunDir();
+    const baseline = runner.run(tasks[0]!, "baseline", workDir);
+    assert.equal(baseline.toolTrace, undefined);
+    const result = runner.run(tasks[0]!, "mcp", workDir);
+    assert.equal(result.traceSource, "recorded");
+    assert.deepEqual(
+      result.toolTrace?.map(({ name, isError }) => [name, isError]),
+      [["check", false]],
+    );
+    assert.equal(result.toolTrace?.[0]?.structuredContent?.status, "deprecated");
+    const serialized = JSON.stringify(result.toolTrace);
+    assert.ok(!serialized.includes(secret) && !serialized.includes(workDir));
+    assert.ok(!Object.keys(result.files).some((file) => file.includes("trace")));
+    const stored = writeToolTraceFile(join(root, "traces"), runner.name, "mcp", 1, tasks[0]!.id, result);
+    assert.equal(JSON.parse(readFileSync(stored!, "utf8")).source, "recorded");
+  }
+  const simulated = simulatedClaudeRunner.run(tasks[0]!, "mcp", createTempRunDir());
+  const file = writeToolTraceFile(join(root, "traces"), simulatedClaudeRunner.name, "mcp", 1, tasks[0]!.id, simulated);
+  assert.deepEqual(JSON.parse(readFileSync(file!, "utf8")).source, "simulated");
+  assert.equal(writeToolTraceFile(join(root, "traces"), "x", "baseline", 1, "t", simulated), undefined);
 });
 
 test("per-tool run fails closed without an adequate explicit task cap", () => {

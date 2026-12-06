@@ -1,4 +1,6 @@
-import { appendFileSync, readFileSync } from "node:fs";
+import { appendFileSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { McpServer, listenStdio } from "../../src/mcp/index.js";
 import type { JsonRpcResponse, McpToolResult } from "../../src/mcp/types.js";
@@ -60,6 +62,22 @@ class TracingServer extends McpServer {
 
 export function traceCommand(tracePath: string): { command: string; args: string[] } {
   return { command: process.execPath, args: [fileURLToPath(import.meta.url), tracePath] };
+}
+
+/** A private trace for one agent task: a logging wrapper around the stdio server plus the means to read and delete it. */
+export function createToolTrace(): {
+  server: { command: string; args: string[] };
+  read(): ToolCall[];
+  dispose(): void;
+} {
+  const directory = mkdtempSync(join(tmpdir(), "ebb-tool-trace-"));
+  const tracePath = join(directory, "trace.jsonl");
+  writeFileSync(tracePath, "", { mode: 0o600 });
+  return {
+    server: traceCommand(tracePath),
+    read: () => readToolTrace(tracePath),
+    dispose: () => rmSync(directory, { recursive: true, force: true }),
+  };
 }
 
 export function readToolTrace(tracePath: string): ToolCall[] {

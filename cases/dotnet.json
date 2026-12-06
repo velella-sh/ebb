@@ -856,7 +856,7 @@
     {
       "purl": "pkg:nuget/EntityFramework",
       "version": "6.4.4",
-      "rules": ["dotnet.package.entityframework.deprecated-4-1-10331"]
+      "rules": ["dotnet.ef6-6.4", "dotnet.package.entityframework.deprecated-4-1-10331"]
     },
     {
       "purl": "pkg:nuget/EntityFramework",
@@ -7158,6 +7158,36 @@
     {
       "purl": "pkg:nuget/Duende.AspNetCore.Authentication.OAuth2Introspection",
       "version": "7.0.3",
+      "rules": []
+    },
+    {
+      "purl": "pkg:nuget/EntityFramework",
+      "version": "6.0.0",
+      "rules": ["dotnet.ef6-6.0", "dotnet.package.entityframework.deprecated-4-1-10331"]
+    },
+    {
+      "purl": "pkg:nuget/EntityFramework",
+      "version": "6.1.0",
+      "rules": ["dotnet.ef6-6.1", "dotnet.package.entityframework.deprecated-4-1-10331"]
+    },
+    {
+      "purl": "pkg:nuget/EntityFramework",
+      "version": "6.2.0",
+      "rules": ["dotnet.ef6-6.2", "dotnet.package.entityframework.deprecated-4-1-10331"]
+    },
+    {
+      "purl": "pkg:nuget/EntityFramework",
+      "version": "6.3.0",
+      "rules": ["dotnet.ef6-6.3", "dotnet.package.entityframework.deprecated-4-1-10331"]
+    },
+    {
+      "purl": "pkg:nuget/EntityFramework",
+      "version": "6.4.0",
+      "rules": ["dotnet.ef6-6.4", "dotnet.package.entityframework.deprecated-4-1-10331"]
+    },
+    {
+      "purl": "pkg:nuget/EntityFramework",
+      "version": "6.5.0",
       "rules": []
     }
   ]

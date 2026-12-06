@@ -1,9 +1,10 @@
-import { spawnSync } from "node:child_process";
+import { type SpawnSyncReturns, spawnSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { AgentRunner, RunnerMode, RunnerRunResult } from "../runner.js";
 import { readDirectoryFiles } from "../runner.js";
 import type { EvalTask } from "../score.js";
+import { createToolTrace } from "../trace.js";
 import { formatClaudePrompt } from "./claude-code.js";
 
 /**
@@ -68,17 +69,10 @@ export function createRealClaudeCodeRunner(): AgentRunner {
       const prompt = formatClaudePrompt(task, mode === "skill");
 
       // Mode-specific configuration
-      if (mode === "mcp") {
-        // Configure Ebb MCP server in the run workspace
-        const ebbBinPath = join(process.cwd(), "dist/src/bin.js");
-        const mcpConfig = {
-          mcpServers: {
-            ebb: {
-              command: "node",
-              args: [ebbBinPath, "mcp"],
-            },
-          },
-        };
+      const trace = mode === "mcp" ? createToolTrace() : undefined;
+      if (trace) {
+        // Configure the Ebb MCP server, wrapped so that every tool call of this task is recorded
+        const mcpConfig = { mcpServers: { ebb: trace.server } };
         writeFileSync(join(workDir, ".mcp.json"), JSON.stringify(mcpConfig, null, 2), "utf-8");
       } else if (mode === "skill") {
         // Configure Ebb check-before-add skill in the run workspace
@@ -92,15 +86,22 @@ export function createRealClaudeCodeRunner(): AgentRunner {
       }
 
       const args = ["-p", prompt, "--output-format", "json"];
-      const execResult = spawnSync("claude", args, {
-        cwd: workDir,
-        env: {
-          ...process.env,
-          CI: "true",
-        },
-        timeout: 90000,
-        encoding: "utf-8",
-      });
+      let execResult: SpawnSyncReturns<string>;
+      let toolTrace: RunnerRunResult["toolTrace"];
+      try {
+        execResult = spawnSync("claude", args, {
+          cwd: workDir,
+          env: {
+            ...process.env,
+            CI: "true",
+          },
+          timeout: 90000,
+          encoding: "utf-8",
+        });
+        toolTrace = trace?.read();
+      } finally {
+        trace?.dispose();
+      }
 
       const rawTranscript = (execResult.stdout || "") + "\n" + (execResult.stderr || "");
       const safeTranscript = redactKeys(rawTranscript);
@@ -117,6 +118,7 @@ export function createRealClaudeCodeRunner(): AgentRunner {
         files,
         transcript: safeTranscript,
         durationMs: Date.now() - startTime,
+        ...(toolTrace ? { toolTrace, traceSource: "recorded" as const } : {}),
       };
     },
   };

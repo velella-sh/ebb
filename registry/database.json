@@ -6070,6 +6070,2061 @@
           "note": "The Redis version management page lists 6.2 as an extended release supported until 2027-04-01, about four months from 2026-12-06. Redis 7.2 and 7.4 are listed through 2029-12-01."
         }
       ]
+    },
+    {
+      "id": "database.aurora-15-standard",
+      "ecosystem": "database",
+      "purl": "pkg:generic/aws-aurora/postgresql",
+      "event": "scheduled-end-of-life",
+      "deadline": "2028-02-29",
+      "vers": "vers:semver/>=15.2.0|<16.0.0",
+      "title": "Aurora PostgreSQL 15 standard support boundary",
+      "summary": "AWS lists February 29, 2028 as the end of standard support for the Aurora PostgreSQL 15 major line beginning at 15.2. The minor-version calendar publishes earlier cutoffs for some releases.",
+      "severity": "low",
+      "confidence": "likely",
+      "sources": [
+        {
+          "title": "Aurora PostgreSQL release calendar",
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261203204847/https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
+          "archivedAt": "2026-12-03"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "claude-code-webfetch@2026.12.06"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "claude-code-webfetch@2026.12.06"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "ebb-lint-rules@0.2.1"
+          }
+        ]
+      },
+      "confidenceNote": "One official document supports the claim; no second independent official source is recorded.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-aurora/postgresql",
+          "name": "Aurora PostgreSQL 16",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=16.0.0|<17.0.0",
+          "note": "Check the vendor's supported upgrade path and back up data before a major upgrade."
+        }
+      ],
+      "singleSource": {
+        "reason": "second-source-unavailable",
+        "note": "Only the vendor's own support page documents this; no second independent official document was found."
+      }
+    },
+    {
+      "id": "database.aurora-15-extended",
+      "ecosystem": "database",
+      "purl": "pkg:generic/aws-aurora/postgresql",
+      "event": "end-of-extended-support",
+      "deadline": "2031-02-28",
+      "vers": "vers:semver/>=15.10.0|<15.11.0",
+      "title": "Aurora PostgreSQL 15.10 Extended Support end",
+      "summary": "AWS lists 15.10 as eligible for paid Extended Support through February 28, 2031. Eligibility for other Aurora PostgreSQL 15 minor lines was undetermined in the archived calendar.",
+      "severity": "low",
+      "confidence": "likely",
+      "sources": [
+        {
+          "title": "Aurora PostgreSQL release calendar",
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261203204847/https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
+          "archivedAt": "2026-12-03"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "claude-code-webfetch@2026.12.06"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "claude-code-webfetch@2026.12.06"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "ebb-lint-rules@0.2.1"
+          }
+        ]
+      },
+      "confidenceNote": "One official document supports the claim; no second independent official source is recorded.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-aurora/postgresql",
+          "name": "Aurora PostgreSQL 16",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=16.0.0|<17.0.0",
+          "note": "Check the vendor's supported upgrade path and back up data before a major upgrade."
+        }
+      ],
+      "singleSource": {
+        "reason": "second-source-unavailable",
+        "note": "Only the vendor's own support page documents this; no second independent official document was found."
+      }
+    },
+    {
+      "id": "database.azure-postgresql-14-standard",
+      "ecosystem": "database",
+      "purl": "pkg:generic/azure-database-postgresql",
+      "event": "scheduled-end-of-life",
+      "deadline": "2027-01-31",
+      "vers": "vers:semver/>=14.0.0|<15.0.0",
+      "title": "Azure PostgreSQL 14 standard support end",
+      "summary": "Microsoft lists January 31, 2027 as the end of standard support for Azure Database for PostgreSQL Flexible Server 14.",
+      "severity": "low",
+      "confidence": "likely",
+      "sources": [
+        {
+          "title": "Azure Database for PostgreSQL version policy",
+          "url": "https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/concepts-version-policy",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261205032239/https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/concepts-version-policy",
+          "archivedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "claude-code-webfetch@2026.12.06"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "claude-code-webfetch@2026.12.06"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "ebb-lint-rules@0.2.1"
+          }
+        ]
+      },
+      "confidenceNote": "One official document supports the claim; no second independent official source is recorded.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/azure-database-postgresql",
+          "name": "Azure PostgreSQL 15",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=15.0.0|<16.0.0",
+          "note": "Check the vendor's supported upgrade path and back up data before a major upgrade."
+        }
+      ],
+      "singleSource": {
+        "reason": "second-source-unavailable",
+        "note": "Only the vendor's own support page documents this; no second independent official document was found."
+      }
+    },
+    {
+      "id": "database.azure-postgresql-14-extended",
+      "ecosystem": "database",
+      "purl": "pkg:generic/azure-database-postgresql",
+      "vers": "vers:semver/>=14.0.0|<15.0.0",
+      "event": "end-of-extended-support",
+      "deadline": "2029-11-11",
+      "title": "Azure PostgreSQL 14 Extended Support end",
+      "summary": "The live and archived Microsoft Extended Support tables list November 11, 2029 as the end of the Extended Support phase for Flexible Server 14.",
+      "severity": "low",
+      "confidence": "likely",
+      "sources": [
+        {
+          "title": "Azure Database for PostgreSQL Flexible Server Extended Support",
+          "url": "https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/extended-support",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260731141722/https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/extended-support",
+          "archivedAt": "2026-07-31"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "claude-code-webfetch@2026.12.06"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "claude-code-webfetch@2026.12.06"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "ebb-lint-rules@0.2.1"
+          }
+        ]
+      },
+      "confidenceNote": "One official document supports the claim; no second independent official source is recorded.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/azure-database-postgresql",
+          "name": "Azure PostgreSQL 15",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=15.0.0|<16.0.0",
+          "note": "Check the vendor's supported upgrade path and back up data before a major upgrade."
+        }
+      ],
+      "singleSource": {
+        "reason": "second-source-unavailable",
+        "note": "Only the vendor's own support page documents this; no second independent official document was found."
+      }
+    },
+    {
+      "id": "database.cloud-sql-postgresql-14-extended-start",
+      "ecosystem": "database",
+      "purl": "pkg:generic/google-cloud-sql-postgresql",
+      "event": "end-of-active-support",
+      "deadline": "2027-02-01",
+      "vers": "vers:semver/>=14.0.0|<15.0.0",
+      "title": "Cloud SQL PostgreSQL 14 enters Extended Support",
+      "summary": "Google lists February 1, 2027 as the start of Extended Support for Cloud SQL PostgreSQL 14.",
+      "severity": "low",
+      "confidence": "likely",
+      "sources": [
+        {
+          "title": "Cloud SQL database version policies",
+          "url": "https://docs.cloud.google.com/sql/docs/postgres/db-versions",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20251203083258/https://docs.cloud.google.com/sql/docs/postgres/db-versions",
+          "archivedAt": "2025-12-03"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "claude-code-webfetch@2026.12.06"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "claude-code-webfetch@2026.12.06"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "ebb-lint-rules@0.2.1"
+          }
+        ]
+      },
+      "confidenceNote": "One official document supports the claim; no second independent official source is recorded.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/google-cloud-sql-postgresql",
+          "name": "Cloud SQL PostgreSQL 15",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=15.0.0|<16.0.0",
+          "note": "Check the vendor's supported upgrade path and back up data before a major upgrade."
+        }
+      ],
+      "singleSource": {
+        "reason": "second-source-unavailable",
+        "note": "Only the vendor's own support page documents this; no second independent official document was found."
+      }
+    },
+    {
+      "id": "database.cloud-sql-postgresql-14-deprecation",
+      "ecosystem": "database",
+      "purl": "pkg:generic/google-cloud-sql-postgresql",
+      "event": "deprecated",
+      "deadline": "2030-02-01",
+      "vers": "vers:semver/>=14.0.0|<15.0.0",
+      "title": "Cloud SQL PostgreSQL 14 deprecation",
+      "summary": "Google lists February 1, 2030 in the deprecation column for Cloud SQL PostgreSQL 14.",
+      "severity": "high",
+      "confidence": "likely",
+      "sources": [
+        {
+          "title": "Cloud SQL database version policies",
+          "url": "https://docs.cloud.google.com/sql/docs/postgres/db-versions",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20251203083258/https://docs.cloud.google.com/sql/docs/postgres/db-versions",
+          "archivedAt": "2025-12-03"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "claude-code-webfetch@2026.12.06"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "claude-code-webfetch@2026.12.06"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "ebb-lint-rules@0.2.1"
+          }
+        ]
+      },
+      "confidenceNote": "One official document supports the claim; no second independent official source is recorded.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/google-cloud-sql-postgresql",
+          "name": "Cloud SQL PostgreSQL 15",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=15.0.0|<16.0.0",
+          "note": "Check the vendor's supported upgrade path and back up data before a major upgrade."
+        }
+      ],
+      "singleSource": {
+        "reason": "second-source-unavailable",
+        "note": "Only the vendor's own support page documents this; no second independent official document was found."
+      }
+    },
+    {
+      "id": "database.mariadb-community-10.6",
+      "ecosystem": "database",
+      "purl": "pkg:generic/mariadb",
+      "event": "end-of-support",
+      "deadline": "2026-07-06",
+      "vers": "vers:semver/>=10.6.0|<10.7.0-0",
+      "title": "MariaDB 10.6 Community maintenance ended",
+      "summary": "The MariaDB Foundation lists July 6, 2026 as the Community maintenance end for MariaDB Server 10.6. Distributions can have separate support policies.",
+      "severity": "high",
+      "confidence": "likely",
+      "sources": [
+        {
+          "title": "MariaDB Foundation Community maintenance policy",
+          "url": "https://mariadb.org/about/",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261120001940/https://mariadb.org/about/",
+          "archivedAt": "2026-11-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "claude-code-webfetch@2026.12.06"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "claude-code-webfetch@2026.12.06"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "ebb-lint-rules@0.2.1"
+          }
+        ]
+      },
+      "confidenceNote": "One official document supports the claim; no second independent official source is recorded.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/mariadb",
+          "name": "MariaDB 10.11",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=10.11.0|<10.12.0-0",
+          "note": "Check the vendor's supported upgrade path and back up data before a major upgrade."
+        }
+      ],
+      "singleSource": {
+        "reason": "second-source-unavailable",
+        "note": "Only the vendor's own support page documents this; no second independent official document was found."
+      }
+    },
+    {
+      "id": "database.mariadb-community-10.11",
+      "ecosystem": "database",
+      "purl": "pkg:generic/mariadb",
+      "event": "scheduled-end-of-life",
+      "deadline": "2028-02-16",
+      "vers": "vers:semver/>=10.11.0|<10.12.0-0",
+      "title": "MariaDB 10.11 Community maintenance end",
+      "summary": "The MariaDB Foundation lists February 16, 2028 as the Community maintenance end for MariaDB Server 10.11. Enterprise and distribution package policies are separate.",
+      "severity": "low",
+      "confidence": "likely",
+      "sources": [
+        {
+          "title": "MariaDB Foundation Community maintenance policy",
+          "url": "https://mariadb.org/about/",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261120001940/https://mariadb.org/about/",
+          "archivedAt": "2026-11-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "claude-code-webfetch@2026.12.06"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "claude-code-webfetch@2026.12.06"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "ebb-lint-rules@0.2.1"
+          }
+        ]
+      },
+      "confidenceNote": "One official document supports the claim; no second independent official source is recorded.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/mariadb",
+          "name": "MariaDB 11.4",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=11.4.0|<11.5.0-0",
+          "note": "Check the vendor's supported upgrade path and back up data before a major upgrade."
+        }
+      ],
+      "singleSource": {
+        "reason": "second-source-unavailable",
+        "note": "Only the vendor's own support page documents this; no second independent official document was found."
+      }
+    },
+    {
+      "id": "database.mariadb-community-11.4",
+      "ecosystem": "database",
+      "purl": "pkg:generic/mariadb",
+      "event": "scheduled-end-of-life",
+      "deadline": "2029-05-29",
+      "vers": "vers:semver/>=11.4.0|<11.5.0-0",
+      "title": "MariaDB 11.4 Community maintenance end",
+      "summary": "The MariaDB Foundation lists May 29, 2029 as the Community maintenance end for MariaDB Server 11.4. Enterprise and distribution package policies are separate.",
+      "severity": "low",
+      "confidence": "likely",
+      "sources": [
+        {
+          "title": "MariaDB Foundation Community maintenance policy",
+          "url": "https://mariadb.org/about/",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261120001940/https://mariadb.org/about/",
+          "archivedAt": "2026-11-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "claude-code-webfetch@2026.12.06"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "claude-code-webfetch@2026.12.06"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "ebb-lint-rules@0.2.1"
+          }
+        ]
+      },
+      "confidenceNote": "One official document supports the claim; no second independent official source is recorded.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/mariadb",
+          "name": "MariaDB 11.8",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=11.8.0|<11.9.0-0",
+          "note": "Check the vendor's supported upgrade path and back up data before a major upgrade."
+        }
+      ],
+      "singleSource": {
+        "reason": "second-source-unavailable",
+        "note": "Only the vendor's own support page documents this; no second independent official document was found."
+      }
+    },
+    {
+      "id": "database.mariadb-community-11.8",
+      "ecosystem": "database",
+      "purl": "pkg:generic/mariadb",
+      "event": "scheduled-end-of-life",
+      "deadline": "2028-06-04",
+      "vers": "vers:semver/>=11.8.0|<11.9.0-0",
+      "title": "MariaDB 11.8 Community binary maintenance end",
+      "summary": "The MariaDB Foundation lists June 4, 2028 for Community maintenance of MariaDB Server 11.8. The policy provides two additional years of critical and security fixes through source releases.",
+      "severity": "low",
+      "confidence": "likely",
+      "sources": [
+        {
+          "title": "MariaDB Foundation Community maintenance policy",
+          "url": "https://mariadb.org/about/",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261120001940/https://mariadb.org/about/",
+          "archivedAt": "2026-11-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "claude-code-webfetch@2026.12.06"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "claude-code-webfetch@2026.12.06"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "ebb-lint-rules@0.2.1"
+          }
+        ]
+      },
+      "confidenceNote": "One official document supports the claim; no second independent official source is recorded.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/mariadb",
+          "name": "MariaDB 12 and later",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=12.0.0",
+          "note": "Check the vendor's supported upgrade path and back up data before a major upgrade."
+        }
+      ],
+      "singleSource": {
+        "reason": "second-source-unavailable",
+        "note": "Only the vendor's own support page documents this; no second independent official document was found."
+      }
+    },
+    {
+      "id": "database.mongodb.end-of-life-3.0",
+      "ecosystem": "database",
+      "purl": "pkg:generic/mongodb",
+      "vers": "vers:semver/>=3.0.0|<3.1.0",
+      "event": "end-of-life",
+      "title": "MongoDB 3.0 is end-of-life",
+      "summary": "The MongoDB Server lifecycle schedule lists 2018-02-28 as the end of life date for MongoDB 3.0.",
+      "severity": "high",
+      "deadline": "2018-02-28",
+      "sources": [
+        {
+          "title": "MongoDB Server lifecycle schedule",
+          "url": "https://www.mongodb.com/legal/support-policy/lifecycles",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "claude-agent",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor is the sole publisher of its support schedule."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/mongodb",
+          "name": "Newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=3.1.0"
+        }
+      ]
+    },
+    {
+      "id": "database.mongodb.end-of-life-3.2",
+      "ecosystem": "database",
+      "purl": "pkg:generic/mongodb",
+      "vers": "vers:semver/>=3.2.0|<3.3.0",
+      "event": "end-of-life",
+      "title": "MongoDB 3.2 is end-of-life",
+      "summary": "The MongoDB Server lifecycle schedule lists 2018-09-30 as the end of life date for MongoDB 3.2.",
+      "severity": "high",
+      "deadline": "2018-09-30",
+      "sources": [
+        {
+          "title": "MongoDB Server lifecycle schedule",
+          "url": "https://www.mongodb.com/legal/support-policy/lifecycles",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "claude-agent",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor is the sole publisher of its support schedule."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/mongodb",
+          "name": "Newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=3.3.0"
+        }
+      ]
+    },
+    {
+      "id": "database.mongodb.end-of-life-3.4",
+      "ecosystem": "database",
+      "purl": "pkg:generic/mongodb",
+      "vers": "vers:semver/>=3.4.0|<3.5.0",
+      "event": "end-of-life",
+      "title": "MongoDB 3.4 is end-of-life",
+      "summary": "The MongoDB Server lifecycle schedule lists 2020-01-31 as the end of life date for MongoDB 3.4.",
+      "severity": "high",
+      "deadline": "2020-01-31",
+      "sources": [
+        {
+          "title": "MongoDB Server lifecycle schedule",
+          "url": "https://www.mongodb.com/legal/support-policy/lifecycles",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "claude-agent",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor is the sole publisher of its support schedule."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/mongodb",
+          "name": "Newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=3.5.0"
+        }
+      ]
+    },
+    {
+      "id": "database.mongodb.end-of-life-3.6",
+      "ecosystem": "database",
+      "purl": "pkg:generic/mongodb",
+      "vers": "vers:semver/>=3.6.0|<3.7.0",
+      "event": "end-of-life",
+      "title": "MongoDB 3.6 is end-of-life",
+      "summary": "The MongoDB Server lifecycle schedule lists 2021-04-30 as the end of life date for MongoDB 3.6.",
+      "severity": "high",
+      "deadline": "2021-04-30",
+      "sources": [
+        {
+          "title": "MongoDB Server lifecycle schedule",
+          "url": "https://www.mongodb.com/legal/support-policy/lifecycles",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "claude-agent",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor is the sole publisher of its support schedule."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/mongodb",
+          "name": "Newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=3.7.0"
+        }
+      ]
+    },
+    {
+      "id": "database.mongodb.end-of-life-7.0",
+      "ecosystem": "database",
+      "purl": "pkg:generic/mongodb",
+      "vers": "vers:semver/>=7.0.0|<7.1.0",
+      "event": "scheduled-end-of-life",
+      "title": "MongoDB 7.0 reaches end of life on 2027-08-31",
+      "summary": "The MongoDB Server lifecycle schedule lists 2027-08-31 as the end of life date for MongoDB 7.0.",
+      "severity": "low",
+      "deadline": "2027-08-31",
+      "sources": [
+        {
+          "title": "MongoDB Server lifecycle schedule",
+          "url": "https://www.mongodb.com/legal/support-policy/lifecycles",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "claude-agent",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor is the sole publisher of its support schedule."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/mongodb",
+          "name": "Newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=7.1.0"
+        }
+      ]
+    },
+    {
+      "id": "database.mongodb.end-of-life-8.0",
+      "ecosystem": "database",
+      "purl": "pkg:generic/mongodb",
+      "vers": "vers:semver/>=8.0.0|<8.1.0",
+      "event": "scheduled-end-of-life",
+      "title": "MongoDB 8.0 reaches end of life on 2029-10-31",
+      "summary": "The MongoDB Server lifecycle schedule lists 2029-10-31 as the end of life date for MongoDB 8.0.",
+      "severity": "low",
+      "deadline": "2029-10-31",
+      "sources": [
+        {
+          "title": "MongoDB Server lifecycle schedule",
+          "url": "https://www.mongodb.com/legal/support-policy/lifecycles",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "claude-agent",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor is the sole publisher of its support schedule."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/mongodb",
+          "name": "Newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=8.1.0"
+        }
+      ]
+    },
+    {
+      "id": "database.mongodb.end-of-life-8.3",
+      "ecosystem": "database",
+      "purl": "pkg:generic/mongodb",
+      "vers": "vers:semver/>=8.3.0|<8.4.0",
+      "event": "scheduled-end-of-life",
+      "title": "MongoDB 8.3 reaches end of life on 2029-10-31",
+      "summary": "The MongoDB Server lifecycle schedule lists 2029-10-31 as the end of life date for MongoDB 8.3.",
+      "severity": "low",
+      "deadline": "2029-10-31",
+      "sources": [
+        {
+          "title": "MongoDB Server lifecycle schedule",
+          "url": "https://www.mongodb.com/legal/support-policy/lifecycles",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "claude-agent",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor is the sole publisher of its support schedule."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/mongodb",
+          "name": "Newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=8.4.0"
+        }
+      ]
+    },
+    {
+      "id": "database.mongodb.end-of-life-9.0",
+      "ecosystem": "database",
+      "purl": "pkg:generic/mongodb",
+      "vers": "vers:semver/>=9.0.0|<9.1.0",
+      "event": "scheduled-end-of-life",
+      "title": "MongoDB 9.0 reaches end of life on 2031-10-31",
+      "summary": "The MongoDB Server lifecycle schedule lists 2031-10-31 as the end of life date for MongoDB 9.0.",
+      "severity": "low",
+      "deadline": "2031-10-31",
+      "sources": [
+        {
+          "title": "MongoDB Server lifecycle schedule",
+          "url": "https://www.mongodb.com/legal/support-policy/lifecycles",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "claude-agent",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor is the sole publisher of its support schedule."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.mongodb.com/legal/support-policy/lifecycles"
+      }
+    },
+    {
+      "id": "database.postgresql.end-of-life-9.6-and-older",
+      "ecosystem": "database",
+      "purl": "pkg:generic/postgresql",
+      "vers": "vers:semver/>=6.3.0|<10.0.0",
+      "event": "end-of-life",
+      "title": "PostgreSQL 9.6 and older (6.3 to 9.6) is end-of-life",
+      "summary": "The PostgreSQL versioning policy lists a final release (EOL) date for each major version from 6.3 through 9.6; the latest of these is 2021-11-11 for 9.6. Each line's own date is in x-release-line-deadlines.",
+      "severity": "high",
+      "deadline": "2021-11-11",
+      "replacement": "A supported PostgreSQL major version",
+      "replacements": [
+        {
+          "purl": "pkg:generic/postgresql",
+          "name": "Newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=10.0.0"
+        }
+      ],
+      "sources": [
+        {
+          "title": "PostgreSQL versioning policy",
+          "url": "https://www.postgresql.org/support/versioning/",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "claude-agent",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
+      "x-release-line-deadlines": {
+        "6.3": "2003-03-01",
+        "6.4": "2003-10-30",
+        "6.5": "2004-06-09",
+        "7.0": "2005-05-08",
+        "7.1": "2006-04-13",
+        "7.2": "2007-02-04",
+        "7.3": "2007-11-27",
+        "7.4": "2010-10-01",
+        "8.0": "2010-10-01",
+        "8.1": "2010-11-08",
+        "8.2": "2011-12-05",
+        "8.3": "2013-02-07",
+        "8.4": "2014-07-24",
+        "9.0": "2015-10-08",
+        "9.1": "2016-10-27",
+        "9.2": "2017-11-09",
+        "9.3": "2018-11-08",
+        "9.4": "2020-02-13",
+        "9.5": "2021-02-11",
+        "9.6": "2021-11-11"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor is the sole publisher of its support schedule."
+      }
+    },
+    {
+      "id": "database.postgresql.end-of-life-16",
+      "ecosystem": "database",
+      "purl": "pkg:generic/postgresql",
+      "vers": "vers:semver/>=16.0.0|<17.0.0",
+      "event": "scheduled-end-of-life",
+      "title": "PostgreSQL 16 reaches end of life on 2028-11-09",
+      "summary": "The PostgreSQL Global Development Group lists 2028-11-09 as the final release date for major version 16. Community bug and security fixes end after that release.",
+      "severity": "low",
+      "deadline": "2028-11-09",
+      "sources": [
+        {
+          "title": "PostgreSQL versioning policy",
+          "url": "https://www.postgresql.org/support/versioning/",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "claude-agent",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor is the sole publisher of its support schedule."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/postgresql",
+          "name": "Newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=17.0.0"
+        }
+      ]
+    },
+    {
+      "id": "database.postgresql.end-of-life-17",
+      "ecosystem": "database",
+      "purl": "pkg:generic/postgresql",
+      "vers": "vers:semver/>=17.0.0|<18.0.0",
+      "event": "scheduled-end-of-life",
+      "title": "PostgreSQL 17 reaches end of life on 2029-11-08",
+      "summary": "The PostgreSQL Global Development Group lists 2029-11-08 as the final release date for major version 17. Community bug and security fixes end after that release.",
+      "severity": "low",
+      "deadline": "2029-11-08",
+      "sources": [
+        {
+          "title": "PostgreSQL versioning policy",
+          "url": "https://www.postgresql.org/support/versioning/",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "claude-agent",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor is the sole publisher of its support schedule."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/postgresql",
+          "name": "Newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=18.0.0"
+        }
+      ]
+    },
+    {
+      "id": "database.postgresql.end-of-life-18",
+      "ecosystem": "database",
+      "purl": "pkg:generic/postgresql",
+      "vers": "vers:semver/>=18.0.0|<19.0.0",
+      "event": "scheduled-end-of-life",
+      "title": "PostgreSQL 18 reaches end of life on 2030-11-14",
+      "summary": "The PostgreSQL Global Development Group lists 2030-11-14 as the final release date for major version 18. Community bug and security fixes end after that release.",
+      "severity": "low",
+      "deadline": "2030-11-14",
+      "sources": [
+        {
+          "title": "PostgreSQL versioning policy",
+          "url": "https://www.postgresql.org/support/versioning/",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "claude-agent",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor is the sole publisher of its support schedule."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/postgresql",
+          "name": "Newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=19.0.0"
+        }
+      ]
+    },
+    {
+      "id": "database.postgresql.end-of-life-19",
+      "ecosystem": "database",
+      "purl": "pkg:generic/postgresql",
+      "vers": "vers:semver/>=19.0.0|<20.0.0",
+      "event": "scheduled-end-of-life",
+      "title": "PostgreSQL 19 reaches end of life on 2031-11-19",
+      "summary": "The PostgreSQL Global Development Group lists 2031-11-19 as the final release date for major version 19. Community bug and security fixes end after that release.",
+      "severity": "low",
+      "deadline": "2031-11-19",
+      "sources": [
+        {
+          "title": "PostgreSQL versioning policy",
+          "url": "https://www.postgresql.org/support/versioning/",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "claude-agent",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor is the sole publisher of its support schedule."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.postgresql.org/support/versioning/"
+      }
+    },
+    {
+      "id": "database.redis.end-of-life-6.2",
+      "ecosystem": "database",
+      "purl": "pkg:generic/redis",
+      "vers": "vers:semver/>=6.2.0|<6.3.0",
+      "event": "scheduled-end-of-life",
+      "title": "Redis 6.2 reaches end of life on 2027-04-01",
+      "summary": "The Redis Open Source version management page lists April 1, 2027 as the EOL date for Redis 6.2.",
+      "severity": "low",
+      "deadline": "2027-04-01",
+      "sources": [
+        {
+          "title": "Redis Open Source supported versions",
+          "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "claude-agent",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor is the sole publisher of its support schedule."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/redis",
+          "name": "Newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=6.3.0"
+        }
+      ]
+    },
+    {
+      "id": "database.redis.end-of-life-7.2",
+      "ecosystem": "database",
+      "purl": "pkg:generic/redis",
+      "vers": "vers:semver/>=7.2.0|<7.3.0",
+      "event": "scheduled-end-of-life",
+      "title": "Redis 7.2 reaches end of life on 2029-12-01",
+      "summary": "The Redis Open Source version management page lists December 1, 2029 as the EOL date for Redis 7.2.",
+      "severity": "low",
+      "deadline": "2029-12-01",
+      "sources": [
+        {
+          "title": "Redis Open Source supported versions",
+          "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "claude-agent",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor is the sole publisher of its support schedule."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/redis",
+          "name": "Newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=7.3.0"
+        }
+      ]
+    },
+    {
+      "id": "database.redis.end-of-life-7.4",
+      "ecosystem": "database",
+      "purl": "pkg:generic/redis",
+      "vers": "vers:semver/>=7.4.0|<7.5.0",
+      "event": "scheduled-end-of-life",
+      "title": "Redis 7.4 reaches end of life on 2029-12-01",
+      "summary": "The Redis Open Source version management page lists December 1, 2029 as the EOL date for Redis 7.4.",
+      "severity": "low",
+      "deadline": "2029-12-01",
+      "sources": [
+        {
+          "title": "Redis Open Source supported versions",
+          "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "claude-agent",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor is the sole publisher of its support schedule."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/redis",
+          "name": "Newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=7.5.0"
+        }
+      ]
+    },
+    {
+      "id": "database.redis.end-of-life-8.0",
+      "ecosystem": "database",
+      "purl": "pkg:generic/redis",
+      "vers": "vers:semver/>=8.0.0|<8.1.0",
+      "event": "end-of-life",
+      "title": "Redis 8.0 is end-of-life",
+      "summary": "The Redis Open Source version management page lists December 1, 2026 as the EOL date for Redis 8.0.",
+      "severity": "high",
+      "deadline": "2026-12-01",
+      "sources": [
+        {
+          "title": "Redis Open Source supported versions",
+          "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "claude-agent",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor is the sole publisher of its support schedule."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/redis",
+          "name": "Newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=8.1.0"
+        }
+      ]
+    },
+    {
+      "id": "database.redis.end-of-life-8.2",
+      "ecosystem": "database",
+      "purl": "pkg:generic/redis",
+      "vers": "vers:semver/>=8.2.0|<8.3.0",
+      "event": "scheduled-end-of-life",
+      "title": "Redis 8.2 reaches end of life on 2030-09-01",
+      "summary": "The Redis Open Source version management page lists September 1, 2030 as the EOL date for Redis 8.2.",
+      "severity": "low",
+      "deadline": "2030-09-01",
+      "sources": [
+        {
+          "title": "Redis Open Source supported versions",
+          "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "claude-agent",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor is the sole publisher of its support schedule."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/redis",
+          "name": "Newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=8.3.0"
+        }
+      ]
+    },
+    {
+      "id": "database.redis.end-of-life-8.4",
+      "ecosystem": "database",
+      "purl": "pkg:generic/redis",
+      "vers": "vers:semver/>=8.4.0|<8.5.0",
+      "event": "end-of-life",
+      "title": "Redis 8.4 is end-of-life",
+      "summary": "The Redis Open Source version management page lists August 10, 2026 as the EOL date for Redis 8.4.",
+      "severity": "high",
+      "deadline": "2026-08-10",
+      "sources": [
+        {
+          "title": "Redis Open Source supported versions",
+          "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "claude-agent",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor is the sole publisher of its support schedule."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/redis",
+          "name": "Newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=8.5.0"
+        }
+      ]
+    },
+    {
+      "id": "database.redis.end-of-life-8.6",
+      "ecosystem": "database",
+      "purl": "pkg:generic/redis",
+      "vers": "vers:semver/>=8.6.0|<8.7.0",
+      "event": "end-of-life",
+      "title": "Redis 8.6 is end-of-life",
+      "summary": "The Redis Open Source version management page lists November 25, 2026 as the EOL date for Redis 8.6.",
+      "severity": "high",
+      "deadline": "2026-11-25",
+      "sources": [
+        {
+          "title": "Redis Open Source supported versions",
+          "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "claude-agent",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor is the sole publisher of its support schedule."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/redis",
+          "name": "Newer release line",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=8.7.0"
+        }
+      ]
+    },
+    {
+      "id": "database.redis.end-of-life-8.8",
+      "ecosystem": "database",
+      "purl": "pkg:generic/redis",
+      "vers": "vers:semver/>=8.8.0|<8.9.0",
+      "event": "scheduled-end-of-life",
+      "title": "Redis 8.8 reaches end of life on 2027-01-29",
+      "summary": "The Redis Open Source version management page lists January 29, 2027 as the EOL date for Redis 8.8.",
+      "severity": "low",
+      "deadline": "2027-01-29",
+      "sources": [
+        {
+          "title": "Redis Open Source supported versions",
+          "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "claude-agent",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "Single vendor schedule; no second source or human review.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The vendor is the sole publisher of its support schedule."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/"
+      }
     }
   ]
 }

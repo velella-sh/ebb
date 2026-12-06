@@ -28,7 +28,7 @@
     {
       "purl": "pkg:generic/postgresql",
       "version": "16.16",
-      "rules": []
+      "rules": ["database.postgresql.end-of-life-16"]
     },
     {
       "purl": "pkg:generic/aws-rds/mysql",
@@ -88,7 +88,7 @@
     {
       "purl": "pkg:generic/azure-database-postgresql",
       "version": "14.0.0",
-      "rules": []
+      "rules": ["database.azure-postgresql-14-extended", "database.azure-postgresql-14-standard"]
     },
     {
       "purl": "pkg:generic/azure-database-mysql",
@@ -221,7 +221,252 @@
     {
       "purl": "pkg:generic/postgresql",
       "version": "16.0.0",
+      "rules": ["database.postgresql.end-of-life-16"]
+    },
+    {
+      "purl": "pkg:generic/mongodb",
+      "version": "3.0.0",
+      "rules": ["database.mongodb.end-of-life-3.0"]
+    },
+    {
+      "purl": "pkg:generic/mongodb",
+      "version": "3.1.0",
       "rules": []
+    },
+    {
+      "purl": "pkg:generic/mongodb",
+      "version": "3.2.0",
+      "rules": ["database.mongodb.end-of-life-3.2"]
+    },
+    {
+      "purl": "pkg:generic/mongodb",
+      "version": "3.3.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/mongodb",
+      "version": "3.4.0",
+      "rules": ["database.mongodb.end-of-life-3.4"]
+    },
+    {
+      "purl": "pkg:generic/mongodb",
+      "version": "3.5.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/mongodb",
+      "version": "3.6.0",
+      "rules": ["database.mongodb.end-of-life-3.6"]
+    },
+    {
+      "purl": "pkg:generic/mongodb",
+      "version": "3.7.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/mongodb",
+      "version": "7.0.0",
+      "rules": ["database.mongodb.end-of-life-7.0"]
+    },
+    {
+      "purl": "pkg:generic/mongodb",
+      "version": "7.1.0",
+      "rules": ["database.mongodb.end-of-life-7.1"]
+    },
+    {
+      "purl": "pkg:generic/mongodb",
+      "version": "8.0.0",
+      "rules": ["database.mongodb.end-of-life-8.0"]
+    },
+    {
+      "purl": "pkg:generic/mongodb",
+      "version": "8.1.0",
+      "rules": ["database.mongodb.end-of-life-8.1"]
+    },
+    {
+      "purl": "pkg:generic/mongodb",
+      "version": "8.3.0",
+      "rules": ["database.mongodb.end-of-life-8.3"]
+    },
+    {
+      "purl": "pkg:generic/mongodb",
+      "version": "8.4.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/mongodb",
+      "version": "9.0.0",
+      "rules": ["database.mongodb.end-of-life-9.0"]
+    },
+    {
+      "purl": "pkg:generic/mongodb",
+      "version": "9.1.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/postgresql",
+      "version": "6.3.0",
+      "rules": ["database.postgresql.end-of-life-9.6-and-older"]
+    },
+    {
+      "purl": "pkg:generic/postgresql",
+      "version": "17.0.0",
+      "rules": ["database.postgresql.end-of-life-17"]
+    },
+    {
+      "purl": "pkg:generic/postgresql",
+      "version": "18.0.0",
+      "rules": ["database.postgresql.end-of-life-18"]
+    },
+    {
+      "purl": "pkg:generic/postgresql",
+      "version": "19.0.0",
+      "rules": ["database.postgresql.end-of-life-19"]
+    },
+    {
+      "purl": "pkg:generic/postgresql",
+      "version": "20.0.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/redis",
+      "version": "6.2.0",
+      "rules": ["database.redis.end-of-life-6.2"]
+    },
+    {
+      "purl": "pkg:generic/redis",
+      "version": "6.3.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/redis",
+      "version": "7.2.0",
+      "rules": ["database.redis.end-of-life-7.2"]
+    },
+    {
+      "purl": "pkg:generic/redis",
+      "version": "7.3.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/redis",
+      "version": "7.4.0",
+      "rules": ["database.redis.end-of-life-7.4"]
+    },
+    {
+      "purl": "pkg:generic/redis",
+      "version": "7.5.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/redis",
+      "version": "8.0.0",
+      "rules": ["database.redis.end-of-life-8.0"]
+    },
+    {
+      "purl": "pkg:generic/redis",
+      "version": "8.1.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/redis",
+      "version": "8.2.0",
+      "rules": ["database.redis.end-of-life-8.2"]
+    },
+    {
+      "purl": "pkg:generic/redis",
+      "version": "8.3.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/redis",
+      "version": "8.4.0",
+      "rules": ["database.redis.end-of-life-8.4"]
+    },
+    {
+      "purl": "pkg:generic/redis",
+      "version": "8.5.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/redis",
+      "version": "8.6.0",
+      "rules": ["database.redis.end-of-life-8.6"]
+    },
+    {
+      "purl": "pkg:generic/redis",
+      "version": "8.7.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/redis",
+      "version": "8.8.0",
+      "rules": ["database.redis.end-of-life-8.8"]
+    },
+    {
+      "purl": "pkg:generic/redis",
+      "version": "8.9.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/aws-aurora/postgresql",
+      "version": "15.19.0",
+      "rules": ["database.aurora-15-standard"]
+    },
+    {
+      "purl": "pkg:generic/aws-aurora/postgresql",
+      "version": "15.10.0",
+      "rules": ["database.aurora-15-extended", "database.aurora-15-standard"]
+    },
+    {
+      "purl": "pkg:generic/aws-aurora/postgresql",
+      "version": "15.1.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/azure-database-postgresql",
+      "version": "14.12.0",
+      "rules": ["database.azure-postgresql-14-extended", "database.azure-postgresql-14-standard"]
+    },
+    {
+      "purl": "pkg:generic/azure-database-postgresql",
+      "version": "15.1.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/google-cloud-sql-postgresql",
+      "version": "14.20.0",
+      "rules": ["database.cloud-sql-postgresql-14-deprecation", "database.cloud-sql-postgresql-14-extended-start"]
+    },
+    {
+      "purl": "pkg:generic/google-cloud-sql-postgresql",
+      "version": "15.15.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/mariadb",
+      "version": "10.5.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/mariadb",
+      "version": "10.6.28",
+      "rules": ["database.mariadb-community-10.6"]
+    },
+    {
+      "purl": "pkg:generic/mariadb",
+      "version": "10.11.19",
+      "rules": ["database.mariadb-community-10.11"]
+    },
+    {
+      "purl": "pkg:generic/mariadb",
+      "version": "11.4.13",
+      "rules": ["database.mariadb-community-11.4"]
+    },
+    {
+      "purl": "pkg:generic/mariadb",
+      "version": "11.8.9",
+      "rules": ["database.mariadb-community-11.8"]
     }
   ]
 }

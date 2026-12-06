@@ -3048,6 +3048,66 @@
         {
           "ruleId": "container.redis.eol-6.2-and-older",
           "line": "Redis 6.2"
+        },
+        {
+          "ruleId": "database.redis.end-of-life-6.2",
+          "line": "Redis 6.2"
+        },
+        {
+          "ruleId": "database.redis.end-of-life-7.2",
+          "line": "Redis 7.2"
+        },
+        {
+          "ruleId": "container.redis.eol-7.2",
+          "line": "Redis 7.2"
+        },
+        {
+          "ruleId": "database.redis.end-of-life-7.4",
+          "line": "Redis 7.4"
+        },
+        {
+          "ruleId": "container.redis.eol-7.4",
+          "line": "Redis 7.4"
+        },
+        {
+          "ruleId": "database.redis.end-of-life-8.0",
+          "line": "Redis 8.0"
+        },
+        {
+          "ruleId": "container.redis.eol-8.0",
+          "line": "Redis 8.0"
+        },
+        {
+          "ruleId": "database.redis.end-of-life-8.2",
+          "line": "Redis 8.2"
+        },
+        {
+          "ruleId": "container.redis.eol-8.2",
+          "line": "Redis 8.2"
+        },
+        {
+          "ruleId": "database.redis.end-of-life-8.4",
+          "line": "Redis 8.4"
+        },
+        {
+          "ruleId": "container.redis.eol-8.4",
+          "line": "Redis 8.4"
+        },
+        {
+          "ruleId": "database.redis.end-of-life-8.6",
+          "line": "Redis 8.6"
+        },
+        {
+          "ruleId": "container.redis.eol-8.6",
+          "line": "Redis 8.6"
+        },
+        {
+          "ruleId": "database.redis.end-of-life-8.8",
+          "line": "Redis 8.8"
+        },
+        {
+          "ruleId": "container.redis.eol-8.8",
+          "line": "Redis 8.8"
         }
       ]
     }
@@ -3571,6 +3631,142 @@
           "ruleId": "container.postgres.eol-13-and-older",
           "line": "13",
           "releaseLine": "13"
+        },
+        {
+          "ruleId": "container.postgres.eol-15",
+          "line": "15"
+        },
+        {
+          "ruleId": "container.postgres.eol-16",
+          "line": "16"
+        },
+        {
+          "ruleId": "database.postgresql.end-of-life-16",
+          "line": "16"
+        },
+        {
+          "ruleId": "container.postgres.eol-17",
+          "line": "17"
+        },
+        {
+          "ruleId": "database.postgresql.end-of-life-17",
+          "line": "17"
+        },
+        {
+          "ruleId": "container.postgres.eol-18",
+          "line": "18"
+        },
+        {
+          "ruleId": "database.postgresql.end-of-life-18",
+          "line": "18"
+        },
+        {
+          "ruleId": "container.postgres.eol-19",
+          "line": "19"
+        },
+        {
+          "ruleId": "database.postgresql.end-of-life-19",
+          "line": "19"
+        },
+        {
+          "ruleId": "database.postgresql.end-of-life-9.6-and-older",
+          "line": "6.3",
+          "releaseLine": "6.3"
+        },
+        {
+          "ruleId": "database.postgresql.end-of-life-9.6-and-older",
+          "line": "6.4",
+          "releaseLine": "6.4"
+        },
+        {
+          "ruleId": "database.postgresql.end-of-life-9.6-and-older",
+          "line": "6.5",
+          "releaseLine": "6.5"
+        },
+        {
+          "ruleId": "database.postgresql.end-of-life-9.6-and-older",
+          "line": "7.0",
+          "releaseLine": "7.0"
+        },
+        {
+          "ruleId": "database.postgresql.end-of-life-9.6-and-older",
+          "line": "7.1",
+          "releaseLine": "7.1"
+        },
+        {
+          "ruleId": "database.postgresql.end-of-life-9.6-and-older",
+          "line": "7.2",
+          "releaseLine": "7.2"
+        },
+        {
+          "ruleId": "database.postgresql.end-of-life-9.6-and-older",
+          "line": "7.3",
+          "releaseLine": "7.3"
+        },
+        {
+          "ruleId": "database.postgresql.end-of-life-9.6-and-older",
+          "line": "7.4",
+          "releaseLine": "7.4"
+        },
+        {
+          "ruleId": "database.postgresql.end-of-life-9.6-and-older",
+          "line": "8.0",
+          "releaseLine": "8.0"
+        },
+        {
+          "ruleId": "database.postgresql.end-of-life-9.6-and-older",
+          "line": "8.1",
+          "releaseLine": "8.1"
+        },
+        {
+          "ruleId": "database.postgresql.end-of-life-9.6-and-older",
+          "line": "8.2",
+          "releaseLine": "8.2"
+        },
+        {
+          "ruleId": "database.postgresql.end-of-life-9.6-and-older",
+          "line": "8.3",
+          "releaseLine": "8.3"
+        },
+        {
+          "ruleId": "database.postgresql.end-of-life-9.6-and-older",
+          "line": "8.4",
+          "releaseLine": "8.4"
+        },
+        {
+          "ruleId": "database.postgresql.end-of-life-9.6-and-older",
+          "line": "9.0",
+          "releaseLine": "9.0"
+        },
+        {
+          "ruleId": "database.postgresql.end-of-life-9.6-and-older",
+          "line": "9.1",
+          "releaseLine": "9.1"
+        },
+        {
+          "ruleId": "database.postgresql.end-of-life-9.6-and-older",
+          "line": "9.2",
+          "releaseLine": "9.2"
+        },
+        {
+          "ruleId": "database.postgresql.end-of-life-9.6-and-older",
+          "line": "9.3",
+          "releaseLine": "9.3"
+        },
+        {
+          "ruleId": "database.postgresql.end-of-life-9.6-and-older",
+          "line": "9.4",
+          "releaseLine": "9.4"
+        },
+        {
+          "ruleId": "database.postgresql.end-of-life-9.6-and-older",
+          "line": "9.5",
+          "releaseLine": "9.5"
+        },
+        {
+          "ruleId": "database.postgresql.end-of-life-9.6-and-older",
+          "line": "9.6",
+          "releaseLine": "9.6"
         }
       ]
     }

@@ -13,14 +13,14 @@ async function rules() {
   return validateRegistryV2(JSON.parse(await readFile(join(packageRoot, "registry/container.json"), "utf8"))).rules;
 }
 
-test("container registry has forty image rules, two Dockerfile rules, and twenty host OS rules with vendor sources", async () => {
+test("container registry has fifty-seven image rules, two Dockerfile rules, and thirty-five host OS rules with vendor sources", async () => {
   const all = await rules();
   const images = all.filter((rule) => rule.purl.startsWith("pkg:docker/library/"));
   const dockerfile = all.filter((rule) => rule.purl === "pkg:generic/dockerfile");
   const hosts = all.filter((rule) => rule.purl.startsWith("pkg:generic/") && rule.purl !== "pkg:generic/dockerfile");
-  assert.equal(images.length, 40);
+  assert.equal(images.length, 57);
   assert.equal(dockerfile.length, 2);
-  assert.equal(hosts.length, 20);
+  assert.equal(hosts.length, 31);
   assert.equal(all.length, images.length + dockerfile.length + hosts.length);
   for (const rule of all) {
     assert.ok(rule.sources.every((source) => source.url.startsWith("https://")));
@@ -88,6 +88,24 @@ test("scheduled image and host lines have low-severity rules for exactly the sou
       ["container.host-alpine.eol-3.24", "vers:semver/>=3.24.0|<3.25.0", "low", "2028-06-01"],
       ["container.host-alpine.eol-3.23", "vers:semver/>=3.23.0|<3.24.0", "low", "2027-11-01"],
       ["container.host-alpine.eol-3.22", "vers:semver/>=3.22.0|<3.23.0", "low", "2027-05-01"],
+      ["container.host-debian.eol-13", "vers:semver/>=13.0.0|<14.0.0", "low", "2030-06-30"],
+      ["container.mariadb.eol-10.11", "vers:semver/>=10.11.0|<10.12.0", "low", "2028-02-16"],
+      ["container.mariadb.eol-11.4", "vers:semver/>=11.4.0|<11.5.0", "low", "2029-05-29"],
+      ["container.mariadb.eol-11.8", "vers:semver/>=11.8.0|<11.9.0", "low", "2028-06-04"],
+      ["container.mariadb.eol-12.3", "vers:semver/>=12.3.0|<12.4.0", "low", "2029-06-12"],
+      ["container.postgres.eol-15", "vers:semver/>=15.0.0|<16.0.0", "low", "2027-11-11"],
+      ["container.postgres.eol-16", "vers:semver/>=16.0.0|<17.0.0", "low", "2028-11-09"],
+      ["container.postgres.eol-17", "vers:semver/>=17.0.0|<18.0.0", "low", "2029-11-08"],
+      ["container.postgres.eol-18", "vers:semver/>=18.0.0|<19.0.0", "low", "2030-11-14"],
+      ["container.postgres.eol-19", "vers:semver/>=19.0.0|<20.0.0", "low", "2031-11-19"],
+      ["container.redis.eol-7.2", "vers:semver/>=7.2.0|<7.3.0", "low", "2029-12-01"],
+      ["container.redis.eol-7.4", "vers:semver/>=7.4.0|<7.5.0", "low", "2029-12-01"],
+      ["container.redis.eol-8.2", "vers:semver/>=8.2.0|<8.3.0", "low", "2030-09-01"],
+      ["container.redis.eol-8.8", "vers:semver/>=8.8.0|<8.9.0", "low", "2027-01-29"],
+      ["container.host-sles.eol-15.7", "vers:semver/>=15.7.0|<15.8.0", "low", "2031-07-31"],
+      ["container.host-sles.eol-16.0", "vers:semver/>=16.0.0|<16.1.0", "low", "2027-11-30"],
+      ["container.host-sles.eol-16.1", "vers:semver/>=16.1.0|<16.2.0", "low", "2028-11-30"],
+      ["container.debian.eol-13", "vers:semver/>=13.0.0|<14.0.0", "low", "2030-06-30"],
     ],
   );
   for (const [rule, version, affected] of [
