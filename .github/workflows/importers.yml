@@ -92,21 +92,16 @@ jobs:
           {"importer":"swift-1","ecosystem":"swift"},
           {"importer":"terraform-1","ecosystem":"terraform"}
           ]}') }}
-    env:
-      IMPORTER_DISABLED: ${{ contains(fromJSON('["actions-archived","runner-images"]'), matrix.importer) && vars.EBB_ACTION_RETIREMENTS != 'true' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        if: env.IMPORTER_DISABLED != 'true'
         with:
           persist-credentials: false
       - uses: ./.github/actions/setup
-        if: env.IMPORTER_DISABLED != 'true'
         with:
           cache: npm
       - run: npm run build --silent
-        if: env.IMPORTER_DISABLED != 'true'
       - name: Reuse the compact PyPI status cache
-        if: env.IMPORTER_DISABLED != 'true' && startsWith(matrix.importer, 'pypi-') && vars.EBB_PYPI_RANKED != 'false'
+        if: startsWith(matrix.importer, 'pypi-') && vars.EBB_PYPI_RANKED != 'false'
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .cache/pypi-status
@@ -124,8 +119,7 @@ jobs:
       - name: Draft rules from the source
         id: generate
         if: >-
-          env.IMPORTER_DISABLED != 'true'
-          && (!contains(fromJSON('["kubernetes-gates","helm-deprecated"]'), matrix.importer) || vars.EBB_K8S_HELM_REMOVALS == 'true')
+          (!contains(fromJSON('["kubernetes-gates","helm-deprecated"]'), matrix.importer) || vars.EBB_K8S_HELM_REMOVALS == 'true')
           && (matrix.importer != 'php-2' || vars.EBB_PACKAGIST_RANKED == 'true')
           && (matrix.importer != 'container-tags' || vars.EBB_CONTAINER_TAGS == 'true')
           && (!startsWith(matrix.importer, 'managed-')
@@ -283,16 +277,13 @@ jobs:
           ]}') }}
     env:
       IMPORTER_DISABLED: >-
-        ${{ (contains(fromJSON('["actions-archived","runner-images"]'), matrix.importer) && vars.EBB_ACTION_RETIREMENTS != 'true')
-        || (needs.draft.result != 'success' && !startsWith(matrix.importer, 'pypi-')
-        && !contains(fromJSON('["kubernetes-gates","helm-deprecated"]'), matrix.importer)) }}
+        ${{ needs.draft.result != 'success' && !startsWith(matrix.importer, 'pypi-')
+        && !contains(fromJSON('["kubernetes-gates","helm-deprecated"]'), matrix.importer) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        if: env.IMPORTER_DISABLED != 'true'
         # zizmor: ignore[artipacked] -- it pushes the importer branch with the checkout token
       - name: Fetch the drafts, if this importer found a difference
         id: fetch
-        if: env.IMPORTER_DISABLED != 'true'
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         continue-on-error: true
         with:

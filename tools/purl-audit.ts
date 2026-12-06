@@ -388,7 +388,7 @@ export function remainingIdentities(rows: readonly AuditRow[], publishedAliases:
     ) {
       reasonClass = "operating-system-distribution";
     } else if (
-      /^(android\/|cmake-(generator|module)\/|dockerfile$|github-actions\/|hashicorp\/terraform-provider-|helm-repository\/)/u.test(
+      /^(android\/|cmake-(generator|module)\/|dockerfile$|github-actions\/|github-runner\/|hashicorp\/terraform-provider-|helm-repository\/)/u.test(
         key,
       )
     ) {

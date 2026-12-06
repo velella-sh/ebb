@@ -5093,6 +5093,4575 @@
         "reason": "vendor-names-none",
         "source": "https://raw.githubusercontent.com/actions/javascript-action/v1.0.1/action.yml"
       }
+    },
+    {
+      "id": "github-actions.archived.8398a7.action-slack",
+      "ecosystem": "github-actions",
+      "purl": "pkg:github/8398a7/action-slack",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "8398a7/action-slack is archived",
+      "summary": "The owner archived the GitHub Action repository 8398a7/action-slack. The archive flag does not give a retirement date.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "GitHub repository: 8398a7/action-slack",
+          "url": "https://github.com/8398a7/action-slack",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260707133939/https://github.com/8398a7/action-slack",
+          "archivedAt": "2026-07-07"
+        },
+        {
+          "title": "GitHub archived flag: 8398a7/action-slack",
+          "url": "https://api.github.com/repos/8398a7/action-slack",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "actions-archived",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "check-sources@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "GitHub's archive flag identifies the owner action but gives no effective retirement date.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://api.github.com/repos/8398a7/action-slack",
+        "checkedAt": "2026-12-06"
+      },
+      "x-github-actions": {
+        "repositoryDescription": "Provides the function of slack notification to GitHub Actions."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://github.com/8398a7/action-slack"
+      }
+    },
+    {
+      "id": "github-actions.archived.actions-rs.cargo",
+      "ecosystem": "github-actions",
+      "purl": "pkg:github/actions-rs/cargo",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "actions-rs/cargo is archived",
+      "summary": "The owner archived the GitHub Action repository actions-rs/cargo. The archive flag does not give a retirement date.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "GitHub repository: actions-rs/cargo",
+          "url": "https://github.com/actions-rs/cargo",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261202060515/https://github.com/actions-rs/cargo",
+          "archivedAt": "2026-12-02"
+        },
+        {
+          "title": "GitHub archived flag: actions-rs/cargo",
+          "url": "https://api.github.com/repos/actions-rs/cargo",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "actions-archived",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "check-sources@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "GitHub's archive flag identifies the owner action but gives no effective retirement date.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://api.github.com/repos/actions-rs/cargo",
+        "checkedAt": "2026-12-06"
+      },
+      "x-github-actions": {
+        "repositoryDescription": "📦 GitHub Action for Rust `cargo` command"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://github.com/actions-rs/cargo"
+      }
+    },
+    {
+      "id": "github-actions.archived.actions-rs.grcov",
+      "ecosystem": "github-actions",
+      "purl": "pkg:github/actions-rs/grcov",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "actions-rs/grcov is archived",
+      "summary": "The owner archived the GitHub Action repository actions-rs/grcov. The archive flag does not give a retirement date.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "GitHub repository: actions-rs/grcov",
+          "url": "https://github.com/actions-rs/grcov",
+          "accessedAt": "2026-12-06"
+        },
+        {
+          "title": "GitHub archived flag: actions-rs/grcov",
+          "url": "https://api.github.com/repos/actions-rs/grcov",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "actions-archived",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "check-sources@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "GitHub's archive flag identifies the owner action but gives no effective retirement date.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://api.github.com/repos/actions-rs/grcov",
+        "checkedAt": "2026-12-06"
+      },
+      "x-github-actions": {
+        "repositoryDescription": "📈 GitHub Action for code coverage reporting with grcov"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://github.com/actions-rs/grcov"
+      }
+    },
+    {
+      "id": "github-actions.archived.actions-rs.toolchain",
+      "ecosystem": "github-actions",
+      "purl": "pkg:github/actions-rs/toolchain",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "actions-rs/toolchain is archived",
+      "summary": "The owner archived the GitHub Action repository actions-rs/toolchain. The archive flag does not give a retirement date.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "GitHub repository: actions-rs/toolchain",
+          "url": "https://github.com/actions-rs/toolchain",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261122223142/https://github.com/actions-rs/toolchain",
+          "archivedAt": "2026-11-22"
+        },
+        {
+          "title": "GitHub archived flag: actions-rs/toolchain",
+          "url": "https://api.github.com/repos/actions-rs/toolchain",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "actions-archived",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "check-sources@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "GitHub's archive flag identifies the owner action but gives no effective retirement date.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://api.github.com/repos/actions-rs/toolchain",
+        "checkedAt": "2026-12-06"
+      },
+      "x-github-actions": {
+        "repositoryDescription": "🛠️ GitHub Action for `rustup` commands"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://github.com/actions-rs/toolchain"
+      }
+    },
+    {
+      "id": "github-actions.archived.actions.create-release",
+      "ecosystem": "github-actions",
+      "purl": "pkg:github/actions/create-release",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "actions/create-release is archived",
+      "summary": "The owner archived the GitHub Action repository actions/create-release. The archive flag does not give a retirement date.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "GitHub repository: actions/create-release",
+          "url": "https://github.com/actions/create-release",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260721193621/https://github.com/actions/create-release",
+          "archivedAt": "2026-07-21"
+        },
+        {
+          "title": "GitHub archived flag: actions/create-release",
+          "url": "https://api.github.com/repos/actions/create-release",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "actions-archived",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "check-sources@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "GitHub's archive flag identifies the owner action but gives no effective retirement date.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://api.github.com/repos/actions/create-release",
+        "checkedAt": "2026-12-06"
+      },
+      "x-github-actions": {
+        "repositoryDescription": "An Action to create releases via the GitHub Release API"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://github.com/actions/create-release"
+      }
+    },
+    {
+      "id": "github-actions.archived.actions.upload-release-asset",
+      "ecosystem": "github-actions",
+      "purl": "pkg:github/actions/upload-release-asset",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "actions/upload-release-asset is archived",
+      "summary": "The owner archived the GitHub Action repository actions/upload-release-asset. The archive flag does not give a retirement date.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "GitHub repository: actions/upload-release-asset",
+          "url": "https://github.com/actions/upload-release-asset",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260420001217/https://github.com/actions/upload-release-asset",
+          "archivedAt": "2026-04-20"
+        },
+        {
+          "title": "GitHub archived flag: actions/upload-release-asset",
+          "url": "https://api.github.com/repos/actions/upload-release-asset",
+          "accessedAt": "2026-12-06"
+        },
+        {
+          "title": "Owner README naming the successor",
+          "url": "https://github.com/actions/upload-release-asset#readme",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260420001217/https://github.com/actions/upload-release-asset",
+          "archivedAt": "2026-04-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "actions-archived",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "check-sources@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "GitHub's archive flag identifies the owner action but gives no effective retirement date.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://api.github.com/repos/actions/upload-release-asset",
+        "checkedAt": "2026-12-06"
+      },
+      "replacements": [
+        {
+          "purl": "pkg:github/softprops/action-gh-release",
+          "name": "softprops/action-gh-release",
+          "kind": "successor",
+          "note": "The archived Action maintainer names this Action in its README."
+        }
+      ],
+      "x-github-actions": {
+        "repositoryDescription": "An Action to upload a release asset via the GitHub Release API"
+      }
+    },
+    {
+      "id": "github-actions.archived.brandedoutcast.publish-nuget",
+      "ecosystem": "github-actions",
+      "purl": "pkg:github/brandedoutcast/publish-nuget",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "brandedoutcast/publish-nuget is archived",
+      "summary": "The owner archived the GitHub Action repository brandedoutcast/publish-nuget. The archive flag does not give a retirement date.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "GitHub repository: brandedoutcast/publish-nuget",
+          "url": "https://github.com/brandedoutcast/publish-nuget",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260514082140/https://github.com/brandedoutcast/publish-nuget",
+          "archivedAt": "2026-05-14"
+        },
+        {
+          "title": "GitHub archived flag: brandedoutcast/publish-nuget",
+          "url": "https://api.github.com/repos/brandedoutcast/publish-nuget",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "actions-archived",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "check-sources@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "GitHub's archive flag identifies the owner action but gives no effective retirement date.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://api.github.com/repos/brandedoutcast/publish-nuget",
+        "checkedAt": "2026-12-06"
+      },
+      "x-github-actions": {
+        "repositoryDescription": "📦 GitHub action to automate publishing NuGet packages when project version changes"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://github.com/brandedoutcast/publish-nuget"
+      }
+    },
+    {
+      "id": "github-actions.archived.cedrickring.golang-action",
+      "ecosystem": "github-actions",
+      "purl": "pkg:github/cedrickring/golang-action",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "cedrickring/golang-action is archived",
+      "summary": "The owner archived the GitHub Action repository cedrickring/golang-action. The archive flag does not give a retirement date.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "GitHub repository: cedrickring/golang-action",
+          "url": "https://github.com/cedrickring/golang-action",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20251018151400/https://github.com/cedrickring/golang-action",
+          "archivedAt": "2025-10-18"
+        },
+        {
+          "title": "GitHub archived flag: cedrickring/golang-action",
+          "url": "https://api.github.com/repos/cedrickring/golang-action",
+          "accessedAt": "2026-12-06"
+        },
+        {
+          "title": "Owner README naming the successor",
+          "url": "https://github.com/cedrickring/golang-action#readme",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "actions-archived",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "check-sources@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "GitHub's archive flag identifies the owner action but gives no effective retirement date.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://api.github.com/repos/cedrickring/golang-action",
+        "checkedAt": "2026-12-06"
+      },
+      "replacements": [
+        {
+          "purl": "pkg:github/actions/setup-go",
+          "name": "actions/setup-go",
+          "kind": "successor",
+          "note": "The archived Action maintainer names this Action in its README."
+        }
+      ],
+      "x-github-actions": {
+        "repositoryDescription": "A GitHub Action to run Go commands"
+      }
+    },
+    {
+      "id": "github-actions.archived.cirrus-actions.rebase",
+      "ecosystem": "github-actions",
+      "purl": "pkg:github/cirrus-actions/rebase",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "cirrus-actions/rebase is archived",
+      "summary": "The owner archived the GitHub Action repository cirrus-actions/rebase. The archive flag does not give a retirement date.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "GitHub repository: cirrus-actions/rebase",
+          "url": "https://github.com/cirrus-actions/rebase",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260228004704/https://github.com/cirrus-actions/rebase",
+          "archivedAt": "2026-02-28"
+        },
+        {
+          "title": "GitHub archived flag: cirrus-actions/rebase",
+          "url": "https://api.github.com/repos/cirrus-actions/rebase",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "actions-archived",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "check-sources@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "GitHub's archive flag identifies the owner action but gives no effective retirement date.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://api.github.com/repos/cirrus-actions/rebase",
+        "checkedAt": "2026-12-06"
+      },
+      "x-github-actions": {
+        "repositoryDescription": "GitHub Action to automatically rebase PRs"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://github.com/cirrus-actions/rebase"
+      }
+    },
+    {
+      "id": "github-actions.archived.contributor-assistant.github-action",
+      "ecosystem": "github-actions",
+      "purl": "pkg:github/contributor-assistant/github-action",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "contributor-assistant/github-action is archived",
+      "summary": "The owner archived the GitHub Action repository contributor-assistant/github-action. The archive flag does not give a retirement date.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "GitHub repository: contributor-assistant/github-action",
+          "url": "https://github.com/contributor-assistant/github-action",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260827184207/https://github.com/contributor-assistant/github-action",
+          "archivedAt": "2026-08-27"
+        },
+        {
+          "title": "GitHub archived flag: contributor-assistant/github-action",
+          "url": "https://api.github.com/repos/contributor-assistant/github-action",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "actions-archived",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "check-sources@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "GitHub's archive flag identifies the owner action but gives no effective retirement date.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://api.github.com/repos/contributor-assistant/github-action",
+        "checkedAt": "2026-12-06"
+      },
+      "x-github-actions": {
+        "repositoryDescription": "CLA Assistant GitHub Action"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://github.com/contributor-assistant/github-action"
+      }
+    },
+    {
+      "id": "github-actions.archived.crazy-max.ghaction-docker-buildx",
+      "ecosystem": "github-actions",
+      "purl": "pkg:github/crazy-max/ghaction-docker-buildx",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "crazy-max/ghaction-docker-buildx is archived",
+      "summary": "The owner archived the GitHub Action repository crazy-max/ghaction-docker-buildx. The archive flag does not give a retirement date.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "GitHub repository: crazy-max/ghaction-docker-buildx",
+          "url": "https://github.com/crazy-max/ghaction-docker-buildx",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260302061207/https://github.com/crazy-max/ghaction-docker-buildx",
+          "archivedAt": "2026-03-02"
+        },
+        {
+          "title": "GitHub archived flag: crazy-max/ghaction-docker-buildx",
+          "url": "https://api.github.com/repos/crazy-max/ghaction-docker-buildx",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "actions-archived",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "check-sources@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "GitHub's archive flag identifies the owner action but gives no effective retirement date.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://api.github.com/repos/crazy-max/ghaction-docker-buildx",
+        "checkedAt": "2026-12-06"
+      },
+      "x-github-actions": {
+        "repositoryDescription": ":octocat: GitHub Action to set up Docker Buildx"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://github.com/crazy-max/ghaction-docker-buildx"
+      }
+    },
+    {
+      "id": "github-actions.archived.fastai.fastpages",
+      "ecosystem": "github-actions",
+      "purl": "pkg:github/fastai/fastpages",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "fastai/fastpages is archived",
+      "summary": "The owner archived the GitHub Action repository fastai/fastpages. The archive flag does not give a retirement date.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "GitHub repository: fastai/fastpages",
+          "url": "https://github.com/fastai/fastpages",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260624095307/https://github.com/fastai/fastpages",
+          "archivedAt": "2026-06-24"
+        },
+        {
+          "title": "GitHub archived flag: fastai/fastpages",
+          "url": "https://api.github.com/repos/fastai/fastpages",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "actions-archived",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "check-sources@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "GitHub's archive flag identifies the owner action but gives no effective retirement date.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://api.github.com/repos/fastai/fastpages",
+        "checkedAt": "2026-12-06"
+      },
+      "x-github-actions": {
+        "repositoryDescription": "An easy to use blogging platform, with enhanced support for Jupyter Notebooks."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://github.com/fastai/fastpages"
+      }
+    },
+    {
+      "id": "github-actions.archived.github.ai-moderator",
+      "ecosystem": "github-actions",
+      "purl": "pkg:github/github/ai-moderator",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "github/ai-moderator is archived",
+      "summary": "The owner archived the GitHub Action repository github/ai-moderator. The archive flag does not give a retirement date.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "GitHub repository: github/ai-moderator",
+          "url": "https://github.com/github/ai-moderator",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260602060317/https://github.com/github/ai-moderator",
+          "archivedAt": "2026-06-02"
+        },
+        {
+          "title": "GitHub archived flag: github/ai-moderator",
+          "url": "https://api.github.com/repos/github/ai-moderator",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "actions-archived",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "check-sources@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "GitHub's archive flag identifies the owner action but gives no effective retirement date.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://api.github.com/repos/github/ai-moderator",
+        "checkedAt": "2026-12-06"
+      },
+      "x-github-actions": {
+        "repositoryDescription": "An AI-powered GitHub Action that detects and tags spam in your repository"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://github.com/github/ai-moderator"
+      }
+    },
+    {
+      "id": "github-actions.archived.gradle.gradle-build-action",
+      "ecosystem": "github-actions",
+      "purl": "pkg:github/gradle/gradle-build-action",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "gradle/gradle-build-action is archived",
+      "summary": "The owner archived the GitHub Action repository gradle/gradle-build-action. The archive flag does not give a retirement date.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "GitHub repository: gradle/gradle-build-action",
+          "url": "https://github.com/gradle/gradle-build-action",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260712024141/https://github.com/gradle/gradle-build-action",
+          "archivedAt": "2026-07-12"
+        },
+        {
+          "title": "GitHub archived flag: gradle/gradle-build-action",
+          "url": "https://api.github.com/repos/gradle/gradle-build-action",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "actions-archived",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "check-sources@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "GitHub's archive flag identifies the owner action but gives no effective retirement date.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://api.github.com/repos/gradle/gradle-build-action",
+        "checkedAt": "2026-12-06"
+      },
+      "x-github-actions": {
+        "repositoryDescription": "Execute your Gradle build and trigger dependency submission"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://github.com/gradle/gradle-build-action"
+      }
+    },
+    {
+      "id": "github-actions.archived.gradle.wrapper-validation-action",
+      "ecosystem": "github-actions",
+      "purl": "pkg:github/gradle/wrapper-validation-action",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "gradle/wrapper-validation-action is archived",
+      "summary": "The owner archived the GitHub Action repository gradle/wrapper-validation-action. The archive flag does not give a retirement date.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "GitHub repository: gradle/wrapper-validation-action",
+          "url": "https://github.com/gradle/wrapper-validation-action",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260420000757/https://github.com/gradle/wrapper-validation-action",
+          "archivedAt": "2026-04-20"
+        },
+        {
+          "title": "GitHub archived flag: gradle/wrapper-validation-action",
+          "url": "https://api.github.com/repos/gradle/wrapper-validation-action",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "actions-archived",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "check-sources@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "GitHub's archive flag identifies the owner action but gives no effective retirement date.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://api.github.com/repos/gradle/wrapper-validation-action",
+        "checkedAt": "2026-12-06"
+      },
+      "x-github-actions": {
+        "repositoryDescription": "Gradle Wrapper Validation Action"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://github.com/gradle/wrapper-validation-action"
+      }
+    },
+    {
+      "id": "github-actions.archived.grafana-cold-storage.k6-action",
+      "ecosystem": "github-actions",
+      "purl": "pkg:github/grafana-cold-storage/k6-action",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "grafana-cold-storage/k6-action is archived",
+      "summary": "The owner archived the GitHub Action repository grafana-cold-storage/k6-action. The archive flag does not give a retirement date.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "GitHub repository: grafana-cold-storage/k6-action",
+          "url": "https://github.com/grafana-cold-storage/k6-action",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261104195547/https://github.com/grafana-cold-storage/k6-action",
+          "archivedAt": "2026-11-04"
+        },
+        {
+          "title": "GitHub archived flag: grafana-cold-storage/k6-action",
+          "url": "https://api.github.com/repos/grafana-cold-storage/k6-action",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "actions-archived",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "check-sources@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "GitHub's archive flag identifies the owner action but gives no effective retirement date.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://api.github.com/repos/grafana-cold-storage/k6-action",
+        "checkedAt": "2026-12-06"
+      },
+      "x-github-actions": {
+        "repositoryDescription": "[Archived] Legacy k6 GitHub Action"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://github.com/grafana-cold-storage/k6-action"
+      }
+    },
+    {
+      "id": "github-actions.archived.helaili.jekyll-action",
+      "ecosystem": "github-actions",
+      "purl": "pkg:github/helaili/jekyll-action",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "helaili/jekyll-action is archived",
+      "summary": "The owner archived the GitHub Action repository helaili/jekyll-action. The archive flag does not give a retirement date.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "GitHub repository: helaili/jekyll-action",
+          "url": "https://github.com/helaili/jekyll-action",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260309173039/https://github.com/helaili/jekyll-action",
+          "archivedAt": "2026-03-09"
+        },
+        {
+          "title": "GitHub archived flag: helaili/jekyll-action",
+          "url": "https://api.github.com/repos/helaili/jekyll-action",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "actions-archived",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "check-sources@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "GitHub's archive flag identifies the owner action but gives no effective retirement date.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://api.github.com/repos/helaili/jekyll-action",
+        "checkedAt": "2026-12-06"
+      },
+      "x-github-actions": {
+        "repositoryDescription": "A GitHub Action to publish Jekyll based content as a GitHub Pages site"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://github.com/helaili/jekyll-action"
+      }
+    },
+    {
+      "id": "github-actions.archived.ilshidur.action-slack",
+      "ecosystem": "github-actions",
+      "purl": "pkg:github/ilshidur/action-slack",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "ilshidur/action-slack is archived",
+      "summary": "The owner archived the GitHub Action repository ilshidur/action-slack. The archive flag does not give a retirement date.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "GitHub repository: ilshidur/action-slack",
+          "url": "https://github.com/ilshidur/action-slack",
+          "accessedAt": "2026-12-06"
+        },
+        {
+          "title": "GitHub archived flag: ilshidur/action-slack",
+          "url": "https://api.github.com/repos/ilshidur/action-slack",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "actions-archived",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "check-sources@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "GitHub's archive flag identifies the owner action but gives no effective retirement date.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://api.github.com/repos/ilshidur/action-slack",
+        "checkedAt": "2026-12-06"
+      },
+      "x-github-actions": {
+        "repositoryDescription": "🚀 (Unmaintained) GitHub Action that sends a Slack notification."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://github.com/ilshidur/action-slack"
+      }
+    },
+    {
+      "id": "github-actions.archived.irgolic.autopr",
+      "ecosystem": "github-actions",
+      "purl": "pkg:github/irgolic/autopr",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "irgolic/autopr is archived",
+      "summary": "The owner archived the GitHub Action repository irgolic/autopr. The archive flag does not give a retirement date.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "GitHub repository: irgolic/autopr",
+          "url": "https://github.com/irgolic/autopr",
+          "accessedAt": "2026-12-06"
+        },
+        {
+          "title": "GitHub archived flag: irgolic/autopr",
+          "url": "https://api.github.com/repos/irgolic/autopr",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "actions-archived",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "check-sources@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "GitHub's archive flag identifies the owner action but gives no effective retirement date.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://api.github.com/repos/irgolic/autopr",
+        "checkedAt": "2026-12-06"
+      },
+      "x-github-actions": {
+        "repositoryDescription": "AutoPR autonomously wrote pull requests in response to issues"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://github.com/irgolic/autopr"
+      }
+    },
+    {
+      "id": "github-actions.archived.jakejarvis.cloudflare-purge-action",
+      "ecosystem": "github-actions",
+      "purl": "pkg:github/jakejarvis/cloudflare-purge-action",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "jakejarvis/cloudflare-purge-action is archived",
+      "summary": "The owner archived the GitHub Action repository jakejarvis/cloudflare-purge-action. The archive flag does not give a retirement date.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "GitHub repository: jakejarvis/cloudflare-purge-action",
+          "url": "https://github.com/jakejarvis/cloudflare-purge-action",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260812132019/https://github.com/jakejarvis/cloudflare-purge-action",
+          "archivedAt": "2026-08-12"
+        },
+        {
+          "title": "GitHub archived flag: jakejarvis/cloudflare-purge-action",
+          "url": "https://api.github.com/repos/jakejarvis/cloudflare-purge-action",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "actions-archived",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "check-sources@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "GitHub's archive flag identifies the owner action but gives no effective retirement date.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://api.github.com/repos/jakejarvis/cloudflare-purge-action",
+        "checkedAt": "2026-12-06"
+      },
+      "x-github-actions": {
+        "repositoryDescription": "🗑️ GitHub Action to purge a website's cache via the Cloudflare API"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://github.com/jakejarvis/cloudflare-purge-action"
+      }
+    },
+    {
+      "id": "github-actions.archived.jakejarvis.s3-sync-action",
+      "ecosystem": "github-actions",
+      "purl": "pkg:github/jakejarvis/s3-sync-action",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "jakejarvis/s3-sync-action is archived",
+      "summary": "The owner archived the GitHub Action repository jakejarvis/s3-sync-action. The archive flag does not give a retirement date.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "GitHub repository: jakejarvis/s3-sync-action",
+          "url": "https://github.com/jakejarvis/s3-sync-action",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261113105746/https://github.com/jakejarvis/s3-sync-action",
+          "archivedAt": "2026-11-13"
+        },
+        {
+          "title": "GitHub archived flag: jakejarvis/s3-sync-action",
+          "url": "https://api.github.com/repos/jakejarvis/s3-sync-action",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "actions-archived",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "check-sources@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "GitHub's archive flag identifies the owner action but gives no effective retirement date.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://api.github.com/repos/jakejarvis/s3-sync-action",
+        "checkedAt": "2026-12-06"
+      },
+      "x-github-actions": {
+        "repositoryDescription": "🔄 GitHub Action to sync a directory with a remote S3 bucket 🧺"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://github.com/jakejarvis/s3-sync-action"
+      }
+    },
+    {
+      "id": "github-actions.archived.kxxt.chatgpt-action",
+      "ecosystem": "github-actions",
+      "purl": "pkg:github/kxxt/chatgpt-action",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "kxxt/chatgpt-action is archived",
+      "summary": "The owner archived the GitHub Action repository kxxt/chatgpt-action. The archive flag does not give a retirement date.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "GitHub repository: kxxt/chatgpt-action",
+          "url": "https://github.com/kxxt/chatgpt-action",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260306033342/https://github.com/kxxt/chatgpt-action",
+          "archivedAt": "2026-03-06"
+        },
+        {
+          "title": "GitHub archived flag: kxxt/chatgpt-action",
+          "url": "https://api.github.com/repos/kxxt/chatgpt-action",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "actions-archived",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "check-sources@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "GitHub's archive flag identifies the owner action but gives no effective retirement date.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://api.github.com/repos/kxxt/chatgpt-action",
+        "checkedAt": "2026-12-06"
+      },
+      "x-github-actions": {
+        "repositoryDescription": "Let ChatGPT review PRs for you "
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://github.com/kxxt/chatgpt-action"
+      }
+    },
+    {
+      "id": "github-actions.archived.lost-pixel.lost-pixel",
+      "ecosystem": "github-actions",
+      "purl": "pkg:github/lost-pixel/lost-pixel",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "lost-pixel/lost-pixel is archived",
+      "summary": "The owner archived the GitHub Action repository lost-pixel/lost-pixel. The archive flag does not give a retirement date.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "GitHub repository: lost-pixel/lost-pixel",
+          "url": "https://github.com/lost-pixel/lost-pixel",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260420010404/https://github.com/lost-pixel/lost-pixel",
+          "archivedAt": "2026-04-20"
+        },
+        {
+          "title": "GitHub archived flag: lost-pixel/lost-pixel",
+          "url": "https://api.github.com/repos/lost-pixel/lost-pixel",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "actions-archived",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "check-sources@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "GitHub's archive flag identifies the owner action but gives no effective retirement date.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://api.github.com/repos/lost-pixel/lost-pixel",
+        "checkedAt": "2026-12-06"
+      },
+      "x-github-actions": {
+        "repositoryDescription": "Open source alternative to Percy, Chromatic, Applitools."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://github.com/lost-pixel/lost-pixel"
+      }
+    },
+    {
+      "id": "github-actions.archived.marvinpinto.action-automatic-releases",
+      "ecosystem": "github-actions",
+      "purl": "pkg:github/marvinpinto/action-automatic-releases",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "marvinpinto/action-automatic-releases is archived",
+      "summary": "The owner archived the GitHub Action repository marvinpinto/action-automatic-releases. The archive flag does not give a retirement date.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "GitHub repository: marvinpinto/action-automatic-releases",
+          "url": "https://github.com/marvinpinto/action-automatic-releases",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260312102433/https://github.com/marvinpinto/action-automatic-releases",
+          "archivedAt": "2026-03-12"
+        },
+        {
+          "title": "GitHub archived flag: marvinpinto/action-automatic-releases",
+          "url": "https://api.github.com/repos/marvinpinto/action-automatic-releases",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "actions-archived",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "check-sources@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "GitHub's archive flag identifies the owner action but gives no effective retirement date.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://api.github.com/repos/marvinpinto/action-automatic-releases",
+        "checkedAt": "2026-12-06"
+      },
+      "x-github-actions": {
+        "repositoryDescription": "READONLY: Auto-generated mirror for https://github.com/marvinpinto/actions/tree/master/packages/automatic-releases"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://github.com/marvinpinto/action-automatic-releases"
+      }
+    },
+    {
+      "id": "github-actions.archived.maxheld83.ghpages",
+      "ecosystem": "github-actions",
+      "purl": "pkg:github/maxheld83/ghpages",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "maxheld83/ghpages is archived",
+      "summary": "The owner archived the GitHub Action repository maxheld83/ghpages. The archive flag does not give a retirement date.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "GitHub repository: maxheld83/ghpages",
+          "url": "https://github.com/maxheld83/ghpages",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20251214150339/https://github.com/maxheld83/ghpages",
+          "archivedAt": "2025-12-14"
+        },
+        {
+          "title": "GitHub archived flag: maxheld83/ghpages",
+          "url": "https://api.github.com/repos/maxheld83/ghpages",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "actions-archived",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "check-sources@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "GitHub's archive flag identifies the owner action but gives no effective retirement date.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://api.github.com/repos/maxheld83/ghpages",
+        "checkedAt": "2026-12-06"
+      },
+      "x-github-actions": {
+        "repositoryDescription": "Deploy arbitrary static assets through GitHub Actions"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://github.com/maxheld83/ghpages"
+      }
+    },
+    {
+      "id": "github-actions.archived.paambaati.codeclimate-action",
+      "ecosystem": "github-actions",
+      "purl": "pkg:github/paambaati/codeclimate-action",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "paambaati/codeclimate-action is archived",
+      "summary": "The owner archived the GitHub Action repository paambaati/codeclimate-action. The archive flag does not give a retirement date.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "GitHub repository: paambaati/codeclimate-action",
+          "url": "https://github.com/paambaati/codeclimate-action",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20251219065553/https://github.com/paambaati/codeclimate-action",
+          "archivedAt": "2025-12-19"
+        },
+        {
+          "title": "GitHub archived flag: paambaati/codeclimate-action",
+          "url": "https://api.github.com/repos/paambaati/codeclimate-action",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "actions-archived",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "check-sources@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "GitHub's archive flag identifies the owner action but gives no effective retirement date.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://api.github.com/repos/paambaati/codeclimate-action",
+        "checkedAt": "2026-12-06"
+      },
+      "x-github-actions": {
+        "repositoryDescription": "GitHub Action to send your code coverage to CodeClimate"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://github.com/paambaati/codeclimate-action"
+      }
+    },
+    {
+      "id": "github-actions.archived.repo-sync.github-sync",
+      "ecosystem": "github-actions",
+      "purl": "pkg:github/repo-sync/github-sync",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "repo-sync/github-sync is archived",
+      "summary": "The owner archived the GitHub Action repository repo-sync/github-sync. The archive flag does not give a retirement date.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "GitHub repository: repo-sync/github-sync",
+          "url": "https://github.com/repo-sync/github-sync",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260217022540/https://github.com/repo-sync/github-sync",
+          "archivedAt": "2026-02-17"
+        },
+        {
+          "title": "GitHub archived flag: repo-sync/github-sync",
+          "url": "https://api.github.com/repos/repo-sync/github-sync",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "actions-archived",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "check-sources@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "GitHub's archive flag identifies the owner action but gives no effective retirement date.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://api.github.com/repos/repo-sync/github-sync",
+        "checkedAt": "2026-12-06"
+      },
+      "x-github-actions": {
+        "repositoryDescription": "⤵️ A GitHub Action for syncing current repository with remote"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://github.com/repo-sync/github-sync"
+      }
+    },
+    {
+      "id": "github-actions.archived.repo-sync.pull-request",
+      "ecosystem": "github-actions",
+      "purl": "pkg:github/repo-sync/pull-request",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "repo-sync/pull-request is archived",
+      "summary": "The owner archived the GitHub Action repository repo-sync/pull-request. The archive flag does not give a retirement date.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "GitHub repository: repo-sync/pull-request",
+          "url": "https://github.com/repo-sync/pull-request",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260202010048/https://github.com/repo-sync/pull-request",
+          "archivedAt": "2026-02-02"
+        },
+        {
+          "title": "GitHub archived flag: repo-sync/pull-request",
+          "url": "https://api.github.com/repos/repo-sync/pull-request",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "actions-archived",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "check-sources@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "GitHub's archive flag identifies the owner action but gives no effective retirement date.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://api.github.com/repos/repo-sync/pull-request",
+        "checkedAt": "2026-12-06"
+      },
+      "x-github-actions": {
+        "repositoryDescription": "⤵️ A GitHub Action for creating pull requests"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://github.com/repo-sync/pull-request"
+      }
+    },
+    {
+      "id": "github-actions.archived.reposaur.reposaur",
+      "ecosystem": "github-actions",
+      "purl": "pkg:github/reposaur/reposaur",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "reposaur/reposaur is archived",
+      "summary": "The owner archived the GitHub Action repository reposaur/reposaur. The archive flag does not give a retirement date.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "GitHub repository: reposaur/reposaur",
+          "url": "https://github.com/reposaur/reposaur",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260302125955/https://github.com/reposaur/reposaur",
+          "archivedAt": "2026-03-02"
+        },
+        {
+          "title": "GitHub archived flag: reposaur/reposaur",
+          "url": "https://api.github.com/repos/reposaur/reposaur",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "actions-archived",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "check-sources@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "GitHub's archive flag identifies the owner action but gives no effective retirement date.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://api.github.com/repos/reposaur/reposaur",
+        "checkedAt": "2026-12-06"
+      },
+      "x-github-actions": {
+        "repositoryDescription": "Open source compliance tool for development platforms."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://github.com/reposaur/reposaur"
+      }
+    },
+    {
+      "id": "github-actions.archived.rubilmax.foundry-gas-diff",
+      "ecosystem": "github-actions",
+      "purl": "pkg:github/rubilmax/foundry-gas-diff",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "rubilmax/foundry-gas-diff is archived",
+      "summary": "The owner archived the GitHub Action repository rubilmax/foundry-gas-diff. The archive flag does not give a retirement date.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "GitHub repository: rubilmax/foundry-gas-diff",
+          "url": "https://github.com/rubilmax/foundry-gas-diff",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260516031339/https://github.com/rubilmax/foundry-gas-diff",
+          "archivedAt": "2026-05-16"
+        },
+        {
+          "title": "GitHub archived flag: rubilmax/foundry-gas-diff",
+          "url": "https://api.github.com/repos/rubilmax/foundry-gas-diff",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "actions-archived",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "check-sources@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "GitHub's archive flag identifies the owner action but gives no effective retirement date.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://api.github.com/repos/rubilmax/foundry-gas-diff",
+        "checkedAt": "2026-12-06"
+      },
+      "x-github-actions": {
+        "repositoryDescription": "🛠️ Easily track & compare gas costs estimated by Foundry on each of your Pull Requests!"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://github.com/rubilmax/foundry-gas-diff"
+      }
+    },
+    {
+      "id": "github-actions.archived.samuelmeuli.action-electron-builder",
+      "ecosystem": "github-actions",
+      "purl": "pkg:github/samuelmeuli/action-electron-builder",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "samuelmeuli/action-electron-builder is archived",
+      "summary": "The owner archived the GitHub Action repository samuelmeuli/action-electron-builder. The archive flag does not give a retirement date.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "GitHub repository: samuelmeuli/action-electron-builder",
+          "url": "https://github.com/samuelmeuli/action-electron-builder",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260325130828/https://github.com/samuelmeuli/action-electron-builder",
+          "archivedAt": "2026-03-25"
+        },
+        {
+          "title": "GitHub archived flag: samuelmeuli/action-electron-builder",
+          "url": "https://api.github.com/repos/samuelmeuli/action-electron-builder",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "actions-archived",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "check-sources@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "GitHub's archive flag identifies the owner action but gives no effective retirement date.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://api.github.com/repos/samuelmeuli/action-electron-builder",
+        "checkedAt": "2026-12-06"
+      },
+      "x-github-actions": {
+        "repositoryDescription": ":electron: GitHub Action for building and releasing Electron apps"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://github.com/samuelmeuli/action-electron-builder"
+      }
+    },
+    {
+      "id": "github-actions.archived.samuelmeuli.action-maven-publish",
+      "ecosystem": "github-actions",
+      "purl": "pkg:github/samuelmeuli/action-maven-publish",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "samuelmeuli/action-maven-publish is archived",
+      "summary": "The owner archived the GitHub Action repository samuelmeuli/action-maven-publish. The archive flag does not give a retirement date.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "GitHub repository: samuelmeuli/action-maven-publish",
+          "url": "https://github.com/samuelmeuli/action-maven-publish",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260311000514/https://github.com/samuelmeuli/action-maven-publish",
+          "archivedAt": "2026-03-11"
+        },
+        {
+          "title": "GitHub archived flag: samuelmeuli/action-maven-publish",
+          "url": "https://api.github.com/repos/samuelmeuli/action-maven-publish",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "actions-archived",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "check-sources@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "GitHub's archive flag identifies the owner action but gives no effective retirement date.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://api.github.com/repos/samuelmeuli/action-maven-publish",
+        "checkedAt": "2026-12-06"
+      },
+      "x-github-actions": {
+        "repositoryDescription": "📦 GitHub Action for automatically publishing Maven packages"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://github.com/samuelmeuli/action-maven-publish"
+      }
+    },
+    {
+      "id": "github-actions.archived.schroedinger-hat.youtube-to-spotify",
+      "ecosystem": "github-actions",
+      "purl": "pkg:github/schroedinger-hat/youtube-to-spotify",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "schroedinger-hat/youtube-to-spotify is archived",
+      "summary": "The owner archived the GitHub Action repository schroedinger-hat/youtube-to-spotify. The archive flag does not give a retirement date.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "GitHub repository: schroedinger-hat/youtube-to-spotify",
+          "url": "https://github.com/schroedinger-hat/youtube-to-spotify",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260311173836/https://github.com/schroedinger-hat/youtube-to-spotify",
+          "archivedAt": "2026-03-11"
+        },
+        {
+          "title": "GitHub archived flag: schroedinger-hat/youtube-to-spotify",
+          "url": "https://api.github.com/repos/schroedinger-hat/youtube-to-spotify",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "actions-archived",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "check-sources@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "GitHub's archive flag identifies the owner action but gives no effective retirement date.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://api.github.com/repos/schroedinger-hat/youtube-to-spotify",
+        "checkedAt": "2026-12-06"
+      },
+      "x-github-actions": {
+        "repositoryDescription": "An automation process to convert YouTube video into audio file and uploading it to Anchor.fm podcast"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://github.com/schroedinger-hat/youtube-to-spotify"
+      }
+    },
+    {
+      "id": "github-actions.archived.skx.github-action-publish-binaries",
+      "ecosystem": "github-actions",
+      "purl": "pkg:github/skx/github-action-publish-binaries",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "skx/github-action-publish-binaries is archived",
+      "summary": "The owner archived the GitHub Action repository skx/github-action-publish-binaries. The archive flag does not give a retirement date.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "GitHub repository: skx/github-action-publish-binaries",
+          "url": "https://github.com/skx/github-action-publish-binaries",
+          "accessedAt": "2026-12-06"
+        },
+        {
+          "title": "GitHub archived flag: skx/github-action-publish-binaries",
+          "url": "https://api.github.com/repos/skx/github-action-publish-binaries",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "actions-archived",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "check-sources@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "GitHub's archive flag identifies the owner action but gives no effective retirement date.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://api.github.com/repos/skx/github-action-publish-binaries",
+        "checkedAt": "2026-12-06"
+      },
+      "x-github-actions": {
+        "repositoryDescription": "Publish binaries when new releases are made."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://github.com/skx/github-action-publish-binaries"
+      }
+    },
+    {
+      "id": "github-actions.archived.sonarsource.sonarcloud-github-action",
+      "ecosystem": "github-actions",
+      "purl": "pkg:github/sonarsource/sonarcloud-github-action",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "sonarsource/sonarcloud-github-action is archived",
+      "summary": "The owner archived the GitHub Action repository sonarsource/sonarcloud-github-action. The archive flag does not give a retirement date.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "GitHub repository: sonarsource/sonarcloud-github-action",
+          "url": "https://github.com/sonarsource/sonarcloud-github-action",
+          "accessedAt": "2026-12-06"
+        },
+        {
+          "title": "GitHub archived flag: sonarsource/sonarcloud-github-action",
+          "url": "https://api.github.com/repos/sonarsource/sonarcloud-github-action",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "actions-archived",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "check-sources@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "GitHub's archive flag identifies the owner action but gives no effective retirement date.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://api.github.com/repos/sonarsource/sonarcloud-github-action",
+        "checkedAt": "2026-12-06"
+      },
+      "x-github-actions": {
+        "repositoryDescription": "Deprecated. Use https://github.com/SonarSource/sonarqube-scan-action instead."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://github.com/sonarsource/sonarcloud-github-action"
+      }
+    },
+    {
+      "id": "github-actions.archived.sparkfabrik.android-build-action",
+      "ecosystem": "github-actions",
+      "purl": "pkg:github/sparkfabrik/android-build-action",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "sparkfabrik/android-build-action is archived",
+      "summary": "The owner archived the GitHub Action repository sparkfabrik/android-build-action. The archive flag does not give a retirement date.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "GitHub repository: sparkfabrik/android-build-action",
+          "url": "https://github.com/sparkfabrik/android-build-action",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260227021506/https://github.com/sparkfabrik/android-build-action",
+          "archivedAt": "2026-02-27"
+        },
+        {
+          "title": "GitHub archived flag: sparkfabrik/android-build-action",
+          "url": "https://api.github.com/repos/sparkfabrik/android-build-action",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "actions-archived",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "check-sources@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "GitHub's archive flag identifies the owner action but gives no effective retirement date.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://api.github.com/repos/sparkfabrik/android-build-action",
+        "checkedAt": "2026-12-06"
+      },
+      "x-github-actions": {
+        "repositoryDescription": "Build Android project, export .apk, optional upload to BrowserStack App Live."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://github.com/sparkfabrik/android-build-action"
+      }
+    },
+    {
+      "id": "github-actions.archived.stefanprodan.kube-tools",
+      "ecosystem": "github-actions",
+      "purl": "pkg:github/stefanprodan/kube-tools",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "stefanprodan/kube-tools is archived",
+      "summary": "The owner archived the GitHub Action repository stefanprodan/kube-tools. The archive flag does not give a retirement date.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "GitHub repository: stefanprodan/kube-tools",
+          "url": "https://github.com/stefanprodan/kube-tools",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20220720041412/https://github.com/stefanprodan/kube-tools",
+          "archivedAt": "2022-07-20"
+        },
+        {
+          "title": "GitHub archived flag: stefanprodan/kube-tools",
+          "url": "https://api.github.com/repos/stefanprodan/kube-tools",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "actions-archived",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "check-sources@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "GitHub's archive flag identifies the owner action but gives no effective retirement date.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://api.github.com/repos/stefanprodan/kube-tools",
+        "checkedAt": "2026-12-06"
+      },
+      "x-github-actions": {
+        "repositoryDescription": "Kubernetes tools for GitHub Actions CI"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://github.com/stefanprodan/kube-tools"
+      }
+    },
+    {
+      "id": "github-actions.archived.technote-space.get-diff-action",
+      "ecosystem": "github-actions",
+      "purl": "pkg:github/technote-space/get-diff-action",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "technote-space/get-diff-action is archived",
+      "summary": "The owner archived the GitHub Action repository technote-space/get-diff-action. The archive flag does not give a retirement date.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "GitHub repository: technote-space/get-diff-action",
+          "url": "https://github.com/technote-space/get-diff-action",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20240306022615/https://github.com/technote-space/get-diff-action",
+          "archivedAt": "2024-03-06"
+        },
+        {
+          "title": "GitHub archived flag: technote-space/get-diff-action",
+          "url": "https://api.github.com/repos/technote-space/get-diff-action",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "actions-archived",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "check-sources@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "GitHub's archive flag identifies the owner action but gives no effective retirement date.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://api.github.com/repos/technote-space/get-diff-action",
+        "checkedAt": "2026-12-06"
+      },
+      "x-github-actions": {
+        "repositoryDescription": "GitHub Actions to get git diff"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://github.com/technote-space/get-diff-action"
+      }
+    },
+    {
+      "id": "github-actions.archived.technote-space.workflow-conclusion-action",
+      "ecosystem": "github-actions",
+      "purl": "pkg:github/technote-space/workflow-conclusion-action",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "technote-space/workflow-conclusion-action is archived",
+      "summary": "The owner archived the GitHub Action repository technote-space/workflow-conclusion-action. The archive flag does not give a retirement date.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "GitHub repository: technote-space/workflow-conclusion-action",
+          "url": "https://github.com/technote-space/workflow-conclusion-action",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20250610115820/https://github.com/technote-space/workflow-conclusion-action",
+          "archivedAt": "2025-06-10"
+        },
+        {
+          "title": "GitHub archived flag: technote-space/workflow-conclusion-action",
+          "url": "https://api.github.com/repos/technote-space/workflow-conclusion-action",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "actions-archived",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "check-sources@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "GitHub's archive flag identifies the owner action but gives no effective retirement date.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://api.github.com/repos/technote-space/workflow-conclusion-action",
+        "checkedAt": "2026-12-06"
+      },
+      "x-github-actions": {
+        "repositoryDescription": "GitHub action to get workflow conclusion."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://github.com/technote-space/workflow-conclusion-action"
+      }
+    },
+    {
+      "id": "github-actions.archived.tencentcloudbase.cloudbase-action",
+      "ecosystem": "github-actions",
+      "purl": "pkg:github/tencentcloudbase/cloudbase-action",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "tencentcloudbase/cloudbase-action is archived",
+      "summary": "The owner archived the GitHub Action repository tencentcloudbase/cloudbase-action. The archive flag does not give a retirement date.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "GitHub repository: tencentcloudbase/cloudbase-action",
+          "url": "https://github.com/tencentcloudbase/cloudbase-action",
+          "accessedAt": "2026-12-06"
+        },
+        {
+          "title": "GitHub archived flag: tencentcloudbase/cloudbase-action",
+          "url": "https://api.github.com/repos/tencentcloudbase/cloudbase-action",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "actions-archived",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "check-sources@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "GitHub's archive flag identifies the owner action but gives no effective retirement date.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://api.github.com/repos/tencentcloudbase/cloudbase-action",
+        "checkedAt": "2026-12-06"
+      },
+      "x-github-actions": {
+        "repositoryDescription": "云开发 Tencent CloudBase Github Action 可以将 Github 项目自动部署到云开发环境，基于 CloudBase Framework，支持静态网站、云函数、云托管、小程序等项目"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://github.com/tencentcloudbase/cloudbase-action"
+      }
+    },
+    {
+      "id": "github-actions.archived.teoxoy.profile-readme-stats",
+      "ecosystem": "github-actions",
+      "purl": "pkg:github/teoxoy/profile-readme-stats",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "teoxoy/profile-readme-stats is archived",
+      "summary": "The owner archived the GitHub Action repository teoxoy/profile-readme-stats. The archive flag does not give a retirement date.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "GitHub repository: teoxoy/profile-readme-stats",
+          "url": "https://github.com/teoxoy/profile-readme-stats",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260223130957/https://github.com/teoxoy/profile-readme-stats",
+          "archivedAt": "2026-02-23"
+        },
+        {
+          "title": "GitHub archived flag: teoxoy/profile-readme-stats",
+          "url": "https://api.github.com/repos/teoxoy/profile-readme-stats",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "actions-archived",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "check-sources@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "GitHub's archive flag identifies the owner action but gives no effective retirement date.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://api.github.com/repos/teoxoy/profile-readme-stats",
+        "checkedAt": "2026-12-06"
+      },
+      "x-github-actions": {
+        "repositoryDescription": "Showcase your github stats on your profile README.md"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://github.com/teoxoy/profile-readme-stats"
+      }
+    },
+    {
+      "id": "github-actions.archived.tibdex.autosquash",
+      "ecosystem": "github-actions",
+      "purl": "pkg:github/tibdex/autosquash",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "tibdex/autosquash is archived",
+      "summary": "The owner archived the GitHub Action repository tibdex/autosquash. The archive flag does not give a retirement date.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "GitHub repository: tibdex/autosquash",
+          "url": "https://github.com/tibdex/autosquash",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260331005555/https://github.com/tibdex/autosquash",
+          "archivedAt": "2026-03-31"
+        },
+        {
+          "title": "GitHub archived flag: tibdex/autosquash",
+          "url": "https://api.github.com/repos/tibdex/autosquash",
+          "accessedAt": "2026-12-06"
+        },
+        {
+          "title": "Owner README naming the successor",
+          "url": "https://github.com/tibdex/autosquash#readme",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "actions-archived",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "check-sources@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "GitHub's archive flag identifies the owner action but gives no effective retirement date.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://api.github.com/repos/tibdex/autosquash",
+        "checkedAt": "2026-12-06"
+      },
+      "replacements": [
+        {
+          "purl": "pkg:github/tibdex/auto-update",
+          "name": "tibdex/auto-update",
+          "kind": "successor",
+          "note": "The archived Action maintainer names this Action in its README."
+        }
+      ],
+      "x-github-actions": {
+        "repositoryDescription": ":package: GitHub Action to update PRs with outdated checks and squash and merge the ones matching all branch protections"
+      }
+    },
+    {
+      "id": "github-actions.archived.tibdex.github-app-token",
+      "ecosystem": "github-actions",
+      "purl": "pkg:github/tibdex/github-app-token",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "tibdex/github-app-token is archived",
+      "summary": "The owner archived the GitHub Action repository tibdex/github-app-token. The archive flag does not give a retirement date.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "GitHub repository: tibdex/github-app-token",
+          "url": "https://github.com/tibdex/github-app-token",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261103031330/https://github.com/tibdex/github-app-token",
+          "archivedAt": "2026-11-03"
+        },
+        {
+          "title": "GitHub archived flag: tibdex/github-app-token",
+          "url": "https://api.github.com/repos/tibdex/github-app-token",
+          "accessedAt": "2026-12-06"
+        },
+        {
+          "title": "Owner README naming the successor",
+          "url": "https://github.com/tibdex/github-app-token#readme",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "actions-archived",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "check-sources@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "GitHub's archive flag identifies the owner action but gives no effective retirement date.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://api.github.com/repos/tibdex/github-app-token",
+        "checkedAt": "2026-12-06"
+      },
+      "replacements": [
+        {
+          "purl": "pkg:github/actions/create-github-app-token",
+          "name": "actions/create-github-app-token",
+          "kind": "successor",
+          "note": "The archived Action maintainer names this Action in its README."
+        }
+      ],
+      "x-github-actions": {
+        "repositoryDescription": "Impersonate a GitHub App in a GitHub Action"
+      }
+    },
+    {
+      "id": "github-actions.archived.unsafecoerce.chatgpt-action",
+      "ecosystem": "github-actions",
+      "purl": "pkg:github/unsafecoerce/chatgpt-action",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "unsafecoerce/chatgpt-action is archived",
+      "summary": "The owner archived the GitHub Action repository unsafecoerce/chatgpt-action. The archive flag does not give a retirement date.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "GitHub repository: unsafecoerce/chatgpt-action",
+          "url": "https://github.com/unsafecoerce/chatgpt-action",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20250910193123/https://github.com/unsafecoerce/chatgpt-action",
+          "archivedAt": "2025-09-10"
+        },
+        {
+          "title": "GitHub archived flag: unsafecoerce/chatgpt-action",
+          "url": "https://api.github.com/repos/unsafecoerce/chatgpt-action",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "actions-archived",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "check-sources@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "GitHub's archive flag identifies the owner action but gives no effective retirement date.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://api.github.com/repos/unsafecoerce/chatgpt-action",
+        "checkedAt": "2026-12-06"
+      },
+      "x-github-actions": {
+        "repositoryDescription": "A collection of ChatGPT assistants, e.g., pull request scoring, code view, labeler, assigner, etc."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://github.com/unsafecoerce/chatgpt-action"
+      }
+    },
+    {
+      "id": "github-actions.archived.verygoodopensource.very-good-coverage.ac1e69a72dff",
+      "ecosystem": "github-actions",
+      "purl": "pkg:github/verygoodopensource/very_good_coverage",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "verygoodopensource/very_good_coverage is archived",
+      "summary": "The owner archived the GitHub Action repository verygoodopensource/very_good_coverage. The archive flag does not give a retirement date.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "GitHub repository: verygoodopensource/very_good_coverage",
+          "url": "https://github.com/verygoodopensource/very_good_coverage",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20250923095344/https://github.com/verygoodopensource/very_good_coverage",
+          "archivedAt": "2025-09-23"
+        },
+        {
+          "title": "GitHub archived flag: verygoodopensource/very_good_coverage",
+          "url": "https://api.github.com/repos/verygoodopensource/very_good_coverage",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "actions-archived",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "check-sources@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "GitHub's archive flag identifies the owner action but gives no effective retirement date.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://api.github.com/repos/verygoodopensource/very_good_coverage",
+        "checkedAt": "2026-12-06"
+      },
+      "x-github-actions": {
+        "repositoryDescription": "GitHub Action which helps enforce code coverage threshold using lcov created by Very Good Ventures 🦄"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://github.com/verygoodopensource/very_good_coverage"
+      }
+    },
+    {
+      "id": "github-actions.archived.yeslayla.build-godot-action",
+      "ecosystem": "github-actions",
+      "purl": "pkg:github/yeslayla/build-godot-action",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "yeslayla/build-godot-action is archived",
+      "summary": "The owner archived the GitHub Action repository yeslayla/build-godot-action. The archive flag does not give a retirement date.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "GitHub repository: yeslayla/build-godot-action",
+          "url": "https://github.com/yeslayla/build-godot-action",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260822002332/https://github.com/yeslayla/build-godot-action",
+          "archivedAt": "2026-08-22"
+        },
+        {
+          "title": "GitHub archived flag: yeslayla/build-godot-action",
+          "url": "https://api.github.com/repos/yeslayla/build-godot-action",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "actions-archived",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "check-sources@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "GitHub's archive flag identifies the owner action but gives no effective retirement date.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://api.github.com/repos/yeslayla/build-godot-action",
+        "checkedAt": "2026-12-06"
+      },
+      "x-github-actions": {
+        "repositoryDescription": "GitHub action that builds a Godot project for multiple platforms"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://github.com/yeslayla/build-godot-action"
+      }
+    },
+    {
+      "id": "github-actions.archived.youyo.aws-cdk-github-actions",
+      "ecosystem": "github-actions",
+      "purl": "pkg:github/youyo/aws-cdk-github-actions",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "youyo/aws-cdk-github-actions is archived",
+      "summary": "The owner archived the GitHub Action repository youyo/aws-cdk-github-actions. The archive flag does not give a retirement date.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "GitHub repository: youyo/aws-cdk-github-actions",
+          "url": "https://github.com/youyo/aws-cdk-github-actions",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260511142345/https://github.com/youyo/aws-cdk-github-actions",
+          "archivedAt": "2026-05-11"
+        },
+        {
+          "title": "GitHub archived flag: youyo/aws-cdk-github-actions",
+          "url": "https://api.github.com/repos/youyo/aws-cdk-github-actions",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "actions-archived",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "check-sources@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "GitHub's archive flag identifies the owner action but gives no effective retirement date.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://api.github.com/repos/youyo/aws-cdk-github-actions",
+        "checkedAt": "2026-12-06"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://github.com/youyo/aws-cdk-github-actions"
+      }
+    },
+    {
+      "id": "github-actions.archived.z0al.dependent-issues",
+      "ecosystem": "github-actions",
+      "purl": "pkg:github/z0al/dependent-issues",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "z0al/dependent-issues is archived",
+      "summary": "The owner archived the GitHub Action repository z0al/dependent-issues. The archive flag does not give a retirement date.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "GitHub repository: z0al/dependent-issues",
+          "url": "https://github.com/z0al/dependent-issues",
+          "accessedAt": "2026-12-06"
+        },
+        {
+          "title": "GitHub archived flag: z0al/dependent-issues",
+          "url": "https://api.github.com/repos/z0al/dependent-issues",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "actions-archived",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "check-sources@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "GitHub's archive flag identifies the owner action but gives no effective retirement date.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://api.github.com/repos/z0al/dependent-issues",
+        "checkedAt": "2026-12-06"
+      },
+      "x-github-actions": {
+        "repositoryDescription": "📦 A GitHub Action for marking issues as dependent on another"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://github.com/z0al/dependent-issues"
+      }
+    },
+    {
+      "id": "github-actions.runner.macos-10-15",
+      "ecosystem": "github-actions",
+      "purl": "pkg:generic/github-runner/macos-10.15",
+      "vers": "vers:semver/*",
+      "event": "removed",
+      "title": "GitHub Actions runner macos-10.15 is retired",
+      "summary": "GitHub's announcement dates the retirement of the macos-10.15 hosted runner label to 2022-12-01.",
+      "severity": "high",
+      "deadline": "2022-12-01",
+      "sources": [
+        {
+          "title": "The macOS 10.15 Actions runner image will begin deprecation on 5/31/22 and will be fully unsupported by 12/1/22 for GitHub and ADO",
+          "url": "https://github.com/actions/runner-images/issues/5583",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261203023350/https://github.com/actions/runner-images/issues/5583",
+          "archivedAt": "2026-12-03"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "runner-images",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "check-sources@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "runner-images@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The retirement date comes from one GitHub announcement for this exact runner label.",
+      "x-github-runners": {
+        "labels": [
+          "macos-10.15"
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://github.com/actions/runner-images/issues/5583"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "GitHub is the sole publisher of the runner-images retirement announcement for this hosted runner label."
+      }
+    },
+    {
+      "id": "github-actions.runner.macos-11",
+      "ecosystem": "github-actions",
+      "purl": "pkg:generic/github-runner/macos-11",
+      "vers": "vers:semver/*",
+      "event": "removed",
+      "title": "GitHub Actions runner macos-11 is retired",
+      "summary": "GitHub's announcement dates the retirement of the macos-11 hosted runner label to 2024-06-28.",
+      "severity": "high",
+      "deadline": "2024-06-28",
+      "sources": [
+        {
+          "title": "Missing deprecation date for macos-11",
+          "url": "https://github.com/actions/runner-images/issues/10097",
+          "accessedAt": "2026-12-06"
+        },
+        {
+          "title": "GitHub Changelog: macOS 11 removal on June 28, 2024",
+          "url": "https://github.blog/changelog/2024-05-20-actions-upcoming-changes-to-github-hosted-macos-runners/#macos-11-deprecation-and-removal",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260417161000/https://github.blog/changelog/2024-05-20-actions-upcoming-changes-to-github-hosted-macos-runners/",
+          "archivedAt": "2026-04-17"
+        },
+        {
+          "title": "Runner Images maintainer confirms macOS 11 deprecation completed",
+          "url": "https://github.com/actions/runner-images/issues/10097#issuecomment-2210754157",
+          "accessedAt": "2026-12-06"
+        },
+        {
+          "title": "python-casacore reports the macos-11 runner stopped on June 28, 2024",
+          "url": "https://github.com/casacore/python-casacore/pull/271",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "runner-images",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "check-sources@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "runner-images@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The retirement date comes from one GitHub announcement for this exact runner label.",
+      "x-github-runners": {
+        "labels": [
+          "macos-11"
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://github.com/actions/runner-images/issues/10097"
+      }
+    },
+    {
+      "id": "github-actions.runner.macos-12",
+      "ecosystem": "github-actions",
+      "purl": "pkg:generic/github-runner/macos-12",
+      "vers": "vers:semver/*",
+      "event": "removed",
+      "title": "GitHub Actions runner macos-12 is retired",
+      "summary": "GitHub's announcement dates the retirement of the macos-12 hosted runner label to 2024-12-03.",
+      "severity": "high",
+      "deadline": "2024-12-03",
+      "sources": [
+        {
+          "title": "[macOS] The `macOS 12` Actions runner image will begin deprecation on 10/7/24 and will be fully unsupported by 12/3/24 for GitHub and by 01/13/25 for ADO",
+          "url": "https://github.com/actions/runner-images/issues/10721",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261122024846/https://github.com/actions/runner-images/issues/10721",
+          "archivedAt": "2026-11-22"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "runner-images",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "check-sources@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "runner-images@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The retirement date comes from one GitHub announcement for this exact runner label.",
+      "x-github-runners": {
+        "labels": [
+          "macos-12"
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://github.com/actions/runner-images/issues/10721"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "GitHub is the sole publisher of the runner-images retirement announcement for this hosted runner label."
+      }
+    },
+    {
+      "id": "github-actions.runner.macos-13",
+      "ecosystem": "github-actions",
+      "purl": "pkg:generic/github-runner/macos-13",
+      "vers": "vers:semver/*",
+      "event": "removed",
+      "title": "GitHub Actions runner macos-13 is retired",
+      "summary": "GitHub's announcement dates the retirement of the macos-13 hosted runner label to 2025-12-08.",
+      "severity": "high",
+      "deadline": "2025-12-08",
+      "sources": [
+        {
+          "title": "[macOS] The macOS 13 Ventura based runner images will begin deprecation on September 22nd and will be fully unsupported by December 4th for GitHub and ADO",
+          "url": "https://github.com/actions/runner-images/issues/13046",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261122024846/https://github.com/actions/runner-images/issues/13046",
+          "archivedAt": "2026-11-22"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "runner-images",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "check-sources@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "runner-images@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The retirement date comes from one GitHub announcement for this exact runner label.",
+      "x-github-runners": {
+        "labels": [
+          "macos-13"
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://github.com/actions/runner-images/issues/13046"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "GitHub is the sole publisher of the runner-images retirement announcement for this hosted runner label."
+      }
+    },
+    {
+      "id": "github-actions.runner.macos-14",
+      "ecosystem": "github-actions",
+      "purl": "pkg:generic/github-runner/macos-14",
+      "vers": "vers:semver/*",
+      "event": "removed",
+      "title": "GitHub Actions runner macos-14 is retired",
+      "summary": "GitHub's announcement dates the retirement of the macos-14 hosted runner label to 2026-11-02.",
+      "severity": "high",
+      "deadline": "2026-11-02",
+      "sources": [
+        {
+          "title": "[macOS] macOS 14 Sonoma retirement: GitHub Actions and ADO arm64 on November 2; ADO Intel on November 23",
+          "url": "https://github.com/actions/runner-images/issues/13518",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261202140609/https://github.com/actions/runner-images/issues/13518",
+          "archivedAt": "2026-12-02"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "runner-images",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "check-sources@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "runner-images@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The retirement date comes from one GitHub announcement for this exact runner label.",
+      "x-github-runners": {
+        "labels": [
+          "macos-14"
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://github.com/actions/runner-images/issues/13518"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "GitHub is the sole publisher of the runner-images retirement announcement for this hosted runner label."
+      }
+    },
+    {
+      "id": "github-actions.runner.macos-14-large",
+      "ecosystem": "github-actions",
+      "purl": "pkg:generic/github-runner/macos-14-large",
+      "vers": "vers:semver/*",
+      "event": "removed",
+      "title": "GitHub Actions runner macos-14-large is retired",
+      "summary": "GitHub's announcement dates the retirement of the macos-14-large hosted runner label to 2026-11-02.",
+      "severity": "high",
+      "deadline": "2026-11-02",
+      "sources": [
+        {
+          "title": "[macOS] macOS 14 Sonoma retirement: GitHub Actions and ADO arm64 on November 2; ADO Intel on November 23",
+          "url": "https://github.com/actions/runner-images/issues/13518",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261202140609/https://github.com/actions/runner-images/issues/13518",
+          "archivedAt": "2026-12-02"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "runner-images",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "check-sources@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "runner-images@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The retirement date comes from one GitHub announcement for this exact runner label.",
+      "x-github-runners": {
+        "labels": [
+          "macos-14-large"
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://github.com/actions/runner-images/issues/13518"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "GitHub is the sole publisher of the runner-images retirement announcement for this hosted runner label."
+      }
+    },
+    {
+      "id": "github-actions.runner.macos-14-xlarge",
+      "ecosystem": "github-actions",
+      "purl": "pkg:generic/github-runner/macos-14-xlarge",
+      "vers": "vers:semver/*",
+      "event": "removed",
+      "title": "GitHub Actions runner macos-14-xlarge is retired",
+      "summary": "GitHub's announcement dates the retirement of the macos-14-xlarge hosted runner label to 2026-11-02.",
+      "severity": "high",
+      "deadline": "2026-11-02",
+      "sources": [
+        {
+          "title": "[macOS] macOS 14 Sonoma retirement: GitHub Actions and ADO arm64 on November 2; ADO Intel on November 23",
+          "url": "https://github.com/actions/runner-images/issues/13518",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261202140609/https://github.com/actions/runner-images/issues/13518",
+          "archivedAt": "2026-12-02"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "runner-images",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "check-sources@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "runner-images@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The retirement date comes from one GitHub announcement for this exact runner label.",
+      "x-github-runners": {
+        "labels": [
+          "macos-14-xlarge"
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://github.com/actions/runner-images/issues/13518"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "GitHub is the sole publisher of the runner-images retirement announcement for this hosted runner label."
+      }
+    },
+    {
+      "id": "github-actions.runner.macos-15",
+      "ecosystem": "github-actions",
+      "purl": "pkg:generic/github-runner/macos-15",
+      "vers": "vers:semver/*",
+      "event": "scheduled-end-of-life",
+      "title": "GitHub Actions runner macos-15 is scheduled for removal",
+      "summary": "GitHub's announcement dates the retirement of the macos-15 hosted runner label to 2027-11-29.",
+      "severity": "low",
+      "deadline": "2027-11-29",
+      "sources": [
+        {
+          "title": "[macOS] The macOS 15 Sequoia based runner images will begin deprecation on August 2 and will be fully unsupported by November 29, 2027",
+          "url": "https://github.com/actions/runner-images/issues/15456",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "runner-images",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "check-sources@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "runner-images@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The retirement date comes from one GitHub announcement for this exact runner label.",
+      "x-github-runners": {
+        "labels": [
+          "macos-15"
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://github.com/actions/runner-images/issues/15456"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "GitHub is the sole publisher of the runner-images retirement announcement for this hosted runner label."
+      }
+    },
+    {
+      "id": "github-actions.runner.macos-15-intel",
+      "ecosystem": "github-actions",
+      "purl": "pkg:generic/github-runner/macos-15-intel",
+      "vers": "vers:semver/*",
+      "event": "scheduled-end-of-life",
+      "title": "GitHub Actions runner macos-15-intel is scheduled for removal",
+      "summary": "GitHub's announcement dates the retirement of the macos-15-intel hosted runner label to 2027-11-29.",
+      "severity": "low",
+      "deadline": "2027-11-29",
+      "sources": [
+        {
+          "title": "[macOS] The macOS 15 Sequoia based runner images will begin deprecation on August 2 and will be fully unsupported by November 29, 2027",
+          "url": "https://github.com/actions/runner-images/issues/15456",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "runner-images",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "check-sources@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "runner-images@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The retirement date comes from one GitHub announcement for this exact runner label.",
+      "x-github-runners": {
+        "labels": [
+          "macos-15-intel"
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://github.com/actions/runner-images/issues/15456"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "GitHub is the sole publisher of the runner-images retirement announcement for this hosted runner label."
+      }
+    },
+    {
+      "id": "github-actions.runner.macos-15-large",
+      "ecosystem": "github-actions",
+      "purl": "pkg:generic/github-runner/macos-15-large",
+      "vers": "vers:semver/*",
+      "event": "scheduled-end-of-life",
+      "title": "GitHub Actions runner macos-15-large is scheduled for removal",
+      "summary": "GitHub's announcement dates the retirement of the macos-15-large hosted runner label to 2027-11-29.",
+      "severity": "low",
+      "deadline": "2027-11-29",
+      "sources": [
+        {
+          "title": "[macOS] The macOS 15 Sequoia based runner images will begin deprecation on August 2 and will be fully unsupported by November 29, 2027",
+          "url": "https://github.com/actions/runner-images/issues/15456",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "runner-images",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "check-sources@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "runner-images@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The retirement date comes from one GitHub announcement for this exact runner label.",
+      "x-github-runners": {
+        "labels": [
+          "macos-15-large"
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://github.com/actions/runner-images/issues/15456"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "GitHub is the sole publisher of the runner-images retirement announcement for this hosted runner label."
+      }
+    },
+    {
+      "id": "github-actions.runner.macos-15-xlarge",
+      "ecosystem": "github-actions",
+      "purl": "pkg:generic/github-runner/macos-15-xlarge",
+      "vers": "vers:semver/*",
+      "event": "scheduled-end-of-life",
+      "title": "GitHub Actions runner macos-15-xlarge is scheduled for removal",
+      "summary": "GitHub's announcement dates the retirement of the macos-15-xlarge hosted runner label to 2027-11-29.",
+      "severity": "low",
+      "deadline": "2027-11-29",
+      "sources": [
+        {
+          "title": "[macOS] The macOS 15 Sequoia based runner images will begin deprecation on August 2 and will be fully unsupported by November 29, 2027",
+          "url": "https://github.com/actions/runner-images/issues/15456",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "runner-images",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "check-sources@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "runner-images@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The retirement date comes from one GitHub announcement for this exact runner label.",
+      "x-github-runners": {
+        "labels": [
+          "macos-15-xlarge"
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://github.com/actions/runner-images/issues/15456"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "GitHub is the sole publisher of the runner-images retirement announcement for this hosted runner label."
+      }
+    },
+    {
+      "id": "github-actions.runner.ubuntu-16-04",
+      "ecosystem": "github-actions",
+      "purl": "pkg:generic/github-runner/ubuntu-16.04",
+      "vers": "vers:semver/*",
+      "event": "removed",
+      "title": "GitHub Actions runner ubuntu-16.04 is retired",
+      "summary": "GitHub's announcement dates the retirement of the ubuntu-16.04 hosted runner label to 2021-09-20.",
+      "severity": "high",
+      "deadline": "2021-09-20",
+      "sources": [
+        {
+          "title": "Ubuntu 16.04 environment will be removed on September 20, 2021",
+          "url": "https://github.com/actions/runner-images/issues/3287",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261114192127/https://github.com/actions/runner-images/issues/3287",
+          "archivedAt": "2026-11-14"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "runner-images",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "check-sources@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "runner-images@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The retirement date comes from one GitHub announcement for this exact runner label.",
+      "x-github-runners": {
+        "labels": [
+          "ubuntu-16.04"
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://github.com/actions/runner-images/issues/3287"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "GitHub is the sole publisher of the runner-images retirement announcement for this hosted runner label."
+      }
+    },
+    {
+      "id": "github-actions.runner.ubuntu-18-04",
+      "ecosystem": "github-actions",
+      "purl": "pkg:generic/github-runner/ubuntu-18.04",
+      "vers": "vers:semver/*",
+      "event": "removed",
+      "title": "GitHub Actions runner ubuntu-18.04 is retired",
+      "summary": "GitHub's announcement dates the retirement of the ubuntu-18.04 hosted runner label to 2023-04-03.",
+      "severity": "high",
+      "deadline": "2023-04-03",
+      "sources": [
+        {
+          "title": "The Ubuntu 18.04 Actions runner image will begin deprecation on 2022/08/08 and will be fully unsupported by 2023/04/03",
+          "url": "https://github.com/actions/runner-images/issues/6002",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260825094052/https://github.com/actions/runner-images/issues/6002",
+          "archivedAt": "2026-08-25"
+        },
+        {
+          "title": "Runner Images maintainer confirmation of the Ubuntu 18.04 shutdown",
+          "url": "https://github.com/actions/runner-images/issues/6002#issuecomment-1494311734",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "runner-images",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "check-sources@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "runner-images@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The retirement date comes from one GitHub announcement for this exact runner label.",
+      "x-github-runners": {
+        "labels": [
+          "ubuntu-18.04"
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://github.com/actions/runner-images/issues/6002"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "GitHub is the sole publisher of the runner-images retirement announcement for this hosted runner label."
+      }
+    },
+    {
+      "id": "github-actions.runner.ubuntu-20-04",
+      "ecosystem": "github-actions",
+      "purl": "pkg:generic/github-runner/ubuntu-20.04",
+      "vers": "vers:semver/*",
+      "event": "removed",
+      "title": "GitHub Actions runner ubuntu-20.04 is retired",
+      "summary": "GitHub's announcement dates the retirement of the ubuntu-20.04 hosted runner label to 2025-04-15.",
+      "severity": "high",
+      "deadline": "2025-04-15",
+      "sources": [
+        {
+          "title": "The Ubuntu 20.04 Actions runner image will begin deprecation on 2025-02-01 and will be fully unsupported by 2025-04-15",
+          "url": "https://github.com/actions/runner-images/issues/11101",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261122024846/https://github.com/actions/runner-images/issues/11101",
+          "archivedAt": "2026-11-22"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "runner-images",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "check-sources@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "runner-images@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The retirement date comes from one GitHub announcement for this exact runner label.",
+      "x-github-runners": {
+        "labels": [
+          "ubuntu-20.04"
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://github.com/actions/runner-images/issues/11101"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "GitHub is the sole publisher of the runner-images retirement announcement for this hosted runner label."
+      }
+    },
+    {
+      "id": "github-actions.runner.ubuntu-22-04",
+      "ecosystem": "github-actions",
+      "purl": "pkg:generic/github-runner/ubuntu-22.04",
+      "vers": "vers:semver/*",
+      "event": "scheduled-end-of-life",
+      "title": "GitHub Actions runner ubuntu-22.04 is scheduled for removal",
+      "summary": "GitHub's announcement dates the retirement of the ubuntu-22.04 hosted runner label to 2027-04-17.",
+      "severity": "low",
+      "deadline": "2027-04-17",
+      "sources": [
+        {
+          "title": "[Ubuntu] The Ubuntu 22 based runner images will begin deprecation on September 17th and will be fully unsupported by April 17th for GitHub Actions and Azure DevOps",
+          "url": "https://github.com/actions/runner-images/issues/14254",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261122024846/https://github.com/actions/runner-images/issues/14254",
+          "archivedAt": "2026-11-22"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "runner-images",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "check-sources@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "runner-images@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The retirement date comes from one GitHub announcement for this exact runner label.",
+      "x-github-runners": {
+        "labels": [
+          "ubuntu-22.04"
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://github.com/actions/runner-images/issues/14254"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "GitHub is the sole publisher of the runner-images retirement announcement for this hosted runner label."
+      }
+    },
+    {
+      "id": "github-actions.runner.ubuntu-22-04-arm",
+      "ecosystem": "github-actions",
+      "purl": "pkg:generic/github-runner/ubuntu-22.04-arm",
+      "vers": "vers:semver/*",
+      "event": "scheduled-end-of-life",
+      "title": "GitHub Actions runner ubuntu-22.04-arm is scheduled for removal",
+      "summary": "GitHub's announcement dates the retirement of the ubuntu-22.04-arm hosted runner label to 2027-04-17.",
+      "severity": "low",
+      "deadline": "2027-04-17",
+      "sources": [
+        {
+          "title": "[Ubuntu] The Ubuntu 22 based runner images will begin deprecation on September 17th and will be fully unsupported by April 17th for GitHub Actions and Azure DevOps",
+          "url": "https://github.com/actions/runner-images/issues/14254",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261122024846/https://github.com/actions/runner-images/issues/14254",
+          "archivedAt": "2026-11-22"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "runner-images",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "check-sources@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "runner-images@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The retirement date comes from one GitHub announcement for this exact runner label.",
+      "x-github-runners": {
+        "labels": [
+          "ubuntu-22.04-arm"
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://github.com/actions/runner-images/issues/14254"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "GitHub is the sole publisher of the runner-images retirement announcement for this hosted runner label."
+      }
+    },
+    {
+      "id": "github-actions.runner.windows-2016",
+      "ecosystem": "github-actions",
+      "purl": "pkg:generic/github-runner/windows-2016",
+      "vers": "vers:semver/*",
+      "event": "removed",
+      "title": "GitHub Actions runner windows-2016 is retired",
+      "summary": "GitHub's announcement dates the retirement of the windows-2016 hosted runner label to 2022-04-01.",
+      "severity": "high",
+      "deadline": "2022-04-01",
+      "sources": [
+        {
+          "title": "Windows-2016 environment removal postponed until April 1st, 2022",
+          "url": "https://github.com/actions/runner-images/issues/5238",
+          "accessedAt": "2026-12-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "runner-images",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "check-sources@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "runner-images@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The retirement date comes from one GitHub announcement for this exact runner label.",
+      "x-github-runners": {
+        "labels": [
+          "windows-2016"
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://github.com/actions/runner-images/issues/5238"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "GitHub is the sole publisher of the runner-images retirement announcement for this hosted runner label."
+      }
+    },
+    {
+      "id": "github-actions.runner.windows-2019",
+      "ecosystem": "github-actions",
+      "purl": "pkg:generic/github-runner/windows-2019",
+      "vers": "vers:semver/*",
+      "event": "removed",
+      "title": "GitHub Actions runner windows-2019 is retired",
+      "summary": "GitHub's announcement dates the retirement of the windows-2019 hosted runner label to 2025-06-30.",
+      "severity": "high",
+      "deadline": "2025-06-30",
+      "sources": [
+        {
+          "title": "The Windows 2019 Actions runner image will begin deprecation on 2025-06-01 and will be fully unsupported by 2025-06-30",
+          "url": "https://github.com/actions/runner-images/issues/12045",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261122024846/https://github.com/actions/runner-images/issues/12045",
+          "archivedAt": "2026-11-22"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "gemini-agent",
+        "reviewers": [
+          "gemini-agent"
+        ],
+        "method": "imported",
+        "importer": "runner-images",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "changed-rules@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "check-sources@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "runner-images@0.2.1"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The retirement date comes from one GitHub announcement for this exact runner label.",
+      "x-github-runners": {
+        "labels": [
+          "windows-2019"
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://github.com/actions/runner-images/issues/12045"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "GitHub is the sole publisher of the runner-images retirement announcement for this hosted runner label."
+      }
     }
   ]
 }
