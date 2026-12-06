@@ -18,7 +18,7 @@ test("replays the archived npm review sample without treating it as the full ran
   ]);
   assert.equal(sample.complete, false);
   assert.deepEqual(npmDeprecationCoverage(sample.selection, latest, versions, registry.rules), sample.coverage);
-  assert.deepEqual([sample.coverage.selected, sample.coverage.covered, sample.coverage.coveredMajorRanges], [4, 1, 0]);
+  assert.deepEqual([sample.coverage.selected, sample.coverage.covered, sample.coverage.coveredMajorRanges], [4, 1, 2]);
   const rules = [...latest.rules, ...versions.rules];
   assert.deepEqual(registryV2Issues({ schemaVersion: "ebb.registry.v2", ecosystem: "npm", rules }), []);
   for (const rule of rules) {

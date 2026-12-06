@@ -1268,7 +1268,12 @@
     "terraform-3:terraform.provider.aws.data-source.aws-s3-bucket-object.deprecated": "0f5a0140daa60545",
     "terraform-3:terraform.provider.aws.resource.aws-s3-bucket-object.deprecated": "dec65295e1e9f570",
     "terraform-3:terraform.provider.azurerm.resource.azurerm-graph-account.removed": "59ef1c910d6cbec2",
-    "terraform-3:terraform.provider.google.resource.google-beyondcorp-application.removed": "5c2b6027b474847d"
+    "terraform-3:terraform.provider.google.resource.google-beyondcorp-application.removed": "5c2b6027b474847d",
+    "npm-deprecated:npm.package.lodash.get.deprecated": "6fc461306693069f",
+    "npm-deprecated:npm.package.lodash.isequal.deprecated": "790ed0b5944cd95b",
+    "npm-deprecated:npm.package.types.uuid.deprecated": "53f548824ad91be5",
+    "npm-deprecated-versions:npm.package.uuid.major-0.deprecated": "fdf3ced95009a4b0",
+    "npm-deprecated-versions:npm.package.uuid.major-7.deprecated": "a50cc3a773a266fd"
   },
   "reasons": {
     "database-1:database.postgresql.end-of-life-11": "The draft drops the reviewed endoflife.date source and lowers the replacement to PostgreSQL 15; the registry replacement (16 or later) is kept. Reviewed 2026-11-10.",
@@ -2539,6 +2544,11 @@
     "terraform-3:terraform.provider.aws.data-source.aws-s3-bucket-object.deprecated": "Reviewed against pinned provider documentation, upgrade guides/changelogs, and captured provider schemas; registry promotes confidence to confirmed.",
     "terraform-3:terraform.provider.aws.resource.aws-s3-bucket-object.deprecated": "Reviewed against pinned provider documentation, upgrade guides/changelogs, and captured provider schemas; registry promotes confidence to confirmed.",
     "terraform-3:terraform.provider.azurerm.resource.azurerm-graph-account.removed": "Reviewed against pinned provider documentation, upgrade guides/changelogs, and captured provider schemas; registry promotes confidence to confirmed.",
-    "terraform-3:terraform.provider.google.resource.google-beyondcorp-application.removed": "Reviewed against pinned provider documentation, upgrade guides/changelogs, and captured provider schemas; registry promotes confidence to confirmed."
+    "terraform-3:terraform.provider.google.resource.google-beyondcorp-application.removed": "Reviewed against pinned provider documentation, upgrade guides/changelogs, and captured provider schemas; registry promotes confidence to confirmed.",
+    "npm-deprecated:npm.package.lodash.get.deprecated": "Already covered by an existing hand-written rule in registry/npm.json. Reviewed 2026-12-06.",
+    "npm-deprecated:npm.package.lodash.isequal.deprecated": "Already covered by an existing hand-written rule in registry/npm.json. Reviewed 2026-12-06.",
+    "npm-deprecated:npm.package.types.uuid.deprecated": "Already covered by an existing hand-written rule in registry/npm.json. Reviewed 2026-12-06.",
+    "npm-deprecated-versions:npm.package.uuid.major-0.deprecated": "Already covered by npm.package.uuid.deprecated-through-10 in registry/npm.json. Reviewed 2026-12-06.",
+    "npm-deprecated-versions:npm.package.uuid.major-7.deprecated": "Already covered by npm.package.uuid.deprecated-through-10 in registry/npm.json. Reviewed 2026-12-06."
   }
 }

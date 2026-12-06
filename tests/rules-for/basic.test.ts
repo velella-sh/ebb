@@ -44,7 +44,7 @@ test("rulesFor normalises variants of the same purl before lookup", () => {
 
 test("rulesFor returns an empty array when no rules exist", () => {
   assert.deepEqual(rulesFor("pkg:npm/this-package-does-not-exist-in-ebb"), []);
-  assert.deepEqual(rulesFor("pkg:npm/express"), []);
+  assert.deepEqual(rulesFor("pkg:npm/typescript"), []);
 });
 
 test("rulesFor returns a fresh copy so callers cannot mutate the cached index", () => {

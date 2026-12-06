@@ -56,7 +56,7 @@ test("mergeBridgeReport generates combined report for filesystem Trivy scan", ()
   assert.equal(combined.counts.checked, 3);
   assert.equal(combined.counts.deprecated, 1); // request
   assert.equal(combined.counts.endOfLife, 1); // node-sass
-  assert.equal(combined.counts.unknown, 1); // express
+  assert.equal(combined.counts.unknown, 0); // express (4.x, outside major 0-3 deprecation)
 
   const reqFinding = combined.lifecycle.find((f) => f.packageId === "request@2.88.2");
   assert.ok(reqFinding);

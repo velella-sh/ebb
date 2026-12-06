@@ -166,12 +166,20 @@ export function validateSelection(selection: NpmSelection): void {
   }
 }
 
-// Eight new requests per second, with retry/backoff owned by readPublic.
-async function mapPublic<T, R>(items: readonly T[], read: (item: T) => Promise<R>): Promise<R[]> {
+// Up to eight new requests per second, with retry/backoff owned by readPublic.
+async function mapPublic<T, R>(
+  items: readonly T[],
+  read: (item: T) => Promise<R>,
+  concurrency = 4,
+  intervalMs = 500,
+  networkCalls?: () => number,
+): Promise<R[]> {
   const results: R[] = [];
-  for (let index = 0; index < items.length; index += 4) {
-    const [batch] = await Promise.all([Promise.all(items.slice(index, index + 4).map(read)), delay(500)]);
+  for (let index = 0; index < items.length; index += concurrency) {
+    const before = networkCalls?.() ?? 0;
+    const batch = await Promise.all(items.slice(index, index + concurrency).map(read));
     results.push(...batch);
+    if (!networkCalls || networkCalls() > before) await delay(intervalMs);
   }
   return results;
 }
@@ -207,15 +215,37 @@ async function main(args: string[]): Promise<void> {
   const requestedAt = new Date().toISOString().slice(0, 10);
   const cacheDirectory = values.cache === undefined ? undefined : join(values.cache, requestedAt);
   if (cacheDirectory) await mkdir(cacheDirectory, { recursive: true });
+  let fetches = 0;
   const read: typeof readPublic = async (url, accept, allowMissing) => {
-    if (!cacheDirectory) return readPublic(url, accept, allowMissing);
+    if (!cacheDirectory) {
+      fetches++;
+      return readPublic(url, accept, allowMissing);
+    }
     const file = join(cacheDirectory, createHash("sha256").update(url).digest("hex"));
     const cached = await readFile(file, "utf8").catch((error: NodeJS.ErrnoException) => {
       if (error.code !== "ENOENT") throw error;
       return undefined;
     });
     if (cached !== undefined) return { body: cached, status: 200, fetchedAt: requestedAt };
-    const response = await readPublic(url, accept, allowMissing);
+    fetches++;
+    let response: Awaited<ReturnType<typeof readPublic>> | undefined;
+    for (let attempt = 0; attempt < 5; attempt++) {
+      try {
+        response = await readPublic(url, accept, allowMissing);
+        break;
+      } catch (error) {
+        const message = error instanceof Error ? error.message : "";
+        if (
+          attempt < 4 &&
+          ((/^HTTP 429\b/u.test(message) && !/exceeds 120/u.test(message)) || /^Request failed for\b/u.test(message))
+        ) {
+          await delay(30_000 * (attempt + 1));
+          continue;
+        }
+        throw error;
+      }
+    }
+    if (!response) throw new Error(`Request failed for ${url}.`);
     if (response.status === 200) {
       const temporary = `${file}.${process.pid}.tmp`;
       await writeFile(temporary, response.body);
@@ -228,20 +258,38 @@ async function main(args: string[]): Promise<void> {
   const period = `${window.start}:${window.end}`;
   const lists = await Promise.all(SEEDS.map(([repo, file]) => seedSnapshot(read, repo, file)));
   const seeds = normalizeNames(lists.flatMap(({ names }) => names));
-  const latest = await mapPublic(seeds, (name) => latestManifest(read, name));
+  const latest = await mapPublic(
+    seeds,
+    (name) => latestManifest(read, name),
+    4,
+    500,
+    () => fetches,
+  );
   const names = selectionNames(seeds, latest);
-  const batches = await mapPublic(downloadBatches(names), async (group) => {
-    const path = group.map((name) => encodeURIComponent(name).replace(/%40/gu, "@").replace(/%2F/gu, "/")).join(",");
-    const response = await read(`${downloads}/${period}/${path}`, undefined, group.length === 1);
-    return { names: group, body: response.status === 404 ? JSON.stringify({ [group[0]!]: null }) : response.body };
-  });
+  const batches = await mapPublic(
+    downloadBatches(names),
+    async (group) => {
+      const path = group.map((name) => encodeURIComponent(name).replace(/%40/gu, "@").replace(/%2F/gu, "/")).join(",");
+      const response = await read(`${downloads}/${period}/${path}`, undefined, group.length === 1);
+      return { names: group, body: response.status === 404 ? JSON.stringify({ [group[0]!]: null }) : response.body };
+    },
+    2,
+    1000,
+    () => fetches,
+  );
   const result = rankDownloads(batches);
   if (result.window.start !== window.start || result.window.end !== window.end) {
     throw new Error("npm download counts did not match the pinned window.");
   }
   const byName = new Map(seeds.map((name, index) => [name, latest[index]!]));
   const unseen = result.packages.filter(({ name }) => !byName.has(name));
-  const additional = await mapPublic(unseen, ({ name }) => latestManifest(read, name));
+  const additional = await mapPublic(
+    unseen,
+    ({ name }) => latestManifest(read, name),
+    4,
+    500,
+    () => fetches,
+  );
   for (const [index, { name }] of unseen.entries()) byName.set(name, additional[index]!);
   const flags = result.packages.filter(({ name }) => {
     const message = byName.get(name)?.deprecated;

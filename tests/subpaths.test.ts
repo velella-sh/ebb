@@ -133,7 +133,7 @@ console.log(npmRules.length);
 
   // Bundle size for single ecosystem is compact
   const bundleBytes = Buffer.byteLength(bundledCode, "utf8");
-  assert.ok(bundleBytes < 300_000, `expected npm bundle < 300 KB, got ${bundleBytes}`);
+  assert.ok(bundleBytes < 750_000, `expected npm bundle < 750 KB, got ${bundleBytes}`);
 });
 
 test("measures bundle size per ecosystem", async () => {

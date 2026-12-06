@@ -27,8 +27,8 @@ test("rulesFor returns [] for unknown packages across ecosystems without crashin
 
 test("rulesFor returns [] for known packages with zero rules in the registry", () => {
   const knownZeroRulePurls = [
-    "pkg:npm/express",
-    "pkg:npm/express@4.21.0?arch=x64#lib",
+    "pkg:npm/zod",
+    "pkg:npm/zod@3.24.0?arch=x64#lib",
     "pkg:npm/typescript",
     "pkg:npm/lodash",
     "pkg:pypi/Requests",

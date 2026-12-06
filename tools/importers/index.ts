@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises";
 import { archivedActionsImporter } from "./actions-archived.js";
 import { cleImporter } from "./cle.js";
 import { androidTargetSdkImporter } from "./android-1.js";
@@ -27,7 +28,8 @@ import { kubernetesReleasesImporter } from "./kubernetes-2.js";
 import { rustToolchainImporter } from "./rust-1.js";
 import { rustYankedImporter } from "./rust-2.js";
 import { nodejsScheduleImporter } from "./nodejs.js";
-import { npmDeprecatedImporter } from "./npm.js";
+import { npmSelectionImporter } from "./npm-versions.js";
+import { NPM_SELECTION, validateSelection, type NpmSelection } from "./selection/npm-top.js";
 import { osvImporter } from "./osv.js";
 import { phpSupportedVersionsImporter } from "./php-1.js";
 import { phpPackagistAbandonedImporter } from "./php-2.js";
@@ -48,6 +50,9 @@ import type { RegisteredImporter } from "./types.js";
 
 /** Every importer the command line can run. Each importer adds itself here when it lands. */
 const managedCalendars = await readCalendars();
+const npmSelection = JSON.parse(await readFile(NPM_SELECTION, "utf8")) as NpmSelection;
+validateSelection(npmSelection);
+const npmCandidates = npmSelection.packages.map(({ name }) => name);
 export const importers: readonly RegisteredImporter[] = [
   ...(["aws", "google", "azure"] as const).flatMap((vendor) =>
     (["kubernetes", "database"] as const).map((registry) => managedImporter(vendor, registry, managedCalendars)),
@@ -76,7 +81,8 @@ export const importers: readonly RegisteredImporter[] = [
   kubernetesGateImporter(),
   selectedHelmImporter,
   nodejsScheduleImporter,
-  npmDeprecatedImporter,
+  npmSelectionImporter("latest", npmCandidates),
+  npmSelectionImporter("versions", npmCandidates),
   osvImporter,
   phpSupportedVersionsImporter,
   phpPackagistAbandonedImporter,

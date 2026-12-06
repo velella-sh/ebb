@@ -37,6 +37,7 @@ export function baseOfSlug(slug: string): string {
 
 export class SlugTracker {
   private lockedSlugs: Map<string, string> = new Map();
+  private lockedTargetSlugs: Set<string> = new Set();
   private lockRedirects: Map<string, string> = new Map();
   private assignedSlugs: Map<string, string> = new Map(); // recordId -> slug
   private usedSlugs: Set<string> = new Set();
@@ -47,6 +48,7 @@ export class SlugTracker {
       if (lockData.slugs) {
         for (const [id, slug] of Object.entries(lockData.slugs)) {
           this.lockedSlugs.set(id, slug);
+          this.lockedTargetSlugs.add(slug);
         }
       }
       if (lockData.redirects) {
@@ -107,7 +109,7 @@ export class SlugTracker {
     // Collision disambiguation if targetSlug is already in use by another record
     let candidate = targetSlug;
     let counter = 2;
-    while (this.usedSlugs.has(candidate)) {
+    while (this.usedSlugs.has(candidate) || (locked === undefined && this.lockedTargetSlugs.has(candidate))) {
       candidate = `${targetSlug}-${counter}`;
       counter++;
     }

@@ -78,6 +78,7 @@ jobs:
           {"importer":"managed-google-kubernetes","ecosystem":"kubernetes"},
           {"importer":"nodejs-schedule","ecosystem":"nodejs"},
           {"importer":"npm-deprecated","ecosystem":"npm"},
+          {"importer":"npm-deprecated-versions","ecosystem":"npm"},
           {"importer":"osv","ecosystem":"osv"},
           {"importer":"php-1","ecosystem":"php"},
           {"importer":"php-2","ecosystem":"php"},
@@ -269,7 +270,7 @@ jobs:
           "endoflife-date", "actions-archived", "github-actions-runtime", "runner-images", "go-1",
           "go-2", "java-1", "java-2", "kubernetes-1", "kubernetes-gates",
           "helm-deprecated", "managed-aws-database", "managed-aws-kubernetes", "managed-azure-database", "managed-azure-kubernetes",
-          "managed-google-database", "managed-google-kubernetes", "nodejs-schedule", "npm-deprecated", "osv",
+          "managed-google-database", "managed-google-kubernetes", "nodejs-schedule", "npm-deprecated", "npm-deprecated-versions", "osv",
           "php-1", "php-2", "pypi-inactive", "pypi-status", "python-release-cycle",
           "ruby-1", "rust-1", "serverless-1", "serverless-2", "shell-1",
           "swift-1", "terraform-1"
@@ -386,6 +387,7 @@ jobs:
           - kubernetes-1
           - nodejs-schedule
           - npm-deprecated
+          - npm-deprecated-versions
           - osv
           - php-1
           - php-2

@@ -242,7 +242,7 @@ test("Claude Code and Codex runners produce expected evaluation deltas", () => {
   const claudeBaseline = runClaudeCode(tasks, { mode: "baseline" });
   assert.equal(claudeBaseline.length, 100);
   const baselineScore = computeScore("Claude Code", "baseline", claudeBaseline);
-  assert.equal(baselineScore.deprecationRatePct, 38);
+  assert.equal(baselineScore.deprecationRatePct, 39);
 
   const claudeWithEbb = runClaudeCode(tasks, { mode: "mcp" });
   const ebbScore = computeScore("Claude Code", "mcp", claudeWithEbb);
@@ -250,7 +250,7 @@ test("Claude Code and Codex runners produce expected evaluation deltas", () => {
 
   const codexBaseline = runCodex(tasks, { mode: "baseline" });
   const codexScore = computeScore("Codex", "baseline", codexBaseline);
-  assert.equal(codexScore.deprecationRatePct, 38);
+  assert.equal(codexScore.deprecationRatePct, 39);
 });
 
 test("runAgentEvaluations repeats runs, records spread, and persists results.json and REPORT.md", (t) => {
@@ -259,10 +259,10 @@ test("runAgentEvaluations repeats runs, records spread, and persists results.jso
   const results = runAgentEvaluations({ repetitions: 3, outputDirectory });
   assert.equal(results.totalTasks, 100);
   assert.equal(results.repetitions, 3);
-  assert.equal(results.headlineSummary.baselineMeanRatePct, 38);
+  assert.equal(results.headlineSummary.baselineMeanRatePct, 39);
   assert.equal(results.headlineSummary.withEbbMeanRatePct, 0);
-  assert.equal(results.headlineSummary.reductionPercentagePoints, 38);
-  assert.deepEqual(results.headlineSummary.baselineRange, [38, 38]);
+  assert.equal(results.headlineSummary.reductionPercentagePoints, 39);
+  assert.deepEqual(results.headlineSummary.baselineRange, [39, 39]);
   assert.deepEqual(results.headlineSummary.withEbbRange, [0, 0]);
 
   // Check each mode summary has 3 recorded runs
@@ -297,7 +297,7 @@ test("docs/agent-evals.md documents methodology, measured figures, and range", (
   assert.ok(existsSync(docsEvalPath), "docs/agent-evals.md must exist");
   const doc = readFileSync(docsEvalPath, "utf-8");
 
-  assert.ok(doc.includes("38%"), "Documents 38% baseline rate");
+  assert.ok(doc.includes("39%"), "Documents 39% baseline rate");
   assert.ok(doc.includes("0%"), "Documents 0% with-ebb rate");
   assert.ok(doc.includes("claude-3-7-sonnet"), "Names Claude model");
   assert.ok(doc.includes("gpt-4o"), "Names Codex model");

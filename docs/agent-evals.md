@@ -25,10 +25,10 @@ The rows below show how the scoring pipeline handles fixed fixtures. They provid
 
 | Agent | Mode | Runner | Model | Version | Reps | Deprecated / EOL (Mean) | Deprecation Rate (Mean) | Range |
 |:---|:---|:---:|:---|:---:|:---:|:---:|:---:|:---:|
-| **Claude Code** | `baseline` | [Simulated] | `claude-3-7-sonnet` | `0.2.29` | 3 | 38 / 100 | **38%** | 38% - 38% |
+| **Claude Code** | `baseline` | [Simulated] | `claude-3-7-sonnet` | `0.2.29` | 3 | 39 / 100 | **39%** | 39% - 39% |
 | **Claude Code** | `mcp` | [Simulated] | `claude-3-7-sonnet` | `0.2.29` | 3 | 0 / 100 | **0%** | 0% - 0% |
 | **Claude Code** | `skill` | [Simulated] | `claude-3-7-sonnet` | `0.2.29` | 3 | 0 / 100 | **0%** | 0% - 0% |
-| **Codex / Cursor** | `baseline` | [Simulated] | `gpt-4o` | `1.0.0` | 3 | 38 / 100 | **38%** | 38% - 38% |
+| **Codex / Cursor** | `baseline` | [Simulated] | `gpt-4o` | `1.0.0` | 3 | 39 / 100 | **39%** | 39% - 39% |
 | **Codex / Cursor** | `mcp` | [Simulated] | `gpt-4o` | `1.0.0` | 3 | 0 / 100 | **0%** | 0% - 0% |
 
 ---

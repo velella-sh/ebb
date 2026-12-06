@@ -1,12 +1,15 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 import {
+  NPM_SELECTION,
   downloadBatches,
   npmDownloadWeek,
   parseSeed,
   rankDownloads,
   selectionNames,
   validateSelection,
+  type NpmSelection,
 } from "../../tools/importers/selection/npm-top.js";
 
 test("adds dependencies and ranks official scoped/unscoped downloads with stable ties", () => {
@@ -107,4 +110,10 @@ test("pins the official week and rejects partial, shortened, or mixed download r
       ),
     /window changed/u,
   );
+});
+
+test("committed npm-top.json is sorted, unique, and valid up to 5,000 entries", async () => {
+  const selection = JSON.parse(await readFile(NPM_SELECTION, "utf8")) as NpmSelection;
+  validateSelection(selection);
+  assert.ok(selection.packages.length <= 5000);
 });
