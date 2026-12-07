@@ -184,9 +184,6 @@ It has **zero runtime dependencies** and works with Deno's native TypeScript sup
 > [!TIP]
 > Ebb is published to both npm and JSR (`@velella/ebb`) with first-class TypeScript types and zero runtime dependencies.
 
-> [!NOTE]
-> In JSR version 0.2.0, lifecycle checks through the root import fail because the bundled data loader expects files on disk. Use `jsr:@velella/ebb@0.2.0/browser` for offline checks or `npm:@velella/ebb@0.2.0` for the root API.
-
 ---
 
 ### Quick Start
@@ -196,7 +193,7 @@ It has **zero runtime dependencies** and works with Deno's native TypeScript sup
 :::code-tabs{labels='["JSR (offline)", "npm (root API)"]'}
 ```bash
 # Add Ebb from JSR
-deno add jsr:@velella/ebb@0.2.0
+deno add jsr:@velella/ebb@0.2.2
 ```
 <!-- example: illustrative uses the Deno npm: loader -->
 ```typescript
@@ -245,7 +242,7 @@ If your Deno environment runs with strict permissions (zero `--allow-read` or sa
 
 <!-- example: illustrative uses the Deno JSR loader -->
 ```typescript
-import { check } from "jsr:@velella/ebb@0.2.0/browser";
+import { check } from "jsr:@velella/ebb@0.2.2/browser";
 
 // Zero permissions required (--allow-read NOT needed)
 const result = check("pkg:npm/left-pad", "1.3.0");

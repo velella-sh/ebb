@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { execFile, execFileSync, spawnSync } from "node:child_process";
 import { once } from "node:events";
-import { mkdtempSync, readFile, rmSync } from "node:fs";
+import { mkdtempSync, readFile, readFileSync, rmSync } from "node:fs";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -156,4 +156,19 @@ test("deno: passes JSR dry-run publication check", { skip: !isDenoAvailable() },
   });
   const combined = `${result.stdout}\n${result.stderr}`;
   assert.match(combined, /Dry run complete/);
+});
+
+test("JSR exposes the explicit npm ESM entry points that pass its type checks", () => {
+  const npm = JSON.parse(readFileSync("package.json", "utf8")) as {
+    exports: Record<string, { import?: string } | string | null>;
+  };
+  const jsr = JSON.parse(readFileSync("jsr.json", "utf8")) as { exports: Record<string, string> };
+  // Deno's published declaration check still fails for these two entry points.
+  const deferred = new Set(["./mcp", "./sbom"]);
+
+  for (const [entry, target] of Object.entries(npm.exports)) {
+    if (!entry.includes("*") && !deferred.has(entry) && target && typeof target === "object" && target.import) {
+      assert.equal(jsr.exports[entry], target.import, entry);
+    }
+  }
 });
