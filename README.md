@@ -91,12 +91,12 @@ npx @velella/ebb versions pkg:github/nodejs/node --as-of 2026-11-15
 # Stdout: pkg:github/nodejs/node as of 2026-11-15
 
 # Query upcoming deadlines from a fixed date
-npx @velella/ebb upcoming --within 90d --ecosystem nodejs --as-of 2027-03-01
-# Stdout: Upcoming deadlines within 90d (as of 2027-03-01, until 2027-05-30): 1 event
+npx @velella/ebb upcoming --within 90d --ecosystem nodejs --as-of 2026-04-01
+# Stdout: Upcoming deadlines within 90d (as of 2026-04-01, until 2026-06-30): 2 events
 
 # Evaluate lifecycle status as of a past or future date
-npx @velella/ebb as-of 2027-05-01 pkg:github/nodejs/node 22.11.0 # exit 1
-# Stdout: ✖ pkg:github/nodejs/node@22.11.0: end-of-life
+npx @velella/ebb as-of 2027-05-01 node 22.11.0 # exit 1
+# Stdout: ✖ node@22.11.0: end-of-life
 ```
 
 ## Why Ebb
