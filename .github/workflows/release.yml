@@ -53,6 +53,8 @@ jobs:
 
       - run: npm ci
       - run: npm run check
+      - name: Verify the packed review trail
+        run: node --test dist/tests/packed-trail.test.js
       - run: npm run api:check
       - run: npm run lint:rules
       - run: npm run build:llms

@@ -12,10 +12,13 @@ import { pathToFileURL } from "node:url";
 import { isCalendarSequence, REGISTRY_V2_SCHEMA_VERSION } from "../src/registry.js";
 import { lintRuleFiles, renderRuleLintText } from "../src/rule-lint.js";
 import type { RuleLintIssue, RuleLintResult } from "../src/rule-lint.js";
-import { checkCases, renderCaseFailure } from "./rule-cases.js";
+import { checkCases, registryRules, renderCaseFailure } from "./rule-cases.js";
 import type { RuleCaseResult } from "./rule-cases.js";
 import { runRuleChecks } from "./rule-checks/index.js";
 import type { RuleChange, RuleDocument } from "./rule-checks/index.js";
+import { gateVersion } from "./rule-checks/gates.js";
+import { machineGates } from "./rule-checks/machine/run.js";
+import { gateTrailIssues, isAuxiliaryReviewChange } from "./rule-checks/trail.js";
 
 /** Generated files that live beside the rule registries but are not rule registries. */
 const GENERATED_REGISTRY_FILES = new Set(["registry/sources.lock.json", "registry/github-actions-shas.json"]);
@@ -255,6 +258,19 @@ export async function runChangedRules(options: ChangedRulesOptions): Promise<Cha
   const lint = await lintRuleFiles(files.map((path) => join(root, path)));
   const ruleChecks = await runRuleChecks(checks);
   lint.issues.push(...revisions, ...ruleChecks.issues);
+  if (base !== undefined && checks.length) {
+    const rules = await registryRules(root);
+    const byId = new Map(rules.map((rule) => [rule.id, rule]));
+    const runs = new Map<string, Awaited<ReturnType<typeof machineGates>>>();
+    for (const change of checks) {
+      const rule = byId.get(change.rule.id);
+      if (!rule || isAuxiliaryReviewChange(change.before, rule)) continue;
+      const at = rule.provenance.checks?.find(({ tool }) => tool === gateVersion)?.at ?? rule.provenance.reviewedAt;
+      const run = runs.get(at) ?? (await machineGates(root, rules, at));
+      runs.set(at, run);
+      lint.issues.push(...gateTrailIssues(change, rule, run(rule, change.before !== undefined)));
+    }
+  }
   lint.warnings.push(...ruleChecks.warnings);
   if (base !== undefined)
     lint.warnings = lint.warnings.filter(({ ruleId }) => ruleId !== undefined && changed.has(ruleId));
@@ -344,8 +360,13 @@ export function failedNames(result: ChangedRulesResult): string[] {
 export async function main(argv: readonly string[]): Promise<number> {
   const options = new Map<string, string>();
   let all = false;
+  let upstream = false;
   for (let index = 0; index < argv.length; index += 1) {
     const argument = argv[index]!;
+    if (argument === "--upstream") {
+      upstream = true;
+      continue;
+    }
     if (argument === "--all") {
       all = true;
       continue;
@@ -356,7 +377,18 @@ export async function main(argv: readonly string[]): Promise<number> {
     options.set(argument, value);
     index += 1;
   }
-  const base = options.get("--base");
+  let base = options.get("--base");
+  if (upstream) {
+    try {
+      base = execFileSync("git", ["merge-base", "origin/main", "HEAD"], {
+        encoding: "utf8",
+        stdio: ["ignore", "pipe", "ignore"],
+      }).trim();
+    } catch {
+      // The Rules workflow supplies an explicit base for shallow CI checkouts.
+      return 0;
+    }
+  }
   if ((base === undefined) === !all) throw new Error("Usage: changed-rules (--base <ref> | --all) [--summary <file>]");
 
   const summary = options.get("--summary");

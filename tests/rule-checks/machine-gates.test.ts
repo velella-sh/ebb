@@ -1,0 +1,343 @@
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { test } from "node:test";
+import type { RegistryV2Rule } from "../../src/registry.js";
+import { gateSets, gateVersion, requiredGates } from "../../tools/rule-checks/gates.js";
+import { recordMachineTrail } from "../../tools/rule-checks/machine/backfill.js";
+import { recordedClaimPointers, registryClaim, type Capture } from "../../tools/rule-checks/machine/claim.js";
+import { machineGates } from "../../tools/rule-checks/machine/run.js";
+import { vendorClaim } from "../../tools/rule-checks/machine/vendor.js";
+import { gateTrailIssues } from "../../tools/rule-checks/trail.js";
+import type { Locators } from "../../tools/vendor-drift/locator.js";
+
+const at = "2026-12-07";
+const go = "https://proxy.golang.org/example.com/legacy/@v/v1.0.0.mod";
+const archiveUrl = `https://web.archive.org/web/20261001010203/${go}`;
+const original = "module example.com/legacy";
+const flagged = `// Deprecated: use the maintained module.\n${original}\n`;
+
+function rule(purl = "pkg:golang/example.com/legacy", vers = "vers:golang/*", url = go): RegistryV2Rule {
+  return {
+    id: "go.module.example.com.legacy.deprecated",
+    ecosystem: "go",
+    purl,
+    vers,
+    event: "deprecated",
+    title: "Module is deprecated",
+    summary: "The module is deprecated.",
+    severity: "low",
+    sources: [{ title: "Registry response", url, accessedAt: at }],
+    provenance: { observedAt: at, reviewedAt: at, reviewer: "fixture", method: "manual" },
+  };
+}
+
+function capture(url: string, body: string): Capture {
+  return { url, body, sha256: createHash("sha256").update(body).digest("hex"), at };
+}
+
+const recording = async (file: string, url: string) => {
+  const snapshot = JSON.parse(await readFile(file, "utf8")) as { responses?: Capture[]; captures?: Capture[] };
+  const entry = (snapshot.responses ?? snapshot.captures)?.find((item) => item.url === url);
+  assert.ok(entry?.body, `missing recorded response for ${url}`);
+  return entry.body;
+};
+
+const seven = [
+  [
+    "pkg:npm/glob",
+    "vers:npm/1.1.0",
+    "deprecated",
+    "https://registry.npmjs.org/glob",
+    "tests/importers/recordings/npm-deprecated-versions.json",
+    "/versions/1.1.0/deprecated",
+  ],
+  [
+    "pkg:pypi/pil",
+    "vers:pypi/*",
+    "end-of-life",
+    "https://pypi.org/simple/pil/",
+    "tests/importers/recordings/pypi-status.json",
+    "/project-status/status",
+  ],
+  [
+    "pkg:nuget/microsoft.aspnetcore.mvc",
+    "vers:nuget/1.0.0-rc2-final",
+    "deprecated",
+    "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc/index.json",
+    "tests/importers/recordings/nuget-deprecation.json",
+    "/items/0/items/1/catalogEntry/deprecation",
+  ],
+  [
+    "pkg:composer/doctrine/annotations",
+    "vers:composer/*",
+    "deprecated",
+    "https://packagist.org/packages/list.json?fields[]=abandoned",
+    "tests/importers/recordings/packagist-list.json",
+    "/packages/doctrine~1annotations/abandoned",
+  ],
+  [
+    "pkg:golang/github.com/azure/go-autorest/autorest/azure/cli",
+    "vers:golang/*",
+    "deprecated",
+    "https://proxy.golang.org/github.com/!azure/go-autorest/autorest/azure/cli/@v/v0.4.7.mod",
+    "tools/rule-checks/evidence.json",
+    "/module/deprecated",
+  ],
+  [
+    "pkg:cargo/failure",
+    "vers:cargo/*",
+    "deprecated",
+    "https://api.osv.dev/v1/vulns/RUSTSEC-2020-0036",
+    "tests/fixtures/rule-gates/RUSTSEC-2020-0036.json",
+    "/affected/0/database_specific/informational",
+  ],
+  [
+    "pkg:maven/mysql/mysql-connector-java",
+    "vers:maven/8.0.33",
+    "deprecated",
+    "https://repo1.maven.org/maven2/mysql/mysql-connector-java/8.0.33/mysql-connector-java-8.0.33.pom",
+    "tests/fixtures/rule-gates/mysql-connector-java-8.0.33.pom",
+    "/project/distributionManagement/relocation",
+  ],
+] as const;
+
+test("the versioned map covers both rule kinds and dated claims", () => {
+  const undated = [
+    "schema",
+    "rule-cases",
+    "source-reachable",
+    "archive-verified",
+    "claim-on-source",
+    "purl-canonical",
+    "range-sane",
+    "no-conflict",
+    "no-duplicate",
+    "successor-valid",
+  ];
+  assert.equal(gateVersion, "ebb-gates@1");
+  for (const kind of Object.keys(gateSets) as (keyof typeof gateSets)[]) {
+    assert.deepEqual(requiredGates(kind, {}), undated);
+    assert.deepEqual(requiredGates(kind, { deadline: at }), [...undated, "date-on-source"]);
+  }
+});
+
+test("changes to gate logic require a new version and fingerprint", async () => {
+  const files = [
+    "tools/rule-checks/gates.ts",
+    "tools/rule-checks/machine/claim.ts",
+    "tools/rule-checks/machine/run.ts",
+    "tools/rule-checks/machine/vendor.ts",
+    "tools/rule-checks/trail.ts",
+    "tools/rule-cases.ts",
+    "tools/vendor-drift/extract.ts",
+  ];
+  const digests: Record<string, string> = {
+    "ebb-gates@1": "aafae957ba03ef828c5a12722855f3826af91b7640ea3c13216ab1695f1087f7",
+  };
+  const hash = createHash("sha256");
+  for (const file of files) hash.update((await readFile(file, "utf8")).replaceAll("\r\n", "\n"));
+  assert.equal(hash.digest("hex"), digests[gateVersion], "Bump the gate version when changing its logic");
+});
+
+for (const [purl, vers, event, url, file, pointer] of seven) {
+  test(`replays ${purl}'s registry flag and detects a missing flag or altered digest`, async () => {
+    const candidate = { ...rule(purl, vers, url), event };
+    const body = file.startsWith("tests/fixtures/rule-gates/")
+      ? await readFile(file, "utf8")
+      : await recording(file, url);
+    assert.ok(recordedClaimPointers(url, body).includes(pointer));
+    const saved = capture(url, body);
+    const reference = { url, pointer, sha256: saved.sha256 };
+    const captures = new Map([[url, saved]]);
+    assert.ok(registryClaim(candidate, [reference], captures).location);
+    assert.match(registryClaim(candidate, [{ ...reference, sha256: "wrong" }], captures).reason ?? "", /SHA-256/);
+    const empty = capture(url, url === go ? original : "{}");
+    assert.match(
+      registryClaim(candidate, [{ ...reference, sha256: empty.sha256 }], new Map([[url, empty]])).reason ?? "",
+      /does not support/,
+    );
+    assert.match(
+      registryClaim(candidate, [{ ...reference, pointer: "/missing" }], captures).reason ?? "",
+      /does not support/,
+    );
+    if (!vers.endsWith("/*")) {
+      assert.match(
+        registryClaim({ ...candidate, vers: vers.replace(/\/.*$/, "/*") }, [reference], captures).reason ?? "",
+        /range/,
+      );
+    }
+  });
+}
+
+test("vendor claim and deadline must be in the unique release block", () => {
+  const url = "https://vendor.example/lifecycle";
+  const vendor = {
+    ...rule("pkg:generic/runtime", "vers:semver/>=20.0.0|<21.0.0", url),
+    event: "end-of-life" as const,
+    deadline: "2026-04-30",
+  };
+  const locator: Locators = {
+    [url]: [
+      {
+        kind: "html-table",
+        lineHeader: "Release",
+        dateHeader: "End of life",
+        targets: [{ ruleId: vendor.id, line: "v20" }],
+      },
+    ],
+  };
+  const html =
+    "<table><tr><th>Release</th><th>End of life</th></tr><tr><td>v20</td><td>April 30, 2026</td></tr></table>";
+  const find = (body: string) => vendorClaim(vendor, locator, new Map([[url, capture(url, body)]]));
+  assert.equal(find(html).date, true);
+  assert.match(find(html).location ?? "", /v20.*End of life/);
+  assert.equal(find(html.replace("April 30", "April 29")).date, false);
+  assert.match(find(html + html).reason ?? "", /unambiguous/);
+});
+
+const vendorSnapshots = [
+  [
+    "vendor-41.json",
+    "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json",
+    "pkg:generic/nodejs",
+    "vers:semver/>=20.0.0|<21.0.0",
+    "end-of-life",
+    "2026-04-30",
+    "v20",
+    { kind: "json-pointer", pointer: "/{line}/end" },
+  ],
+  [
+    "vendor-23.html",
+    "https://devguide.python.org/versions/",
+    "pkg:generic/python",
+    "vers:pypi/>=3.10|<3.11",
+    "end-of-life",
+    "2026-10-01",
+    "3.10",
+    { kind: "html-table", lineHeader: "Branch", dateHeader: "End of life" },
+  ],
+  [
+    "vendor-28.html",
+    "https://www.postgresql.org/support/versioning/",
+    "pkg:generic/postgresql",
+    "vers:semver/>=13.0.0|<14.0.0",
+    "end-of-life",
+    "2025-11-13",
+    "13",
+    { kind: "html-table", lineHeader: "Version", dateHeader: "Final Release" },
+  ],
+  [
+    "vendor-0.html",
+    "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+    "pkg:generic/aws-lambda-runtime/java25",
+    "vers:semver/*",
+    "scheduled-end-of-life",
+    "2029-06-30",
+    "java25",
+    { kind: "html-table", lineHeader: "Identifier", dateHeader: "Deprecation date" },
+  ],
+  [
+    "vendor-36.html",
+    "https://kubernetes.io/releases/",
+    "pkg:generic/kubernetes",
+    "vers:semver/>=1.34.0|<1.35.0",
+    "end-of-life",
+    "2026-10-27",
+    "1.34",
+    { kind: "html-table", lineHeader: "Minor Version", dateHeader: "End Of Life Date" },
+  ],
+] as const;
+
+for (const [file, url, purl, range, event, date, line, locator] of vendorSnapshots) {
+  test(`replays the recorded vendor block for ${purl}`, async () => {
+    const snapshot = await readFile(join("tests/fixtures/vendor-drift", file), "utf8");
+    const candidate = { ...rule(purl, range, url), event, deadline: date };
+    const locators = { [url]: [{ ...locator, targets: [{ ruleId: candidate.id, line }] }] };
+    const captures = new Map([[url, capture(url, snapshot)]]);
+    assert.ok(vendorClaim(candidate, locators, captures).location);
+    assert.equal(vendorClaim(candidate, locators, captures).date, true);
+    assert.equal(vendorClaim({ ...candidate, deadline: "2020-01-01" }, locators, captures).date, false);
+  });
+}
+
+test("required outcomes are recomputed before a recorded trail can approve a rule", async () => {
+  const root = await mkdtemp(join(tmpdir(), "ebb-machine-gates-"));
+  try {
+    const candidate = rule();
+    candidate.sources[0] = { ...candidate.sources[0]!, archiveUrl, archivedAt: "2026-10-01" };
+    const live = capture(go, flagged);
+    const setup = async (changed: RegistryV2Rule) => {
+      const run = await machineGates(root, [changed], at);
+      return run(changed, false);
+    };
+    await mkdir(join(root, "cases"));
+    await mkdir(join(root, "tools/rule-checks"), { recursive: true });
+    await writeFile(
+      join(root, "cases/go.json"),
+      JSON.stringify({
+        cases: [{ purl: candidate.purl, version: "v1.0.0", rules: [candidate.id] }],
+      }),
+    );
+    const missing = await setup(candidate);
+    assert.equal(missing.find(({ entry }) => entry.check === "source-reachable")?.entry.result, "skipped");
+    assert.equal(missing.find(({ entry }) => entry.check === "archive-verified")?.entry.result, "skipped");
+    await writeFile(
+      join(root, "tools/rule-checks/evidence.json"),
+      JSON.stringify({
+        captures: [live, capture(archiveUrl, flagged)],
+        claims: { [candidate.id]: [{ url: go, pointer: "/module/deprecated", sha256: live.sha256 }] },
+      }),
+    );
+    const passing = await setup(candidate);
+    assert.deepEqual(
+      passing.filter(({ entry }) => entry.result !== "pass"),
+      [],
+    );
+    const change = { file: "registry/go.json", rule: { ...candidate }, before: undefined };
+    assert.ok(gateTrailIssues(change, candidate, passing).length);
+    recordMachineTrail(
+      candidate,
+      passing.map(({ entry }) => entry),
+      at,
+      true,
+    );
+    assert.deepEqual(gateTrailIssues(change, candidate, passing), []);
+    const forged = { ...candidate, event: "removed" as const };
+    assert.ok(
+      gateTrailIssues(change, forged, await setup(forged)).some(({ message }) => message.startsWith("claim-on-source")),
+    );
+
+    const missingSuccessor = { ...candidate, replacement: "pkg:npm/missing" };
+    assert.match(
+      (await setup(missingSuccessor)).find(({ entry }) => entry.check === "successor-valid")?.reason ?? "",
+      /no registry evidence/,
+    );
+    const active = {
+      ...rule("pkg:npm/active", "vers:npm/1.0.0"),
+      id: "npm.active.future",
+      event: "scheduled-end-of-life" as const,
+      deadline: "2029-01-01",
+    };
+    const withSuccessor = { ...candidate, replacement: active.purl };
+    const using = async (successor: RegistryV2Rule) => {
+      const run = await machineGates(root, [withSuccessor, successor], at);
+      return run(withSuccessor, true).find(({ entry }) => entry.check === "successor-valid");
+    };
+    assert.equal((await using(active))?.entry.result, "pass");
+    assert.match((await using({ ...active, event: "end-of-life", vers: "vers:npm/*" }))?.reason ?? "", /covered by/);
+
+    const other = { ...candidate, id: "go.module.other", deadline: "2020-01-01" };
+    const compare = await machineGates(root, [candidate, other], at);
+    for (const name of ["no-conflict", "no-duplicate"]) {
+      assert.match(compare(candidate, true).find(({ entry }) => entry.check === name)?.reason ?? "", /go.module.other/);
+    }
+    const generic = { ...rule("pkg:generic/nodejs", "vers:semver/*"), ecosystem: "nodejs" };
+    assert.equal((await setup(generic)).find(({ entry }) => entry.check === "purl-canonical")?.entry.result, "fail");
+    assert.equal(compare(generic, true).find(({ entry }) => entry.check === "purl-canonical")?.entry.result, "pass");
+  } finally {
+    await rm(root, { force: true, recursive: true });
+  }
+});

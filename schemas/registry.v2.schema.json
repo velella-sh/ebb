@@ -198,7 +198,7 @@
                 "additionalProperties": false,
                 "properties": {
                   "check": {
-                    "enum": ["schema", "rule-cases", "source-reachable", "date-on-source", "archive-verified", "second-source", "vendor-drift"]
+                    "enum": ["schema", "rule-cases", "source-reachable", "date-on-source", "archive-verified", "second-source", "vendor-drift", "claim-on-source", "purl-canonical", "range-sane", "no-conflict", "no-duplicate", "successor-valid"]
                   },
                   "result": { "enum": ["pass", "fail", "skipped"] },
                   "at": { "$ref": "#/$defs/date" },

@@ -112,13 +112,8 @@ test("new rules with automated review still need recent evidence checks", async 
   }));
   const run = () => trail({ file: "registry/npm.json", rule: { ...rule }, before: undefined }).issues ?? [];
   const checked = await runRuleChecks([{ file: "registry/npm.json", rule: { ...rule }, before: undefined }]);
-  assert.ok(checked.issues.every(({ message }) => !message.startsWith("A new rule needs")));
-  assert.equal(run().length, 0);
-  rule.provenance.checks[0]!.at = "2026-12-04";
-  rule.provenance.checks.pop();
-  const rejected = await runRuleChecks([{ file: "registry/npm.json", rule: { ...rule }, before: undefined }]);
-  assert.equal(rejected.issues.filter(({ message }) => message.startsWith("A new rule needs")).length, 2);
-  assert.equal(run().length, 2);
+  assert.ok(checked.issues.some(({ message }) => message.includes("A new rule needs a review by ebb-gates@")));
+  assert.equal(run().length, 1);
 });
 
 test("the library and site use the same review trail and window", () => {

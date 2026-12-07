@@ -23,7 +23,10 @@ export function formatSourcesText(result: SourcesOfResult, options: FormatSource
   if (result.method) {
     lines.push(`${c.bold("Method:")} ${result.method}`);
   }
-  const reviewersText = result.reviewers && result.reviewers.length > 0 ? result.reviewers.join(", ") : result.reviewer;
+  const reviewersText =
+    !result.reviewer.startsWith("ebb-gates@") && result.reviewers && result.reviewers.length > 0
+      ? result.reviewers.join(", ")
+      : result.reviewer;
   lines.push(
     `${c.bold("Reviewer:")} ${reviewersText} (reviewed: ${result.reviewedAt}, observed: ${result.observedAt})`,
   );
@@ -88,7 +91,10 @@ export function formatSourcesMarkdown(result: SourcesOfResult): string {
   if (result.method) {
     lines.push(`- **Method:** \`${result.method}\``);
   }
-  const reviewersMd = result.reviewers && result.reviewers.length > 0 ? result.reviewers.join(", ") : result.reviewer;
+  const reviewersMd =
+    !result.reviewer.startsWith("ebb-gates@") && result.reviewers && result.reviewers.length > 0
+      ? result.reviewers.join(", ")
+      : result.reviewer;
   lines.push(`- **Reviewer:** ${reviewersMd} (reviewed: \`${result.reviewedAt}\`, observed: \`${result.observedAt}\`)`);
   if (result.importer) {
     const impVer = result.importerVersion ? ` (\`${result.importerVersion}\`)` : "";

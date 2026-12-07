@@ -141,6 +141,10 @@ function ruleChange(existing: RegistryV2Rule, draft: RegistryV2Rule): ChangedRul
   return change.dates.length + change.fields.length === 0 && change.sources === null ? null : change;
 }
 
+export function componentRangeKey(rule: Pick<RegistryV2Rule, "purl" | "vers">): string {
+  return `${rule.purl} ${rule.vers}`;
+}
+
 export function diffDrafts(drafts: DraftRegistry, registry: RegistryV2, acknowledged: Acknowledged = {}): DraftDiff {
   if (drafts.ecosystem !== registry.ecosystem) {
     throw new Error(`Drafts are for "${drafts.ecosystem}" but the registry is "${registry.ecosystem}".`);
@@ -159,7 +163,7 @@ export function diffDrafts(drafts: DraftRegistry, registry: RegistryV2, acknowle
   };
   const byIdentity = new Map<string, RegistryV2Rule>();
   for (const rule of [...registry.rules].sort((a, b) => a.id.localeCompare(b.id))) {
-    const key = `${rule.purl} ${rule.vers}`;
+    const key = componentRangeKey(rule);
     if (!byIdentity.has(key)) byIdentity.set(key, rule);
   }
 
@@ -172,7 +176,7 @@ export function diffDrafts(drafts: DraftRegistry, registry: RegistryV2, acknowle
         continue;
       }
       diff.added.push(draft);
-      const same = byIdentity.get(`${draft.purl} ${draft.vers}`);
+      const same = byIdentity.get(componentRangeKey(draft));
       if (same) diff.duplicates.push({ draft: draft.id, existing: same.id });
       continue;
     }

@@ -1,39 +1,73 @@
-import { isIsoDate } from "../../src/registry.js";
+import { isDeepStrictEqual } from "node:util";
+import { isIsoDate, type RegistryV2Rule } from "../../src/registry.js";
+import type { RuleLintIssue } from "../../src/rule-lint.js";
+import { gateVersion } from "./gates.js";
+import type { RuleChange, RuleCheck } from "./index.js";
+import type { GateRun } from "./machine/run.js";
 
-import type { RuleCheck } from "./index.js";
+function report(file: string, ruleId: string, message: string): RuleLintIssue {
+  return { file, ruleId, line: 1, message, hint: "Record evidence and run tools/review-trail before committing." };
+}
 
-function record(value: unknown): Record<string, unknown> {
-  return typeof value === "object" && value !== null && !Array.isArray(value) ? (value as Record<string, unknown>) : {};
+function withoutChecks(rule: RegistryV2Rule) {
+  const { checks: _checks, ...provenance } = rule.provenance;
+  return { ...rule, provenance };
+}
+
+export function isAuxiliaryReviewChange(before: RuleChange["before"], rule: RegistryV2Rule): boolean {
+  const prior = before as unknown as RegistryV2Rule | undefined;
+  if (!prior || !isDeepStrictEqual(withoutChecks(prior), withoutChecks(rule))) return false;
+  const entries = (value: RegistryV2Rule) =>
+    (value.provenance.checks ?? []).filter(({ tool }) => tool.startsWith("ebb-gates@"));
+  return isDeepStrictEqual(entries(prior), entries(rule));
+}
+
+export function gateTrailIssues(
+  { file, before }: RuleChange,
+  rule: RegistryV2Rule,
+  evaluated: readonly GateRun[],
+): RuleLintIssue[] {
+  const issues: RuleLintIssue[] = [];
+  const { reviewer, reviewedAt, checks = [] } = rule.provenance;
+  const entries = evaluated.map(({ entry }) => entry);
+  const recorded = checks.filter(({ tool }) => tool === gateVersion);
+  // A legacy backfill may add a failing trail to an unchanged rule. Validate the results before
+  // accepting that one-time metadata update. Any change to the claim still requires passing gates.
+  const legacy = before as unknown as RegistryV2Rule | undefined;
+  const backfill =
+    legacy &&
+    !legacy.provenance.checks?.some(({ tool }) => tool.startsWith("ebb-gates@")) &&
+    isDeepStrictEqual(withoutChecks(legacy), withoutChecks(rule)) &&
+    isDeepStrictEqual(
+      legacy.provenance.checks ?? [],
+      checks.filter(({ tool }) => tool !== gateVersion),
+    );
+  if (!isDeepStrictEqual(recorded, entries)) {
+    issues.push(report(file, rule.id, `Recorded results differ from ${gateVersion} on the checked-in evidence`));
+  }
+  if (backfill) return issues;
+  if (
+    reviewer !== gateVersion ||
+    entries.some(({ at }) => at !== reviewedAt) ||
+    rule.sources.some(({ accessedAt }) => accessedAt !== reviewedAt)
+  ) {
+    issues.push(
+      report(file, rule.id, `Rule needs reviewer ${gateVersion} and matching review and source access dates`),
+    );
+  }
+  for (const { entry, reason } of evaluated) {
+    if (entry.result !== "pass") issues.push(report(file, rule.id, `${entry.check}: ${reason}`));
+  }
+  return issues;
 }
 
 const trail: RuleCheck = ({ file, rule, before }) => {
-  const issues: { file: string; line: number; ruleId: string; message: string; hint: string }[] = [];
-  if (before) return { issues };
-  const prov = record(rule.provenance);
-  const checks = Array.isArray(prov.checks) ? prov.checks.map(record) : [];
-  const report = (message: string) =>
-    issues.push({
-      file,
-      line: 1,
-      ruleId: rule.id,
-      message,
-      hint: "Record the executed evidence check in provenance.checks.",
-    });
-
-  const hasMonthOnlyDeadline = Object.entries(rule).some(
-    ([key, value]) => key.startsWith("x-") && typeof record(value).endOfLifeMonth === "string",
-  );
-  const required = ["schema", "source-reachable"];
-  if (!rule.noDeadline && !hasMonthOnlyDeadline) required.push("date-on-source");
-  const reviewedAt = prov.reviewedAt;
-  for (const name of required) {
-    if (
-      !isIsoDate(reviewedAt) ||
-      !checks.some(({ check, result, at }) => check === name && result === "pass" && isIsoDate(at) && at >= reviewedAt)
-    )
-      report(`A new rule needs a passing ${name} check on or after reviewedAt`);
+  if (before) return {};
+  const provenance = rule.provenance as RegistryV2Rule["provenance"] | undefined;
+  if (!provenance || provenance.reviewer !== gateVersion || !isIsoDate(provenance.reviewedAt)) {
+    return { issues: [report(file, rule.id, `A new rule needs a review by ${gateVersion}`)] };
   }
-  return { issues };
+  return {};
 };
 
 export default trail;

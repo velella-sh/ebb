@@ -1,5 +1,7 @@
 {
   "cases": [
+    { "purl": "pkg:generic/aws-lambda-runtime/java25", "version": "25.0.0", "rules": ["serverless.aws-lambda.java25"] },
+    { "purl": "pkg:generic/aws-lambda-runtime/java99", "version": "99.0.0", "rules": [] },
     {
       "purl": "pkg:generic/aws-lambda-runtime/nodejs14.x",
       "version": "1.0.0",

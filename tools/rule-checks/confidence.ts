@@ -45,7 +45,7 @@ function statedDate(
   const checks = Array.isArray(provenance.checks) ? provenance.checks : [];
   const dateChecks = checks.filter(
     (check): check is Record<string, unknown> =>
-      isRecord(check) && check.check === "date-on-source" && isIsoDate(check.at),
+      isRecord(check) && check.check === "date-on-source" && check.result !== "skipped" && isIsoDate(check.at),
   );
   const latest = dateChecks
     .map((check) => check.at as string)

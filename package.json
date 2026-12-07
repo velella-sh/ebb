@@ -193,7 +193,7 @@
     "api": "npm run build --silent && mkdir -p api && api-extractor run --local",
     "api:check": "npm run build --silent && api-extractor run --print-api-report-diff",
     "lint:rules": "npm run build --silent && node dist/tools/changed-rules.js --all",
-    "check": "npm run format:check && npm test",
+    "check": "npm run format:check && npm test && node dist/tools/changed-rules.js --upstream",
     "bench": "npm run build --silent && node --input-type=module -e \"import { runAllBenchmarks } from './bench/run.ts'; runAllBenchmarks();\" && node dist/tools/mcp-start-ci-check.js",
     "check:sources": "npm run build --silent && node dist/tools/check-sources.js",
     "check:links": "npm run build --silent && node dist/tools/markdown.js --check-internal",
@@ -209,13 +209,13 @@
     "node": ">=22"
   },
   "ebb": {
-    "sizeBudget": 800000,
-    "unpackedSizeBudget": 9000000,
-    "siteDataBudget": 18874368,
+    "sizeBudget": 830000,
+    "unpackedSizeBudget": 11500000,
+    "siteDataBudget": 22649216,
     "staticApiBudgets": {
       "indexGzip": 184320,
       "searchGzip": 56320,
-      "allGzip": 452000
+      "allGzip": 495000
     }
   },
   "devDependencies": {

@@ -125,7 +125,9 @@ test("changing a published deadline requires a higher calendar sequence", async 
 
     await writeFile(file, registryText(undefined, "2026-05-01", 1));
     await commit(root, "increment sequence");
-    assert.equal((await runChangedRules({ root, base })).passed, true);
+    const corrected = await runChangedRules({ root, base });
+    assert.ok(corrected.lint.issues.every(({ message }) => !message.includes("calendar sequence")));
+    assert.match(renderChangedRulesText(corrected), /claim-on-source/);
   } finally {
     await rm(root, { recursive: true, force: true });
   }
@@ -178,12 +180,12 @@ test("a changed rule is linted, its cases are checked, and it is named in the su
     await writeFile(join(root, "registry", "npm.json"), registryText("Changed summary."));
     await commit(root, "change");
     const result = await runChangedRules({ base, root });
-    assert.equal(result.passed, true);
+    assert.equal(result.passed, false);
     assert.deepEqual(result.files, ["registry/npm.json"]);
     assert.deepEqual(result.rules, [RULE_ID]);
     assert.equal(result.cases.checked, 1);
     const summary = renderChangedRulesSummary(result);
-    assert.match(summary, new RegExp(`\\| \`${RULE_ID.replaceAll(".", "\\.")}\` \\| pass \\|`));
+    assert.ok(summary.includes(`| \`${RULE_ID}\` | **fail** |`));
     assert.match(summary, /checked 1 case\./);
     assert.match(summary, /Rule needs two independent official sources or a singleSource reason/);
   } finally {
@@ -191,14 +193,14 @@ test("a changed rule is linted, its cases are checked, and it is named in the su
   }
 });
 
-test("the rules workflow reports a changed rule's successor warning without failing", async () => {
+test("the rules workflow reports the successor warning alongside failed machine gates", async () => {
   const { root, base } = await repository();
   try {
     const file = join(root, "registry", "npm.json");
     await writeFile(file, registryText().replace("Native fetch", "npm install another-request-client"));
     await commit(root, "name a successor");
     const result = await runChangedRules({ base, root });
-    assert.equal(result.passed, true);
+    assert.equal(result.passed, false);
     assert.deepEqual(
       result.lint.warnings
         .filter(({ message }) => message.includes("structured replacements"))
@@ -281,7 +283,7 @@ test("--base accepts new live sources and checks any supplied archive", async ()
     const live = registryText().replace("https://example.com/request", "https://example.com/other");
     await writeFile(path, live);
     await commit(root, "change source URL");
-    assert.equal((await runChangedRules({ root, base })).passed, true);
+    assert.match(renderChangedRulesText(await runChangedRules({ root, base })), /source-reachable/);
 
     const archive = live.replace(
       '"url": "https://example.com/other"',
@@ -322,7 +324,7 @@ test("the command exits 1, names the case, and writes the summary when a case br
       { cwd: root, encoding: "utf8" },
     );
     assert.equal(child.status, 1, child.stderr);
-    assert.match(child.stderr, /Rule changes failed: pkg:npm\/request@2\.88\.2/);
+    assert.match(child.stderr, /Rule changes failed: .*pkg:npm\/request@2\.88\.2/);
     assert.match(await readFile(summary, "utf8"), /### Changed rules/);
   } finally {
     await rm(root, { recursive: true, force: true });

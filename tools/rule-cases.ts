@@ -72,6 +72,22 @@ export function matchingRules(
     .sort((left, right) => left.localeCompare(right));
 }
 
+/** Index one immutable registry snapshot for repeated case evaluation. */
+export function caseMatcher(rules: readonly RegistryV2Rule[]) {
+  const identities = new Map<string, RegistryV2Rule[]>();
+  for (const rule of rules) {
+    const identity = purlIdentity(rule.purl);
+    const entries = identities.get(identity) ?? [];
+    entries.push(rule);
+    identities.set(identity, entries);
+  }
+  return (item: RuleCase): string[] => {
+    const identity = purlIdentity(item.purl);
+    const candidates = identities.get(identity) ?? identities.get(registeredRuleAlias(identity) ?? "") ?? [];
+    return matchingRules(candidates, identity, item.version, item.scope);
+  };
+}
+
 function isRuleCase(value: unknown): value is RuleCase {
   if (typeof value !== "object" || value === null) return false;
   const item = value as Record<string, unknown>;
@@ -114,6 +130,7 @@ export async function checkCases(root: string, ruleIds?: ReadonlySet<string>): P
     ruleIds === undefined
       ? undefined
       : new Set(rules.filter((rule) => ruleIds.has(rule.id)).map((rule) => purlIdentity(rule.purl)));
+  const match = caseMatcher(rules);
   let checked = 0;
   const failures: RuleCaseFailure[] = [];
   for (const [file, cases] of await readCases(root)) {
@@ -126,7 +143,7 @@ export async function checkCases(root: string, ruleIds?: ReadonlySet<string>): P
       )
         continue;
       checked += 1;
-      const actual = matchingRules(rules, item.purl, item.version, item.scope);
+      const actual = match(item);
       const expected = [...item.rules].sort((left, right) => left.localeCompare(right));
       if (actual.join("\n") !== expected.join("\n")) failures.push({ file, case: item, actual });
     }

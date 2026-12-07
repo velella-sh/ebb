@@ -24,15 +24,15 @@ function tableRows(html: string): Cell[][][] {
   );
 }
 
-export function extract(content: string, locator: Locator, policy?: string): Extraction[] {
-  let values: (line: string) => unknown[];
+export function locate(content: string, locator: Locator, policy?: string) {
+  let values: (line: string) => { value: unknown; block: string }[];
   try {
     switch (locator.kind) {
       case "json-pointer": {
         const json: unknown = JSON.parse(content);
         values = (line) => {
           const token = line.replaceAll("~", "~0").replaceAll("/", "~1");
-          return [evaluateJsonPointer(json, locator.pointer.replaceAll("{line}", token))];
+          return [{ value: evaluateJsonPointer(json, locator.pointer.replaceAll("{line}", token)), block: "" }];
         };
         break;
       }
@@ -52,7 +52,10 @@ export function extract(content: string, locator: Locator, policy?: string): Ext
           tables.flatMap((table) =>
             table.rows
               .filter((row) => row.find((cell) => cell.index === table.line)?.text === line)
-              .map((row) => row.find((cell) => cell.index === table.date)?.text),
+              .map((row) => {
+                const value = row.find((cell) => cell.index === table.date)?.text;
+                return { value, block: `${line} | ${locator.dateHeader}: ${value ?? ""}` };
+              }),
           );
         break;
       }
@@ -67,7 +70,7 @@ export function extract(content: string, locator: Locator, policy?: string): Ext
             locator.pattern.replaceAll("{line}", () => literal),
             "giu",
           );
-          return [...text.matchAll(pattern)].map((match) => match[1] ?? match[0]);
+          return [...text.matchAll(pattern)].map((match) => ({ value: match[1] ?? match[0], block: match[0] }));
         };
         break;
       }
@@ -79,7 +82,8 @@ export function extract(content: string, locator: Locator, policy?: string): Ext
     const candidates = values(target.line);
     if (candidates.length !== 1)
       return { target, error: `Expected one matching line for “${target.line}”, found ${candidates.length}` };
-    let value = candidates[0];
+    const { block } = candidates[0]!;
+    let { value } = candidates[0]!;
     if (typeof value === "string" && locator.kind === "html-table") {
       if (locator.dateFormat === "month-first") {
         value = value.replace(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/, "$2/$1/$3");
@@ -88,8 +92,16 @@ export function extract(content: string, locator: Locator, policy?: string): Ext
       }
     }
     const dates = typeof value === "string" || typeof value === "number" ? evidenceDates(String(value)) : [];
-    return dates.length === 1
-      ? { target, date: dates[0]! }
-      : { target, error: `Expected one date for “${target.line}”, found ${dates.length}` };
+    return { target, block, dates };
+  });
+}
+
+export function extract(content: string, locator: Locator, policy?: string): Extraction[] {
+  return locate(content, locator, policy).map((match) => {
+    const { target } = match;
+    if ("error" in match) return { target, error: match.error! };
+    return match.dates.length === 1
+      ? { target, date: match.dates[0]! }
+      : { target, error: `Expected one date for “${target.line}”, found ${match.dates.length}` };
   });
 }

@@ -6,6 +6,7 @@ import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { describe, it } from "node:test";
 import type { RegistryV2 } from "../src/registry.js";
+import { gateVersion, requiredGates } from "../tools/rule-checks/gates.js";
 import { packageTarball } from "./package-tarball.js";
 import { StdioJsonRpcSession } from "./mcp/stdio-wait.js";
 
@@ -39,7 +40,8 @@ describe("archive references and the review trail in the packed package", () => 
         sourcesOf: (id: string) => {
           sources: Array<{ url: string; archiveUrl?: string }>;
           reviewDue?: string;
-          checks?: unknown;
+          reviewer: string;
+          checks?: RegistryV2["rules"][number]["provenance"]["checks"];
         };
         stale: (options: { asOf: string }) => {
           stale: Array<{
@@ -121,6 +123,42 @@ describe("archive references and the review trail in the packed package", () => 
       };
       assert.deepEqual(viaMcp.checks, checks);
       assert.equal(viaMcp.reviewDue, reviewDue);
+      const samples = [
+        ["registry-flag", "go.module.github.com.azure.go.autorest.autorest.azure.cli.deprecated"],
+        ["vendor-page", "serverless.aws-lambda.java25"],
+      ] as const;
+      for (const [index, [kind, id]] of samples.entries()) {
+        const rule = registries()
+          .flatMap(({ rules }) => rules)
+          .find((rule) => rule.id === id);
+        assert.ok(rule);
+        const apiResult = api.sourcesOf(id);
+        assert.equal(apiResult.reviewer, gateVersion);
+        const expected = requiredGates(kind, rule);
+        const entries = apiResult.checks?.filter(({ tool, result }) => tool === gateVersion && result === "pass");
+        assert.deepEqual(
+          entries?.map(({ check }) => check),
+          expected,
+        );
+        const cli = JSON.parse(execFileSync(bin, ["sources", id, "--json"], { cwd: app, encoding: "utf8" }));
+        assert.equal(cli.reviewer, gateVersion);
+        assert.deepEqual(cli.checks, apiResult.checks);
+        assert.match(execFileSync(bin, ["sources", id], { cwd: app, encoding: "utf8" }), /Reviewer: ebb-gates@/);
+        const requestId = 3 + index;
+        session.write({
+          jsonrpc: "2.0",
+          id: requestId,
+          method: "tools/call",
+          params: { name: "sources_of", arguments: { ruleId: id } },
+        });
+        const response = (await session.waitForResponse(requestId)) as {
+          result: { isError: boolean; content: { text: string }[] };
+        };
+        assert.equal(response.result.isError, false);
+        const mcp = JSON.parse(response.result.content[0]!.text);
+        assert.equal(mcp.reviewer, gateVersion);
+        assert.deepEqual(mcp.checks, apiResult.checks);
+      }
     } finally {
       await session?.dispose();
       child?.kill();

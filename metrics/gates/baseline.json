@@ -1,0 +1,1690 @@
+{
+  "tool": "ebb-gates@1",
+  "at": "2026-12-07",
+  "registries": {
+    "android": {
+      "rules": 7,
+      "passed": 0,
+      "blocked": 7,
+      "gates": {
+        "schema": {
+          "pass": 7,
+          "fail": 0,
+          "skipped": 0
+        },
+        "rule-cases": {
+          "pass": 6,
+          "fail": 0,
+          "skipped": 1
+        },
+        "source-reachable": {
+          "pass": 0,
+          "fail": 0,
+          "skipped": 7
+        },
+        "archive-verified": {
+          "pass": 0,
+          "fail": 0,
+          "skipped": 7
+        },
+        "claim-on-source": {
+          "pass": 0,
+          "fail": 7,
+          "skipped": 0
+        },
+        "purl-canonical": {
+          "pass": 7,
+          "fail": 0,
+          "skipped": 0
+        },
+        "range-sane": {
+          "pass": 7,
+          "fail": 0,
+          "skipped": 0
+        },
+        "no-conflict": {
+          "pass": 7,
+          "fail": 0,
+          "skipped": 0
+        },
+        "no-duplicate": {
+          "pass": 7,
+          "fail": 0,
+          "skipped": 0
+        },
+        "successor-valid": {
+          "pass": 0,
+          "fail": 0,
+          "skipped": 7
+        },
+        "date-on-source": {
+          "pass": 0,
+          "fail": 0,
+          "skipped": 7
+        }
+      }
+    },
+    "ci-images": {
+      "rules": 5,
+      "passed": 0,
+      "blocked": 5,
+      "gates": {
+        "schema": {
+          "pass": 5,
+          "fail": 0,
+          "skipped": 0
+        },
+        "rule-cases": {
+          "pass": 5,
+          "fail": 0,
+          "skipped": 0
+        },
+        "source-reachable": {
+          "pass": 0,
+          "fail": 0,
+          "skipped": 5
+        },
+        "archive-verified": {
+          "pass": 0,
+          "fail": 5,
+          "skipped": 0
+        },
+        "claim-on-source": {
+          "pass": 0,
+          "fail": 5,
+          "skipped": 0
+        },
+        "purl-canonical": {
+          "pass": 5,
+          "fail": 0,
+          "skipped": 0
+        },
+        "range-sane": {
+          "pass": 5,
+          "fail": 0,
+          "skipped": 0
+        },
+        "no-conflict": {
+          "pass": 5,
+          "fail": 0,
+          "skipped": 0
+        },
+        "no-duplicate": {
+          "pass": 5,
+          "fail": 0,
+          "skipped": 0
+        },
+        "successor-valid": {
+          "pass": 0,
+          "fail": 0,
+          "skipped": 5
+        },
+        "date-on-source": {
+          "pass": 0,
+          "fail": 0,
+          "skipped": 5
+        }
+      }
+    },
+    "container": {
+      "rules": 94,
+      "passed": 0,
+      "blocked": 94,
+      "gates": {
+        "schema": {
+          "pass": 94,
+          "fail": 0,
+          "skipped": 0
+        },
+        "rule-cases": {
+          "pass": 88,
+          "fail": 0,
+          "skipped": 6
+        },
+        "source-reachable": {
+          "pass": 0,
+          "fail": 0,
+          "skipped": 94
+        },
+        "archive-verified": {
+          "pass": 0,
+          "fail": 7,
+          "skipped": 87
+        },
+        "claim-on-source": {
+          "pass": 0,
+          "fail": 94,
+          "skipped": 0
+        },
+        "purl-canonical": {
+          "pass": 94,
+          "fail": 0,
+          "skipped": 0
+        },
+        "range-sane": {
+          "pass": 94,
+          "fail": 0,
+          "skipped": 0
+        },
+        "no-conflict": {
+          "pass": 84,
+          "fail": 10,
+          "skipped": 0
+        },
+        "no-duplicate": {
+          "pass": 84,
+          "fail": 10,
+          "skipped": 0
+        },
+        "successor-valid": {
+          "pass": 13,
+          "fail": 1,
+          "skipped": 80
+        },
+        "date-on-source": {
+          "pass": 0,
+          "fail": 0,
+          "skipped": 93
+        }
+      }
+    },
+    "cpp": {
+      "rules": 8,
+      "passed": 0,
+      "blocked": 8,
+      "gates": {
+        "schema": {
+          "pass": 8,
+          "fail": 0,
+          "skipped": 0
+        },
+        "rule-cases": {
+          "pass": 8,
+          "fail": 0,
+          "skipped": 0
+        },
+        "source-reachable": {
+          "pass": 0,
+          "fail": 0,
+          "skipped": 8
+        },
+        "archive-verified": {
+          "pass": 0,
+          "fail": 6,
+          "skipped": 2
+        },
+        "claim-on-source": {
+          "pass": 0,
+          "fail": 8,
+          "skipped": 0
+        },
+        "purl-canonical": {
+          "pass": 8,
+          "fail": 0,
+          "skipped": 0
+        },
+        "range-sane": {
+          "pass": 8,
+          "fail": 0,
+          "skipped": 0
+        },
+        "no-conflict": {
+          "pass": 8,
+          "fail": 0,
+          "skipped": 0
+        },
+        "no-duplicate": {
+          "pass": 8,
+          "fail": 0,
+          "skipped": 0
+        },
+        "successor-valid": {
+          "pass": 0,
+          "fail": 7,
+          "skipped": 1
+        },
+        "date-on-source": {
+          "pass": 0,
+          "fail": 0,
+          "skipped": 8
+        }
+      }
+    },
+    "dart": {
+      "rules": 15,
+      "passed": 0,
+      "blocked": 15,
+      "gates": {
+        "schema": {
+          "pass": 15,
+          "fail": 0,
+          "skipped": 0
+        },
+        "rule-cases": {
+          "pass": 15,
+          "fail": 0,
+          "skipped": 0
+        },
+        "source-reachable": {
+          "pass": 0,
+          "fail": 0,
+          "skipped": 15
+        },
+        "archive-verified": {
+          "pass": 0,
+          "fail": 12,
+          "skipped": 3
+        },
+        "claim-on-source": {
+          "pass": 0,
+          "fail": 15,
+          "skipped": 0
+        },
+        "purl-canonical": {
+          "pass": 15,
+          "fail": 0,
+          "skipped": 0
+        },
+        "range-sane": {
+          "pass": 15,
+          "fail": 0,
+          "skipped": 0
+        },
+        "no-conflict": {
+          "pass": 15,
+          "fail": 0,
+          "skipped": 0
+        },
+        "no-duplicate": {
+          "pass": 15,
+          "fail": 0,
+          "skipped": 0
+        },
+        "successor-valid": {
+          "pass": 1,
+          "fail": 0,
+          "skipped": 14
+        },
+        "date-on-source": {
+          "pass": 0,
+          "fail": 0,
+          "skipped": 14
+        }
+      }
+    },
+    "database": {
+      "rules": 196,
+      "passed": 0,
+      "blocked": 196,
+      "gates": {
+        "schema": {
+          "pass": 196,
+          "fail": 0,
+          "skipped": 0
+        },
+        "rule-cases": {
+          "pass": 107,
+          "fail": 0,
+          "skipped": 89
+        },
+        "source-reachable": {
+          "pass": 0,
+          "fail": 0,
+          "skipped": 196
+        },
+        "archive-verified": {
+          "pass": 0,
+          "fail": 24,
+          "skipped": 172
+        },
+        "claim-on-source": {
+          "pass": 0,
+          "fail": 196,
+          "skipped": 0
+        },
+        "purl-canonical": {
+          "pass": 196,
+          "fail": 0,
+          "skipped": 0
+        },
+        "range-sane": {
+          "pass": 196,
+          "fail": 0,
+          "skipped": 0
+        },
+        "no-conflict": {
+          "pass": 158,
+          "fail": 38,
+          "skipped": 0
+        },
+        "no-duplicate": {
+          "pass": 158,
+          "fail": 38,
+          "skipped": 0
+        },
+        "successor-valid": {
+          "pass": 32,
+          "fail": 0,
+          "skipped": 164
+        },
+        "date-on-source": {
+          "pass": 0,
+          "fail": 0,
+          "skipped": 196
+        }
+      }
+    },
+    "deno": {
+      "rules": 8,
+      "passed": 0,
+      "blocked": 8,
+      "gates": {
+        "schema": {
+          "pass": 8,
+          "fail": 0,
+          "skipped": 0
+        },
+        "rule-cases": {
+          "pass": 8,
+          "fail": 0,
+          "skipped": 0
+        },
+        "source-reachable": {
+          "pass": 0,
+          "fail": 0,
+          "skipped": 8
+        },
+        "archive-verified": {
+          "pass": 0,
+          "fail": 6,
+          "skipped": 2
+        },
+        "claim-on-source": {
+          "pass": 0,
+          "fail": 8,
+          "skipped": 0
+        },
+        "purl-canonical": {
+          "pass": 8,
+          "fail": 0,
+          "skipped": 0
+        },
+        "range-sane": {
+          "pass": 8,
+          "fail": 0,
+          "skipped": 0
+        },
+        "no-conflict": {
+          "pass": 8,
+          "fail": 0,
+          "skipped": 0
+        },
+        "no-duplicate": {
+          "pass": 8,
+          "fail": 0,
+          "skipped": 0
+        },
+        "successor-valid": {
+          "pass": 0,
+          "fail": 0,
+          "skipped": 8
+        },
+        "date-on-source": {
+          "pass": 0,
+          "fail": 0,
+          "skipped": 8
+        }
+      }
+    },
+    "dotnet": {
+      "rules": 827,
+      "passed": 0,
+      "blocked": 827,
+      "gates": {
+        "schema": {
+          "pass": 827,
+          "fail": 0,
+          "skipped": 0
+        },
+        "rule-cases": {
+          "pass": 827,
+          "fail": 0,
+          "skipped": 0
+        },
+        "source-reachable": {
+          "pass": 0,
+          "fail": 0,
+          "skipped": 827
+        },
+        "archive-verified": {
+          "pass": 0,
+          "fail": 8,
+          "skipped": 819
+        },
+        "claim-on-source": {
+          "pass": 0,
+          "fail": 827,
+          "skipped": 0
+        },
+        "purl-canonical": {
+          "pass": 827,
+          "fail": 0,
+          "skipped": 0
+        },
+        "range-sane": {
+          "pass": 827,
+          "fail": 0,
+          "skipped": 0
+        },
+        "no-conflict": {
+          "pass": 827,
+          "fail": 0,
+          "skipped": 0
+        },
+        "no-duplicate": {
+          "pass": 827,
+          "fail": 0,
+          "skipped": 0
+        },
+        "successor-valid": {
+          "pass": 442,
+          "fail": 133,
+          "skipped": 252
+        },
+        "date-on-source": {
+          "pass": 0,
+          "fail": 0,
+          "skipped": 33
+        }
+      }
+    },
+    "elixir": {
+      "rules": 7,
+      "passed": 0,
+      "blocked": 7,
+      "gates": {
+        "schema": {
+          "pass": 7,
+          "fail": 0,
+          "skipped": 0
+        },
+        "rule-cases": {
+          "pass": 7,
+          "fail": 0,
+          "skipped": 0
+        },
+        "source-reachable": {
+          "pass": 0,
+          "fail": 0,
+          "skipped": 7
+        },
+        "archive-verified": {
+          "pass": 0,
+          "fail": 3,
+          "skipped": 4
+        },
+        "claim-on-source": {
+          "pass": 0,
+          "fail": 7,
+          "skipped": 0
+        },
+        "purl-canonical": {
+          "pass": 7,
+          "fail": 0,
+          "skipped": 0
+        },
+        "range-sane": {
+          "pass": 7,
+          "fail": 0,
+          "skipped": 0
+        },
+        "no-conflict": {
+          "pass": 7,
+          "fail": 0,
+          "skipped": 0
+        },
+        "no-duplicate": {
+          "pass": 7,
+          "fail": 0,
+          "skipped": 0
+        },
+        "successor-valid": {
+          "pass": 0,
+          "fail": 1,
+          "skipped": 6
+        },
+        "date-on-source": {
+          "pass": 0,
+          "fail": 0,
+          "skipped": 4
+        }
+      }
+    },
+    "github-actions": {
+      "rules": 120,
+      "passed": 0,
+      "blocked": 120,
+      "gates": {
+        "schema": {
+          "pass": 120,
+          "fail": 0,
+          "skipped": 0
+        },
+        "rule-cases": {
+          "pass": 120,
+          "fail": 0,
+          "skipped": 0
+        },
+        "source-reachable": {
+          "pass": 0,
+          "fail": 0,
+          "skipped": 120
+        },
+        "archive-verified": {
+          "pass": 0,
+          "fail": 62,
+          "skipped": 58
+        },
+        "claim-on-source": {
+          "pass": 0,
+          "fail": 120,
+          "skipped": 0
+        },
+        "purl-canonical": {
+          "pass": 120,
+          "fail": 0,
+          "skipped": 0
+        },
+        "range-sane": {
+          "pass": 120,
+          "fail": 0,
+          "skipped": 0
+        },
+        "no-conflict": {
+          "pass": 120,
+          "fail": 0,
+          "skipped": 0
+        },
+        "no-duplicate": {
+          "pass": 120,
+          "fail": 0,
+          "skipped": 0
+        },
+        "successor-valid": {
+          "pass": 63,
+          "fail": 5,
+          "skipped": 52
+        },
+        "date-on-source": {
+          "pass": 0,
+          "fail": 0,
+          "skipped": 72
+        }
+      }
+    },
+    "go": {
+      "rules": 208,
+      "passed": 1,
+      "blocked": 207,
+      "gates": {
+        "schema": {
+          "pass": 208,
+          "fail": 0,
+          "skipped": 0
+        },
+        "rule-cases": {
+          "pass": 208,
+          "fail": 0,
+          "skipped": 0
+        },
+        "source-reachable": {
+          "pass": 1,
+          "fail": 0,
+          "skipped": 207
+        },
+        "archive-verified": {
+          "pass": 1,
+          "fail": 2,
+          "skipped": 205
+        },
+        "claim-on-source": {
+          "pass": 1,
+          "fail": 207,
+          "skipped": 0
+        },
+        "purl-canonical": {
+          "pass": 208,
+          "fail": 0,
+          "skipped": 0
+        },
+        "range-sane": {
+          "pass": 160,
+          "fail": 48,
+          "skipped": 0
+        },
+        "no-conflict": {
+          "pass": 208,
+          "fail": 0,
+          "skipped": 0
+        },
+        "no-duplicate": {
+          "pass": 208,
+          "fail": 0,
+          "skipped": 0
+        },
+        "successor-valid": {
+          "pass": 160,
+          "fail": 36,
+          "skipped": 12
+        },
+        "date-on-source": {
+          "pass": 0,
+          "fail": 0,
+          "skipped": 13
+        }
+      }
+    },
+    "infrastructure": {
+      "rules": 22,
+      "passed": 0,
+      "blocked": 22,
+      "gates": {
+        "schema": {
+          "pass": 22,
+          "fail": 0,
+          "skipped": 0
+        },
+        "rule-cases": {
+          "pass": 22,
+          "fail": 0,
+          "skipped": 0
+        },
+        "source-reachable": {
+          "pass": 0,
+          "fail": 0,
+          "skipped": 22
+        },
+        "archive-verified": {
+          "pass": 0,
+          "fail": 0,
+          "skipped": 22
+        },
+        "claim-on-source": {
+          "pass": 0,
+          "fail": 22,
+          "skipped": 0
+        },
+        "purl-canonical": {
+          "pass": 22,
+          "fail": 0,
+          "skipped": 0
+        },
+        "range-sane": {
+          "pass": 22,
+          "fail": 0,
+          "skipped": 0
+        },
+        "no-conflict": {
+          "pass": 18,
+          "fail": 4,
+          "skipped": 0
+        },
+        "no-duplicate": {
+          "pass": 18,
+          "fail": 4,
+          "skipped": 0
+        },
+        "successor-valid": {
+          "pass": 11,
+          "fail": 2,
+          "skipped": 9
+        },
+        "date-on-source": {
+          "pass": 0,
+          "fail": 0,
+          "skipped": 19
+        }
+      }
+    },
+    "java": {
+      "rules": 50,
+      "passed": 0,
+      "blocked": 50,
+      "gates": {
+        "schema": {
+          "pass": 50,
+          "fail": 0,
+          "skipped": 0
+        },
+        "rule-cases": {
+          "pass": 40,
+          "fail": 0,
+          "skipped": 10
+        },
+        "source-reachable": {
+          "pass": 0,
+          "fail": 0,
+          "skipped": 50
+        },
+        "archive-verified": {
+          "pass": 0,
+          "fail": 18,
+          "skipped": 32
+        },
+        "claim-on-source": {
+          "pass": 0,
+          "fail": 50,
+          "skipped": 0
+        },
+        "purl-canonical": {
+          "pass": 50,
+          "fail": 0,
+          "skipped": 0
+        },
+        "range-sane": {
+          "pass": 50,
+          "fail": 0,
+          "skipped": 0
+        },
+        "no-conflict": {
+          "pass": 48,
+          "fail": 2,
+          "skipped": 0
+        },
+        "no-duplicate": {
+          "pass": 48,
+          "fail": 2,
+          "skipped": 0
+        },
+        "successor-valid": {
+          "pass": 20,
+          "fail": 5,
+          "skipped": 25
+        },
+        "date-on-source": {
+          "pass": 0,
+          "fail": 0,
+          "skipped": 50
+        }
+      }
+    },
+    "kubernetes": {
+      "rules": 294,
+      "passed": 0,
+      "blocked": 294,
+      "gates": {
+        "schema": {
+          "pass": 294,
+          "fail": 0,
+          "skipped": 0
+        },
+        "rule-cases": {
+          "pass": 290,
+          "fail": 0,
+          "skipped": 4
+        },
+        "source-reachable": {
+          "pass": 0,
+          "fail": 0,
+          "skipped": 294
+        },
+        "archive-verified": {
+          "pass": 0,
+          "fail": 25,
+          "skipped": 269
+        },
+        "claim-on-source": {
+          "pass": 0,
+          "fail": 294,
+          "skipped": 0
+        },
+        "purl-canonical": {
+          "pass": 294,
+          "fail": 0,
+          "skipped": 0
+        },
+        "range-sane": {
+          "pass": 294,
+          "fail": 0,
+          "skipped": 0
+        },
+        "no-conflict": {
+          "pass": 265,
+          "fail": 29,
+          "skipped": 0
+        },
+        "no-duplicate": {
+          "pass": 265,
+          "fail": 29,
+          "skipped": 0
+        },
+        "successor-valid": {
+          "pass": 207,
+          "fail": 4,
+          "skipped": 83
+        },
+        "date-on-source": {
+          "pass": 0,
+          "fail": 0,
+          "skipped": 254
+        }
+      }
+    },
+    "nodejs": {
+      "rules": 83,
+      "passed": 0,
+      "blocked": 83,
+      "gates": {
+        "schema": {
+          "pass": 83,
+          "fail": 0,
+          "skipped": 0
+        },
+        "rule-cases": {
+          "pass": 11,
+          "fail": 0,
+          "skipped": 72
+        },
+        "source-reachable": {
+          "pass": 0,
+          "fail": 0,
+          "skipped": 83
+        },
+        "archive-verified": {
+          "pass": 0,
+          "fail": 0,
+          "skipped": 83
+        },
+        "claim-on-source": {
+          "pass": 0,
+          "fail": 83,
+          "skipped": 0
+        },
+        "purl-canonical": {
+          "pass": 83,
+          "fail": 0,
+          "skipped": 0
+        },
+        "range-sane": {
+          "pass": 83,
+          "fail": 0,
+          "skipped": 0
+        },
+        "no-conflict": {
+          "pass": 57,
+          "fail": 26,
+          "skipped": 0
+        },
+        "no-duplicate": {
+          "pass": 30,
+          "fail": 53,
+          "skipped": 0
+        },
+        "successor-valid": {
+          "pass": 10,
+          "fail": 61,
+          "skipped": 12
+        },
+        "date-on-source": {
+          "pass": 0,
+          "fail": 0,
+          "skipped": 83
+        }
+      }
+    },
+    "npm": {
+      "rules": 319,
+      "passed": 0,
+      "blocked": 319,
+      "gates": {
+        "schema": {
+          "pass": 319,
+          "fail": 0,
+          "skipped": 0
+        },
+        "rule-cases": {
+          "pass": 312,
+          "fail": 0,
+          "skipped": 7
+        },
+        "source-reachable": {
+          "pass": 0,
+          "fail": 0,
+          "skipped": 319
+        },
+        "archive-verified": {
+          "pass": 0,
+          "fail": 137,
+          "skipped": 182
+        },
+        "claim-on-source": {
+          "pass": 0,
+          "fail": 319,
+          "skipped": 0
+        },
+        "purl-canonical": {
+          "pass": 319,
+          "fail": 0,
+          "skipped": 0
+        },
+        "range-sane": {
+          "pass": 232,
+          "fail": 87,
+          "skipped": 0
+        },
+        "no-conflict": {
+          "pass": 312,
+          "fail": 7,
+          "skipped": 0
+        },
+        "no-duplicate": {
+          "pass": 312,
+          "fail": 7,
+          "skipped": 0
+        },
+        "successor-valid": {
+          "pass": 190,
+          "fail": 103,
+          "skipped": 26
+        },
+        "date-on-source": {
+          "pass": 0,
+          "fail": 0,
+          "skipped": 19
+        }
+      }
+    },
+    "osv": {
+      "rules": 2,
+      "passed": 0,
+      "blocked": 2,
+      "gates": {
+        "schema": {
+          "pass": 2,
+          "fail": 0,
+          "skipped": 0
+        },
+        "rule-cases": {
+          "pass": 2,
+          "fail": 0,
+          "skipped": 0
+        },
+        "source-reachable": {
+          "pass": 0,
+          "fail": 0,
+          "skipped": 2
+        },
+        "archive-verified": {
+          "pass": 0,
+          "fail": 1,
+          "skipped": 1
+        },
+        "claim-on-source": {
+          "pass": 0,
+          "fail": 2,
+          "skipped": 0
+        },
+        "purl-canonical": {
+          "pass": 2,
+          "fail": 0,
+          "skipped": 0
+        },
+        "range-sane": {
+          "pass": 2,
+          "fail": 0,
+          "skipped": 0
+        },
+        "no-conflict": {
+          "pass": 0,
+          "fail": 2,
+          "skipped": 0
+        },
+        "no-duplicate": {
+          "pass": 0,
+          "fail": 2,
+          "skipped": 0
+        },
+        "successor-valid": {
+          "pass": 2,
+          "fail": 0,
+          "skipped": 0
+        }
+      }
+    },
+    "php": {
+      "rules": 260,
+      "passed": 0,
+      "blocked": 260,
+      "gates": {
+        "schema": {
+          "pass": 260,
+          "fail": 0,
+          "skipped": 0
+        },
+        "rule-cases": {
+          "pass": 259,
+          "fail": 0,
+          "skipped": 1
+        },
+        "source-reachable": {
+          "pass": 0,
+          "fail": 0,
+          "skipped": 260
+        },
+        "archive-verified": {
+          "pass": 0,
+          "fail": 89,
+          "skipped": 171
+        },
+        "claim-on-source": {
+          "pass": 0,
+          "fail": 260,
+          "skipped": 0
+        },
+        "purl-canonical": {
+          "pass": 260,
+          "fail": 0,
+          "skipped": 0
+        },
+        "range-sane": {
+          "pass": 22,
+          "fail": 238,
+          "skipped": 0
+        },
+        "no-conflict": {
+          "pass": 250,
+          "fail": 10,
+          "skipped": 0
+        },
+        "no-duplicate": {
+          "pass": 250,
+          "fail": 10,
+          "skipped": 0
+        },
+        "successor-valid": {
+          "pass": 128,
+          "fail": 104,
+          "skipped": 28
+        },
+        "date-on-source": {
+          "pass": 0,
+          "fail": 0,
+          "skipped": 22
+        }
+      }
+    },
+    "python": {
+      "rules": 184,
+      "passed": 0,
+      "blocked": 184,
+      "gates": {
+        "schema": {
+          "pass": 184,
+          "fail": 0,
+          "skipped": 0
+        },
+        "rule-cases": {
+          "pass": 138,
+          "fail": 0,
+          "skipped": 46
+        },
+        "source-reachable": {
+          "pass": 0,
+          "fail": 0,
+          "skipped": 184
+        },
+        "archive-verified": {
+          "pass": 0,
+          "fail": 24,
+          "skipped": 160
+        },
+        "claim-on-source": {
+          "pass": 0,
+          "fail": 184,
+          "skipped": 0
+        },
+        "purl-canonical": {
+          "pass": 184,
+          "fail": 0,
+          "skipped": 0
+        },
+        "range-sane": {
+          "pass": 132,
+          "fail": 52,
+          "skipped": 0
+        },
+        "no-conflict": {
+          "pass": 119,
+          "fail": 65,
+          "skipped": 0
+        },
+        "no-duplicate": {
+          "pass": 119,
+          "fail": 65,
+          "skipped": 0
+        },
+        "successor-valid": {
+          "pass": 32,
+          "fail": 119,
+          "skipped": 33
+        },
+        "date-on-source": {
+          "pass": 0,
+          "fail": 0,
+          "skipped": 115
+        }
+      }
+    },
+    "ruby": {
+      "rules": 19,
+      "passed": 0,
+      "blocked": 19,
+      "gates": {
+        "schema": {
+          "pass": 19,
+          "fail": 0,
+          "skipped": 0
+        },
+        "rule-cases": {
+          "pass": 18,
+          "fail": 0,
+          "skipped": 1
+        },
+        "source-reachable": {
+          "pass": 0,
+          "fail": 0,
+          "skipped": 19
+        },
+        "archive-verified": {
+          "pass": 0,
+          "fail": 0,
+          "skipped": 19
+        },
+        "claim-on-source": {
+          "pass": 0,
+          "fail": 19,
+          "skipped": 0
+        },
+        "purl-canonical": {
+          "pass": 19,
+          "fail": 0,
+          "skipped": 0
+        },
+        "range-sane": {
+          "pass": 19,
+          "fail": 0,
+          "skipped": 0
+        },
+        "no-conflict": {
+          "pass": 15,
+          "fail": 4,
+          "skipped": 0
+        },
+        "no-duplicate": {
+          "pass": 15,
+          "fail": 4,
+          "skipped": 0
+        },
+        "successor-valid": {
+          "pass": 3,
+          "fail": 0,
+          "skipped": 16
+        },
+        "date-on-source": {
+          "pass": 0,
+          "fail": 0,
+          "skipped": 18
+        }
+      }
+    },
+    "rust": {
+      "rules": 7,
+      "passed": 0,
+      "blocked": 7,
+      "gates": {
+        "schema": {
+          "pass": 7,
+          "fail": 0,
+          "skipped": 0
+        },
+        "rule-cases": {
+          "pass": 7,
+          "fail": 0,
+          "skipped": 0
+        },
+        "source-reachable": {
+          "pass": 0,
+          "fail": 0,
+          "skipped": 7
+        },
+        "archive-verified": {
+          "pass": 0,
+          "fail": 3,
+          "skipped": 4
+        },
+        "claim-on-source": {
+          "pass": 0,
+          "fail": 7,
+          "skipped": 0
+        },
+        "purl-canonical": {
+          "pass": 7,
+          "fail": 0,
+          "skipped": 0
+        },
+        "range-sane": {
+          "pass": 7,
+          "fail": 0,
+          "skipped": 0
+        },
+        "no-conflict": {
+          "pass": 7,
+          "fail": 0,
+          "skipped": 0
+        },
+        "no-duplicate": {
+          "pass": 7,
+          "fail": 0,
+          "skipped": 0
+        },
+        "successor-valid": {
+          "pass": 0,
+          "fail": 3,
+          "skipped": 4
+        },
+        "date-on-source": {
+          "pass": 0,
+          "fail": 0,
+          "skipped": 3
+        }
+      }
+    },
+    "scala": {
+      "rules": 9,
+      "passed": 0,
+      "blocked": 9,
+      "gates": {
+        "schema": {
+          "pass": 9,
+          "fail": 0,
+          "skipped": 0
+        },
+        "rule-cases": {
+          "pass": 9,
+          "fail": 0,
+          "skipped": 0
+        },
+        "source-reachable": {
+          "pass": 0,
+          "fail": 0,
+          "skipped": 9
+        },
+        "archive-verified": {
+          "pass": 0,
+          "fail": 1,
+          "skipped": 8
+        },
+        "claim-on-source": {
+          "pass": 0,
+          "fail": 9,
+          "skipped": 0
+        },
+        "purl-canonical": {
+          "pass": 9,
+          "fail": 0,
+          "skipped": 0
+        },
+        "range-sane": {
+          "pass": 9,
+          "fail": 0,
+          "skipped": 0
+        },
+        "no-conflict": {
+          "pass": 9,
+          "fail": 0,
+          "skipped": 0
+        },
+        "no-duplicate": {
+          "pass": 9,
+          "fail": 0,
+          "skipped": 0
+        },
+        "successor-valid": {
+          "pass": 0,
+          "fail": 0,
+          "skipped": 9
+        },
+        "date-on-source": {
+          "pass": 0,
+          "fail": 0,
+          "skipped": 8
+        }
+      }
+    },
+    "serverless": {
+      "rules": 138,
+      "passed": 13,
+      "blocked": 125,
+      "gates": {
+        "schema": {
+          "pass": 138,
+          "fail": 0,
+          "skipped": 0
+        },
+        "rule-cases": {
+          "pass": 135,
+          "fail": 0,
+          "skipped": 3
+        },
+        "source-reachable": {
+          "pass": 18,
+          "fail": 0,
+          "skipped": 120
+        },
+        "archive-verified": {
+          "pass": 18,
+          "fail": 4,
+          "skipped": 116
+        },
+        "claim-on-source": {
+          "pass": 17,
+          "fail": 121,
+          "skipped": 0
+        },
+        "purl-canonical": {
+          "pass": 138,
+          "fail": 0,
+          "skipped": 0
+        },
+        "range-sane": {
+          "pass": 138,
+          "fail": 0,
+          "skipped": 0
+        },
+        "no-conflict": {
+          "pass": 138,
+          "fail": 0,
+          "skipped": 0
+        },
+        "no-duplicate": {
+          "pass": 138,
+          "fail": 0,
+          "skipped": 0
+        },
+        "successor-valid": {
+          "pass": 50,
+          "fail": 70,
+          "skipped": 18
+        },
+        "date-on-source": {
+          "pass": 17,
+          "fail": 0,
+          "skipped": 117
+        }
+      }
+    },
+    "shell": {
+      "rules": 8,
+      "passed": 0,
+      "blocked": 8,
+      "gates": {
+        "schema": {
+          "pass": 8,
+          "fail": 0,
+          "skipped": 0
+        },
+        "rule-cases": {
+          "pass": 8,
+          "fail": 0,
+          "skipped": 0
+        },
+        "source-reachable": {
+          "pass": 0,
+          "fail": 0,
+          "skipped": 8
+        },
+        "archive-verified": {
+          "pass": 0,
+          "fail": 7,
+          "skipped": 1
+        },
+        "claim-on-source": {
+          "pass": 0,
+          "fail": 8,
+          "skipped": 0
+        },
+        "purl-canonical": {
+          "pass": 8,
+          "fail": 0,
+          "skipped": 0
+        },
+        "range-sane": {
+          "pass": 8,
+          "fail": 0,
+          "skipped": 0
+        },
+        "no-conflict": {
+          "pass": 8,
+          "fail": 0,
+          "skipped": 0
+        },
+        "no-duplicate": {
+          "pass": 8,
+          "fail": 0,
+          "skipped": 0
+        },
+        "successor-valid": {
+          "pass": 0,
+          "fail": 0,
+          "skipped": 8
+        },
+        "date-on-source": {
+          "pass": 0,
+          "fail": 0,
+          "skipped": 8
+        }
+      }
+    },
+    "swift": {
+      "rules": 6,
+      "passed": 0,
+      "blocked": 6,
+      "gates": {
+        "schema": {
+          "pass": 6,
+          "fail": 0,
+          "skipped": 0
+        },
+        "rule-cases": {
+          "pass": 6,
+          "fail": 0,
+          "skipped": 0
+        },
+        "source-reachable": {
+          "pass": 0,
+          "fail": 0,
+          "skipped": 6
+        },
+        "archive-verified": {
+          "pass": 0,
+          "fail": 0,
+          "skipped": 6
+        },
+        "claim-on-source": {
+          "pass": 0,
+          "fail": 6,
+          "skipped": 0
+        },
+        "purl-canonical": {
+          "pass": 6,
+          "fail": 0,
+          "skipped": 0
+        },
+        "range-sane": {
+          "pass": 6,
+          "fail": 0,
+          "skipped": 0
+        },
+        "no-conflict": {
+          "pass": 6,
+          "fail": 0,
+          "skipped": 0
+        },
+        "no-duplicate": {
+          "pass": 6,
+          "fail": 0,
+          "skipped": 0
+        },
+        "successor-valid": {
+          "pass": 0,
+          "fail": 0,
+          "skipped": 6
+        },
+        "date-on-source": {
+          "pass": 0,
+          "fail": 0,
+          "skipped": 6
+        }
+      }
+    },
+    "terraform": {
+      "rules": 23,
+      "passed": 0,
+      "blocked": 23,
+      "gates": {
+        "schema": {
+          "pass": 23,
+          "fail": 0,
+          "skipped": 0
+        },
+        "rule-cases": {
+          "pass": 23,
+          "fail": 0,
+          "skipped": 0
+        },
+        "source-reachable": {
+          "pass": 0,
+          "fail": 0,
+          "skipped": 23
+        },
+        "archive-verified": {
+          "pass": 0,
+          "fail": 0,
+          "skipped": 23
+        },
+        "claim-on-source": {
+          "pass": 0,
+          "fail": 23,
+          "skipped": 0
+        },
+        "purl-canonical": {
+          "pass": 23,
+          "fail": 0,
+          "skipped": 0
+        },
+        "range-sane": {
+          "pass": 23,
+          "fail": 0,
+          "skipped": 0
+        },
+        "no-conflict": {
+          "pass": 23,
+          "fail": 0,
+          "skipped": 0
+        },
+        "no-duplicate": {
+          "pass": 23,
+          "fail": 0,
+          "skipped": 0
+        },
+        "successor-valid": {
+          "pass": 0,
+          "fail": 5,
+          "skipped": 18
+        },
+        "date-on-source": {
+          "pass": 0,
+          "fail": 0,
+          "skipped": 23
+        }
+      }
+    }
+  },
+  "gates": {
+    "schema": {
+      "pass": 2919,
+      "fail": 0,
+      "skipped": 0
+    },
+    "rule-cases": {
+      "pass": 2679,
+      "fail": 0,
+      "skipped": 240
+    },
+    "source-reachable": {
+      "pass": 19,
+      "fail": 0,
+      "skipped": 2900
+    },
+    "archive-verified": {
+      "pass": 19,
+      "fail": 444,
+      "skipped": 2456
+    },
+    "claim-on-source": {
+      "pass": 18,
+      "fail": 2901,
+      "skipped": 0
+    },
+    "purl-canonical": {
+      "pass": 2919,
+      "fail": 0,
+      "skipped": 0
+    },
+    "range-sane": {
+      "pass": 2494,
+      "fail": 425,
+      "skipped": 0
+    },
+    "no-conflict": {
+      "pass": 2722,
+      "fail": 197,
+      "skipped": 0
+    },
+    "no-duplicate": {
+      "pass": 2695,
+      "fail": 224,
+      "skipped": 0
+    },
+    "successor-valid": {
+      "pass": 1364,
+      "fail": 659,
+      "skipped": 896
+    },
+    "date-on-source": {
+      "pass": 17,
+      "fail": 0,
+      "skipped": 1198
+    }
+  },
+  "locations": {
+    "go.module.github.com.azure.go.autorest.autorest.azure.cli.deprecated": "https://proxy.golang.org/github.com/!azure/go-autorest/autorest/azure/cli/@v/v0.4.7.mod#/module/deprecated",
+    "serverless.aws-lambda.nodejs24.x": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html: nodejs24.x | Deprecation date: Apr 30, 2028",
+    "serverless.aws-lambda.python3.14": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html: python3.14 | Deprecation date: Jun 30, 2029",
+    "serverless.aws-lambda.python3.13": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html: python3.13 | Deprecation date: Jun 30, 2029",
+    "serverless.aws-lambda.python3.12": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html: python3.12 | Deprecation date: Oct 31, 2028",
+    "serverless.aws-lambda.python3.11": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html: python3.11 | Deprecation date: Jun 30, 2027",
+    "serverless.aws-lambda.java25": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html: java25 | Deprecation date: Jun 30, 2029",
+    "serverless.aws-lambda.java21": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html: java21 | Deprecation date: Jun 30, 2029",
+    "serverless.aws-lambda.java17.al2023": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html: java17.al2023 | Deprecation date: Jun 30, 2029",
+    "serverless.aws-lambda.java11.al2023": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html: java11.al2023 | Deprecation date: Jun 30, 2029",
+    "serverless.aws-lambda.java8.al2023": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html: java8.al2023 | Deprecation date: Jun 30, 2029",
+    "serverless.aws-lambda.java17": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html: java17 | Deprecation date: Jun 30, 2027",
+    "serverless.aws-lambda.java11": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html: java11 | Deprecation date: Jun 30, 2027",
+    "serverless.aws-lambda.java8.al2": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html: java8.al2 | Deprecation date: Jun 30, 2027",
+    "serverless.aws-lambda.dotnet10": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html: dotnet10 | Deprecation date: Nov 14, 2028",
+    "serverless.aws-lambda.ruby4.0": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html: ruby4.0 | Deprecation date: Mar 31, 2029",
+    "serverless.aws-lambda.ruby3.4": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html: ruby3.4 | Deprecation date: Mar 31, 2028",
+    "serverless.aws-lambda.ruby3.3": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html: ruby3.3 | Deprecation date: Mar 31, 2027"
+  }
+}

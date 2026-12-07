@@ -247,7 +247,11 @@ Every rule carries review metadata in `provenance`. Automated review is accepted
 | `importerVersion` | no | Version string of the importer tool that drafted the rule. |
 | `checks` | no | Recorded `check`, `result`, UTC day `at` and versioned `tool` (`name@version` or `name@commit`) for each evidence check. |
 
-Checks can be `schema`, `rule-cases`, `source-reachable`, `date-on-source`, `archive-verified`, `second-source` or `vendor-drift`. The result is `pass`, `fail` or `skipped`. Record a pass only when the check ran successfully. The backfill counts skipped checks in its report and omits those outcomes from stored trails.
+Each check keeps the `check`, `result`, `at` and `tool` fields. The result is `pass`, `fail` or `skipped`. The [required gate map](https://github.com/velella-sh/ebb/blob/main/tools/rule-checks/gates.ts) covers schema, cases, reachability, archiving, claim and date evidence, PURL and VERS, disagreements, duplicates, and successors. Historical `second-source` and `vendor-drift` checks are also supported.
+
+After building, run `node dist/tools/review-trail.js --write <rule-id>` to replay the checks. For a registry flag, `--recording <file>` imports successful cited responses from a real importer recording. The evidence file holds the response URL, SHA-256, capture day and original body, with JSON pointers to the specific flags. The Go and Maven parsers project their text responses into JSON pointer targets while hashing the original text. For an HTML claim, capture the cited page and archive in the evidence file and configure its locator in `tools/vendor-drift/locators.json`. The locator identifies the version and event in one block and checks the deadline there. Free-form migration steps and notes are outside the claim.
+
+The review command sets `provenance.reviewer` to `ebb-gates@<version>` when every required gate passes. Human review history stays in `provenance.reviewers`. CI recomputes the outcomes for new or changed claims. A skipped gate leaves the rule unapproved. The initial audit retains existing rules with unavailable or conflicting evidence and records their results in `provenance.checks`. See `metrics/gates/baseline.json` for counts and `metrics/gates/failures.json` for the reason behind each failure or skip. A vendor-page claim with ambiguous text cannot earn automated confirmation.
 
 ### Source-scoped rules
 
@@ -449,7 +453,7 @@ versions and the event from the cited source before adding an absence marker.
 - Every rule needs an authoritative, versioned source: maintainer release notes, an official support or end-of-life policy, a registry deprecation flag, or platform documentation.
 - Never infer lifecycle status from popularity, download counts, or a newer version existing.
 - Dates, affected versions, and replacements must match the source. If the source is ambiguous, say so in the pull request.
-- New rules must record passing schema and source reachability checks. A dated rule also needs its date checked against the source. A source may include a verified archive and its capture date.
+- New and substantively changed rules must pass the versioned evidence gates, including the deadline gate for dated claims. Record the source response and a verified archive so CI can replay the evidence.
 
 ## Validation
 

@@ -95,12 +95,17 @@ This valid rule example uses the registry’s `npm.package.left-pad.deprecated` 
     ],
     "method": "manual",
     "checks": [
-      {
-        "check": "schema",
-        "result": "pass",
-        "at": "2026-12-05",
-        "tool": "review-trail@cee2d49"
-      }
+      {"check": "schema", "result": "pass", "at": "2026-12-05", "tool": "review-trail@cee2d49"},
+      {"check": "schema", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1"},
+      {"check": "rule-cases", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1"},
+      {"check": "source-reachable", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1"},
+      {"check": "archive-verified", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1"},
+      {"check": "claim-on-source", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1"},
+      {"check": "purl-canonical", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1"},
+      {"check": "range-sane", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1"},
+      {"check": "no-conflict", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1"},
+      {"check": "no-duplicate", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1"},
+      {"check": "successor-valid", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1"}
     ]
   },
   "x-npm": {

@@ -26,7 +26,8 @@ export async function runRuleChecks(
   for (const entry of (await readdir(directory, { withFileTypes: true })).sort((a, b) =>
     a.name.localeCompare(b.name),
   )) {
-    if (!entry.isFile() || !/\.(?:[cm]?js|ts)$/.test(entry.name) || /^index\.|\.d\.ts$/.test(entry.name)) continue;
+    if (!entry.isFile() || !/\.(?:[cm]?js|ts)$/.test(entry.name) || /^(?:index|gates)\.|\.d\.ts$/.test(entry.name))
+      continue;
     const { default: check } = (await import(pathToFileURL(resolve(directory, entry.name)).href)) as {
       default: RuleCheck;
     };

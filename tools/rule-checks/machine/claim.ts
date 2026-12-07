@@ -1,0 +1,253 @@
+import { purlIdentity, parsePurl } from "../../../src/purl.js";
+import type { RegistryV2Rule } from "../../../src/registry.js";
+import { parseVers, validateVersVersions, versContains } from "../../../src/vers.js";
+import { evaluateJsonPointer } from "../../check-sources.js";
+import { goModUrl, goModulePurl, moduleInfo } from "../../importers/go-mod.js";
+import { pomUrl, relocationOf } from "../../importers/java-2.js";
+import { packageMetadataUrl, registryUrl } from "../../importers/npm.js";
+import { PACKAGIST_LIST_URL } from "../../importers/packagist-list.js";
+import { simpleUrl } from "../../importers/pypi.js";
+import type { RuleKind } from "../gates.js";
+
+export type Capture = { url: string; sha256: string; body: string; at: string; finalUrl?: string };
+export type ClaimReference = { url: string; sha256: string; pointer: string };
+
+export const pointerToken = (value: string) => value.replaceAll("~", "~0").replaceAll("/", "~1");
+
+function provider(url: string) {
+  try {
+    const source = new URL(url);
+    if (source.protocol !== "https:" || source.port || source.username || source.password) return;
+    if (source.hostname === "registry.npmjs.org") return "npm";
+    if (source.hostname === "pypi.org" && /^\/(?:simple\/[^/]+\/|pypi\/[^/]+\/json)$/.test(source.pathname))
+      return "pypi";
+    if (source.hostname === "api.nuget.org" && source.pathname.startsWith("/v3/registration5-gz-semver2/"))
+      return "nuget";
+    if (url === PACKAGIST_LIST_URL || source.hostname === "repo.packagist.org") return "composer";
+    if (source.hostname === "proxy.golang.org" && source.pathname.endsWith(".mod")) return "golang";
+    if (source.hostname === "api.osv.dev" && /^\/v1\/vulns\/RUSTSEC-/.test(source.pathname)) return "cargo";
+    if (source.hostname === "repo1.maven.org" && source.pathname.endsWith(".pom")) return "maven";
+  } catch {
+    return;
+  }
+}
+
+export function ruleKind(rule: RegistryV2Rule, references: readonly ClaimReference[]): RuleKind {
+  return references.length || rule.sources.some(({ url }) => provider(url)) ? "registry-flag" : "vendor-page";
+}
+
+// Text formats get a narrowly scoped JSON projection. The SHA-256 always covers the original bytes.
+export function claimDocument(url: string, body: string): unknown {
+  if (provider(url) === "golang") return { module: moduleInfo(body) };
+  if (provider(url) === "maven") return { project: { distributionManagement: { relocation: relocationOf(body) } } };
+  return JSON.parse(body);
+}
+
+const text = (value: unknown) => typeof value === "string" && value.trim().length > 0;
+const json = (document: unknown, pointer: string) => evaluateJsonPointer(document, pointer);
+type Scope = "all" | string[];
+
+function readFlag(rule: RegistryV2Rule, url: string, pointer: string, document: unknown): Scope | undefined {
+  const { type, namespace, name } = parsePurl(rule.purl);
+  const pkg = namespace ? `${namespace}/${name}` : name;
+  const registry = provider(url);
+  if (registry !== type) return;
+  const value = json(document, pointer);
+  const source = new URL(url);
+  switch (registry) {
+    case "npm": {
+      if (rule.event !== "deprecated" || !text(value) || json(document, "/name") !== pkg) return;
+      if (url === registryUrl(pkg) && pointer === "/deprecated") {
+        const version = json(document, "/version");
+        if (typeof version === "string") return [version];
+      }
+      if (url === packageMetadataUrl(pkg)) {
+        const token = /^\/versions\/([^/]+)\/deprecated$/.exec(pointer)?.[1];
+        const version = token?.replace(/~1/g, "/").replace(/~0/g, "~");
+        if (version) return [version];
+      }
+      return;
+    }
+    case "pypi": {
+      if (
+        url === simpleUrl(pkg) &&
+        pointer === "/project-status/status" &&
+        typeof json(document, "/name") === "string"
+      ) {
+        if (simpleUrl(json(document, "/name") as string) !== url) return;
+        const event = value === "archived" ? "end-of-life" : value === "quarantined" ? "removed" : value;
+        if (event === rule.event && value !== "active") return "all";
+      }
+      if (
+        source.pathname === `/pypi/${name}/json` &&
+        /^\/info\/classifiers\/\d+$/.test(pointer) &&
+        value === "Development Status :: 7 - Inactive" &&
+        typeof json(document, "/info/name") === "string" &&
+        simpleUrl(json(document, "/info/name") as string) === simpleUrl(name) &&
+        rule.event === "deprecated"
+      )
+        return "all";
+      return;
+    }
+    case "nuget": {
+      const match = /^(.*\/catalogEntry)\/deprecation$/.exec(pointer);
+      if (!match || rule.event !== "deprecated" || !value || typeof value !== "object") return;
+      const reasons = json(document, `${pointer}/reasons`);
+      const id = json(document, `${match[1]}/id`);
+      const version = json(document, `${match[1]}/version`);
+      if (
+        (id === undefined || (typeof id === "string" && id.toLowerCase() === name.toLowerCase())) &&
+        source.pathname.split("/")[3] === name.toLowerCase() &&
+        typeof version === "string" &&
+        Array.isArray(reasons) &&
+        reasons.some((reason) => ["Legacy", "CriticalBugs", "Other"].includes(String(reason)))
+      )
+        return [version];
+      return;
+    }
+    case "composer":
+      if (
+        url === PACKAGIST_LIST_URL &&
+        rule.event === "deprecated" &&
+        ["package", "packages"].some((key) => pointer === `/${key}/${pointerToken(pkg)}/abandoned`) &&
+        (value === true || text(value))
+      )
+        return "all";
+      return;
+    case "golang": {
+      const module = json(document, "/module/module");
+      const version = /\/@v\/([^/]+)\.mod$/.exec(source.pathname)?.[1];
+      if (
+        version &&
+        typeof module === "string" &&
+        purlIdentity(goModulePurl(module)) === rule.purl &&
+        goModUrl(module, version) === url &&
+        rule.event === "deprecated" &&
+        pointer === "/module/deprecated" &&
+        text(value)
+      )
+        return "all";
+      return;
+    }
+    case "cargo": {
+      const affected = /^\/affected\/\d+\/database_specific\/informational$/.exec(pointer);
+      const id = source.pathname.split("/").at(-1);
+      const parent = affected ? pointer.split("/").slice(0, 3).join("/") : "";
+      if (
+        affected &&
+        json(document, "/id") === id &&
+        value === "unmaintained" &&
+        json(document, `${parent}/package/name`) === name &&
+        json(document, `${parent}/package/ecosystem`) === "crates.io" &&
+        ["0", "0.0.0-0"].includes(String(json(document, `${parent}/ranges/0/events/0/introduced`))) &&
+        (json(document, `${parent}/ranges/0/events`) as unknown[])?.length === 1 &&
+        (json(document, `${parent}/ranges`) as unknown[])?.length === 1 &&
+        json(document, "/withdrawn") === undefined &&
+        rule.event === "deprecated"
+      )
+        return "all";
+      return;
+    }
+    case "maven": {
+      const version = source.pathname.split("/").at(-2);
+      const group = json(document, `${pointer}/group`) ?? namespace;
+      const artifact = json(document, `${pointer}/artifact`) ?? name;
+      if (
+        namespace &&
+        version &&
+        url === pomUrl(namespace, name, version) &&
+        pointer === "/project/distributionManagement/relocation" &&
+        value &&
+        (group !== namespace || artifact !== name) &&
+        rule.event === "deprecated"
+      )
+        return [version];
+      return;
+    }
+  }
+}
+
+export function registryClaim(
+  rule: RegistryV2Rule,
+  references: readonly ClaimReference[],
+  captures: ReadonlyMap<string, Capture>,
+): { reason?: string; packageWide: boolean; location?: string } {
+  if (!references.length) return { reason: "No recorded registry flag pointer", packageWide: false };
+  const versions = new Set<string>();
+  let packageWide = false;
+  try {
+    for (const { url, sha256, pointer } of references) {
+      const capture = captures.get(url);
+      if (capture?.sha256 !== sha256 || !rule.sources.some((source) => source.url === url))
+        return { reason: `Missing or mismatched response SHA-256 for ${url}`, packageWide: false };
+      if (!/^\/(?:[^~]|~[01])*$/.test(pointer))
+        return { reason: `Invalid JSON pointer ${pointer}`, packageWide: false };
+      const supported = readFlag(rule, url, pointer, claimDocument(url, capture.body));
+      if (!supported) return { reason: `Flag ${url}#${pointer} does not support the claim`, packageWide: false };
+      if (supported === "all") packageWide = true;
+      else for (const version of supported) versions.add(version);
+    }
+    const range = parseVers(rule.vers);
+    validateVersVersions(range);
+    const exact =
+      !range.all &&
+      range.constraints.every(
+        ({ comparator, version }) =>
+          comparator === "=" &&
+          [...versions].some((observed) =>
+            versContains({ ...range, constraints: [{ comparator, version }] }, observed),
+          ),
+      );
+    if (!packageWide && !exact) return { reason: "Recorded flags do not cover the claimed VERS range", packageWide };
+    return { packageWide, location: references.map(({ url, pointer }) => `${url}#${pointer}`).join(", ") };
+  } catch {
+    return { reason: "Malformed registry response, identity or range", packageWide: false };
+  }
+}
+
+/** Return the RFC 6901 locations an importer could have used, with text formats projected by claimDocument. */
+export function recordedClaimPointers(url: string, body: string): string[] {
+  if (!provider(url)) return [];
+  let document: unknown;
+  try {
+    document = claimDocument(url, body);
+  } catch {
+    return [];
+  }
+  const pointers: string[] = [];
+  const visit = (value: unknown, path: string, key: string) => {
+    if (value === undefined || value === null || value === false) return;
+    if (
+      ["deprecated", "deprecation", "abandoned", "relocation", "informational"].includes(key) ||
+      path === "/project-status/status" ||
+      (path.startsWith("/info/classifiers/") && value === "Development Status :: 7 - Inactive")
+    ) {
+      pointers.push(path);
+      return;
+    }
+    if (typeof value === "object") {
+      for (const [child, entry] of Object.entries(value)) visit(entry, `${path}/${pointerToken(child)}`, child);
+    }
+  };
+  visit(document, "", "");
+  return pointers.sort();
+}
+
+export function matchingClaimReferences(
+  rule: RegistryV2Rule,
+  captures: ReadonlyMap<string, Capture>,
+): ClaimReference[] {
+  return rule.sources.flatMap(({ url }) => {
+    const capture = captures.get(url);
+    if (!capture || !provider(url)) return [];
+    const pointers = recordedClaimPointers(url, capture.body);
+    if (!pointers.length) return [];
+    const document = claimDocument(url, capture.body);
+    return pointers
+      .filter((pointer) => {
+        const supported = readFlag(rule, url, pointer, document);
+        return supported === "all" || supported?.some((version) => versContains(rule.vers, version));
+      })
+      .map((pointer) => ({ url, sha256: capture.sha256, pointer }));
+  });
+}

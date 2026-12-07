@@ -1,6 +1,8 @@
+import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 
 import { isIsoDate } from "../../src/registry.js";
+import { recordedClaimPointers } from "../rule-checks/machine/claim.js";
 import { isoDate } from "./canonical.js";
 import { ImporterError } from "./types.js";
 import type { FetchOptions, ImporterContext } from "./types.js";
@@ -14,6 +16,10 @@ export interface RecordedResponse {
   requestBody?: string;
   /** The response body, for a successful request. */
   body?: string;
+  /** SHA-256 of the UTF-8 bytes saved with this response. */
+  sha256?: string;
+  /** JSON pointers to possible lifecycle flags in that response. */
+  claimPointers?: string[];
   /** The failure message, for a request that failed (for example `GET ... failed: HTTP 404`). */
   error?: string;
 }
@@ -56,7 +62,7 @@ export function recordingContext(inner: ImporterContext): {
         };
         try {
           const body = await inner.fetchText(url, options);
-          responses.set(key, { ...meta, body });
+          responses.set(key, { ...meta, body, ...responseEvidence(url, body) });
           return body;
         } catch (error) {
           responses.set(key, { ...meta, error: (error as Error).message });
@@ -120,6 +126,17 @@ export function validateRecording(value: unknown): Recording {
       fail(`responses[${index}].requestBody must be a string`);
     if ((response.body === undefined) === (response.error === undefined))
       fail(`responses[${index}] needs exactly one of body or error`);
+    if (
+      response.sha256 !== undefined &&
+      (typeof response.body !== "string" || responseEvidence(response.url, response.body).sha256 !== response.sha256)
+    )
+      fail(`responses[${index}] has a mismatched SHA-256`);
+    if (
+      response.claimPointers !== undefined &&
+      (!Array.isArray(response.claimPointers) ||
+        response.claimPointers.some((pointer) => typeof pointer !== "string" || !pointer.startsWith("/")))
+    )
+      fail(`responses[${index}] has invalid claim pointers`);
     const key = keyOf(response.url, response.accept, response.requestBody);
     if (seen.has(key)) fail(`responses[${index}] repeats ${response.url}`);
     seen.add(key);
@@ -150,16 +167,28 @@ export function redactCredentials(text: string): string {
   return CREDENTIAL_PATTERNS.reduce((redacted, pattern) => redacted.replace(pattern, REDACTED), text);
 }
 
+function responseEvidence(url: string, body: string) {
+  const claimPointers = recordedClaimPointers(url, body);
+  return {
+    sha256: createHash("sha256").update(body).digest("hex"),
+    ...(claimPointers.length ? { claimPointers } : {}),
+  };
+}
+
 function redactRecording(recording: Recording): Recording {
   return {
     ...recording,
-    responses: recording.responses.map((response) => ({
-      ...response,
-      url: redactCredentials(response.url),
-      ...(response.requestBody === undefined ? {} : { requestBody: redactCredentials(response.requestBody) }),
-      ...(response.body === undefined ? {} : { body: redactCredentials(response.body) }),
-      ...(response.error === undefined ? {} : { error: redactCredentials(response.error) }),
-    })),
+    responses: recording.responses.map(({ sha256: _sha256, claimPointers: _pointers, ...response }) => {
+      const url = redactCredentials(response.url);
+      const body = response.body === undefined ? undefined : redactCredentials(response.body);
+      return {
+        ...response,
+        url,
+        ...(response.requestBody === undefined ? {} : { requestBody: redactCredentials(response.requestBody) }),
+        ...(body === undefined ? {} : { body, ...responseEvidence(url, body) }),
+        ...(response.error === undefined ? {} : { error: redactCredentials(response.error) }),
+      };
+    }),
   };
 }
 

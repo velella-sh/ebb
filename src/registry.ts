@@ -57,6 +57,12 @@ const provenanceCheckNames = [
   "archive-verified",
   "second-source",
   "vendor-drift",
+  "claim-on-source",
+  "purl-canonical",
+  "range-sane",
+  "no-conflict",
+  "no-duplicate",
+  "successor-valid",
 ] as const;
 const provenanceCheckResults = ["pass", "fail", "skipped"] as const;
 const checkTool = /^[^@\s]+@(?:v?[0-9]+(?:[.][0-9]+)*(?:[-+][A-Za-z0-9.-]+(?:\+[A-Za-z0-9.-]+)*)?|[0-9a-fA-F]{7,64})$/;

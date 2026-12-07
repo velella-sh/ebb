@@ -20,6 +20,9 @@ import {
 } from "./check-sources.js";
 import { matchingRules, readCases } from "./rule-cases.js";
 import { containsDate } from "./source-date.js";
+import { importGateRecording } from "./rule-checks/machine/recording.js";
+import { writeMachineTrails } from "./rule-checks/machine/backfill.js";
+import { execFileSync } from "node:child_process";
 
 type Entry = NonNullable<Provenance["checks"]>[number];
 type Result = Entry["result"];
@@ -165,7 +168,10 @@ export function evidenceChecks(rule: RegistryV2Rule, evidence: Evidence, tool: s
 
 export function refreshChecks(rule: RegistryV2Rule, entries: readonly Entry[], today: string, window: number): Entry[] {
   const previous = rule.provenance.checks ?? [];
-  const replaced = new Map(previous.map((entry) => [entry.check, entry]));
+  const machine = previous.filter(({ tool }) => tool.startsWith("ebb-gates@"));
+  const replaced = new Map(
+    previous.filter(({ tool }) => !tool.startsWith("ebb-gates@")).map((entry) => [entry.check, entry]),
+  );
   for (const entry of entries) {
     const current = replaced.get(entry.check);
     if (
@@ -175,7 +181,7 @@ export function refreshChecks(rule: RegistryV2Rule, entries: readonly Entry[], t
     )
       replaced.set(entry.check, entry);
   }
-  return [...replaced.values()];
+  return [...replaced.values(), ...machine];
 }
 
 async function observeSources(rules: readonly RegistryV2Rule[]): Promise<Map<string, SourceObservation>> {
@@ -297,12 +303,53 @@ async function main() {
       revision: { type: "string" },
       refresh: { type: "boolean" },
       write: { type: "boolean" },
+      baseline: { type: "boolean" },
+      at: { type: "string" },
+      base: { type: "string" },
+      recording: { type: "string" },
     },
     allowPositionals: true,
   });
+  const today = values.at ?? new Date().toISOString().slice(0, 10);
+  if (!values.refresh && !values.report && !values.live) {
+    const existingIds = new Set<string>();
+    const root = process.cwd();
+    const base = values.base ?? "origin/main";
+    if (values.recording) {
+      if (!values.write || values.baseline) throw new Error("--recording requires --write and specific rule IDs.");
+      await importGateRecording(root, values.recording, positionals);
+    }
+    if (!values.baseline) {
+      const paths = execFileSync("git", ["ls-tree", "-r", "--name-only", base, "registry"], {
+        cwd: root,
+        encoding: "utf8",
+      })
+        .split("\n")
+        .filter((file) => /^registry\/[^/]+\.json$/.test(file));
+      for (const path of paths) {
+        const previous = JSON.parse(
+          execFileSync("git", ["show", `${base}:${path}`], {
+            cwd: root,
+            encoding: "utf8",
+            maxBuffer: 16 * 1024 * 1024,
+          }),
+        ) as { rules?: RegistryV2Rule[] };
+        for (const { id } of previous.rules ?? []) existingIds.add(id);
+      }
+    }
+    const result = await writeMachineTrails(root, {
+      today,
+      ids: positionals,
+      existingIds,
+      ...(values.write ? { write: true } : {}),
+      ...(values.baseline ? { baseline: true } : {}),
+    });
+    console.log(JSON.stringify(result, null, 2));
+    return;
+  }
   const report = values.report ? (JSON.parse(await readFile(values.report, "utf8")) as SourceReport) : undefined;
   const result = await writeReviewTrails(process.cwd(), {
-    today: new Date().toISOString().slice(0, 10),
+    today,
     ids: positionals,
     ...(values.revision ? { revision: values.revision } : {}),
     ...(report ? { report } : {}),

@@ -7,7 +7,7 @@ permalink: /size/
 
 # Package Size and Budget
 
-The npm package has no runtime dependencies. CI enforces both limits in [package.json](https://github.com/velella-sh/ebb/blob/main/package.json). The compressed npm tarball may be at most 800,000 bytes (`ebb.sizeBudget`). Its extracted files may total at most 9,000,000 bytes (`ebb.unpackedSizeBudget`).
+The npm package has no runtime dependencies. The machine-gate backfill adds the check results of 2,919 rules to the packed registry and site data. The initial measurement was 816,029 bytes packed, 11,339,442 unpacked, 483,829 for the gzipped static API aggregate, and 22,371,928 for site data. CI enforces both limits in [package.json](https://github.com/velella-sh/ebb/blob/main/package.json). The compressed npm tarball may be at most 830,000 bytes (`ebb.sizeBudget`). Its extracted files may total at most 11,500,000 bytes (`ebb.unpackedSizeBudget`).
 
 Consumers can import `@velella/ebb/data/<ecosystem>` to bundle a single ecosystem. See the [dated performance measurements](/benchmarks/) for application bundle sizes and timings.
 
