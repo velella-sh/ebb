@@ -45,7 +45,7 @@ jobs:
           mkdir "$RUNNER_TEMP/site-tools"
           cd "$RUNNER_TEMP/site-tools"
           npm init -y >/dev/null
-          npm install --no-audit --no-fund --save-exact @velella/mizzen@0.2.9 @velella/lateen@0.2.8 @velella/ebb@0.2.0 playwright@1.65.1
+          npm install --no-audit --no-fund --save-exact @velella/mizzen@0.2.10 @velella/lateen@0.2.8 @velella/ebb@0.2.0 playwright@1.65.1
       - name: Install dependencies
         run: npm ci
       - name: Publish coverage tables into the docs

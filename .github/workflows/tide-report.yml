@@ -83,7 +83,7 @@ jobs:
           printf 'TIDE_SITE_TOOLS=%s/node_modules\n' "$site_tools" >> "$GITHUB_ENV"
           cd "$site_tools"
           npm init -y >/dev/null
-          npm install --no-audit --no-fund --save-exact @velella/mizzen@0.2.8 @velella/lateen@0.2.8 @velella/ebb@0.2.0
+          npm install --no-audit --no-fund --save-exact @velella/mizzen@0.2.10 @velella/lateen@0.2.8 @velella/ebb@0.2.0
       - name: Use the site’s signed data pin
         env:
           REQUESTED_MONTH: ${{ needs.period.outputs.month }}
