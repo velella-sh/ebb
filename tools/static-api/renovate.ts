@@ -49,6 +49,15 @@ function referenceDay(stamp: string): string {
   return stamp.slice(0, 10);
 }
 
+function isRepositoryHost(url: string): boolean {
+  try {
+    const { hostname, protocol } = new URL(url);
+    return (protocol === "https:" || protocol === "http:") && (hostname === "github.com" || hostname === "gitlab.com");
+  } catch {
+    return false;
+  }
+}
+
 export function deriveUrls(
   purl: string,
   rules: readonly RegistryV2Rule[],
@@ -60,14 +69,10 @@ export function deriveUrls(
     for (const src of rule.sources ?? []) {
       if (!src.url) continue;
       const url = src.url;
-      const parsedUrl = URL.parse(url);
-      const repositoryHost =
-        (parsedUrl?.protocol === "https:" || parsedUrl?.protocol === "http:") &&
-        (parsedUrl.hostname === "github.com" || parsedUrl.hostname === "gitlab.com");
       const lowerTitle = (src.title ?? "").toLowerCase();
       if (
         !sourceUrl &&
-        (repositoryHost ||
+        (isRepositoryHost(url) ||
           lowerTitle.includes("source") ||
           lowerTitle.includes("repo") ||
           lowerTitle.includes("repository"))

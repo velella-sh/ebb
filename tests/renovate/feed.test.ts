@@ -132,6 +132,7 @@ test("prefers sources hosted by GitHub or GitLab over URLs that only mention the
     const rule = {
       ...FIXTURE_RULES[0]!,
       sources: [
+        { url: "invalid github.com URL", title: "Release notes" },
         { url: "https://example.test/github.com/project", title: "Release notes" },
         { url: "https://gitlab.com.example.test/project", title: "Release notes" },
         { url: repository, title: "Release notes" },
