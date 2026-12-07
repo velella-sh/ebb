@@ -1,0 +1,146 @@
+{
+  "date": "2026-12-07",
+  "packageVersion": "0.2.2",
+  "runUrl": "https://github.com/velella-sh/ebb/actions/runs/47794579855",
+  "recording": "/ebb/demo/terminal.svg",
+  "runners": [
+    {
+      "os": "linux",
+      "architecture": "x64",
+      "nodeVersion": "v22.23.5",
+      "packageVersion": "0.2.2",
+      "samples": {
+        "fetchAndExtract": [
+          683.777566,
+          647.4071950000002,
+          660.466355,
+          641.3786709999999,
+          654.7797669999995
+        ],
+        "startup": [
+          27.724800000000073,
+          24.55103699999995,
+          25.699715000000197,
+          23.83979599999975,
+          23.43987500000003
+        ],
+        "coldCheck": [
+          338.2168099999999,
+          313.7644389999998,
+          313.63261999999986,
+          317.04416400000036,
+          311.81159000000025
+        ]
+      },
+      "summary": {
+        "fetchAndExtract": {
+          "medianMs": 655,
+          "minMs": 641,
+          "maxMs": 684
+        },
+        "startup": {
+          "medianMs": 25,
+          "minMs": 23,
+          "maxMs": 28
+        },
+        "coldCheck": {
+          "medianMs": 314,
+          "minMs": 312,
+          "maxMs": 338
+        }
+      }
+    },
+    {
+      "os": "win32",
+      "architecture": "x64",
+      "nodeVersion": "v22.23.5",
+      "packageVersion": "0.2.2",
+      "samples": {
+        "fetchAndExtract": [
+          5446.567999999999,
+          4773.4132,
+          5023.989799999998,
+          4900.041700000002,
+          4745.713400000004
+        ],
+        "startup": [
+          49.628099999999904,
+          52.2578999999987,
+          51.85859999999957,
+          51.36000000000058,
+          51.114699999998265
+        ],
+        "coldCheck": [
+          832.6973000000007,
+          761.7253999999994,
+          764.9036000000015,
+          754.0612000000001,
+          782.4006999999983
+        ]
+      },
+      "summary": {
+        "fetchAndExtract": {
+          "medianMs": 4900,
+          "minMs": 4746,
+          "maxMs": 5447
+        },
+        "startup": {
+          "medianMs": 51,
+          "minMs": 50,
+          "maxMs": 52
+        },
+        "coldCheck": {
+          "medianMs": 765,
+          "minMs": 754,
+          "maxMs": 833
+        }
+      }
+    },
+    {
+      "os": "darwin",
+      "architecture": "arm64",
+      "nodeVersion": "v22.23.5",
+      "packageVersion": "0.2.2",
+      "samples": {
+        "fetchAndExtract": [
+          796.4356660000001,
+          792.4956660000003,
+          792.3526659999998,
+          710.2845000000002,
+          777.871416
+        ],
+        "startup": [
+          31.516875000000027,
+          32.487082999999984,
+          33.90625,
+          31.72400000000016,
+          32.66450000000077
+        ],
+        "coldCheck": [
+          350.23800000000006,
+          325.118958,
+          323.80179199999975,
+          321.9724159999996,
+          327.0696250000001
+        ]
+      },
+      "summary": {
+        "fetchAndExtract": {
+          "medianMs": 792,
+          "minMs": 710,
+          "maxMs": 796
+        },
+        "startup": {
+          "medianMs": 32,
+          "minMs": 32,
+          "maxMs": 34
+        },
+        "coldCheck": {
+          "medianMs": 325,
+          "minMs": 322,
+          "maxMs": 350
+        }
+      }
+    }
+  ]
+}

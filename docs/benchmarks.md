@@ -11,13 +11,13 @@ The [Benchmark workflow](https://github.com/velella-sh/ebb/actions/workflows/ben
 
 <!-- quickstart-time -->
 
-Cold-start measurements for Ebb `0.2.1` candidate on 2026-12-06. Each runner used five fresh npm caches. [CI run](https://github.com/velella-sh/ebb/actions/runs/47658845275)
+Cold-start measurements for Ebb `0.2.2` on 2026-12-07. Each runner used five fresh npm caches. [CI run](https://github.com/velella-sh/ebb/actions/runs/47794579855)
 
 | Runner | Node | Median (ms) | Range (ms) |
 | --- | --- | ---: | ---: |
-| darwin arm64 | v22.23.5 | 1503 | 1445–2188 |
-| linux x64 | v22.23.5 | 678 | 663–689 |
-| win32 x64 | v22.23.5 | 9672 | 8833–14585 |
+| darwin arm64 | v22.23.5 | 325 | 322–350 |
+| linux x64 | v22.23.5 | 314 | 312–338 |
+| win32 x64 | v22.23.5 | 765 | 754–833 |
 
 ![Recorded Ebb quickstart](/ebb/demo/terminal.svg)
 
