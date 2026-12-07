@@ -50,7 +50,7 @@ const request = check("pkg:npm/request", "2.88.2");
 request.status;                              // "deprecated"
 replacementFor("pkg:npm/request", "2.88.2"); // "Native fetch or a maintained HTTP client"
 
-const node = check("node", "18.20.4");
+const node = check("pkg:github/nodejs/node", "18.20.4");
 node.status;           // "end-of-life"
 node.matches[0]?.date; // "2025-04-30"
 ```
@@ -84,15 +84,19 @@ The legacy keys `pkg:generic/nodejs` and `pkg:generic/python` still work.
 ```bash
 # Check lifecycle status for a package
 npx @velella/ebb check pkg:npm/request@2.88.2 # exit 1
+# Stdout: ✖ pkg:npm/request@2.88.2: deprecated
 
-# Find which release line Ebb recommends
-npx @velella/ebb versions node --as-of 2026-11-15
+# List release lines and the best known option
+npx @velella/ebb versions pkg:github/nodejs/node --as-of 2026-11-15
+# Stdout: pkg:github/nodejs/node as of 2026-11-15
 
-# Query upcoming deadlines
-npx @velella/ebb upcoming --within 90d --ecosystem nodejs
+# Query upcoming deadlines from a fixed date
+npx @velella/ebb upcoming --within 90d --ecosystem nodejs --as-of 2027-03-01
+# Stdout: Upcoming deadlines within 90d (as of 2027-03-01, until 2027-05-30): 1 event
 
 # Evaluate lifecycle status as of a past or future date
-npx @velella/ebb as-of 2027-05-01 node 22.11.0 # exit 1
+npx @velella/ebb as-of 2027-05-01 pkg:github/nodejs/node 22.11.0 # exit 1
+# Stdout: ✖ pkg:github/nodejs/node@22.11.0: end-of-life
 ```
 
 ## Why Ebb
