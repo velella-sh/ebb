@@ -105,17 +105,17 @@ jobs:
           VERSION: ${{ steps.pack.outputs.version }}
         run: |
           consumer=$(mktemp -d)
-          cp tests/package-diet/kubernetes-helm.mjs "$consumer/"
+          cp tests/package-diet/kubernetes-helm.ts "$consumer/"
           cd "$consumer"
           npm install --offline --ignore-scripts --no-audit --no-fund "$RUNNER_TEMP/npm-release/velella-ebb-$VERSION.tgz"
-          node kubernetes-helm.mjs | tee -a "$GITHUB_STEP_SUMMARY"
+          node --experimental-strip-types kubernetes-helm.ts | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Test the conformance archive with the exact npm tarball
         env:
           VERSION: ${{ steps.pack.outputs.version }}
         run: |
           assets="$RUNNER_TEMP/conformance-release"
-          python3 tools/conformance-asset.py "$assets"
+          node --experimental-strip-types tools/conformance-asset.ts "$assets"
           archive="ebb-conformance-$VERSION.tar.gz"
           (cd "$assets" && sha256sum --check "$archive.sha256")
 
@@ -128,12 +128,12 @@ jobs:
           jq -es 'if all(.[]; type == "array" and length > 0) then add else error("empty vector file") end' \
             "${vectors[@]}" > vectors.json
           EBB_OFFLINE=1 ./node_modules/.bin/ebb conformance consumer --vectors vectors.json \
-            --report "$assets/edge-results.json" -- node conformance/adapters/ebb-js.mjs
+            --report "$assets/edge-results.json" -- node --experimental-strip-types conformance/adapters/ebb-js.ts
           jq -e --argjson count "$(jq length vectors.json)" \
             '.pass == $count and .fail == 0 and .skipped == 0' "$assets/edge-results.json"
           EBB_OFFLINE=1 ./node_modules/.bin/ebb conformance consumer --profiles signed-distribution \
             --vectors conformance/vectors/distribution.json --report "$assets/distribution-results.json" \
-            -- node conformance/adapters/ebb-js.mjs
+            -- node --experimental-strip-types conformance/adapters/ebb-js.ts
           jq -e '.pass > 0 and .fail == 0 and .skipped == 0' "$assets/distribution-results.json"
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -275,8 +275,8 @@ jobs:
             "$VERSION" "$packed" "$unpacked" "$files" | tee -a "$GITHUB_STEP_SUMMARY"
           npm init -y >/dev/null
           npm install "@velella/ebb@$VERSION" --save-exact --ignore-scripts --no-audit --no-fund
-          cp "$GITHUB_WORKSPACE/tests/package-diet/kubernetes-helm.mjs" .
-          node kubernetes-helm.mjs | tee -a "$GITHUB_STEP_SUMMARY"
+          cp "$GITHUB_WORKSPACE/tests/package-diet/kubernetes-helm.ts" .
+          node --experimental-strip-types kubernetes-helm.ts | tee -a "$GITHUB_STEP_SUMMARY"
           npm audit signatures
           test "$(npm view "@velella/ebb@$VERSION" dist.attestations.provenance.predicateType)" = https://slsa.dev/provenance/v1
 

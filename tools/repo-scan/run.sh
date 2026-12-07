@@ -40,7 +40,7 @@ ebb="$tool_dir/node_modules/.bin/ebb"
 scan=( "$ebb" )
 if [ -z "$fixture_dir" ]; then
   version=$(jq -er .dataVersion "$lock")
-  scan=(env "EBB_SCAN_DATA_VERSION=$version" node --import "$scan_dir/pin-data.mjs" "$ebb")
+  scan=(env "EBB_SCAN_DATA_VERSION=$version" node --experimental-strip-types --import "$scan_dir/pin-data.ts" "$ebb")
   offline "${scan[@]}" data-status --json | \
     jq -e --arg version "$version" '.source == "pinned" and .version == $version' >/dev/null
 fi
@@ -50,7 +50,7 @@ if [ -e "$output/results.jsonl" ]; then
   exit 2
 fi
 
-docker_bases=$(cd "$scan_dir/../.." && pwd -P)/.github/action-canary/docker-bases.mjs
+docker_bases=$(cd "$scan_dir/../.." && pwd -P)/.github/action-canary/docker-bases.ts
 while IFS= read -r pin; do
   repo=$(jq -er .repository <<< "$pin")
   sha=$(jq -er .sha <<< "$pin")
@@ -70,7 +70,7 @@ while IFS= read -r pin; do
   offline "$tool_dir/syft" "dir:$source_path" --quiet --parallelism 2 \
     --source-name "$repo" --source-version "$sha" -o cyclonedx-json > "$stage/original.json"
   if [ "$manifest" = docker ]; then
-    offline node --input-type=module - "$docker_bases" "$source_path/Dockerfile" "$stage/original.json" <<'JS'
+    offline node --experimental-strip-types --input-type=module - "$docker_bases" "$source_path/Dockerfile" "$stage/original.json" <<'JS'
 import { readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 const [helper, dockerfile, sbomPath] = process.argv.slice(2);

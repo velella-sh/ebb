@@ -4,7 +4,7 @@ on:
   pull_request:
     paths:
       - ".github/workflows/repo-scan.yml"
-      - ".github/action-canary/docker-bases.mjs"
+      - ".github/action-canary/docker-bases.ts"
       - "tests/repo-scan/**"
       - "tools/repo-scan/**"
   workflow_dispatch:

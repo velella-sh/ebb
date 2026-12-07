@@ -20,7 +20,7 @@ Use your own document path to test other outputs. The command checks the lifecyc
 
 ```sh
 npx ebb conformance consumer --report ./results.json -- \
-  node node_modules/@velella/ebb/conformance/adapters/ebb-js.mjs
+  node node_modules/@velella/ebb/dist/conformance/adapters/ebb-js.js
 ```
 
 Replace `node` and its argument with your adapter command. Append any adapter options after `--`. Use `--schemes npm,maven` or `--profiles ebb.prediction.v1,historical-projection` before `--` to declare supported capabilities. An empty list skips vectors that require a capability in that dimension. The default runs every vector. The command prints a summary, writes a JSON report, and exits nonzero when a vector fails or the command cannot run.
@@ -38,7 +38,7 @@ The `signed-distribution` profile defines three adapter operations. `verify-bund
 Verify and extract the conformance archive in a clean project with the matching Ebb release installed from npm. Disconnect networking before running the suite. The adapter verifies signatures against the archived trust root and fixtures. Follow the [archive verification instructions](https://github.com/velella-sh/ebb/tree/main/conformance#consumers).
 
 ```bash
-EBB_OFFLINE=1 ebb conformance consumer --profiles signed-distribution --vectors conformance/vectors/distribution.json -- node conformance/adapters/ebb-js.mjs
+EBB_OFFLINE=1 ebb conformance consumer --profiles signed-distribution --vectors conformance/vectors/distribution.json -- node --experimental-strip-types conformance/adapters/ebb-js.ts
 ```
 
 ## Requirement coverage

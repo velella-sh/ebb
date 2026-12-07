@@ -31,7 +31,8 @@ test("the consumer verifies every spec-requirements vector", async (context) => 
     report,
     "--",
     process.execPath,
-    "conformance/adapters/requirements-js.mjs",
+    "--experimental-strip-types",
+    "conformance/adapters/requirements-js.ts",
   ];
   const io = { write: (text: string) => (diagnostics += text) };
   const exit = await runConformance(args, { stdout: io, stderr: io });

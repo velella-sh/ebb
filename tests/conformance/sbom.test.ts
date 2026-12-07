@@ -19,7 +19,7 @@ test("the optional SBOM vectors conform to the suite schema and cover the enrich
     );
   }
   assert.deepEqual(
-    await runConsumer([process.execPath, "conformance/adapters/sbom-js.mjs"], vectors, {
+    await runConsumer([process.execPath, "--experimental-strip-types", "conformance/adapters/sbom-js.ts"], vectors, {
       profiles: ["sbom-lifecycle"],
     }),
     vectors.map(({ id }) => ({ id, status: "pass" })),

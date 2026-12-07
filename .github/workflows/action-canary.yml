@@ -93,7 +93,7 @@ jobs:
           upload-release-assets: false
       - name: Record versioned base images from the source Dockerfile
         if: contains(matrix.entry.ecosystems, 'docker')
-        run: node ebb/.github/action-canary/docker-bases.mjs source/Dockerfile canary.cdx.json
+        run: node --experimental-strip-types ebb/.github/action-canary/docker-bases.ts source/Dockerfile canary.cdx.json
       - name: Record SBOM time and start Action timer
         id: action-start
         env:
@@ -123,7 +123,7 @@ jobs:
           if [[ -n "$ACTION_START" ]]; then
             export ACTION_MS=$(( $(date +%s%3N) - ACTION_START ))
           fi
-          node ebb/.github/action-canary/report.mjs collect "$CANARY_REPORT"
+          node --experimental-strip-types ebb/.github/action-canary/report.ts collect "$CANARY_REPORT"
       - name: Upload outcome
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -157,7 +157,7 @@ jobs:
           REPOSITORIES: ${{ needs.plan.outputs.repositories }}
         run: |
           printf '%s\n' "$REPOSITORIES" > canary-repositories.json
-          count=$(node .github/action-canary/report.mjs summary canary-repositories.json canary-reports)
+          count=$(node --experimental-strip-types .github/action-canary/report.ts summary canary-repositories.json canary-reports)
           echo "failures=$count" >> "$GITHUB_OUTPUT"
           cat canary-summary.md >> "$GITHUB_STEP_SUMMARY"
       - name: Record execution failures in the canary issue

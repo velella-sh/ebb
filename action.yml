@@ -57,4 +57,4 @@ runs:
         EBB_ACTION_REF: ${{ github.action_ref }}
         ACTION_PATH: ${{ github.action_path }}
       run: |
-        node "${ACTION_PATH}/action/main.js"
+        node --experimental-strip-types "${ACTION_PATH}/action/main.ts"

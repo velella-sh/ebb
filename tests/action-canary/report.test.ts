@@ -1,21 +1,9 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { test } from "node:test";
-import { pathToFileURL } from "node:url";
 
-type Report = { repository: string; exitCode: number; components: number; hardFailure: boolean };
-
-const { collectReport, summarize } = (await import(
-  pathToFileURL(resolve(".github/action-canary/report.mjs")).href
-)) as {
-  collectReport(env: Record<string, string>): Report;
-  summarize(repos: string[], reports: Map<string, Report>): { failures: string[]; markdown: string };
-};
-
-const { dockerBases } = (await import(pathToFileURL(resolve(".github/action-canary/docker-bases.mjs")).href)) as {
-  dockerBases(source: string): Array<{ purl: string }>;
-};
+import { dockerBases } from "../../.github/action-canary/docker-bases.js";
+import { collectReport, summarize } from "../../.github/action-canary/report.js";
 
 test("the canary names twenty unique licensed repositories at full commits and covers the required ecosystems", () => {
   const repositories = JSON.parse(readFileSync(".github/action-canary/repos.json", "utf8")) as Array<{
@@ -59,8 +47,8 @@ test("canary distinguishes lifecycle findings from execution failures and report
   const report = summarize(
     ["test/findings", "test/error", "test/missing"],
     new Map([
-      [found.repository, found],
-      [errored.repository, errored],
+      [found.repository as string, found],
+      [errored.repository as string, errored],
     ]),
   );
   assert.deepEqual(report.failures, ["test/error", "test/missing"]);

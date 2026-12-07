@@ -1,5 +1,6 @@
 {
   "compilerOptions": {
+    "rewriteRelativeImportExtensions": true,
     "target": "ES2022",
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
@@ -21,6 +22,15 @@
     "tsBuildInfoFile": "dist/.tsbuildinfo",
     "types": ["node"]
   },
-  "include": ["src/**/*.ts", "src/**/*.cts", "tools/**/*.ts", "tests/**/*.ts", "evals/**/*.ts"],
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.cts",
+    "tools/**/*.ts",
+    "tests/**/*.ts",
+    "evals/**/*.ts",
+    ".github/action-canary/**/*.ts",
+    "conformance/**/*.ts",
+    "action/**/*.ts"
+  ],
   "exclude": ["dist", "node_modules"]
 }

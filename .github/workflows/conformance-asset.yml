@@ -6,7 +6,7 @@ on:
     paths:
       - "conformance/**"
       - "schemas/lifecycle/**"
-      - "tools/conformance-asset.py"
+      - "tools/conformance-asset.ts"
       - ".github/workflows/conformance-asset.yml"
       - ".github/workflows/release.yml"
 
@@ -22,7 +22,7 @@ jobs:
         with:
           persist-credentials: false
       - run: |
-          python3 tools/conformance-asset.py "$RUNNER_TEMP/conformance"
+          node --experimental-strip-types tools/conformance-asset.ts "$RUNNER_TEMP/conformance"
           cd "$RUNNER_TEMP/conformance"
           sha256sum --check ./*.sha256
           tar -xzf ./*.tar.gz
@@ -31,7 +31,7 @@ jobs:
           test -f schemas/lifecycle/document.schema.json
           jq -e 'length > 0 and all(.[]; .operation and .input and .expected)' conformance/vectors/distribution.json
           test -f conformance/distribution-vector.schema.json
-          test -f conformance/adapters/distribution-js.mjs
+          test -f conformance/adapters/distribution-js.ts
           cd conformance/fixtures/distribution
           jq -er '
             (.files | to_entries[] | "\(.value.sha256)  \(.key)"),

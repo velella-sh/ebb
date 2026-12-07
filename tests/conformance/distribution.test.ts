@@ -51,7 +51,7 @@ test("capture hashes preserve real signatures and the single-byte tampering", as
 test("all signed distribution vectors pass the offline JavaScript decision adapter", async () => {
   const networkGuard = "data:text/javascript,globalThis.fetch=()=>{throw Error('offline test')}";
   const results = await runConsumer(
-    [process.execPath, "--import", networkGuard, "conformance/adapters/ebb-js.mjs"],
+    [process.execPath, "--import", networkGuard, "--experimental-strip-types", "conformance/adapters/ebb-js.ts"],
     vectors,
     { profiles: ["signed-distribution"] },
   );

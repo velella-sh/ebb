@@ -8,7 +8,7 @@ import { pathToFileURL } from "node:url";
 import { QUICKSTART_PURL } from "../../tools/quickstart-time.js";
 
 const bin = resolve("dist/src/bin.js");
-const hook = pathToFileURL(resolve("tests/quickstart/trace-hook.mjs")).href;
+const hook = pathToFileURL(resolve("dist/tests/quickstart/trace-hook.js")).href;
 
 function loaded(args: string[]) {
   const dir = mkdtempSync(join(tmpdir(), "ebb-cli-lazy-"));

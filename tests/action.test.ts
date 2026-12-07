@@ -3,11 +3,7 @@ import { mkdtempSync, readFileSync, rmSync, unlinkSync, writeFileSync } from "no
 import { tmpdir } from "node:os";
 import { resolve } from "node:path";
 import { describe, it } from "node:test";
-import { pathToFileURL } from "node:url";
-import type * as ActionMain from "../action/main.js";
-
-const actionPath = pathToFileURL(resolve(process.cwd(), "action/main.js")).href;
-const { runAction, formatAnnotation, formatSummary, shouldFail } = (await import(actionPath)) as typeof ActionMain;
+import { formatAnnotation, formatSummary, runAction, shouldFail } from "../action/main.js";
 
 function createMockIo() {
   let stdoutData = "";
@@ -38,7 +34,7 @@ function createMockIo() {
   };
 }
 
-describe("GitHub Action (action/main.js)", () => {
+describe("GitHub Action (action/main.ts)", () => {
   it("computes shouldFail according to severity threshold", () => {
     assert.equal(shouldFail("ok", "deprecated"), false);
     assert.equal(shouldFail("scheduled", "deprecated"), false);

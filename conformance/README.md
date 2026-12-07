@@ -42,7 +42,7 @@ gh attestation verify "ebb-conformance-$version.tar.gz" --repo velella-sh/ebb
 The optional `vectors/sbom.json` suite covers the [SBOM lifecycle profile](https://velella.sh/ebb/spec/mapping/#sbom-lifecycle-profile) for CycloneDX 1.6, SPDX 2.3 and SPDX 3.0.1. In an `enrich` vector, the input is a document, an inline rule set and the clock timestamp. The expected answer is the complete enriched document. A `read` vector supplies an enriched document and expects an array of rule IDs, evidence URLs and optional replacements. The source checkout and the released conformance archive carry these optional vectors and their JavaScript adapter.
 
 ```sh
-ebb conformance consumer --profiles sbom-lifecycle --vectors conformance/vectors/sbom.json -- node conformance/adapters/sbom-js.mjs
+ebb conformance consumer --profiles sbom-lifecycle --vectors conformance/vectors/sbom.json -- node --experimental-strip-types conformance/adapters/sbom-js.ts
 ```
 
 ## Signed distribution profile
@@ -52,7 +52,7 @@ ebb conformance consumer --profiles sbom-lifecycle --vectors conformance/vectors
 Verify the archive before extraction and install the matching Ebb release from npm in the same project. Disconnect networking before running the profile. A complete run reports one pass per vector and zero failures or skips.
 
 ```bash
-EBB_OFFLINE=1 ebb conformance consumer --profiles signed-distribution --vectors conformance/vectors/distribution.json -- node conformance/adapters/ebb-js.mjs
+EBB_OFFLINE=1 ebb conformance consumer --profiles signed-distribution --vectors conformance/vectors/distribution.json -- node --experimental-strip-types conformance/adapters/ebb-js.ts
 ```
 
 [Fixture provenance and regeneration](fixtures/distribution/README.md)
@@ -66,5 +66,5 @@ The release archive includes `requirements.json`. It lists every requirement's c
 `vectors/requirements.json` uses `requirement-vector.schema.json` and retains the line-delimited consumer protocol. It covers evidence display, unrecognized extensions, scoped API removals, compatibility results, and exact image lookups. The image vectors use the bundled image-variant table. Run these vectors with the JavaScript adapter from an installed Ebb package.
 
 ```sh
-ebb conformance consumer --profiles spec-requirements --vectors conformance/vectors/requirements.json -- node conformance/adapters/requirements-js.mjs
+ebb conformance consumer --profiles spec-requirements --vectors conformance/vectors/requirements.json -- node --experimental-strip-types conformance/adapters/requirements-js.ts
 ```

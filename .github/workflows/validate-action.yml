@@ -12,7 +12,7 @@ on:
       - "lifecycle.json"
       - "src/conformance/producer.ts"
       - "schemas/lifecycle/**"
-      - "tools/conformance-validator.mjs"
+      - "tools/conformance-validator.ts"
       - "package.json"
   push:
     tags: ["v*"]

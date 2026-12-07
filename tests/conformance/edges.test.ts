@@ -24,7 +24,8 @@ test("the CLI exercises each edge vector file against the JavaScript adapter", a
           report,
           "--",
           process.execPath,
-          "conformance/adapters/ebb-js.mjs",
+          "--experimental-strip-types",
+          "conformance/adapters/ebb-js.ts",
         ],
         { encoding: "utf8", timeout: 15_000 },
       );

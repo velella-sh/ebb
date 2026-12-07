@@ -19,7 +19,8 @@ test("the built CLI exercises the Ebb package adapter against every vector", asy
         report,
         "--",
         process.execPath,
-        "conformance/adapters/ebb-js.mjs",
+        "--experimental-strip-types",
+        "conformance/adapters/ebb-js.ts",
       ],
       { encoding: "utf8", timeout: 15_000 },
     );
