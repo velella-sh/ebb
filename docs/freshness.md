@@ -220,6 +220,20 @@ export interface StaleResult {
     readonly total: number;
   };
 }
+
+export interface StaleFinding {
+  readonly ruleId: string;
+  readonly ecosystem: string;
+  readonly title: string;
+  readonly reviewedAt: string;
+  readonly reviewDue?: string | undefined;
+  readonly checks?: Readonly<NonNullable<Provenance["checks"]>> | undefined;
+  readonly reviewer: string;
+  readonly ageDays: number;
+  readonly maxReviewAgeDays: number;
+  readonly daysUntilStale: number;
+  readonly purl: string;
+}
 ```
 
 ---
