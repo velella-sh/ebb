@@ -107,9 +107,10 @@ assert.equal(root.replacementFor("pkg:npm/node-sass", "9.0.0"), "pkg:npm/sass");
 assert.equal(root.checkAll([{ purl: "pkg:npm/left-pad", version: "1.3.0" }]).summary.byStatus.deprecated, 1);
 
 // Replay the deadline acceptance from issue #1373 using the installed package.
-const dated = root.rulesFor("pkg:generic/terraform").find(({ id }) => id === "terraform.syntax.interpolation-only");
-assert.equal(dated?.deadline, "2019-11-13");
-const upcoming = root.upcoming({ within: "7d", asOf: "2019-11-12", ecosystem: "terraform" });
+const dated = root.rulesFor("pkg:generic/aws-rds/mariadb")
+  .find(({ id }) => id === "database.managed.aws-rds.mariadb.10.6.27.standard");
+assert.equal(dated?.deadline, "2026-12-31");
+const upcoming = root.upcoming({ within: "30d", asOf: "2026-12-07", ecosystem: "database" });
 assert.ok(upcoming.items.some(({ ruleId, deadline }) => ruleId === dated.id && deadline === dated.deadline));
 const leftPad = root.rulesFor("pkg:npm/left-pad").find(({ id }) => id === "npm.package.left-pad.deprecated");
 assert.equal(leftPad?.deadline, undefined);
