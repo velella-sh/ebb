@@ -1,0 +1,39 @@
+import { readFile, writeFile } from "node:fs/promises";
+import { Ajv2020 } from "ajv/dist/2020.js";
+import _standalone from "ajv/dist/standalone/index.js";
+import { build } from "esbuild";
+
+const standaloneCode = _standalone as unknown as typeof _standalone.default;
+
+const ajv = new Ajv2020({
+  allErrors: true,
+  inlineRefs: false,
+  loopRequired: 3,
+  loopEnum: 3,
+  code: { source: true, esm: true, optimize: 2 },
+});
+for (const name of ["rule", "document", "declaration", "runtime-support", "image-variants"]) {
+  ajv.addSchema(JSON.parse(await readFile(`schemas/lifecycle/${name}.schema.json`, "utf8")));
+}
+const contents = standaloneCode(ajv, {
+  validate: "https://velella.sh/ebb/schemas/lifecycle/document.schema.json",
+  validateDeclaration: "https://velella.sh/ebb/schemas/lifecycle/declaration.schema.json",
+  validateCompatibility: "https://velella.sh/ebb/schemas/lifecycle/runtime-support.schema.json",
+  validateImageVariants: "https://velella.sh/ebb/schemas/lifecycle/image-variants.schema.json",
+});
+const result = await build({
+  stdin: { contents, resolveDir: process.cwd() },
+  outfile: "dist/src/conformance/validator.generated.mjs",
+  bundle: true,
+  minify: true,
+  platform: "neutral",
+  format: "esm",
+  metafile: true,
+  write: false,
+});
+if (Object.values(result.metafile.outputs).some(({ imports }) => imports.length !== 0)) {
+  throw new Error("The standalone lifecycle validator must have no runtime imports.");
+}
+const [output] = result.outputFiles ?? [];
+if (!output) throw new Error("The standalone lifecycle validator build produced no output.");
+await writeFile(output.path, output.contents);

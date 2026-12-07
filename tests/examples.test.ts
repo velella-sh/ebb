@@ -165,7 +165,6 @@ describe("Examples Suite (Epic 18)", () => {
         "examples/upcoming-eol/README.md",
         "examples/static-api/README.md",
         "examples/browser/README.md",
-        "examples/browser/index.html",
         "examples/workers/cloudflare/src/index.ts",
         "examples/workers/vercel/api/check.ts",
         "examples/deno/README.md",

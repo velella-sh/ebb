@@ -1,23 +1,8 @@
 # Ebb in the Browser
 
-This example shows how to run Ebb entirely client-side in the browser.
+Ebb runs entirely client-side with no backend calls. The browser guide, including
+the bundled and fetch-loader data strategies, lives in the docs site (built by
+Mizzen with the Lateen theme) rather than in a hand-written page in this repo:
 
-## Features
-
-- **Zero Node Dependencies:** Evaluates packages offline in the browser without backend server calls.
-- **Works in Modern Browsers:** Compatible with Chromium, Firefox, WebKit, Safari, and Mobile browsers.
-- **Fast:** Sub-millisecond evaluation in pure JavaScript.
-
-## Running Locally
-
-To serve this demo locally:
-
-```bash
-# Build the project
-npm run build
-
-# Start a simple static web server
-npx serve examples/browser
-```
-
-Then open `http://localhost:3000` in your browser.
+- [Browser runtime guide](../../docs/runtimes.md#browser)
+- Import path: `@velella/ebb/browser`
