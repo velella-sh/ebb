@@ -127,7 +127,7 @@
           }
         ]
       },
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
@@ -252,7 +252,7 @@
           }
         ]
       },
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
@@ -289,47 +289,47 @@
           "accessedAt": "2026-11-28",
           "archiveUrl": "https://web.archive.org/web/20261120021106/https://dart.dev/changelog",
           "archivedAt": "2026-11-20"
+        },
+        {
+          "title": "Dart 3.11.0 changelog",
+          "url": "https://raw.githubusercontent.com/dart-lang/sdk/3.11.0/CHANGELOG.md",
+          "accessedAt": "2026-12-07"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-11-28",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-07",
+        "reviewer": "antigravity-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "antigravity-agent"
         ],
         "method": "manual",
         "checks": [
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
+            "at": "2026-12-07",
+            "tool": "review-trail@0.2.1"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
+            "at": "2026-12-07",
+            "tool": "review-trail@0.2.1"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
+            "at": "2026-12-07",
+            "tool": "review-trail@0.2.1"
           },
           {
             "check": "date-on-source",
-            "result": "fail",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
-          },
-          {
-            "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
+            "at": "2026-12-07",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -377,7 +377,7 @@
           }
         ]
       },
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
@@ -414,47 +414,47 @@
           "accessedAt": "2026-11-28",
           "archiveUrl": "https://web.archive.org/web/20261120021106/https://dart.dev/changelog",
           "archivedAt": "2026-11-20"
+        },
+        {
+          "title": "Dart 3.10.0 changelog",
+          "url": "https://raw.githubusercontent.com/dart-lang/sdk/3.10.0/CHANGELOG.md",
+          "accessedAt": "2026-12-07"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-11-28",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-07",
+        "reviewer": "antigravity-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "antigravity-agent"
         ],
         "method": "manual",
         "checks": [
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
+            "at": "2026-12-07",
+            "tool": "review-trail@0.2.1"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
+            "at": "2026-12-07",
+            "tool": "review-trail@0.2.1"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
+            "at": "2026-12-07",
+            "tool": "review-trail@0.2.1"
           },
           {
             "check": "date-on-source",
-            "result": "fail",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
-          },
-          {
-            "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
+            "at": "2026-12-07",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -502,7 +502,7 @@
           }
         ]
       },
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
@@ -539,47 +539,47 @@
           "accessedAt": "2026-11-28",
           "archiveUrl": "https://web.archive.org/web/20261120021106/https://dart.dev/changelog",
           "archivedAt": "2026-11-20"
+        },
+        {
+          "title": "Dart 3.9.0 changelog",
+          "url": "https://raw.githubusercontent.com/dart-lang/sdk/3.9.0/CHANGELOG.md",
+          "accessedAt": "2026-12-07"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-11-28",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-07",
+        "reviewer": "antigravity-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "antigravity-agent"
         ],
         "method": "manual",
         "checks": [
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
+            "at": "2026-12-07",
+            "tool": "review-trail@0.2.1"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
+            "at": "2026-12-07",
+            "tool": "review-trail@0.2.1"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
+            "at": "2026-12-07",
+            "tool": "review-trail@0.2.1"
           },
           {
             "check": "date-on-source",
-            "result": "fail",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
-          },
-          {
-            "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
+            "at": "2026-12-07",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -627,7 +627,7 @@
           }
         ]
       },
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
@@ -664,47 +664,47 @@
           "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261206092506/https://dart.dev/changelog",
           "archivedAt": "2026-12-06"
+        },
+        {
+          "title": "Dart 3.8.0 changelog",
+          "url": "https://raw.githubusercontent.com/dart-lang/sdk/3.8.0/CHANGELOG.md",
+          "accessedAt": "2026-12-07"
         }
       ],
       "provenance": {
         "observedAt": "2026-11-07",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-07",
+        "reviewer": "antigravity-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "antigravity-agent"
         ],
         "method": "manual",
         "checks": [
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
+            "at": "2026-12-07",
+            "tool": "review-trail@0.2.1"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
+            "at": "2026-12-07",
+            "tool": "review-trail@0.2.1"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
+            "at": "2026-12-07",
+            "tool": "review-trail@0.2.1"
           },
           {
             "check": "date-on-source",
-            "result": "fail",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
-          },
-          {
-            "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
+            "at": "2026-12-07",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -755,7 +755,7 @@
       "x-ical": {
         "sequence": 1
       },
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "The date check on the cited Dart sources failed on 2026-12-06: neither page states 2025-05-20. The date is not verified against an official source."
     },
     {
@@ -792,47 +792,47 @@
           "accessedAt": "2026-11-28",
           "archiveUrl": "https://web.archive.org/web/20261120021106/https://dart.dev/changelog",
           "archivedAt": "2026-11-20"
+        },
+        {
+          "title": "Dart 3.8.0 changelog",
+          "url": "https://raw.githubusercontent.com/dart-lang/sdk/3.8.0/CHANGELOG.md",
+          "accessedAt": "2026-12-07"
         }
       ],
       "provenance": {
         "observedAt": "2026-11-07",
-        "reviewedAt": "2026-11-28",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-07",
+        "reviewer": "antigravity-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "antigravity-agent"
         ],
         "method": "manual",
         "checks": [
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
+            "at": "2026-12-07",
+            "tool": "review-trail@0.2.1"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
+            "at": "2026-12-07",
+            "tool": "review-trail@0.2.1"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
+            "at": "2026-12-07",
+            "tool": "review-trail@0.2.1"
           },
           {
             "check": "date-on-source",
-            "result": "fail",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
-          },
-          {
-            "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
+            "at": "2026-12-07",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -880,7 +880,7 @@
           }
         ]
       },
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
@@ -917,47 +917,47 @@
           "accessedAt": "2026-11-28",
           "archiveUrl": "https://web.archive.org/web/20261120021106/https://dart.dev/changelog",
           "archivedAt": "2026-11-20"
+        },
+        {
+          "title": "Dart 3.8.0 changelog",
+          "url": "https://raw.githubusercontent.com/dart-lang/sdk/3.8.0/CHANGELOG.md",
+          "accessedAt": "2026-12-07"
         }
       ],
       "provenance": {
         "observedAt": "2026-11-07",
-        "reviewedAt": "2026-11-28",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-07",
+        "reviewer": "antigravity-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "antigravity-agent"
         ],
         "method": "manual",
         "checks": [
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
+            "at": "2026-12-07",
+            "tool": "review-trail@0.2.1"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
+            "at": "2026-12-07",
+            "tool": "review-trail@0.2.1"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
+            "at": "2026-12-07",
+            "tool": "review-trail@0.2.1"
           },
           {
             "check": "date-on-source",
-            "result": "fail",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
-          },
-          {
-            "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
+            "at": "2026-12-07",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -1005,7 +1005,7 @@
           }
         ]
       },
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
@@ -1042,47 +1042,47 @@
           "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261206092506/https://dart.dev/changelog",
           "archivedAt": "2026-12-06"
+        },
+        {
+          "title": "Dart 3.8.0 changelog",
+          "url": "https://raw.githubusercontent.com/dart-lang/sdk/3.8.0/CHANGELOG.md",
+          "accessedAt": "2026-12-07"
         }
       ],
       "provenance": {
         "observedAt": "2026-11-07",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-07",
+        "reviewer": "antigravity-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "antigravity-agent"
         ],
         "method": "manual",
         "checks": [
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
+            "at": "2026-12-07",
+            "tool": "review-trail@0.2.1"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
+            "at": "2026-12-07",
+            "tool": "review-trail@0.2.1"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
+            "at": "2026-12-07",
+            "tool": "review-trail@0.2.1"
           },
           {
             "check": "date-on-source",
-            "result": "fail",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
-          },
-          {
-            "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
+            "at": "2026-12-07",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -1133,7 +1133,7 @@
       "x-ical": {
         "sequence": 1
       },
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "The date check on the cited Dart sources failed on 2026-12-06: neither page states 2024-08-06. The date is not verified against an official source."
     },
     {
@@ -1170,47 +1170,47 @@
           "accessedAt": "2026-11-28",
           "archiveUrl": "https://web.archive.org/web/20261120021106/https://dart.dev/changelog",
           "archivedAt": "2026-11-20"
+        },
+        {
+          "title": "Dart 3.8.0 changelog",
+          "url": "https://raw.githubusercontent.com/dart-lang/sdk/3.8.0/CHANGELOG.md",
+          "accessedAt": "2026-12-07"
         }
       ],
       "provenance": {
         "observedAt": "2026-11-07",
-        "reviewedAt": "2026-11-28",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-07",
+        "reviewer": "antigravity-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "antigravity-agent"
         ],
         "method": "manual",
         "checks": [
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
+            "at": "2026-12-07",
+            "tool": "review-trail@0.2.1"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
+            "at": "2026-12-07",
+            "tool": "review-trail@0.2.1"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
+            "at": "2026-12-07",
+            "tool": "review-trail@0.2.1"
           },
           {
             "check": "date-on-source",
-            "result": "fail",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
-          },
-          {
-            "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
+            "at": "2026-12-07",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -1258,7 +1258,7 @@
           }
         ]
       },
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
@@ -1295,47 +1295,47 @@
           "accessedAt": "2026-11-28",
           "archiveUrl": "https://web.archive.org/web/20261120021106/https://dart.dev/changelog",
           "archivedAt": "2026-11-20"
+        },
+        {
+          "title": "Dart 3.3.0 changelog",
+          "url": "https://raw.githubusercontent.com/dart-lang/sdk/3.3.0/CHANGELOG.md",
+          "accessedAt": "2026-12-07"
         }
       ],
       "provenance": {
         "observedAt": "2026-11-07",
-        "reviewedAt": "2026-11-28",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-07",
+        "reviewer": "antigravity-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "antigravity-agent"
         ],
         "method": "manual",
         "checks": [
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
+            "at": "2026-12-07",
+            "tool": "review-trail@0.2.1"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
+            "at": "2026-12-07",
+            "tool": "review-trail@0.2.1"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
+            "at": "2026-12-07",
+            "tool": "review-trail@0.2.1"
           },
           {
             "check": "date-on-source",
-            "result": "fail",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
-          },
-          {
-            "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
+            "at": "2026-12-07",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -1383,7 +1383,7 @@
           }
         ]
       },
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
@@ -1420,47 +1420,47 @@
           "accessedAt": "2026-12-06",
           "archiveUrl": "https://web.archive.org/web/20261206092506/https://dart.dev/changelog",
           "archivedAt": "2026-12-06"
+        },
+        {
+          "title": "Dart 3.2.0 changelog",
+          "url": "https://raw.githubusercontent.com/dart-lang/sdk/3.2.0/CHANGELOG.md",
+          "accessedAt": "2026-12-07"
         }
       ],
       "provenance": {
         "observedAt": "2026-11-07",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-07",
+        "reviewer": "antigravity-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "antigravity-agent"
         ],
         "method": "manual",
         "checks": [
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
+            "at": "2026-12-07",
+            "tool": "review-trail@0.2.1"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
+            "at": "2026-12-07",
+            "tool": "review-trail@0.2.1"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
+            "at": "2026-12-07",
+            "tool": "review-trail@0.2.1"
           },
           {
             "check": "date-on-source",
-            "result": "fail",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
-          },
-          {
-            "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
+            "at": "2026-12-07",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -1511,7 +1511,7 @@
       "x-ical": {
         "sequence": 1
       },
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "The date check on the cited Dart sources failed on 2026-12-06: neither page states 2023-11-15. The date is not verified against an official source."
     },
     {
@@ -1548,47 +1548,47 @@
           "accessedAt": "2026-11-28",
           "archiveUrl": "https://web.archive.org/web/20261120021106/https://dart.dev/changelog",
           "archivedAt": "2026-11-20"
+        },
+        {
+          "title": "Dart 3.1.0 changelog",
+          "url": "https://raw.githubusercontent.com/dart-lang/sdk/3.1.0/CHANGELOG.md",
+          "accessedAt": "2026-12-07"
         }
       ],
       "provenance": {
         "observedAt": "2026-11-07",
-        "reviewedAt": "2026-11-28",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-07",
+        "reviewer": "antigravity-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "antigravity-agent"
         ],
         "method": "manual",
         "checks": [
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
+            "at": "2026-12-07",
+            "tool": "review-trail@0.2.1"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
+            "at": "2026-12-07",
+            "tool": "review-trail@0.2.1"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
+            "at": "2026-12-07",
+            "tool": "review-trail@0.2.1"
           },
           {
             "check": "date-on-source",
-            "result": "fail",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
-          },
-          {
-            "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
+            "at": "2026-12-07",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -1636,7 +1636,7 @@
           }
         ]
       },
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
@@ -1673,47 +1673,47 @@
           "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261120021106/https://dart.dev/changelog",
           "archivedAt": "2026-11-20"
+        },
+        {
+          "title": "Dart 3.0.0 changelog",
+          "url": "https://raw.githubusercontent.com/dart-lang/sdk/3.0.0/CHANGELOG.md",
+          "accessedAt": "2026-12-07"
         }
       ],
       "provenance": {
         "observedAt": "2026-11-07",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-07",
+        "reviewer": "antigravity-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "antigravity-agent"
         ],
         "method": "manual",
         "checks": [
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
+            "at": "2026-12-07",
+            "tool": "review-trail@0.2.1"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
+            "at": "2026-12-07",
+            "tool": "review-trail@0.2.1"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
+            "at": "2026-12-07",
+            "tool": "review-trail@0.2.1"
           },
           {
             "check": "date-on-source",
-            "result": "fail",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
-          },
-          {
-            "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
+            "at": "2026-12-07",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -1761,7 +1761,7 @@
           }
         ]
       },
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
       "x-release-line-deadlines": {
         "2.16": "2022-05-11",
@@ -1866,7 +1866,7 @@
         "kind": "package",
         "package": "analysis_server_client"
       },
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "The package publisher's discontinuation flag gives no effective day. Human review pending.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",

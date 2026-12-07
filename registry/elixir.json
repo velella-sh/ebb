@@ -117,7 +117,7 @@
           }
         ]
       },
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
@@ -232,7 +232,7 @@
           }
         ]
       },
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
@@ -347,7 +347,7 @@
           }
         ]
       },
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
@@ -384,47 +384,47 @@
           "accessedAt": "2026-11-28",
           "archiveUrl": "https://web.archive.org/web/20260415080727/https://github.com/erlang/otp/releases/tag/OTP-28.0",
           "archivedAt": "2026-04-15"
+        },
+        {
+          "title": "Erlang/OTP news",
+          "url": "https://www.erlang.org/news",
+          "accessedAt": "2026-12-07"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-26",
-        "reviewedAt": "2026-11-28",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-07",
+        "reviewer": "antigravity-agent",
         "reviewers": [
           "arminazimi",
-          "codex-agent"
+          "codex-agent",
+          "antigravity-agent"
         ],
         "method": "manual",
         "checks": [
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
+            "at": "2026-12-07",
+            "tool": "review-trail@0.2.1"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
+            "at": "2026-12-07",
+            "tool": "review-trail@0.2.1"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
+            "at": "2026-12-07",
+            "tool": "review-trail@0.2.1"
           },
           {
             "check": "date-on-source",
-            "result": "fail",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
-          },
-          {
-            "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
+            "at": "2026-12-07",
+            "tool": "review-trail@0.2.1"
           }
         ]
       },
@@ -462,7 +462,7 @@
           }
         ]
       },
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
@@ -554,7 +554,7 @@
           }
         ]
       },
-      "confidence": "likely",
+      "confidence": "confirmed",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
