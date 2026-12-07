@@ -202,7 +202,6 @@ test("vendor claim and deadline must be in the unique release block", () => {
 const vendorSnapshots = [
   {
     file: "vendor-41.json",
-    url: "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json",
     purl: "pkg:generic/nodejs",
     range: "vers:semver/>=20.0.0|<21.0.0",
     event: "end-of-life",
@@ -212,7 +211,6 @@ const vendorSnapshots = [
   },
   {
     file: "vendor-23.html",
-    url: "https://devguide.python.org/versions/",
     purl: "pkg:generic/python",
     range: "vers:pypi/>=3.10|<3.11",
     event: "end-of-life",
@@ -222,7 +220,6 @@ const vendorSnapshots = [
   },
   {
     file: "vendor-28.html",
-    url: "https://www.postgresql.org/support/versioning/",
     purl: "pkg:generic/postgresql",
     range: "vers:semver/>=13.0.0|<14.0.0",
     event: "end-of-life",
@@ -232,7 +229,6 @@ const vendorSnapshots = [
   },
   {
     file: "vendor-0.html",
-    url: "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
     purl: "pkg:generic/aws-lambda-runtime/java25",
     range: "vers:semver/*",
     event: "scheduled-end-of-life",
@@ -242,7 +238,6 @@ const vendorSnapshots = [
   },
   {
     file: "vendor-36.html",
-    url: "https://kubernetes.io/releases/",
     purl: "pkg:generic/kubernetes",
     range: "vers:semver/>=1.34.0|<1.35.0",
     event: "end-of-life",
@@ -252,8 +247,14 @@ const vendorSnapshots = [
   },
 ] as const;
 
-for (const { file, url, purl, range, event, date, line, locator } of vendorSnapshots) {
+const vendorURLs = JSON.parse(await readFile("tests/fixtures/vendor-drift/sources.json", "utf8")) as Record<
+  string,
+  string
+>;
+for (const { file, purl, range, event, date, line, locator } of vendorSnapshots) {
   test(`replays the recorded vendor block for ${purl}`, async () => {
+    const url = Object.keys(vendorURLs).find((url) => vendorURLs[url] === file);
+    assert.ok(url, `missing vendor URL for ${file}`);
     const snapshot = await readFile(join("tests/fixtures/vendor-drift", file), "utf8");
     const candidate = { ...rule(purl, range, url), event, deadline: date };
     const locators = { [url]: [{ ...locator, targets: [{ ruleId: candidate.id, line }] }] };
