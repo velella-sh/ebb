@@ -335,6 +335,7 @@ jobs:
           printf 'npm @velella/ebb@%s: %s bytes packed, %s bytes unpacked, %s files\n' \
             "$VERSION" "$packed" "$unpacked" "$files" | tee -a "$GITHUB_STEP_SUMMARY"
           npm init -y >/dev/null
+          npm pkg set type=module
           npm install "@velella/ebb@$VERSION" --save-exact --ignore-scripts --no-audit --no-fund
           cp "$GITHUB_WORKSPACE/tests/package-diet/kubernetes-helm.ts" .
           node --experimental-strip-types kubernetes-helm.ts | tee -a "$GITHUB_STEP_SUMMARY"
