@@ -513,7 +513,7 @@ test("dead source issue generator and deduplication", async () => {
 
   assert.ok(issue.title.includes("npm.package.foo.deprecated"));
   assert.ok(issue.body.includes(DEAD_SOURCE_MARKER_PREFIX));
-  assert.ok(issue.body.includes(deadUrl));
+  assert.ok(issue.body.split("\n").includes(`- **Source URL**: \`${deadUrl}\``));
   assert.deepEqual(issue.labels, DEAD_SOURCE_LABELS);
 
   const hash = extractDeadSourceHash(issue.body);
