@@ -91,7 +91,9 @@ The checker reads only local expected JSON and `registry/`. It does not fetch th
 
 ## Grouped release rules
 
-The December 5, 2026 baseline counted six grouped rules with individual dates and 47 without. After comparing archived vendor calendars, the audit counts 43 grouped rules with dates and 14 without. The update added 354 line dates across 33 grouped rules, counting each rule's recorded dates separately. Run `node dist/tools/release-lines-audit.js` after building to list the grouped rules and coverage gaps. Official GitHub Actions have their own coverage inventory.
+The December 5, 2026 baseline counted six grouped rules with individual dates and 47 without. The December 6 review of archived vendor calendars added 354 line dates across 33 grouped rules, counting each rule's recorded dates separately. That review's registry snapshot had 43 grouped rules with dates and 14 without.
+
+The registry shipped in Ebb 0.2.2 audits at 43 grouped rules with line dates and 110 without. Run `node dist/tools/release-lines-audit.js` after building to list the grouped rules and coverage gaps for the current checkout. Official GitHub Actions have their own coverage inventory.
 
 The database and operating-system inventories record dates from project sources. If a database and its official image already have rules based on the same upstream engine policy, the report checks the two identities separately. Debian counts the end of Debian LTS for the grouped Debian rules. SUSE counts the end of General Support. RHEL counts the end of maintenance support. The Amazon Linux AMI date uses the end of its separate maintenance phase. When separate rules record standard support and final end of life, the checker compares each rule with its matching milestone. CentOS Linux and CentOS Stream have separate lifecycles. Traefik uses the end of security support when a separate security phase exists and the end of active support otherwise. Month-only dates retain month precision in the inventories.
 

@@ -47,6 +47,22 @@ test("the tarball runs the CLI, MCP self-test, and all checkAll cases offline", 
         const text = node(bin, ...argv);
         assert.equal(text, node(resolve("dist/src/bin.js"), ...argv));
         assert.match(text, /https:\/\/velella\.sh\/ebb\/rules\/npm-package-request-deprecated\//u);
+
+        node(
+          "--input-type=module",
+          "-e",
+          `
+            import assert from "node:assert/strict";
+            import { check } from "@velella/ebb";
+            const options = { asOf: "2026-12-05" };
+            const postgres = check("pkg:docker/library/postgres", "12.5", options).matches;
+            const kubernetes = check("pkg:generic/kubernetes", "1.27.3", options).matches;
+            assert.deepEqual([...new Set(postgres.map(({ date }) => date))], ["2024-11-21"]);
+            assert.deepEqual([...new Set(kubernetes.map(({ date }) => date))], ["2024-07-16"]);
+          `,
+        );
+        const versions = node(bin, "versions", "pkg:docker/library/postgres", "--as-of", "2026-12-05");
+        assert.match(versions, /^12\.x\s+ended\s+2024-11-21\b/mu);
       }
       assert.match(node(bin, "mcp", "--self-test"), /ebb mcp self-test ok/);
       return node(
