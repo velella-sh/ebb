@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { createHash } from "node:crypto";
-import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { copyFile, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { test } from "node:test";
@@ -59,16 +58,16 @@ test("the CLI rejects a bundle whose digest differs from the pinned SHA-256", as
   try {
     await writeFile(join(dir, "bundle.json"), "{}");
     await writeFile(join(dir, "bundle.sig"), "signature");
-    await writeFile(join(dir, "release-log.jsonl"), "");
-    await writeFile(join(dir, "release-log.jsonl.sigstore.json"), "{}");
-    const actual = createHash("sha256").update("{}").digest("hex");
+    for (const file of ["release-log.jsonl", "release-log.jsonl.sigstore.json"]) {
+      await copyFile(join("conformance/fixtures/distribution", file), join(dir, file));
+    }
     const result = cli([
       "--as-of",
-      asOf,
+      "2026-12-05",
       "--data-version",
-      dataVersion,
+      "2026.12.04",
       "--sha256",
-      actual.replace(/^./u, actual.startsWith("0") ? "1" : "0"),
+      "b266115299683b67090d812e0900f1bf98e3c093f082723d7d2c61758974a2c9",
       "--bundle",
       join(dir, "bundle.json"),
       "--signature",
