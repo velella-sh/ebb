@@ -10,6 +10,19 @@ export const successorKinds = [
 ] as const;
 export type SuccessorKind = (typeof successorKinds)[number];
 
+function mentionsApiVersion(replacement: string): boolean {
+  if (/\bapiVersion\s*[:=]/iu.test(replacement)) return true;
+
+  const version = /\/v\d+(?:[a-z]+\d+)?\b/iuy;
+  for (const { 0: group, index } of replacement.matchAll(/[\w.-]+/giu)) {
+    version.lastIndex = index + group.length;
+    if (!version.test(replacement)) continue;
+    const start = group.search(/\b[a-z]/iu);
+    if (start >= 0 && /\.[a-z]/iu.test(group.slice(start + 1))) return true;
+  }
+  return false;
+}
+
 export function classifySuccessor(purl: string, replacement: string): SuccessorKind {
   let component;
   try {
@@ -23,8 +36,7 @@ export function classifySuccessor(purl: string, replacement: string): SuccessorK
     )
   )
     return "no-target";
-  if (/\b(?:apiVersion\s*[:=]|(?:[a-z][\w.-]*\.[a-z][\w.-]*)\/v\d+(?:[a-z]+\d+)?)\b/iu.test(replacement))
-    return "api-version";
+  if (mentionsApiVersion(replacement)) return "api-version";
   const target = replacement.match(/\bpkg:[^\s`'",<>]+/u)?.[0];
   if (target) {
     try {

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { check, replacementsFor } from "../../src/index.js";
+import { classifySuccessor } from "../../src/successor-text.js";
 import { versContains } from "../../src/vers.js";
 import { auditSuccessors, successorKinds } from "../../tools/successors-audit.js";
 import { rule } from "../coverage-report/fixture.js";
@@ -43,6 +44,21 @@ test("includes each text-only rule, classifies explicit suggestions, and preserv
     [...successorKinds],
   );
   assert.deepEqual(report, auditSuccessors(input.reverse()));
+});
+
+test("recognizes dotted API groups and explicit API version labels", () => {
+  const purl = "pkg:generic/ingress";
+  for (const replacement of [
+    "Use APIVersion = v2",
+    "See /1.example.io/v1beta2 for details",
+    "See EXAMPLE..API/V2 for details",
+    "Use " + "api.".repeat(15_000) + "example/v2",
+  ]) {
+    assert.equal(classifySuccessor(purl, replacement), "api-version");
+  }
+  for (const replacement of ["See example/v2", "See 1.example/v2", "See example.2api/v2", "See example.api/v2beta"]) {
+    assert.equal(classifySuccessor(purl, replacement), "needs-review");
+  }
 });
 
 test("runtime upgrade targets survive matching at the source branch's cutoff", () => {
