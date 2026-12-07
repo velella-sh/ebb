@@ -2,6 +2,13 @@ name: Lifecycle conformance asset
 
 on:
   workflow_call:
+    inputs:
+      tag:
+        type: string
+        required: true
+      commit:
+        type: string
+        required: true
   pull_request:
     paths:
       - "conformance/**"
@@ -39,31 +46,57 @@ jobs:
           ' capture.json > checksums.txt
           sha256sum --strict --check checksums.txt
   publish:
-    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    if: (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')) || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
     permissions:
       contents: write
       id-token: write
       attestations: write
+    env:
+      TAG: ${{ inputs.tag }}
+      SOURCE_COMMIT: ${{ inputs.commit }}
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: conformance-release
           path: ${{ runner.temp }}/conformance
       - name: Verify the tested archive before attesting
+        id: provenance
         working-directory: ${{ runner.temp }}/conformance
-        run: sha256sum --check ./*.sha256
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          archive="ebb-conformance-${TAG#v}.tar.gz"
+          cmp "$archive.sha256" <(sha256sum "$archive")
+          echo "archive=$archive" >> "$GITHUB_OUTPUT"
+          ref=$(jq -rn --arg ref "refs/tags/$TAG" '$ref | @uri')
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/$ref" --jq .sha)" = "$SOURCE_COMMIT"
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            # The runner certificate identifies main. Bind the release source separately.
+            jq -n --arg tag "$TAG" --arg commit "$SOURCE_COMMIT" \
+              '{tag: $tag, commit: $commit}' > "$RUNNER_TEMP/conformance-recovery.json"
+            echo 'predicate-type=https://velella.sh/ebb/attestations/conformance-recovery/v1' >> "$GITHUB_OUTPUT"
+            echo "predicate-path=$RUNNER_TEMP/conformance-recovery.json" >> "$GITHUB_OUTPUT"
+          fi
       - name: Attest the archived suite
         id: attest
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
-          subject-path: ${{ runner.temp }}/conformance/*.tar.gz
+          subject-path: ${{ runner.temp }}/conformance/${{ steps.provenance.outputs.archive }}
+          predicate-type: ${{ steps.provenance.outputs.predicate-type }}
+          predicate-path: ${{ steps.provenance.outputs.predicate-path }}
       - name: Attach the archive, checksum and attestation to the release
         env:
           GH_TOKEN: ${{ github.token }}
           BUNDLE: ${{ steps.attest.outputs.bundle-path }}
+          ASSET: ${{ steps.provenance.outputs.archive }}
+          PREDICATE_TYPE: ${{ steps.provenance.outputs.predicate-type || 'https://slsa.dev/provenance/v1' }}
         run: |
-          archive=("$RUNNER_TEMP"/conformance/*.tar.gz)
-          cp "$BUNDLE" "${archive[0]}.sigstore.json"
-          gh release upload "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --clobber \
-            "${archive[0]}" "${archive[0]}.sha256" "${archive[0]}.sigstore.json"
+          cd "$RUNNER_TEMP/conformance"
+          cp "$BUNDLE" "$ASSET.sigstore.json"
+          gh attestation verify "$ASSET" --bundle "$ASSET.sigstore.json" --repo "$GITHUB_REPOSITORY" \
+            --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/conformance-asset.yml" \
+            --source-ref "$GITHUB_REF" --source-digest "$GITHUB_SHA" --predicate-type "$PREDICATE_TYPE"
+          gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber \
+            "$ASSET" "$ASSET.sha256" "$ASSET.sigstore.json"

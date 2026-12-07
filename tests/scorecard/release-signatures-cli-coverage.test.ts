@@ -21,6 +21,11 @@ if (a[0] === "release" && a[1] === "view") {
 } else if (a[0] === "release" && a[1] === "download") {
   const files = JSON.parse(process.env.FAKE_FILES || "{}");
   for (let i = 0; i < a.length; i++) if (a[i] === "--pattern") fs.writeFileSync(a[i + 1], files[a[i + 1]] ?? "x");
+} else if (a[0] === "attestation" && process.env.FAKE_RECOVERY) {
+  if (a.includes("--predicate-type")) console.log(process.env.FAKE_RECOVERY);
+  else if (a[2].startsWith("ebb-conformance-")) process.exit(1);
+} else if (a[0] === "api" && a[1].includes("/commits/")) {
+  console.log(process.env.FAKE_TAG_COMMIT);
 } else if (a[0] === "api") {
   console.log(fs.readFileSync(process.env.FAKE_API, "utf8"));
 }
@@ -159,6 +164,32 @@ test("software releases verify build attestations per asset workflow", async () 
   assert.equal(attestations.length, 2);
   assert.ok(attestations.some((line) => line.includes("owner/repo/.github/workflows/conformance-asset.yml")));
   assert.ok(attestations.some((line) => line.includes("owner/repo/.github/workflows/release.yml")));
+});
+
+test("recovered conformance requires a verified main attestation bound to the exact tag and commit", async () => {
+  const commit = "ab".repeat(20);
+  const assets = JSON.stringify(signed(["velella-ebb-1.2.3.tgz", "ebb-conformance-1.2.3.tar.gz"]));
+  for (const [tag, source, expected] of [
+    ["v1.2.3", commit, 0],
+    ["v2.0.0", commit, 1],
+    ["v1.2.3", "cd".repeat(20), 1],
+  ] as const) {
+    const result = await run(["verify", "owner/repo", "v1.2.3"], {
+      FAKE_ASSETS: assets,
+      FAKE_TAG_COMMIT: commit,
+      FAKE_RECOVERY: JSON.stringify([{ verificationResult: { statement: { predicate: { tag, commit: source } } } }]),
+    });
+    assert.equal(result.status, expected, result.stderr);
+    assert.ok(
+      result.commands.some((line) =>
+        line.includes(
+          "--source-ref refs/heads/main --predicate-type https://velella.sh/ebb/attestations/conformance-recovery/v1",
+        ),
+      ),
+    );
+    assert.ok(result.commands.includes("gh api repos/owner/repo/commits/refs%2Ftags%2Fv1.2.3 --jq .sha"));
+    if (expected !== 0) assert.match(result.stderr, /Recovery attestation does not match the release tag/);
+  }
 });
 
 test("missing signatures stop the run before any download", async () => {

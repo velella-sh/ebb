@@ -7,6 +7,7 @@ import { pathToFileURL } from "node:url";
 
 const suffix = ".sigstore.json";
 const issuer = "https://token.actions.githubusercontent.com";
+const conformanceRecovery = "https://velella.sh/ebb/attestations/conformance-recovery/v1";
 const safeAsset = /^[a-zA-Z0-9][a-zA-Z0-9._+-]*$/;
 const safeRepository = /^[a-zA-Z0-9][a-zA-Z0-9-]*\/[a-zA-Z0-9][a-zA-Z0-9._-]*$/;
 const dataTag = /^data-v\d{4}\.\d{2}\.\d{2}(?:\.[1-9]\d*)?$/;
@@ -135,24 +136,7 @@ function verifyRelease(repo: string, tag: string, cwd: string, listing: string[]
   );
   for (const name of plan.assets) {
     if (plan.kind === "software") {
-      const workflow = name.startsWith("ebb-conformance-") ? "conformance-asset.yml" : "release.yml";
-      command(
-        "gh",
-        [
-          "attestation",
-          "verify",
-          name,
-          "--bundle",
-          `${name}${suffix}`,
-          "--repo",
-          repo,
-          "--source-ref",
-          `refs/tags/${tag}`,
-          "--signer-workflow",
-          `${repo}/.github/workflows/${workflow}`,
-        ],
-        cwd,
-      );
+      verifySoftwareAsset(repo, tag, cwd, name);
     } else {
       verifyBlob(repo, tag, plan.kind, cwd, name);
     }
@@ -166,6 +150,46 @@ function verifyRelease(repo: string, tag: string, cwd: string, listing: string[]
     for (const [name, digest] of hashes) checksum(cwd, name, digest);
   }
   console.log(`${tag}: verified ${plan.assets.length} signed assets`);
+}
+
+function verifySoftwareAsset(repo: string, tag: string, cwd: string, name: string): void {
+  const workflow = name.startsWith("ebb-conformance-") ? "conformance-asset.yml" : "release.yml";
+  const verify = [
+    "attestation",
+    "verify",
+    name,
+    "--bundle",
+    `${name}${suffix}`,
+    "--repo",
+    repo,
+    "--signer-workflow",
+    `${repo}/.github/workflows/${workflow}`,
+  ];
+  try {
+    command("gh", [...verify, "--source-ref", `refs/tags/${tag}`], cwd);
+    return;
+  } catch (error) {
+    if (name !== `ebb-conformance-${tag.slice(1)}.tar.gz`) throw error;
+  }
+
+  const verified = JSON.parse(
+    command(
+      "gh",
+      [...verify, "--source-ref", "refs/heads/main", "--predicate-type", conformanceRecovery, "--format", "json"],
+      cwd,
+    ),
+  ) as { verificationResult: { statement: { predicate: { tag?: string; commit?: string } } } }[];
+  const ref = encodeURIComponent(`refs/tags/${tag}`);
+  const commit = command("gh", ["api", `repos/${repo}/commits/${ref}`, "--jq", ".sha"]).trim();
+  if (
+    !/^[a-f0-9]{40}$/.test(commit) ||
+    !verified.some(({ verificationResult }) => {
+      const { predicate } = verificationResult.statement;
+      return predicate.tag === tag && predicate.commit === commit;
+    })
+  ) {
+    throw new Error(`Recovery attestation does not match the release tag ${tag} and its commit`);
+  }
 }
 
 const cutoffRepo = "velella-sh/ebb";

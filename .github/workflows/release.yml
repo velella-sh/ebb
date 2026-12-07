@@ -33,6 +33,7 @@ jobs:
       contents: read
     outputs:
       version: ${{ steps.pack.outputs.version }}
+      commit: ${{ steps.pack.outputs.commit }}
       prerelease: ${{ steps.channel.outputs.prerelease }}
       published: ${{ steps.npm-status.outputs.published }}
     steps:
@@ -86,6 +87,7 @@ jobs:
           tarball="velella-ebb-$version.tgz"
           sha256sum "$tarball" > "$tarball.sha256"
           echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "commit=$(git -C "$GITHUB_WORKSPACE" rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
       - name: Classify the release channel
         id: channel
@@ -414,9 +416,12 @@ jobs:
           git push origin v0 --force
 
   conformance-asset:
-    needs: release
+    needs: [prepare, release]
     permissions:
       contents: write
       id-token: write
       attestations: write
     uses: ./.github/workflows/conformance-asset.yml
+    with:
+      tag: v${{ needs.prepare.outputs.version }}
+      commit: ${{ needs.prepare.outputs.commit }}
