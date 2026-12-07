@@ -48,18 +48,20 @@ jobs:
           curl --fail --silent --show-error \
             https://raw.githubusercontent.com/velella-sh/ebb-python/b5d13c25798ed06ef20da4b7908940e7a0d09201/conformance_adapter.py \
             --output "$EBB_DEMO_DIR/conformance_adapter.py"
-      - name: Fetch the signed suite for the released adapters
+      - name: Fetch verified vectors for the released adapters
         env:
           GH_TOKEN: ${{ github.token }}
           EBB_DEMO_DIR: ${{ runner.temp }}/ebb-spec-demo
         run: |
           cd "$EBB_DEMO_DIR"
-          name=ebb-conformance-0.2.1.tar.gz
+          name=velella-ebb-0.2.1.tgz
           gh release download v0.2.1 --repo velella-sh/ebb \
             --pattern "$name" --pattern "$name.sha256" --pattern "$name.sigstore.json"
           sha256sum --check "$name.sha256"
-          gh attestation verify "$name" --repo velella-sh/ebb --source-ref refs/tags/v0.2.1
-          tar -xzf "$name"
+          gh attestation verify "$name" --bundle "$name.sigstore.json" --repo velella-sh/ebb \
+            --signer-workflow velella-sh/ebb/.github/workflows/release.yml --source-ref refs/tags/v0.2.1 \
+            --source-digest 4ac7279ff938dd8f7e63526d1bc28da02f170fb2
+          tar -xzf "$name" --strip-components=1 package/conformance/vectors/{matching,events,predictions,aliases}.json
           jq -s add conformance/vectors/{matching,events,predictions,aliases}.json > released-vectors.json
       - run: npm run build
       - name: Replay the terminal demo commands
