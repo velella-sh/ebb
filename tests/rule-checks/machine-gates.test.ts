@@ -132,10 +132,11 @@ test("changes to gate logic require a new version and fingerprint", async () => 
     "tools/rule-checks/machine/vendor.ts",
     "tools/rule-checks/trail.ts",
     "tools/rule-cases.ts",
+    "tools/importers/java-2.ts",
     "tools/vendor-drift/extract.ts",
   ];
   const digests: Record<string, string> = {
-    "ebb-gates@1": "aafae957ba03ef828c5a12722855f3826af91b7640ea3c13216ab1695f1087f7",
+    "ebb-gates@1": "74c94928bc6ead179e023f2f227c3d8953e0ce8b1980c605db23b034243f998e",
   };
   const hash = createHash("sha256");
   for (const file of files) hash.update((await readFile(file, "utf8")).replaceAll("\r\n", "\n"));
@@ -199,59 +200,59 @@ test("vendor claim and deadline must be in the unique release block", () => {
 });
 
 const vendorSnapshots = [
-  [
-    "vendor-41.json",
-    "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json",
-    "pkg:generic/nodejs",
-    "vers:semver/>=20.0.0|<21.0.0",
-    "end-of-life",
-    "2026-04-30",
-    "v20",
-    { kind: "json-pointer", pointer: "/{line}/end" },
-  ],
-  [
-    "vendor-23.html",
-    "https://devguide.python.org/versions/",
-    "pkg:generic/python",
-    "vers:pypi/>=3.10|<3.11",
-    "end-of-life",
-    "2026-10-01",
-    "3.10",
-    { kind: "html-table", lineHeader: "Branch", dateHeader: "End of life" },
-  ],
-  [
-    "vendor-28.html",
-    "https://www.postgresql.org/support/versioning/",
-    "pkg:generic/postgresql",
-    "vers:semver/>=13.0.0|<14.0.0",
-    "end-of-life",
-    "2025-11-13",
-    "13",
-    { kind: "html-table", lineHeader: "Version", dateHeader: "Final Release" },
-  ],
-  [
-    "vendor-0.html",
-    "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
-    "pkg:generic/aws-lambda-runtime/java25",
-    "vers:semver/*",
-    "scheduled-end-of-life",
-    "2029-06-30",
-    "java25",
-    { kind: "html-table", lineHeader: "Identifier", dateHeader: "Deprecation date" },
-  ],
-  [
-    "vendor-36.html",
-    "https://kubernetes.io/releases/",
-    "pkg:generic/kubernetes",
-    "vers:semver/>=1.34.0|<1.35.0",
-    "end-of-life",
-    "2026-10-27",
-    "1.34",
-    { kind: "html-table", lineHeader: "Minor Version", dateHeader: "End Of Life Date" },
-  ],
+  {
+    file: "vendor-41.json",
+    url: "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json",
+    purl: "pkg:generic/nodejs",
+    range: "vers:semver/>=20.0.0|<21.0.0",
+    event: "end-of-life",
+    date: "2026-04-30",
+    line: "v20",
+    locator: { kind: "json-pointer", pointer: "/{line}/end" },
+  },
+  {
+    file: "vendor-23.html",
+    url: "https://devguide.python.org/versions/",
+    purl: "pkg:generic/python",
+    range: "vers:pypi/>=3.10|<3.11",
+    event: "end-of-life",
+    date: "2026-10-01",
+    line: "3.10",
+    locator: { kind: "html-table", lineHeader: "Branch", dateHeader: "End of life" },
+  },
+  {
+    file: "vendor-28.html",
+    url: "https://www.postgresql.org/support/versioning/",
+    purl: "pkg:generic/postgresql",
+    range: "vers:semver/>=13.0.0|<14.0.0",
+    event: "end-of-life",
+    date: "2025-11-13",
+    line: "13",
+    locator: { kind: "html-table", lineHeader: "Version", dateHeader: "Final Release" },
+  },
+  {
+    file: "vendor-0.html",
+    url: "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+    purl: "pkg:generic/aws-lambda-runtime/java25",
+    range: "vers:semver/*",
+    event: "scheduled-end-of-life",
+    date: "2029-06-30",
+    line: "java25",
+    locator: { kind: "html-table", lineHeader: "Identifier", dateHeader: "Deprecation date" },
+  },
+  {
+    file: "vendor-36.html",
+    url: "https://kubernetes.io/releases/",
+    purl: "pkg:generic/kubernetes",
+    range: "vers:semver/>=1.34.0|<1.35.0",
+    event: "end-of-life",
+    date: "2026-10-27",
+    line: "1.34",
+    locator: { kind: "html-table", lineHeader: "Minor Version", dateHeader: "End Of Life Date" },
+  },
 ] as const;
 
-for (const [file, url, purl, range, event, date, line, locator] of vendorSnapshots) {
+for (const { file, url, purl, range, event, date, line, locator } of vendorSnapshots) {
   test(`replays the recorded vendor block for ${purl}`, async () => {
     const snapshot = await readFile(join("tests/fixtures/vendor-drift", file), "utf8");
     const candidate = { ...rule(purl, range, url), event, deadline: date };

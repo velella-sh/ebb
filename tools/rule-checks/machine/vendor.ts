@@ -1,7 +1,6 @@
 import { parsePurl } from "../../../src/purl.js";
 import { isIsoDate, type LifecycleEvent, type RegistryV2Rule } from "../../../src/registry.js";
 import { parseVers, versionScheme } from "../../../src/vers.js";
-import { containsDate } from "../../source-date.js";
 import { locate } from "../../vendor-drift/extract.js";
 import type { Locators, Target } from "../../vendor-drift/locator.js";
 import type { Capture } from "./claim.js";
@@ -86,8 +85,7 @@ export function vendorClaim(rule: RegistryV2Rule, locators: Locators, captures: 
         const deadline = match.target.releaseLine
           ? rule["x-release-line-deadlines"]?.[match.target.releaseLine]
           : rule.deadline;
-        const date =
-          isIsoDate(deadline) && (match.dates?.some(({ iso }) => iso === deadline) || containsDate(block, deadline));
+        const date = isIsoDate(deadline) && match.dates?.length === 1 && match.dates[0]?.iso === deadline;
         found.push({ target: match.target, block, date, url: capture.url });
       }
     }
