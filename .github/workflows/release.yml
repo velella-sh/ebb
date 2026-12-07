@@ -32,9 +32,8 @@ jobs:
       contents: read
     outputs:
       version: ${{ steps.pack.outputs.version }}
-      dist-tag: ${{ steps.channel.outputs.dist-tag }}
       prerelease: ${{ steps.channel.outputs.prerelease }}
-      published: ${{ steps.channel.outputs.published }}
+      published: ${{ steps.npm-status.outputs.published }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -93,21 +92,21 @@ jobs:
           VERSION: ${{ steps.pack.outputs.version }}
         run: |
           prerelease=false
-          dist_tag=latest
-          if [[ "${VERSION%%+*}" == *-* ]]; then
-            prerelease=true
-            dist_tag=next
-          fi
+          if [[ "${VERSION%%+*}" == *-* ]]; then prerelease=true; fi
+          echo "prerelease=$prerelease" >> "$GITHUB_OUTPUT"
+
+      - name: Check whether this version is already on npm
+        id: npm-status
+        if: github.event_name != 'pull_request'
+        env:
+          VERSION: ${{ steps.pack.outputs.version }}
+        run: |
           published=false
           if [ "$(npm view "@velella/ebb@$VERSION" version 2>/dev/null || true)" = "$VERSION" ]; then
             published=true
           fi
-          {
-            echo "prerelease=$prerelease"
-            echo "dist-tag=$dist_tag"
-            echo "published=$published"
-          } >> "$GITHUB_OUTPUT"
-          echo "Releasing @velella/ebb@$VERSION to \`$dist_tag\` (already on npm: $published)" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "published=$published" >> "$GITHUB_OUTPUT"
+          echo "Release @velella/ebb@$VERSION (already on npm: $published)" | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Test the exact tarball from a clean consumer
         shell: bash
@@ -254,15 +253,18 @@ jobs:
 
       - name: Publish to npm with provenance
         env:
-          DIST_TAG: ${{ needs.prepare.outputs.dist-tag }}
+          PRERELEASE: ${{ needs.prepare.outputs.prerelease }}
         run: |
           set -euo pipefail
           (cd npm-release && sha256sum --check "velella-ebb-$VERSION.tgz.sha256")
-          npm publish "./npm-release/velella-ebb-$VERSION.tgz" --access public --provenance --tag "$DIST_TAG"
-          if [ "$DIST_TAG" = latest ]; then
+          if [ "$(npm view "@velella/ebb@$VERSION" version 2>/dev/null)" = "$VERSION" ]; then
+            echo "@velella/ebb@$VERSION is already published to npm."
+          elif [[ "$PRERELEASE" == true ]]; then
+            npm publish "./npm-release/velella-ebb-$VERSION.tgz" --provenance --access public --tag next
+          else
+            npm publish "./npm-release/velella-ebb-$VERSION.tgz" --provenance --access public --tag latest
             npm dist-tag rm @velella/ebb next 2>/dev/null || npm dist-tag add "@velella/ebb@$VERSION" next 2>/dev/null || true
           fi
-          echo "Published $VERSION to \`$DIST_TAG\`" >> "$GITHUB_STEP_SUMMARY"
 
   release:
     name: Verify npm and publish GitHub Release

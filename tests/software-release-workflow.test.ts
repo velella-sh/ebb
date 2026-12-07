@@ -29,7 +29,7 @@ test("the software release keeps GitHub, npm and the v0 tag on the same release 
     await rm(directory, { recursive: true, force: true });
   }
 
-  const npm = jobs.release.steps.find((step: { name?: string }) => step.name === "Publish to npm with provenance");
+  const npm = jobs.publish.steps.find((step: { name?: string }) => step.name === "Publish to npm with provenance");
   assert.equal(npm.env.PRERELEASE, "${{ needs.prepare.outputs.prerelease }}");
   assert.match(npm.run, /elif \[\[ "\$PRERELEASE" == true \]\]; then\n[^\n]* --tag next/);
   const github = jobs.release.steps.find((step: { name?: string }) => step.name === "Create GitHub Release");
