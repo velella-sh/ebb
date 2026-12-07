@@ -154,7 +154,7 @@ for (const [purl, vers, event, url, file, pointer] of seven) {
     const captures = new Map([[url, saved]]);
     assert.ok(registryClaim(candidate, [reference], captures).location);
     assert.match(registryClaim(candidate, [{ ...reference, sha256: "wrong" }], captures).reason ?? "", /SHA-256/);
-    const empty = capture(url, url === go ? original : "{}");
+    const empty = capture(url, "{}");
     assert.match(
       registryClaim(candidate, [{ ...reference, sha256: empty.sha256 }], new Map([[url, empty]])).reason ?? "",
       /does not support/,
