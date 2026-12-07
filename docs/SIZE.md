@@ -7,7 +7,7 @@ permalink: /size/
 
 # Package Size and Budget
 
-The npm package has no runtime dependencies. CI enforces both limits in [package.json](https://github.com/velella-sh/ebb/blob/main/package.json). The compressed npm tarball may be at most 750,000 bytes (`ebb.sizeBudget`). Its extracted files may total at most 8,500,000 bytes (`ebb.unpackedSizeBudget`).
+The npm package has no runtime dependencies. CI enforces both limits in [package.json](https://github.com/velella-sh/ebb/blob/main/package.json). The compressed npm tarball may be at most 800,000 bytes (`ebb.sizeBudget`). Its extracted files may total at most 9,000,000 bytes (`ebb.unpackedSizeBudget`).
 
 Consumers can import `@velella/ebb/data/<ecosystem>` to bundle a single ecosystem. See the [dated performance measurements](/benchmarks/) for application bundle sizes and timings.
 
@@ -20,6 +20,8 @@ $ npm run size
 The command measures the same staged package prepared for release by `npm run pack:release`. It reports packed bytes, unpacked bytes, file count, unpacked bytes by group, and the ten largest files. It also checks the existing static API and site data budgets. GitHub Actions runs the command on every pull request. Release staging compacts compiled JavaScript in the npm tarball. The regular build stays readable.
 
 The [package diet decision](/decisions/package-diet-budget/) records the baseline and savings. Earlier decisions cover [infrastructure](/decisions/infrastructure-size-budget/), [compatibility](/decisions/compatibility-size-budget/), [conformance](/decisions/conformance-size-budget/), [PURL aliases](/decisions/purl-alias-size-budget/), [successors](/decisions/successor-data-budget/), and the [lifecycle badge](/decisions/lifecycle-badge-size-budget/).
+
+The published [`@velella/ebb@0.2.2` tarball](https://registry.npmjs.org/@velella/ebb/-/ebb-0.2.2.tgz) measured 781,977 packed bytes, 8,873,195 unpacked bytes, and 404 files. The unpacked size and file count match the [npm registry metadata](https://registry.npmjs.org/@velella%2febb/0.2.2). The tagged release stays within both limits above.
 
 ## Package Contents
 
@@ -61,6 +63,6 @@ The Wayback archive backfill adds about 900 `archiveUrl` and `archivedAt` fields
 
 The five reviewed Terraform provider deprecation and removal rules add 719,974 packed bytes and 7,906,496 unpacked bytes. The adjusted limits reserve 725,000 packed bytes and 7,920,000 unpacked bytes.
 
-The 48 archived GitHub Actions and 18 runner retirement rules bring the measured tarball to 735,531 packed bytes and 8,237,450 unpacked bytes. The limits are now 750,000 packed bytes, 8,500,000 unpacked bytes, `ebb.staticApiBudgets.searchGzip` 46,080 bytes, and `ebb.siteDataBudget` 16,777,216 bytes.
+The 48 archived GitHub Actions and 18 runner retirement rules brought the measured tarball to 735,531 packed bytes and 8,237,450 unpacked bytes. The limits for that cohort were 750,000 packed bytes, 8,500,000 unpacked bytes, `ebb.staticApiBudgets.searchGzip` 46,080 bytes, and `ebb.siteDataBudget` 16,777,216 bytes.
 
-The gaps-to-rules and npm-deprecated-top rule cohorts (#1824, #1825) raised the gzip all-rules response to 447,010 bytes when measured from freshly generated site data. The limit for that response is now 452,000 bytes (about 1% headroom, `ebb.staticApiBudgets.allGzip`).
+The gaps-to-rules and npm-deprecated-top rule cohorts (#1824, #1825) raised the gzip all-rules response to 447,010 bytes when measured from freshly generated site data. The limit for that response is now 452,000 bytes (about 1% headroom, `ebb.staticApiBudgets.allGzip`). The npm-deprecated-top cohort raised the package limits to 800,000 packed bytes and 9,000,000 unpacked bytes.
