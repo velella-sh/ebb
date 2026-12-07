@@ -185,12 +185,16 @@ test("refresh records majors, release boundaries and aliases from tags and manif
   assert.equal(await readFile(join(root, "tools/coverage/expected/github-actions-inventory.json"), "utf8"), before);
 });
 
+function isGithubApi(url: string): boolean {
+  return new URL(url).hostname === "api.github.com";
+}
+
 test("refresh without a token sends no Authorization header and falls back to GH_TOKEN", async () => {
   const root = await makeRoot({ actions: [{ action: "acme/plain" }] });
   const seen: Array<string | null> = [];
   stubFetch((url, init) => {
-    if (url.includes("api.github.com")) seen.push(new Headers(init?.headers).get("authorization"));
-    return url.includes("api.github.com") ? json([]) : text("", 404);
+    if (isGithubApi(url)) seen.push(new Headers(init?.headers).get("authorization"));
+    return isGithubApi(url) ? json([]) : text("", 404);
   });
   await refreshActionsInventory(root);
   process.env.GH_TOKEN = "gh-456";
@@ -205,9 +209,7 @@ test("refresh surfaces HTTP failures from the tag listing and the manifest probe
   stubFetch(() => text("nope", 500));
   await assert.rejects(refreshActionsInventory(root), /tags\?per_page=100&page=1 failed: HTTP 500/u);
 
-  stubFetch((url) =>
-    url.includes("api.github.com") ? json([{ name: "v1", commit: { sha: "abc" } }]) : text("denied", 403),
-  );
+  stubFetch((url) => (isGithubApi(url) ? json([{ name: "v1", commit: { sha: "abc" } }]) : text("denied", 403)));
   await assert.rejects(
     refreshActionsInventory(root),
     /raw\.githubusercontent\.com\/acme\/broken\/v1\/action\.yml failed: HTTP 403/u,
