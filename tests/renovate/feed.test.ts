@@ -5,7 +5,7 @@ import { join } from "node:path";
 import test from "node:test";
 
 import type { RegistryV2Rule } from "../../src/registry.js";
-import { writeRenovateFeeds } from "../../tools/static-api/renovate.js";
+import { deriveUrls, writeRenovateFeeds } from "../../tools/static-api/renovate.js";
 
 const FIXTURE_RULES: RegistryV2Rule[] = [
   // Component 1: Node.js with multiple release lines
@@ -125,4 +125,25 @@ test("writeRenovateFeeds generates one feed file per component with release line
   } finally {
     await rm(tempDir, { recursive: true, force: true });
   }
+});
+
+test("prefers sources hosted by GitHub or GitLab over URLs that only mention them", () => {
+  for (const repository of ["https://GitHub.com/example/project", "https://gitlab.com/example/project"]) {
+    const rule = {
+      ...FIXTURE_RULES[0]!,
+      sources: [
+        { url: "https://example.test/github.com/project", title: "Release notes" },
+        { url: "https://gitlab.com.example.test/project", title: "Release notes" },
+        { url: repository, title: "Release notes" },
+      ],
+    };
+
+    assert.equal(deriveUrls(rule.purl, [rule]).sourceUrl, repository);
+  }
+  const selfHosted = "https://git.example.test/project";
+  const rule = {
+    ...FIXTURE_RULES[0]!,
+    sources: [{ url: selfHosted, title: "Repository" }],
+  };
+  assert.equal(deriveUrls(rule.purl, [rule]).sourceUrl, selfHosted);
 });

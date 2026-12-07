@@ -60,12 +60,14 @@ export function deriveUrls(
     for (const src of rule.sources ?? []) {
       if (!src.url) continue;
       const url = src.url;
-      const lowerUrl = url.toLowerCase();
+      const parsedUrl = URL.parse(url);
+      const repositoryHost =
+        (parsedUrl?.protocol === "https:" || parsedUrl?.protocol === "http:") &&
+        (parsedUrl.hostname === "github.com" || parsedUrl.hostname === "gitlab.com");
       const lowerTitle = (src.title ?? "").toLowerCase();
       if (
         !sourceUrl &&
-        (lowerUrl.includes("github.com") ||
-          lowerUrl.includes("gitlab.com") ||
+        (repositoryHost ||
           lowerTitle.includes("source") ||
           lowerTitle.includes("repo") ||
           lowerTitle.includes("repository"))
