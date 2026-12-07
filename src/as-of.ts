@@ -9,6 +9,7 @@ import {
   type CheckResult,
   normalizeVersionInput,
   orderMatches,
+  resolveVersionForCheck,
   ruleMatchesVersion,
   checkCandidates,
   statusFromMatches,
@@ -27,7 +28,6 @@ import { type Rule, type RulesForOptions, rulesFor } from "./rules-for-core.js";
 import { type UpcomingOptions, type UpcomingResult, upcoming } from "./upcoming.js";
 import { type SourcesOfResult, sourcesOf } from "./sources-of.js";
 import { type SupportedVersionsResult, supportedVersions as supportedVersionsQuery } from "./pick-version.js";
-import { VersError } from "./vers.js";
 
 // Legacy types preserved for subpath backwards compatibility
 import type { LifecycleScan } from "./domain.js";
@@ -119,15 +119,15 @@ export function asOf(date: string, options?: AsOfOptions): AsOfClient {
           }
         : checkCandidates(purlOrName);
 
-    const normalised = normalizeVersionInput(version);
-    if (!normalised) throw new VersError(`Invalid version "${version}".`);
+    const normalised = resolveVersionForCheck(purlOrName, version);
+    const effectiveVersion = normalised === normalizeVersionInput(version) ? version : normalised;
 
     // Hide rules observed after date
     const visible = candidates.filter((rule) => rule.provenance.observedAt <= date);
 
     const matches: CheckMatch[] = [];
     for (const rule of visible) {
-      if (!ruleMatchesVersion(rule, version, normalised)) continue;
+      if (!ruleMatchesVersion(rule, effectiveVersion, normalised)) continue;
 
       const isScheduled = rule.event === "scheduled-end-of-life" || rule.event === "end-of-extended-support";
       const ruleDate = deadlineForVersion(rule, normalised) ?? null;
@@ -156,7 +156,7 @@ export function asOf(date: string, options?: AsOfOptions): AsOfClient {
 
     const ordered = orderMatches(matches);
     const extRule = visible.find(
-      (rule) => rule.event === "end-of-extended-support" && ruleMatchesVersion(rule, version, normalised),
+      (rule) => rule.event === "end-of-extended-support" && ruleMatchesVersion(rule, effectiveVersion, normalised),
     );
     const extendedSupportUntil = extRule?.deadline;
     let status = statusFromMatches(ordered);

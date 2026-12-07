@@ -4,7 +4,7 @@
  */
 
 import { BUNDLED_ECOSYSTEMS } from "./data/ecosystems.js";
-import { getDataLoaderVersion, loadEcosystemSync, ruleEcosystems } from "./data/load.js";
+import { getDataLoader, getDataLoaderVersion, loadEcosystemSync, ruleEcosystems } from "./data/load.js";
 import { productsFromRules, productVersionScopeCount, rankProductsForName } from "./product-name.js";
 import type { ProductRecord } from "./product-name.js";
 import { registeredRuleAlias } from "./purl-alias.js";
@@ -230,6 +230,54 @@ function requireVersionInput(version: string): string {
   return normalised;
 }
 
+const SHA_MAP_PATH = "registry/github-actions-shas.json";
+const COMMIT_SHA = /^[0-9a-f]{40}$/i;
+
+interface ShaMapDocument {
+  actions?: Record<string, Record<string, string>>;
+}
+
+let shaMapCache: Record<string, Record<string, string>> | null | undefined;
+let shaMapVersion = -1;
+
+function getShaMap(): Record<string, Record<string, string>> | undefined {
+  const version = getDataLoaderVersion();
+  if (shaMapVersion !== version) {
+    shaMapCache = undefined;
+    shaMapVersion = version;
+  }
+  if (shaMapCache !== undefined) return shaMapCache ?? undefined;
+  try {
+    const raw = getDataLoader().readSync?.(SHA_MAP_PATH) as ShaMapDocument | undefined;
+    shaMapCache = raw && typeof raw === "object" && raw.actions && typeof raw.actions === "object" ? raw.actions : null;
+  } catch {
+    shaMapCache = null;
+  }
+  return shaMapCache ?? undefined;
+}
+
+/**
+ * Normalizes `version` and resolves a 40-character GitHub commit SHA to a verified release
+ * version via the active SHA map, or throws {@link VersError} when no mapping exists.
+ * @internal Shared with `asOf` and `createEbb`.
+ */
+export function resolveVersionForCheck(purlOrName: string, version: string): string {
+  const normalised = requireVersionInput(version);
+  if (!COMMIT_SHA.test(normalised) || !purlOrName.toLowerCase().startsWith("pkg:")) {
+    return normalised;
+  }
+  const parsed = parsePurl(normalizePurl(purlOrName));
+  if ((parsed.type !== "github" && parsed.type !== "githubactions") || !parsed.namespace || !parsed.name) {
+    return normalised;
+  }
+  const repo = `${parsed.namespace}/${parsed.name}`.toLowerCase();
+  const tag = getShaMap()?.[repo]?.[normalised.toLowerCase()];
+  if (!tag) {
+    throw new VersError(`Commit SHA "${normalised}" for "${repo}" has no verified release tag mapping.`);
+  }
+  return requireVersionInput(tag);
+}
+
 /** @internal Returns a month-precision lifecycle deadline when declared by the rule. */
 export function endOfLifeMonthFromRule(rule: RegistryV2Rule): string | undefined {
   for (const [key, value] of Object.entries(rule)) {
@@ -338,8 +386,9 @@ export function check(purlOrName: string, versionInput?: string, asOf?: string):
   const { rules: candidates, matchedVia } = checkCandidates(purlOrName);
   const version = versionForCheck(purlOrName, versionInput);
   if (version === undefined) return checkWithoutVersion(candidates, asOf, matchedVia);
-  const normalised = requireVersionInput(version);
-  const matchingRules = candidates.filter((rule) => ruleMatchesVersion(rule, version, normalised));
+  const normalised = resolveVersionForCheck(purlOrName, version);
+  const effectiveVersion = normalised === normalizeVersionInput(version) ? version : normalised;
+  const matchingRules = candidates.filter((rule) => ruleMatchesVersion(rule, effectiveVersion, normalised));
   const extRule = matchingRules.find((rule) => rule.event === "end-of-extended-support");
   const extendedSupportUntil = extRule?.deadline;
   const matches = orderMatches(
