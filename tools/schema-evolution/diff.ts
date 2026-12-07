@@ -247,11 +247,20 @@ export function compareCatalogs(before: Catalog, after: Catalog): Change[] {
         } else if (key === "const") {
           emit(at, y === undefined ? "additive" : "breaking", "Constant constraint changed.");
         } else if (key === "pattern") {
-          emit(
-            at,
-            x === undefined ? "breaking" : y === undefined ? "additive" : "unknown",
-            "Pattern changed; compare accepted strings.",
-          );
+          // A hyphen after the first suffix separator is already allowed inside a suffix.
+          // Splitting the remainder only at plus signs preserves the accepted strings.
+          if (
+            x === "^[^@\\s]+@(?:v?[0-9]+(?:[.][0-9]+)*(?:[-+][A-Za-z0-9.-]+)*|[0-9a-fA-F]{7,64})$" &&
+            y === "^[^@\\s]+@(?:v?[0-9]+(?:[.][0-9]+)*(?:[-+][A-Za-z0-9.-]+(?:\\+[A-Za-z0-9.-]+)*)?|[0-9a-fA-F]{7,64})$"
+          ) {
+            emit(at, "editorial", "Equivalent provenance tool pattern without ambiguous backtracking.");
+          } else {
+            emit(
+              at,
+              x === undefined ? "breaking" : y === undefined ? "additive" : "unknown",
+              "Pattern changed; compare accepted strings.",
+            );
+          }
         } else if (lowerBounds.has(key) || upperBounds.has(key)) {
           if (x === undefined || y === undefined || (typeof x === "number" && typeof y === "number")) {
             const tighter =

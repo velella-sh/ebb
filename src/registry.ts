@@ -59,7 +59,7 @@ const provenanceCheckNames = [
   "vendor-drift",
 ] as const;
 const provenanceCheckResults = ["pass", "fail", "skipped"] as const;
-const checkTool = /^[^@\s]+@(?:v?[0-9]+(?:[.][0-9]+)*(?:[-+][A-Za-z0-9.-]+)*|[0-9a-fA-F]{7,64})$/;
+const checkTool = /^[^@\s]+@(?:v?[0-9]+(?:[.][0-9]+)*(?:[-+][A-Za-z0-9.-]+(?:\+[A-Za-z0-9.-]+)*)?|[0-9a-fA-F]{7,64})$/;
 
 /** Review and observation metadata for a registry rule. */
 export interface Provenance {

@@ -337,6 +337,16 @@ test("the optional review trail and cited evidence absences validate", async () 
   assert.match(registryV2Issues(changed).join("\n"), /noSuccessor cannot appear with replacements/);
   assert.match(registryV2Issues(changed).join("\n"), /noDeadline must contain.*cited source/);
   assert.match(registryV2Issues(changed).join("\n"), /noSuccessor must contain.*cited source/);
+  for (const version of ["v2.1--rc.1+build-2+metadata", "a123456", "1--", "1+--"]) {
+    rule.provenance.checks[0].tool = "ebb-review-trail@" + version;
+    assert.ok(validate(example), version);
+    assert.deepEqual(registryV2Issues(example), [], version);
+  }
+  for (const version of ["1++build", "1-build+", "1+" + "-".repeat(10_000) + "!"]) {
+    rule.provenance.checks[0].tool = "ebb-review-trail@" + version;
+    assert.equal(validate(example), false);
+    assert.match(registryV2Issues(example).join("\n"), /provenance.checks.*versioned tool/);
+  }
   rule.provenance.checks[0].tool = "unversioned";
   assert.equal(validate(example), false);
   assert.match(registryV2Issues(example).join("\n"), /provenance.checks.*versioned tool/);
