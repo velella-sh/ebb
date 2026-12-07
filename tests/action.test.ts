@@ -245,7 +245,7 @@ describe("GitHub Action summaries", () => {
     assert.match(bounded, /findings omitted from this summary due to the size limit/u);
   });
 
-  it("keeps the threshold and explains SHA-pinned entries from the canary SBOMs", (t) => {
+  it("resolves mapped SHA-pinned entries from the canary SBOMs and explains unmapped ones", (t) => {
     const fixtures = JSON.parse(readFileSync("tests/action-canary/pinned-action-refs.json", "utf8")) as Array<{
       repository: string;
       components: unknown[];
@@ -257,9 +257,26 @@ describe("GitHub Action summaries", () => {
     for (const fixture of fixtures) {
       const mock = createMockIo();
       writeFileSync(path, JSON.stringify({ bomFormat: "CycloneDX", components: fixture.components }));
-      assert.equal(runAction({ INPUT_FILE: path, INPUT_FAIL_ON: "end-of-life" }, mock.io), 1, fixture.repository);
-      assert.match(mock.stdout, /Provide a verified release version for this pinned Action/u, fixture.repository);
+      assert.equal(runAction({ INPUT_FILE: path, INPUT_FAIL_ON: "end-of-life" }, mock.io), 0, fixture.repository);
     }
+
+    const unmappedMock = createMockIo();
+    writeFileSync(
+      path,
+      JSON.stringify({
+        bomFormat: "CycloneDX",
+        components: [
+          {
+            type: "library",
+            name: "actions/checkout",
+            version: "0000000000000000000000000000000000000000",
+            purl: "pkg:github/actions/checkout@0000000000000000000000000000000000000000",
+          },
+        ],
+      }),
+    );
+    assert.equal(runAction({ INPUT_FILE: path, INPUT_FAIL_ON: "end-of-life" }, unmappedMock.io), 1);
+    assert.match(unmappedMock.stdout, /Provide a verified release version for this pinned Action/u);
   });
 
   it("explains a missing SBOM and its remedy in the job summary", (t) => {

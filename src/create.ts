@@ -15,6 +15,7 @@ import {
   checkWithoutVersion,
   normalizeVersionInput,
   orderMatches,
+  resolveVersionForCheck,
   ruleMatchesVersion,
   versionForCheck,
 } from "./check-core.js";
@@ -36,7 +37,6 @@ import {
 import { confidenceOf } from "./confidence.js";
 import type { Rule, RulesForOptions } from "./rules-for-core.js";
 import { compileRulesVers } from "./vers/compile.js";
-import { VersError } from "./vers.js";
 
 /** Preloaded ecosystem data accepted by createEbb. */
 export interface EcosystemDataInput {
@@ -201,12 +201,12 @@ export function createEbb(options: CreateEbbOptions): EbbInstance {
     const { rules: candidates, matchedVia } = candidatesFor(purlOrName);
     const version = versionForCheck(purlOrName, versionInput);
     if (version === undefined) return checkWithoutVersion(candidates, effectiveAsOf, matchedVia);
-    const normalised = normalizeVersionInput(version);
-    if (!normalised) throw new VersError(`Invalid version "${version}".`);
+    const normalised = resolveVersionForCheck(purlOrName, version);
+    const effectiveVersion = normalised === normalizeVersionInput(version) ? version : normalised;
 
     const matches = orderMatches(
       candidates
-        .filter((rule) => ruleMatchesVersion(rule, version, normalised))
+        .filter((rule) => ruleMatchesVersion(rule, effectiveVersion, normalised))
         .map((rule) => {
           const match = toCheckMatch(rule, normalised, effectiveAsOf);
           if (matchedVia) match.matchedVia = matchedVia;
