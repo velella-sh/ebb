@@ -59,6 +59,7 @@ jobs:
       - name: Verify the exact npm release and replay the Markdown example
         shell: bash
         run: |
+          set -eo pipefail
           {
             release=$(npm view renovate@latest version dist.integrity --json)
             version=$(jq -er '.version' <<< "$release")

@@ -8,6 +8,8 @@ import { parse } from "yaml";
 
 test("the weekly replay opens or updates the same issue with its version and lookup diff", async () => {
   const { jobs } = parse(await readFile(".github/workflows/renovate-e2e.yml", "utf8"));
+  const latest = jobs.latest.steps.find((step: { run?: string }) => step.run).run as string;
+  assert.match(latest, /\bset\b[^\n]*pipefail/);
   const report = jobs.alert.steps.find((step: { run?: string }) => step.run).run as string;
   const directory = await mkdtemp(join(tmpdir(), "ebb-renovate-alert-"));
   try {
