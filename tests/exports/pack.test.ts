@@ -74,6 +74,7 @@ test("every exported entry point installs and loads cleanly from a packed tarbal
       verifyScript,
       `
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { Socket } from "node:net";
 import { createRequire } from "node:module";
 import { readFile } from "node:fs/promises";
@@ -104,6 +105,22 @@ assert.equal(root.check("node", "18.20.4").status, "end-of-life");
 assert.ok(root.rulesFor("pkg:npm/request").length > 0);
 assert.equal(root.replacementFor("pkg:npm/node-sass", "9.0.0"), "pkg:npm/sass");
 assert.equal(root.checkAll([{ purl: "pkg:npm/left-pad", version: "1.3.0" }]).summary.byStatus.deprecated, 1);
+
+// Replay the deadline acceptance from issue #1373 using the installed package.
+const dated = root.rulesFor("pkg:generic/terraform").find(({ id }) => id === "terraform.syntax.interpolation-only");
+assert.equal(dated?.deadline, "2019-11-13");
+const upcoming = root.upcoming({ within: "7d", asOf: "2019-11-12", ecosystem: "terraform" });
+assert.ok(upcoming.items.some(({ ruleId, deadline }) => ruleId === dated.id && deadline === dated.deadline));
+const leftPad = root.rulesFor("pkg:npm/left-pad").find(({ id }) => id === "npm.package.left-pad.deprecated");
+assert.equal(leftPad?.deadline, undefined);
+assert.equal(leftPad?.noDeadline?.reason, "vendor-gives-no-date");
+assert.equal(root.upcoming({ within: "30d", asOf: "2026-12-05", purls: [leftPad.purl] }).count, 0);
+const deadlineOutput = execFileSync(
+  process.execPath,
+  ["node_modules/@velella/ebb/dist/src/bin.js", "check", "pkg:npm/left-pad@1.3.0", "--fail-on", "never"],
+  { encoding: "utf8", env: { ...process.env, EBB_OFFLINE: "1", EBB_DATA_DIR: "deadline-test-data" } },
+);
+assert.ok(deadlineOutput.includes("Deadline: no date announced by the vendor"));
 
 // Replay the declarations from issue #626 using the installed resolver and bundled rules.
 const { buildForecast } = await import("@velella/ebb/forecast");
