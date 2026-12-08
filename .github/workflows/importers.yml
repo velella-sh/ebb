@@ -87,6 +87,7 @@ jobs:
           {"importer":"python-release-cycle","ecosystem":"python"},
           {"importer":"ruby-1","ecosystem":"ruby"},
           {"importer":"rust-1","ecosystem":"rust"},
+          {"importer":"rustsec","ecosystem":"rust"},
           {"importer":"serverless-1","ecosystem":"serverless"},
           {"importer":"serverless-2","ecosystem":"serverless"},
           {"importer":"shell-1","ecosystem":"shell"},
@@ -135,6 +136,9 @@ jobs:
           fi
           if [[ "$IMPORTER" == pypi-* && "$PYPI_RANKED" != false ]]; then
             args+=(--pypi-selection tools/importers/selection/pypi-top.json --pypi-cache .cache/pypi-status)
+          fi
+          if [[ "$IMPORTER" == rustsec ]]; then
+            args+=(--record rustsec-recording.json)
           fi
           node dist/tools/importers/run.js "${args[@]}"
       - name: Record a managed parser failure
@@ -189,7 +193,9 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: all-drafts-${{ matrix.importer }}
-          path: drafts.json
+          path: |
+            drafts.json
+            rustsec-recording.json
           if-no-files-found: error
       - name: Keep the drafts
         if: >-
@@ -272,7 +278,7 @@ jobs:
           "helm-deprecated", "managed-aws-database", "managed-aws-kubernetes", "managed-azure-database", "managed-azure-kubernetes",
           "managed-google-database", "managed-google-kubernetes", "nodejs-schedule", "npm-deprecated", "npm-deprecated-versions", "osv",
           "php-1", "php-2", "pypi-inactive", "pypi-status", "python-release-cycle",
-          "ruby-1", "rust-1", "serverless-1", "serverless-2", "shell-1",
+          "ruby-1", "rust-1", "rustsec", "serverless-1", "serverless-2", "shell-1",
           "swift-1", "terraform-1"
           ]}') }}
     env:
