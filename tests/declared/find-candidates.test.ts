@@ -1,5 +1,8 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { execFileSync, spawnSync } from "node:child_process";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import test from "node:test";
 import {
   detectSupport,
@@ -82,4 +85,98 @@ test("the published shortlist has at least 40 distinct ranked projects with immu
     assert.equal(candidate.acceptsOutsidePullRequests, !!candidate.contributionGuide && !!candidate.outsidePullRequest);
     assert.ok(!candidate.repository.toLowerCase().startsWith("velella-sh/"));
   }
+});
+
+test("the shortlist CLI ranks packages using registry metadata and pinned repository policies", async (t) => {
+  const dir = await mkdtemp(join(tmpdir(), "ebb-shortlist-"));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const npm = join(dir, "npm.json");
+  const pypi = join(dir, "pypi.json");
+  const output = join(dir, "candidates.json");
+  const preload = join(dir, "offline.mjs");
+  await Promise.all([
+    writeFile(
+      npm,
+      JSON.stringify({ registry: "npm", sourceUrl: "npm snapshot", packages: [{ name: "@angular/core" }] }),
+    ),
+    writeFile(pypi, JSON.stringify({ registry: "pypi", sourceUrl: "PyPI snapshot", packages: [{ name: "example" }] })),
+    writeFile(
+      preload,
+      `import childProcess from "node:child_process";
+import timers from "node:timers/promises";
+import { syncBuiltinESMExports } from "node:module";
+
+const policy = ${JSON.stringify(table)};
+childProcess.spawnSync = (command, args) => {
+  if (command !== "gh" || args[1] !== "graphql" || !args[3].includes('owner:"angular",name:"angular"')) {
+    throw new Error("Unexpected repository lookup");
+  }
+  const repo = (nameWithOwner, databaseId) => ({
+    nameWithOwner, databaseId, defaultBranchRef: { target: { oid: ${JSON.stringify(commit)} } },
+  });
+  return { stdout: JSON.stringify({ data: {
+    r0: { ...repo("angular/angular", 12), f10: { text: "# Contributing" },
+      pullRequests: { nodes: [
+        { authorAssociation: "OWNER", mergedAt: new Date().toISOString(), url: "https://github.com/angular/angular/pull/1" },
+        { authorAssociation: "CONTRIBUTOR", mergedAt: new Date().toISOString(), url: "https://github.com/angular/angular/pull/2" },
+      ] },
+    },
+    r1: { ...repo("Example/Python", 22), f0: { text: policy } },
+    r2: null,
+  }, errors: [{ type: "NOT_FOUND" }] }) };
+};
+timers.setTimeout = async () => {};
+syncBuiltinESMExports();
+
+globalThis.fetch = async (input) => {
+  const { hostname, pathname } = new URL(input);
+  if (hostname === "registry.npmjs.org" && pathname === "/@angular%2fcore/latest") {
+    return Response.json({ repository: { url: "https://github.com/angular/angular" } });
+  }
+  if (hostname === "pypi.org" && pathname === "/pypi/example/json") {
+    return Response.json({ info: { home_page: "https://github.com/Example/Python" } });
+  }
+  if (hostname === "raw.githubusercontent.com" && pathname.startsWith("/angular/angular/")) return new Response(policy);
+  if (hostname === "api.npmjs.org" && pathname.endsWith("/%40angular%2Fcore")) return Response.json({ downloads: 200 });
+  if (hostname === "pypistats.org" && pathname === "/api/packages/example/recent") {
+    return Response.json({ data: { last_week: 100 } });
+  }
+  return new Response(null, { status: 404 });
+};
+`,
+    ),
+  ]);
+  const period = "2026-11-23:2026-11-29";
+  execFileSync(process.execPath, [
+    "--import",
+    preload,
+    "dist/tools/declared/find-candidates.js",
+    npm,
+    pypi,
+    period,
+    output,
+  ]);
+  const result = JSON.parse(await readFile(output, "utf8"));
+  assert.equal(result.npmPeriod, period);
+  assert.deepEqual(result.rankingSources, ["npm snapshot", "PyPI snapshot"]);
+  assert.deepEqual(
+    result.candidates.map((entry: ResolvedPackage) => [entry.package, entry.weeklyDownloads]),
+    [
+      ["@angular/core", 200],
+      ["example", 100],
+    ],
+  );
+  assert.match(result.candidates[0].evidence, /^https:\/\/github\.com\/angular\/angular\/blob\/[a-f0-9]{40}\/adev\//u);
+  assert.equal(result.candidates[0].outsidePullRequest, "https://github.com/angular/angular/pull/2");
+  assert.equal(result.candidates[0].acceptsOutsidePullRequests, true);
+  assert.equal(result.candidates[1].evidence, `https://github.com/Example/Python/blob/${commit}/SECURITY.md`);
+  assert.equal(result.candidates[1].acceptsOutsidePullRequests, false);
+
+  const tool = "dist/tools/declared/find-candidates.js";
+  const invalidWeek = spawnSync(process.execPath, [tool, npm, pypi, "last-week", output], { encoding: "utf8" });
+  assert.equal(invalidWeek.status, 1);
+  assert.match(invalidWeek.stderr, /Usage: find-candidates/u);
+  const swapped = spawnSync(process.execPath, [tool, pypi, npm, period, output], { encoding: "utf8" });
+  assert.equal(swapped.status, 1);
+  assert.match(swapped.stderr, /Expected npm and PyPI top-package snapshots in that order/u);
 });

@@ -296,3 +296,31 @@ test("CLI: ebb verify without arguments checks active cached bundle if present",
     }
   }
 });
+
+test("CLI: ebb verify reports the signer of an authentic release log", async () => {
+  const file = join(packageRoot, "conformance/fixtures/distribution/release-log.jsonl");
+  let stdout = "";
+  let stderr = "";
+  const io = {
+    stdout: {
+      write: (text: string) => {
+        stdout += text;
+      },
+    },
+    stderr: {
+      write: (text: string) => {
+        stderr += text;
+      },
+    },
+  };
+  const signer = {
+    identity: "https://github.com/velella-sh/ebb/.github/workflows/data-release.yml@refs/heads/main",
+    issuer: "https://token.actions.githubusercontent.com",
+  };
+  assert.equal(await runCli(["verify", file, "--json"], io), 0);
+  assert.deepEqual(JSON.parse(stdout), { ok: true, file, status: "valid", type: "artifact", signer });
+  stdout = "";
+  assert.equal(await runCli(["verify", file], io), 0);
+  assert.equal(stdout, `Verified: ${file}\nStatus: valid\nSigner: ${signer.identity}\nIssuer: ${signer.issuer}\n`);
+  assert.equal(stderr, "");
+});

@@ -5,7 +5,14 @@ import { join } from "node:path";
 import { test } from "node:test";
 
 import { DATA_SIGNER } from "../src/data-bundle.js";
-import { DataSignatureError, TrustedRoot, verifyArtifactSignature } from "../src/data-signature.js";
+import {
+  DataSignatureError,
+  getTrustedRoot,
+  refreshTrustedRoot,
+  resetTrustedRoot,
+  TrustedRoot,
+  verifyArtifactSignature,
+} from "../src/data-signature.js";
 
 // Compiled to dist/tests/, two levels below the package root.
 const packageRoot = join(import.meta.dirname, "..", "..");
@@ -94,4 +101,34 @@ test("the bundled trusted root is the file whose hash is documented", async () =
     ctlogs: unknown[];
   };
   assert.ok(parsed.tlogs.length > 0 && parsed.certificateAuthorities.length > 0 && parsed.ctlogs.length > 0);
+});
+
+test("refreshing the trusted root preserves the last valid root after a rejected update", async (t) => {
+  const bundled = getTrustedRoot();
+  t.after(resetTrustedRoot);
+  const rootBytes = await readFile(join(packageRoot, "data/sigstore-trusted-root.json"));
+  const authorities = JSON.parse(rootBytes.toString("utf8")).certificateAuthorities;
+  const root = {
+    certificateAuthorities: [
+      {},
+      { certChain: { certificates: [{ rawBytes: "" }, { rawBytes: "not-a-certificate" }] } },
+      ...authorities,
+    ],
+  };
+  assert.deepEqual(refreshTrustedRoot(JSON.stringify(root)), root);
+  assert.deepEqual(refreshTrustedRoot(rootBytes), bundled);
+  const active = refreshTrustedRoot(root);
+  assert.equal(getTrustedRoot(), active);
+  assert.equal(verifyArtifactSignature(artifact, signature, cosign).issuer, cosign.issuer);
+
+  refuses(() => refreshTrustedRoot("{"), /invalid JSON string/u);
+  refuses(() => refreshTrustedRoot(Buffer.from("{")), /invalid JSON bytes/u);
+  refuses(() => refreshTrustedRoot({ certificateAuthorities: [] }), /missing or empty certificateAuthorities/u);
+  refuses(
+    () => refreshTrustedRoot({ certificateAuthorities: root.certificateAuthorities.slice(0, 2) }),
+    /no valid X\.509/u,
+  );
+  assert.equal(getTrustedRoot(), active);
+  resetTrustedRoot();
+  assert.equal(getTrustedRoot(), bundled);
 });

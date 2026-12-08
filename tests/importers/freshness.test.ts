@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 
@@ -143,4 +144,19 @@ test("main exits 10 on a miss in the real registry only when a target is missed"
   assert.equal(created.length, 0);
   assert.equal(await main(["--today", "2030-01-01", "--dry-run"], runner), 10);
   await assert.rejects(main(["--bogus"], runner), /Unknown argument/);
+});
+
+test("the freshness CLI reports a capped dry run and rejects invalid flags", () => {
+  const cli = (...args: string[]) =>
+    spawnSync(process.execPath, ["dist/tools/importers/freshness.js", ...args], { encoding: "utf8" });
+  const capped = cli("--today", "2030-01-01", "--dry-run", "--registry-dir", "registry", "--max-open", "0");
+  assert.equal(capped.status, 10, capped.stderr);
+  assert.match(capped.stdout, /Issues to open: 0/u);
+  assert.match(capped.stdout, /Open freshness issue cap reached/u);
+  const invalid = cli("--max-open", "-1");
+  assert.equal(invalid.status, 1);
+  assert.match(invalid.stderr, /--max-open needs a non-negative number/u);
+  const missing = cli("--today");
+  assert.equal(missing.status, 1);
+  assert.match(missing.stderr, /--today needs a value/u);
 });

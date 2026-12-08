@@ -132,9 +132,8 @@ test("data-release-needed: ignores non-registry files that do not alter the bund
     createdAt: "2026-10-16T09:30:00Z",
   });
 
-  // Create a copy of repo root in temp dir
   const isolatedDir = join(tempDir, "isolated-root");
-  await cp(root, isolatedDir, { recursive: true });
+  await cp(join(root, "registry"), join(isolatedDir, "registry"), { recursive: true });
 
   // Modify a non-registry file (e.g. README or package.json)
   await writeFile(join(isolatedDir, "README.md"), "Modified README content");

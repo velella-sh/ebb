@@ -1,4 +1,8 @@
 import assert from "node:assert/strict";
+import dns from "node:dns/promises";
+import { EventEmitter } from "node:events";
+import https from "node:https";
+import { syncBuiltinESMExports } from "node:module";
 import { test } from "node:test";
 
 import { evidenceUrl, publicAddress, readEvidence, requestArchive, safeRead } from "../../tools/new-rule-source.js";
@@ -36,4 +40,51 @@ test("safeRead turns failures into undefined", async () => {
     }),
     undefined,
   );
+});
+
+test("evidence reads follow redirects and report HTTP status and size limits", async (t) => {
+  const url = "https://vendor.example.org/policy";
+  const calls: string[] = [];
+  t.mock.method(dns, "lookup", async () => ({ address: "8.8.8.8", family: 4 }));
+  t.mock.method(
+    https,
+    "request",
+    (location: URL, options: https.RequestOptions, respond: (response: unknown) => void) => {
+      calls.push(location.href);
+      const req = new EventEmitter();
+      return Object.assign(req, {
+        end() {
+          assert.equal(options.family, 4);
+          assert.equal(options.agent, false);
+          const response = new EventEmitter();
+          const path = location.pathname;
+          const redirect = path === "/policy" || path === "/loop";
+          const statusCode = redirect ? 302 : path === "/missing" ? 404 : 200;
+          respond(
+            Object.assign(response, {
+              statusCode,
+              headers: redirect ? { location: path === "/loop" ? "/loop" : "/eol" } : {},
+              destroy: (error: Error) => response.emit("error", error),
+            }),
+          );
+          const body = path === "/large" ? Buffer.alloc(1024 * 1024 + 1) : Buffer.from("release schedule");
+          response.emit("data", body);
+          response.emit("end");
+        },
+      });
+    },
+  );
+  syncBuiltinESMExports();
+  t.after(() => {
+    t.mock.restoreAll();
+    syncBuiltinESMExports();
+  });
+
+  assert.equal(await readEvidence(url), "release schedule");
+  assert.deepEqual(calls, [url, "https://vendor.example.org/eol"]);
+  await assert.rejects(readEvidence("https://vendor.example.org/missing"), /HTTP 404/u);
+  await assert.rejects(readEvidence("https://vendor.example.org/loop"), /redirect limit/u);
+  await assert.rejects(readEvidence("https://vendor.example.org/large"), /1 MiB inspection limit/u);
+  assert.equal(await requestArchive(url), "requested (HTTP 200)");
+  assert.equal(calls.at(-1), `https://web.archive.org/save/${url}`);
 });

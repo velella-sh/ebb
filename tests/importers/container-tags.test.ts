@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 import { createEbb } from "../../src/create.js";
@@ -134,9 +135,13 @@ test("committed coverage matches the current pin and makes no historical tag cla
   assert.equal(report.endedLinesWithDeclaredTags, 0);
   assert.deepEqual(report.endedLinesMissingRules, []);
   const history = historicalTagEvidence(await readContainerTagHistory(), inputs.mappings, inputs.rules);
-  assert.equal(
-    await readFile("metrics/coverage/container-tags.json", "utf8"),
-    `${JSON.stringify({ ...report, historicalTagLines: history.observations }, null, 2)}\n`,
+  const cli = (...args: string[]) =>
+    execFileSync(process.execPath, ["dist/tools/coverage/container-tags.js", ...args], { encoding: "utf8" });
+  assert.equal(cli(), await readFile("metrics/coverage/container-tags.json", "utf8"));
+  const drafts = JSON.parse(cli("--drafts")) as { rules: Array<{ id: string; vers: string }> };
+  assert.deepEqual(
+    drafts.rules.map(({ id, vers }) => [id, vers]).sort(),
+    history.drafts.rules.map(({ id, vers }) => [id, vers]).sort(),
   );
   assert.throws(
     () =>

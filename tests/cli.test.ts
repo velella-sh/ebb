@@ -766,6 +766,20 @@ describe("CLI release-log (release-log-1)", () => {
       assert.equal(parsed.count, 1);
       assert.equal(parsed.releases[0].version, "2026.11.11");
       assert.equal(parsed.releases[0].contentDigest, `sha256:${"a".repeat(64)}`);
+
+      const markdown = createMockIo();
+      assert.equal(await runCli(["release-log", "--format", "markdown"], markdown.io), 0);
+      assert.match(markdown.stdout, /\| 2026\.11\.11 \| 2026-11-11 \| `sha256:a{64}` \|/u);
+
+      await writeFile(join(tmp, "data", "release-log.jsonl"), "\n");
+      const empty = createMockIo();
+      assert.equal(await runCli(["release-log", "--json"], empty.io), 0);
+      assert.deepEqual(JSON.parse(empty.stdout).releases, []);
+
+      await writeFile(join(tmp, "data", "release-log.jsonl"), "{}\n");
+      const invalid = createMockIo();
+      assert.equal(await runCli(["release-log"], invalid.io), 1);
+      assert.match(invalid.stderr, /Invalid release log/u);
     } finally {
       if (oldDir !== undefined) process.env.EBB_DATA_DIR = oldDir;
       else delete process.env.EBB_DATA_DIR;
