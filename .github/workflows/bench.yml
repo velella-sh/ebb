@@ -31,9 +31,10 @@ jobs:
       - name: Run benchmarks on the pull request base
         if: github.event_name == 'pull_request'
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
           EBB_BENCH_RUNNER: ubuntu-latest
         run: |
+          # The merge commit's first parent is the exact base of the checked-out candidate.
+          BASE_SHA=$(git rev-parse --verify HEAD^1)
           git worktree add --detach "$RUNNER_TEMP/ebb-benchmark-base" "$BASE_SHA"
           cd "$RUNNER_TEMP/ebb-benchmark-base"
           npm ci
