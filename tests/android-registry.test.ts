@@ -23,7 +23,7 @@ test("every Android rule has https evidence, a deadline, and a replacement", asy
       rule.sources.every((source) => source.url.startsWith("https://")),
       rule.id,
     );
-    assert.notEqual(rule.provenance.reviewer, "pending-review", rule.id);
+    assert.notEqual(rule.provenance.reviewer, "ebb-importer", rule.id);
   }
 });
 

@@ -63,8 +63,8 @@ test("drafts one end-of-life rule per eol release line from the recording", asyn
   assert.deepEqual(eol32.provenance, {
     observedAt: "2026-10-18",
     reviewedAt: "2026-10-18",
-    reviewer: "pending-review",
-    reviewers: ["pending-review"],
+    reviewer: "ebb-importer",
+    reviewers: ["ebb-importer"],
     method: "imported",
     importer: "ruby-1",
   });

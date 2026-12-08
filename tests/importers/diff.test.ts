@@ -44,7 +44,7 @@ const draftOf = (rules: RegistryV2Rule[], importer = "node-schedule"): DraftRegi
     provenance: {
       observedAt: "2026-10-15",
       reviewedAt: "2026-10-15",
-      reviewer: "pending-review",
+      reviewer: "ebb-importer",
       importer,
       method: "manual",
     },

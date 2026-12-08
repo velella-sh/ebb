@@ -53,7 +53,7 @@ test("drafts exact official deprecations, validates replacements, and adds only 
   assert.equal(protobuf.replacements?.[0]?.purl, "pkg:golang/google.golang.org/protobuf");
   assert.match(protobuf.summary, /Use the "google\.golang\.org\/protobuf" module instead/);
   assert.equal(protobuf.provenance.importer, "go-2");
-  assert.equal(protobuf.provenance.reviewer, "pending-review");
+  assert.equal(protobuf.provenance.reviewer, "ebb-importer");
   assert.equal(protobuf.provenance.observedAt, "2026-12-05");
   for (const rule of drafts.rules) {
     assert.equal(rule.deadline, undefined);
@@ -177,7 +177,7 @@ test("archived ranked Go drafts preserve exact retraction boundaries and pending
   const registry = validateRegistryV2({ schemaVersion: "ebb.registry.v2", ecosystem: "go", rules: draft.rules });
   assert.equal(registry.rules.length, 5);
   for (const rule of registry.rules) {
-    assert.equal(rule.provenance.reviewer, "pending-review");
+    assert.equal(rule.provenance.reviewer, "ebb-importer");
     assert.equal(rule.confidence, "likely");
     assert.equal(rule.deadline, undefined);
     assert.ok(rule.sources.every((source) => hasArchiveReference(source.archiveUrl, source.archivedAt)));

@@ -1,0 +1,1490 @@
+{
+  "date": "2026-12-08",
+  "promoted": 0,
+  "files": [
+    {
+      "name": "actions-archived-review-sample.json",
+      "importer": "actions-archived",
+      "rules": 40,
+      "decision": "recorded",
+      "unchanged": 0,
+      "historical": 0,
+      "failed": {
+        "archive-verified, claim-on-source, source-reachable": [
+          "github-actions.archived.8398a7.action-slack",
+          "github-actions.archived.actions-rs.cargo",
+          "github-actions.archived.actions-rs.grcov",
+          "github-actions.archived.actions-rs.toolchain",
+          "github-actions.archived.actions.create-release",
+          "github-actions.archived.brandedoutcast.publish-nuget",
+          "github-actions.archived.cirrus-actions.rebase",
+          "github-actions.archived.contributor-assistant.github-action",
+          "github-actions.archived.crazy-max.ghaction-docker-buildx",
+          "github-actions.archived.fastai.fastpages",
+          "github-actions.archived.gradle.gradle-build-action",
+          "github-actions.archived.gradle.wrapper-validation-action",
+          "github-actions.archived.grafana-cold-storage.k6-action",
+          "github-actions.archived.helaili.jekyll-action",
+          "github-actions.archived.ilshidur.action-slack",
+          "github-actions.archived.irgolic.autopr",
+          "github-actions.archived.jakejarvis.cloudflare-purge-action",
+          "github-actions.archived.jakejarvis.s3-sync-action",
+          "github-actions.archived.kxxt.chatgpt-action",
+          "github-actions.archived.marvinpinto.action-automatic-releases",
+          "github-actions.archived.maxheld83.ghpages",
+          "github-actions.archived.paambaati.codeclimate-action",
+          "github-actions.archived.repo-sync.pull-request",
+          "github-actions.archived.reposaur.reposaur",
+          "github-actions.archived.samuelmeuli.action-electron-builder",
+          "github-actions.archived.samuelmeuli.action-maven-publish",
+          "github-actions.archived.skx.github-action-publish-binaries",
+          "github-actions.archived.sonarsource.sonarcloud-github-action",
+          "github-actions.archived.technote-space.get-diff-action",
+          "github-actions.archived.technote-space.workflow-conclusion-action",
+          "github-actions.archived.tencentcloudbase.cloudbase-action",
+          "github-actions.archived.teoxoy.profile-readme-stats",
+          "github-actions.archived.unsafecoerce.chatgpt-action",
+          "github-actions.archived.yeslayla.build-godot-action",
+          "github-actions.archived.youyo.aws-cdk-github-actions",
+          "github-actions.archived.z0al.dependent-issues"
+        ],
+        "archive-verified, claim-on-source, source-reachable, successor-valid": [
+          "github-actions.archived.actions.upload-release-asset",
+          "github-actions.archived.cedrickring.golang-action",
+          "github-actions.archived.tibdex.autosquash",
+          "github-actions.archived.tibdex.github-app-token"
+        ]
+      },
+      "retained": "test-fixture",
+      "withdrawalCandidates": 8
+    },
+    {
+      "name": "cle.json",
+      "importer": "cle",
+      "rules": 71,
+      "decision": "recorded",
+      "unchanged": 0,
+      "historical": 0,
+      "failed": {
+        "ownership": [
+          "java.cle.maven.21649.203ac0f414b3d2f4",
+          "java.cle.maven.21657.c027f04509365276",
+          "java.cle.maven.21658.527ce2f28b9b3421",
+          "java.cle.maven.28274.c37dd51d0c9df238",
+          "java.cle.maven.28275.116546830bff9aa4",
+          "java.cle.maven.28276.eb72d387aeec7806",
+          "java.cle.maven.28277.4a37fccb72df2bc1",
+          "java.cle.maven.28278.18dc95cae120f2e3",
+          "java.cle.maven.28279.1d039200880fcae1",
+          "java.cle.maven.28280.121844b987088ed3",
+          "java.cle.maven.28281.8c8f3e32db343071",
+          "java.cle.maven.28282.0ae7bc1aa1e8208f",
+          "java.cle.maven.28283.fbe2bd3ac3ee066f",
+          "java.cle.maven.28284.04e1d22b3bf4742e",
+          "java.cle.maven.28285.5fe0cadeb1442389",
+          "java.cle.maven.28286.fbcb7ee535245cf0",
+          "java.cle.maven.28287.36d4cb9d46b0e878",
+          "java.cle.maven.28288.2ed1b11d7553fd58",
+          "java.cle.maven.28289.5d43e8ea9398ac57",
+          "java.cle.maven.28290.99dc3ccd51057036"
+        ],
+        "archive-verified, claim-on-source, date-on-source, rule-cases, source-reachable": [
+          "java.cle.maven.28291.30ac4e2d2808a2ac",
+          "java.cle.maven.28292.2c8c50f3bec7b745",
+          "java.cle.maven.28293.c629c210df8f136c",
+          "java.cle.maven.28294.9af856163a49e8fb",
+          "java.cle.maven.28295.d353780094eb4c7f",
+          "java.cle.maven.28296.aa221fbe3c6d306d",
+          "java.cle.maven.28297.3a17b29c6014efde",
+          "java.cle.maven.28298.fa020c799d6f257f",
+          "java.cle.maven.28299.065b94b91282feee",
+          "java.cle.maven.28300.7ee55b25d63f4cf4",
+          "java.cle.maven.28301.bfe1392fe725cf31",
+          "java.cle.maven.28302.b7d45e015e9876c2",
+          "java.cle.maven.28303.5b4e1dc674c4340b",
+          "java.cle.maven.28304.58cd3c521547a50b",
+          "java.cle.maven.28305.ebd98ad79564a3ba",
+          "java.cle.maven.28306.35d14a99e942f5aa",
+          "java.cle.maven.28307.f7cce31f1e12d32d",
+          "java.cle.maven.28308.400736cc5a1029f0",
+          "java.cle.maven.28309.1328b4f262243fd4",
+          "java.cle.maven.28310.953572b31f28bc71",
+          "java.cle.maven.28311.c99f7185cf198398",
+          "java.cle.maven.28312.fbb582a6dff83c39",
+          "java.cle.maven.28313.1c31e38f74d1f2fa",
+          "java.cle.maven.28314.7b879e54cf345723",
+          "java.cle.maven.28315.f5d0a83d3b4d184b",
+          "java.cle.maven.28316.4b97e89bf37beab2",
+          "java.cle.maven.28317.7afb6f80c3b7cb28",
+          "java.cle.maven.28318.82e0aa83c33e10a8",
+          "java.cle.maven.28319.deb49c23021445f3",
+          "java.cle.maven.28320.2f2e8fcf50a749ce",
+          "java.cle.maven.28321.94b339eeb0481718",
+          "java.cle.maven.28322.da74c67ecedbb150",
+          "java.cle.maven.28323.1a8ce28f729d4729",
+          "java.cle.maven.28324.63dfc16148efe739",
+          "java.cle.maven.28325.3b850edc56b25a35",
+          "java.cle.maven.28326.8b5029135ebcdefa",
+          "java.cle.maven.28327.57edeeb98ea46e5a",
+          "java.cle.maven.28328.04c96f569f7d8796",
+          "java.cle.maven.28329.df8498f3c1c39f4c",
+          "java.cle.maven.28330.7a778d1cdd37075a",
+          "java.cle.maven.28331.88a79954882e0ad5",
+          "java.cle.maven.28332.a8a5830431cfbca7",
+          "java.cle.maven.28333.8193dd6f7d143941",
+          "java.cle.maven.28334.fe9d6781408f0ee5",
+          "java.cle.maven.28335.451d8f926b440058",
+          "java.cle.maven.28336.645417b62c58d317",
+          "java.cle.maven.28337.6cca3244ac4ea619",
+          "java.cle.maven.35970.6b0e58abe07d9ddd",
+          "java.cle.maven.44792.f975d1bb0a7462b2",
+          "java.cle.maven.45034.32e0c68550468314",
+          "java.cle.maven.45146.7373fce857371d58"
+        ]
+      },
+      "removed": true,
+      "withdrawalCandidates": 0
+    },
+    {
+      "name": "container-official-images.json",
+      "importer": "container-official-images",
+      "rules": 4,
+      "decision": "recorded",
+      "unchanged": 0,
+      "historical": 0,
+      "failed": {
+        "archive-verified, claim-on-source, date-on-source, source-reachable, successor-valid": [
+          "container.node.eol-21-and-older",
+          "container.node.eol-22-and-older",
+          "container.python.eol-3.10-and-older",
+          "container.python.eol-3.11-and-older"
+        ]
+      },
+      "removed": true,
+      "withdrawalCandidates": 0
+    },
+    {
+      "name": "container-tags-weekly.json",
+      "importer": "container-tags",
+      "rules": 0,
+      "decision": "recorded",
+      "unchanged": 0,
+      "historical": 0,
+      "failed": {},
+      "removed": true,
+      "withdrawalCandidates": 0
+    },
+    {
+      "name": "container-tags.json",
+      "importer": "container-tags",
+      "rules": 5,
+      "decision": "recorded",
+      "unchanged": 5,
+      "historical": 0,
+      "failed": {},
+      "retained": "test-fixture",
+      "withdrawalCandidates": 0
+    },
+    {
+      "name": "database-1.json",
+      "importer": "database-1",
+      "rules": 6,
+      "decision": "recorded",
+      "unchanged": 0,
+      "historical": 0,
+      "failed": {
+        "ownership": [
+          "database.postgresql.end-of-life-10",
+          "database.postgresql.end-of-life-11",
+          "database.postgresql.end-of-life-12",
+          "database.postgresql.end-of-life-13",
+          "database.postgresql.end-of-life-14",
+          "database.postgresql.end-of-life-15"
+        ]
+      },
+      "removed": true,
+      "withdrawalCandidates": 0
+    },
+    {
+      "name": "database-2.json",
+      "importer": "database-2",
+      "rules": 22,
+      "decision": "recorded",
+      "unchanged": 0,
+      "historical": 0,
+      "failed": {
+        "archive-verified, claim-on-source, date-on-source, rule-cases, source-reachable, successor-valid": [
+          "database.mongodb.end-of-life-4.0",
+          "database.mongodb.end-of-life-4.2",
+          "database.mongodb.end-of-life-4.4",
+          "database.mongodb.end-of-life-5.0",
+          "database.mongodb.end-of-life-5.1",
+          "database.mongodb.end-of-life-5.2",
+          "database.mongodb.end-of-life-5.3",
+          "database.mongodb.end-of-life-6.0",
+          "database.mongodb.end-of-life-6.1",
+          "database.mongodb.end-of-life-6.2",
+          "database.mongodb.end-of-life-6.3",
+          "database.mongodb.end-of-life-7.2",
+          "database.mongodb.end-of-life-7.3",
+          "database.mongodb.end-of-life-8.2",
+          "database.redis.end-of-life-5.0",
+          "database.redis.end-of-life-6.0"
+        ],
+        "archive-verified, claim-on-source, date-on-source, source-reachable, successor-valid": [
+          "database.mongodb.end-of-life-7.1",
+          "database.mongodb.end-of-life-8.1"
+        ],
+        "ownership": [
+          "database.redis.end-of-life-7.0",
+          "database.redis.end-of-life-8.0",
+          "database.redis.end-of-life-8.4",
+          "database.redis.end-of-life-8.6"
+        ]
+      },
+      "removed": true,
+      "withdrawalCandidates": 0
+    },
+    {
+      "name": "dotnet-1.json",
+      "importer": "dotnet-1",
+      "rules": 12,
+      "decision": "recorded",
+      "unchanged": 12,
+      "historical": 0,
+      "failed": {},
+      "removed": true,
+      "withdrawalCandidates": 0
+    },
+    {
+      "name": "dotnet-2-ranked-review-sample.json",
+      "importer": "dotnet-2",
+      "rules": 9,
+      "decision": "recorded",
+      "unchanged": 5,
+      "historical": 0,
+      "failed": {
+        "archive-verified, claim-on-source, source-reachable, successor-valid": [
+          "dotnet.package.fluentvalidation-aspnetcore.1c2ea97705a9.deprecated",
+          "dotnet.package.microsoft-identitymodel-clients-activedirectory.f88b6d9577d3.deprecated"
+        ],
+        "archive-verified, claim-on-source, source-reachable": [
+          "dotnet.package.microsoft-aspnetcore-mvc.40feb4131c82.deprecated-1-0-0",
+          "dotnet.package.microsoft-aspnetcore-mvc.40feb4131c82.deprecated-2-2-0"
+        ]
+      },
+      "retained": "test-fixture",
+      "withdrawalCandidates": 793
+    },
+    {
+      "name": "dotnet-2.json",
+      "importer": "dotnet-2",
+      "rules": 804,
+      "decision": "recorded",
+      "unchanged": 3,
+      "historical": 796,
+      "failed": {
+        "archive-verified, claim-on-source, date-on-source, rule-cases, source-reachable, successor-valid": [
+          "dotnet.package.microsoft-azure-documentdb.deprecated",
+          "dotnet.package.microsoft-azure-servicebus.deprecated",
+          "dotnet.package.microsoft-azure-storage-blob.deprecated"
+        ],
+        "archive-verified, claim-on-source, rule-cases, source-reachable": [
+          "dotnet.package.system-data-sqlclient.deprecated-4-6-0"
+        ],
+        "ownership": [
+          "dotnet.package.windowsazure-storage.deprecated"
+        ]
+      },
+      "removed": true,
+      "withdrawalCandidates": 0
+    },
+    {
+      "name": "endoflife-date.json",
+      "importer": "endoflife-date",
+      "rules": 33,
+      "decision": "recorded",
+      "unchanged": 0,
+      "historical": 0,
+      "failed": {
+        "archive-verified, claim-on-source, date-on-source, rule-cases, source-reachable, successor-valid": [
+          "container.amazonlinux.eol-2018.03-and-older",
+          "container.clickhouse.eol-26.2-and-older",
+          "container.clickhouse.eol-26.3-and-older",
+          "container.clickhouse.eol-26.8-and-older",
+          "container.consul.eol-1.20-and-older",
+          "container.consul.eol-1.21-and-older",
+          "container.couchbase.eol-7.2-and-older",
+          "container.couchbase.eol-7.6-and-older",
+          "container.drupal.eol-10.5-and-older",
+          "container.drupal.eol-10.6-and-older",
+          "container.drupal.eol-11.3-and-older",
+          "container.drupal.eol-11.4-and-older",
+          "container.mariadb.eol-13.0-and-older",
+          "container.mariadb.eol-13.1-and-older",
+          "container.matomo.eol-4-and-older",
+          "container.matomo.eol-5-and-older",
+          "container.mysql.eol-8.3-and-older",
+          "container.oraclelinux.eol-7-and-older",
+          "container.traefik.eol-3.7-and-older",
+          "container.wordpress.eol-4.6-and-older"
+        ],
+        "archive-verified, claim-on-source, date-on-source, source-reachable, successor-valid": [
+          "container.caddy.eol-1-and-older",
+          "container.couchdb.eol-3.3-and-older",
+          "container.golang.eol-1.25-and-older",
+          "container.mariadb.eol-10.10-and-older",
+          "container.phpmyadmin.eol-4.8-and-older",
+          "container.redis.eol-6.0-and-older",
+          "container.redis.eol-6.2-and-older",
+          "container.ruby.eol-3.3-and-older",
+          "container.zookeeper.eol-3.7-and-older"
+        ],
+        "ownership": [
+          "container.python.eol-3.10-and-older",
+          "container.python.eol-3.11-and-older",
+          "container.ruby.eol-3.2-and-older"
+        ],
+        "no-duplicate": [
+          "container.redis.eol-8.8-and-older"
+        ]
+      },
+      "removed": true,
+      "withdrawalCandidates": 9
+    },
+    {
+      "name": "github-actions-runtime.json",
+      "importer": "github-actions-runtime",
+      "rules": 11,
+      "decision": "recorded",
+      "unchanged": 0,
+      "historical": 0,
+      "failed": {
+        "ownership": [
+          "github-actions.cache.node20",
+          "github-actions.checkout.node20",
+          "github-actions.download-artifact.node20",
+          "github-actions.github-script.node20",
+          "github-actions.labeler.node20",
+          "github-actions.setup-go.node20",
+          "github-actions.setup-java.node20",
+          "github-actions.setup-node.node20",
+          "github-actions.setup-python.node20",
+          "github-actions.stale.node20",
+          "github-actions.upload-artifact.node20"
+        ]
+      },
+      "removed": true,
+      "withdrawalCandidates": 0
+    },
+    {
+      "name": "go-2.json",
+      "importer": "go-2",
+      "rules": 6,
+      "decision": "recorded",
+      "unchanged": 1,
+      "historical": 2,
+      "failed": {
+        "ownership": [
+          "go.module.cloud.google.com.go.pubsub.deprecated",
+          "go.module.github.com.discord.lilliput.deprecated",
+          "go.module.go.opentelemetry.io.otel.exporters.zipkin.deprecated"
+        ]
+      },
+      "removed": true,
+      "withdrawalCandidates": 0
+    },
+    {
+      "name": "go-ranked-review-sample.json",
+      "importer": "go-2",
+      "rules": 5,
+      "decision": "recorded",
+      "unchanged": 0,
+      "historical": 0,
+      "failed": {
+        "archive-verified, claim-on-source, range-sane, source-reachable, successor-valid": [
+          "go.module.github.com.charmbracelet.bubbletea.deprecated"
+        ],
+        "archive-verified, claim-on-source, source-reachable": [
+          "go.module.github.com.fsnotify.fsnotify.retracted",
+          "go.module.github.com.ibm.sarama.retracted",
+          "go.module.github.com.klauspost.compress.retracted",
+          "go.module.github.com.mattn.go.sqlite3.retracted"
+        ]
+      },
+      "retained": "test-fixture",
+      "withdrawalCandidates": 189
+    },
+    {
+      "name": "go-ranked.json",
+      "importer": "go-2",
+      "rules": 200,
+      "decision": "recorded",
+      "unchanged": 0,
+      "historical": 0,
+      "failed": {
+        "archive-verified, claim-on-source, source-reachable": [
+          "go.module.charm.land.bubbletea.v2.retracted",
+          "go.module.charm.land.lipgloss.v2.retracted",
+          "go.module.cloud.google.com.go.spanner.retracted",
+          "go.module.cloud.google.com.go.storage.retracted",
+          "go.module.connectrpc.com.connect.retracted",
+          "go.module.connectrpc.com.grpchealth.retracted",
+          "go.module.github.com.anacrolix.torrent.retracted",
+          "go.module.github.com.anchore.syft.retracted",
+          "go.module.github.com.andybalholm.brotli.retracted",
+          "go.module.github.com.aws.aws.lambda.go.retracted",
+          "go.module.github.com.azure.azure.sdk.for.go.sdk.messaging.azservicebus.retracted",
+          "go.module.github.com.azure.go.autorest.autorest.adal.retracted",
+          "go.module.github.com.azuread.microsoft.authentication.library.for.go.retracted",
+          "go.module.github.com.benbjohnson.immutable.retracted",
+          "go.module.github.com.blizzy78.varnamelen.retracted",
+          "go.module.github.com.btcsuite.btcd.retracted",
+          "go.module.github.com.bufbuild.protocompile.retracted",
+          "go.module.github.com.caarlos0.env.v11.retracted",
+          "go.module.github.com.charlievieth.fastwalk.retracted",
+          "go.module.github.com.charmbracelet.lipgloss.retracted",
+          "go.module.github.com.clipperhouse.uax29.v2.retracted",
+          "go.module.github.com.containerd.accelerated.container.image.retracted",
+          "go.module.github.com.containerd.nydus.snapshotter.retracted",
+          "go.module.github.com.corazawaf.coraza.v3.retracted",
+          "go.module.github.com.cosmos.gogoproto.retracted",
+          "go.module.github.com.datadog.datadog.agent.pkg.opentelemetry.mapping.go.otlp.attributes.retracted",
+          "go.module.github.com.datadog.datadog.agent.pkg.proto.retracted",
+          "go.module.github.com.datadog.datadog.api.client.go.v2.retracted",
+          "go.module.github.com.datadog.dd.trace.go.v2.retracted",
+          "go.module.github.com.datadog.go.sqllexer.retracted",
+          "go.module.github.com.dgraph.io.badger.v4.retracted",
+          "go.module.github.com.digitalocean.godo.retracted",
+          "go.module.github.com.docker.docker.credential.helpers.retracted",
+          "go.module.github.com.elastic.go.elasticsearch.v8.retracted",
+          "go.module.github.com.envoyproxy.protoc.gen.validate.retracted",
+          "go.module.github.com.fsnotify.fsnotify.retracted",
+          "go.module.github.com.fxamacker.cbor.v2.retracted",
+          "go.module.github.com.gabriel.vasile.mimetype.retracted",
+          "go.module.github.com.gaissmai.bart.retracted",
+          "go.module.github.com.github.go.spdx.v2.retracted",
+          "go.module.github.com.go.errors.errors.retracted",
+          "go.module.github.com.go.gorp.gorp.v3.retracted",
+          "go.module.github.com.go.openapi.swag.retracted",
+          "go.module.github.com.go.pdf.fpdf.retracted",
+          "go.module.github.com.go.quicktest.qt.retracted",
+          "go.module.github.com.go.redsync.redsync.v4.retracted",
+          "go.module.github.com.gobuffalo.flect.retracted",
+          "go.module.github.com.godror.godror.retracted",
+          "go.module.github.com.golang.jwt.jwt.v4.retracted",
+          "go.module.github.com.gomodule.redigo.retracted",
+          "go.module.github.com.googlecloudplatform.opentelemetry.operations.go.exporter.metric.retracted",
+          "go.module.github.com.gostaticanalysis.analysisutil.retracted",
+          "go.module.github.com.hashicorp.consul.api.retracted",
+          "go.module.github.com.hashicorp.go.metrics.retracted",
+          "go.module.github.com.hashicorp.go.msgpack.v2.retracted",
+          "go.module.github.com.hashicorp.hcp.sdk.go.retracted",
+          "go.module.github.com.hashicorp.raft.retracted",
+          "go.module.github.com.ibm.sarama.retracted",
+          "go.module.github.com.ibm.vpc.go.sdk.retracted",
+          "go.module.github.com.klauspost.compress.retracted",
+          "go.module.github.com.klauspost.reedsolomon.retracted",
+          "go.module.github.com.knadh.koanf.v2.retracted",
+          "go.module.github.com.ldez.gomoddirectives.retracted",
+          "go.module.github.com.lestrrat.go.httprc.retracted",
+          "go.module.github.com.lestrrat.go.jwx.retracted",
+          "go.module.github.com.lestrrat.go.jwx.v3.retracted",
+          "go.module.github.com.libp2p.go.libp2p.kad.dht.retracted",
+          "go.module.github.com.libp2p.go.libp2p.retracted",
+          "go.module.github.com.linode.linodego.retracted",
+          "go.module.github.com.manuelarte.funcorder.retracted",
+          "go.module.github.com.mattn.go.sqlite3.retracted",
+          "go.module.github.com.mdlayher.netlink.retracted",
+          "go.module.github.com.micahparks.jwkset.retracted",
+          "go.module.github.com.micahparks.keyfunc.retracted",
+          "go.module.github.com.micahparks.keyfunc.v3.retracted",
+          "go.module.github.com.microcosm.cc.bluemonday.retracted",
+          "go.module.github.com.microsoft.hnslib.retracted",
+          "go.module.github.com.moby.docker.image.spec.retracted",
+          "go.module.github.com.moby.sys.user.retracted",
+          "go.module.github.com.nats.io.jwt.v2.retracted",
+          "go.module.github.com.ncruces.go.sqlite3.retracted",
+          "go.module.github.com.nsf.termbox.go.retracted",
+          "go.module.github.com.onsi.ginkgo.retracted",
+          "go.module.github.com.open.policy.agent.opa.retracted",
+          "go.module.github.com.open.telemetry.opentelemetry.collector.contrib.internal.coreinternal.retracted",
+          "go.module.github.com.open.telemetry.opentelemetry.collector.contrib.pkg.core.xidutils.retracted",
+          "go.module.github.com.open.telemetry.opentelemetry.collector.contrib.pkg.translator.jaeger.retracted",
+          "go.module.github.com.openbao.openbao.api.v2.retracted",
+          "go.module.github.com.openshift.api.retracted",
+          "go.module.github.com.openshift.client.go.retracted",
+          "go.module.github.com.ovh.go.ovh.retracted",
+          "go.module.github.com.pierrec.lz4.v4.retracted",
+          "go.module.github.com.pion.dtls.v3.retracted",
+          "go.module.github.com.pion.sctp.retracted",
+          "go.module.github.com.pressly.goose.v3.retracted",
+          "go.module.github.com.projectdiscovery.utils.retracted",
+          "go.module.github.com.prometheus.common.retracted",
+          "go.module.github.com.redis.go.redis.extra.rediscmd.v9.retracted",
+          "go.module.github.com.redis.go.redis.extra.redisotel.v9.retracted",
+          "go.module.github.com.redis.go.redis.v9.retracted",
+          "go.module.github.com.refraction.networking.utls.retracted",
+          "go.module.github.com.ryancurrah.gomodguard.retracted",
+          "go.module.github.com.ryancurrah.gomodguard.v2.retracted",
+          "go.module.github.com.segmentio.kafka.go.retracted",
+          "go.module.github.com.sethvargo.go.retry.retracted",
+          "go.module.github.com.shirou.gopsutil.v3.retracted",
+          "go.module.github.com.sigstore.sigstore.pkg.signature.kms.aws.retracted",
+          "go.module.github.com.sigstore.sigstore.pkg.signature.kms.azure.retracted",
+          "go.module.github.com.sigstore.sigstore.pkg.signature.kms.gcp.retracted",
+          "go.module.github.com.sigstore.sigstore.pkg.signature.kms.hashivault.retracted",
+          "go.module.github.com.sigstore.sigstore.retracted",
+          "go.module.github.com.swaggo.swag.retracted",
+          "go.module.github.com.tetratelabs.wazero.retracted",
+          "go.module.github.com.twmb.franz.go.pkg.kmsg.retracted",
+          "go.module.github.com.twmb.franz.go.retracted",
+          "go.module.github.com.u.root.u.root.retracted",
+          "go.module.github.com.uudashr.gocognit.retracted",
+          "go.module.github.com.vektah.gqlparser.v2.retracted",
+          "go.module.github.com.volcengine.volcengine.go.sdk.retracted",
+          "go.module.github.com.wi2l.jsondiff.retracted",
+          "go.module.github.com.yandex.cloud.go.sdk.v2.retracted",
+          "go.module.go.mongodb.org.mongo.driver.retracted",
+          "go.module.go.opentelemetry.io.collector.component.retracted",
+          "go.module.go.opentelemetry.io.collector.confmap.retracted",
+          "go.module.go.opentelemetry.io.collector.consumer.retracted",
+          "go.module.go.opentelemetry.io.collector.exporter.retracted",
+          "go.module.go.opentelemetry.io.collector.featuregate.retracted",
+          "go.module.go.opentelemetry.io.collector.pdata.retracted",
+          "go.module.go.opentelemetry.io.collector.receiver.otlpreceiver.retracted",
+          "go.module.go.opentelemetry.io.collector.receiver.retracted",
+          "go.module.go.opentelemetry.io.collector.retracted",
+          "go.module.go.opentelemetry.io.collector.semconv.retracted",
+          "go.module.go.opentelemetry.io.otel.exporters.otlp.otlplog.otlploggrpc.retracted",
+          "go.module.go.opentelemetry.io.otel.exporters.otlp.otlplog.otlploghttp.retracted",
+          "go.module.go.opentelemetry.io.otel.exporters.otlp.otlpmetric.otlpmetricgrpc.retracted",
+          "go.module.go.opentelemetry.io.otel.exporters.otlp.otlpmetric.otlpmetrichttp.retracted",
+          "go.module.go.opentelemetry.io.otel.exporters.prometheus.retracted",
+          "go.module.go.opentelemetry.io.otel.exporters.stdout.stdoutlog.retracted",
+          "go.module.go.step.sm.crypto.retracted",
+          "go.module.go.temporal.io.api.retracted",
+          "go.module.go.uber.org.dig.retracted",
+          "go.module.go.yaml.in.yaml.v2.retracted",
+          "go.module.go.yaml.in.yaml.v3.retracted",
+          "go.module.google.golang.org.api.retracted",
+          "go.module.google.golang.org.genai.retracted",
+          "go.module.google.golang.org.grpc.retracted",
+          "go.module.gorm.io.driver.postgres.retracted",
+          "go.module.lukechampine.com.blake3.retracted",
+          "go.module.modernc.org.libc.retracted",
+          "go.module.modernc.org.sqlite.retracted",
+          "go.module.zombiezen.com.go.sqlite.retracted"
+        ],
+        "ownership": [
+          "go.module.cloud.google.com.go.pubsub.deprecated",
+          "go.module.github.com.cncf.udpa.go.deprecated",
+          "go.module.github.com.discord.lilliput.deprecated",
+          "go.module.github.com.golang.protobuf.deprecated",
+          "go.module.github.com.streadway.amqp.deprecated",
+          "go.module.go.opentelemetry.io.otel.exporters.zipkin.deprecated"
+        ],
+        "archive-verified, claim-on-source, range-sane, source-reachable, successor-valid": [
+          "go.module.github.com.aws.aws.sdk.go.deprecated",
+          "go.module.github.com.aws.aws.sdk.go.v2.feature.s3.manager.deprecated",
+          "go.module.github.com.azure.azure.event.hubs.go.v3.deprecated",
+          "go.module.github.com.azure.azure.sdk.for.go.sdk.keyvault.azkeys.deprecated",
+          "go.module.github.com.azure.azure.sdk.for.go.sdk.keyvault.azsecrets.deprecated",
+          "go.module.github.com.azure.go.autorest.autorest.adal.deprecated",
+          "go.module.github.com.azure.go.autorest.autorest.azure.auth.deprecated",
+          "go.module.github.com.azure.go.autorest.autorest.deprecated",
+          "go.module.github.com.azure.go.autorest.autorest.to.deprecated",
+          "go.module.github.com.azure.go.autorest.tracing.deprecated",
+          "go.module.github.com.charmbracelet.bubbles.deprecated",
+          "go.module.github.com.charmbracelet.bubbletea.deprecated",
+          "go.module.github.com.charmbracelet.fang.deprecated",
+          "go.module.github.com.charmbracelet.glamour.deprecated",
+          "go.module.github.com.charmbracelet.huh.deprecated",
+          "go.module.github.com.charmbracelet.lipgloss.deprecated",
+          "go.module.github.com.charmbracelet.log.deprecated",
+          "go.module.github.com.charmbracelet.x.exp.charmtone.deprecated",
+          "go.module.github.com.deepmap.oapi.codegen.deprecated",
+          "go.module.github.com.garyburd.redigo.deprecated",
+          "go.module.github.com.go.chi.chi.deprecated",
+          "go.module.github.com.go.shiori.go.readability.deprecated",
+          "go.module.github.com.gofiber.fiber.v2.deprecated",
+          "go.module.github.com.googlecloudplatform.opentelemetry.operations.go.detectors.gcp.deprecated",
+          "go.module.github.com.googlecloudplatform.opentelemetry.operations.go.exporter.metric.deprecated",
+          "go.module.github.com.googlecloudplatform.opentelemetry.operations.go.exporter.trace.deprecated",
+          "go.module.github.com.lestrrat.go.jwx.deprecated",
+          "go.module.github.com.lestrrat.go.jwx.v2.deprecated",
+          "go.module.github.com.packethost.packngo.deprecated",
+          "go.module.github.com.shabbyrobe.gocovmerge.deprecated",
+          "go.module.github.com.theupdateframework.go.tuf.deprecated",
+          "go.module.github.com.xanzy.go.gitlab.deprecated",
+          "go.module.go.mongodb.org.mongo.driver.deprecated",
+          "go.module.go.opentelemetry.io.collector.semconv.deprecated",
+          "go.module.go.opentelemetry.io.otel.exporters.jaeger.deprecated"
+        ],
+        "archive-verified, source-reachable": [
+          "go.module.github.com.azure.go.autorest.autorest.azure.cli.deprecated"
+        ],
+        "archive-verified, claim-on-source, range-sane, source-reachable": [
+          "go.module.github.com.azure.go.autorest.autorest.date.deprecated",
+          "go.module.github.com.azure.go.autorest.autorest.validation.deprecated",
+          "go.module.github.com.azure.go.autorest.logger.deprecated",
+          "go.module.go.opentelemetry.io.contrib.propagators.aws.deprecated",
+          "go.module.go.opentelemetry.io.contrib.propagators.ot.deprecated",
+          "go.module.golang.org.x.crypto.openpgp.deprecated",
+          "go.module.golang.org.x.tools.go.vcs.deprecated"
+        ]
+      },
+      "removed": true,
+      "withdrawalCandidates": 0
+    },
+    {
+      "name": "helm-deprecated-review-sample.json",
+      "importer": "helm-deprecated",
+      "rules": 3,
+      "decision": "recorded",
+      "unchanged": 0,
+      "historical": 0,
+      "failed": {
+        "archive-verified, claim-on-source, source-reachable": [
+          "kubernetes.helm-chart.grafana.k8s-monitoring.deprecated",
+          "kubernetes.helm-chart.grafana.loki-stack.deprecated",
+          "kubernetes.helm-chart.grafana.promtail.deprecated"
+        ]
+      },
+      "retained": "test-fixture",
+      "withdrawalCandidates": 37
+    },
+    {
+      "name": "helm-deprecated.json",
+      "importer": "helm-deprecated",
+      "rules": 40,
+      "decision": "recorded",
+      "unchanged": 0,
+      "historical": 0,
+      "failed": {
+        "archive-verified, claim-on-source, source-reachable": [
+          "kubernetes.helm-chart.airbyte.airbyte.deprecated",
+          "kubernetes.helm-chart.argo.argo.deprecated",
+          "kubernetes.helm-chart.argo.argocd-applicationset.deprecated",
+          "kubernetes.helm-chart.argo.argocd-notifications.deprecated",
+          "kubernetes.helm-chart.aws.csi-secrets-store-provider-aws.deprecated",
+          "kubernetes.helm-chart.bitnami.dokuwiki.deprecated",
+          "kubernetes.helm-chart.bitnami.joomla.deprecated",
+          "kubernetes.helm-chart.bitnami.kubeapps.deprecated",
+          "kubernetes.helm-chart.bitnami.magento.deprecated",
+          "kubernetes.helm-chart.bitnami.mediawiki.deprecated",
+          "kubernetes.helm-chart.bitnami.mxnet.deprecated",
+          "kubernetes.helm-chart.bitnami.owncloud.deprecated",
+          "kubernetes.helm-chart.bitnami.prestashop.deprecated",
+          "kubernetes.helm-chart.bitnami.spring-cloud-dataflow.deprecated",
+          "kubernetes.helm-chart.bitnami.supabase.deprecated",
+          "kubernetes.helm-chart.community-charts.kserve.deprecated",
+          "kubernetes.helm-chart.djjudas21.heimdall.deprecated",
+          "kubernetes.helm-chart.external-secrets.kubernetes-external-secrets.deprecated",
+          "kubernetes.helm-chart.falcosecurity.falco-exporter.deprecated",
+          "kubernetes.helm-chart.grafana-community.grafana.deprecated",
+          "kubernetes.helm-chart.grafana-community.tempo-distributed.deprecated",
+          "kubernetes.helm-chart.grafana-community.tempo.deprecated",
+          "kubernetes.helm-chart.grafana.grafana-agent-operator.deprecated",
+          "kubernetes.helm-chart.grafana.grafana.deprecated",
+          "kubernetes.helm-chart.grafana.k8s-monitoring.deprecated",
+          "kubernetes.helm-chart.grafana.lgtm-distributed.deprecated",
+          "kubernetes.helm-chart.grafana.loki-distributed.deprecated",
+          "kubernetes.helm-chart.grafana.loki-stack.deprecated",
+          "kubernetes.helm-chart.grafana.promtail.deprecated",
+          "kubernetes.helm-chart.grafana.tempo-distributed.deprecated",
+          "kubernetes.helm-chart.grafana.tempo.deprecated",
+          "kubernetes.helm-chart.kokuwa.fluentd-elasticsearch.deprecated",
+          "kubernetes.helm-chart.main.manifests.deprecated",
+          "kubernetes.helm-chart.oteemo-charts.sonarqube.deprecated",
+          "kubernetes.helm-chart.sonatype.nexus-repository-manager.deprecated",
+          "kubernetes.helm-chart.stevehipwell.confluence-server.deprecated",
+          "kubernetes.helm-chart.stevehipwell.fluentd-aggregator.deprecated",
+          "kubernetes.helm-chart.stevehipwell.istio-operator.deprecated",
+          "kubernetes.helm-chart.stevehipwell.jira-software.deprecated",
+          "kubernetes.helm-chart.stevehipwell.sonarqube.deprecated"
+        ]
+      },
+      "removed": true,
+      "withdrawalCandidates": 0
+    },
+    {
+      "name": "image-variants.json",
+      "decision": "retain-non-rule-snapshot",
+      "retained": "image-variants-table"
+    },
+    {
+      "name": "java-1.json",
+      "importer": "java-1",
+      "rules": 5,
+      "decision": "recorded",
+      "unchanged": 0,
+      "historical": 0,
+      "failed": {
+        "ownership": [
+          "java.jdk.end-of-support-12-16",
+          "java.jdk.end-of-support-18-20",
+          "java.jdk.end-of-support-22-24",
+          "java.jdk.end-of-support-26",
+          "java.jdk.end-of-support-9-10"
+        ]
+      },
+      "removed": true,
+      "withdrawalCandidates": 0
+    },
+    {
+      "name": "java-2.json",
+      "importer": "java-2",
+      "rules": 3,
+      "decision": "recorded",
+      "unchanged": 1,
+      "historical": 1,
+      "failed": {
+        "archive-verified, claim-on-source, date-on-source, source-reachable, successor-valid": [
+          "java.maven.mysql.mysql-connector-java.relocated"
+        ]
+      },
+      "removed": true,
+      "withdrawalCandidates": 0
+    },
+    {
+      "name": "kubernetes-gates-review-sample.json",
+      "importer": "kubernetes-gates",
+      "rules": 2,
+      "decision": "recorded",
+      "unchanged": 0,
+      "historical": 0,
+      "failed": {
+        "archive-verified, claim-on-source, date-on-source, source-reachable": [
+          "kubernetes.feature-gate.apilistchunking.removed",
+          "kubernetes.feature-gate.cpumanager.removed"
+        ]
+      },
+      "retained": "test-fixture",
+      "withdrawalCandidates": 152
+    },
+    {
+      "name": "kubernetes-gates.json",
+      "importer": "kubernetes-gates",
+      "rules": 154,
+      "decision": "recorded",
+      "unchanged": 0,
+      "historical": 0,
+      "failed": {
+        "archive-verified, claim-on-source, date-on-source, source-reachable": [
+          "kubernetes.feature-gate.admissionwebhookmatchconditions.removed",
+          "kubernetes.feature-gate.advancedauditing.removed",
+          "kubernetes.feature-gate.aggregateddiscoveryendpoint.removed",
+          "kubernetes.feature-gate.allowinsecurebackendproxy.removed",
+          "kubernetes.feature-gate.allowservicelbstatusonnonlb.removed",
+          "kubernetes.feature-gate.apilistchunking.removed",
+          "kubernetes.feature-gate.apipriorityandfairness.removed",
+          "kubernetes.feature-gate.apiselfsubjectreview.removed",
+          "kubernetes.feature-gate.apparmor.removed",
+          "kubernetes.feature-gate.apparmorfields.removed",
+          "kubernetes.feature-gate.clouddualstacknodeips.removed",
+          "kubernetes.feature-gate.componentslis.removed",
+          "kubernetes.feature-gate.configurablefsgrouppolicy.removed",
+          "kubernetes.feature-gate.consistenthttpgethandlers.removed",
+          "kubernetes.feature-gate.controllermanagerleadermigration.removed",
+          "kubernetes.feature-gate.cpumanager.removed",
+          "kubernetes.feature-gate.cronjobtimezone.removed",
+          "kubernetes.feature-gate.csiinlinevolume.removed",
+          "kubernetes.feature-gate.csimigration.removed",
+          "kubernetes.feature-gate.csimigrationaws.removed",
+          "kubernetes.feature-gate.csimigrationazuredisk.removed",
+          "kubernetes.feature-gate.csimigrationazurefile.removed",
+          "kubernetes.feature-gate.csimigrationgce.removed",
+          "kubernetes.feature-gate.csimigrationopenstack.removed",
+          "kubernetes.feature-gate.csimigrationportworx.removed",
+          "kubernetes.feature-gate.csimigrationrbd.removed",
+          "kubernetes.feature-gate.csimigrationvsphere.removed",
+          "kubernetes.feature-gate.csinodeexpandsecret.removed",
+          "kubernetes.feature-gate.csiserviceaccounttoken.removed",
+          "kubernetes.feature-gate.csistoragecapacity.removed",
+          "kubernetes.feature-gate.csivolumefsgrouppolicy.removed",
+          "kubernetes.feature-gate.csrduration.removed",
+          "kubernetes.feature-gate.customresourcevalidationexpressions.removed",
+          "kubernetes.feature-gate.daemonsetupdatesurge.removed",
+          "kubernetes.feature-gate.defaulthostnetworkhostportsinpodtemplates.removed",
+          "kubernetes.feature-gate.defaultpodtopologyspread.removed",
+          "kubernetes.feature-gate.delegatefsgrouptocsidriver.removed",
+          "kubernetes.feature-gate.deviceplugincdidevices.removed",
+          "kubernetes.feature-gate.deviceplugins.removed",
+          "kubernetes.feature-gate.disableacceleratorusagemetrics.removed",
+          "kubernetes.feature-gate.disablecloudproviders.removed",
+          "kubernetes.feature-gate.disablekubeletcloudcredentialproviders.removed",
+          "kubernetes.feature-gate.downwardapihugepages.removed",
+          "kubernetes.feature-gate.dracontrolplanecontroller.removed",
+          "kubernetes.feature-gate.dryrun.removed",
+          "kubernetes.feature-gate.dynamickubeletconfig.removed",
+          "kubernetes.feature-gate.efficientwatchresumption.removed",
+          "kubernetes.feature-gate.endpointslice.removed",
+          "kubernetes.feature-gate.endpointslicenodename.removed",
+          "kubernetes.feature-gate.endpointsliceproxying.removed",
+          "kubernetes.feature-gate.endpointsliceterminatingcondition.removed",
+          "kubernetes.feature-gate.ephemeralcontainers.removed",
+          "kubernetes.feature-gate.expandcsivolumes.removed",
+          "kubernetes.feature-gate.expandeddnsconfig.removed",
+          "kubernetes.feature-gate.expandinusepersistentvolumes.removed",
+          "kubernetes.feature-gate.expandpersistentvolumes.removed",
+          "kubernetes.feature-gate.experimentalhostusernamespacedefaulting.removed",
+          "kubernetes.feature-gate.gangscheduling.removed",
+          "kubernetes.feature-gate.genericephemeralvolume.removed",
+          "kubernetes.feature-gate.grpccontainerprobe.removed",
+          "kubernetes.feature-gate.honorpvreclaimpolicy.removed",
+          "kubernetes.feature-gate.hpacontainermetrics.removed",
+          "kubernetes.feature-gate.hugepagestoragemediumsize.removed",
+          "kubernetes.feature-gate.identifypodos.removed",
+          "kubernetes.feature-gate.immutableephemeralvolumes.removed",
+          "kubernetes.feature-gate.indexedjob.removed",
+          "kubernetes.feature-gate.ingressclassnamespacedparams.removed",
+          "kubernetes.feature-gate.intreepluginawsunregister.removed",
+          "kubernetes.feature-gate.intreepluginazurediskunregister.removed",
+          "kubernetes.feature-gate.intreepluginazurefileunregister.removed",
+          "kubernetes.feature-gate.intreeplugingceunregister.removed",
+          "kubernetes.feature-gate.intreepluginopenstackunregister.removed",
+          "kubernetes.feature-gate.intreepluginportworxunregister.removed",
+          "kubernetes.feature-gate.intreepluginrbdunregister.removed",
+          "kubernetes.feature-gate.intreepluginvsphereunregister.removed",
+          "kubernetes.feature-gate.iptablesownershipcleanup.removed",
+          "kubernetes.feature-gate.ipv6dualstack.removed",
+          "kubernetes.feature-gate.jobmutablenodeschedulingdirectives.removed",
+          "kubernetes.feature-gate.jobpodfailurepolicy.removed",
+          "kubernetes.feature-gate.jobreadypods.removed",
+          "kubernetes.feature-gate.jobtrackingwithfinalizers.removed",
+          "kubernetes.feature-gate.kmsv2.removed",
+          "kubernetes.feature-gate.kmsv2kdf.removed",
+          "kubernetes.feature-gate.kubeletcredentialproviders.removed",
+          "kubernetes.feature-gate.kubeletpodresources.removed",
+          "kubernetes.feature-gate.kubeletpodresourcesgetallocatable.removed",
+          "kubernetes.feature-gate.kubeproxydrainingterminatingnodes.removed",
+          "kubernetes.feature-gate.legacyserviceaccounttokencleanup.removed",
+          "kubernetes.feature-gate.legacyserviceaccounttokennoautogeneration.removed",
+          "kubernetes.feature-gate.legacyserviceaccounttokentracking.removed",
+          "kubernetes.feature-gate.loadbalanceripmode.removed",
+          "kubernetes.feature-gate.localstoragecapacityisolation.removed",
+          "kubernetes.feature-gate.mindomainsinpodtopologyspread.removed",
+          "kubernetes.feature-gate.minimizeiptablesrestore.removed",
+          "kubernetes.feature-gate.mixedprotocollbservice.removed",
+          "kubernetes.feature-gate.multicidrrangeallocator.removed",
+          "kubernetes.feature-gate.networkpolicyendport.removed",
+          "kubernetes.feature-gate.networkpolicystatus.removed",
+          "kubernetes.feature-gate.newvolumemanagerreconstruction.removed",
+          "kubernetes.feature-gate.nodeoutofservicevolumedetach.removed",
+          "kubernetes.feature-gate.nonpreemptingpriority.removed",
+          "kubernetes.feature-gate.openapiv3.removed",
+          "kubernetes.feature-gate.pdbunhealthypodevictionpolicy.removed",
+          "kubernetes.feature-gate.persistentvolumelastphasetransitiontime.removed",
+          "kubernetes.feature-gate.podaffinitynamespaceselector.removed",
+          "kubernetes.feature-gate.poddisruptionbudget.removed",
+          "kubernetes.feature-gate.poddisruptionconditions.removed",
+          "kubernetes.feature-gate.podhostips.removed",
+          "kubernetes.feature-gate.podoverhead.removed",
+          "kubernetes.feature-gate.podsecurity.removed",
+          "kubernetes.feature-gate.prefernominatednode.removed",
+          "kubernetes.feature-gate.probeterminationgraceperiod.removed",
+          "kubernetes.feature-gate.proxyterminatingendpoints.removed",
+          "kubernetes.feature-gate.readwriteoncepod.removed",
+          "kubernetes.feature-gate.relaxeddnssearchvalidation.removed",
+          "kubernetes.feature-gate.remainingitemcount.removed",
+          "kubernetes.feature-gate.removeselflink.removed",
+          "kubernetes.feature-gate.retroactivedefaultstorageclass.removed",
+          "kubernetes.feature-gate.runtimeclass.removed",
+          "kubernetes.feature-gate.seccompdefault.removed",
+          "kubernetes.feature-gate.securitycontextdeny.removed",
+          "kubernetes.feature-gate.selectorindex.removed",
+          "kubernetes.feature-gate.serversideapply.removed",
+          "kubernetes.feature-gate.serversidefieldvalidation.removed",
+          "kubernetes.feature-gate.serviceinternaltrafficpolicy.removed",
+          "kubernetes.feature-gate.serviceipstaticsubrange.removed",
+          "kubernetes.feature-gate.servicelbnodeportcontrol.removed",
+          "kubernetes.feature-gate.serviceloadbalancerclass.removed",
+          "kubernetes.feature-gate.servicenodeportstaticsubrange.removed",
+          "kubernetes.feature-gate.sethostnameasfqdn.removed",
+          "kubernetes.feature-gate.sizememorybackedvolumes.removed",
+          "kubernetes.feature-gate.skipreadonlyvalidationgce.removed",
+          "kubernetes.feature-gate.stableloadbalancernodeset.removed",
+          "kubernetes.feature-gate.statefulsetminreadyseconds.removed",
+          "kubernetes.feature-gate.storageobjectinuseprotection.removed",
+          "kubernetes.feature-gate.streamingproxyredirects.removed",
+          "kubernetes.feature-gate.suspendjob.removed",
+          "kubernetes.feature-gate.topologyawarehints.removed",
+          "kubernetes.feature-gate.topologymanager.removed",
+          "kubernetes.feature-gate.ttlafterfinished.removed",
+          "kubernetes.feature-gate.usernamespacespodsecuritystandards.removed",
+          "kubernetes.feature-gate.usernamespacesstatelesspodssupport.removed",
+          "kubernetes.feature-gate.validateproxyredirects.removed",
+          "kubernetes.feature-gate.validatingadmissionpolicy.removed",
+          "kubernetes.feature-gate.volumesubpath.removed",
+          "kubernetes.feature-gate.volumesubpathenvexpansion.removed",
+          "kubernetes.feature-gate.warningheaders.removed",
+          "kubernetes.feature-gate.watchbookmark.removed",
+          "kubernetes.feature-gate.windowsendpointsliceproxying.removed",
+          "kubernetes.feature-gate.windowshostprocesscontainers.removed",
+          "kubernetes.feature-gate.workloadawarepreemption.removed",
+          "kubernetes.feature-gate.zerolimitednominalconcurrencyshares.removed"
+        ],
+        "archive-verified, claim-on-source, date-on-source, source-reachable, successor-valid": [
+          "kubernetes.feature-gate.podhasnetworkcondition.removed",
+          "kubernetes.feature-gate.volumecapacitypriority.removed"
+        ]
+      },
+      "removed": true,
+      "withdrawalCandidates": 0
+    },
+    {
+      "name": "managed-versions-archive-sample.json",
+      "decision": "retain-non-rule-snapshot",
+      "retained": "test-fixture"
+    },
+    {
+      "name": "npm-deprecated.json",
+      "importer": "npm-deprecated",
+      "rules": 50,
+      "decision": "recorded",
+      "unchanged": 0,
+      "historical": 0,
+      "failed": {
+        "archive-verified, claim-on-source, rule-cases, source-reachable, successor-valid": [
+          "npm.package.babel-eslint.deprecated",
+          "npm.package.babel-preset-es2015.deprecated",
+          "npm.package.boom.deprecated",
+          "npm.package.cryptiles.deprecated",
+          "npm.package.crypto-js.deprecated",
+          "npm.package.eslint-plugin-nuxt.deprecated",
+          "npm.package.gulp-util.deprecated",
+          "npm.package.hapi.joi.deprecated",
+          "npm.package.i18next-parser.deprecated",
+          "npm.package.inflight.deprecated",
+          "npm.package.istanbul.deprecated",
+          "npm.package.jade.deprecated",
+          "npm.package.karma-phantomjs-launcher.deprecated",
+          "npm.package.koa-router.deprecated",
+          "npm.package.natives.deprecated",
+          "npm.package.nomnom.deprecated",
+          "npm.package.nuxt.types.deprecated",
+          "npm.package.nuxt.typescript-build.deprecated",
+          "npm.package.popper.js.deprecated",
+          "npm.package.querystring.deprecated",
+          "npm.package.request-promise-native.deprecated",
+          "npm.package.request-promise.deprecated",
+          "npm.package.rollup-plugin-babel.deprecated",
+          "npm.package.rollup-plugin-terser.deprecated",
+          "npm.package.sntp.deprecated",
+          "npm.package.uglify-es.deprecated",
+          "npm.package.vue2-script-setup-transform.deprecated"
+        ],
+        "archive-verified, claim-on-source, rule-cases, source-reachable": [
+          "npm.package.har-validator.deprecated"
+        ],
+        "ownership": [
+          "npm.package.left-pad.deprecated",
+          "npm.package.request.deprecated"
+        ],
+        "archive-verified, claim-on-source, date-on-source, rule-cases, source-reachable, successor-valid": [
+          "npm.package.node-pre-gyp.deprecated",
+          "npm.package.node-sass.deprecated",
+          "npm.package.protractor.deprecated"
+        ],
+        "archive-verified, claim-on-source, date-on-source, source-reachable, successor-valid": [
+          "npm.package.react-beautiful-dnd.deprecated",
+          "npm.package.tslint.deprecated"
+        ],
+        "archive-verified, claim-on-source, source-reachable, successor-valid": [
+          "npm.package.socket.io-redis.deprecated",
+          "npm.package.types.diff.deprecated",
+          "npm.package.types.dotenv.deprecated",
+          "npm.package.types.emoji-regex.deprecated",
+          "npm.package.types.form-data.deprecated",
+          "npm.package.types.glob.deprecated",
+          "npm.package.types.koa-helmet.deprecated",
+          "npm.package.types.koa-useragent.deprecated",
+          "npm.package.types.pako.deprecated",
+          "npm.package.types.react-virtualized-auto-sizer.deprecated",
+          "npm.package.types.react-window.deprecated",
+          "npm.package.types.refractor.deprecated",
+          "npm.package.types.sanitize-filename.deprecated",
+          "npm.package.types.sequelize.deprecated",
+          "npm.package.types.socket.io-client.deprecated"
+        ]
+      },
+      "removed": true,
+      "withdrawalCandidates": 92
+    },
+    {
+      "name": "npm-ranked-latest-review-sample.json",
+      "importer": "npm-deprecated",
+      "rules": 2,
+      "decision": "recorded",
+      "unchanged": 0,
+      "historical": 0,
+      "failed": {
+        "archive-verified, claim-on-source, range-sane, rule-cases, source-reachable, successor-valid": [
+          "npm.package.acorn-import-assertions.deprecated"
+        ],
+        "archive-verified, claim-on-source, range-sane, source-reachable, successor-valid": [
+          "npm.package.inflight.deprecated"
+        ]
+      },
+      "retained": "test-fixture",
+      "withdrawalCandidates": 139
+    },
+    {
+      "name": "npm-ranked-versions-review-sample.json",
+      "importer": "npm-deprecated-versions",
+      "rules": 2,
+      "decision": "recorded",
+      "unchanged": 0,
+      "historical": 0,
+      "failed": {
+        "archive-verified, claim-on-source, source-reachable": [
+          "npm.package.glob.major-1.deprecated",
+          "npm.package.rimraf.major-1.deprecated"
+        ]
+      },
+      "retained": "test-fixture",
+      "withdrawalCandidates": 155
+    },
+    {
+      "name": "php-1.json",
+      "importer": "php-1",
+      "rules": 7,
+      "decision": "recorded",
+      "unchanged": 4,
+      "historical": 0,
+      "failed": {
+        "ownership": [
+          "php.runtime.eol-7.4",
+          "php.runtime.eol-8.0",
+          "php.runtime.eol-8.1"
+        ]
+      },
+      "removed": true,
+      "withdrawalCandidates": 0
+    },
+    {
+      "name": "php-2-review-sample.json",
+      "importer": "php-2",
+      "rules": 7,
+      "decision": "recorded",
+      "unchanged": 0,
+      "historical": 0,
+      "failed": {
+        "archive-verified, claim-on-source, range-sane, source-reachable": [
+          "php.package.composer.package-versions-deprecated.abandoned",
+          "php.package.doctrine.annotations.abandoned"
+        ],
+        "ownership": [
+          "php.package.doctrine.cache.abandoned",
+          "php.package.swiftmailer.swiftmailer.abandoned"
+        ],
+        "archive-verified, claim-on-source, range-sane, source-reachable, successor-valid": [
+          "php.package.php-http.message-factory.abandoned",
+          "php.package.symfony.debug.abandoned",
+          "php.package.webmozart.path-util.abandoned"
+        ]
+      },
+      "retained": "test-fixture",
+      "withdrawalCandidates": 230
+    },
+    {
+      "name": "php-2.json",
+      "importer": "php-2",
+      "rules": 5,
+      "decision": "recorded",
+      "unchanged": 0,
+      "historical": 0,
+      "failed": {
+        "ownership": [
+          "php.package.doctrine.cache.abandoned",
+          "php.package.fzaninotto.faker.abandoned",
+          "php.package.sensiolabs.security-checker.abandoned",
+          "php.package.swiftmailer.swiftmailer.abandoned",
+          "php.package.zendframework.zend-stdlib.abandoned"
+        ]
+      },
+      "removed": true,
+      "withdrawalCandidates": 235
+    },
+    {
+      "name": "pypi-inactive-review-sample.json",
+      "importer": "pypi-inactive",
+      "rules": 25,
+      "decision": "recorded",
+      "unchanged": 0,
+      "historical": 0,
+      "failed": {
+        "archive-verified, claim-on-source, range-sane, source-reachable, successor-valid": [
+          "python.package.apify-shared.deprecated",
+          "python.package.avro-python3.deprecated",
+          "python.package.azure-mgmt-batchai.deprecated",
+          "python.package.bumpversion.deprecated",
+          "python.package.daytona-sdk.deprecated",
+          "python.package.google-generativeai.deprecated",
+          "python.package.hijri-converter.deprecated",
+          "python.package.jsonfield.deprecated",
+          "python.package.mkdocs-material.deprecated",
+          "python.package.msrestazure.deprecated",
+          "python.package.neptune-fetcher.deprecated",
+          "python.package.oauth2client.deprecated",
+          "python.package.pynvml.deprecated",
+          "python.package.python-chess.deprecated",
+          "python.package.sqlglotrs.deprecated",
+          "python.package.supafunc.deprecated"
+        ],
+        "archive-verified, claim-on-source, range-sane, source-reachable": [
+          "python.package.azure-mgmt-media.deprecated",
+          "python.package.azure-mgmt-scheduler.deprecated",
+          "python.package.azure-servicemanagement-legacy.deprecated",
+          "python.package.bleach.deprecated",
+          "python.package.click-plugins.deprecated",
+          "python.package.pytest-forked.deprecated",
+          "python.package.svgwrite.deprecated"
+        ],
+        "archive-verified, claim-on-source, range-sane, rule-cases, source-reachable": [
+          "python.package.azure-mgmt.deprecated",
+          "python.package.azure.deprecated"
+        ]
+      },
+      "retained": "test-fixture",
+      "withdrawalCandidates": 0
+    },
+    {
+      "name": "pypi-inactive-review.md",
+      "decision": "retain-non-rule-snapshot",
+      "removed": true
+    },
+    {
+      "name": "pypi-inactive.json",
+      "importer": "pypi-inactive",
+      "rules": 26,
+      "decision": "recorded",
+      "unchanged": 0,
+      "historical": 0,
+      "failed": {
+        "archive-verified, claim-on-source, range-sane, source-reachable, successor-valid": [
+          "python.package.apify-shared.deprecated",
+          "python.package.avro-python3.deprecated",
+          "python.package.azure-mgmt-batchai.deprecated",
+          "python.package.bumpversion.deprecated",
+          "python.package.daytona-sdk.deprecated",
+          "python.package.google-generativeai.deprecated",
+          "python.package.hijri-converter.deprecated",
+          "python.package.jsonfield.deprecated",
+          "python.package.mkdocs-material.deprecated",
+          "python.package.msrestazure.deprecated",
+          "python.package.neptune-fetcher.deprecated",
+          "python.package.oauth2client.deprecated",
+          "python.package.pynvml.deprecated",
+          "python.package.python-chess.deprecated",
+          "python.package.sqlglotrs.deprecated",
+          "python.package.supafunc.deprecated"
+        ],
+        "archive-verified, claim-on-source, range-sane, source-reachable": [
+          "python.package.azure-mgmt-media.deprecated",
+          "python.package.azure-mgmt-scheduler.deprecated",
+          "python.package.azure-servicemanagement-legacy.deprecated",
+          "python.package.bleach.deprecated",
+          "python.package.click-plugins.deprecated",
+          "python.package.pytest-forked.deprecated",
+          "python.package.svgwrite.deprecated"
+        ],
+        "archive-verified, claim-on-source, range-sane, rule-cases, source-reachable": [
+          "python.package.azure-mgmt.deprecated",
+          "python.package.azure.deprecated"
+        ],
+        "ownership": [
+          "python.package.pytest-runner.deprecated"
+        ]
+      },
+      "removed": true,
+      "withdrawalCandidates": 0
+    },
+    {
+      "name": "pypi-status-review-sample.json",
+      "importer": "pypi-status",
+      "rules": 21,
+      "decision": "recorded",
+      "unchanged": 0,
+      "historical": 0,
+      "failed": {
+        "archive-verified, claim-on-source, range-sane, source-reachable, successor-valid": [
+          "python.package.adal.archived",
+          "python.package.azure-applicationinsights.archived",
+          "python.package.azure-loganalytics.archived",
+          "python.package.braintrust-langchain.archived",
+          "python.package.compact-json.archived",
+          "python.package.plotly-express.archived",
+          "python.package.typed-ast.archived",
+          "python.package.verspec.archived"
+        ],
+        "archive-verified, claim-on-source, range-sane, source-reachable": [
+          "python.package.aioredis.archived",
+          "python.package.asyncio-mqtt.archived",
+          "python.package.botbuilder-core.archived",
+          "python.package.botbuilder-schema.archived",
+          "python.package.botframework-connector.archived",
+          "python.package.brotlipy.archived",
+          "python.package.langchain-community.archived",
+          "python.package.langchain-experimental.archived",
+          "python.package.opentracing.archived",
+          "python.package.rsa.archived"
+        ],
+        "archive-verified, claim-on-source, date-on-source, range-sane, source-reachable, successor-valid": [
+          "python.package.azure-graphrbac.archived",
+          "python.package.gotrue.archived",
+          "python.package.grpc-stubs.archived"
+        ]
+      },
+      "retained": "test-fixture",
+      "withdrawalCandidates": 0
+    },
+    {
+      "name": "pypi-status-review.md",
+      "decision": "retain-non-rule-snapshot",
+      "removed": true
+    },
+    {
+      "name": "pypi-status.json",
+      "importer": "pypi-status",
+      "rules": 27,
+      "decision": "recorded",
+      "unchanged": 6,
+      "historical": 0,
+      "failed": {
+        "archive-verified, claim-on-source, range-sane, source-reachable, successor-valid": [
+          "python.package.adal.archived",
+          "python.package.azure-applicationinsights.archived",
+          "python.package.azure-loganalytics.archived",
+          "python.package.braintrust-langchain.archived",
+          "python.package.compact-json.archived",
+          "python.package.plotly-express.archived",
+          "python.package.typed-ast.archived",
+          "python.package.verspec.archived"
+        ],
+        "archive-verified, claim-on-source, range-sane, source-reachable": [
+          "python.package.aioredis.archived",
+          "python.package.asyncio-mqtt.archived",
+          "python.package.botbuilder-core.archived",
+          "python.package.botbuilder-schema.archived",
+          "python.package.botframework-connector.archived",
+          "python.package.brotlipy.archived",
+          "python.package.langchain-community.archived",
+          "python.package.langchain-experimental.archived",
+          "python.package.opentracing.archived",
+          "python.package.rsa.archived"
+        ],
+        "archive-verified, claim-on-source, date-on-source, range-sane, source-reachable, successor-valid": [
+          "python.package.azure-graphrbac.archived",
+          "python.package.gotrue.archived",
+          "python.package.grpc-stubs.archived"
+        ]
+      },
+      "removed": true,
+      "withdrawalCandidates": 0
+    },
+    {
+      "name": "python-release-cycle.json",
+      "importer": "python-release-cycle",
+      "rules": 2,
+      "decision": "recorded",
+      "unchanged": 1,
+      "historical": 0,
+      "failed": {
+        "no-duplicate": [
+          "python.runtime.eol-3.11-and-older"
+        ]
+      },
+      "removed": true,
+      "withdrawalCandidates": 0
+    },
+    {
+      "name": "runner-images-review-sample.json",
+      "importer": "runner-images",
+      "rules": 13,
+      "decision": "recorded",
+      "unchanged": 0,
+      "historical": 0,
+      "failed": {
+        "archive-verified, claim-on-source, date-on-source, source-reachable": [
+          "github-actions.runner.macos-10-15",
+          "github-actions.runner.macos-11",
+          "github-actions.runner.macos-12",
+          "github-actions.runner.macos-13",
+          "github-actions.runner.macos-14",
+          "github-actions.runner.macos-14-large",
+          "github-actions.runner.macos-14-xlarge",
+          "github-actions.runner.ubuntu-16-04",
+          "github-actions.runner.ubuntu-18-04",
+          "github-actions.runner.ubuntu-20-04",
+          "github-actions.runner.ubuntu-22-04",
+          "github-actions.runner.ubuntu-22-04-arm",
+          "github-actions.runner.windows-2019"
+        ]
+      },
+      "retained": "test-fixture",
+      "withdrawalCandidates": 5
+    },
+    {
+      "name": "rust-1.json",
+      "importer": "rust-1",
+      "rules": 1,
+      "decision": "recorded",
+      "unchanged": 0,
+      "historical": 0,
+      "failed": {
+        "archive-verified, claim-on-source, date-on-source, rule-cases, source-reachable, successor-valid": [
+          "rust.toolchain.end-of-support-1.99-and-older"
+        ]
+      },
+      "removed": true,
+      "withdrawalCandidates": 0
+    },
+    {
+      "name": "serverless-1.json",
+      "importer": "serverless-1",
+      "rules": 31,
+      "decision": "recorded",
+      "unchanged": 0,
+      "historical": 28,
+      "failed": {
+        "ownership": [
+          "serverless.aws-lambda.go1.x",
+          "serverless.aws-lambda.ruby2.5",
+          "serverless.aws-lambda.ruby3.2"
+        ]
+      },
+      "removed": true,
+      "withdrawalCandidates": 0
+    },
+    {
+      "name": "serverless-2.json",
+      "importer": "serverless-2",
+      "rules": 32,
+      "decision": "recorded",
+      "unchanged": 0,
+      "historical": 0,
+      "failed": {
+        "ownership": [
+          "serverless.google-cloud-functions.dotnet3",
+          "serverless.google-cloud-functions.dotnet6",
+          "serverless.google-cloud-functions.go113",
+          "serverless.google-cloud-functions.go116",
+          "serverless.google-cloud-functions.go118",
+          "serverless.google-cloud-functions.go119",
+          "serverless.google-cloud-functions.go120",
+          "serverless.google-cloud-functions.go121",
+          "serverless.google-cloud-functions.go122",
+          "serverless.google-cloud-functions.go123",
+          "serverless.google-cloud-functions.go124",
+          "serverless.google-cloud-functions.go125",
+          "serverless.google-cloud-functions.java11",
+          "serverless.google-cloud-functions.nodejs10",
+          "serverless.google-cloud-functions.nodejs12",
+          "serverless.google-cloud-functions.nodejs14",
+          "serverless.google-cloud-functions.nodejs16",
+          "serverless.google-cloud-functions.nodejs20",
+          "serverless.google-cloud-functions.php74",
+          "serverless.google-cloud-functions.php81",
+          "serverless.google-cloud-functions.python310",
+          "serverless.google-cloud-functions.python37",
+          "serverless.google-cloud-functions.python38",
+          "serverless.google-cloud-functions.python39",
+          "serverless.google-cloud-functions.ruby26",
+          "serverless.google-cloud-functions.ruby27",
+          "serverless.google-cloud-functions.ruby30",
+          "serverless.google-cloud-functions.ruby32"
+        ],
+        "archive-verified, claim-on-source, date-on-source, rule-cases, source-reachable, successor-valid": [
+          "serverless.google-cloud-functions.dotnet8",
+          "serverless.google-cloud-functions.nodejs22",
+          "serverless.google-cloud-functions.php82",
+          "serverless.google-cloud-functions.ruby33"
+        ]
+      },
+      "removed": true,
+      "withdrawalCandidates": 0
+    },
+    {
+      "name": "shell-1.json",
+      "importer": "shell-1",
+      "rules": 7,
+      "decision": "recorded",
+      "unchanged": 2,
+      "historical": 0,
+      "failed": {
+        "ownership": [
+          "shell.powershell.end-of-life-6",
+          "shell.powershell.end-of-life-7.0",
+          "shell.powershell.end-of-life-7.1",
+          "shell.powershell.end-of-life-7.2",
+          "shell.powershell.end-of-life-7.3"
+        ]
+      },
+      "removed": true,
+      "withdrawalCandidates": 0
+    },
+    {
+      "name": "swift-1.json",
+      "importer": "swift-1",
+      "rules": 3,
+      "decision": "recorded",
+      "unchanged": 0,
+      "historical": 2,
+      "failed": {
+        "ownership": [
+          "swift.xcode.app-store-15-through-25"
+        ]
+      },
+      "removed": true,
+      "withdrawalCandidates": 0
+    },
+    {
+      "name": "terraform-1.json",
+      "importer": "terraform-1",
+      "rules": 16,
+      "decision": "recorded",
+      "unchanged": 0,
+      "historical": 0,
+      "failed": {
+        "archive-verified, claim-on-source, date-on-source, source-reachable, successor-valid": [
+          "terraform.cli.end-of-support-1.0",
+          "terraform.cli.end-of-support-1.1",
+          "terraform.cli.end-of-support-1.2",
+          "terraform.cli.end-of-support-1.3",
+          "terraform.cli.end-of-support-1.4",
+          "terraform.cli.end-of-support-1.5",
+          "terraform.cli.end-of-support-1.6",
+          "terraform.cli.end-of-support-1.7",
+          "terraform.cli.end-of-support-1.8",
+          "terraform.cli.end-of-support-1.9"
+        ],
+        "ownership": [
+          "terraform.cli.end-of-support-1.10",
+          "terraform.cli.end-of-support-1.11",
+          "terraform.cli.end-of-support-1.12",
+          "terraform.cli.end-of-support-1.13",
+          "terraform.cli.end-of-support-1.14",
+          "terraform.cli.end-of-support-1.15"
+        ]
+      },
+      "removed": true,
+      "withdrawalCandidates": 0
+    },
+    {
+      "name": "terraform-3.json",
+      "importer": "terraform-3",
+      "rules": 5,
+      "decision": "recorded",
+      "unchanged": 0,
+      "historical": 5,
+      "failed": {},
+      "retained": "test-fixture",
+      "withdrawalCandidates": 0
+    }
+  ],
+  "removedFiles": 29,
+  "retainedFiles": 15,
+  "gateFailures": 843
+}

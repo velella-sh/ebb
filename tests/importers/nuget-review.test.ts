@@ -5,7 +5,7 @@ import { test } from "node:test";
 import { validateRegistryV2 } from "../../src/registry.js";
 import { parseVers, versContains } from "../../src/vers.js";
 import { hasArchiveReference, matchesCaptureSource } from "../../tools/archive-reference.js";
-import { PENDING_REVIEWER } from "../../tools/importers/types.js";
+import { DRAFT_REVIEWER } from "../../tools/importers/types.js";
 
 test("the published NuGet rules agree with the original review sample", async () => {
   const { ecosystem, rules } = JSON.parse(await readFile("importer-drafts/dotnet-2-ranked-review-sample.json", "utf8"));
@@ -13,7 +13,7 @@ test("the published NuGet rules agree with the original review sample", async ()
   assert.equal(registry.rules.length, 9);
   const shipped = validateRegistryV2(await readFile("registry/dotnet.json", "utf8"));
   for (const rule of registry.rules) {
-    assert.equal(rule.provenance.reviewer, PENDING_REVIEWER);
+    assert.equal(rule.provenance.reviewer, DRAFT_REVIEWER);
     const published = shipped.rules.find(({ id }) => id === rule.id);
     assert.ok(published, rule.id);
     for (const field of ["purl", "vers", "event", "summary"] as const) {

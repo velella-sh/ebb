@@ -49,7 +49,7 @@ test("drafts an end-of-life rule for each retired release from the real recordin
   assert.equal(rule.deadline, "2024-05-08");
   assert.equal(rule.replacement, "PowerShell 7.6 (LTS) or later");
   assert.equal(rule.provenance.importer, "shell-1");
-  assert.equal(rule.provenance.reviewer, "pending-review");
+  assert.equal(rule.provenance.reviewer, "ebb-importer");
   assert.ok(rule.sources.every((source) => /^https:\/\//.test(source.url)));
   assert.ok(drafts.notes.some((note) => /^Skipped PowerShell 7\.6/.test(note)));
 });

@@ -102,7 +102,7 @@ test("backfills archive references on a pending draft without touching a registr
   try {
     const draftFile = "drafts.json";
     const path = join(directory, draftFile);
-    const pending = { ...rule, provenance: { ...rule.provenance, reviewer: "pending-review" } };
+    const pending = { ...rule, provenance: { ...rule.provenance, reviewer: "ebb-importer" } };
     const draft = {
       importer: "php-2",
       ecosystem: "npm",

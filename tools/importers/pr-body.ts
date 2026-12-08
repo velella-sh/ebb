@@ -115,7 +115,7 @@ export function renderPullRequestBody(diff: DraftDiff, drafts: DraftRegistry): s
     "- [ ] Each source says what its rule says: the event, the affected versions, and the date.",
     "- [ ] Severity, title, and summary are right for users, and the replacement is real.",
     "- [ ] Removed rules really are gone upstream, not just missing from this run.",
-    `- [ ] Record the verifier and verification date in \`provenance.reviewer\` and \`provenance.reviewedAt\` on each rule you accept; \`pending-review\` must not be merged.`,
+    "- [ ] Record a passing machine gate trail before adding the rule to the registry.",
     "",
     "## Reproduce",
     "",

@@ -51,8 +51,8 @@ test("drafts one end-of-life rule per ended release line from the recording", as
   assert.deepEqual(eol81.provenance, {
     observedAt: "2026-10-19",
     reviewedAt: "2026-10-19",
-    reviewer: "pending-review",
-    reviewers: ["pending-review"],
+    reviewer: "ebb-importer",
+    reviewers: ["ebb-importer"],
     method: "imported",
     importer: "php-1",
   });

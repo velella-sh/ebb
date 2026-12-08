@@ -49,7 +49,7 @@ test("dotnet-1 drafts an end-of-support rule per line past its date and a schedu
   assert.equal(six.vers, "vers:semver/>=6.0.0|<6.1.0");
   assert.equal(six.deadline, "2024-11-12");
   assert.equal(six.event, "end-of-support");
-  assert.equal(six.provenance.reviewer, "pending-review");
+  assert.equal(six.provenance.reviewer, "ebb-importer");
   assert.equal(six.provenance.importer, "dotnet-1");
   assert.ok(six.sources.some((source) => source.url === DOTNET_RELEASES_INDEX_URL));
   const eight = drafts.rules.find((rule) => rule.id === "dotnet.runtime.end-of-support-8.0")!;

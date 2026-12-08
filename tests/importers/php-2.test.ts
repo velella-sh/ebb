@@ -78,7 +78,7 @@ test("replays live Packagist evidence as schema-valid, explicitly unreviewed dra
   ]);
   assert.equal(swift.confidence, "likely");
   assert.equal(swift.deadline, undefined);
-  assert.equal(swift.provenance.reviewer, "pending-review");
+  assert.equal(swift.provenance.reviewer, "ebb-importer");
   assert.deepEqual(
     swift.sources.map((source) => source.url),
     [packagePageUrl("swiftmailer/swiftmailer"), metadataUrl("swiftmailer/swiftmailer")],

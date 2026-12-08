@@ -54,7 +54,7 @@ test("dotnet-2 replays recorded publisher flags and keeps exact range endpoints,
   assert.equal(storage.deadline, "2023-03-31");
   assert.equal(storage.replacement, "Azure.Storage.Common");
   assert.equal(storage.provenance.importer, "dotnet-2");
-  assert.equal(storage.provenance.reviewer, "pending-review");
+  assert.equal(storage.provenance.reviewer, "ebb-importer");
   assert.equal(
     drafts.rules.find((rule) => rule.purl === "pkg:nuget/Microsoft.Azure.ServiceBus")!.deadline,
     "2026-09-30",
@@ -135,7 +135,7 @@ test("recorded NEST, xunit, ADAL and the MVC old range produce reviewable drafts
   assert.equal(nest.replacements?.[0]?.purl, "pkg:nuget/Elastic.Clients.Elasticsearch");
   assert.equal(nest.replacements?.[0]?.vers, "vers:nuget/*");
   assert.match(nest.summary, /Legacy/);
-  assert.equal(nest.provenance.reviewer, "pending-review");
+  assert.equal(nest.provenance.reviewer, "ebb-importer");
   assert.equal(nest.confidence, "likely");
   assert.deepEqual(
     nest.sources.map(({ url }) => url),

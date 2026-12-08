@@ -7,7 +7,7 @@ import type { RegistryV2, RegistryV2Rule } from "../src/registry.js";
 import { isRegistryFile } from "../src/rule-lint.js";
 import { hasArchiveReference } from "./archive-reference.js";
 import { createArchiveVerifier } from "./archive-verify.js";
-import { PENDING_REVIEWER, type DraftRegistry } from "./importers/types.js";
+import { DRAFT_REVIEWER, type DraftRegistry } from "./importers/types.js";
 
 export const ARCHIVE_REPORT_SCHEMA = "ebb.archive-report.v1" as const;
 export const WAYBACK_SAVE_BASE = "https://web.archive.org/save/";
@@ -97,7 +97,7 @@ async function loadDraft(path: string): Promise<RegistryFile> {
   if (
     !draft.importer ||
     !Array.isArray(draft.notes) ||
-    registry.rules.some((rule) => rule.provenance.reviewer !== PENDING_REVIEWER)
+    registry.rules.some((rule) => rule.provenance.reviewer !== DRAFT_REVIEWER)
   ) {
     throw new Error(`Expected an unreviewed importer draft at ${path}.`);
   }

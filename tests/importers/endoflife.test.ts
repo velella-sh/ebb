@@ -17,7 +17,7 @@ test("drafts at least twenty products from the recording, each evidenced by the 
   for (const rule of drafts.rules) {
     assert.equal(rule.ecosystem, "container");
     assert.equal(rule.provenance.importer, "endoflife-date");
-    assert.equal(rule.provenance.reviewer, "pending-review");
+    assert.equal(rule.provenance.reviewer, "ebb-importer");
     const [vendor, ...rest] = rule.sources;
     assert.ok(vendor && !/endoflife\.date|archive\.org/.test(vendor.url), `${rule.id} first source must be the vendor`);
     assert.ok(

@@ -53,8 +53,8 @@ test("drafts one end-of-life rule per release line whose end date has passed, fr
   assert.deepEqual(eol20.provenance, {
     observedAt: "2026-10-15",
     reviewedAt: "2026-10-15",
-    reviewer: "pending-review",
-    reviewers: ["pending-review"],
+    reviewer: "ebb-importer",
+    reviewers: ["ebb-importer"],
     method: "imported",
     importer: "nodejs-schedule",
   });

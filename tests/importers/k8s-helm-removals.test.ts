@@ -59,7 +59,7 @@ test("pinned Kubernetes front matter distinguishes stable, deprecated, alpha and
   const api = imported.rules.find(({ id }) => id.includes("apilistchunking"));
   assert.equal(api?.deadline, "2025-04-23");
   assert.match(api?.summary ?? "", /always enabled/u);
-  assert.equal(api?.provenance.reviewer, "pending-review");
+  assert.equal(api?.provenance.reviewer, "ebb-importer");
   assert.ok(
     imported.rules.every(({ sources }) => sources.every(({ archiveUrl, archivedAt }) => archiveUrl && archivedAt)),
   );
@@ -211,7 +211,7 @@ test("review samples retain verified archives and pending maintainer provenance"
   assert.ok(
     [...gate.rules, ...helm.rules].every(
       ({ sources, provenance }) =>
-        provenance.reviewer === "pending-review" &&
+        provenance.reviewer === "ebb-importer" &&
         sources.every(({ archiveUrl, archivedAt }) => archiveUrl && archivedAt),
     ),
   );

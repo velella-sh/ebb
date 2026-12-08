@@ -5,7 +5,7 @@ import { test } from "node:test";
 import { createEbb } from "../../src/create.js";
 import { validateRegistryV2 } from "../../src/registry.js";
 import { hasArchiveReference, matchesCaptureSource } from "../../tools/archive-reference.js";
-import { PENDING_REVIEWER, type DraftRegistry } from "../../tools/importers/types.js";
+import { DRAFT_REVIEWER, type DraftRegistry } from "../../tools/importers/types.js";
 
 test("verified retirement samples remain pending while their evidence and exact matching are replayable", async () => {
   const drafts = await Promise.all(
@@ -28,7 +28,7 @@ test("verified retirement samples remain pending while their evidence and exact 
     "https://github.com/casacore/python-casacore/pull/271",
   ]);
   for (const rule of registry.rules) {
-    assert.equal(rule.provenance.reviewer, PENDING_REVIEWER);
+    assert.equal(rule.provenance.reviewer, DRAFT_REVIEWER);
     assert.ok(rule.sources.some(({ archiveUrl, archivedAt }) => hasArchiveReference(archiveUrl, archivedAt)));
     for (const { url, archiveUrl, archivedAt } of rule.sources) {
       if (!archiveUrl) {

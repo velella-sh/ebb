@@ -148,7 +148,7 @@ export async function readCleFeed(feed: CleFeed, ecosystem: string, context: Imp
             provenance: {
               observedAt: accessedAt,
               reviewedAt: accessedAt,
-              reviewer: "pending-review",
+              reviewer: "ebb-importer",
               method: "upstream",
             },
           },

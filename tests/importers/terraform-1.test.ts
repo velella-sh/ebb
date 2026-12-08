@@ -48,7 +48,7 @@ test("drafts an end-of-support rule for each line outside the two most recent, f
   assert.equal(rule.event, "end-of-support");
   assert.equal(rule.deadline, "2026-08-26");
   assert.equal(rule.provenance.importer, "terraform-1");
-  assert.equal(rule.provenance.reviewer, "pending-review");
+  assert.equal(rule.provenance.reviewer, "ebb-importer");
   assert.ok(rule.sources.every((source) => /^https:\/\//.test(source.url)));
   assert.match(drafts.notes[0]!, /^Newest release line found: 1\.\d+\./);
 });

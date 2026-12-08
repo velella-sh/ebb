@@ -3,8 +3,8 @@ import type { CompatibilityTable } from "../../src/compat.js";
 import type { RegistryV2Rule } from "../../src/registry.js";
 import type { DeclaredIndexEntry } from "./declared-index.js";
 
-/** Reviewer recorded on every importer draft. The bundled registries may never contain it. */
-export const PENDING_REVIEWER = "pending-review";
+/** Origin marker required by the shared rule schema until the gates assign a reviewer. */
+export const DRAFT_REVIEWER = "ebb-importer";
 
 /**
  * How an importer reaches the outside world. Importers get every byte through `fetchText`, so

@@ -24,9 +24,10 @@ export async function runSafetyChecks(base: string, accuracyBase: string, summar
 }
 
 async function main() {
-  const [mode, ref] = process.argv.slice(2);
+  const [mode, ref, check] = process.argv.slice(2);
   if (!ref || !["pr", "push", "release", "candidate"].includes(mode ?? ""))
     throw new Error("Usage: checks <pr|push|release|candidate> <base>");
+  if (check && !["gates", "accuracy", "canary"].includes(check)) throw new Error("Unknown safety check.");
   const head = git(["rev-parse", "HEAD"]).trim();
   const previous = git(["rev-parse", "--verify", `${ref}^{commit}`]).trim();
   const base =
@@ -34,11 +35,21 @@ async function main() {
       ? adoptionBase
       : previous;
   if (mode !== "pr" || changedFiles(ref, head).some((path) => path.startsWith("registry/"))) {
-    const result = await runSafetyChecks(
-      base,
-      mode === "release" || mode === "candidate" ? "HEAD" : ref,
-      process.env.GITHUB_STEP_SUMMARY,
-    );
+    const summary = process.env.GITHUB_STEP_SUMMARY;
+    const rollback = restoredBase(base, head);
+    const day = git(["show", "-s", "--format=%cs", head]).trim();
+    const result =
+      check === "gates"
+        ? {
+            gates: (
+              await runChangedRules({ ...(rollback ? {} : { base }), ...(summary ? { summaryPath: summary } : {}) })
+            ).passed,
+          }
+        : check === "accuracy"
+          ? { accuracy: (await checkAccuracy(rollback ?? base, summary)).passed }
+          : check === "canary"
+            ? { canary: await checkCanary(rollback ?? base, day, summary) }
+            : await runSafetyChecks(base, mode === "release" || mode === "candidate" ? "HEAD" : ref, summary);
     const message = `Data safety checks: ${JSON.stringify(result)}\n`;
     process.stdout.write(message);
     if (process.env.GITHUB_STEP_SUMMARY) await appendFile(process.env.GITHUB_STEP_SUMMARY, message);

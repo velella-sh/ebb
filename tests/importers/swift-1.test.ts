@@ -94,8 +94,8 @@ test("drafts Xcode App Store upload bands from the recording", async () => {
   assert.deepEqual(through25.provenance, {
     observedAt: "2026-10-19",
     reviewedAt: "2026-10-19",
-    reviewer: "pending-review",
-    reviewers: ["pending-review"],
+    reviewer: "ebb-importer",
+    reviewers: ["ebb-importer"],
     method: "imported",
     importer: "swift-1",
   });

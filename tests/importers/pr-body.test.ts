@@ -89,7 +89,7 @@ function scenario(): { drafts: DraftRegistry; registry: RegistryV2 } {
         provenance: {
           observedAt: "2026-10-15",
           reviewedAt: "2026-10-15",
-          reviewer: "pending-review",
+          reviewer: "ebb-importer",
           method: "manual",
           importer: "node-schedule",
         },
@@ -147,7 +147,7 @@ test("the evidence table has one row per added, changed, or removed rule, with t
   assert.match(rows[4]!, /no longer drafted by this importer.*Old \\\| page.*2026-10-01/);
   assert.ok(body.includes("- Skipped v25: no end date has been published yet."));
   assert.match(body, /\*\*drafts\*\*/);
-  assert.match(body, /`pending-review` must not be merged/);
+  assert.match(body, /passing machine gate trail/);
 });
 
 test("a source title with a backslash and a pipe cannot split a row", () => {
@@ -175,7 +175,7 @@ test("a draft that duplicates an existing rule says which one", () => {
         provenance: {
           observedAt: "2026-10-15",
           reviewedAt: "2026-10-15",
-          reviewer: "pending-review",
+          reviewer: "ebb-importer",
           method: "manual",
           importer: "node-schedule",
         },

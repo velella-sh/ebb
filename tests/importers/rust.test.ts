@@ -34,7 +34,7 @@ test("rust-1 drafts the unsupported-toolchain rule from the newest stable releas
   assert.equal(rule!.vers, "vers:semver/<1.99.0");
   assert.equal(rule!.deadline, "2026-10-01");
   assert.equal(rule!.event, "end-of-support");
-  assert.equal(rule!.provenance.reviewer, "pending-review");
+  assert.equal(rule!.provenance.reviewer, "ebb-importer");
   assert.ok(rule!.sources.some((source) => source.url === "https://www.rust-lang.org/policies/security"));
   assert.deepEqual(drafts.notes, ["Newest stable release: 1.99.1."]);
 });

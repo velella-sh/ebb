@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createArchivedActionsImporter, declaredSuccessor } from "../../tools/importers/actions-archived.js";
 import { execute } from "../../tools/importers/run.js";
-import { PENDING_REVIEWER } from "../../tools/importers/types.js";
+import { DRAFT_REVIEWER } from "../../tools/importers/types.js";
 
 test("records an archived flag, a sole owner-approved successor, and omission of an active Action", async () => {
   const importer = createArchivedActionsImporter(async () => [
@@ -16,7 +16,7 @@ test("records an archived flag, a sole owner-approved successor, and omission of
     ["pkg:github/actions-rs/toolchain", "pkg:github/actions/upload-release-asset"],
   );
   assert.ok(rules.every((rule) => rule.event === "end-of-life" && rule.deadline === undefined));
-  assert.ok(rules.every((rule) => rule.provenance.reviewer === PENDING_REVIEWER));
+  assert.ok(rules.every((rule) => rule.provenance.reviewer === DRAFT_REVIEWER));
   assert.equal(rules[0]?.replacements, undefined);
   assert.equal(rules[0]?.noDeadline?.source, "https://api.github.com/repos/actions-rs/toolchain");
   assert.ok(rules[0]?.confidenceNote);
