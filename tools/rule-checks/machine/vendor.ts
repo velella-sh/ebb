@@ -3,6 +3,7 @@ import { isIsoDate, type LifecycleEvent, type RegistryV2Rule } from "../../../sr
 import { parseVers, versionScheme } from "../../../src/vers.js";
 import { locate } from "../../vendor-drift/extract.js";
 import type { Locators, Target } from "../../vendor-drift/locator.js";
+import { officialDocument } from "../../source-independence.js";
 import type { Capture } from "./claim.js";
 
 const wording: Record<LifecycleEvent, RegExp> = {
@@ -61,7 +62,7 @@ function describesRange(rule: RegistryV2Rule, targets: readonly Target[]): boole
 }
 
 export function vendorClaim(rule: RegistryV2Rule, locators: Locators, captures: ReadonlyMap<string, Capture>) {
-  const found: { target: Target; block: string; date: boolean; url: string }[] = [];
+  const found: { target: Target; block: string; date: boolean; url: string; official: boolean }[] = [];
   for (const { url, archiveUrl } of rule.sources) {
     const capture = captures.get(archiveUrl ?? url);
     if (!capture) continue;
@@ -86,7 +87,13 @@ export function vendorClaim(rule: RegistryV2Rule, locators: Locators, captures: 
           ? rule["x-release-line-deadlines"]?.[match.target.releaseLine]
           : rule.deadline;
         const date = isIsoDate(deadline) && match.dates?.length === 1 && match.dates[0]?.iso === deadline;
-        found.push({ target: match.target, block, date, url: capture.url });
+        found.push({
+          target: match.target,
+          block,
+          date,
+          url: capture.url,
+          official: officialDocument(url) !== undefined,
+        });
       }
     }
   }
@@ -98,5 +105,13 @@ export function vendorClaim(rule: RegistryV2Rule, locators: Locators, captures: 
     ? datedLines.every((line) => found.some((match) => match.target.releaseLine === line && match.date)) &&
       (!rule.deadline || found.some((match) => match.target.releaseLine === undefined && match.date))
     : found.some((match) => match.date);
-  return { location: found.map(({ url, block }) => `${url}: ${block}`).join("\n"), date };
+  const primary = found.filter(({ official }) => official);
+  const primaryTargets = [
+    ...new Map(primary.map(({ target }) => [target.releaseLine ?? target.line, target])).values(),
+  ];
+  return {
+    location: found.map(({ url, block }) => `${url}: ${block}`).join("\n"),
+    date,
+    authoritative: primary.length > 0 && describesRange(rule, primaryTargets),
+  };
 }

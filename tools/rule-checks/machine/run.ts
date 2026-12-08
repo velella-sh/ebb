@@ -12,7 +12,7 @@ import { auditGenericPurls, readRepositoryReviews } from "../../purl-audit.js";
 import { caseMatcher, readCases, type RuleCase } from "../../rule-cases.js";
 import { evaluateJsonPointer } from "../../check-sources.js";
 import type { Locators } from "../../vendor-drift/locator.js";
-import { gateVersion, requiredGates, type GateEntry } from "../gates.js";
+import { authorityTool, gateVersion, requiredGates, type GateEntry } from "../gates.js";
 import { registryClaim, ruleKind, type Capture } from "./claim.js";
 import { readGateDrafts } from "./drafts.js";
 import { readGateEvidence } from "./recording.js";
@@ -200,9 +200,17 @@ export async function machineGates(root: string, rules: readonly RegistryV2Rule[
         : pass,
       "successor-valid": successorGate(rule, byPurl, captures),
     };
-    return requiredGates(kind, rule).map((check) => {
+    const outcomes: GateRun[] = requiredGates(kind, rule).map((check) => {
       const { result, ...details } = checks[check]!;
       return { entry: { check, result, at: today, tool: gateVersion }, ...details };
     });
+    if (claim.location) {
+      // Registry flags come from the component's registry or maintainer metadata.
+      const authoritative = kind === "registry-flag" || ("authoritative" in claim && claim.authoritative);
+      outcomes.push({
+        entry: { check: "claim-on-source", result: authoritative ? "pass" : "skipped", at: today, tool: authorityTool },
+      });
+    }
+    return outcomes;
   };
 }

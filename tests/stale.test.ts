@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
+import { recordMachineTrail } from "../tools/rule-checks/machine/backfill.js";
+import { authorityTool, gateVersion, requiredGates } from "../tools/rule-checks/gates.js";
 import type { RegistryV2, RegistryV2Rule } from "../src/registry.js";
 import { DEFAULT_MAX_REVIEW_AGE_DAYS } from "../src/registry.js";
 import {
@@ -282,7 +284,7 @@ describe("formatters", () => {
     const body = formatStaleIssueBody(result);
     assert.ok(body.startsWith(STALE_ISSUE_MARKER));
     assert.match(body, /## Stale/);
-    assert.match(body, /good first task/i);
+    assert.match(body, /Replay the evidence gates/);
 
     const title = formatStaleIssueTitle(result);
     assert.match(title, /^Stale lifecycle rules/);
@@ -295,7 +297,27 @@ describe("formatters", () => {
       rules: [makeRule({ id: "npm.package.fresh.deprecated", reviewedAt: "2026-11-01" })],
       maxReviewAgeDays: 365,
     });
-    assert.match(formatStaleText(result), /No rules need review/);
-    assert.match(formatStaleIssueBody(result), /No rules need review/);
+    assert.match(formatStaleText(result), /No rules need re-verification/);
+    assert.match(formatStaleIssueBody(result), /No rules need re-verification/);
   });
+});
+
+it("a passing gate replay renews a stale rule's due date", () => {
+  const rule = makeRule({ id: "npm.package.old.deprecated", reviewedAt: "2025-01-01" });
+  assert.equal(stale({ asOf: AS_OF, rules: [rule] }).counts.stale, 1);
+  const checks = requiredGates("registry-flag", rule).map((check) => ({
+    check,
+    result: "pass" as const,
+    at: AS_OF,
+    tool: gateVersion,
+  }));
+  recordMachineTrail(
+    rule,
+    [...checks, { check: "claim-on-source", result: "pass", at: AS_OF, tool: authorityTool }],
+    AS_OF,
+    true,
+  );
+  assert.equal(rule.provenance.reviewer, gateVersion);
+  assert.equal(stale({ asOf: AS_OF, rules: [rule] }).counts.fresh, 1);
+  assert.equal(stale({ asOf: "2028-01-01", rules: [rule] }).stale[0]?.reviewDue, "2027-11-14");
 });

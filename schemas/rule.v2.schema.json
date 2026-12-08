@@ -106,7 +106,7 @@
       "enum": ["ok", "stale", "changed", "unreachable", "blocked", "unrecorded", "date-missing", "date-changed", "archived-only"]
     },
     "confidence": {
-      "description": "How far this rule can be trusted: confirmed (stated by primary vendor), likely (imported or inferred from standard schedule), or tentative (inferred date or incomplete vendor source).",
+      "description": "Confidence derived from recorded evidence gates and the authority of the source establishing the claim.",
       "enum": ["confirmed", "likely", "tentative"]
     },
     "confidenceNote": {

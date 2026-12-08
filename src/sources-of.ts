@@ -80,7 +80,7 @@ export interface SourcesOfResult {
   readonly singleSource?: Readonly<NonNullable<RegistryV2Rule["singleSource"]>> | undefined;
   /** Announced deadline as a UTC calendar day, when known. */
   readonly deadline?: string | undefined;
-  /** UTC calendar day by which the current review should be renewed. */
+  /** UTC calendar day by which the rule needs re-verification. */
   readonly reviewDue?: string | undefined;
   /** Recorded outcomes of evidence checks. */
   readonly checks?: Readonly<NonNullable<Provenance["checks"]>> | undefined;
@@ -90,7 +90,7 @@ export interface SourcesOfResult {
   readonly provenance?: Provenance | undefined;
   /** Creation/maintenance method (manual, imported, upstream). */
   readonly method?: ProvenanceMethod | undefined;
-  /** All reviewers who approved the rule. */
+  /** Historical verifier identities, or the primary verifier when no list was supplied. */
   readonly reviewers?: readonly string[] | undefined;
   /** Importer that drafted the rule, when one did. */
   readonly importer?: string | undefined;

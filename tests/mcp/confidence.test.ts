@@ -55,7 +55,7 @@ describe("MCP confidence reporting", () => {
       params: {
         name: "check",
         arguments: {
-          purl: "pkg:generic/python@3.10.14",
+          purl: "pkg:golang/github.com/Azure/go-autorest/autorest/azure/cli@v0.4.7",
         },
       },
     });

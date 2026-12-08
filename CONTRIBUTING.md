@@ -17,13 +17,13 @@ npm run check        # formatting and every test
 npm run lint:rules   # every registry and every case
 ```
 
-A rule change also needs cases in `cases/<ecosystem>.json`: one version the rule must match and one it must not.
+A rule is accepted when the required evidence gates and CI safety checks pass. A rule change also needs cases in `cases/<ecosystem>.json`: one version the rule must match and one it must not.
 
 ## What a rule needs
 
 - An authoritative source, such as the vendor's own announcement, release schedule, or registry flag. A blog post or a forum answer is not one.
 - The exact versions the source covers, and the event in the source's own words.
-- The GitHub username or automation handle that performed the source review as `provenance.reviewer`.
+- A reproducible evidence trail from the versioned gates. Run `node dist/tools/review-trail.js --write <rule-id>` after recording the source evidence, then run `node dist/tools/confidence-assign.js --write registry/<ecosystem>.json` to store the derived level. The gates record their version in `provenance.reviewer`.
 
 If the source is vague about versions, the event, or a date, open an issue instead of guessing.
 

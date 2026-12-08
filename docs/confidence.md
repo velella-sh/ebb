@@ -13,71 +13,52 @@ Every match returned by `check()`, displayed by the CLI, answered by the MCP ser
 
 ---
 
-## Review criteria
+## Evidence gates
 
-Use `confidence` to store a rule’s qualitative confidence level. The table lists the evidence fields used to evaluate a rule and the information a reviewer must write down.
+| Level | Recorded evidence |
+| --- | --- |
+| `confirmed` | Every required gate passed and the claim was found on an authoritative source. |
+| `likely` | Every required gate passed and the claim was found only on a secondary or index source. |
+| `tentative` | The claim was inferred or the recorded gates do not establish it. |
 
-| Level | Required evidence | Written explanation |
-|---|---|---|
-| `confirmed` | `sources` cites an official publisher. The date appears on an official source, through a passing `provenance.checks` entry for `date-on-source` or a cited `sources[].pointer`, or a cited `noDeadline` records the lack of a date. There are two independent official documents or one cited document with `singleSource.reason` set to `sole-publisher` and an explanation. | Optional |
-| `likely` | `sources` cites an official publisher, with at least one confirmed condition missing. This includes inferred dates and single sources without a documented sole publisher. | `confidenceNote` names what is missing. |
-| `tentative` | The claim has a recorded evidence limitation. Without an official source this is the highest allowable level. | `confidenceNote` names the limitation. |
+The producer records the check-set name and version in `provenance.reviewer`. Importer and production method identify how the rule was drafted. Rules with failed or skipped required gates are blocked from promotion. Older rules with no current trail still expose a historically supplied confidence value. When a rule has no supplied level or sufficient trail, the reader derives `tentative`.
 
-Use the official publisher's URL. Different fragments, queries, and trailing slashes identify the same document. For independent evidence, check that each document establishes the event or date. A page that quotes or links to the original adds no independent support. The offline check can compare cited URLs and recorded outcomes. Reviewers establish what the cited documents say.
-
-Only an official source can carry a qualifying date pointer or support a `noDeadline` entry. If the latest date check failed, verify the source again before raising confidence. Record provenance for the verification that ran.
-
-| Example | Highest level |
-|---|---|
-| Official pointer and two documents | `confirmed` |
-| Passing date check | `confirmed` |
-| Sole publisher documented | `confirmed` |
-| No deadline documented | `confirmed` |
-| Inferred date | `likely` |
-| Importer with verified source evidence | `confirmed` |
-| Missing second document | `likely` |
-| Two links to the same official document | `likely` |
-| Most recent date check failed | `likely` |
-| Only a secondary tracker | `tentative` |
-
-After `npm run build`, run `node dist/tools/confidence-assign.js` for a proposal with the previous and proposed levels and the evidence behind every assignment. Pass `--write` to apply the proposal. Existing lower levels are preserved unless you also pass `--raise`. To verify that a set of registries has explicit, supported confidence, run the command with `--check`.
-
-When reading third-party registry data without an explicit level, Ebb continues to derive a level for compatibility.
+After building, run `node dist/tools/confidence-assign.js` to report the derived levels. Pass `--write` to persist them or `--check` to validate the stored values against the recorded trail. A stored `tentative` level carries a `confidenceNote`. The registry migration preserved existing notes and left the level derived for older rules without a note. [Lifecycle Format evidence specification](https://velella.sh/ebb/spec/evidence/)
 
 ## Rule coverage
 
 In the first three columns each cell gives the previous reader's level on 2026-12-05, followed by the number of rules that now store that level explicitly. The last column counts rules without an explicit value. `npm run badges` regenerates the current counts from the registry.
 
-The previous reader could derive `confirmed` from an official-source URL and a review date. The new criteria also require recorded date evidence and independent support or a documented sole publisher. A lower explicit confirmed count reflects that change of criteria. The rule can still match and carry its original evidence. SBOM enrichment writes a definitive date only for confirmed calendar-day milestones. For example, the node-sass rule continues to match and provide evidence, with its date omitted from the typed SBOM milestone field.
+The December 8 gate replay confirmed 14 rules, including one registry-flag rule promoted from `likely`. It recorded missing or failed evidence for 2,905 rules. A tentative rule can still match and carry its original evidence. SBOM enrichment writes a definitive date only for confirmed calendar-day milestones. [Migration counts](https://github.com/velella-sh/ebb/blob/main/metrics/confidence/before-after.json)
 
 <!-- ebb-confidence-counts:start -->
 | Registry | Confirmed | Likely | Tentative | Without explicit |
 |---|---:|---:|---:|---:|
-| android | 5 / 1 | 1 / 6 | 0 / 0 | 0 |
-| ci-images | 5 / 0 | 0 / 5 | 0 / 0 | 0 |
-| container | 28 / 0 | 25 / 90 | 4 / 4 | 0 |
-| cpp | 5 / 8 | 0 / 0 | 0 / 0 | 0 |
-| dart | 14 / 15 | 1 / 0 | 0 / 0 | 0 |
-| database | 16 / 0 | 33 / 194 | 2 / 2 | 0 |
-| deno | 8 / 0 | 0 / 8 | 0 / 0 | 0 |
-| dotnet | 14 / 0 | 9 / 827 | 0 / 0 | 0 |
-| elixir | 5 / 7 | 0 / 0 | 0 / 0 | 0 |
-| github-actions | 54 / 0 | 0 / 120 | 0 / 0 | 0 |
-| go | 14 / 0 | 0 / 208 | 0 / 0 | 0 |
-| infrastructure | 0 / 0 | 22 / 22 | 0 / 0 | 0 |
-| java | 27 / 20 | 3 / 30 | 0 / 0 | 0 |
-| kubernetes | 72 / 0 | 8 / 294 | 0 / 0 | 0 |
-| nodejs | 79 / 4 | 4 / 79 | 0 / 0 | 0 |
-| npm | 22 / 287 | 68 / 32 | 0 / 0 | 0 |
-| osv | 0 / 1 | 2 / 1 | 0 / 0 | 0 |
-| php | 25 / 235 | 0 / 25 | 0 / 0 | 0 |
-| python | 137 / 21 | 1 / 162 | 0 / 1 | 0 |
-| ruby | 19 / 0 | 0 / 19 | 0 / 0 | 0 |
-| rust | 5 / 1 | 1 / 6 | 0 / 0 | 0 |
-| scala | 3 / 5 | 0 / 4 | 0 / 0 | 0 |
-| serverless | 138 / 100 | 0 / 38 | 0 / 0 | 0 |
-| shell | 5 / 1 | 2 / 7 | 0 / 0 | 0 |
-| swift | 3 / 3 | 0 / 3 | 0 / 0 | 0 |
-| terraform | 23 / 5 | 10 / 18 | 0 / 0 | 0 |
-| **Total** | 726 / 714 | 190 / 2198 | 6 / 7 | 0 |
+| android | 5 / 0 | 1 / 0 | 0 / 6 | 1 |
+| ci-images | 5 / 0 | 0 / 0 | 0 / 5 | 0 |
+| container | 28 / 0 | 25 / 0 | 4 / 94 | 0 |
+| cpp | 5 / 0 | 0 / 0 | 0 / 5 | 3 |
+| dart | 14 / 0 | 1 / 0 | 0 / 15 | 0 |
+| database | 16 / 0 | 33 / 0 | 2 / 196 | 0 |
+| deno | 8 / 0 | 0 / 0 | 0 / 8 | 0 |
+| dotnet | 14 / 0 | 9 / 0 | 0 / 827 | 0 |
+| elixir | 5 / 0 | 0 / 0 | 0 / 5 | 2 |
+| github-actions | 54 / 0 | 0 / 0 | 0 / 120 | 0 |
+| go | 14 / 1 | 0 / 0 | 0 / 207 | 0 |
+| infrastructure | 0 / 0 | 22 / 0 | 0 / 22 | 0 |
+| java | 27 / 0 | 3 / 0 | 0 / 30 | 20 |
+| kubernetes | 72 / 0 | 8 / 0 | 0 / 294 | 0 |
+| nodejs | 79 / 0 | 4 / 0 | 0 / 79 | 4 |
+| npm | 22 / 0 | 68 / 0 | 0 / 319 | 0 |
+| osv | 0 / 0 | 2 / 0 | 0 / 2 | 0 |
+| php | 25 / 0 | 0 / 0 | 0 / 260 | 0 |
+| python | 137 / 0 | 1 / 0 | 0 / 183 | 1 |
+| ruby | 19 / 0 | 0 / 0 | 0 / 19 | 0 |
+| rust | 5 / 0 | 1 / 0 | 0 / 6 | 1 |
+| scala | 3 / 0 | 0 / 0 | 0 / 4 | 5 |
+| serverless | 138 / 13 | 0 / 0 | 0 / 124 | 1 |
+| shell | 5 / 0 | 2 / 0 | 0 / 7 | 1 |
+| swift | 3 / 0 | 0 / 0 | 0 / 3 | 3 |
+| terraform | 23 / 0 | 10 / 0 | 0 / 23 | 0 |
+| **Total** | 726 / 14 | 190 / 0 | 6 / 2863 | 42 |
 <!-- ebb-confidence-counts:end -->

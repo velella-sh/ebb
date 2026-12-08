@@ -3,35 +3,26 @@ import { readFile, rename, rm, writeFile } from "node:fs/promises";
 import { relative, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
-import { CONFIDENCE_LEVELS, confidenceOf, type RuleConfidence } from "../src/confidence.js";
+import { confidenceOf, gateConfidence, type RuleConfidence } from "../src/confidence.js";
 import { validateRegistryV2, type RegistryV2Rule } from "../src/registry.js";
 import { defaultRuleFiles } from "../src/rule-lint.js";
-import { allowedConfidence, confidenceIssues } from "./rule-checks/confidence.js";
+import { confidenceIssues } from "./rule-checks/confidence.js";
 
-export function proposeConfidence(
-  rule: RegistryV2Rule,
-  raise = false,
-): { current: RuleConfidence; updated: RegistryV2Rule; reason: string } {
+export function proposeConfidence(rule: RegistryV2Rule): {
+  current: RuleConfidence;
+  updated: RegistryV2Rule;
+  reason: string;
+} {
   const current = confidenceOf(rule);
-  const allowed = allowedConfidence(rule);
-  const written = rule.confidence;
-  const proposed =
-    written === undefined || raise || CONFIDENCE_LEVELS.indexOf(written) < CONFIDENCE_LEVELS.indexOf(allowed.level)
-      ? allowed.level
-      : written;
-  const reason = allowed.missing.join(", ") || "the recorded evidence meets all confirmed criteria";
-  if (proposed === written && (proposed === "confirmed" || rule.confidenceNote?.trim())) {
-    return { current, updated: rule, reason };
-  }
-
-  const updated = { ...rule, confidence: proposed };
-  if (proposed !== "confirmed") {
-    const explanation =
-      proposed !== allowed.level
-        ? `Explicit ${proposed} level retained. Allowed level is ${allowed.level}: ${reason}.`
-        : `${reason.charAt(0).toUpperCase()}${reason.slice(1)}.`;
-    updated.confidenceNote = explanation + (rule.confidenceNote?.trim() ? ` Prior note: ${rule.confidenceNote}` : "");
-  }
+  const confidence = gateConfidence(rule) ?? "tentative";
+  const reason = {
+    confirmed: "Required gates passed on authoritative evidence.",
+    likely: "Required gates passed on secondary evidence.",
+    tentative: "Recorded gates do not establish the claim.",
+  }[confidence];
+  if (rule.confidence === confidence) return { current, updated: rule, reason };
+  const updated = { ...rule, confidence };
+  if (confidence === "tentative" && !updated.confidenceNote) updated.confidenceNote = reason;
   return { current, updated, reason };
 }
 
@@ -41,7 +32,7 @@ function markdownCell(text: string): string {
 
 export async function assignConfidence(
   files: string[],
-  { write = false, raise = false, check = false }: { write?: boolean; raise?: boolean; check?: boolean } = {},
+  { write = false, check = false }: { write?: boolean; check?: boolean } = {},
 ): Promise<{ table: string; changed: number; violations: string[] }> {
   const tables = [];
   const violations = [];
@@ -49,11 +40,12 @@ export async function assignConfidence(
   let changed = 0;
   for (const file of files) {
     const registry = validateRegistryV2(await readFile(file, "utf8"));
-    const proposals = registry.rules.map((rule) => proposeConfidence(rule, raise));
+    const proposals = registry.rules.map(proposeConfidence);
     const updated = { ...registry, rules: proposals.map(({ updated }) => updated) };
     if (check) {
       for (const rule of registry.rules) {
-        for (const issue of confidenceIssues(file, rule, true)) violations.push(`${issue.ruleId}: ${issue.message}`);
+        for (const issue of confidenceIssues(file, { ...rule }, true))
+          violations.push(`${issue.ruleId}: ${issue.message}`);
       }
     }
     const changedHere = proposals.filter(({ updated }, index) => updated !== registry.rules[index]).length;
@@ -97,7 +89,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
     const files = positionals.length > 0 ? positionals : await defaultRuleFiles();
     const result = await assignConfidence(files, {
       write: values.write ?? false,
-      raise: values.raise ?? false,
       check: values.check ?? false,
     });
     if (!values.check) console.log(result.table);

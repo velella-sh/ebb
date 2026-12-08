@@ -1,11 +1,12 @@
+import { authorityTool, evidenceGateNames, gateVersion } from "./evidence-gates.js";
 import type { EvidenceSource } from "./domain.js";
 import type { RegistryV2Rule } from "./registry.js";
 
 /**
  * Three confidence tiers indicating how far a rule and its deadline can be trusted.
- * - confirmed: primary vendor/upstream source, recorded date evidence and corroboration.
- * - likely: official importer or derived from vendor cadence/secondary source.
- * - tentative: inferred date, incomplete vendor source, or community estimate.
+ * - confirmed: required gates passed and established the claim on authoritative evidence.
+ * - likely: required gates passed and established the claim only on secondary evidence.
+ * - tentative: evidence inferred or the recorded gates do not establish the claim.
  */
 export type RuleConfidence = "confirmed" | "likely" | "tentative";
 
@@ -34,27 +35,43 @@ export function isOfficialSource(source: EvidenceSource | { url: string } | stri
   }
 }
 
-/**
- * Determines the confidence level of a rule.
- * 1. Uses explicit `rule.confidence` if set to a valid level.
- * 2. For third-party data without explicit confidence, derives it: manual review plus an official source yields "confirmed";
- *    importer-only or secondary-only sources yield "likely".
- * 3. Never derives "tentative" automatically (tentative must be explicitly declared).
- */
+type ConfidenceInput = Partial<RegistryV2Rule> | Record<string, unknown>;
+
+/** Derive a level from one machine run, without borrowing passes from older runs. */
+export function gateConfidence(rule: ConfidenceInput): RuleConfidence | undefined {
+  const provenance = rule.provenance as Partial<RegistryV2Rule["provenance"]> | undefined;
+  const checks = Array.isArray(provenance?.checks) ? provenance.checks : [];
+  const machine = checks.filter((entry) => entry?.tool === gateVersion);
+  if (!machine.length) return undefined;
+  const day = machine
+    .map(({ at }) => at)
+    .sort()
+    .at(-1);
+  const run = machine.filter(({ at }) => at === day);
+  if (
+    !evidenceGateNames(rule).every((check) => {
+      const results = run.filter((entry) => entry.check === check);
+      return results.length === 1 && results[0]?.result === "pass";
+    }) ||
+    run.some(({ result }) => result === "fail")
+  )
+    return "tentative";
+
+  const authority = checks.filter(
+    (entry) => entry?.tool === authorityTool && entry.check === "claim-on-source" && entry.at === day,
+  );
+  if (authority.length !== 1) return "tentative";
+  if (authority[0]?.result === "pass") return "confirmed";
+  if (authority[0]?.result === "skipped") return "likely";
+  return "tentative";
+}
+
+/** Determines confidence from the recorded gates, with a fallback for older data. */
 export function confidenceOf(rule: Partial<RegistryV2Rule> | Record<string, unknown>): RuleConfidence {
-  if (rule.confidence === "confirmed" || rule.confidence === "likely" || rule.confidence === "tentative") {
-    return rule.confidence;
-  }
-
-  const prov = rule.provenance as { method?: string; reviewedAt?: string } | undefined;
-  const isManualOrUpstream = prov?.method === "manual" || prov?.method === "upstream";
-  const hasReviewedAt = typeof prov?.reviewedAt === "string" && prov.reviewedAt.length > 0;
-  const sources = Array.isArray(rule.sources) ? (rule.sources as Array<{ url: string }>) : [];
-  const hasOfficialSource = sources.length > 0 && sources.some((s) => isOfficialSource(s));
-
-  if (isManualOrUpstream && hasReviewedAt && hasOfficialSource) {
-    return "confirmed";
-  }
-
-  return "likely";
+  return (
+    gateConfidence(rule) ??
+    (rule.confidence === "confirmed" || rule.confidence === "likely" || rule.confidence === "tentative"
+      ? rule.confidence
+      : "tentative")
+  );
 }

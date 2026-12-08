@@ -11,7 +11,7 @@
       "title": "Helm 2 regular bug fixes ended",
       "summary": "The Helm project ended regular bug-fix support for Helm 2 on 2020-08-13. Security fixes continued on a separate schedule.",
       "severity": "medium",
-      "confidence": "likely",
+      "confidence": "tentative",
       "sources": [
         {
           "title": "Helm v2 Deprecation Timeline",
@@ -52,17 +52,17 @@
             "at": "2026-11-30",
             "tool": "review-trail@cee2d49"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-conflict", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-duplicate", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" }
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
         ],
         "reviewers": [
           "codex-agent",
@@ -91,7 +91,7 @@
       "title": "Helm 2 security support ended",
       "summary": "The Helm project ended security fixes for Helm 2 on 2020-11-13.",
       "severity": "high",
-      "confidence": "likely",
+      "confidence": "tentative",
       "sources": [
         {
           "title": "Helm 2 and the Charts Project Are Now Unsupported",
@@ -132,17 +132,17 @@
             "at": "2026-11-30",
             "tool": "review-trail@cee2d49"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-conflict", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-duplicate", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" }
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
         ],
         "reviewers": [
           "codex-agent",
@@ -171,7 +171,7 @@
       "title": "Helm 3 regular bug fixes ended",
       "summary": "The Helm project ended regular bug-fix support for Helm 3 on 2026-09-09. Security fixes continued on a separate schedule.",
       "severity": "medium",
-      "confidence": "likely",
+      "confidence": "tentative",
       "sources": [
         {
           "title": "Helm 3 End of Life",
@@ -205,17 +205,17 @@
             "at": "2026-11-30",
             "tool": "review-trail@cee2d49"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-conflict", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-duplicate", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" }
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
         ],
         "reviewers": [
           "claude-agent"
@@ -247,7 +247,7 @@
       "title": "Helm 3 security support ends",
       "summary": "The Helm project will end security fixes for Helm 3 on 2027-02-10.",
       "severity": "low",
-      "confidence": "likely",
+      "confidence": "tentative",
       "sources": [
         {
           "title": "Helm 3 End of Life",
@@ -281,17 +281,17 @@
             "at": "2026-11-30",
             "tool": "review-trail@cee2d49"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-conflict", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-duplicate", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" }
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
         ],
         "reviewers": [
           "claude-agent"
@@ -323,7 +323,7 @@
       "title": "Odoo Enterprise 15.0 standard support ended",
       "summary": "Odoo lists October 2024 as the end of standard support for major release 15.0. Additional-fee extended support is a separate service.",
       "severity": "high",
-      "confidence": "likely",
+      "confidence": "tentative",
       "sources": [
         {
           "title": "Odoo standard and extended support",
@@ -364,17 +364,17 @@
             "at": "2026-11-30",
             "tool": "review-trail@cee2d49"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" }
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
         ],
         "reviewers": [
           "claude-agent"
@@ -404,7 +404,7 @@
       "title": "Odoo Enterprise 16.0 standard support ended",
       "summary": "Odoo lists September 2025 as the end of standard support for major release 16.0. Additional-fee extended support is a separate service.",
       "severity": "high",
-      "confidence": "likely",
+      "confidence": "tentative",
       "sources": [
         {
           "title": "Odoo standard and extended support",
@@ -445,17 +445,17 @@
             "at": "2026-11-30",
             "tool": "review-trail@cee2d49"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" }
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
         ],
         "reviewers": [
           "claude-agent"
@@ -485,7 +485,7 @@
       "title": "Odoo Enterprise 17.0 standard support ended",
       "summary": "Odoo lists September 2026 as the end of standard support for major release 17.0. Additional-fee extended support is a separate service.",
       "severity": "high",
-      "confidence": "likely",
+      "confidence": "tentative",
       "sources": [
         {
           "title": "Odoo standard and extended support",
@@ -526,17 +526,17 @@
             "at": "2026-11-30",
             "tool": "review-trail@cee2d49"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" }
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
         ],
         "reviewers": [
           "claude-agent"
@@ -566,7 +566,7 @@
       "title": "Odoo Enterprise versions before 15.0 are outside standard support",
       "summary": "Odoo groups major releases older than 15.0 together and lists them as outside standard support. The support table provides a broad cutoff rather than a date per release.",
       "severity": "high",
-      "confidence": "likely",
+      "confidence": "tentative",
       "sources": [
         {
           "title": "Odoo standard and extended support",
@@ -607,16 +607,16 @@
             "at": "2026-11-30",
             "tool": "review-trail@cee2d49"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" }
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
         ],
         "reviewers": [
           "claude-agent"
@@ -647,7 +647,7 @@
       "title": "Odoo Community 15.0 and older are outside upstream security support",
       "summary": "The public Odoo source repository lists 15.0 and older as unsupported under its security policy. The policy gives no support-end dates.",
       "severity": "high",
-      "confidence": "likely",
+      "confidence": "tentative",
       "sources": [
         {
           "title": "Odoo source repository security policy",
@@ -688,16 +688,16 @@
             "at": "2026-11-30",
             "tool": "review-trail@cee2d49"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" }
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
         ],
         "reviewers": [
           "claude-agent"
@@ -728,7 +728,7 @@
       "title": "Upstream Linux 5.10 LTS projected end of life",
       "summary": "Kernel.org projects end of life for its upstream Linux 5.10 LTS line in December 2026. The project may extend this schedule.",
       "severity": "low",
-      "confidence": "likely",
+      "confidence": "tentative",
       "sources": [
         {
           "title": "The Linux Kernel Archives: Active kernel releases",
@@ -762,17 +762,17 @@
             "at": "2026-11-30",
             "tool": "review-trail@cee2d49"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" }
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
         ],
         "reviewers": [
           "claude-agent"
@@ -806,7 +806,7 @@
       "title": "Upstream Linux 5.15 LTS projected end of life",
       "summary": "Kernel.org projects end of life for its upstream Linux 5.15 LTS line in December 2026. The project may extend this schedule.",
       "severity": "low",
-      "confidence": "likely",
+      "confidence": "tentative",
       "sources": [
         {
           "title": "The Linux Kernel Archives: Active kernel releases",
@@ -840,17 +840,17 @@
             "at": "2026-11-30",
             "tool": "review-trail@cee2d49"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" }
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
         ],
         "reviewers": [
           "claude-agent"
@@ -884,7 +884,7 @@
       "title": "Upstream Linux 6.1 LTS projected end of life",
       "summary": "Kernel.org projects end of life for its upstream Linux 6.1 LTS line in December 2027. The project may extend this schedule.",
       "severity": "low",
-      "confidence": "likely",
+      "confidence": "tentative",
       "sources": [
         {
           "title": "The Linux Kernel Archives: Active kernel releases",
@@ -918,17 +918,17 @@
             "at": "2026-11-30",
             "tool": "review-trail@cee2d49"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" }
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
         ],
         "reviewers": [
           "claude-agent"
@@ -962,7 +962,7 @@
       "title": "Upstream Linux 6.6 LTS projected end of life",
       "summary": "Kernel.org projects end of life for its upstream Linux 6.6 LTS line in December 2027. The project may extend this schedule.",
       "severity": "low",
-      "confidence": "likely",
+      "confidence": "tentative",
       "sources": [
         {
           "title": "The Linux Kernel Archives: Active kernel releases",
@@ -996,17 +996,17 @@
             "at": "2026-11-30",
             "tool": "review-trail@cee2d49"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" }
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
         ],
         "reviewers": [
           "claude-agent"
@@ -1040,7 +1040,7 @@
       "title": "Upstream Linux 6.12 LTS projected end of life",
       "summary": "Kernel.org projects end of life for its upstream Linux 6.12 LTS line in December 2028. The project may extend this schedule.",
       "severity": "low",
-      "confidence": "likely",
+      "confidence": "tentative",
       "sources": [
         {
           "title": "The Linux Kernel Archives: Active kernel releases",
@@ -1074,17 +1074,17 @@
             "at": "2026-11-30",
             "tool": "review-trail@cee2d49"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" }
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
         ],
         "reviewers": [
           "claude-agent"
@@ -1118,7 +1118,7 @@
       "title": "Upstream Linux 6.18 LTS projected end of life",
       "summary": "Kernel.org projects end of life for its upstream Linux 6.18 LTS line in December 2028. The project may extend this schedule.",
       "severity": "low",
-      "confidence": "likely",
+      "confidence": "tentative",
       "sources": [
         {
           "title": "The Linux Kernel Archives: Active kernel releases",
@@ -1152,17 +1152,17 @@
             "at": "2026-11-30",
             "tool": "review-trail@cee2d49"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" }
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
         ],
         "reviewers": [
           "claude-agent"
@@ -1191,7 +1191,7 @@
       "title": "CIP Linux 4.4 SLTS projected end of life",
       "summary": "The Civil Infrastructure Platform projects end of its 4.4 SLTS line in January 2027. This schedule covers the corresponding CIP build and its real-time variant when listed by CIP.",
       "severity": "low",
-      "confidence": "likely",
+      "confidence": "tentative",
       "sources": [
         {
           "title": "Civil Infrastructure Platform: Kernel maintainership",
@@ -1226,17 +1226,17 @@
             "at": "2026-12-05",
             "tool": "review-trail@cee2d49"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" }
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
         ],
         "reviewers": [
           "claude-agent"
@@ -1266,7 +1266,7 @@
       "title": "CIP Linux 4.19 SLTS projected end of life",
       "summary": "The Civil Infrastructure Platform projects end of its 4.19 SLTS line in January 2029. This schedule covers the corresponding CIP build and its real-time variant when listed by CIP.",
       "severity": "low",
-      "confidence": "likely",
+      "confidence": "tentative",
       "sources": [
         {
           "title": "Civil Infrastructure Platform: Kernel maintainership",
@@ -1301,17 +1301,17 @@
             "at": "2026-12-05",
             "tool": "review-trail@cee2d49"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" }
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
         ],
         "reviewers": [
           "claude-agent"
@@ -1341,7 +1341,7 @@
       "title": "CIP Linux 5.10 SLTS projected end of life",
       "summary": "The Civil Infrastructure Platform projects end of its 5.10 SLTS line in January 2031. This schedule covers the corresponding CIP build and its real-time variant when listed by CIP.",
       "severity": "low",
-      "confidence": "likely",
+      "confidence": "tentative",
       "sources": [
         {
           "title": "Civil Infrastructure Platform: Kernel maintainership",
@@ -1376,17 +1376,17 @@
             "at": "2026-12-05",
             "tool": "review-trail@cee2d49"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" }
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
         ],
         "reviewers": [
           "claude-agent"
@@ -1416,7 +1416,7 @@
       "title": "CIP Linux 6.1 SLTS projected end of life",
       "summary": "The Civil Infrastructure Platform projects end of its 6.1 SLTS line in August 2033. This schedule covers the corresponding CIP build and its real-time variant when listed by CIP.",
       "severity": "low",
-      "confidence": "likely",
+      "confidence": "tentative",
       "sources": [
         {
           "title": "Civil Infrastructure Platform: Kernel maintainership",
@@ -1451,17 +1451,17 @@
             "at": "2026-12-05",
             "tool": "review-trail@cee2d49"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" }
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
         ],
         "reviewers": [
           "claude-agent"
@@ -1491,7 +1491,7 @@
       "title": "CIP Linux 6.12 SLTS projected end of life",
       "summary": "The Civil Infrastructure Platform projects end of its 6.12 SLTS line in June 2035. This schedule covers the corresponding CIP build and its real-time variant when listed by CIP.",
       "severity": "low",
-      "confidence": "likely",
+      "confidence": "tentative",
       "sources": [
         {
           "title": "Civil Infrastructure Platform: Kernel maintainership",
@@ -1526,17 +1526,17 @@
             "at": "2026-12-05",
             "tool": "review-trail@cee2d49"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" }
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
         ],
         "reviewers": [
           "claude-agent"
@@ -1561,7 +1561,7 @@
       "title": "MinIO Community Edition entered maintenance mode",
       "summary": "MinIO announced maintenance-only development for the Community Edition on 2025-12-03. The announcement allows review of critical security fixes case by case.",
       "severity": "medium",
-      "confidence": "likely",
+      "confidence": "tentative",
       "sources": [
         {
           "title": "MinIO Community Edition maintenance announcement",
@@ -1595,17 +1595,17 @@
             "at": "2026-11-30",
             "tool": "review-trail@cee2d49"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "successor-valid", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" }
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
         ],
         "reviewers": [
           "claude-agent"
@@ -1635,7 +1635,7 @@
       "title": "MinIO Community Edition legacy binaries no longer receive updates",
       "summary": "MinIO says historical precompiled Community Edition releases remain available for reference and no longer receive updates. Its statement gives no binary support cutoff date.",
       "severity": "high",
-      "confidence": "likely",
+      "confidence": "tentative",
       "sources": [
         {
           "title": "MinIO Community Edition: Legacy binary releases",
@@ -1676,16 +1676,16 @@
             "at": "2026-11-30",
             "tool": "review-trail@cee2d49"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "successor-valid", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" }
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" }
         ],
         "reviewers": [
           "claude-agent"

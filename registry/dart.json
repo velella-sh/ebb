@@ -81,17 +81,17 @@
             "at": "2026-12-06",
             "tool": "review-trail@e6b47f7"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" }
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
         ]
       },
       "migration": {
@@ -138,7 +138,7 @@
           }
         ]
       },
-      "confidence": "confirmed",
+      "confidence": "tentative",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
@@ -217,17 +217,17 @@
             "at": "2026-12-06",
             "tool": "review-trail@e6b47f7"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" }
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
         ]
       },
       "migration": {
@@ -274,7 +274,7 @@
           }
         ]
       },
-      "confidence": "confirmed",
+      "confidence": "tentative",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
@@ -353,17 +353,17 @@
             "at": "2026-12-07",
             "tool": "review-trail@0.2.1"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "archive-verified", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" }
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
         ]
       },
       "migration": {
@@ -410,7 +410,7 @@
           }
         ]
       },
-      "confidence": "confirmed",
+      "confidence": "tentative",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
@@ -489,17 +489,17 @@
             "at": "2026-12-07",
             "tool": "review-trail@0.2.1"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "archive-verified", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" }
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
         ]
       },
       "migration": {
@@ -546,7 +546,7 @@
           }
         ]
       },
-      "confidence": "confirmed",
+      "confidence": "tentative",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
@@ -625,17 +625,17 @@
             "at": "2026-12-07",
             "tool": "review-trail@0.2.1"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "archive-verified", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" }
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
         ]
       },
       "migration": {
@@ -682,7 +682,7 @@
           }
         ]
       },
-      "confidence": "confirmed",
+      "confidence": "tentative",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
@@ -761,17 +761,17 @@
             "at": "2026-12-07",
             "tool": "review-trail@0.2.1"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "archive-verified", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" }
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
         ]
       },
       "migration": {
@@ -821,7 +821,7 @@
       "x-ical": {
         "sequence": 1
       },
-      "confidence": "confirmed",
+      "confidence": "tentative",
       "confidenceNote": "The date check on the cited Dart sources failed on 2026-12-06: neither page states 2025-05-20. The date is not verified against an official source."
     },
     {
@@ -900,17 +900,17 @@
             "at": "2026-12-07",
             "tool": "review-trail@0.2.1"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "archive-verified", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" }
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
         ]
       },
       "migration": {
@@ -957,7 +957,7 @@
           }
         ]
       },
-      "confidence": "confirmed",
+      "confidence": "tentative",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
@@ -1036,17 +1036,17 @@
             "at": "2026-12-07",
             "tool": "review-trail@0.2.1"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "archive-verified", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" }
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
         ]
       },
       "migration": {
@@ -1093,7 +1093,7 @@
           }
         ]
       },
-      "confidence": "confirmed",
+      "confidence": "tentative",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
@@ -1172,17 +1172,17 @@
             "at": "2026-12-07",
             "tool": "review-trail@0.2.1"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "archive-verified", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" }
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
         ]
       },
       "migration": {
@@ -1232,7 +1232,7 @@
       "x-ical": {
         "sequence": 1
       },
-      "confidence": "confirmed",
+      "confidence": "tentative",
       "confidenceNote": "The date check on the cited Dart sources failed on 2026-12-06: neither page states 2024-08-06. The date is not verified against an official source."
     },
     {
@@ -1311,17 +1311,17 @@
             "at": "2026-12-07",
             "tool": "review-trail@0.2.1"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "archive-verified", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" }
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
         ]
       },
       "migration": {
@@ -1368,7 +1368,7 @@
           }
         ]
       },
-      "confidence": "confirmed",
+      "confidence": "tentative",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
@@ -1447,17 +1447,17 @@
             "at": "2026-12-07",
             "tool": "review-trail@0.2.1"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "archive-verified", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" }
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
         ]
       },
       "migration": {
@@ -1504,7 +1504,7 @@
           }
         ]
       },
-      "confidence": "confirmed",
+      "confidence": "tentative",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
@@ -1583,17 +1583,17 @@
             "at": "2026-12-07",
             "tool": "review-trail@0.2.1"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "archive-verified", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" }
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
         ]
       },
       "migration": {
@@ -1643,7 +1643,7 @@
       "x-ical": {
         "sequence": 1
       },
-      "confidence": "confirmed",
+      "confidence": "tentative",
       "confidenceNote": "The date check on the cited Dart sources failed on 2026-12-06: neither page states 2023-11-15. The date is not verified against an official source."
     },
     {
@@ -1722,17 +1722,17 @@
             "at": "2026-12-07",
             "tool": "review-trail@0.2.1"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "archive-verified", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" }
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
         ]
       },
       "migration": {
@@ -1779,7 +1779,7 @@
           }
         ]
       },
-      "confidence": "confirmed",
+      "confidence": "tentative",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
@@ -1858,17 +1858,17 @@
             "at": "2026-12-07",
             "tool": "review-trail@0.2.1"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "archive-verified", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" }
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
         ]
       },
       "migration": {
@@ -1915,7 +1915,7 @@
           }
         ]
       },
-      "confidence": "confirmed",
+      "confidence": "tentative",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
       "x-release-line-deadlines": {
         "2.16": "2022-05-11",
@@ -1974,16 +1974,16 @@
             "at": "2026-12-05",
             "tool": "review-trail@cee2d49"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" }
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
         ]
       },
       "migration": {
@@ -2030,7 +2030,7 @@
         "kind": "package",
         "package": "analysis_server_client"
       },
-      "confidence": "confirmed",
+      "confidence": "tentative",
       "confidenceNote": "The package publisher's discontinuation flag gives no effective day. Human review pending.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",

@@ -128,7 +128,7 @@ Every valid entry in `results` has the schema documented in [Result model](resul
         }
       ],
       "reviewedAt": "2026-12-06",
-      "confidence": "confirmed",
+      "confidence": "tentative",
       "replacements": [
         {
           "purl": "pkg:npm/sass",
@@ -167,7 +167,7 @@ Every valid entry in `results` has the schema documented in [Result model](resul
         }
       ],
       "reviewedAt": "2026-12-05",
-      "confidence": "likely",
+      "confidence": "tentative",
       "replacements": [
         {
           "purl": "pkg:npm/sass",

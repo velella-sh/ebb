@@ -75,16 +75,16 @@
             "at": "2026-12-06",
             "tool": "review-trail@e6b47f7"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" }
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
         ]
       },
       "migration": {
@@ -121,7 +121,7 @@
           }
         ]
       },
-      "confidence": "likely",
+      "confidence": "tentative",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
       "x-ical": {
         "sequence": 1
@@ -204,17 +204,17 @@
             "at": "2026-12-05",
             "tool": "review-trail@cee2d49"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "archive-verified", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" }
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
         ]
       },
       "migration": {
@@ -251,7 +251,7 @@
           }
         ]
       },
-      "confidence": "likely",
+      "confidence": "tentative",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
       "x-release-line-deadlines": {
         "3.0": "2021-10-18",
@@ -336,17 +336,17 @@
             "at": "2026-12-06",
             "tool": "review-trail@e6b47f7"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" }
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
         ]
       },
       "migration": {
@@ -383,7 +383,7 @@
           }
         ]
       },
-      "confidence": "likely",
+      "confidence": "tentative",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
@@ -461,17 +461,17 @@
             "at": "2026-12-06",
             "tool": "review-trail@0.2.1"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" }
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
         ]
       },
       "migration": {
@@ -512,7 +512,7 @@
         "kind": "runtime",
         "endOfLifeMonth": "2027-09"
       },
-      "confidence": "likely",
+      "confidence": "tentative",
       "confidenceNote": "Scala 3.3 LTS deadline is published at month precision (September 2027); date-on-source checks for an exact day."
     },
     {
@@ -590,17 +590,17 @@
             "at": "2026-12-06",
             "tool": "review-trail@0.2.1"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" }
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
         ]
       },
       "migration": {
@@ -636,8 +636,7 @@
             "purpose": "Run the sbt test suite on the new Scala."
           }
         ]
-      },
-      "confidence": "confirmed"
+      }
     },
     {
       "id": "scala.runtime.eos-3.5",
@@ -714,17 +713,17 @@
             "at": "2026-12-06",
             "tool": "review-trail@0.2.1"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" }
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
         ]
       },
       "migration": {
@@ -760,8 +759,7 @@
             "purpose": "Run the sbt test suite on the new Scala."
           }
         ]
-      },
-      "confidence": "confirmed"
+      }
     },
     {
       "id": "scala.runtime.eos-3.6",
@@ -838,17 +836,17 @@
             "at": "2026-12-06",
             "tool": "review-trail@0.2.1"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" }
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
         ]
       },
       "migration": {
@@ -884,8 +882,7 @@
             "purpose": "Run the sbt test suite on the new Scala."
           }
         ]
-      },
-      "confidence": "confirmed"
+      }
     },
     {
       "id": "scala.runtime.eos-3.7",
@@ -962,17 +959,17 @@
             "at": "2026-12-06",
             "tool": "review-trail@0.2.1"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" }
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
         ]
       },
       "migration": {
@@ -1008,8 +1005,7 @@
             "purpose": "Run the sbt test suite on the new Scala."
           }
         ]
-      },
-      "confidence": "confirmed"
+      }
     },
     {
       "id": "scala.runtime.eos-3.8",
@@ -1086,17 +1082,17 @@
             "at": "2026-12-06",
             "tool": "review-trail@0.2.1"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1" }
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
         ]
       },
       "migration": {
@@ -1132,8 +1128,7 @@
             "purpose": "Run the sbt test suite on the new Scala."
           }
         ]
-      },
-      "confidence": "confirmed"
+      }
     }
   ]
 }

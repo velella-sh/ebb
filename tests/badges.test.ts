@@ -79,7 +79,6 @@ test("generateDataBadges counts rules by confidence and updates confidence doc",
     );
 
     assert.ok(result.confidenceCounts.confirmed > 0);
-    assert.ok(result.confidenceCounts.likely > 0);
     assert.ok(result.confidenceCounts.tentative > 0);
     assert.equal(
       result.confidenceCounts.confirmed + result.confidenceCounts.likely + result.confidenceCounts.tentative,

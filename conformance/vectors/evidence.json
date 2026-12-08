@@ -1,0 +1,398 @@
+[
+  {
+    "id": "gate-derived-confirmed",
+    "spec": [
+      "ELF-EVIDENCE-02",
+      "ELF-EVIDENCE-04"
+    ],
+    "profiles": [
+      "spec-requirements"
+    ],
+    "rules": [
+      {
+        "id": "npm.package.example.deprecated",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/example",
+        "vers": "vers:npm/<2.0.0",
+        "event": "deprecated",
+        "title": "Example 1.x is deprecated",
+        "summary": "The maintainer announced deprecation.",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "Example package maintenance notice",
+            "url": "https://example.test/maintenance",
+            "accessedAt": "2026-03-01",
+            "archiveUrl": "https://example.test/archive/maintenance",
+            "archivedAt": "2026-03-01"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-03-01",
+          "reviewedAt": "2026-03-02",
+          "reviewer": "ebb-gates@3",
+          "method": "imported",
+          "checks": [
+            {
+              "check": "schema",
+              "result": "pass",
+              "at": "2026-03-02",
+              "tool": "ebb-gates@3"
+            },
+            {
+              "check": "rule-cases",
+              "result": "pass",
+              "at": "2026-03-02",
+              "tool": "ebb-gates@3"
+            },
+            {
+              "check": "source-reachable",
+              "result": "pass",
+              "at": "2026-03-02",
+              "tool": "ebb-gates@3"
+            },
+            {
+              "check": "archive-verified",
+              "result": "pass",
+              "at": "2026-03-02",
+              "tool": "ebb-gates@3"
+            },
+            {
+              "check": "claim-on-source",
+              "result": "pass",
+              "at": "2026-03-02",
+              "tool": "ebb-gates@3"
+            },
+            {
+              "check": "purl-canonical",
+              "result": "pass",
+              "at": "2026-03-02",
+              "tool": "ebb-gates@3"
+            },
+            {
+              "check": "range-sane",
+              "result": "pass",
+              "at": "2026-03-02",
+              "tool": "ebb-gates@3"
+            },
+            {
+              "check": "no-conflict",
+              "result": "pass",
+              "at": "2026-03-02",
+              "tool": "ebb-gates@3"
+            },
+            {
+              "check": "no-duplicate",
+              "result": "pass",
+              "at": "2026-03-02",
+              "tool": "ebb-gates@3"
+            },
+            {
+              "check": "successor-valid",
+              "result": "pass",
+              "at": "2026-03-02",
+              "tool": "ebb-gates@3"
+            },
+            {
+              "check": "claim-on-source",
+              "result": "pass",
+              "at": "2026-03-02",
+              "tool": "ebb-gates-authority@3"
+            }
+          ]
+        }
+      }
+    ],
+    "query": {
+      "operation": "lifecycle",
+      "purl": "pkg:npm/example",
+      "version": "1.4.0",
+      "asOf": "2026-03-04"
+    },
+    "expected": {
+      "status": "deprecated",
+      "matches": [
+        {
+          "ruleId": "npm.package.example.deprecated",
+          "sources": [
+            {
+              "title": "Example package maintenance notice",
+              "url": "https://example.test/maintenance",
+              "accessedAt": "2026-03-01",
+              "archiveUrl": "https://example.test/archive/maintenance",
+              "archivedAt": "2026-03-01"
+            }
+          ],
+          "reviewedAt": "2026-03-02",
+          "confidence": null,
+          "confidenceNote": null,
+          "derivedConfidence": "confirmed"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gate-derived-likely",
+    "spec": [
+      "ELF-EVIDENCE-02",
+      "ELF-EVIDENCE-04"
+    ],
+    "profiles": [
+      "spec-requirements"
+    ],
+    "rules": [
+      {
+        "id": "npm.package.example.deprecated",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/example",
+        "vers": "vers:npm/<2.0.0",
+        "event": "deprecated",
+        "title": "Example 1.x is deprecated",
+        "summary": "The maintainer announced deprecation.",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "Example package maintenance notice",
+            "url": "https://endoflife.date/example",
+            "accessedAt": "2026-03-01",
+            "archiveUrl": "https://example.test/archive/maintenance",
+            "archivedAt": "2026-03-01"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-03-01",
+          "reviewedAt": "2026-03-02",
+          "reviewer": "ebb-gates@3",
+          "method": "imported",
+          "checks": [
+            {
+              "check": "schema",
+              "result": "pass",
+              "at": "2026-03-02",
+              "tool": "ebb-gates@3"
+            },
+            {
+              "check": "rule-cases",
+              "result": "pass",
+              "at": "2026-03-02",
+              "tool": "ebb-gates@3"
+            },
+            {
+              "check": "source-reachable",
+              "result": "pass",
+              "at": "2026-03-02",
+              "tool": "ebb-gates@3"
+            },
+            {
+              "check": "archive-verified",
+              "result": "pass",
+              "at": "2026-03-02",
+              "tool": "ebb-gates@3"
+            },
+            {
+              "check": "claim-on-source",
+              "result": "pass",
+              "at": "2026-03-02",
+              "tool": "ebb-gates@3"
+            },
+            {
+              "check": "purl-canonical",
+              "result": "pass",
+              "at": "2026-03-02",
+              "tool": "ebb-gates@3"
+            },
+            {
+              "check": "range-sane",
+              "result": "pass",
+              "at": "2026-03-02",
+              "tool": "ebb-gates@3"
+            },
+            {
+              "check": "no-conflict",
+              "result": "pass",
+              "at": "2026-03-02",
+              "tool": "ebb-gates@3"
+            },
+            {
+              "check": "no-duplicate",
+              "result": "pass",
+              "at": "2026-03-02",
+              "tool": "ebb-gates@3"
+            },
+            {
+              "check": "successor-valid",
+              "result": "pass",
+              "at": "2026-03-02",
+              "tool": "ebb-gates@3"
+            },
+            {
+              "check": "claim-on-source",
+              "result": "skipped",
+              "at": "2026-03-02",
+              "tool": "ebb-gates-authority@3"
+            }
+          ]
+        }
+      }
+    ],
+    "query": {
+      "operation": "lifecycle",
+      "purl": "pkg:npm/example",
+      "version": "1.4.0",
+      "asOf": "2026-03-04"
+    },
+    "expected": {
+      "status": "deprecated",
+      "matches": [
+        {
+          "ruleId": "npm.package.example.deprecated",
+          "sources": [
+            {
+              "title": "Example package maintenance notice",
+              "url": "https://endoflife.date/example",
+              "accessedAt": "2026-03-01",
+              "archiveUrl": "https://example.test/archive/maintenance",
+              "archivedAt": "2026-03-01"
+            }
+          ],
+          "reviewedAt": "2026-03-02",
+          "confidence": null,
+          "confidenceNote": null,
+          "derivedConfidence": "likely"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gate-derived-tentative",
+    "spec": [
+      "ELF-EVIDENCE-02",
+      "ELF-EVIDENCE-04"
+    ],
+    "profiles": [
+      "spec-requirements"
+    ],
+    "rules": [
+      {
+        "id": "npm.package.example.deprecated",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/example",
+        "vers": "vers:npm/<2.0.0",
+        "event": "deprecated",
+        "title": "Example 1.x is deprecated",
+        "summary": "The maintainer announced deprecation.",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "Example package maintenance notice",
+            "url": "https://example.test/maintenance",
+            "accessedAt": "2026-03-01",
+            "archiveUrl": "https://example.test/archive/maintenance",
+            "archivedAt": "2026-03-01"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-03-01",
+          "reviewedAt": "2026-03-02",
+          "reviewer": "ebb-gates@3",
+          "method": "imported",
+          "checks": [
+            {
+              "check": "schema",
+              "result": "pass",
+              "at": "2026-03-02",
+              "tool": "ebb-gates@3"
+            },
+            {
+              "check": "rule-cases",
+              "result": "pass",
+              "at": "2026-03-02",
+              "tool": "ebb-gates@3"
+            },
+            {
+              "check": "source-reachable",
+              "result": "pass",
+              "at": "2026-03-02",
+              "tool": "ebb-gates@3"
+            },
+            {
+              "check": "archive-verified",
+              "result": "fail",
+              "at": "2026-03-02",
+              "tool": "ebb-gates@3"
+            },
+            {
+              "check": "claim-on-source",
+              "result": "pass",
+              "at": "2026-03-02",
+              "tool": "ebb-gates@3"
+            },
+            {
+              "check": "purl-canonical",
+              "result": "pass",
+              "at": "2026-03-02",
+              "tool": "ebb-gates@3"
+            },
+            {
+              "check": "range-sane",
+              "result": "pass",
+              "at": "2026-03-02",
+              "tool": "ebb-gates@3"
+            },
+            {
+              "check": "no-conflict",
+              "result": "pass",
+              "at": "2026-03-02",
+              "tool": "ebb-gates@3"
+            },
+            {
+              "check": "no-duplicate",
+              "result": "pass",
+              "at": "2026-03-02",
+              "tool": "ebb-gates@3"
+            },
+            {
+              "check": "successor-valid",
+              "result": "pass",
+              "at": "2026-03-02",
+              "tool": "ebb-gates@3"
+            },
+            {
+              "check": "claim-on-source",
+              "result": "pass",
+              "at": "2026-03-02",
+              "tool": "ebb-gates-authority@3"
+            }
+          ]
+        }
+      }
+    ],
+    "query": {
+      "operation": "lifecycle",
+      "purl": "pkg:npm/example",
+      "version": "1.4.0",
+      "asOf": "2026-03-04"
+    },
+    "expected": {
+      "status": "deprecated",
+      "matches": [
+        {
+          "ruleId": "npm.package.example.deprecated",
+          "sources": [
+            {
+              "title": "Example package maintenance notice",
+              "url": "https://example.test/maintenance",
+              "accessedAt": "2026-03-01",
+              "archiveUrl": "https://example.test/archive/maintenance",
+              "archivedAt": "2026-03-01"
+            }
+          ],
+          "reviewedAt": "2026-03-02",
+          "confidence": null,
+          "confidenceNote": null,
+          "derivedConfidence": "tentative"
+        }
+      ]
+    }
+  }
+]

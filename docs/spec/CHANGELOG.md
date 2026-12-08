@@ -7,6 +7,10 @@ permalink: /spec/changelog/
 
 The Lifecycle Format has no version numbers. Each entry records a change by its UTC date.
 
+## 2026-12-08 · Automated evidence verification
+
+[ELF-EVIDENCE-01](https://velella.sh/ebb/spec/evidence/#elf-evidence-01), [ELF-EVIDENCE-02](https://velella.sh/ebb/spec/evidence/#elf-evidence-02) and [ELF-EVIDENCE-04](https://velella.sh/ebb/spec/evidence/#elf-evidence-04) define automated reviewer identity, historical reviewer compatibility and confidence derived from recorded evidence checks. [Proposal 0010](https://velella.sh/ebb/spec/proposals/0010-automated-evidence/)
+
 ## 2026-12-05 · Verified reader distribution
 
 [ELF-DIST-02](https://velella.sh/ebb/spec/distribution/#elf-dist-02), [ELF-DIST-03](https://velella.sh/ebb/spec/distribution/#elf-dist-03) and [ELF-DIST-04](https://velella.sh/ebb/spec/distribution/#elf-dist-04) now define verified release discovery, bundle validation, signer identity, atomic cache replacement, offline age, and rollback. [Proposal 0009](https://velella.sh/ebb/spec/proposals/0009-reader-verification/) records the decision.

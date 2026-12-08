@@ -20,6 +20,7 @@ import {
 } from "./check-sources.js";
 import { matchingRules, readCases } from "./rule-cases.js";
 import { containsDate } from "./source-date.js";
+import { isMachineTool } from "./rule-checks/trail.js";
 import { importGateRecording } from "./rule-checks/machine/recording.js";
 import { writeMachineTrails } from "./rule-checks/machine/backfill.js";
 import { execFileSync } from "node:child_process";
@@ -168,10 +169,8 @@ export function evidenceChecks(rule: RegistryV2Rule, evidence: Evidence, tool: s
 
 export function refreshChecks(rule: RegistryV2Rule, entries: readonly Entry[], today: string, window: number): Entry[] {
   const previous = rule.provenance.checks ?? [];
-  const machine = previous.filter(({ tool }) => tool.startsWith("ebb-gates@"));
-  const replaced = new Map(
-    previous.filter(({ tool }) => !tool.startsWith("ebb-gates@")).map((entry) => [entry.check, entry]),
-  );
+  const machine = previous.filter(({ tool }) => isMachineTool(tool));
+  const replaced = new Map(previous.filter(({ tool }) => !isMachineTool(tool)).map((entry) => [entry.check, entry]));
   for (const entry of entries) {
     const current = replaced.get(entry.check);
     if (
@@ -304,12 +303,16 @@ async function main() {
       refresh: { type: "boolean" },
       write: { type: "boolean" },
       baseline: { type: "boolean" },
+      "migrate-confidence": { type: "boolean" },
       at: { type: "string" },
       base: { type: "string" },
       recording: { type: "string" },
     },
     allowPositionals: true,
   });
+  if (values["migrate-confidence"] && (!values.baseline || values.refresh || values.report || values.live)) {
+    throw new Error("--migrate-confidence requires an offline --baseline run.");
+  }
   const today = values.at ?? new Date().toISOString().slice(0, 10);
   if (!values.refresh && !values.report && !values.live) {
     const existingIds = new Set<string>();
@@ -341,6 +344,7 @@ async function main() {
       today,
       ids: positionals,
       existingIds,
+      ...(values["migrate-confidence"] ? { migrateConfidence: true } : {}),
       ...(values.write ? { write: true } : {}),
       ...(values.baseline ? { baseline: true } : {}),
     });

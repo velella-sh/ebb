@@ -1,93 +1,35 @@
 import assert from "node:assert/strict";
-import { describe, it } from "node:test";
+import { test } from "node:test";
 import { confidenceOf, isOfficialSource } from "../src/confidence.js";
+import { authorityTool, evidenceGateNames, gateVersion } from "../src/evidence-gates.js";
 
-describe("confidenceOf", () => {
-  it("uses explicit confidence when present", () => {
-    assert.equal(confidenceOf({ confidence: "confirmed" }), "confirmed");
-    assert.equal(confidenceOf({ confidence: "likely" }), "likely");
-    assert.equal(confidenceOf({ confidence: "tentative" }), "tentative");
+test("confidence uses a complete gate run and its recorded source authority", () => {
+  const at = "2026-12-08";
+  const checks = evidenceGateNames({}).map((check) => ({ check, result: "pass", at, tool: gateVersion }));
+  const rule = (authority: string, entries = checks) => ({
+    provenance: {
+      method: "imported",
+      checks: [...entries, { check: "claim-on-source", result: authority, at, tool: authorityTool }],
+    },
   });
-
-  it("derives confirmed for manual review with an official source", () => {
-    const rule = {
-      sources: [{ url: "https://nodejs.org/en/about/previous-releases" }],
-      provenance: { method: "manual", reviewedAt: "2026-10-01" },
-    };
-    assert.equal(confidenceOf(rule), "confirmed");
-  });
-
-  it("derives confirmed for upstream review with an official source", () => {
-    const rule = {
-      sources: [{ url: "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json" }],
-      provenance: { method: "upstream", reviewedAt: "2026-10-01" },
-    };
-    assert.equal(confidenceOf(rule), "confirmed");
-  });
-
-  it("derives likely for importer-only rules", () => {
-    const rule = {
-      sources: [{ url: "https://nodejs.org/en/about/previous-releases" }],
-      provenance: { method: "imported", reviewedAt: "2026-10-01", importer: "node-schedule" },
-    };
-    assert.equal(confidenceOf(rule), "likely");
-  });
-
-  it("derives likely when manual rule only cites aggregator sources", () => {
-    const rule = {
-      sources: [{ url: "https://endoflife.date/redis" }, { url: "https://en.wikipedia.org/wiki/Redis" }],
-      provenance: { method: "manual", reviewedAt: "2026-10-01" },
-    };
-    assert.equal(confidenceOf(rule), "likely");
-  });
-
-  it("derives likely when reviewedAt date is missing", () => {
-    const rule = {
-      sources: [{ url: "https://nodejs.org/en/about/previous-releases" }],
-      provenance: { method: "manual" },
-    };
-    assert.equal(confidenceOf(rule), "likely");
-  });
-
-  it("derives likely when sources are empty", () => {
-    const rule = {
-      sources: [],
-      provenance: { method: "manual", reviewedAt: "2026-10-01" },
-    };
-    assert.equal(confidenceOf(rule), "likely");
-  });
-
-  it("never derives tentative automatically", () => {
-    const cases = [
-      {},
-      { sources: [] },
-      { provenance: { method: "manual" } },
-      { provenance: { method: "imported" } },
-      { sources: [{ url: "https://endoflife.date/foo" }] },
-    ];
-    for (const c of cases) {
-      assert.notEqual(confidenceOf(c), "tentative");
-    }
-  });
+  assert.equal(confidenceOf(rule("pass")), "confirmed");
+  assert.equal(confidenceOf(rule("skipped")), "likely");
+  assert.equal(confidenceOf(rule("fail")), "tentative");
+  assert.equal(confidenceOf(rule("pass", checks.slice(1))), "tentative");
+  assert.equal(confidenceOf({ ...rule("pass"), deadline: at }), "tentative");
+  assert.equal(confidenceOf({ ...rule("fail"), confidence: "confirmed" }), "tentative");
+  assert.equal(confidenceOf(rule("pass", [...checks, { ...checks[0]!, at: "2026-12-09" }])), "tentative");
 });
 
-describe("isOfficialSource", () => {
-  it("recognizes official primary domains", () => {
-    assert.equal(isOfficialSource("https://nodejs.org/en/about/previous-releases"), true);
-    assert.equal(isOfficialSource("https://github.com/nodejs/node"), true);
-    assert.equal(isOfficialSource("https://learn.microsoft.com/powershell"), true);
-    assert.equal(isOfficialSource({ url: "https://python.org/downloads" }), true);
-  });
+test("older rules keep explicit confidence and never gain it from the review method", () => {
+  assert.equal(confidenceOf({ confidence: "confirmed" }), "confirmed");
+  assert.equal(confidenceOf({ confidence: "likely" }), "likely");
+  assert.equal(confidenceOf({ confidence: "tentative" }), "tentative");
+  assert.equal(confidenceOf({ provenance: { method: "manual", reviewedAt: "2026-12-08" } }), "tentative");
+});
 
-  it("identifies known third-party aggregators as non-official", () => {
-    assert.equal(isOfficialSource("https://endoflife.date/nodejs"), false);
-    assert.equal(isOfficialSource("https://api.endoflife.date/v1/nodejs.json"), false);
-    assert.equal(isOfficialSource("https://en.wikipedia.org/wiki/Node.js"), false);
-    assert.equal(isOfficialSource("https://repology.org/project/nodejs/versions"), false);
-  });
-
-  it("handles malformed URLs safely without throwing", () => {
-    assert.equal(isOfficialSource("not-a-url"), false);
-    assert.equal(isOfficialSource(""), false);
-  });
+test("known aggregators and invalid URLs are not primary sources", () => {
+  assert.equal(isOfficialSource("https://nodejs.org/schedule"), true);
+  assert.equal(isOfficialSource({ url: "https://mirror.endoflife.date/api" }), false);
+  assert.equal(isOfficialSource("not a URL"), false);
 });

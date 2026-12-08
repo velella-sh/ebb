@@ -31,7 +31,7 @@ A producer MUST supply every field marked required. Each field MUST have the typ
 | `confidence` | Optional string enum | Strength of the evidence claim, described in [evidence](https://velella.sh/ebb/spec/evidence/#elf-evidence-04). | `likely` |
 | `confidenceNote` | Non-empty string when present, required for tentative claims | Explanation of the confidence level. | `The vendor confirms the line ended but provides no exact day.` |
 | `sources` | Required non-empty array | Evidence supporting the claim. | The source in the complete rule below |
-| `provenance` | Required object | Dates, reviewer and method for the rule. | The provenance object in the complete rule below |
+| `provenance` | Required object | Verification dates, versioned gate reviewer, results and production method. | The provenance object in the complete rule below |
 | `migration` | Optional object | Structured constraints, steps and verification guidance for the affected code or declaration. | The migration example below |
 | `usage` | Optional array | Usage-level matchers for an import, call, symbol or configuration key. | `[{"kind":"import","language":"javascript","module":"request"}]` |
 | `url` | Optional string, informative | Canonical URL of the rule in a publishing surface. | `https://velella.sh/ebb/api/v1/rules/npm.package.left-pad.deprecated.json` |
@@ -62,59 +62,116 @@ For a core consumer, adding an unrecognized extension leaves the matched rules a
 
 ## Complete rule
 
-This valid rule example uses the registry’s `npm.package.left-pad.deprecated` record with selected optional fields.
+This imported Go rule carries the versioned verification trail and a derived confidence level.
 
 ```json
 {
-  "id": "npm.package.left-pad.deprecated",
-  "ecosystem": "npm",
-  "purl": "pkg:npm/left-pad",
-  "vers": "vers:npm/*",
+  "id": "go.module.github.com.azure.go.autorest.autorest.azure.cli.deprecated",
+  "ecosystem": "go",
+  "purl": "pkg:golang/github.com/azure/go-autorest/autorest/azure/cli",
+  "vers": "vers:golang/*",
   "event": "deprecated",
-  "title": "left-pad is deprecated",
-  "summary": "The package author recommends the built-in String.prototype.padStart method.",
+  "title": "github.com/Azure/go-autorest/autorest/azure/cli is deprecated",
+  "summary": "The latest github.com/Azure/go-autorest/autorest/azure/cli module declares: \"this module has been deprecated and is no longer supported.\"",
   "severity": "medium",
-  "replacement": "String.prototype.padStart()",
   "sources": [
     {
-      "title": "left-pad registry deprecation notice",
-      "url": "https://registry.npmjs.org/left-pad",
-      "accessedAt": "2026-12-06",
-      "archiveUrl": "https://web.archive.org/web/20261019193007/https://registry.npmjs.org/left-pad",
-      "archivedAt": "2026-10-19"
+      "title": "github.com/Azure/go-autorest/autorest/azure/cli v0.4.7 go.mod",
+      "url": "https://proxy.golang.org/github.com/!azure/go-autorest/autorest/azure/cli/@v/v0.4.7.mod",
+      "accessedAt": "2026-12-07",
+      "archiveUrl": "https://raw.githubusercontent.com/Azure/go-autorest/33e12ab7683c1c236a863ccfbfdd78c626f7fe28/autorest/azure/cli/go.mod",
+      "archivedAt": "2025-01-28"
     }
   ],
   "provenance": {
-    "observedAt": "2026-10-13",
-    "reviewedAt": "2026-12-06",
-    "reviewer": "claude-agent",
-    "reviewers": [
-      "arminazimi",
-      "codex-agent",
-      "claude-agent"
-    ],
-    "method": "manual",
+    "observedAt": "2026-12-05",
+    "reviewedAt": "2026-12-08",
+    "reviewer": "ebb-gates@3",
+    "method": "imported",
+    "importer": "go-2",
+    "importerVersion": "231f9fcb",
     "checks": [
-      {"check": "schema", "result": "pass", "at": "2026-12-05", "tool": "review-trail@cee2d49"},
-      {"check": "schema", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1"},
-      {"check": "rule-cases", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1"},
-      {"check": "source-reachable", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1"},
-      {"check": "archive-verified", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@1"},
-      {"check": "claim-on-source", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1"},
-      {"check": "purl-canonical", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1"},
-      {"check": "range-sane", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1"},
-      {"check": "no-conflict", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1"},
-      {"check": "no-duplicate", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@1"},
-      {"check": "successor-valid", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@1"}
+      {
+        "check": "schema",
+        "result": "pass",
+        "at": "2026-12-08",
+        "tool": "ebb-gates@3"
+      },
+      {
+        "check": "rule-cases",
+        "result": "pass",
+        "at": "2026-12-08",
+        "tool": "ebb-gates@3"
+      },
+      {
+        "check": "source-reachable",
+        "result": "pass",
+        "at": "2026-12-08",
+        "tool": "ebb-gates@3"
+      },
+      {
+        "check": "archive-verified",
+        "result": "pass",
+        "at": "2026-12-08",
+        "tool": "ebb-gates@3"
+      },
+      {
+        "check": "claim-on-source",
+        "result": "pass",
+        "at": "2026-12-08",
+        "tool": "ebb-gates@3"
+      },
+      {
+        "check": "purl-canonical",
+        "result": "pass",
+        "at": "2026-12-08",
+        "tool": "ebb-gates@3"
+      },
+      {
+        "check": "range-sane",
+        "result": "pass",
+        "at": "2026-12-08",
+        "tool": "ebb-gates@3"
+      },
+      {
+        "check": "no-conflict",
+        "result": "pass",
+        "at": "2026-12-08",
+        "tool": "ebb-gates@3"
+      },
+      {
+        "check": "no-duplicate",
+        "result": "pass",
+        "at": "2026-12-08",
+        "tool": "ebb-gates@3"
+      },
+      {
+        "check": "successor-valid",
+        "result": "pass",
+        "at": "2026-12-08",
+        "tool": "ebb-gates@3"
+      },
+      {
+        "check": "claim-on-source",
+        "result": "pass",
+        "at": "2026-12-08",
+        "tool": "ebb-gates-authority@3"
+      }
     ]
   },
-  "x-npm": {
-    "package": "left-pad"
-  },
+  "confidence": "confirmed",
   "noDeadline": {
     "reason": "vendor-gives-no-date",
-    "source": "https://registry.npmjs.org/left-pad",
+    "source": "https://proxy.golang.org/github.com/!azure/go-autorest/autorest/azure/cli/@v/v0.4.7.mod",
     "checkedAt": "2026-12-05"
+  },
+  "noSuccessor": {
+    "reason": "vendor-names-none",
+    "source": "https://proxy.golang.org/github.com/!azure/go-autorest/autorest/azure/cli/@v/v0.4.7.mod"
+  },
+  "singleSource": {
+    "reason": "sole-publisher",
+    "note": "The module author publishes the applicable directive in go.mod. Go Packages displays upstream module metadata."
   }
 }
 ```

@@ -1,7 +1,7 @@
 import { isDeepStrictEqual } from "node:util";
 import { isIsoDate, type RegistryV2Rule } from "../../src/registry.js";
 import type { RuleLintIssue } from "../../src/rule-lint.js";
-import { gateVersion } from "./gates.js";
+import { authorityTool, gateVersion } from "./gates.js";
 import type { RuleChange, RuleCheck } from "./index.js";
 import type { GateRun } from "./machine/run.js";
 
@@ -9,16 +9,25 @@ function report(file: string, ruleId: string, message: string): RuleLintIssue {
   return { file, ruleId, line: 1, message, hint: "Record evidence and run tools/review-trail before committing." };
 }
 
+export function isMachineTool(tool: string): boolean {
+  return tool.startsWith("ebb-gates@") || tool.startsWith("ebb-gates-authority@");
+}
+
 function withoutChecks(rule: RegistryV2Rule) {
   const { checks: _checks, ...provenance } = rule.provenance;
   return { ...rule, provenance };
 }
 
+function withoutVerification(rule: RegistryV2Rule) {
+  const { confidence: _confidence, ...rest } = withoutChecks(rule);
+  const { reviewer: _reviewer, reviewedAt: _reviewedAt, ...provenance } = rest.provenance;
+  return { ...rest, provenance };
+}
+
 export function isAuxiliaryReviewChange(before: RuleChange["before"], rule: RegistryV2Rule): boolean {
   const prior = before as unknown as RegistryV2Rule | undefined;
   if (!prior || !isDeepStrictEqual(withoutChecks(prior), withoutChecks(rule))) return false;
-  const entries = (value: RegistryV2Rule) =>
-    (value.provenance.checks ?? []).filter(({ tool }) => tool.startsWith("ebb-gates@"));
+  const entries = (value: RegistryV2Rule) => (value.provenance.checks ?? []).filter(({ tool }) => isMachineTool(tool));
   return isDeepStrictEqual(entries(prior), entries(rule));
 }
 
@@ -30,41 +39,42 @@ export function gateTrailIssues(
   const issues: RuleLintIssue[] = [];
   const { reviewer, reviewedAt, checks = [] } = rule.provenance;
   const entries = evaluated.map(({ entry }) => entry);
-  const recorded = checks.filter(({ tool }) => tool === gateVersion);
-  // A legacy backfill may add a failing trail to an unchanged rule. Validate the results before
-  // accepting that one-time metadata update. Any change to the claim still requires passing gates.
-  const legacy = before as unknown as RegistryV2Rule | undefined;
-  const backfill =
-    legacy &&
-    !legacy.provenance.checks?.some(({ tool }) => tool.startsWith("ebb-gates@")) &&
-    isDeepStrictEqual(withoutChecks(legacy), withoutChecks(rule)) &&
-    isDeepStrictEqual(
-      legacy.provenance.checks ?? [],
-      checks.filter(({ tool }) => tool !== gateVersion),
-    );
+  const recorded = checks.filter(({ tool }) => tool === gateVersion || tool === authorityTool);
+  const prior = before as unknown as RegistryV2Rule | undefined;
+  const metadataOnly = prior && isDeepStrictEqual(withoutVerification(prior), withoutVerification(rule));
   if (!isDeepStrictEqual(recorded, entries)) {
     issues.push(report(file, rule.id, `Recorded results differ from ${gateVersion} on the checked-in evidence`));
   }
-  if (backfill) return issues;
+  const required = evaluated.filter(({ entry }) => entry.tool === gateVersion);
+  const blocked = required.filter(({ entry }) => entry.result !== "pass");
+  // A replay of unchanged historical evidence can record failures without renewing verification.
+  if (
+    blocked.length &&
+    metadataOnly &&
+    reviewer === prior.provenance.reviewer &&
+    reviewedAt === prior.provenance.reviewedAt
+  )
+    return issues;
   if (
     reviewer !== gateVersion ||
     entries.some(({ at }) => at !== reviewedAt) ||
-    rule.sources.some(({ accessedAt }) => accessedAt !== reviewedAt)
+    (!metadataOnly && rule.sources.some(({ accessedAt }) => accessedAt !== reviewedAt))
   ) {
-    issues.push(
-      report(file, rule.id, `Rule needs reviewer ${gateVersion} and matching review and source access dates`),
-    );
+    issues.push(report(file, rule.id, `Rule needs reviewer ${gateVersion} and matching verification and check dates`));
   }
-  for (const { entry, reason } of evaluated) {
-    if (entry.result !== "pass") issues.push(report(file, rule.id, `${entry.check}: ${reason}`));
-  }
+  for (const { entry, reason } of blocked) issues.push(report(file, rule.id, `${entry.check}: ${reason}`));
   return issues;
 }
 
 const trail: RuleCheck = ({ file, rule, before }) => {
   if (before) return {};
   const provenance = rule.provenance as RegistryV2Rule["provenance"] | undefined;
-  if (!provenance || provenance.reviewer !== gateVersion || !isIsoDate(provenance.reviewedAt)) {
+  if (
+    !provenance ||
+    provenance.reviewer !== gateVersion ||
+    !isIsoDate(provenance.reviewedAt) ||
+    !provenance.checks?.some(({ tool }) => tool === gateVersion)
+  ) {
     return { issues: [report(file, rule.id, `A new rule needs a review by ${gateVersion}`)] };
   }
   return {};

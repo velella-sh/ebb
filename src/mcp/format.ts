@@ -7,6 +7,7 @@ import { sourcesOf } from "../index.js";
 import { confidenceOf, type RuleConfidence } from "../confidence.js";
 import type { RegistryV2Rule } from "../registry.js";
 import { dataStatus } from "../data-status.js";
+import { findPackageFileSync } from "../package-files.js";
 
 export interface FormattedMatch extends CheckMatch {
   reviewer: string | null;
@@ -66,6 +67,14 @@ function buildProvenanceIndex(): Map<string, IndexedRuleMeta> {
     }
   }
 
+  if (!regDir) {
+    try {
+      regDir = findPackageFileSync("registry", import.meta.url);
+    } catch {
+      // A custom loader may provide rules without an on-disk registry.
+    }
+  }
+
   if (regDir) {
     const files = readdirSync(regDir).filter((f) => f.endsWith(".json") && !f.includes("lock") && !f.includes("shas"));
     for (const file of files) {
@@ -105,22 +114,21 @@ export function formatCheckResult(result: CheckResult): FormattedCheckResult {
 
   const formattedMatches: FormattedMatch[] = result.matches.map((match) => {
     const meta = index.get(match.ruleId);
-    const reviewer = meta?.reviewer ?? null;
+    let reviewer = meta?.reviewer ?? null;
     const reviewedAt = match.reviewedAt ?? meta?.reviewedAt ?? "";
-
-    if (reviewer) {
-      reviewerNames.add(reviewer);
-    }
 
     let matchSources = match.sources;
     try {
       const so = sourcesOf(match.ruleId);
+      reviewer = so.provenance?.reviewer ?? reviewer;
       if (so?.sources && so.sources.length > 0) {
         matchSources = so.sources as unknown as typeof match.sources;
       }
     } catch {
       // Keep match.sources on error
     }
+
+    if (reviewer) reviewerNames.add(reviewer);
 
     for (const source of matchSources) {
       if (source?.url) {

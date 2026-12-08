@@ -23,3 +23,5 @@ These retrospective records link to decisions in the release-candidate text and 
 - [0006 · Discover maintainer declarations at a fixed commit](https://velella.sh/ebb/spec/proposals/0006-declaration-discovery/)
 - [0007 · Project declared milestones with source and date fidelity](https://velella.sh/ebb/spec/proposals/0007-declaration-projection/)
 - [0008 · Clarify UTC day boundaries](https://velella.sh/ebb/spec/proposals/0008-calendar-days/)
+- [0009 · Verify and cache signed data releases](https://velella.sh/ebb/spec/proposals/0009-reader-verification/)
+- [0010 · Derive confidence from automated evidence verification](https://velella.sh/ebb/spec/proposals/0010-automated-evidence/)

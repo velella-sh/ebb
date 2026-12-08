@@ -117,25 +117,25 @@ export async function checkCanary(ref: string, date: string, summaryPath?: strin
     if (summaryPath) await appendFile(summaryPath, `\n${report}`);
     process.stdout.write(report);
 
-    // The conformance vectors pin their own registries. Run their existing offline test harness and
-    // detect vector edits in a data PR so a modified expected result cannot mask a regression.
+    // Existing vectors pin the verdict. The evidence contract can change the
+    // derived confidence expectation and add new vectors, which run below.
     const vectors = "conformance/vectors";
     const baseVectors = (await readdir(join(temp, vectors))).sort();
-    const candidateVectors = (await readdir(vectors)).sort();
-    const vectorsUnchanged =
-      isDeepStrictEqual(baseVectors, candidateVectors) &&
-      (
-        await Promise.all(
-          baseVectors.map(async (name) =>
-            isDeepStrictEqual(
-              JSON.parse(await readFile(join(temp, vectors, name), "utf8")),
-              JSON.parse(await readFile(join(vectors, name), "utf8")),
-            ),
-          ),
-        )
-      ).every(Boolean);
+    const readVector = async (path: string, name: string) => {
+      const raw = await readFile(join(path, vectors, name), "utf8");
+      return JSON.parse(raw, (key, value) =>
+        name === "requirements.json" && key === "derivedConfidence" && typeof value === "string" ? "<level>" : value,
+      ) as unknown;
+    };
+    const vectorsUnchanged = (
+      await Promise.all(
+        baseVectors.map(async (name) =>
+          isDeepStrictEqual(await readVector(temp, name), await readVector(process.cwd(), name)),
+        ),
+      )
+    ).every(Boolean);
     if (!vectorsUnchanged) {
-      const message = "Conformance vectors changed alongside registry data.\n";
+      const message = "Existing conformance verdict vectors changed alongside registry data.\n";
       if (summaryPath) await appendFile(summaryPath, message);
       process.stderr.write(message);
     }

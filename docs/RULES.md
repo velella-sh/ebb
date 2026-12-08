@@ -16,7 +16,7 @@ The format is `ebb.registry.v2`. Its JSON Schema is [`schemas/registry.v2.schema
 
 A rule names a component by its [Package URL](https://github.com/package-url/purl-spec) and its versions by a [VERS](https://github.com/package-url/vers-spec) range. It never says how to find the component in a project: that is the job of whoever reads the data, such as a scanner. So a rule is useful to any tool that knows a purl and a version. Choose the PURL type and namespace using the [identifier guide](https://velella.sh/ebb/identifiers/).
 
-## Manual rule reference and review
+## Draft a rule and verify its evidence
 
 This walkthrough follows one real rule, `npm.package.request.deprecated` ([below](#a-complete-rule)), from the notice that justifies it to the pull request that adds it. The reference sections explain each field; this is the order to work in.
 
@@ -45,7 +45,7 @@ Run `npm run new-rule` and supply the evidence you collected. To work by hand, u
 | `severity: "info"` | `"high"`, because the whole package is abandoned |
 | `replacement: "Replace with the replacement…"` | `"Native fetch or a maintained HTTP client"` |
 | `sources`: an `example.com` link | the npm page, with the title the page uses |
-| `provenance`: `reviewer: "unreviewed"`, today's dates | your handle, `observedAt` the day you read the source, `reviewedAt` the day you submit |
+| `provenance`: `reviewer: "unreviewed"`, today's dates | `observedAt` the day you read the source, plus the gate version and day from a passing replay |
 | no `deadline` | `"2020-02-11"`, when the source gives one |
 | no `migration` | constraints, ordered steps, and a verification command |
 | `usage`: `module: "<rule-id>"` | `module: "request"` |
@@ -86,7 +86,7 @@ $ git add registry/npm.json cases/npm.json
 $ git commit -m "feat(rules): add npm.package.request.deprecated"
 :::
 
-Put the evidence link in the description and record who or what verified the evidence.
+Put the evidence link in the description. The versioned gates record verification and CI checks the result before acceptance.
 
 ## A complete rule
 
@@ -240,8 +240,8 @@ Every rule carries review metadata in `provenance`. Automated review is accepted
 |---|---|---|
 | `observedAt` | yes | Day the evidence was read at its source (`YYYY-MM-DD`). |
 | `reviewedAt` | yes | Day the rule was reviewed (`YYYY-MM-DD`). Cannot precede `observedAt`. |
-| `reviewer` | yes | Primary reviewer handle (e.g. `arminazimi` or `codex-agent`). |
-| `reviewers` | no | Array of reviewer handles (`["arminazimi"]`). |
+| `reviewer` | yes | Versioned check-set identity (for example `ebb-gates@3`). Older records may contain historical reviewer names. |
+| `reviewers` | no | Optional list of historical verifier identities. |
 | `method` | yes | How the rule was produced: `manual` (curated directly), `imported` (drafted by an importer tool), or `upstream` (direct official platform feed). |
 | `importer` | no | Name of the importer tool when `method: "imported"` (e.g. `nodejs-schedule`, `endoflife-date`). |
 | `importerVersion` | no | Version string of the importer tool that drafted the rule. |
@@ -400,7 +400,7 @@ Provenance makes a rule auditable.
 |---|---|
 | `observedAt` | The date you last saw the claim at its source. |
 | `reviewedAt` | The date the rule was last checked against its sources. It must not be earlier than `observedAt`. |
-| `reviewer` | The person or automation that verified the evidence. |
+| `reviewer` | The versioned gate set that verified the evidence. |
 | `importer` | The importer that drafted the rule, when one did. Omit it for hand-written rules. |
 
 Dates are real calendar dates written `YYYY-MM-DD`; timestamps are rejected.
@@ -514,4 +514,4 @@ The hints must agree with `purl` and `vers`: `x-npm.package` is the package in `
 
 ## Drafting rules from sources
 
-Rules do not have to be typed by hand. [Importers](IMPORTERS.md) read an authoritative source such as the Node.js release schedule or npm's deprecation flags and draft rules for you to review.
+Rules do not have to be typed by hand. [Importers](IMPORTERS.md) read authoritative sources such as the Node.js release schedule and npm deprecation flags, then draft rules for the evidence gates.
