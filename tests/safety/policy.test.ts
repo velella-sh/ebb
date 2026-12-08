@@ -114,5 +114,9 @@ test("the committed weekly summary matches the accuracy page and rejects a diffe
     .map((line) => `<li>${line.slice(2)}</li>\n`)
     .join("");
   verifyPublishedCounts(html, summary);
+  assert.throws(
+    () => verifyPublishedCounts(html.replace("Rollbacks:", "<strong>Rollbacks:</strong>"), summary),
+    /Rollbacks/,
+  );
   assert.throws(() => verifyPublishedCounts(html, { ...summary, rollbacks: summary.rollbacks + 1 }), /Rollbacks/);
 });

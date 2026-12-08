@@ -41,11 +41,8 @@ export function renderSafety(page: string, summary: SafetySummary) {
 }
 
 export function verifyPublishedCounts(html: string, summary: SafetySummary) {
-  const items = [...html.matchAll(/<li(?:\s[^>]*)?>([\s\S]*?)<\/li>/giu)].map(([, item]) =>
-    item!
-      .replace(/<[^>]*>/gu, "")
-      .replace(/\s+/gu, " ")
-      .trim(),
+  const items = [...html.matchAll(/<li(?:\s[^>]*)?>([^<>]*)<\/li>/giu)].map(([, item]) =>
+    item!.replace(/\s+/gu, " ").trim(),
   );
   for (const [key, label] of labels) {
     const expected = `${label}: ${summary[key]}`;
