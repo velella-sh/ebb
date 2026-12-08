@@ -203,6 +203,9 @@ export function evaluateJsonPointer(doc: unknown, pointer: string): unknown {
 
 function dateMatches(expectedDeadline: string, actualValue: string): boolean {
   if (expectedDeadline === actualValue) return true;
+  // Compare UTC timestamps at the day precision used by the registry and the CLE importer.
+  if (/^\d{4}-\d{2}-\d{2}T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?Z$/u.test(actualValue))
+    return expectedDeadline === actualValue.slice(0, 10);
   // Year-month precision from source (e.g. "2027-10" matches "2027-10-31")
   if (/^\d{4}-\d{2}$/.test(actualValue) && expectedDeadline.startsWith(`${actualValue}-`)) return true;
   return false;
