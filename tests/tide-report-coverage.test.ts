@@ -175,3 +175,68 @@ test("the CLI rejects a release log that does not match the supplied bundle", as
     await rm(temporary, { recursive: true, force: true });
   }
 });
+
+test("the tide CLI selects a month and compares it with the preceding signed snapshot", async (t) => {
+  const dir = await mkdtemp(join(tmpdir(), "ebb-tide-comparison-"));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const logs = log("2027-12-15", "2028-01-27");
+  const previous = rule("march", "2028-03-10");
+  const current = rule("march", "2028-03-20");
+  const preload = `
+import { registerHooks, syncBuiltinESMExports } from "node:module";
+import childProcess from "node:child_process";
+const exec = childProcess.execFileSync;
+childProcess.execFileSync = (command, args, options) => {
+  if (command !== "gh") return exec(command, args, options);
+  if (args[1] !== "download" || args[2] !== "data-v2027.12.15") throw new Error("Unexpected release request");
+  return Buffer.alloc(0);
+};
+syncBuiltinESMExports();
+registerHooks({
+  load(url, context, nextLoad) {
+    if (url.endsWith("/site-data/releases.js")) return {
+      format: "module", shortCircuit: true,
+      source: ${JSON.stringify(`export async function readSiteReleaseLog() { return ${JSON.stringify(logs)}; }`)},
+    };
+    if (url.endsWith("/site-data/release.js")) return {
+      format: "module", shortCircuit: true,
+      source: ${JSON.stringify(`export async function readSiteRelease({version}) {
+        return version === "2027.12.15" ? ${JSON.stringify([previous])} : ${JSON.stringify([current])};
+      }`)},
+    };
+    return nextLoad(url, context);
+  },
+});`;
+  const run = (month: string, ...args: string[]) =>
+    spawnSync(
+      process.execPath,
+      [
+        "--import",
+        `data:text/javascript,${encodeURIComponent(preload)}`,
+        resolve("dist/tools/tide-report.js"),
+        "--month",
+        month,
+        "--data-version",
+        "2028.01.27",
+        "--bundle",
+        join(dir, "bundle.json"),
+        "--signature",
+        join(dir, "bundle.sig"),
+        "--sha256",
+        "b".repeat(64),
+        ...args,
+      ],
+      { encoding: "utf8" },
+    );
+  const result = run("2028-02", "--release-repository", "fixture/example");
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /2028\.01\.27/u);
+  assert.match(result.stdout, /2028-03-20/u);
+  assert.match(result.stdout, /2027\.12\.15/u);
+  const tooEarly = run("2027-12");
+  assert.equal(tooEarly.status, 1);
+  assert.match(tooEarly.stderr, /snapshot dated on or before/u);
+  const noBaseline = run("2028-01", "--previous-bundle", join(dir, "previous.json"));
+  assert.equal(noBaseline.status, 1);
+  assert.match(noBaseline.stderr, /two snapshots that bound the previous month/u);
+});
