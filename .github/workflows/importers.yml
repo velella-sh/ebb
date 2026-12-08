@@ -11,6 +11,9 @@ on:
         description: Run only the Kubernetes feature-gate and Helm chart importers
         type: boolean
         default: false
+      helm-chart:
+        description: Promote only one observed Helm chart by repository/name
+        type: string
       coverage-only:
         description: Run only the coverage reports
         type: boolean
@@ -19,12 +22,12 @@ on:
 permissions: {}
 
 concurrency:
-  group: ${{ inputs.k8s-helm-only && 'importers-k8s-helm' || 'importers' }}
+  group: ${{ (inputs.k8s-helm-only || inputs.helm-chart) && 'importers-k8s-helm' || 'importers' }}
   cancel-in-progress: false
 
 jobs:
   declared:
-    if: ${{ !inputs.coverage-only && !inputs.k8s-helm-only && vars.EBB_DECLARED_WEEKLY == 'true' }}
+    if: ${{ !inputs.coverage-only && !inputs.k8s-helm-only && !inputs.helm-chart && vars.EBB_DECLARED_WEEKLY == 'true' }}
     permissions:
       contents: write
       pull-requests: write
@@ -41,7 +44,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix: >-
-        ${{ fromJSON(inputs.k8s-helm-only
+        ${{ fromJSON((inputs.k8s-helm-only || inputs.helm-chart)
           && '{"include":[{"importer":"kubernetes-gates","ecosystem":"kubernetes"},{"importer":"helm-deprecated","ecosystem":"kubernetes"}]}'
           || '{"include":[
           {"importer":"ci-images-1","ecosystem":"ci-images"},
@@ -104,7 +107,7 @@ jobs:
           key: pypi-status-v1-${{ matrix.importer }}-${{ github.run_id }}
           restore-keys: pypi-status-v1-${{ matrix.importer }}-
       - name: Read the English Kubernetes gate front matter
-        if: matrix.importer == 'kubernetes-gates'
+        if: matrix.importer == 'kubernetes-gates' && !inputs.helm-chart
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: kubernetes/website
@@ -115,7 +118,8 @@ jobs:
       - name: Draft rules from the source
         id: generate
         if: >-
-          (matrix.importer != 'php-2' || vars.EBB_PACKAGIST_RANKED == 'true')
+          (!inputs.helm-chart || matrix.importer == 'helm-deprecated')
+          && (matrix.importer != 'php-2' || vars.EBB_PACKAGIST_RANKED == 'true')
           && (matrix.importer != 'go-2' || vars.EBB_GO_RANKED != 'true')
           && (matrix.importer != 'container-tags' || vars.EBB_CONTAINER_TAGS == 'true')
           && (!startsWith(matrix.importer, 'managed-')
@@ -124,6 +128,7 @@ jobs:
           IMPORTER: ${{ matrix.importer }}
           GH_TOKEN: ${{ contains(fromJSON('["actions-archived","container-tags","terraform-1"]'), matrix.importer) && github.token || '' }}
           PYPI_RANKED: ${{ vars.EBB_PYPI_RANKED }}
+          HELM_CHART: ${{ inputs.helm-chart }}
         run: |
           args=("$IMPORTER" --out drafts.json --source-hash source-hash)
           if [[ "$IMPORTER" == kubernetes-gates ]]; then
@@ -136,6 +141,15 @@ jobs:
             args+=(--record rustsec-recording.json)
           fi
           node dist/tools/importers/run.js "${args[@]}"
+          if [[ -n "$HELM_CHART" ]]; then
+            # Scope withdrawals as well as additions and changes to this observed identity.
+            jq -e --arg purl "pkg:generic/helm-chart/$HELM_CHART" '
+              .rules |= map(select(.purl == $purl))
+              | select(.rules | length == 1)
+              | .observedPurls = [$purl]
+            ' drafts.json > selected-draft.json
+            mv selected-draft.json drafts.json
+          fi
       - name: Record the importer observation
         if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
         env:
@@ -208,7 +222,7 @@ jobs:
   managed-parser-failures:
     needs: draft
     if: >-
-      ${{ always() && !inputs.k8s-helm-only && needs.draft.result == 'failure'
+      ${{ always() && !inputs.k8s-helm-only && !inputs.helm-chart && needs.draft.result == 'failure'
       && vars.EBB_MANAGED_CALENDARS == 'true'
       && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}
     runs-on: ubuntu-latest
@@ -265,7 +279,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix: >-
-        ${{ fromJSON(inputs.k8s-helm-only
+        ${{ fromJSON((inputs.k8s-helm-only || inputs.helm-chart)
           && '{"importer":["kubernetes-gates","helm-deprecated"]}'
           || '{"importer":[
           "ci-images-1", "cle", "container-official-images", "container-tags", "cpp-1",
@@ -288,6 +302,7 @@ jobs:
         id: observation
         if: >-
           github.ref == 'refs/heads/main'
+          && (!inputs.helm-chart || matrix.importer == 'helm-deprecated')
           && (matrix.importer != 'go-2' || vars.EBB_GO_RANKED != 'true')
           && (matrix.importer != 'php-2' || vars.EBB_PACKAGIST_RANKED == 'true')
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
@@ -301,15 +316,16 @@ jobs:
         with:
           importer: ${{ matrix.importer }}
           directory: ${{ runner.temp }}/importer-safety
+          persist-state: ${{ !inputs.helm-chart }}
       - name: Reconcile the verified registry pull request
-        if: steps.policy.outputs.decision != ''
+        if: steps.policy.outputs.decision == 'candidate' || (!inputs.helm-chart && steps.policy.outputs.decision != '')
         env:
           EBB_AUTOMATION_TOKEN: ${{ secrets.EBB_DATA_AUTOMATION_TOKEN }}
           IMPORTER: ${{ matrix.importer }}
         run: bash tools/safety/promote.sh "$IMPORTER" "$RUNNER_TEMP/importer-safety"
 
   candidates:
-    if: ${{ !inputs.k8s-helm-only && github.ref != 'refs/heads/main' }}
+    if: ${{ !inputs.k8s-helm-only && !inputs.helm-chart && github.ref != 'refs/heads/main' }}
     name: candidates (${{ matrix.importer }})
     needs: draft
     runs-on: ubuntu-latest
@@ -378,7 +394,7 @@ jobs:
         run: node dist/tools/importers/candidate-issues.js drafts.json --max-open 10
 
   disagreements:
-    if: ${{ !inputs.k8s-helm-only }}
+    if: ${{ !inputs.k8s-helm-only && !inputs.helm-chart }}
     name: source disagreements
     needs: draft
     runs-on: ubuntu-latest
@@ -408,7 +424,7 @@ jobs:
           if [ "$code" -ne 0 ] && [ "$code" -ne 10 ]; then exit "$code"; fi
 
   runtime-coverage:
-    if: ${{ !inputs.k8s-helm-only }}
+    if: ${{ !inputs.k8s-helm-only && !inputs.helm-chart }}
     name: runtime coverage
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -494,7 +510,7 @@ jobs:
           if-no-files-found: warn
 
   actions-coverage:
-    if: ${{ !inputs.k8s-helm-only }}
+    if: ${{ !inputs.k8s-helm-only && !inputs.helm-chart }}
     name: actions coverage
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -538,7 +554,7 @@ jobs:
           if-no-files-found: warn
 
   actions-inventory:
-    if: ${{ !inputs.coverage-only && !inputs.k8s-helm-only }}
+    if: ${{ !inputs.coverage-only && !inputs.k8s-helm-only && !inputs.helm-chart }}
     name: actions inventory
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -636,7 +652,7 @@ jobs:
           if-no-files-found: warn
 
   image-variants-draft:
-    if: ${{ !inputs.coverage-only && !inputs.k8s-helm-only }}
+    if: ${{ !inputs.coverage-only && !inputs.k8s-helm-only && !inputs.helm-chart }}
     name: draft official image variants
     runs-on: ubuntu-latest
     timeout-minutes: 10

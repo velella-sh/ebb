@@ -93,7 +93,7 @@ test("the weekly workflow runs every schedulable importer whose registry file ex
     .map((importer) => [importer.id, importer.ecosystem])
     .sort();
   function matrixOptions<T>(expression: string): [T, T] {
-    assert.match(expression, /fromJSON\(inputs\.k8s-helm-only/);
+    assert.match(expression, /fromJSON\(\(inputs\.k8s-helm-only \|\| inputs\.helm-chart\)/);
     const entries = expression.split("'").filter((entry) => entry.startsWith("{"));
     assert.equal(entries.length, 2);
     return [JSON.parse(entries[0]!) as T, JSON.parse(entries[1]!) as T];
