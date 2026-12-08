@@ -77,6 +77,8 @@ export async function writeMachineTrails(
         confidence.after[derived]++;
         if (previousConfidence === "likely" && derived === "confirmed" && ruleKind(rule, []) === "registry-flag")
           confidence.registryFlagsLikelyToConfirmed++;
+      } else if (passed) {
+        rule.confidence = gateConfidence(rule)!;
       }
       dirty ||= before !== JSON.stringify(rule);
     }

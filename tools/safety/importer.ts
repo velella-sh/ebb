@@ -56,7 +56,7 @@ export function applyBatch(registry: RegistryV2, drafts: DraftRegistry, plan: Re
         ...current?.provenance,
         ...draft.provenance,
         observedAt: current?.provenance.observedAt ?? draft.provenance.observedAt,
-        reviewers: current?.provenance.reviewers ?? [],
+        reviewers: current?.provenance.reviewers ?? draft.provenance.reviewers,
       },
     }) as unknown as RegistryV2Rule;
     existing.set(id, updated);
