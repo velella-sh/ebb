@@ -7,7 +7,7 @@ import { promisify } from "node:util";
 import { replayTimestamp } from "../archive-reference.js";
 import { loadRegistries } from "../check-sources.js";
 import { compare, type Drift } from "./compare.js";
-import type { Locators } from "./locator.js";
+import { type Locators, dateLocators } from "./locator.js";
 import { documentKey, freshCapture, prBody, updateDraftFiles, type Capture } from "./propose.js";
 import { type ScanResult, type ScanState, readPolicies } from "./scan.js";
 
@@ -88,7 +88,7 @@ export async function publish(
   const ruleRegistries = new Map(
     registries.flatMap(({ name, registry }) => registry.rules.map(({ id }) => [id, name])),
   );
-  const locators = JSON.parse(await readFile("tools/vendor-drift/locators.json", "utf8")) as Locators;
+  const locators = dateLocators(JSON.parse(await readFile("tools/vendor-drift/locators.json", "utf8")) as Locators);
   let openIssues: { body: string }[] | undefined;
   let issueCount = 0;
   let drafts = 0;

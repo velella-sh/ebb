@@ -8,14 +8,21 @@ import { containsDate, evidenceDates } from "../../tools/source-date.js";
 import { compare } from "../../tools/vendor-drift/compare.js";
 import { contentFingerprint } from "../../tools/vendor-drift/content.js";
 import { extract } from "../../tools/vendor-drift/extract.js";
-import { type Locator, type Locators, datedCoverage, validateLocators } from "../../tools/vendor-drift/locator.js";
+import {
+  type Locator,
+  type Locators,
+  dateLocators,
+  datedCoverage,
+  validateLocators,
+} from "../../tools/vendor-drift/locator.js";
 import { documentKey, prBody } from "../../tools/vendor-drift/propose.js";
 
 const LAMBDA = "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html";
 const registries = await loadRegistries("registry");
 const rules = registries.flatMap(({ registry }) => registry.rules);
 const byId = new Map(rules.map((rule) => [rule.id, rule]));
-const locators = JSON.parse(await readFile("tools/vendor-drift/locators.json", "utf8")) as Locators;
+const configuredLocators = JSON.parse(await readFile("tools/vendor-drift/locators.json", "utf8")) as Locators;
+const locators = dateLocators(configuredLocators);
 const sources = JSON.parse(await readFile("tests/fixtures/vendor-drift/sources.json", "utf8")) as Record<
   string,
   string
@@ -59,7 +66,7 @@ test("dated rule coverage never drops or leaves new citations behind", async () 
 });
 
 test("locator validation rejects unknown rules and uncited source URLs", () => {
-  validateLocators(locators, rules);
+  validateLocators(configuredLocators, rules);
   assert.throws(
     () => validateLocators({ [LAMBDA]: [{ ...selector, targets: [{ ...target, ruleId: "missing-rule" }] }] }, rules),
     /Unknown rule/,

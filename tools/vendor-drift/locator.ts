@@ -11,8 +11,17 @@ type Selector =
   | { kind: "html-table"; lineHeader: string; dateHeader: string; dateFormat?: "month-first" | "iso-range-end" }
   | { kind: "text-near"; pattern: string; requiredText?: string; policySource?: string };
 
-export type Locator = Selector & { targets: Target[] };
+export type Locator = Selector & { targets: Target[]; claimOnly?: true };
 export type Locators = Record<string, Locator[]>;
+
+/** Date monitoring ignores selectors used only to replay undated lifecycle claims. */
+export function dateLocators(locators: Locators): Locators {
+  return Object.fromEntries(
+    Object.entries(locators)
+      .map(([url, selectors]) => [url, selectors.filter(({ claimOnly }) => !claimOnly)] as const)
+      .filter(([, selectors]) => selectors.length),
+  );
+}
 
 export function validateLocators(locators: Locators, rules: readonly RegistryV2Rule[]): void {
   const byId = new Map(rules.map((rule) => [rule.id, rule]));

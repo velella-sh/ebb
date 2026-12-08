@@ -5,7 +5,7 @@ import { fetchObservation, isBotChallenge, loadRegistries } from "../check-sourc
 import type { SourceLock } from "../check-sources.js";
 import { compare, type Drift } from "./compare.js";
 import { contentFingerprint } from "./content.js";
-import { type Locator, type Locators, validateLocators } from "./locator.js";
+import { type Locator, type Locators, dateLocators, validateLocators } from "./locator.js";
 import { documentKey } from "./propose.js";
 
 export interface ScanState {
@@ -54,7 +54,7 @@ export async function scan(state: ScanState, day: string, fixtures?: string): Pr
   validateLocators(locators, [...rules.values()]);
   const lock = JSON.parse(await readFile("registry/sources.lock.json", "utf8")) as SourceLock;
   const results: ScanResult[] = [];
-  for (const [source, selectors] of Object.entries(locators)) {
+  for (const [source, selectors] of Object.entries(dateLocators(locators))) {
     let content: string;
     if (fixtures) {
       try {
