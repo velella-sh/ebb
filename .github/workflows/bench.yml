@@ -9,7 +9,6 @@ on:
 
 permissions:
   contents: read
-  actions: read
 
 concurrency:
   group: bench-${{ github.ref }}
@@ -23,29 +22,31 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
+          fetch-depth: 2
           persist-credentials: false
-      - uses: $/.github/actions/setup
+      - uses: ./.github/actions/setup
         with:
           node-version: "22"
           cache: npm
-      - name: Run benchmarks
+      - name: Run benchmarks on the pull request base
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          EBB_BENCH_RUNNER: ubuntu-latest
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/ebb-benchmark-base" "$BASE_SHA"
+          cd "$RUNNER_TEMP/ebb-benchmark-base"
+          npm ci
+          GITHUB_SHA="$BASE_SHA" npm run bench
+      - name: Run benchmarks on the checked-out revision
         env:
           EBB_BENCH_RUNNER: ubuntu-latest
         run: npm run bench
-      - name: Fetch previous main baseline
-        if: github.event_name == 'pull_request'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          mkdir -p baseline
-          LATEST_RUN=$(gh run list --workflow Benchmark --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId' || true)
-          if [ -n "$LATEST_RUN" ] && [ "$LATEST_RUN" != "null" ]; then
-            gh run download "$LATEST_RUN" --name bench-results --dir baseline || echo "No previous baseline artifact found."
-          fi
       - name: Check for performance regressions
         if: github.event_name == 'pull_request'
         run: |
-          node dist/tools/bench-compare.js bench-results.json baseline/bench-results.json --threshold 0.20
+          node dist/tools/bench-compare.js bench-results.json \
+            "$RUNNER_TEMP/ebb-benchmark-base/bench-results.json" --threshold 0.20
       - name: Upload benchmark results
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
