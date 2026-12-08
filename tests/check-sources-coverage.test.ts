@@ -401,6 +401,18 @@ test("a completed observation does not wait for transport cancellation", { timeo
   assert.equal(result.status, 200);
 });
 
+test("source deadlines settle stalled headers and bodies", { timeout: 1_000 }, async () => {
+  const stalledHeaders: typeof fetch = async () => new Promise(() => {});
+  const stalledBody: typeof fetch = async () => new Response(new ReadableStream());
+  for (const fetchFn of [stalledHeaders, stalledBody]) {
+    for (const url of [`${base}/stall`, "https://github.com/o/r/blob/main/a.json"]) {
+      const result = await fetchObservation(url, 20, 1, undefined, true, undefined, fetchFn);
+      assert.equal(result.status, null);
+      assert.match(result.error ?? "", /timed out after 20 ms/);
+    }
+  }
+});
+
 function fakeRunner(existing: IssueRecord[], withMutators = true) {
   const log: string[] = [];
   const runner: IssueRunner = {

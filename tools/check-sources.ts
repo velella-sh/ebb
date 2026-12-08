@@ -635,6 +635,24 @@ export function normalizeGitHubBlobUrl(url: string): { owner: string; repo: stri
   return { owner: match[1]!, repo: match[2]!, ref: match[3]!, path: match[4]! };
 }
 
+// Keep the event loop alive until each response finishes or its deadline expires.
+async function withSourceTimeout<T>(timeoutMs: number, read: (signal: AbortSignal) => Promise<T>): Promise<T> {
+  const controller = new AbortController();
+  const reason = new Error(`Source request timed out after ${timeoutMs} ms`);
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const deadline = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => {
+      controller.abort(reason);
+      reject(reason);
+    }, timeoutMs);
+  });
+  try {
+    return await Promise.race([read(controller.signal), deadline]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 export async function fetchGitHubFileViaApi(
   url: string,
   token?: string | undefined,
@@ -653,27 +671,29 @@ export async function fetchGitHubFileViaApi(
   if (tok) headers.authorization = `Bearer ${tok}`;
 
   try {
-    const res = await fetchFn(apiUrl, { headers, signal: AbortSignal.timeout(timeoutMs) });
-    if (res.status === 404) {
-      return { status: 404, finalUrl: url, title: null, error: "File not found via GitHub API" };
-    }
-    if (res.status === 403 || res.status === 429) {
-      return { status: res.status, finalUrl: url, title: null, error: `GitHub API rate limited (${res.status})` };
-    }
-    if (!res.ok) {
-      return { status: res.status, finalUrl: url, title: null, error: `GitHub API error ${res.status}` };
-    }
-    const data = (await res.json()) as { content?: string; encoding?: string; name?: string };
-    let content = "";
-    if (data.encoding === "base64" && data.content) {
-      content = Buffer.from(data.content.replace(/\s+/g, ""), "base64").toString("utf8");
-    }
-    return {
-      status: 200,
-      finalUrl: url,
-      title: `${owner}/${repo}: ${data.name ?? path}`,
-      contentSnippet: content,
-    };
+    return await withSourceTimeout(timeoutMs, async (signal): Promise<SourceObservation> => {
+      const res = await fetchFn(apiUrl, { headers, signal });
+      if (res.status === 404) {
+        return { status: 404, finalUrl: url, title: null, error: "File not found via GitHub API" };
+      }
+      if (res.status === 403 || res.status === 429) {
+        return { status: res.status, finalUrl: url, title: null, error: `GitHub API rate limited (${res.status})` };
+      }
+      if (!res.ok) {
+        return { status: res.status, finalUrl: url, title: null, error: `GitHub API error ${res.status}` };
+      }
+      const data = (await res.json()) as { content?: string; encoding?: string; name?: string };
+      let content = "";
+      if (data.encoding === "base64" && data.content) {
+        content = Buffer.from(data.content.replace(/\s+/g, ""), "base64").toString("utf8");
+      }
+      return {
+        status: 200,
+        finalUrl: url,
+        title: `${owner}/${repo}: ${data.name ?? path}`,
+        contentSnippet: content,
+      };
+    });
   } catch (err) {
     return { status: null, finalUrl: url, title: null, error: (err as Error).message };
   }
@@ -697,46 +717,48 @@ export async function fetchObservation(
   let last: SourceObservation = { status: null, finalUrl: null, title: null, error: "not attempted" };
   for (let attempt = 0; attempt < maxRetries; attempt++) {
     try {
-      const response = await fetchFn(url, {
-        redirect: "follow",
-        headers: {
-          "user-agent": "ebb-source-check (+https://github.com/velella-sh/ebb)",
-          accept: "text/html,application/xhtml+xml,application/json,*/*;q=0.8",
-          // Ask for English so a localized redirect or title does not look like a moved source.
-          "accept-language": "en-US,en;q=0.9",
-        },
-        signal: AbortSignal.timeout(timeoutMs),
-      });
+      const { observation, retryAfter } = await withSourceTimeout(timeoutMs, async (signal) => {
+        const response = await fetchFn(url, {
+          redirect: "follow",
+          headers: {
+            "user-agent": "ebb-source-check (+https://github.com/velella-sh/ebb)",
+            accept: "text/html,application/xhtml+xml,application/json,*/*;q=0.8",
+            // Ask for English so a localized redirect or title does not look like a moved source.
+            "accept-language": "en-US,en;q=0.9",
+          },
+          signal,
+        });
 
-      const finalUrl = response.url || url;
-      const redirected = response.redirected || normalizeUrl(url) !== normalizeUrl(finalUrl);
+        const finalUrl = response.url || url;
+        const redirected = response.redirected || normalizeUrl(url) !== normalizeUrl(finalUrl);
 
-      let head = "";
-      const reader = response.body?.getReader();
-      if (reader) {
-        const decoder = new TextDecoder();
-        while (head.length < maxTextLength) {
-          const { done, value } = await reader.read();
-          if (done) break;
-          head += decoder.decode(value, { stream: true });
-          if (TITLE.test(head) && !includeSnippet) break;
+        let head = "";
+        const reader = response.body?.getReader();
+        if (reader) {
+          const decoder = new TextDecoder();
+          while (head.length < maxTextLength) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            head += decoder.decode(value, { stream: true });
+            if (TITLE.test(head) && !includeSnippet) break;
+          }
+          // The snippet is complete. A stalled transport cancellation must not block the report.
+          void reader.cancel().catch(() => undefined);
         }
-        // The snippet is complete. A stalled transport cancellation must not block the report.
-        void reader.cancel().catch(() => undefined);
-      }
-      const title = TITLE.exec(head)?.[1]?.replace(/\s+/g, " ").trim() ?? null;
-      last = {
-        status: response.status,
-        finalUrl,
-        title,
-        ...(includeSnippet && redirected ? { redirected: true } : {}),
-        ...(includeSnippet && head ? { contentSnippet: head } : {}),
-      };
-
-      if (response.status === 429 || response.status === 503 || response.status >= 500) {
+        const title = TITLE.exec(head)?.[1]?.replace(/\s+/g, " ").trim() ?? null;
+        const observation: SourceObservation = {
+          status: response.status,
+          finalUrl,
+          title,
+          ...(includeSnippet && redirected ? { redirected: true } : {}),
+          ...(includeSnippet && head ? { contentSnippet: head } : {}),
+        };
+        return { observation, retryAfter: response.headers.get("retry-after") };
+      });
+      last = observation;
+      if (last.status !== null && (last.status === 429 || last.status >= 500)) {
         if (attempt < maxRetries - 1) {
           let retryDelayMs = Math.min(500 * Math.pow(2, attempt), 4000);
-          const retryAfter = response.headers.get("retry-after");
           if (retryAfter) {
             const parsedSeconds = Number(retryAfter);
             if (!Number.isNaN(parsedSeconds) && parsedSeconds > 0) {
