@@ -3,7 +3,7 @@ name: Weekly NuGet promotion
 on:
   schedule:
     - cron: "43 5 * * 2"
-  workflow_dispatch:
+  workflow_dispatch: {}
 
 permissions: {}
 
