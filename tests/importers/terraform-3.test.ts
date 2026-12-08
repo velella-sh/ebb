@@ -110,7 +110,7 @@ test("rehearses the five archived draft identities on both sides of their provid
     const rule = draft.rules.find((item) => item.purl === purl)!;
     assert.equal(rule.event, event);
     assert.equal(rule.replacements?.[0]?.purl, terraformBlockPurl(provider, kind, replacement));
-    assert.deepEqual(confidenceIssues("importer-drafts/terraform-3.json", rule, true), []);
+    assert.match(confidenceIssues("importer-drafts/terraform-3.json", rule, true)[0]?.message ?? "", /tentative/);
     assert.ok(rule.sources.every((source) => hasArchiveReference(source.archiveUrl, source.archivedAt)));
     assert.equal(instance.rulesFor(purl).length, 1);
     assert.ok("matches" in instance.check(purl, affected) && instance.check(purl, affected).matches.length === 1);

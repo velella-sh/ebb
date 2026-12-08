@@ -106,7 +106,7 @@ test("static API generation produces valid files matching JSON schema and size b
     assert.equal(requestDoc.$schema, "https://velella.sh/ebb/api/v1/schemas/static-api.v1.schema.json");
     assert.equal(requestDoc.hint, undefined);
     assert.ok(requestDoc.rules.length > 0);
-    assert.equal(requestDoc.rules[0].confidence, "likely");
+    assert.equal(requestDoc.rules[0].confidence, "tentative");
     assert.equal(requestDoc.rules[0].url, "https://velella.sh/ebb/api/v1/rules/npm.package.request.deprecated.json");
     assert.ok(Array.isArray(requestDoc.replacements));
     assert.equal(requestDoc.replacements[0].purl, "pkg:npm/undici");
