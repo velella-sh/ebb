@@ -24,11 +24,14 @@ jobs:
       - uses: ./.github/actions/setup
       - run: npm run build --silent
       - name: Refresh the 1,000 ranked chart identities
-        run: node dist/tools/importers/selection/helm-top.js "$(date -u +%F)" "$RUNNER_TEMP/helm-top.json" --refresh
+        run: |
+          selection=tools/importers/selection/helm-top.json
+          node dist/tools/importers/selection/helm-top.js "$(date -u +%F)" "$selection" --refresh
+          node_modules/.bin/biome format --write "$selection"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: helm-selection
-          path: ${{ runner.temp }}/helm-top.json
+          path: tools/importers/selection/helm-top.json
           if-no-files-found: error
 
   propose:
