@@ -7,7 +7,9 @@ permalink: /size/
 
 # Package Size and Budget
 
-The npm package has no runtime dependencies. The machine-gate backfill adds the check results of 2,919 rules to the packed registry and site data. The initial measurement was 816,029 bytes packed, 11,339,442 unpacked, 483,829 for the gzipped static API aggregate, and 22,371,928 for site data. CI enforces both limits in [package.json](https://github.com/velella-sh/ebb/blob/main/package.json). The compressed npm tarball may be at most 830,000 bytes (`ebb.sizeBudget`). Its extracted files may total at most 11,500,000 bytes (`ebb.unpackedSizeBudget`).
+The npm package has no runtime dependencies. Its byte limits grow with the number and kind of rules. The packed limit is 550,000 bytes plus 360 bytes per registry-flag rule and 480 bytes per vendor-page rule, capped at 32 MiB. The unpacked limit is 2,200,000 bytes plus 4,700 and 5,500 bytes per rule respectively. The [December 2026 projection](https://github.com/velella-sh/ebb/blob/main/metrics/size/projection-2026-12.json) measured about 3,021 and 3,517 JSON bytes per rule, before the verdict index and release overhead. Its 100,000-rule full-format scenario used about 26 MiB packed, leaving room below the hard limit while bounding consumer download size.
+
+The largest registry-flag rule measured 94,376 bytes and the largest vendor-page rule measured 6,674 bytes. Individual rule limits are 100,000 and 8,000 bytes respectively. CI applies both the per-rule limits and the staged npm package limits.
 
 Consumers can import `@velella/ebb/data/<ecosystem>` to bundle a single ecosystem. See the [dated performance measurements](/benchmarks/) for application bundle sizes and timings.
 
@@ -21,7 +23,11 @@ The command measures the same staged package prepared for release by `npm run pa
 
 The [package diet decision](/decisions/package-diet-budget/) records the baseline and savings. Earlier decisions cover [infrastructure](/decisions/infrastructure-size-budget/), [compatibility](/decisions/compatibility-size-budget/), [conformance](/decisions/conformance-size-budget/), [PURL aliases](/decisions/purl-alias-size-budget/), [successors](/decisions/successor-data-budget/), and the [lifecycle badge](/decisions/lifecycle-badge-size-budget/).
 
-The published [`@velella/ebb@0.2.2` tarball](https://registry.npmjs.org/@velella/ebb/-/ebb-0.2.2.tgz) measured 781,977 packed bytes, 8,873,195 unpacked bytes, and 404 files. The unpacked size and file count match the [npm registry metadata](https://registry.npmjs.org/@velella%2febb/0.2.2). The tagged release stays within both limits above.
+The published [`@velella/ebb@0.2.2` tarball](https://registry.npmjs.org/@velella/ebb/-/ebb-0.2.2.tgz) measured 781,977 packed bytes, 8,873,195 unpacked bytes, and 404 files. The unpacked size and file count match the [npm registry metadata](https://registry.npmjs.org/@velella%2febb/0.2.2). These are historical measurements for the tagged release.
+
+## Registry format in 0.2.4
+
+Starting in 0.2.4, the ecosystem documents under `registry/*.json` in the npm package will use a compact representation. For the full registry shape, import `data` or `rules` from `@velella/ebb/data/<ecosystem>`. The package root continues to return the same results. The repository registry files, static API, and signed data releases keep the full format.
 
 ## Package Contents
 
@@ -47,7 +53,7 @@ The eval-task, source-heal, and source-report schemas serve repository tooling. 
 
 ## Raising a Budget
 
-Document why the increase is needed and the measured change. Update the affected `ebb.sizeBudget` or `ebb.unpackedSizeBudget` in `package.json`, then run `npm run size`. The release workflow checks both limits again against the exact published npm artifact.
+Document why the increase is needed and the measured change. Update the affected allowance in `ebb.npmSize` (or `ebb.sizeBudget` for the hard cap), then run `npm run size`. The report lists extracted bytes per registry file, including its verdict index. The release workflow checks the exact candidate tarball and confirms that npm serves those same bytes. It publishes the scale benchmark report with the release.
 
 The Kubernetes gate and Helm chart preview measured 4,665,768 unpacked npm bytes, 63,042 gzip API index bytes, and 8,910,823 site data bytes. The follow-up Helm import measured 4,815,268 unpacked bytes and 66,547 gzip API index bytes. The adjusted limits are 4,850,000 unpacked bytes, 66 KiB for the gzip API index, and 9 MiB for site data.
 

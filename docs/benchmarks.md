@@ -59,3 +59,17 @@ npm run size
 | Agent accuracy or deprecation-rate reduction | The [matrix](https://velella.sh/ebb/agent-evals/) labels each simulated result. The numerical quickstart claim has been removed pending published live comparisons. |
 | xeol migration duration | The [migration guide](https://velella.sh/ebb/from-xeol/) describes the workflow. The prior timing claim has been removed pending a versioned replay. |
 | VERS parser conformance | The [documented conformance cases](https://velella.sh/ebb/vers/) and CI tests measure compatibility with the pinned corpus. |
+
+
+## Installed-package scale benchmark
+
+`npm run bench:scale` installs the release tarball in a clean consumer directory and runs the public entry points against deterministic 10,000- and 30,000-rule registries. It measures the first `check()`, 1,000 warm checks, a `checkAll()` batch from a 2,000-dependency lockfile, the first `rulesFor()`, and MCP initialization. The report includes P99 (the slowest of seven samples), median, and peak RSS for each scenario. The first-check comparison also records a run with the verdict index disabled.
+
+The [Benchmark workflow](https://github.com/velella-sh/ebb/actions/workflows/bench.yml) enforces the budgets and uploads `bench-scale-results.json` with the dated measurements, runner and run link. The release workflow runs the same benchmark from the exact release tarball and includes its report with the release assets.
+
+The [December 8, 2026 run record](https://github.com/velella-sh/ebb/blob/main/metrics/size/packed-2026-12-08.json) measured the following first-check results on macOS arm64 with Node 22.23.1.
+
+| Rules | Indexed median | Full-registry median | Indexed peak RSS | Full-registry peak RSS |
+| --- | ---: | ---: | ---: | ---: |
+| 10,000 | 56.7 ms | 472.4 ms | 78.0 MiB | 168.1 MiB |
+| 30,000 | 90.6 ms | 1546.5 ms | 113.0 MiB | 342.1 MiB |

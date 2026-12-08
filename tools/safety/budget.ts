@@ -34,3 +34,27 @@ export function budget(diff: DraftDiff, registrySize: number) {
     carried: Object.fromEntries(changeKinds.map((kind) => [kind, diff[kind].length - batch[kind].length])),
   };
 }
+
+/** Test the actual candidate, then defer the last successful change until it fits. */
+export async function fitPackageBudget<T extends { promoted: string[] }>(
+  ids: readonly string[],
+  promote: (ids: readonly string[]) => Promise<T>,
+  packageErrors: (candidate: T) => Promise<readonly string[]>,
+) {
+  let selected = [...ids].sort((a, b) => a.localeCompare(b, "en"));
+  let candidate = await promote(selected);
+  const carried: string[] = [];
+  let reasons: readonly string[] = [];
+  while (candidate.promoted.length) {
+    const errors = await packageErrors(candidate);
+    if (!errors.length) break;
+    reasons = errors;
+    const promoted = new Set(candidate.promoted);
+    const last = selected.filter((id) => promoted.has(id)).at(-1);
+    if (!last) throw new Error("Package budget measured an unexpected promotion");
+    carried.unshift(last);
+    selected = selected.filter((id) => id !== last);
+    candidate = await promote(selected);
+  }
+  return { candidate, carried, reasons };
+}

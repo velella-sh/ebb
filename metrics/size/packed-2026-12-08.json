@@ -1,0 +1,270 @@
+{
+  "timestamp": "2026-12-08T15:49:59.980Z",
+  "nodeVersion": "v22.23.1",
+  "platform": "darwin",
+  "arch": "arm64",
+  "run": null,
+  "package": {
+    "version": "0.2.2",
+    "packedBytes": 920952,
+    "unpackedBytes": 12048106,
+    "byRegistry": [
+      {
+        "file": "registry/android.json",
+        "rules": 7,
+        "bytes": 30338,
+        "bytesPerRule": 4334
+      },
+      {
+        "file": "registry/ci-images.json",
+        "rules": 5,
+        "bytes": 20872,
+        "bytesPerRule": 4174
+      },
+      {
+        "file": "registry/container.json",
+        "rules": 94,
+        "bytes": 329148,
+        "bytesPerRule": 3502
+      },
+      {
+        "file": "registry/cpp.json",
+        "rules": 8,
+        "bytes": 31080,
+        "bytesPerRule": 3885
+      },
+      {
+        "file": "registry/dart.json",
+        "rules": 15,
+        "bytes": 68862,
+        "bytesPerRule": 4591
+      },
+      {
+        "file": "registry/database.json",
+        "rules": 196,
+        "bytes": 684125,
+        "bytesPerRule": 3490
+      },
+      {
+        "file": "registry/deno.json",
+        "rules": 8,
+        "bytes": 25047,
+        "bytesPerRule": 3131
+      },
+      {
+        "file": "registry/dotnet.json",
+        "rules": 827,
+        "bytes": 2870695,
+        "bytesPerRule": 3471
+      },
+      {
+        "file": "registry/elixir.json",
+        "rules": 7,
+        "bytes": 27756,
+        "bytesPerRule": 3965
+      },
+      {
+        "file": "registry/github-actions.json",
+        "rules": 120,
+        "bytes": 394239,
+        "bytesPerRule": 3285
+      },
+      {
+        "file": "registry/go.json",
+        "rules": 208,
+        "bytes": 618428,
+        "bytesPerRule": 2973
+      },
+      {
+        "file": "registry/infrastructure.json",
+        "rules": 22,
+        "bytes": 65893,
+        "bytesPerRule": 2995
+      },
+      {
+        "file": "registry/java.json",
+        "rules": 50,
+        "bytes": 162172,
+        "bytesPerRule": 3243
+      },
+      {
+        "file": "registry/kubernetes.json",
+        "rules": 294,
+        "bytes": 1119542,
+        "bytesPerRule": 3808
+      },
+      {
+        "file": "registry/nodejs.json",
+        "rules": 83,
+        "bytes": 292966,
+        "bytesPerRule": 3530
+      },
+      {
+        "file": "registry/npm.json",
+        "rules": 319,
+        "bytes": 1076640,
+        "bytesPerRule": 3375
+      },
+      {
+        "file": "registry/osv.json",
+        "rules": 2,
+        "bytes": 5388,
+        "bytesPerRule": 2694
+      },
+      {
+        "file": "registry/php.json",
+        "rules": 260,
+        "bytes": 769577,
+        "bytesPerRule": 2960
+      },
+      {
+        "file": "registry/python.json",
+        "rules": 184,
+        "bytes": 640152,
+        "bytesPerRule": 3479
+      },
+      {
+        "file": "registry/ruby.json",
+        "rules": 19,
+        "bytes": 71184,
+        "bytesPerRule": 3747
+      },
+      {
+        "file": "registry/rust.json",
+        "rules": 7,
+        "bytes": 26065,
+        "bytesPerRule": 3724
+      },
+      {
+        "file": "registry/scala.json",
+        "rules": 9,
+        "bytes": 35612,
+        "bytesPerRule": 3957
+      },
+      {
+        "file": "registry/serverless.json",
+        "rules": 138,
+        "bytes": 613158,
+        "bytesPerRule": 4443
+      },
+      {
+        "file": "registry/shell.json",
+        "rules": 8,
+        "bytes": 39877,
+        "bytesPerRule": 4985
+      },
+      {
+        "file": "registry/swift.json",
+        "rules": 6,
+        "bytes": 22587,
+        "bytesPerRule": 3765
+      },
+      {
+        "file": "registry/terraform.json",
+        "rules": 23,
+        "bytes": 129648,
+        "bytesPerRule": 5637
+      }
+    ]
+  },
+  "sampleCount": 7,
+  "budgets": {
+    "coldStart": {
+      "medianMs": 900,
+      "p99Ms": 1800,
+      "peakRssKiB": 230000
+    },
+    "check": {
+      "medianMs": 120,
+      "p99Ms": 300,
+      "peakRssKiB": 230000
+    },
+    "checkAll": {
+      "medianMs": 900,
+      "p99Ms": 1800,
+      "peakRssKiB": 260000
+    },
+    "rulesFor": {
+      "medianMs": 700,
+      "p99Ms": 1400,
+      "peakRssKiB": 230000
+    },
+    "mcpStart": {
+      "medianMs": 750,
+      "p99Ms": 1500,
+      "peakRssKiB": 160000
+    }
+  },
+  "fixtures": [
+    {
+      "rules": 10000,
+      "results": {
+        "coldStart": {
+          "medianMs": 56.713,
+          "p99Ms": 60.813,
+          "peakRssKiB": 79888
+        },
+        "check": {
+          "medianMs": 13.003,
+          "p99Ms": 18.069,
+          "peakRssKiB": 86592
+        },
+        "checkAll": {
+          "medianMs": 97.238,
+          "p99Ms": 144.033,
+          "peakRssKiB": 104352
+        },
+        "rulesFor": {
+          "medianMs": 30.415,
+          "p99Ms": 46.562,
+          "peakRssKiB": 80480
+        },
+        "mcpStart": {
+          "medianMs": 73.924,
+          "p99Ms": 79.883,
+          "peakRssKiB": 57152
+        }
+      },
+      "eagerColdStart": {
+        "medianMs": 472.389,
+        "p99Ms": 810.372,
+        "peakRssKiB": 172096
+      }
+    },
+    {
+      "rules": 30000,
+      "results": {
+        "coldStart": {
+          "medianMs": 90.572,
+          "p99Ms": 108.049,
+          "peakRssKiB": 115712
+        },
+        "check": {
+          "medianMs": 20.713,
+          "p99Ms": 36.172,
+          "peakRssKiB": 118800
+        },
+        "checkAll": {
+          "medianMs": 143.048,
+          "p99Ms": 216.651,
+          "peakRssKiB": 128560
+        },
+        "rulesFor": {
+          "medianMs": 78.384,
+          "p99Ms": 93.478,
+          "peakRssKiB": 113792
+        },
+        "mcpStart": {
+          "medianMs": 73.493,
+          "p99Ms": 80.917,
+          "peakRssKiB": 57184
+        }
+      },
+      "eagerColdStart": {
+        "medianMs": 1546.5,
+        "p99Ms": 2218.211,
+        "peakRssKiB": 350288
+      }
+    }
+  ]
+}

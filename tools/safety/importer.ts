@@ -7,10 +7,13 @@ import { diffDrafts, loadAcknowledged } from "../importers/diff.js";
 import type { DraftRegistry } from "../importers/types.js";
 import { promoteDrafts } from "../importers/promote.js";
 import { detectAnomalies, quarantine, sourceHash, type QuarantineEvent } from "./anomaly.js";
-import { budget, policy } from "./budget.js";
+import { budget, fitPackageBudget, policy } from "./budget.js";
 import { checkAccuracy } from "./accuracy.js";
 import { checkCanary } from "./canary.js";
 import { git } from "./git.js";
+import { packRelease } from "../pack-minify.js";
+import { packagedRegistries, readSizeBudget, registryPackageBudgets } from "../size-budget.js";
+import { packageBudgetErrors } from "../size.js";
 import { nextSwitch, type ImporterSwitch } from "./switches.js";
 
 export interface SafetyState {
@@ -108,15 +111,28 @@ async function makePlan(importer: string, dir: string, run: string, attempt: str
     const batch = plan.limited?.batch;
     if (batch && plan.decision.allow) {
       const ids = [...batch.added, ...batch.changed].map(({ id }) => id);
-      const candidate = await promoteDrafts(process.cwd(), registry, drafts, ids, day);
-      const withdrawals = plan.diff?.removed.map(({ id }) => id) ?? [];
-      clean = Object.keys(candidate.failed).length === 0;
-      const report = { promoted: candidate.promoted, failed: candidate.failed, carried: counts, withdrawals };
-      details += `\n${JSON.stringify(report)}`;
-      if (candidate.promoted.length) {
-        try {
-          await writeFile(path, `${JSON.stringify(candidate.registry, null, 2)}\n`);
-          execFileSync(process.execPath, ["dist/tools/site-data/pack-routes.js"], { stdio: "inherit" });
+      const packRoutes = () =>
+        execFileSync(process.execPath, ["dist/tools/site-data/pack-routes.js"], { stdio: "inherit" });
+      try {
+        const { candidate, carried, reasons } = await fitPackageBudget(
+          ids,
+          (selected) => promoteDrafts(process.cwd(), registry, drafts, selected, day),
+          async ({ registry: proposed }) => {
+            await writeFile(path, `${JSON.stringify(proposed, null, 2)}\n`);
+            packRoutes();
+            const pack = packRelease();
+            const limits = registryPackageBudgets(readSizeBudget(), packagedRegistries(pack.files));
+            return [...limits.ruleErrors, ...packageBudgetErrors(pack, limits)];
+          },
+        );
+        const withdrawals = plan.diff?.removed.map(({ id }) => id) ?? [];
+        clean = Object.keys(candidate.failed).length === 0;
+        const report = { promoted: candidate.promoted, failed: candidate.failed, carried: counts, withdrawals };
+        details += `\n${JSON.stringify(report)}`;
+        if (carried.length) {
+          details += `\nCarried ${carried.length} rule(s) for npm package size: ${carried.join(", ")}. ${reasons.join("; ")}`;
+        }
+        if (candidate.promoted.length) {
           const accuracy = await checkAccuracy("HEAD", process.env.GITHUB_STEP_SUMMARY);
           const canary = await checkCanary("HEAD", day, process.env.GITHUB_STEP_SUMMARY);
           clean &&= accuracy.passed && canary;
@@ -126,10 +142,10 @@ async function makePlan(importer: string, dir: string, run: string, attempt: str
             await writeFile(join(dir, "rule-count"), String(candidate.promoted.length));
             admitted = true;
           }
-        } finally {
-          await writeFile(path, original);
-          execFileSync(process.execPath, ["dist/tools/site-data/pack-routes.js"], { stdio: "inherit" });
         }
+      } finally {
+        await writeFile(path, original);
+        packRoutes();
       }
     } else {
       clean = false;

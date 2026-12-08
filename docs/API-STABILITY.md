@@ -36,6 +36,10 @@ What that check **does not** promise:
 | `@velella/ebb/data/load` | Data loading & preload | No | Runtime: `loadEcosystem`, `loadEcosystemSync`, `preload`, `purlToEcosystems`. |
 | `@velella/ebb/data/<ecosystem>` | Ecosystem data subpaths | No | 25 modules (`npm`, `python`, etc.) exporting `rules` (default and named), `data`, and `ecosystem`. |
 
+## Registry format in 0.2.4
+
+Starting in 0.2.4, the ecosystem documents under `registry/*.json` inside the npm tarball will use a compact format. Use `@velella/ebb/data/<ecosystem>` for full `data` and `rules` objects, or import `check()`, `checkAll()`, `rulesFor()`, and `sourcesOf()` from the package root. The static API and signed data releases continue to serve the full format.
+
 ## Experimental and `0.2.0` subpaths
 
 Resolved through the temporary `"./*"` export in [`package.json`](https://github.com/velella-sh/ebb/blob/main/package.json). These subpaths are **experimental** until `1.0` and are not tracked by [`api/ebb.api.md`](https://github.com/velella-sh/ebb/blob/main/api/ebb.api.md). Prefer importing `check`, `checkAll`, `rulesFor`, and `replacementFor` from `@velella/ebb` instead.

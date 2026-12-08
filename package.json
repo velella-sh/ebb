@@ -195,6 +195,7 @@
     "lint:rules": "npm run build --silent && node dist/tools/changed-rules.js --all",
     "check": "npm run format:check && npm test && node dist/tools/changed-rules.js --upstream",
     "bench": "npm run build --silent && node --input-type=module -e \"import { runAllBenchmarks } from './bench/run.ts'; runAllBenchmarks();\" && node dist/tools/mcp-start-ci-check.js",
+    "bench:scale": "npm run build --silent && node dist/bench/scale.bench.js",
     "check:sources": "npm run build --silent && node dist/tools/check-sources.js",
     "check:links": "npm run build --silent && node dist/tools/markdown.js --check-internal",
     "archive:sources": "npm run build --silent && node dist/tools/archive-sources.js",
@@ -209,8 +210,25 @@
     "node": ">=22"
   },
   "ebb": {
-    "sizeBudget": 830000,
-    "unpackedSizeBudget": 11500000,
+    "sizeBudget": 33554432,
+    "npmSize": {
+      "overhead": {
+        "packed": 550000,
+        "unpacked": 2200000
+      },
+      "perRule": {
+        "registry-flag": {
+          "packed": 360,
+          "unpacked": 4700,
+          "maxRuleBytes": 100000
+        },
+        "vendor-page": {
+          "packed": 480,
+          "unpacked": 5500,
+          "maxRuleBytes": 8000
+        }
+      }
+    },
     "siteDataBudget": 22649216,
     "staticApiBudgets": {
       "indexGzip": 184320,

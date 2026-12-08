@@ -30,7 +30,9 @@
     "evals/**/*.ts",
     ".github/action-canary/**/*.ts",
     "conformance/**/*.ts",
-    "action/**/*.ts"
+    "action/**/*.ts",
+    "bench/fixtures/**/*.ts",
+    "bench/scale.bench.ts"
   ],
   "exclude": ["dist", "node_modules"]
 }

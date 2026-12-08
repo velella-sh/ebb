@@ -7,6 +7,7 @@ import { generateSiteData } from "./site-data/generate.js";
 import { generateStaticApi } from "./static-api/generate.js";
 
 import { type PackFile, packRegistryJson, packRelease } from "./pack-minify.js";
+import { packagedRegistries, readSizeBudget, registryBytes, registryPackageBudgets } from "./size-budget.js";
 
 export function groupSizes(files: readonly PackFile[]): Array<[string, number]> {
   const groups = new Map([
@@ -82,13 +83,9 @@ export async function measureSize(options?: { apiDir?: string; siteDataDir?: str
   };
 }> {
   const pkgJson = JSON.parse(readFileSync("package.json", "utf-8"));
-  const { sizeBudget: budget, unpackedSizeBudget: unpackedBudget } = pkgJson.ebb as {
-    sizeBudget: number;
-    unpackedSizeBudget: number;
-  };
-  if (![budget, unpackedBudget].every((value) => Number.isSafeInteger(value) && value > 0)) {
-    throw new Error("Set positive integer ebb.sizeBudget and ebb.unpackedSizeBudget values in package.json");
-  }
+  const config = readSizeBudget();
+  // Validate fixed legacy budgets before staging, including lightweight consumer fixtures.
+  registryPackageBudgets(config, new Map());
   const apiBudgets = {
     indexGzip: pkgJson.ebb?.staticApiBudgets?.indexGzip ?? STATIC_API_BUDGETS.indexGzip,
     searchGzip: pkgJson.ebb?.staticApiBudgets?.searchGzip ?? STATIC_API_BUDGETS.searchGzip,
@@ -96,6 +93,11 @@ export async function measureSize(options?: { apiDir?: string; siteDataDir?: str
   };
 
   const pack = packRelease();
+  const registries = packagedRegistries(pack.files);
+  const { packed: budget, unpacked: unpackedBudget, ruleErrors } = registryPackageBudgets(config, registries);
+  for (const { file, rules, bytes, bytesPerRule } of registryBytes(pack.files, registries)) {
+    console.log(`${file}: ${bytes} bytes / ${rules} rules (${bytesPerRule} bytes/rule including index)`);
+  }
 
   // Top 10 largest files
   const topFiles = [...pack.files].sort((a, b) => b.size - a.size).slice(0, 10);
@@ -195,7 +197,7 @@ export async function measureSize(options?: { apiDir?: string; siteDataDir?: str
     `  Total size:        ${formatBytes(siteDataTotalBytes)} (${siteDataTotalFiles} files) (budget: ${formatBytes(siteDataBudget)})`,
   );
 
-  const budgetErrors = packageBudgetErrors(pack, { packed: budget, unpacked: unpackedBudget });
+  const budgetErrors = [...ruleErrors, ...packageBudgetErrors(pack, { packed: budget, unpacked: unpackedBudget })];
   let failed = budgetErrors.length > 0;
   for (const error of budgetErrors) console.error(`\n❌ Error: ${error}`);
   if (indexGzip > apiBudgets.indexGzip) {

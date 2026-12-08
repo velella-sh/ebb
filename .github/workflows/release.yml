@@ -34,6 +34,8 @@ jobs:
     outputs:
       version: ${{ steps.pack.outputs.version }}
       commit: ${{ steps.pack.outputs.commit }}
+      packed_budget: ${{ steps.pack.outputs.packed_budget }}
+      unpacked_budget: ${{ steps.pack.outputs.unpacked_budget }}
       prerelease: ${{ steps.channel.outputs.prerelease }}
       published: ${{ steps.npm-status.outputs.published }}
     steps:
@@ -88,8 +90,11 @@ jobs:
           cd "$destination"
           tarball="velella-ebb-$version.tgz"
           sha256sum "$tarball" > "$tarball.sha256"
-          echo "version=$version" >> "$GITHUB_OUTPUT"
-          echo "commit=$(git -C "$GITHUB_WORKSPACE" rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          {
+            node "$GITHUB_WORKSPACE/dist/tools/size-budget.js" "$GITHUB_WORKSPACE"
+            echo "version=$version"
+            echo "commit=$(git -C "$GITHUB_WORKSPACE" rev-parse HEAD)"
+          } >> "$GITHUB_OUTPUT"
 
       - name: Classify the release channel
         id: channel
@@ -124,7 +129,8 @@ jobs:
           results="$RUNNER_TEMP/exact-package-test.tap"
           EBB_TEST_TARBALL="$destination/$tarball" node --test --test-reporter=tap \
             dist/tests/exports/pack.test.js dist/tests/mcp/packed.test.js dist/tests/bridge/cli.test.js \
-            dist/tests/package-diet/offline.test.js dist/tests/package-diet/published.test.js | tee "$results"
+            dist/tests/package-diet/offline.test.js dist/tests/package-diet/published.test.js \
+            dist/tests/packed-trail.test.js | tee "$results"
           grep -Fxq '# skipped 0' "$results"
           (cd "$destination" && sha256sum --check "$tarball.sha256")
           {
@@ -135,6 +141,15 @@ jobs:
             grep -E '^# (tests|pass|fail|skipped) ' "$results"
             printf '```\n'
           } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Verify size and performance at scale from the exact tarball
+        env:
+          VERSION: ${{ steps.pack.outputs.version }}
+        run: |
+          tarball="$RUNNER_TEMP/npm-release/velella-ebb-$VERSION.tgz"
+          record="$RUNNER_TEMP/npm-release/size-and-scale-$VERSION.json"
+          node dist/bench/scale.bench.js "$record" "$tarball"
+          jq -r '"npm scale: \(.package.packedBytes) bytes packed, \(.package.unpackedBytes) unpacked. See size-and-scale-\(.package.version).json for per-registry bytes and 10,000/30,000-rule timings."' "$record" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Verify Kubernetes and Helm from the exact tarball
         shell: bash
@@ -318,11 +333,12 @@ jobs:
           exit 1
 
       - name: Verify npm tarball and registry provenance
+        env:
+          PACKED_BUDGET: ${{ needs.prepare.outputs.packed_budget }}
+          UNPACKED_BUDGET: ${{ needs.prepare.outputs.unpacked_budget }}
         shell: bash
         run: |
           candidate="$PWD/npm-release/velella-ebb-$VERSION.tgz"
-          packed_budget=$(jq -er .ebb.sizeBudget package.json)
-          unpacked_budget=$(jq -er .ebb.unpackedSizeBudget package.json)
           work=$(mktemp -d)
           cd "$work"
           npm pack "@velella/ebb@$VERSION"
@@ -332,8 +348,8 @@ jobs:
           packed=$(jq -er '.[0].size' candidate.json)
           unpacked=$(jq -er '.unpackedSize' published.json)
           files=$(jq -er '.fileCount' published.json)
-          test "$packed" -le "$packed_budget"
-          test "$unpacked" -le "$unpacked_budget"
+          test "$packed" -le "$PACKED_BUDGET"
+          test "$unpacked" -le "$UNPACKED_BUDGET"
           test "$unpacked" = "$(jq -er '.[0].unpackedSize' candidate.json)"
           test "$files" = "$(jq -er '.[0].entryCount' candidate.json)"
           printf 'npm @velella/ebb@%s: %s bytes packed, %s bytes unpacked, %s files\n' \
@@ -360,12 +376,25 @@ jobs:
             deno publish --allow-dirty
           fi
 
+      - name: Prepare release notes
+        run: |
+          notes="$RUNNER_TEMP/ebb-release-notes.md"
+          cat > "$notes" <<'EOF'
+          See the [canonical PURL migration note](https://velella.sh/ebb/migration-canonical-purls/) for identifier compatibility.
+          EOF
+          if [[ "$VERSION" == 0.2.3 ]]; then
+            cat >> "$notes" <<'EOF'
+
+          Starting in 0.2.4, registry JSON inside the npm package will use a compact format. Use `@velella/ebb/data/<ecosystem>` for the full registry or the package root for queries. The static API and signed data releases retain the full format.
+          EOF
+          fi
+
       - name: Create GitHub Release
         uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         with:
           tag_name: ${{ env.TAG }}
           generate_release_notes: true
-          body: ${{ startsWith(env.TAG, 'v0.') && 'See the [canonical PURL migration note](https://velella.sh/ebb/migration-canonical-purls/) for identifier compatibility.' || '' }}
+          body_path: ${{ runner.temp }}/ebb-release-notes.md
           draft: false
           prerelease: ${{ needs.prepare.outputs.prerelease == 'true' }}
           files: npm-release/*

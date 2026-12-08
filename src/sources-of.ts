@@ -4,6 +4,7 @@
  */
 
 import { getDataLoader } from "./data/load.js";
+import { decodeRegistry } from "./packed/compact-registry.js";
 import { BUNDLED_ECOSYSTEMS } from "./data/ecosystems.js";
 import { EbbError } from "./errors.js";
 import {
@@ -129,7 +130,7 @@ function bundledRegistry(ecosystem: string): RegistryV2 | undefined {
   try {
     const filePath = findPackageFileSync(`registry/${ecosystem}.json`, import.meta.url);
     const content = JSON.parse(readFileSync(filePath, "utf8"));
-    const validated = validateRegistryV2(content);
+    const validated = validateRegistryV2(decodeRegistry(content));
     registryCache.set(ecosystem, validated);
     return validated;
   } catch {

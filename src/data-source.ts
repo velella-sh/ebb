@@ -1,3 +1,7 @@
+import { fileURLToPath } from "node:url";
+import { decodeRegistry } from "./packed/compact-registry.js";
+import { readPackedIndex } from "./packed/packed-index.js";
+import { verdictReaders } from "./packed/verdict-rules.js";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -207,7 +211,7 @@ function readBundledSync(path: string): unknown {
     const ecosystem = /^registry\/([^/]+)\.json$/.exec(path)?.[1];
     if (ecosystem && Object.hasOwn(bundledRegistries, ecosystem)) return bundledRegistries[ecosystem];
   }
-  return JSON.parse(readFileSync(findPackageFileSync(path, import.meta.url), "utf8")) as unknown;
+  return decodeRegistry(JSON.parse(readFileSync(findPackageFileSync(path, import.meta.url), "utf8")));
 }
 
 let packedRoutes: PackedRoutes | undefined;
@@ -236,11 +240,12 @@ function bundledData(warnings: string[], ebbVersion: string): ActiveData {
   let cachedReviewedThrough: string | undefined;
   const cache = new Map<string, unknown>();
   const verifiedIds = new Map<string, Set<string>>();
+  const indexedIds = new Map<string, readonly { id: string }[]>();
   const readSync = (path: string): unknown => {
     if (!cache.has(path)) cache.set(path, readBundledSync(path));
     return cache.get(path);
   };
-  return {
+  const data: ActiveData = {
     info: {
       source: "bundled",
       version: ebbVersion,
@@ -264,13 +269,17 @@ function bundledData(warnings: string[], ebbVersion: string): ActiveData {
     hasBundledRule(id) {
       const digests = packagedMetadata()?.registryDigests;
       if (!digests) return false;
-      for (const [path, content] of cache) {
+      for (const ecosystem of BUNDLED_ECOSYSTEMS) {
+        const path = `registry/${ecosystem}.json`;
+        const content = cache.get(path) as { rules: { id: string }[] } | undefined;
+        const rules = indexedIds.get(path) ?? content?.rules;
+        if (!rules) continue;
         const index = BUNDLED_ECOSYSTEMS.findIndex((ecosystem) => path === `registry/${ecosystem}.json`);
         if (index < 0) continue;
         const offset = index * REGISTRY_DIGEST_WIDTH;
         let ids = verifiedIds.get(path);
         if (!ids) {
-          const sorted = (content as { rules: { id: string }[] }).rules.map((rule) => rule.id).sort();
+          const sorted = rules.map((rule) => rule.id).sort();
           const digest = Buffer.from(routeIdsDigest(sorted), "hex").toString("base64url");
           if (digests.slice(offset, offset + REGISTRY_DIGEST_WIDTH) !== digest) continue;
           ids = new Set(sorted);
@@ -284,6 +293,17 @@ function bundledData(warnings: string[], ebbVersion: string): ActiveData {
       return readSync(path);
     },
   };
+  if (!bundledRegistries && import.meta.url.startsWith("file:")) {
+    verdictReaders.set(data, (ecosystem) => {
+      const path = `registry/${ecosystem}.json`;
+      const rules = readPackedIndex(fileURLToPath(new URL(`./registry-index/${ecosystem}.json`, import.meta.url)), () =>
+        findPackageFileSync(path, import.meta.url),
+      );
+      if (rules) indexedIds.set(path, rules);
+      return rules;
+    });
+  }
+  return data;
 }
 
 /** Active data served from a verified bundle's files. */

@@ -1,0 +1,210 @@
+{
+  "seed": 3771,
+  "importerGrowth": {
+    "npm": 3000,
+    "python": 400,
+    "java": 400,
+    "dotnet": 800,
+    "php": 300,
+    "go": 300,
+    "rust": 200
+  },
+  "fields": {
+    "registry-flag": {
+      "rules": 1601,
+      "bytes": 4836301,
+      "maxRuleBytes": 94376,
+      "fieldBytes": {
+        "id": 104571,
+        "ecosystem": 29579,
+        "purl": 70619,
+        "vers": 90503,
+        "event": 32056,
+        "title": 90535,
+        "summary": 311149,
+        "severity": 29851,
+        "replacement": 25955,
+        "sources": 963818,
+        "provenance": 2061471,
+        "confidence": 35211,
+        "confidenceNote": 185735,
+        "replacements": 97857,
+        "noDeadline": 249892,
+        "noSuccessor": 127738,
+        "singleSource": 208207,
+        "deadline": 690,
+        "migration": 66707,
+        "usage": 9678,
+        "x-npm": 11077,
+        "requires": 141,
+        "x-python": 2922,
+        "x-pypi": 3735
+      }
+    },
+    "vendor-page": {
+      "rules": 1318,
+      "bytes": 4635665,
+      "maxRuleBytes": 6674,
+      "fieldBytes": {
+        "id": 62065,
+        "ecosystem": 29610,
+        "purl": 54395,
+        "vers": 43164,
+        "event": 29771,
+        "title": 75850,
+        "summary": 212366,
+        "severity": 22593,
+        "replacement": 36296,
+        "replacements": 197414,
+        "deadline": 27163,
+        "sources": 837480,
+        "provenance": 1786842,
+        "migration": 811096,
+        "confidence": 28254,
+        "confidenceNote": 135633,
+        "singleSource": 72116,
+        "noSuccessor": 64321,
+        "x-android": 225,
+        "x-release-line-deadlines": 10532,
+        "x-ical": 276,
+        "noDeadline": 18456,
+        "x-container-tags": 5570,
+        "x-ubuntu": 156,
+        "x-dart": 62,
+        "usage": 36259,
+        "x-usage": 140,
+        "x-github-actions": 8478,
+        "x-github-runners": 823,
+        "x-infrastructure": 658,
+        "x-java": 153,
+        "x-nodejs": 277,
+        "x-npm": 367,
+        "requires": 872,
+        "x-osv": 202,
+        "x-python": 3307,
+        "x-ruby": 27,
+        "x-scala": 55,
+        "x-release-line-sources": 155
+      }
+    }
+  },
+  "projections": [
+    {
+      "rules": 10000,
+      "rulesByEcosystem": {
+        "android": 8,
+        "ci-images": 6,
+        "container": 113,
+        "cpp": 10,
+        "dart": 18,
+        "database": 236,
+        "deno": 9,
+        "dotnet": 1956,
+        "elixir": 8,
+        "github-actions": 145,
+        "go": 610,
+        "infrastructure": 27,
+        "java": 541,
+        "kubernetes": 353,
+        "nodejs": 100,
+        "npm": 3990,
+        "osv": 2,
+        "php": 673,
+        "python": 702,
+        "ruby": 23,
+        "rust": 249,
+        "scala": 11,
+        "serverless": 166,
+        "shell": 9,
+        "swift": 7,
+        "terraform": 28
+      },
+      "full": {
+        "packedBytes": 3127264,
+        "unpackedBytes": 36257253
+      },
+      "compact": {
+        "packedBytes": 2309800,
+        "unpackedBytes": 26704678
+      }
+    },
+    {
+      "rules": 30000,
+      "rulesByEcosystem": {
+        "android": 25,
+        "ci-images": 18,
+        "container": 339,
+        "cpp": 29,
+        "dart": 54,
+        "database": 707,
+        "deno": 29,
+        "dotnet": 5867,
+        "elixir": 25,
+        "github-actions": 433,
+        "go": 1832,
+        "infrastructure": 79,
+        "java": 1623,
+        "kubernetes": 1060,
+        "nodejs": 300,
+        "npm": 11969,
+        "osv": 7,
+        "php": 2019,
+        "python": 2106,
+        "ruby": 69,
+        "rust": 746,
+        "scala": 33,
+        "serverless": 498,
+        "shell": 28,
+        "swift": 22,
+        "terraform": 83
+      },
+      "full": {
+        "packedBytes": 8559679,
+        "unpackedBytes": 105189081
+      },
+      "compact": {
+        "packedBytes": 5128733,
+        "unpackedBytes": 70720873
+      }
+    },
+    {
+      "rules": 100000,
+      "rulesByEcosystem": {
+        "android": 84,
+        "ci-images": 60,
+        "container": 1130,
+        "cpp": 96,
+        "dart": 181,
+        "database": 2356,
+        "deno": 96,
+        "dotnet": 19558,
+        "elixir": 84,
+        "github-actions": 1442,
+        "go": 6107,
+        "infrastructure": 264,
+        "java": 5409,
+        "kubernetes": 3534,
+        "nodejs": 998,
+        "npm": 39897,
+        "osv": 24,
+        "php": 6731,
+        "python": 7021,
+        "ruby": 228,
+        "rust": 2488,
+        "scala": 108,
+        "serverless": 1659,
+        "shell": 96,
+        "swift": 73,
+        "terraform": 276
+      },
+      "full": {
+        "packedBytes": 27555066,
+        "unpackedBytes": 346473193
+      },
+      "compact": {
+        "packedBytes": 14792919,
+        "unpackedBytes": 222855186
+      }
+    }
+  ]
+}

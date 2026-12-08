@@ -48,9 +48,13 @@ jobs:
         run: |
           node dist/tools/bench-compare.js bench-results.json \
             "$RUNNER_TEMP/ebb-benchmark-base/bench-results.json" --threshold 0.20
+      - name: Benchmark the installed npm tarball at 10,000 and 30,000 rules
+        run: node dist/bench/scale.bench.js
       - name: Upload benchmark results
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: bench-results
-          path: bench-results.json
+          path: |
+            bench-results.json
+            bench-scale-results.json
           if-no-files-found: error

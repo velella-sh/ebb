@@ -1,3 +1,4 @@
+import { fullRule, verdictReaders } from "./packed/verdict-rules.js";
 /**
  * `check(purlOrName, version, asOf?)`: one answer for a component's lifecycle status.
  * The result type stays small so a later stable model can extend it without breaking callers.
@@ -94,6 +95,17 @@ const allIndexedRules: RegistryV2Rule[] = [];
 let productCatalog: ProductRecord[] | undefined;
 /** The active data loader version sequence the current index was built from. */
 let indexedVersion = -1;
+const fullBuckets = new WeakMap<readonly RegistryV2Rule[], readonly RegistryV2Rule[]>();
+
+function fullBucket(bucket: readonly RegistryV2Rule[]): readonly RegistryV2Rule[] {
+  let rules = fullBuckets.get(bucket);
+  // A bucket can still grow as other ecosystems are indexed.
+  if (!rules || rules.length !== bucket.length) {
+    rules = bucket.map(fullRule);
+    fullBuckets.set(bucket, rules);
+  }
+  return rules;
+}
 
 function pushRule(index: Map<string, RegistryV2Rule[]>, identity: string, rule: RegistryV2Rule): void {
   const bucket = index.get(identity);
@@ -121,7 +133,7 @@ function ensureEcosystemsLoaded(ecosystems: Iterable<string>): void {
   let addedNew = false;
   for (const ecosystem of ecosystems) {
     if (loadedEcosystems.has(ecosystem)) continue;
-    const rules = loadEcosystemSync(ecosystem);
+    const rules = verdictReaders.get(getDataLoader())?.(ecosystem) ?? loadEcosystemSync(ecosystem);
     loadedEcosystems.add(ecosystem);
     addedNew = true;
     for (const rule of rules) {
@@ -131,8 +143,8 @@ function ensureEcosystemsLoaded(ecosystems: Iterable<string>): void {
       if (isComponentRule(rule)) pushRule(rulesByIdentity, identity, rule);
     }
   }
-  if (addedNew || productCatalog === undefined) {
-    productCatalog = productsFromRules(allIndexedRules);
+  if (addedNew) {
+    productCatalog = undefined;
   }
 }
 
@@ -145,7 +157,7 @@ function ensureEcosystemsLoaded(ecosystems: Iterable<string>): void {
  */
 export function rulesIndex(): Map<string, RegistryV2Rule[]> {
   ensureEcosystemsLoaded(BUNDLED_ECOSYSTEMS);
-  return rulesByIdentity!;
+  return new Map([...rulesByIdentity!].map(([key, rules]) => [key, rules.map(fullRule)]));
 }
 
 /**
@@ -156,7 +168,7 @@ export function rulesIndex(): Map<string, RegistryV2Rule[]> {
 export function resolveAllRulesForIdentity(identity: string): readonly RegistryV2Rule[] {
   const alias = registeredRuleAlias(identity);
   ensureEcosystemsLoaded(ruleEcosystems(identity, alias));
-  return allRulesByIdentity?.get(identity) ?? allRulesByIdentity?.get(alias ?? identity) ?? [];
+  return fullBucket(allRulesByIdentity?.get(identity) ?? allRulesByIdentity?.get(alias ?? identity) ?? []);
 }
 
 /**
@@ -165,7 +177,8 @@ export function resolveAllRulesForIdentity(identity: string): readonly RegistryV
  */
 function resolveProductName(name: string): string {
   ensureEcosystemsLoaded(BUNDLED_ECOSYSTEMS);
-  const ranked = rankProductsForName(name, productCatalog as ProductRecord[]);
+  productCatalog ??= productsFromRules(allIndexedRules);
+  const ranked = rankProductsForName(name, productCatalog);
   if (ranked.length === 0) throw new CheckError(`Unknown product "${name}".`);
   const widest = ranked[0] as ProductRecord;
   if (ranked.length === 1 || productVersionScopeCount(widest) > productVersionScopeCount(ranked[1] as ProductRecord)) {
@@ -183,11 +196,16 @@ function resolveProductName(name: string): string {
  * invalid purls throw.
  */
 export function resolveCandidateRules(purlOrName: string): readonly RegistryV2Rule[] {
-  return checkCandidates(purlOrName).rules;
+  return verdictCandidates(purlOrName).rules.map(fullRule);
 }
 
 /** Common lookup for direct and aliased results. @internal */
 export function checkCandidates(purlOrName: string): { rules: readonly RegistryV2Rule[]; matchedVia?: "alias" } {
+  const result = verdictCandidates(purlOrName);
+  return { ...result, rules: result.rules.map(fullRule) };
+}
+
+function verdictCandidates(purlOrName: string): { rules: readonly RegistryV2Rule[]; matchedVia?: "alias" } {
   if (purlOrName.toLowerCase().startsWith("pkg:")) {
     // User-typed PURLs may need recommended remediation (e.g. mixed-case qualifier keys).
     const identity = purlIdentity(parsePurl(normalizePurl(purlOrName)));
@@ -294,6 +312,7 @@ function toCheckMatch(
   asOf: string | undefined,
   matchedVia?: "alias",
 ): CheckMatch {
+  rule = fullRule(rule);
   const endOfLifeMonth = endOfLifeMonthFromRule(rule);
   const match: CheckMatch = {
     ruleId: rule.id,
@@ -383,7 +402,7 @@ export function check(purlOrName: string, version?: string, asOf?: string): Chec
 export function check(purlOrName: string, versionInput?: string, asOf?: string): CheckResult | VersionlessCheckResult {
   // Validate asOf even when no rule matches, so callers never see an unchecked day.
   if (asOf !== undefined) daysUntil(null, asOf);
-  const { rules: candidates, matchedVia } = checkCandidates(purlOrName);
+  const { rules: candidates, matchedVia } = verdictCandidates(purlOrName);
   const version = versionForCheck(purlOrName, versionInput);
   if (version === undefined) return checkWithoutVersion(candidates, asOf, matchedVia);
   const normalised = resolveVersionForCheck(purlOrName, version);
