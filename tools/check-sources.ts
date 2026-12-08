@@ -154,10 +154,8 @@ export class HostRateLimiter {
         q = [];
         this.queue.set(host, q);
       }
-      q.push(() => {
-        this.active.set(host, (this.active.get(host) ?? 0) + 1);
-        resolve(() => this.release(host));
-      });
+      // On release the queued request takes over the existing slot.
+      q.push(() => resolve(() => this.release(host)));
     });
   }
 

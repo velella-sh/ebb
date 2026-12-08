@@ -75,7 +75,7 @@ test("evaluateJsonPointer walks objects and arrays and rejects bad pointers", ()
   assert.throws(() => evaluateJsonPointer(doc, "a"), /must start with/);
 });
 
-test("HostRateLimiter queues requests beyond the per-host limit", async () => {
+test("HostRateLimiter queues requests and reopens slots after the queue drains", { timeout: 1_000 }, async () => {
   const limiter = new HostRateLimiter(1);
   assert.equal(limiter.maxPerHost, 1);
   const first = await limiter.acquire(`${base}/a`);
@@ -92,6 +92,8 @@ test("HostRateLimiter queues requests beyond the per-host limit", async () => {
   (await second)();
   (await third)();
   (await fourth)();
+  (await limiter.acquire(`${base}/after-queue`))();
+  (await limiter.acquire("not a url"))();
   const wide = new HostRateLimiter(2);
   const [one, two] = await Promise.all([wide.acquire(`${base}/1`), wide.acquire(`${base}/2`)]);
   one();
