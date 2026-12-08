@@ -1,10 +1,11 @@
 import assert from "node:assert/strict";
+import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { test } from "node:test";
-import type { RegistryV2Rule } from "../../src/registry.js";
+import { REGISTRY_V2_SCHEMA_VERSION, validateRegistryV2, type RegistryV2Rule } from "../../src/registry.js";
 import { gateSets, gateVersion, requiredGates } from "../../tools/rule-checks/gates.js";
 import { recordMachineTrail } from "../../tools/rule-checks/machine/backfill.js";
 import { recordedClaimPointers, registryClaim, type Capture } from "../../tools/rule-checks/machine/claim.js";
@@ -326,6 +327,79 @@ test("required outcomes are recomputed before a recorded trail can approve a rul
       passing.filter(({ entry }) => entry.result !== "pass"),
       [],
     );
+    const registryDir = join(root, "registry");
+    const registryFile = join(registryDir, "go.json");
+    const unverified = { ...rule("pkg:golang/example.com/unverified"), id: "go.module.unverified.deprecated" };
+    await mkdir(registryDir);
+    await writeFile(
+      registryFile,
+      JSON.stringify({
+        schemaVersion: REGISTRY_V2_SCHEMA_VERSION,
+        ecosystem: "go",
+        rules: [{ ...candidate, confidence: "likely" }, unverified],
+      }),
+    );
+    const cli = (...args: string[]) =>
+      spawnSync(process.execPath, [resolve("dist/tools/review-trail.js"), "--at", at, ...args], {
+        cwd: root,
+        encoding: "utf8",
+      });
+    const invalid = cli("--migrate-confidence");
+    assert.equal(invalid.status, 1);
+    assert.match(invalid.stderr, /requires an offline --baseline run/u);
+    const baseline = cli("--baseline", "--migrate-confidence", "--write");
+    assert.equal(baseline.status, 0, baseline.stderr);
+    const result = JSON.parse(baseline.stdout);
+    assert.deepEqual(result.changed, ["registry/go.json"]);
+    assert.equal(result.summary.registries.go.passed, 1);
+    assert.equal(result.summary.registries.go.blocked, 1);
+    assert.ok(result.failures[unverified.id]);
+    const written = validateRegistryV2(await readFile(registryFile, "utf8"));
+    assert.equal(written.rules[0]?.provenance.reviewer, gateVersion);
+    assert.equal(written.rules[0]?.confidence, "confirmed");
+    assert.deepEqual(JSON.parse(await readFile(join(root, "metrics/gates/baseline.json"), "utf8")), result.summary);
+    const confidence = JSON.parse(await readFile(join(root, "metrics/confidence/before-after.json"), "utf8"));
+    assert.deepEqual(confidence.after, { confirmed: 1, likely: 0, tentative: 1 });
+    assert.equal(confidence.registryFlagsLikelyToConfirmed, 1);
+    const git = (...args: string[]) => execFileSync("git", args, { cwd: root });
+    git("init", "--quiet");
+    git("add", "registry/go.json");
+    git(
+      "-c",
+      "user.name=Fixture",
+      "-c",
+      "user.email=fixture@example.test",
+      "-c",
+      "commit.gpgsign=false",
+      "commit",
+      "--quiet",
+      "-m",
+      "Record fixture",
+    );
+    const recording = join(root, "response.json");
+    const response = {
+      schemaVersion: "ebb.importer-recording.v1",
+      importer: "go-fixture",
+      recordedAt: at,
+      responses: [
+        { url: go, body: flagged, sha256: live.sha256 },
+        { url: "https://example.test/unavailable", error: "HTTP 404" },
+      ],
+    };
+    const noWrite = cli("--base", "HEAD", "--recording", recording, candidate.id);
+    assert.equal(noWrite.status, 1);
+    assert.match(noWrite.stderr, /--recording requires --write/u);
+    await writeFile(recording, JSON.stringify({ ...response, synthetic: true }));
+    const synthetic = cli("--base", "HEAD", "--recording", recording, "--write", candidate.id);
+    assert.equal(synthetic.status, 1);
+    assert.match(synthetic.stderr, /Synthetic recordings cannot serve as rule evidence/u);
+    await writeFile(recording, JSON.stringify(response));
+    const refreshed = cli("--base", "HEAD", "--recording", recording, "--write", candidate.id);
+    assert.equal(refreshed.status, 0, refreshed.stderr);
+    assert.equal(JSON.parse(refreshed.stdout).summary.registries.go.passed, 1);
+    const recorded = JSON.parse(await readFile(join(root, "tools/rule-checks/evidence.json"), "utf8"));
+    assert.equal(recorded.captures.length, 2);
+    assert.deepEqual(recorded.claims[candidate.id], [{ url: go, pointer: "/module/deprecated", sha256: live.sha256 }]);
     const change = { file: "registry/go.json", rule: { ...candidate }, before: undefined };
     assert.ok(gateTrailIssues(change, candidate, passing).length);
     recordMachineTrail(
