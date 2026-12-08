@@ -23,7 +23,7 @@ Every match returned by `check()`, displayed by the CLI, answered by the MCP ser
 
 The producer records the check-set name and version in `provenance.reviewer`. Importer and production method identify how the rule was drafted. Rules with failed or skipped required gates are blocked from promotion. Older rules with no current trail still expose a historically supplied confidence value. When a rule has no supplied level or sufficient trail, the reader derives `tentative`.
 
-After building, run `node dist/tools/confidence-assign.js` to report the derived levels. Pass `--write` to persist them or `--check` to validate the stored values against the recorded trail. A stored `tentative` level carries a `confidenceNote`. When a historical rule cannot be re-verified, the migration preserves its previous confidence statement and readers derive `tentative` from the failed replay. Existing CLE and OpenEoX exports continue to use the historical statements. [Lifecycle Format evidence specification](https://velella.sh/ebb/spec/evidence/)
+After building, run `node dist/tools/confidence-assign.js` to report the derived levels. Pass `--write` to persist them or `--check` to validate the stored values against the recorded trail. A stored `tentative` level carries a `confidenceNote`. When a historical rule cannot be re-verified, the migration preserves its previous confidence statement and readers derive `tentative` from the failed replay. Existing CLE, OpenEoX and SBOM projections continue to use the historical statements. [Lifecycle Format evidence specification](https://velella.sh/ebb/spec/evidence/)
 
 ## Rule coverage
 
@@ -34,31 +34,31 @@ The December 8 gate replay evaluated all 2,919 rules. It confirmed 14, including
 <!-- ebb-confidence-counts:start -->
 | Registry | Confirmed | Likely | Tentative | Without explicit |
 |---|---:|---:|---:|---:|
-| android | 5 / 0 | 1 / 0 | 0 / 6 | 1 |
-| ci-images | 5 / 0 | 0 / 0 | 0 / 5 | 0 |
-| container | 28 / 0 | 25 / 0 | 4 / 94 | 0 |
-| cpp | 5 / 0 | 0 / 0 | 0 / 5 | 3 |
-| dart | 14 / 0 | 1 / 0 | 0 / 15 | 0 |
-| database | 16 / 0 | 33 / 0 | 2 / 196 | 0 |
-| deno | 8 / 0 | 0 / 0 | 0 / 8 | 0 |
-| dotnet | 14 / 0 | 9 / 0 | 0 / 827 | 0 |
-| elixir | 5 / 0 | 0 / 0 | 0 / 5 | 2 |
-| github-actions | 54 / 0 | 0 / 0 | 0 / 120 | 0 |
-| go | 14 / 1 | 0 / 0 | 0 / 207 | 0 |
-| infrastructure | 0 / 0 | 22 / 0 | 0 / 22 | 0 |
-| java | 27 / 0 | 3 / 0 | 0 / 30 | 20 |
-| kubernetes | 72 / 0 | 8 / 0 | 0 / 294 | 0 |
-| nodejs | 79 / 0 | 4 / 0 | 0 / 79 | 4 |
-| npm | 22 / 0 | 68 / 0 | 0 / 319 | 0 |
-| osv | 0 / 0 | 2 / 0 | 0 / 2 | 0 |
-| php | 25 / 0 | 0 / 0 | 0 / 260 | 0 |
-| python | 137 / 0 | 1 / 0 | 0 / 183 | 1 |
-| ruby | 19 / 0 | 0 / 0 | 0 / 19 | 0 |
-| rust | 5 / 0 | 1 / 0 | 0 / 6 | 1 |
-| scala | 3 / 0 | 0 / 0 | 0 / 4 | 5 |
-| serverless | 138 / 13 | 0 / 0 | 0 / 124 | 1 |
-| shell | 5 / 0 | 2 / 0 | 0 / 7 | 1 |
-| swift | 3 / 0 | 0 / 0 | 0 / 3 | 3 |
-| terraform | 23 / 0 | 10 / 0 | 0 / 23 | 0 |
-| **Total** | 726 / 14 | 190 / 0 | 6 / 2863 | 42 |
+| android | 5 / 1 | 1 / 6 | 0 / 0 | 0 |
+| ci-images | 5 / 0 | 0 / 5 | 0 / 0 | 0 |
+| container | 28 / 0 | 25 / 90 | 4 / 4 | 0 |
+| cpp | 5 / 8 | 0 / 0 | 0 / 0 | 0 |
+| dart | 14 / 15 | 1 / 0 | 0 / 0 | 0 |
+| database | 16 / 0 | 33 / 194 | 2 / 2 | 0 |
+| deno | 8 / 0 | 0 / 8 | 0 / 0 | 0 |
+| dotnet | 14 / 0 | 9 / 827 | 0 / 0 | 0 |
+| elixir | 5 / 7 | 0 / 0 | 0 / 0 | 0 |
+| github-actions | 54 / 0 | 0 / 120 | 0 / 0 | 0 |
+| go | 14 / 1 | 0 / 207 | 0 / 0 | 0 |
+| infrastructure | 0 / 0 | 22 / 22 | 0 / 0 | 0 |
+| java | 27 / 20 | 3 / 30 | 0 / 0 | 0 |
+| kubernetes | 72 / 0 | 8 / 294 | 0 / 0 | 0 |
+| nodejs | 79 / 4 | 4 / 79 | 0 / 0 | 0 |
+| npm | 22 / 287 | 68 / 32 | 0 / 0 | 0 |
+| osv | 0 / 1 | 2 / 1 | 0 / 0 | 0 |
+| php | 25 / 235 | 0 / 25 | 0 / 0 | 0 |
+| python | 137 / 21 | 1 / 162 | 0 / 1 | 0 |
+| ruby | 19 / 0 | 0 / 19 | 0 / 0 | 0 |
+| rust | 5 / 1 | 1 / 6 | 0 / 0 | 0 |
+| scala | 3 / 5 | 0 / 4 | 0 / 0 | 0 |
+| serverless | 138 / 100 | 0 / 38 | 0 / 0 | 0 |
+| shell | 5 / 1 | 2 / 7 | 0 / 0 | 0 |
+| swift | 3 / 3 | 0 / 3 | 0 / 0 | 0 |
+| terraform | 23 / 5 | 10 / 18 | 0 / 0 | 0 |
+| **Total** | 726 / 715 | 190 / 2197 | 6 / 7 | 0 |
 <!-- ebb-confidence-counts:end -->

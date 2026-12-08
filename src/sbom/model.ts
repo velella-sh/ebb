@@ -94,7 +94,7 @@ export function evidenceFor(
           const rule = raw.get(match.ruleId);
           if (!rule) return [];
           const date =
-            match.confidence === "confirmed" &&
+            (rule.confidence ?? match.confidence) === "confirmed" &&
             match.datePrecision !== "month" &&
             (!ebb || endOfLifeMonthFromRule(rule) === undefined)
               ? match.date

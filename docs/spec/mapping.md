@@ -27,7 +27,7 @@ CLE's `supersededBy` applies to a version of the same component, supplies one ex
 
 An enricher MUST preserve unrelated SBOM fields and match the component's PURL and release against the active lifecycle rules. Write one rule record per match, in match order. Repeat enrichment replaces profile-owned values, keeps other producer values and retains the annotation timestamp when its payload is identical. If a standard date field already has a producer value, keep it.
 
-The typed milestone fields below use only confirmed calendar-day dates for `end-of-life`, `scheduled-end-of-life`, and `end-of-support`. When several rules would populate the same field, use the first applicable match.
+The typed milestone fields below use only confirmed calendar-day dates for `end-of-life`, `scheduled-end-of-life`, and `end-of-support`. Use the level stated in the rule when present, preserving already published milestones during verification backfills. When several rules would populate the same field, use the first applicable match.
 
 ### ELF-SBOM-02
 
