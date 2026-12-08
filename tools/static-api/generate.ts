@@ -188,6 +188,7 @@ export async function generateStaticApi(options: GenerateStaticApiOptions): Prom
   const registryFiles = registryEntries.filter(isRegistryFile).sort();
 
   const allRules: RegistryV2Rule[] = [];
+  const sourceRules = new Map<string, RegistryV2Rule>();
   const rulesByEcosystem = new Map<string, RegistryV2Rule[]>();
   const rulesByComponent = new Map<
     string,
@@ -210,6 +211,7 @@ export async function generateStaticApi(options: GenerateStaticApiOptions): Prom
 
     for (const rule of reg.rules) {
       const formatted = formatRule(rule);
+      sourceRules.set(rule.id, rule);
       allRules.push(formatted);
       ecoRules.push(formatted);
 
@@ -470,8 +472,11 @@ export async function generateStaticApi(options: GenerateStaticApiOptions): Prom
       await writeFile(encodedFilePath, compJson, "utf8");
     }
 
-    const cleDocument = projectCle(purl, comp.rules);
-    const openeoxDocument = exportOpenEoX(purl, comp.rules);
+    // Interchange exports preserve stated milestones. API rule results use the
+    // confidence derived from the current gates.
+    const interchangeRules = comp.rules.map(({ id }) => sourceRules.get(id)!);
+    const cleDocument = projectCle(purl, interchangeRules);
+    const openeoxDocument = exportOpenEoX(purl, interchangeRules);
     const cle = cleDocument ? await writeInterchange(outDir, `cle/${relPath}`, cleDocument) : undefined;
     const openeox = openeoxDocument ? await writeInterchange(outDir, `openeox/${relPath}`, openeoxDocument) : undefined;
     indexComponents[purl] = {
