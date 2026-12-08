@@ -26,6 +26,7 @@ import { selectedHelmImporter } from "./helm-deprecated.js";
 import { kubernetesGateImporter } from "./kubernetes-gates.js";
 import { kubernetesReleasesImporter } from "./kubernetes-2.js";
 import { rustToolchainImporter } from "./rust-1.js";
+import { rustSecImporter } from "./rustsec.js";
 import { rustYankedImporter } from "./rust-2.js";
 import { nodejsScheduleImporter } from "./nodejs.js";
 import { npmSelectionImporter } from "./npm-versions.js";
@@ -95,6 +96,7 @@ export const importers: readonly RegisteredImporter[] = [
   runtimeSupportImporter(),
   rustToolchainImporter,
   rustYankedImporter,
+  rustSecImporter,
   awsLambdaRuntimesImporter,
   gcloudFunctionsRuntimesImporter,
   powershellLifecycleImporter,

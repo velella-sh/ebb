@@ -251,6 +251,10 @@ Each check keeps the `check`, `result`, `at` and `tool` fields. The result is `p
 
 After building, run `node dist/tools/review-trail.js --write <rule-id>` to replay the checks. For a registry flag, `--recording <file>` imports successful cited responses from a real importer recording. The evidence file holds the response URL, SHA-256, capture day and original body, with JSON pointers to the specific flags. The Go and Maven parsers project their text responses into JSON pointer targets while hashing the original text. For an HTML claim, capture the cited page and archive in the evidence file and configure its locator in `tools/vendor-drift/locators.json`. The locator identifies the version and event in one block and checks the deadline there. Free-form migration steps and notes are outside the claim.
 
+To compare an importer draft with a rule under review, save the importer output to `tools/rule-checks/drafts/<name>.json` before replaying the rule. CI reads that same directory so a disagreement can be reproduced from the pull request. The conflict result identifies the other rule or draft. Drafts are evidence for conflict detection and remain outside the packaged registry.
+
+The successor gate reads structured replacement PURLs or a plain package name in the affected rule's registry. It can replay newest-version evidence from npm, PyPI, NuGet, Packagist, the Go module proxy, crates.io and Maven Central. Include those official package responses in the evidence recording when the replacement needs registry verification.
+
 The review command sets `provenance.reviewer` to `ebb-gates@<version>` when every required gate passes. Human review history stays in `provenance.reviewers`. CI recomputes the outcomes for new or changed claims. A skipped gate leaves the rule unapproved. The initial audit retains existing rules with unavailable or conflicting evidence and records their results in `provenance.checks`. See `metrics/gates/baseline.json` for counts and `metrics/gates/failures.json` for the reason behind each failure or skip. A vendor-page claim with ambiguous text cannot earn automated confirmation.
 
 ### Source-scoped rules

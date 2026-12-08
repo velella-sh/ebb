@@ -1,6 +1,6 @@
 import type { Provenance, RegistryV2Rule } from "../../src/registry.js";
 
-export const gateVersion = "ebb-gates@1";
+export const gateVersion = "ebb-gates@2";
 export type GateEntry = NonNullable<Provenance["checks"]>[number];
 export type RuleKind = "registry-flag" | "vendor-page";
 

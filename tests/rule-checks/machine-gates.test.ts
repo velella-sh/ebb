@@ -92,7 +92,7 @@ const seven = [
     "deprecated",
     "https://api.osv.dev/v1/vulns/RUSTSEC-2020-0036",
     "tests/fixtures/rule-gates/RUSTSEC-2020-0036.json",
-    "/affected/0/database_specific/informational",
+    "/id",
   ],
   [
     "pkg:maven/mysql/mysql-connector-java",
@@ -117,7 +117,7 @@ test("the versioned map covers both rule kinds and dated claims", () => {
     "no-duplicate",
     "successor-valid",
   ];
-  assert.equal(gateVersion, "ebb-gates@1");
+  assert.equal(gateVersion, "ebb-gates@2");
   for (const kind of Object.keys(gateSets) as (keyof typeof gateSets)[]) {
     assert.deepEqual(requiredGates(kind, {}), undated);
     assert.deepEqual(requiredGates(kind, { deadline: at }), [...undated, "date-on-source"]);
@@ -130,12 +130,16 @@ test("changes to gate logic require a new version and fingerprint", async () => 
     "tools/rule-checks/machine/claim.ts",
     "tools/rule-checks/machine/run.ts",
     "tools/rule-checks/machine/vendor.ts",
+    "tools/rule-checks/machine/drafts.ts",
+    "tools/rule-checks/machine/successor.ts",
+    "tools/importers/rustsec.ts",
     "tools/rule-checks/trail.ts",
     "tools/rule-cases.ts",
     "tools/importers/java-2.ts",
     "tools/vendor-drift/extract.ts",
   ];
   const digests: Record<string, string> = {
+    "ebb-gates@2": "eb5dc6eb108128963b0ae7898921f01db59a9ab38b72a307e63e91f1bd6fdfa5",
     "ebb-gates@1": "74c94928bc6ead179e023f2f227c3d8953e0ce8b1980c605db23b034243f998e",
   };
   const hash = createHash("sha256");
@@ -172,6 +176,27 @@ for (const [purl, vers, event, url, file, pointer] of seven) {
     }
   });
 }
+
+test("a registry range needs flags for every published version it matches", () => {
+  const url = "https://registry.npmjs.org/demo";
+  const candidate = rule("pkg:npm/demo", "vers:npm/>=1.0.0|<2.0.0", url);
+  const saved = capture(
+    url,
+    JSON.stringify({
+      name: "demo",
+      versions: { "1.0.0": { deprecated: "Old" }, "1.1.0": { deprecated: "Old" }, "2.0.0": {} },
+    }),
+  );
+  const captures = new Map([[url, saved]]);
+  const flags = ["/versions/1.0.0/deprecated", "/versions/1.1.0/deprecated"].map((pointer) => ({
+    url,
+    pointer,
+    sha256: saved.sha256,
+  }));
+  assert.ok(registryClaim(candidate, flags, captures).location);
+  assert.match(registryClaim(candidate, flags.slice(0, 1), captures).reason ?? "", /range/);
+  assert.match(registryClaim({ ...candidate, vers: "vers:npm/*" }, flags, captures).reason ?? "", /range/);
+});
 
 test("vendor claim and deadline must be in the unique release block", () => {
   const url = "https://vendor.example/lifecycle";
@@ -336,6 +361,31 @@ test("required outcomes are recomputed before a recorded trail can approve a rul
     for (const name of ["no-conflict", "no-duplicate"]) {
       assert.match(compare(candidate, true).find(({ entry }) => entry.check === name)?.reason ?? "", /go.module.other/);
     }
+    const drafts = join(root, "tools/rule-checks/drafts");
+    await mkdir(drafts);
+    const draft = {
+      ...candidate,
+      id: "go.draft.conflict",
+      event: "removed",
+      provenance: {
+        ...candidate.provenance,
+        reviewer: "pending-review",
+      },
+    };
+    await writeFile(
+      join(drafts, "go.json"),
+      JSON.stringify({
+        importer: "go-fixture",
+        ecosystem: "go",
+        observedAt: at,
+        rules: [draft],
+        notes: [],
+      }),
+    );
+    const outcomes = await setup(candidate);
+    assert.match(outcomes.find(({ entry }) => entry.check === "no-conflict")?.reason ?? "", /go.draft.conflict/);
+    assert.equal(outcomes.find(({ entry }) => entry.check === "no-duplicate")?.entry.result, "pass");
+
     const generic = { ...rule("pkg:generic/nodejs", "vers:semver/*"), ecosystem: "nodejs" };
     assert.equal((await setup(generic)).find(({ entry }) => entry.check === "purl-canonical")?.entry.result, "fail");
     assert.equal(compare(generic, true).find(({ entry }) => entry.check === "purl-canonical")?.entry.result, "pass");

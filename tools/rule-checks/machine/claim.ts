@@ -1,13 +1,16 @@
 import { purlIdentity, parsePurl } from "../../../src/purl.js";
 import type { RegistryV2Rule } from "../../../src/registry.js";
-import { parseVers, validateVersVersions, versContains } from "../../../src/vers.js";
+import { parseVers, validateVersVersions, versContains, versionScheme } from "../../../src/vers.js";
 import { evaluateJsonPointer } from "../../check-sources.js";
 import { goModUrl, goModulePurl, moduleInfo } from "../../importers/go-mod.js";
-import { pomUrl, relocationOf } from "../../importers/java-2.js";
+import { metadataUrl, pomUrl, relocationOf } from "../../importers/java-2.js";
 import { packageMetadataUrl, registryUrl } from "../../importers/npm.js";
 import { PACKAGIST_LIST_URL } from "../../importers/packagist-list.js";
 import { simpleUrl } from "../../importers/pypi.js";
+import { rustSecUnmaintained, rustSecUrl } from "../../importers/rustsec.js";
 import type { RuleKind } from "../gates.js";
+import { mavenInventory, nugetInventory } from "./successor.js";
+import { registrationUrl } from "../../importers/nuget-deprecation.js";
 
 export type Capture = { url: string; sha256: string; body: string; at: string; finalUrl?: string };
 export type ClaimReference = { url: string; sha256: string; pointer: string };
@@ -130,20 +133,12 @@ function readFlag(rule: RegistryV2Rule, url: string, pointer: string, document: 
       return;
     }
     case "cargo": {
-      const affected = /^\/affected\/\d+\/database_specific\/informational$/.exec(pointer);
-      const id = source.pathname.split("/").at(-1);
-      const parent = affected ? pointer.split("/").slice(0, 3).join("/") : "";
       if (
-        affected &&
-        json(document, "/id") === id &&
-        value === "unmaintained" &&
-        json(document, `${parent}/package/name`) === name &&
-        json(document, `${parent}/package/ecosystem`) === "crates.io" &&
-        ["0", "0.0.0-0"].includes(String(json(document, `${parent}/ranges/0/events/0/introduced`))) &&
-        (json(document, `${parent}/ranges/0/events`) as unknown[])?.length === 1 &&
-        (json(document, `${parent}/ranges`) as unknown[])?.length === 1 &&
-        json(document, "/withdrawn") === undefined &&
-        rule.event === "deprecated"
+        pointer === "/id" &&
+        typeof value === "string" &&
+        url === rustSecUrl(value) &&
+        rule.event === "deprecated" &&
+        rustSecUnmaintained(document as Parameters<typeof rustSecUnmaintained>[0], value, name)
       )
         return "all";
       return;
@@ -167,6 +162,52 @@ function readFlag(rule: RegistryV2Rule, url: string, pointer: string, document: 
   }
 }
 
+// A version inventory and its pages or POMs are supporting captures from the same package endpoint.
+export function recordsClaim(rule: RegistryV2Rule, url: string): boolean {
+  if (rule.sources.some((source) => source.url === url || source.archiveUrl === url)) return true;
+  const { type, name, namespace } = parsePurl(rule.purl);
+  const sourceProvider = rule.sources.some((source) => provider(source.url) === type);
+  if (!sourceProvider) return false;
+  if (type === "nuget") {
+    const index = registrationUrl(name);
+    return url === index || url.startsWith(index.replace(/index\.json$/, "page/"));
+  }
+  if (type === "maven" && namespace) {
+    const metadata = metadataUrl(namespace, name);
+    if (url === metadata) return true;
+    const version = new URL(url).pathname.split("/").at(-2);
+    return !!version && url === pomUrl(namespace, name, version);
+  }
+  return false;
+}
+
+function publishedVersions(rule: RegistryV2Rule, captures: ReadonlyMap<string, Capture>): string[] {
+  const component = parsePurl(rule.purl);
+  const cited = (url: string) => recordsClaim(rule, url);
+  switch (component.type) {
+    case "npm": {
+      const url = packageMetadataUrl(component.namespace ? `${component.namespace}/${component.name}` : component.name);
+      const capture = cited(url) && captures.get(url);
+      if (!capture) return [];
+      const doc = JSON.parse(capture.body);
+      if (typeof doc.versions !== "object" || !doc.versions || Array.isArray(doc.versions)) return [];
+      return Object.keys(doc.versions);
+    }
+    case "nuget":
+      return cited(registrationUrl(component.name))
+        ? nugetInventory(component, captures).map(({ version }) => version)
+        : [];
+    case "maven": {
+      if (!component.namespace) return [];
+      const url = metadataUrl(component.namespace, component.name);
+      const capture = cited(url) && captures.get(url);
+      return capture ? mavenInventory(capture.body, component.namespace, component.name).versions : [];
+    }
+    default:
+      return [];
+  }
+}
+
 export function registryClaim(
   rule: RegistryV2Rule,
   references: readonly ClaimReference[],
@@ -178,7 +219,7 @@ export function registryClaim(
   try {
     for (const { url, sha256, pointer } of references) {
       const capture = captures.get(url);
-      if (capture?.sha256 !== sha256 || !rule.sources.some((source) => source.url === url))
+      if (capture?.sha256 !== sha256 || !recordsClaim(rule, url))
         return { reason: `Missing or mismatched response SHA-256 for ${url}`, packageWide: false };
       if (!/^\/(?:[^~]|~[01])*$/.test(pointer))
         return { reason: `Invalid JSON pointer ${pointer}`, packageWide: false };
@@ -189,16 +230,24 @@ export function registryClaim(
     }
     const range = parseVers(rule.vers);
     validateVersVersions(range);
-    const exact =
-      !range.all &&
-      range.constraints.every(
-        ({ comparator, version }) =>
-          comparator === "=" &&
-          [...versions].some((observed) =>
-            versContains({ ...range, constraints: [{ comparator, version }] }, observed),
-          ),
-      );
-    if (!packageWide && !exact) return { reason: "Recorded flags do not cover the claimed VERS range", packageWide };
+    if (!packageWide) {
+      const compare = versionScheme(range.scheme).compare;
+      const flagged = (version: string) =>
+        versions.has(version) || [...versions].some((observed) => compare(observed, version) === 0);
+      const exact =
+        range.constraints.length > 0 &&
+        range.constraints.every(({ comparator, version }) => comparator === "=" && flagged(version));
+      if (!exact) {
+        const published = range.all ? [] : publishedVersions(rule, captures);
+        const affected = published.filter((version) => versContains(range, version));
+        if (
+          !affected.length ||
+          !affected.every(flagged) ||
+          range.constraints.some(({ version }) => !published.some((observed) => compare(observed, version) === 0))
+        )
+          return { reason: "Recorded flags do not cover the claimed VERS range", packageWide };
+      }
+    }
     return { packageWide, location: references.map(({ url, pointer }) => `${url}#${pointer}`).join(", ") };
   } catch {
     return { reason: "Malformed registry response, identity or range", packageWide: false };
@@ -207,7 +256,8 @@ export function registryClaim(
 
 /** Return the RFC 6901 locations an importer could have used, with text formats projected by claimDocument. */
 export function recordedClaimPointers(url: string, body: string): string[] {
-  if (!provider(url)) return [];
+  const registry = provider(url);
+  if (!registry) return [];
   let document: unknown;
   try {
     document = claimDocument(url, body);
@@ -218,7 +268,8 @@ export function recordedClaimPointers(url: string, body: string): string[] {
   const visit = (value: unknown, path: string, key: string) => {
     if (value === undefined || value === null || value === false) return;
     if (
-      ["deprecated", "deprecation", "abandoned", "relocation", "informational"].includes(key) ||
+      ["deprecated", "deprecation", "abandoned", "relocation"].includes(key) ||
+      (registry === "cargo" && path === "/id") ||
       path === "/project-status/status" ||
       (path.startsWith("/info/classifiers/") && value === "Development Status :: 7 - Inactive")
     ) {
@@ -237,9 +288,8 @@ export function matchingClaimReferences(
   rule: RegistryV2Rule,
   captures: ReadonlyMap<string, Capture>,
 ): ClaimReference[] {
-  return rule.sources.flatMap(({ url }) => {
-    const capture = captures.get(url);
-    if (!capture || !provider(url)) return [];
+  return [...captures].flatMap(([url, capture]) => {
+    if (!provider(url) || !recordsClaim(rule, url)) return [];
     const pointers = recordedClaimPointers(url, capture.body);
     if (!pointers.length) return [];
     const document = claimDocument(url, capture.body);

@@ -2,21 +2,21 @@ import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { Ajv2020 } from "ajv/dist/2020.js";
-import { parsePurl, purlIdentity } from "../../../src/purl.js";
+import { purlIdentity } from "../../../src/purl.js";
 import { isIsoDate, type RegistryV2Rule } from "../../../src/registry.js";
 import { parseVers, validateVersVersions, versContains, type VersRange } from "../../../src/vers.js";
 import { hasArchiveReference, matchesCaptureSource, replayTimestamp } from "../../archive-reference.js";
 import { compareClaims } from "../../importers/disagreements.js";
 import { componentRangeKey } from "../../importers/diff.js";
-import { packageMetadataUrl, registryUrl } from "../../importers/npm.js";
-import { simpleUrl } from "../../importers/pypi.js";
 import { auditGenericPurls, readRepositoryReviews } from "../../purl-audit.js";
 import { caseMatcher, readCases, type RuleCase } from "../../rule-cases.js";
 import { evaluateJsonPointer } from "../../check-sources.js";
 import type { Locators } from "../../vendor-drift/locator.js";
 import { gateVersion, requiredGates, type GateEntry } from "../gates.js";
 import { registryClaim, ruleKind, type Capture } from "./claim.js";
+import { readGateDrafts } from "./drafts.js";
 import { readGateEvidence } from "./recording.js";
+import { successorGate } from "./successor.js";
 import { vendorClaim } from "./vendor.js";
 
 type Verdict = { result: GateEntry["result"]; reason?: string; location?: string };
@@ -69,77 +69,13 @@ function casesGate(rule: RegistryV2Rule, cases: readonly RuleCase[], invalidCase
   return pass;
 }
 
-const retired = new Set(["deprecated", "end-of-life", "end-of-support", "removed"]);
-
-function successorGate(
-  rule: RegistryV2Rule,
-  byPurl: ReadonlyMap<string, RegistryV2Rule[]>,
-  captures: ReadonlyMap<string, Capture>,
-): Verdict {
-  const replacements = rule.replacements?.length
-    ? rule.replacements
-    : rule.replacement
-      ? [{ purl: rule.replacement, vers: undefined }]
-      : [];
-  for (const replacement of replacements) {
-    if (!replacement.purl.startsWith("pkg:")) return skip("Free-form successor has no verifiable PURL");
-    const component = parsePurl(replacement.purl);
-    const identity = purlIdentity(component);
-    const related = byPurl.get(identity) ?? [];
-    const name = component.namespace ? `${component.namespace}/${component.name}` : component.name;
-    let latest: string | undefined;
-    let exists = related.length > 0;
-    try {
-      if (component.type === "npm") {
-        const capture = captures.get(registryUrl(name)) ?? captures.get(packageMetadataUrl(name));
-        if (capture) {
-          const response = JSON.parse(capture.body);
-          const version = response["dist-tags"]?.latest ?? response.version;
-          if (response.name !== name || typeof version !== "string")
-            return fail(`Invalid registry response for ${identity}`);
-          if (response.deprecated || response.versions?.[version]?.deprecated)
-            return fail(`Latest successor release is deprecated: ${identity}`);
-          latest = version;
-          exists = true;
-        }
-      } else if (component.type === "pypi") {
-        const capture = captures.get(`https://pypi.org/pypi/${name}/json`);
-        if (capture) {
-          const response = JSON.parse(capture.body);
-          if (
-            typeof response.info?.name !== "string" ||
-            simpleUrl(response.info.name) !== simpleUrl(name) ||
-            typeof response.info.version !== "string"
-          )
-            return fail(`Invalid registry response for ${identity}`);
-          if (response.info.classifiers?.includes("Development Status :: 7 - Inactive"))
-            return fail(`Successor is inactive: ${identity}`);
-          latest = response.info.version;
-          exists = true;
-        }
-      }
-    } catch {
-      return fail(`Malformed successor registry response for ${identity}`);
-    }
-    if (!exists) return fail(`Successor ${identity} has no registry evidence`);
-    const ending = related.filter(({ event }) => retired.has(event));
-    const deprecated = ending.find(
-      (other) => parseVers(other.vers).all || (latest && versContains(other.vers, latest)),
-    );
-    if (deprecated) return fail(`Successor ${identity} is covered by ${deprecated.id}`);
-    if (!latest && ending.length) return skip(`Newest successor release is unknown: ${identity}`);
-    if (latest && replacement.vers && !versContains(replacement.vers, latest))
-      return fail(`Latest successor release ${latest} is outside ${replacement.vers}`);
-  }
-  return pass;
-}
-
 export async function machineGates(root: string, rules: readonly RegistryV2Rule[], today: string) {
-  const [{ captures: recorded, claims }, locators, schema, files] = await Promise.all([
+  const [{ captures: recorded, claims }, locators, schema, files, drafts] = await Promise.all([
     readGateEvidence(root),
     json<Locators>(root, "tools/vendor-drift/locators.json", {}),
     JSON.parse(await readFile(new URL("../../../../schemas/rule.v2.schema.json", import.meta.url), "utf8")),
     readCases(root),
+    readGateDrafts(root),
   ]);
   const captures = new Map<string, Capture>();
   for (const capture of recorded) {
@@ -163,6 +99,13 @@ export async function machineGates(root: string, rules: readonly RegistryV2Rule[
     related.push(rule);
     byPurl.set(rule.purl, related);
   }
+  const draftsByKey = new Map<string, typeof drafts>();
+  for (const draft of drafts) {
+    const key = componentRangeKey(draft.rule);
+    const group = draftsByKey.get(key) ?? [];
+    group.push(draft);
+    draftsByKey.set(key, group);
+  }
   const reviews = readRepositoryReviews(root);
   const cases = [...files.values()].flat();
   const match = caseMatcher(rules);
@@ -185,10 +128,13 @@ export async function machineGates(root: string, rules: readonly RegistryV2Rule[
       : kind === "registry-flag"
         ? registryClaim(rule, references, captures)
         : vendorClaim(rule, locators, captures);
-    const otherRules = (byKey.get(componentRangeKey(rule)) ?? []).filter((other) => other !== rule);
-    const conflict = otherRules.find((other) =>
-      compareClaims({ importer: "registry", rule }, { importer: "registry", rule: other }),
-    );
+    const key = componentRangeKey(rule);
+    const otherRules = (byKey.get(key) ?? []).filter((other) => other !== rule);
+    const candidates = [
+      ...otherRules.map((other) => ({ importer: "registry", rule: other })),
+      ...(draftsByKey.get(key) ?? []),
+    ];
+    const conflict = candidates.find((other) => compareClaims({ importer: "registry", rule }, other));
     const firstUnreachable = rule.sources.find(({ url }) => !captures.has(url));
     const archives = rule.sources.map((source) => verifiedArchive(source, captures));
     const archiveProblems = archives.filter(({ result }) => result !== "pass");
@@ -248,7 +194,7 @@ export async function machineGates(root: string, rules: readonly RegistryV2Rule[
               }
             : pass,
       "range-sane": rangeSane,
-      "no-conflict": conflict ? fail(`Conflicting event or deadline: ${conflict.id}`) : pass,
+      "no-conflict": conflict ? fail(`Conflicting event or deadline: ${conflict.rule.id}`) : pass,
       "no-duplicate": otherRules.length
         ? fail(`Same component and VERS: ${otherRules.map(({ id }) => id).join(", ")}`)
         : pass,

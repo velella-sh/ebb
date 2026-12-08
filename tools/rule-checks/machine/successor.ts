@@ -1,0 +1,276 @@
+import { formatPurl, parsePurl, purlIdentity } from "../../../src/purl.js";
+import type { RegistryV2Rule } from "../../../src/registry.js";
+import { parseVers, versionScheme, versContains } from "../../../src/vers.js";
+import { goModUrl, goModulePurl, isGoModule, latestUrl, moduleInfo } from "../../importers/go-mod.js";
+import { metadataUrl, pomUrl, relocationOf } from "../../importers/java-2.js";
+import { NPM_NAME, packageMetadataUrl, purlFor, registryUrl } from "../../importers/npm.js";
+import { NUGET_PACKAGE_ID, registrationUrl } from "../../importers/nuget-deprecation.js";
+import { isComposerPackageName } from "../../importers/packagist-list.js";
+import { normalizeProject, PYPI_NAME } from "../../importers/pypi.js";
+import type { Capture } from "./claim.js";
+
+type Component = ReturnType<typeof parsePurl>;
+type Target = { purl: string; vers?: string };
+type Release = { version: string; retired?: boolean };
+type Verdict = { result: "pass" | "fail" | "skipped"; reason?: string };
+
+function barePurl(type: string, value: string): string | undefined {
+  switch (type) {
+    case "npm":
+      return NPM_NAME.test(value) ? purlFor(value) : undefined;
+    case "pypi":
+      return PYPI_NAME.test(value) ? formatPurl({ type, name: normalizeProject(value) }) : undefined;
+    case "nuget":
+    case "cargo":
+      return NUGET_PACKAGE_ID.test(value) ? formatPurl({ type, name: value }) : undefined;
+    case "composer":
+    case "golang": {
+      if (!(type === "composer" ? isComposerPackageName(value) : isGoModule(value))) return;
+      const slash = value.lastIndexOf("/");
+      return formatPurl({ type, namespace: value.slice(0, slash), name: value.slice(slash + 1) });
+    }
+    case "maven": {
+      const match = /^([\w.-]+):([\w.-]+)$/.exec(value);
+      if (match) return formatPurl({ type, namespace: match[1]!, name: match[2]! });
+    }
+  }
+}
+
+function targets(rule: RegistryV2Rule): Target[] {
+  if (rule.replacements?.length) return rule.replacements;
+  if (!rule.replacement) return [];
+  const value = rule.replacement.trim();
+  return [{ purl: value.startsWith("pkg:") ? value : (barePurl(parsePurl(rule.purl).type, value) ?? value) }];
+}
+
+function packageName({ namespace, name }: Component) {
+  return namespace ? `${namespace}/${name}` : name;
+}
+
+function endpoints(component: Component): string[] {
+  const pkg = packageName(component);
+  switch (component.type) {
+    case "npm":
+      return [registryUrl(pkg), packageMetadataUrl(pkg)];
+    case "pypi":
+      return [`https://pypi.org/pypi/${component.name}/json`];
+    case "nuget":
+      return [registrationUrl(component.name)];
+    case "composer":
+      return [`https://packagist.org/packages/${pkg}.json`];
+    case "golang":
+      return [latestUrl(pkg)];
+    case "cargo":
+      return [`https://crates.io/api/v1/crates/${encodeURIComponent(component.name)}`];
+    case "maven":
+      return component.namespace ? [metadataUrl(component.namespace, component.name)] : [];
+    default:
+      return [];
+  }
+}
+
+function goCaptureModule(url: string, component: Component): string | undefined {
+  const match = /^https:\/\/proxy\.golang\.org\/(.+)\/(?:@latest|@v\/[^/]+\.mod)$/.exec(url);
+  const module = match?.[1]?.replace(/!([a-z])/g, (_, letter: string) => letter.toUpperCase());
+  if (module && isGoModule(module) && purlIdentity(goModulePurl(module)) === purlIdentity(component)) return module;
+  return undefined;
+}
+
+export function recordsSuccessor(rule: RegistryV2Rule, url: string): boolean {
+  return targets(rule).some(({ purl }) => {
+    if (!purl.startsWith("pkg:")) return false;
+    const component = parsePurl(purl);
+    const [endpoint, alternate] = endpoints(component);
+    if (url === endpoint || url === alternate) return true;
+    if (!endpoint) return false;
+    if (component.type === "nuget") return url.startsWith(endpoint.replace(/index\.json$/, "page/"));
+    if (component.type === "golang") return !!goCaptureModule(url, component);
+    return (
+      component.type === "maven" && url.startsWith(endpoint.replace(/maven-metadata\.xml$/, "")) && url.endsWith(".pom")
+    );
+  });
+}
+
+function latest(scheme: string, versions: Release[]): Release | undefined {
+  const compare = versionScheme(scheme).compare;
+  return versions.reduce<Release | undefined>((best, item) => {
+    compare(item.version, item.version);
+    return !best || compare(item.version, best.version) > 0 ? item : best;
+  }, undefined);
+}
+
+export function mavenInventory(body: string, group: string, artifact: string) {
+  const match = (pattern: RegExp) => pattern.exec(body)?.[1]?.trim();
+  if (
+    match(/<groupId>\s*([^<>]+?)\s*<\/groupId>/) !== group ||
+    match(/<artifactId>\s*([^<>]+?)\s*<\/artifactId>/) !== artifact
+  )
+    throw new Error("Unrelated Maven metadata");
+  return {
+    release: match(/<release>\s*([^<>]+?)\s*<\/release>/),
+    versions: [...body.matchAll(/<version>\s*([^<\s]+)\s*<\/version>/g)].map((item) => item[1]!),
+  };
+}
+
+export function nugetInventory(component: Component, captures: ReadonlyMap<string, Capture>): Release[] {
+  const url = registrationUrl(component.name);
+  const capture = captures.get(url);
+  if (!capture) return [];
+  const doc = JSON.parse(capture.body);
+  if (!Array.isArray(doc.items)) throw new Error("Invalid NuGet index");
+  const versions: Release[] = [];
+  for (const page of doc.items) {
+    const link = page["@id"];
+    const pageBody =
+      typeof link === "string" && link.startsWith(url.replace(/index\.json$/, "page/"))
+        ? captures.get(link)?.body
+        : undefined;
+    const items = page.items ?? (pageBody && JSON.parse(pageBody).items);
+    if (!Array.isArray(items)) throw new Error("Missing NuGet page");
+    for (const { catalogEntry } of items) {
+      if (
+        !catalogEntry ||
+        typeof catalogEntry.version !== "string" ||
+        (catalogEntry.id !== undefined && String(catalogEntry.id).toLowerCase() !== component.name.toLowerCase())
+      )
+        throw new Error("Invalid NuGet catalog entry");
+      if (catalogEntry.listed !== false)
+        versions.push({ version: catalogEntry.version, retired: !!catalogEntry.deprecation });
+    }
+  }
+  return versions;
+}
+
+function release(component: Component, captures: ReadonlyMap<string, Capture>): Release | undefined {
+  const [url, alternate] = endpoints(component);
+  if (!url) return;
+  const capture =
+    captures.get(url) ??
+    (alternate ? captures.get(alternate) : undefined) ??
+    (component.type === "golang"
+      ? [...captures.values()].find((item) => item.url.endsWith("/@latest") && goCaptureModule(item.url, component))
+      : undefined);
+  if (!capture) return;
+  const pkg = packageName(component);
+  if (component.type === "maven") {
+    const group = component.namespace!;
+    const { release, versions } = mavenInventory(capture.body, group, component.name);
+    const version =
+      release ??
+      latest(
+        "maven",
+        versions.map((version) => ({ version })),
+      )?.version;
+    if (!version) throw new Error("No published Maven version");
+    const pom = captures.get(pomUrl(group, component.name, version));
+    const relocation = pom && relocationOf(pom.body);
+    return {
+      version,
+      retired:
+        !!relocation &&
+        ((relocation.group ?? group) !== group || (relocation.artifact ?? component.name) !== component.name),
+    };
+  }
+  const doc = JSON.parse(capture.body);
+  switch (component.type) {
+    case "npm": {
+      const version = doc["dist-tags"]?.latest ?? doc.version;
+      if (doc.name !== pkg || typeof version !== "string") throw new Error();
+      return { version, retired: !!(doc.deprecated || doc.versions?.[version]?.deprecated) };
+    }
+    case "pypi":
+      if (
+        typeof doc.info?.name !== "string" ||
+        normalizeProject(doc.info.name) !== component.name ||
+        typeof doc.info.version !== "string"
+      )
+        throw new Error();
+      return {
+        version: doc.info.version,
+        retired: doc.info.classifiers?.includes("Development Status :: 7 - Inactive") === true,
+      };
+    case "nuget":
+      return latest("nuget", nugetInventory(component, captures));
+    case "composer": {
+      if (doc.package?.name !== pkg || typeof doc.package.versions !== "object" || !doc.package.versions)
+        throw new Error();
+      const versions: Release[] = Object.values(doc.package.versions).flatMap((raw) => {
+        const { version, version_normalized, abandoned } = raw as {
+          version?: string;
+          version_normalized?: string;
+          abandoned?: boolean | string;
+        };
+        if (typeof version !== "string" || !/^v?\d+(?:\.\d+){0,3}(?:[-+][\w.-]+)?$/i.test(version)) return [];
+        const normalized = (version_normalized ?? version)
+          .replace(/^v/i, "")
+          .replace(/^(\d+\.\d+\.\d+)\.0(?=[-+]|$)/, "$1");
+        const split = /^(\d+(?:\.\d+){0,2})(.*)$/.exec(normalized);
+        if (!split) return [];
+        const semantic = [...split[1]!.split("."), "0", "0"].slice(0, 3).join(".") + split[2];
+        try {
+          versionScheme("composer").compare(semantic, semantic);
+        } catch {
+          return [];
+        }
+        return [{ version: semantic, retired: !!(abandoned || doc.package.abandoned) }];
+      });
+      return latest("composer", versions);
+    }
+    case "golang": {
+      if (typeof doc.Version !== "string") throw new Error();
+      versionScheme("golang").compare(doc.Version, doc.Version);
+      const module = goCaptureModule(capture.url, component) ?? pkg;
+      const manifest = captures.get(goModUrl(module, doc.Version));
+      const info = manifest ? moduleInfo(manifest.body) : undefined;
+      if (manifest && info?.module.toLowerCase() !== pkg.toLowerCase()) throw new Error();
+      return { version: doc.Version, retired: !!info?.deprecated };
+    }
+    case "cargo": {
+      const version = doc.crate?.max_stable_version ?? doc.crate?.newest_version;
+      if (doc.crate?.id !== component.name || typeof version !== "string" || !Array.isArray(doc.versions))
+        throw new Error();
+      const entry = doc.versions.find((item: { num?: string }) => item.num === version);
+      if (!entry || typeof entry.yanked !== "boolean") throw new Error();
+      return { version, retired: entry.yanked };
+    }
+  }
+}
+
+const retired = new Set(["deprecated", "end-of-life", "end-of-support", "removed"]);
+const failed = (reason: string): Verdict => ({ result: "fail", reason });
+const skipped = (reason: string): Verdict => ({ result: "skipped", reason });
+
+export function successorGate(
+  rule: RegistryV2Rule,
+  byPurl: ReadonlyMap<string, RegistryV2Rule[]>,
+  captures: ReadonlyMap<string, Capture>,
+): Verdict {
+  for (const target of targets(rule)) {
+    if (!target.purl.startsWith("pkg:")) return skipped("Free-form successor has no verifiable PURL");
+    let component: Component;
+    try {
+      component = parsePurl(target.purl);
+    } catch {
+      return failed("Invalid successor PURL");
+    }
+    const identity = purlIdentity(component);
+    const related = byPurl.get(identity) ?? [];
+    let newest: Release | undefined;
+    try {
+      newest = release(component, captures);
+    } catch {
+      return failed(`Malformed successor registry response for ${identity}`);
+    }
+    if (!newest && !related.length) return failed(`Successor ${identity} has no registry evidence`);
+    if (newest?.retired) return failed(`Latest successor release is deprecated or withdrawn: ${identity}`);
+    const ending = related.filter(({ event }) => retired.has(event));
+    const deprecated = ending.find(
+      (other) => parseVers(other.vers).all || (newest && versContains(other.vers, newest.version)),
+    );
+    if (deprecated) return failed(`Successor ${identity} is covered by ${deprecated.id}`);
+    if (!newest && ending.length) return skipped(`Newest successor release is unknown: ${identity}`);
+    if (newest && target.vers && !versContains(target.vers, newest.version))
+      return failed(`Latest successor release ${newest.version} is outside ${target.vers}`);
+  }
+  return { result: "pass" };
+}

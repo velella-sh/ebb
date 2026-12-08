@@ -2,7 +2,9 @@ import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { loadRegistries } from "../../check-sources.js";
 import { readRecording } from "../../importers/recording.js";
-import { type Capture, type ClaimReference, matchingClaimReferences } from "./claim.js";
+import { type Capture, type ClaimReference, matchingClaimReferences, recordsClaim } from "./claim.js";
+
+import { recordsSuccessor } from "./successor.js";
 
 export type GateEvidence = { captures: Capture[]; claims: Record<string, ClaimReference[]> };
 
@@ -26,13 +28,14 @@ export async function importGateRecording(root: string, file: string, ids: reado
   const selected = registries.flatMap(({ registry }) => registry.rules).filter(({ id }) => ids.includes(id));
   if (ids.some((id) => !selected.some((rule) => rule.id === id))) throw new Error("A requested rule ID is missing.");
   const captures = new Map(evidence.captures.map((entry) => [entry.url, entry]));
-  const wanted = new Set(
-    selected.flatMap(({ sources }) =>
-      sources.flatMap(({ url, archiveUrl }) => (archiveUrl ? [url, archiveUrl] : [url])),
-    ),
-  );
   for (const { body, url, sha256, requestBody } of recording.responses) {
-    if (!wanted.has(url) || requestBody !== undefined || !body || !sha256) continue;
+    if (
+      requestBody !== undefined ||
+      !body ||
+      !sha256 ||
+      !selected.some((rule) => recordsClaim(rule, url) || recordsSuccessor(rule, url))
+    )
+      continue;
     const previous = captures.get(url);
     if (previous?.sha256 !== sha256 && previous && recording.recordedAt < previous.at)
       throw new Error(`The response for ${url} predates the checked-in capture.`);
