@@ -1,4 +1,8 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { test } from "node:test";
 
 import { versContains } from "../../src/vers.js";
@@ -11,6 +15,18 @@ import {
 import { readRecording, replayContext } from "../../tools/importers/recording.js";
 
 const path = "tests/importers/recordings/nuget-deprecation.json";
+
+test("the coverage CLI measures the recorded subset against the full NuGet selection", async (t) => {
+  const dir = await mkdtemp(join(tmpdir(), "ebb-nuget-coverage-"));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const output = join(dir, "coverage.json");
+  execFileSync(process.execPath, ["dist/tools/coverage/nuget-deprecated.js", path, output]);
+  const report = JSON.parse(await readFile(output, "utf8"));
+  assert.ok(report.deprecatedInObservedRegistrations > 0);
+  assert.ok(report.observedRegistrations < report.requested);
+  assert.equal(report.complete, false);
+  assert.equal(report.coveragePercent, null);
+});
 
 test("replays official NuGet linked pages, whole-package and old-major flags", async () => {
   const context = replayContext(await readRecording(path));

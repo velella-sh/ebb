@@ -90,3 +90,32 @@ test("mergeBridgeReport generates combined report with lifecycle section and cou
     /\|\s+alpine:3.14\s+\|\s+os:alpine\s+\|\s+pkg:generic\/alpine@3.14.0\s+\|\s+❌ end-of-life\s+/,
   );
 });
+
+test("the bridge distinguishes missing package URLs from unassessed versions", () => {
+  const input = {
+    scanner: "trivy" as const,
+    scannerVersion: "fixture",
+    target: "fixture",
+    warnings: [],
+    rawReport: {},
+    items: [
+      { id: "none", name: "unidentified", version: "1" },
+      { id: "invalid", name: "unidentified", version: "1", purl: "not-a-purl" },
+      { id: "bad-version", name: "node-sass", version: "invalid", purl: "pkg:npm/node-sass" },
+      { id: "embedded", name: "request", version: "", purl: "pkg:npm/request@2.88.2" },
+    ].map((item) => ({ ...item, target: "fixture" })),
+  };
+  const result = mergeBridgeReport(input, { asOf: "2026-01-01" });
+  assert.deepEqual(
+    result.lifecycle.map(({ packageId, status }) => [packageId, status]),
+    [
+      ["none", "without-purl"],
+      ["invalid", "unknown"],
+      ["bad-version", "unknown"],
+      ["embedded", "deprecated"],
+    ],
+  );
+  assert.equal(result.counts.checked, 3);
+  assert.equal(result.counts.withoutPurl, 1);
+  assert.equal(result.counts.unknown, 2);
+});

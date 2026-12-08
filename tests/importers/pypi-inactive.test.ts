@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -13,6 +14,18 @@ import { INACTIVE, parsePypiInactive, pypiInactive, pypiJsonUrl } from "../../to
 import { simpleUrl } from "../../tools/importers/pypi.js";
 import { execute, runImporter } from "../../tools/importers/run.js";
 import type { ImporterContext } from "../../tools/importers/types.js";
+
+test("the PyPI coverage CLI replays the published observation snapshot", async (t) => {
+  const dir = await mkdtemp(join(tmpdir(), "ebb-pypi-coverage-"));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const output = join(dir, "coverage.json");
+  execFileSync(process.execPath, [
+    "dist/tools/coverage/pypi-inactive.js",
+    "metrics/coverage/pypi-inactive-observations.json",
+    output,
+  ]);
+  assert.equal(await readFile(output, "utf8"), await readFile("metrics/coverage/pypi-inactive.json", "utf8"));
+});
 
 const day = "2026-12-05";
 const now = new Date(`${day}T12:00:00Z`);

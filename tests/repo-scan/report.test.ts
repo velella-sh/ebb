@@ -1,4 +1,8 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { test } from "node:test";
 
 import { renderReport, summarize, type Review } from "../../tools/repo-scan/report.js";
@@ -77,4 +81,32 @@ test("aggregates deprecated and actual end-of-life findings and replays a 30-fin
     ...reviews.slice(1),
   ];
   assert.throws(() => renderReport(result, invalid, context), /pinned lockfile/u);
+});
+
+test("the report CLI writes aggregate, sample and reviewed Markdown artifacts", async (t) => {
+  const dir = await mkdtemp(join(tmpdir(), "ebb-scan-report-"));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const rows = [row("owner/one", 20, "deprecated"), row("owner/two", 14, "deprecated")];
+  const { sample, ...aggregate } = summarize(rows, `ebb-repo-scan-${context.asOf}`);
+  const reviews: Review[] = sample.map(({ id, repository }) => ({
+    id,
+    classification: "correct",
+    evidence: `https://github.com/${repository}/blob/${sha}/package-lock.json#L1`,
+  }));
+  const results = join(dir, "results.jsonl");
+  const lock = join(dir, "lock.json");
+  const review = join(dir, "reviews.json");
+  await Promise.all([
+    writeFile(results, rows.map((item) => JSON.stringify(item)).join("\n")),
+    writeFile(lock, JSON.stringify(context)),
+    writeFile(review, JSON.stringify(reviews)),
+  ]);
+  const output = join(dir, "out");
+  execFileSync(process.execPath, ["dist/tools/repo-scan/report.js", results, lock, output, context.asOf, review]);
+  assert.deepEqual(JSON.parse(await readFile(join(output, "summary.json"), "utf8")), aggregate);
+  assert.deepEqual(JSON.parse(await readFile(join(output, "sample.json"), "utf8")), sample);
+  assert.equal(
+    await readFile(join(output, "repo-scan-report.md"), "utf8"),
+    renderReport({ ...aggregate, sample }, reviews, context),
+  );
 });

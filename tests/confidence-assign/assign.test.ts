@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -22,9 +23,17 @@ test("assignment writes gate confidence and preserves authored notes", async (co
   const file = join(directory, "go.json");
   await writeFile(file, JSON.stringify({ ...registry, rules: [unverified] }));
   assert.match((await assignConfidence([file], { check: true })).violations[0] ?? "", /tentative/);
-  const run = await assignConfidence([file], { write: true });
-  assert.equal(run.changed, 1);
-  assert.match(run.table, /confirmed \| tentative/);
+  const cli = (...args: string[]) =>
+    spawnSync(process.execPath, ["dist/tools/confidence-assign.js", ...args, file], { encoding: "utf8" });
+  const invalid = cli("--check", "--write");
+  assert.equal(invalid.status, 1);
+  assert.match(invalid.stderr, /Choose --check or --write/u);
+  const check = cli("--check");
+  assert.equal(check.status, 1);
+  assert.match(check.stderr, /tentative/u);
+  const run = cli("--write");
+  assert.equal(run.status, 0, run.stderr);
+  assert.match(run.stdout, /confirmed \| tentative/u);
   assert.deepEqual((await assignConfidence([file], { check: true })).violations, []);
   assert.deepEqual(validateRegistryV2(await readFile(file, "utf8")).rules, [expected]);
 });

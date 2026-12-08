@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { copyFile, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { copyFile, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { test } from "node:test";
@@ -82,6 +83,86 @@ test("the CLI rejects a bundle whose digest differs from the pinned SHA-256", as
   } finally {
     await rm(dir, { recursive: true, force: true });
   }
+});
+
+test("the CLI projects verified inputs into artifacts and rejects malformed issue snapshots", async (t) => {
+  const dir = await mkdtemp(join(tmpdir(), "ebb-report-projection-"));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const bundle = JSON.stringify({
+    files: { "registry/nodejs.json": { ecosystem: "nodejs", rules: [rule("node.fixture")] } },
+  });
+  const bundlePath = join(dir, "bundle.json");
+  const requestPath = join(dir, "requests.json");
+  const preload = join(dir, "verified-fixture.mjs");
+  const out = join(dir, "out");
+  await Promise.all([
+    writeFile(bundlePath, bundle),
+    writeFile(
+      requestPath,
+      JSON.stringify([
+        { number: 1, title: "Track example runtime", body: "### Package URL (purl)\n\npkg:generic/example-runtime\n" },
+      ]),
+    ),
+    writeFile(
+      preload,
+      `import { registerHooks } from "node:module";
+
+registerHooks({
+  load(url, context, nextLoad) {
+    if (url.endsWith("/site-data/release.js")) {
+      return { format: "module", shortCircuit: true,
+        source: 'import { readFile } from "node:fs/promises"; export async function readSiteRelease({ bundlePath }) { return JSON.parse(await readFile(bundlePath, "utf8")).files["registry/nodejs.json"].rules; }' };
+    }
+    if (url.endsWith("/site-data/releases.js")) {
+      return { format: "module", shortCircuit: true,
+        source: 'export async function readSiteReleaseLog() { return [{ createdAt: "2026-11-11T00:00:00Z" }]; }' };
+    }
+    return nextLoad(url, context);
+  },
+});
+`,
+    ),
+  ]);
+  const run = () =>
+    spawnSync(
+      process.execPath,
+      [
+        "--import",
+        preload,
+        script,
+        "--as-of",
+        asOf,
+        "--data-version",
+        dataVersion,
+        "--sha256",
+        createHash("sha256").update(bundle).digest("hex"),
+        "--bundle",
+        bundlePath,
+        "--signature",
+        join(dir, "fixture.sig"),
+        "--checkout",
+        checkout,
+        "--requests",
+        requestPath,
+        "--out",
+        out,
+      ],
+      { encoding: "utf8" },
+    );
+  const passed = run();
+  assert.equal(passed.status, 0, passed.stderr);
+  const report = JSON.parse(await readFile(join(out, "coverage-report.json"), "utf8"));
+  assert.equal(report.headline.rules, 1);
+  assert.equal(report.headline.requestsAvailable, true);
+  assert.equal(report.inputs.checkout, checkout);
+  assert.match(await readFile(join(out, "coverage-report.md"), "utf8"), /1 rules · 1 components/u);
+  assert.match(await readFile(join(out, "gaps.md"), "utf8"), /Track example runtime/u);
+  assert.match(await readFile(join(out, "coverage-card.svg"), "utf8"), /<svg/u);
+
+  await writeFile(requestPath, JSON.stringify([{ number: 0, title: "Invalid", body: null }]));
+  const rejected = run();
+  assert.equal(rejected.status, 1);
+  assert.match(rejected.stderr, /Invalid new-product issue snapshot/u);
 });
 
 const baseInputs = {

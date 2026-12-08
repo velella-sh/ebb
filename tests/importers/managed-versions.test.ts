@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 import { REGISTRY_V2_SCHEMA_VERSION, registryV2Issues, type RegistryV2Rule } from "../../src/registry.js";
@@ -13,6 +14,11 @@ import { draftManagedRules, managedImporter } from "../../tools/importers/manage
 import { readRecording, replayContext } from "../../tools/importers/recording.js";
 import { runImporter } from "../../tools/importers/run.js";
 import { DRAFT_REVIEWER } from "../../tools/importers/types.js";
+
+test("the managed coverage CLI reproduces the published calendars from recorded evidence", async () => {
+  const report = execFileSync(process.execPath, ["dist/tools/coverage/managed-versions.js"], { encoding: "utf8" });
+  assert.equal(report, await readFile("metrics/coverage/managed-versions.json", "utf8"));
+});
 
 for (const vendor of ["aws", "google", "azure"] as const) {
   test(`${vendor}: recorded official schedules preserve distinct support phases and evidence`, async () => {

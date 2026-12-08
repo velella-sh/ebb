@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 
 import { growthSnapshot } from "../tools/growth-snapshot.js";
@@ -49,4 +51,30 @@ test("records unavailable counts as null and preserves an observed zero", async 
   );
   assert.equal(result.npmDependentPackages, 0);
   assert.equal(result.documentedIntegrations, 0);
+});
+
+test("the snapshot CLI counts documented integrations and emits the public observations", async () => {
+  const preload = `
+const fixtures = ${JSON.stringify(releases)};
+globalThis.fetch = async (url, options) => {
+  const host = new URL(url).hostname;
+  const html = host === "github.com";
+  if ((!html && !(host in fixtures)) ||
+      options.headers.accept !== (html ? "text/html" : "application/json") ||
+      options.headers["user-agent"] !== "ebb-growth-snapshot") {
+    throw new Error("Unexpected growth observation request");
+  }
+  return html ? new Response(${JSON.stringify(graph)}) : Response.json(fixtures[host]);
+};`;
+  const output = execFileSync(
+    process.execPath,
+    ["--import", `data:text/javascript,${encodeURIComponent(preload)}`, "dist/tools/growth-snapshot.js", "--stdout"],
+    { encoding: "utf8" },
+  );
+  const snapshot = JSON.parse(output);
+  const integrations = JSON.parse(await readFile("metrics/integrations.json", "utf8")) as { status: string }[];
+  assert.equal(snapshot.documentedIntegrations, integrations.filter(({ status }) => status === "documented").length);
+  assert.equal(snapshot.githubDependentRepositories, 3);
+  assert.equal(snapshot.npmWeeklyDownloads, 187);
+  assert.equal(snapshot.date, snapshot.recordedAt.slice(0, 10));
 });
