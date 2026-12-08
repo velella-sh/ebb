@@ -5,7 +5,7 @@ import { pathToFileURL } from "node:url";
 import { validateRegistryV2, type RegistryV2 } from "../../src/registry.js";
 import { diffDrafts, loadAcknowledged } from "../importers/diff.js";
 import type { DraftRegistry } from "../importers/types.js";
-import { promoteDrafts } from "../importers/promote.js";
+import { promoteDrafts, renderPromotion } from "../importers/promote.js";
 import { detectAnomalies, quarantine, sourceHash, type QuarantineEvent } from "./anomaly.js";
 import { budget, fitPackageBudget, policy } from "./budget.js";
 import { checkAccuracy } from "./accuracy.js";
@@ -117,8 +117,8 @@ async function makePlan(importer: string, dir: string, run: string, attempt: str
         const { candidate, carried, reasons } = await fitPackageBudget(
           ids,
           (selected) => promoteDrafts(process.cwd(), registry, drafts, selected, day),
-          async ({ registry: proposed }) => {
-            await writeFile(path, `${JSON.stringify(proposed, null, 2)}\n`);
+          async ({ registry: proposed, promoted }) => {
+            await writeFile(path, renderPromotion(original, proposed, promoted));
             packRoutes();
             const pack = packRelease();
             const limits = registryPackageBudgets(readSizeBudget(), packagedRegistries(pack.files));

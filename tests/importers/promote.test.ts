@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { validateRegistryV2 } from "../../src/registry.js";
 import { gateVersion } from "../../tools/rule-checks/gates.js";
-import { passingPromotionTrail, promoteDrafts } from "../../tools/importers/promote.js";
+import { passingPromotionTrail, promoteDrafts, renderPromotion } from "../../tools/importers/promote.js";
 
 test("promotion preserves editorial fields, records gates, and drops only the failed candidate", async () => {
   const full = validateRegistryV2(await readFile("registry/go.json", "utf8"));
@@ -39,6 +39,17 @@ test("promotion preserves editorial fields, records gates, and drops only the fa
   assert.ok(passingPromotionTrail(promoted));
   assert.equal(promoted.confidence, "confirmed");
   assert.equal(current.title !== good.title, true);
+
+  const neighbor = full.rules.find(({ id }) => id !== good.id)!;
+  const compact = JSON.stringify(neighbor);
+  const original = `{"rules":[${compact},${JSON.stringify(current)}]}`;
+  const added = { ...promoted, id: "go.module.example.added.deprecated" };
+  const rendered = renderPromotion(original, { ...registry, rules: [neighbor, promoted, added] }, [
+    promoted.id,
+    added.id,
+  ]);
+  assert.ok(rendered.startsWith(`{"rules":[${compact},`));
+  assert.deepEqual(JSON.parse(rendered).rules, [neighbor, promoted, added]);
 });
 
 test("historical acknowledgements are immutable", async () => {

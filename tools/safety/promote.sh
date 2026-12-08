@@ -46,7 +46,6 @@ count=$(cat "$state/rule-count")
 [[ "$ecosystem" =~ ^[a-z0-9-]+$ && "$count" =~ ^[1-9][0-9]*$ ]]
 path="registry/$ecosystem.json"
 cp "$state/candidate.json" "$path"
-npm exec --no -- biome format --write "$path"
 title="data: promote verified $importer rules"
 trailers=$(printf 'Ebb-Importer: %s\nEbb-Auto-Merged-Rules: %s' "$importer" "$count")
 git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \

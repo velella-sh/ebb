@@ -1,4 +1,5 @@
 import { join } from "node:path";
+import { isMap, isSeq, parseDocument } from "yaml";
 import { type RegistryV2, type RegistryV2Rule } from "../../src/registry.js";
 import { loadRegistries } from "../check-sources.js";
 import { gateConfidence } from "../../src/confidence.js";
@@ -22,6 +23,40 @@ export function passingPromotionTrail(rule: RegistryV2Rule): boolean {
     entries.length === required.length &&
     entries.every(({ result, at, check }, index) => result === "pass" && at === reviewedAt && check === required[index])
   );
+}
+
+/** Render promoted rules without reformatting their unchanged neighbors. */
+export function renderPromotion(original: string, registry: RegistryV2, promoted: readonly string[]): string {
+  if (!promoted.length) return original;
+  const ids = new Set(promoted);
+  const replacements = new Map(registry.rules.filter(({ id }) => ids.has(id)).map((rule) => [rule.id, rule]));
+  const rules = parseDocument(original).get("rules", true);
+  if (!isSeq(rules) || !rules.range) throw new Error("Missing registry rules array.");
+
+  const format = (rule: RegistryV2Rule) => JSON.stringify(rule, null, 2).replaceAll("\n", "\n    ");
+  const edits: { start: number; end: number; text: string }[] = [];
+  let insertAt = rules.range[0] + 1;
+  for (const item of rules.items) {
+    if (!isMap(item) || !item.range) throw new Error("Expected an object in the registry rules array.");
+    const [start, end] = item.range;
+    insertAt = end;
+    const id = item.get("id");
+    if (typeof id !== "string") throw new Error("Missing registry rule ID.");
+    const replacement = replacements.get(id);
+    if (!replacement) continue;
+    edits.push({ start, end, text: format(replacement) });
+    replacements.delete(id);
+  }
+
+  if (replacements.size) {
+    const added = [...replacements.values()].map((rule) => `    ${format(rule)}`).join(",\n");
+    const text = rules.items.length ? `,\n${added}` : `\n${added}\n  `;
+    edits.push({ start: insertAt, end: insertAt, text });
+  }
+  for (const { start, end, text } of edits.reverse()) {
+    original = original.slice(0, start) + text + original.slice(end);
+  }
+  return original;
 }
 
 export async function promoteDrafts(
