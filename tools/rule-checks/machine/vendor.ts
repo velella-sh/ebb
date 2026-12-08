@@ -101,17 +101,21 @@ export function vendorClaim(rule: RegistryV2Rule, locators: Locators, captures: 
   const targets = [...new Map(found.map(({ target }) => [target.releaseLine ?? target.line, target])).values()];
   if (!found.length || !describesRange(rule, targets))
     return { reason: "No unambiguous archived vendor block establishes the event and affected range" };
-  const date = datedLines.length
-    ? datedLines.every((line) => found.some((match) => match.target.releaseLine === line && match.date)) &&
-      (!rule.deadline || found.some((match) => match.target.releaseLine === undefined && match.date))
-    : found.some((match) => match.date);
+  const dateCovered = (matches: typeof found) =>
+    datedLines.length
+      ? datedLines.every((line) => matches.some((match) => match.target.releaseLine === line && match.date)) &&
+        (!rule.deadline || matches.some((match) => match.target.releaseLine === undefined && match.date))
+      : matches.some((match) => match.date);
   const primary = found.filter(({ official }) => official);
   const primaryTargets = [
     ...new Map(primary.map(({ target }) => [target.releaseLine ?? target.line, target])).values(),
   ];
   return {
     location: found.map(({ url, block }) => `${url}: ${block}`).join("\n"),
-    date,
-    authoritative: primary.length > 0 && describesRange(rule, primaryTargets),
+    date: dateCovered(found),
+    authoritative:
+      primary.length > 0 &&
+      describesRange(rule, primaryTargets) &&
+      (!(rule.deadline || datedLines.length) || dateCovered(primary)),
   };
 }

@@ -131,6 +131,7 @@ test("changes to gate logic require a new version and fingerprint", async () => 
     "tools/rule-checks/machine/claim.ts",
     "tools/rule-checks/machine/run.ts",
     "tools/rule-checks/machine/vendor.ts",
+    "tools/source-independence.ts",
     "tools/rule-checks/machine/drafts.ts",
     "tools/rule-checks/machine/successor.ts",
     "tools/importers/rustsec.ts",
@@ -140,7 +141,7 @@ test("changes to gate logic require a new version and fingerprint", async () => 
     "tools/vendor-drift/extract.ts",
   ];
   const digests: Record<string, string> = {
-    "ebb-gates@3": "066d83173674d81347663ae486d86233392b5de191d32f203a22d4870351fc3b",
+    "ebb-gates@3": "cbbf22674559c4e79210ca98ea7f999150cde47a814f835d4394bb08b0e3e033",
     "ebb-gates@2": "eb5dc6eb108128963b0ae7898921f01db59a9ab38b72a307e63e91f1bd6fdfa5",
     "ebb-gates@1": "74c94928bc6ead179e023f2f227c3d8953e0ce8b1980c605db23b034243f998e",
   };

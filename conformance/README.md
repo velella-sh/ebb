@@ -63,7 +63,7 @@ The release archive includes `requirements.json`. It lists every requirement's c
 
 `vectors/producer.json` uses `producer-vector.schema.json`. Write a vector's `document` to a JSON file and run `ebb conformance producer <file>`. A valid document exits successfully. An invalid document exits with a diagnostic under the cited requirement ID. Registry documents receive structure and rule checks. Compatibility and image-variant tables receive their profile schema checks.
 
-`vectors/requirements.json` uses `requirement-vector.schema.json` and retains the line-delimited consumer protocol. It covers evidence display, unrecognized extensions, scoped API removals, compatibility results, and exact image lookups. The image vectors use the bundled image-variant table. Run these vectors with the JavaScript adapter from an installed Ebb package.
+`vectors/requirements.json` uses `requirement-vector.schema.json` and retains the line-delimited consumer protocol. It covers evidence display, unrecognized extensions, scoped API removals, compatibility results, and exact image lookups. Run `vectors/evidence.json` with the same profile to verify the three gate-derived confidence levels. The image vectors use the bundled image-variant table. Run these vectors with the JavaScript adapter from an installed Ebb package.
 
 ```sh
 ebb conformance consumer --profiles spec-requirements --vectors conformance/vectors/requirements.json -- node --experimental-strip-types conformance/adapters/requirements-js.ts

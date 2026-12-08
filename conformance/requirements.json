@@ -1014,9 +1014,18 @@
       ],
       "sentences": [
         {
-          "text": "A rule MUST list at least one authoritative evidence source.",
+          "text": "A rule MUST list at least one evidence source for the claim.",
           "keywords": [
             "MUST"
+          ],
+          "roles": [
+            "producer"
+          ]
+        },
+        {
+          "text": "Producers SHOULD cite the authoritative publisher when available.",
+          "keywords": [
+            "SHOULD"
           ],
           "roles": [
             "producer"
@@ -1060,6 +1069,7 @@
       "id": "ELF-EVIDENCE-02",
       "chapter": "evidence.md",
       "roles": [
+        "consumer",
         "producer"
       ],
       "sentences": [
@@ -1082,7 +1092,34 @@
           ]
         },
         {
-          "text": "If provided, `reviewers` MUST contain at least one non-empty reviewer name and lists the reviewers.",
+          "text": "For newly verified rules, `reviewer` MUST identify the name and version of the automated check set that verified the evidence, such as `ebb-gates@3`.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "producer"
+          ]
+        },
+        {
+          "text": "Producers MUST record the gate outcomes in `provenance.checks`.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "producer"
+          ]
+        },
+        {
+          "text": "Readers MUST accept historical reviewer identities, and producers MAY retain those identities in `reviewers`.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "consumer"
+          ]
+        },
+        {
+          "text": "If supplied, `reviewers` MUST contain at least one non-empty name.",
           "keywords": [
             "MUST"
           ],
@@ -1092,6 +1129,18 @@
         }
       ],
       "vectors": [
+        {
+          "file": "conformance/vectors/evidence.json",
+          "id": "gate-derived-confirmed"
+        },
+        {
+          "file": "conformance/vectors/evidence.json",
+          "id": "gate-derived-likely"
+        },
+        {
+          "file": "conformance/vectors/evidence.json",
+          "id": "gate-derived-tentative"
+        },
         {
           "file": "conformance/vectors/producer.json",
           "id": "producer-complete-registry"
@@ -1154,7 +1203,7 @@
           ]
         },
         {
-          "text": "A tentative claim MUST have a non-empty `confidenceNote` explaining the gap.",
+          "text": "A supplied `tentative` level MUST have a non-empty `confidenceNote` explaining the gap.",
           "keywords": [
             "MUST"
           ],
@@ -1163,7 +1212,7 @@
           ]
         },
         {
-          "text": "Consumers SHOULD show that note alongside the result and keep any derived confidence separate from the value stated by the rule.",
+          "text": "Consumers SHOULD present any supplied note alongside the result and distinguish derived confidence from a level supplied by the rule.",
           "keywords": [
             "SHOULD"
           ],
@@ -1173,6 +1222,18 @@
         }
       ],
       "vectors": [
+        {
+          "file": "conformance/vectors/evidence.json",
+          "id": "gate-derived-confirmed"
+        },
+        {
+          "file": "conformance/vectors/evidence.json",
+          "id": "gate-derived-likely"
+        },
+        {
+          "file": "conformance/vectors/evidence.json",
+          "id": "gate-derived-tentative"
+        },
         {
           "file": "conformance/vectors/producer.json",
           "id": "producer-complete-registry"
@@ -2310,7 +2371,7 @@
   ],
   "totals": {
     "ids": 49,
-    "keywords": 92,
+    "keywords": 96,
     "idsWithoutVectors": 5
   }
 }

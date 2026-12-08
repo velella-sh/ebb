@@ -13,7 +13,7 @@ export function proposeConfidence(rule: RegistryV2Rule): {
   updated: RegistryV2Rule;
   reason: string;
 } {
-  const current = confidenceOf(rule);
+  const current = rule.confidence ?? confidenceOf(rule);
   const confidence = gateConfidence(rule) ?? "tentative";
   const reason = {
     confirmed: "Required gates passed on authoritative evidence.",
@@ -82,7 +82,7 @@ export async function assignConfidence(
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   try {
     const { values, positionals } = parseArgs({
-      options: { write: { type: "boolean" }, raise: { type: "boolean" }, check: { type: "boolean" } },
+      options: { write: { type: "boolean" }, check: { type: "boolean" } },
       allowPositionals: true,
     });
     if (values.check && values.write) throw new Error("Choose --check or --write.");
