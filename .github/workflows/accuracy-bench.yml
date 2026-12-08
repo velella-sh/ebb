@@ -1,11 +1,6 @@
 name: Refresh lifecycle date benchmark
 
 on:
-  workflow_call:
-    inputs:
-      base:
-        required: true
-        type: string
   schedule:
     - cron: "19 9 * * 3"
   workflow_dispatch:
@@ -22,36 +17,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  data-safety:
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    timeout-minutes: 12
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-      - name: Identify registry changes
-        id: registry
-        env:
-          BASE: ${{ inputs.base }}
-        run: |
-          paths=$(git diff --name-only "$BASE" HEAD -- registry)
-          if [[ -n "$paths" ]]; then echo "changed=true" >> "$GITHUB_OUTPUT"; fi
-      - uses: ./.github/actions/setup
-        if: steps.registry.outputs.changed == 'true'
-      - if: steps.registry.outputs.changed == 'true'
-        run: npm run build --silent
-      - name: Check accuracy and canaries offline
-        if: steps.registry.outputs.changed == 'true'
-        env:
-          BASE: ${{ inputs.base }}
-        run: node dist/tools/safety/checks.js pr "$BASE"
-
   compare:
-    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     permissions:
@@ -68,6 +34,9 @@ jobs:
           node-version: "24"
       - run: npm ci
       - run: npm run build --silent
+      - name: Replay the stored accuracy baseline
+        if: inputs.fixture != true
+        run: node dist/tools/safety/accuracy.js HEAD
       - name: Fetch and compare lifecycle dates
         id: compare
         env:

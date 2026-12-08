@@ -144,6 +144,7 @@ export async function checkCanary(ref: string, date: string, summaryPath?: strin
       "image-variants/vectors.test.js",
       "predict/vectors.test.js",
       "purl-alias/aliases.test.js",
+      "static-api.test.js",
       "spec/requirements.test.js",
       "upgrade-rules/vectors.test.js",
     ].map((file) => join("dist/tests", file));

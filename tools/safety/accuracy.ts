@@ -11,9 +11,9 @@ export function accuracyCounts(report: Report) {
   return { agreements: counts.agree + counts["agree at coarser precision"], disagreements: counts.differ };
 }
 
-export function accuracyRegression(baseline: Report, candidate: Report): boolean {
-  const before = accuracyCounts(baseline);
-  const after = accuracyCounts(candidate);
+type AccuracyCounts = ReturnType<typeof accuracyCounts>;
+
+export function accuracyRegression(before: AccuracyCounts, after: AccuracyCounts): boolean {
   return after.agreements < before.agreements || after.disagreements > before.disagreements;
 }
 
@@ -62,7 +62,7 @@ export async function checkAccuracy(ref: string, summaryPath?: string) {
     return {
       before,
       after,
-      passed: after.agreements >= before.agreements && after.disagreements <= before.disagreements,
+      passed: !accuracyRegression(before, after),
     };
   } finally {
     await rm(temp, { recursive: true, force: true });

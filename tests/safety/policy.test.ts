@@ -4,7 +4,7 @@ import { test } from "node:test";
 import type { RegistryV2Rule } from "../../src/registry.js";
 import type { Report } from "../../tools/accuracy/compare.js";
 import type { DraftDiff } from "../../tools/importers/diff.js";
-import { accuracyRegression } from "../../tools/safety/accuracy.js";
+import { accuracyCounts, accuracyRegression } from "../../tools/safety/accuracy.js";
 import { quarantine } from "../../tools/safety/anomaly.js";
 import { budget, limitFor, policy } from "../../tools/safety/budget.js";
 import { compareCanary } from "../../tools/safety/canary.js";
@@ -16,12 +16,12 @@ test("the accuracy gate fails for one lost agreement or one new disagreement", (
   const index = baseline.rows.findIndex(({ outcome }) => outcome === "agree");
   assert.ok(index >= 0);
   const candidate = structuredClone(baseline);
-  assert.equal(accuracyRegression(baseline, candidate), false);
+  assert.equal(accuracyRegression(accuracyCounts(baseline), accuracyCounts(candidate)), false);
   candidate.rows[index]!.outcome = "missing in Ebb";
-  assert.equal(accuracyRegression(baseline, candidate), true);
+  assert.equal(accuracyRegression(accuracyCounts(baseline), accuracyCounts(candidate)), true);
   candidate.rows[index]!.outcome = "differ";
   candidate.rows.push(baseline.rows[index]!);
-  assert.equal(accuracyRegression(baseline, candidate), true);
+  assert.equal(accuracyRegression(accuracyCounts(baseline), accuracyCounts(candidate)), true);
 });
 
 test("per-kind budgets enforce the count and share, in id order across runs", () => {
