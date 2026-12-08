@@ -203,6 +203,9 @@ export function evaluateJsonPointer(doc: unknown, pointer: string): unknown {
 
 function dateMatches(expectedDeadline: string, actualValue: string): boolean {
   if (expectedDeadline === actualValue) return true;
+  // Compare UTC timestamps at the day precision used by the registry and the CLE importer.
+  if (/^\d{4}-\d{2}-\d{2}T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?Z$/u.test(actualValue))
+    return expectedDeadline === actualValue.slice(0, 10);
   // Year-month precision from source (e.g. "2027-10" matches "2027-10-31")
   if (/^\d{4}-\d{2}$/.test(actualValue) && expectedDeadline.startsWith(`${actualValue}-`)) return true;
   return false;
@@ -636,6 +639,7 @@ export async function fetchGitHubFileViaApi(
   url: string,
   token?: string | undefined,
   fetchFn: typeof fetch = fetch,
+  timeoutMs = 15_000,
 ): Promise<SourceObservation | null> {
   const parsed = normalizeGitHubBlobUrl(url);
   if (!parsed) return null;
@@ -649,7 +653,7 @@ export async function fetchGitHubFileViaApi(
   if (tok) headers.authorization = `Bearer ${tok}`;
 
   try {
-    const res = await fetchFn(apiUrl, { headers });
+    const res = await fetchFn(apiUrl, { headers, signal: AbortSignal.timeout(timeoutMs) });
     if (res.status === 404) {
       return { status: 404, finalUrl: url, title: null, error: "File not found via GitHub API" };
     }
@@ -687,13 +691,13 @@ export async function fetchObservation(
   maxTextLength = 262_144,
 ): Promise<SourceObservation> {
   if (normalizeGitHubBlobUrl(url)) {
-    const ghObs = await fetchGitHubFileViaApi(url, token, fetchFn);
+    const ghObs = await fetchGitHubFileViaApi(url, token, fetchFn, timeoutMs);
     if (ghObs) return ghObs;
   }
   let last: SourceObservation = { status: null, finalUrl: null, title: null, error: "not attempted" };
   for (let attempt = 0; attempt < maxRetries; attempt++) {
     try {
-      const response = await fetch(url, {
+      const response = await fetchFn(url, {
         redirect: "follow",
         headers: {
           "user-agent": "ebb-source-check (+https://github.com/velella-sh/ebb)",
@@ -717,7 +721,8 @@ export async function fetchObservation(
           head += decoder.decode(value, { stream: true });
           if (TITLE.test(head) && !includeSnippet) break;
         }
-        await reader.cancel().catch(() => undefined);
+        // The snippet is complete. A stalled transport cancellation must not block the report.
+        void reader.cancel().catch(() => undefined);
       }
       const title = TITLE.exec(head)?.[1]?.replace(/\s+/g, " ").trim() ?? null;
       last = {
@@ -1140,11 +1145,10 @@ export async function main(argv: string[]): Promise<number> {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  main(process.argv.slice(2)).then(
-    (code) => process.exit(code),
-    (error: unknown) => {
-      process.stderr.write(`${(error as Error).message}\n`);
-      process.exit(2);
-    },
-  );
+  try {
+    process.exitCode = await main(process.argv.slice(2));
+  } catch (error) {
+    process.stderr.write(`${(error as Error).message}\n`);
+    process.exitCode = 2;
+  }
 }

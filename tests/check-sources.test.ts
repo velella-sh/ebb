@@ -593,6 +593,11 @@ test("JSON pointer structured source checks: match, changed value, and unresolve
     deadline: "2026-04-30",
     sources: [{ title: "Schedule", url: jsonUrl, accessedAt: "2026-10-01", pointer: "/v20/end" }],
   };
+  const ruleTimestamp: RegistryV2Rule = {
+    ...ruleMatch,
+    id: "npm.pkg.timestamp.deprecated",
+    sources: [{ title: "Schedule", url: jsonUrl, accessedAt: "2026-10-01", pointer: "/v21/end" }],
+  };
   const ruleChanged: RegistryV2Rule = {
     ...rule("npm.pkg.changed.deprecated", [jsonUrl]),
     deadline: "2026-04-30",
@@ -606,6 +611,7 @@ test("JSON pointer structured source checks: match, changed value, and unresolve
 
   const scheduleDoc = {
     v20: { end: "2026-04-30" },
+    v21: { end: "2026-04-30T21:15:00.123Z" },
     v18: { end: "2025-04-30" }, // differs from 2026-04-30
   };
 
@@ -622,7 +628,7 @@ test("JSON pointer structured source checks: match, changed value, and unresolve
         registry: {
           schemaVersion: "ebb.registry.v2",
           ecosystem: "npm",
-          rules: [ruleMatch, ruleChanged, ruleUnresolved],
+          rules: [ruleMatch, ruleTimestamp, ruleChanged, ruleUnresolved],
         },
       },
     ],
@@ -635,6 +641,8 @@ test("JSON pointer structured source checks: match, changed value, and unresolve
       contentSnippet: JSON.stringify(scheduleDoc),
     }),
   });
+
+  assert.ok(report.matchedDates?.some(({ ruleId }) => ruleId === ruleTimestamp.id));
 
   const changed = report["date-changed"] ?? [];
   assert.equal(changed.length, 2);

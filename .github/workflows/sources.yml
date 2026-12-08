@@ -9,6 +9,11 @@ on:
   schedule:
     - cron: "17 5 * * 1" # Mondays, 05:17 UTC
   workflow_dispatch:
+    inputs:
+      report_only:
+        description: Upload the evidence report without managing issues or opening pull requests
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -29,17 +34,24 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: $/.github/actions/setup
+      - uses: ./.github/actions/setup
         with:
           cache: npm
         env:
           GITHUB_TOKEN: ${{ github.token }}
       - run: npm run build --silent
+      - name: Generate the source report
+        if: inputs.report_only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node dist/tools/check-sources.js --out source-report.json --summary "$GITHUB_STEP_SUMMARY"
       - name: Check rule sources, manage issues and propose date bumps
+        if: ${{ !inputs.report_only }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: node dist/tools/check-sources.js --out source-report.json --summary "$GITHUB_STEP_SUMMARY" --open-issues --propose-pr --fail-on stale,changed,unreachable,date-missing,date-changed
       - name: Run automated source healing
+        if: ${{ !inputs.report_only }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: node dist/tools/source-heal/cli.js --report source-report.json --max-prs 5
@@ -49,9 +61,10 @@ jobs:
         with:
           name: source-report
           path: source-report.json
-          if-no-files-found: warn
+          if-no-files-found: error
 
   freshness:
+    if: ${{ !inputs.report_only }}
     name: importer freshness targets
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -62,7 +75,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: $/.github/actions/setup
+      - uses: ./.github/actions/setup
         with:
           cache: npm
       - run: npm run build --silent
