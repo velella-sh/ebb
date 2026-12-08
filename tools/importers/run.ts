@@ -18,7 +18,7 @@ import { REGISTRY_V2_SCHEMA_VERSION, isIsoDate, registryV2Issues, validateRegist
 import type { RegistryV2Rule } from "../../src/registry.js";
 import { canonicalRule, isoDate } from "./canonical.js";
 import { readRecording, recordingContext, replayContext, writeRecording } from "./recording.js";
-import { ImporterError, PENDING_REVIEWER } from "./types.js";
+import { ImporterError, DRAFT_REVIEWER } from "./types.js";
 import type {
   CompatibilityImporter,
   CompatibilityImporterOutput,
@@ -36,7 +36,7 @@ const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 /**
  * Runs one importer and returns reviewable drafts. The runner owns provenance: it stamps each rule
- * with the run date, this importer's id, and the pending-review reviewer, so an importer cannot
+ * with the run date, this importer's id, and an origin marker required by the rule schema, so an importer cannot
  * present its output as reviewed. It also stamps every source's `accessedAt` with the run date, so
  * a draft always carries the day its evidence was retrieved.
  */
@@ -64,8 +64,8 @@ export async function runImporter(importer: Importer, context: ImporterContext):
       provenance: {
         observedAt,
         reviewedAt: observedAt,
-        reviewer: PENDING_REVIEWER,
-        reviewers: [PENDING_REVIEWER],
+        reviewer: DRAFT_REVIEWER,
+        reviewers: [DRAFT_REVIEWER],
         method: importer.provenanceMethod ?? "imported",
         importer: importer.id,
       },

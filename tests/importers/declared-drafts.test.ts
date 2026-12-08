@@ -7,7 +7,7 @@ import { changedDeclarationEntries } from "../../tools/importers/declared-review
 import { diffDrafts } from "../../tools/importers/diff.js";
 import { readRecording, replayContext } from "../../tools/importers/recording.js";
 import { runImporter } from "../../tools/importers/run.js";
-import { PENDING_REVIEWER } from "../../tools/importers/types.js";
+import { DRAFT_REVIEWER } from "../../tools/importers/types.js";
 
 const candidates = [{ ecosystem: "pypi", name: "Declared_Fixture", reason: "Synthetic fixture" }] as const;
 const recording = await readRecording("tests/importers/recordings/declared-pypi.json");
@@ -47,7 +47,7 @@ test("drafts the milestone and index entry from a commit-pinned source with pend
   assert.equal(draft.sources[0]?.url, pinnedSource);
   assert.equal(draft.sources[0]?.accessedAt, "2026-12-03");
   assert.equal(draft.provenance.method, "upstream");
-  assert.equal(draft.provenance.reviewer, PENDING_REVIEWER);
+  assert.equal(draft.provenance.reviewer, DRAFT_REVIEWER);
   assert.deepEqual(declarationEntries, [
     {
       component: draft.purl,

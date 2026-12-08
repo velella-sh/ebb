@@ -12,7 +12,7 @@ import { exactScheduleDay, readCalendars, readManagedSchedules } from "../../too
 import { draftManagedRules, managedImporter } from "../../tools/importers/managed-draft.js";
 import { readRecording, replayContext } from "../../tools/importers/recording.js";
 import { runImporter } from "../../tools/importers/run.js";
-import { PENDING_REVIEWER } from "../../tools/importers/types.js";
+import { DRAFT_REVIEWER } from "../../tools/importers/types.js";
 
 for (const vendor of ["aws", "google", "azure"] as const) {
   test(`${vendor}: recorded official schedules preserve distinct support phases and evidence`, async () => {
@@ -104,9 +104,7 @@ test("normal single-registry importer path stamps pending review in both target 
   for (const registry of ["kubernetes", "database"] as const) {
     const drafts = await runImporter(managedImporter("aws", registry, calendars), replayContext(recording));
     assert.ok(drafts.rules.length > 0);
-    assert.ok(
-      drafts.rules.every((rule) => rule.ecosystem === registry && rule.provenance.reviewer === PENDING_REVIEWER),
-    );
+    assert.ok(drafts.rules.every((rule) => rule.ecosystem === registry && rule.provenance.reviewer === DRAFT_REVIEWER));
     assert.ok(drafts.rules.every((rule) => rule.sources.every((source) => source.accessedAt === "2026-12-05")));
   }
 });
@@ -171,7 +169,7 @@ test("registered importers replay every provider in both target registries", asy
       );
       assert.ok(
         draft.rules.every(
-          ({ provenance, confidence }) => provenance.reviewer === PENDING_REVIEWER && confidence === "likely",
+          ({ provenance, confidence }) => provenance.reviewer === DRAFT_REVIEWER && confidence === "likely",
         ),
       );
     }
@@ -192,7 +190,7 @@ test("verified archived sample stays pending and preserves the exact event dates
   for (const { row, standard, extended, rule } of samples) {
     assert.ok(row);
     assert.equal(rule.deadline, rule.event === "end-of-extended-support" ? extended : standard);
-    assert.equal(rule.provenance.reviewer, PENDING_REVIEWER);
+    assert.equal(rule.provenance.reviewer, DRAFT_REVIEWER);
     assert.equal(rule.confidence, "likely");
     assert.ok(
       rule.sources.every(

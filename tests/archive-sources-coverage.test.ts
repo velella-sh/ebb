@@ -150,7 +150,7 @@ test("main backfills a draft file and names it in the summary", async () => {
       importer: "demo",
       ecosystem: "npm",
       observedAt: "2026-11-07",
-      rules: [{ ...archived, provenance: { ...rule.provenance, reviewer: "pending-review" } }],
+      rules: [{ ...archived, provenance: { ...rule.provenance, reviewer: "ebb-importer" } }],
       notes: [],
     };
     await writeFile(join(root, "drafts.json"), JSON.stringify(draft));

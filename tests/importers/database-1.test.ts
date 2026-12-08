@@ -42,7 +42,7 @@ test("drafts an end-of-life rule for each unsupported major from the real record
   assert.equal(rule.vers, "vers:semver/>=12.0.0|<13.0.0");
   assert.equal(rule.event, "end-of-life");
   assert.equal(rule.provenance.importer, "database-1");
-  assert.equal(rule.provenance.reviewer, "pending-review");
+  assert.equal(rule.provenance.reviewer, "ebb-importer");
   assert.ok(rule.sources.every((source) => /^https:\/\//.test(source.url)));
   assert.ok(drafts.notes.some((note) => /^Skipped PostgreSQL 17: still supported until /.test(note)));
 });

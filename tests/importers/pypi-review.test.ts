@@ -10,7 +10,7 @@ import { hasArchiveReference } from "../../tools/archive-reference.js";
 import { measurePypiInactive, selectionForPypiObservations } from "../../tools/coverage/pypi-inactive.js";
 import { diffDrafts } from "../../tools/importers/diff.js";
 import type { PypiObservations } from "../../tools/importers/pypi-audit.js";
-import { type DraftRegistry, PENDING_REVIEWER } from "../../tools/importers/types.js";
+import { type DraftRegistry, DRAFT_REVIEWER } from "../../tools/importers/types.js";
 
 test("both PyPI review batches lint and each recorded flag has a registry rule", async (t) => {
   const directory = await mkdtemp(join(tmpdir(), "ebb-pypi-review-"));
@@ -58,7 +58,7 @@ test("both PyPI review batches lint and each recorded flag has a registry rule",
     assert.ok(
       draft.rules.every(
         (rule) =>
-          rule.provenance.reviewer === PENDING_REVIEWER &&
+          rule.provenance.reviewer === DRAFT_REVIEWER &&
           rule.provenance.importer === draft.importer &&
           rule.deadline === undefined &&
           rule.sources.every(({ archiveUrl, archivedAt }) =>

@@ -36,7 +36,7 @@ function sampleRule(id: string, extra: Record<string, unknown> = {}): RegistryV2
     deadline: "2025-01-01",
     replacement: "Use alternative-package instead.",
     sources: [{ title: "npm package page", url: "https://www.npmjs.com/package/sample" }],
-    provenance: { observedAt: "2026-10-01", reviewer: "pending-review", method: "manual" },
+    provenance: { observedAt: "2026-10-01", reviewer: "ebb-importer", method: "manual" },
     ...extra,
   } as RegistryV2Rule;
 }
@@ -71,7 +71,7 @@ test("renderCandidateIssue formats the issue title, marker, evidence, and case c
   assert.ok(rendered.body.includes("## Agent brief"));
   assert.ok(rendered.body.includes("`registry/npm.json`"));
   assert.ok(rendered.body.includes("`cases/npm.json`"));
-  assert.ok(rendered.body.includes('provenance.reviewer: "pending-review"'));
+  assert.ok(rendered.body.includes('provenance.reviewer: "ebb-importer"'));
 
   // Case checklist
   assert.ok(rendered.body.includes("## Case checklist"));

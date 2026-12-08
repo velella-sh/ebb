@@ -1,14 +1,12 @@
 import { execFileSync } from "node:child_process";
 import { appendFile, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { pathToFileURL } from "node:url";
-import { validateRegistryV2, type RegistryV2, type RegistryV2Rule } from "../../src/registry.js";
-import { canonicalRule } from "../importers/canonical.js";
+import { validateRegistryV2, type RegistryV2 } from "../../src/registry.js";
 import { diffDrafts, loadAcknowledged } from "../importers/diff.js";
 import type { DraftRegistry } from "../importers/types.js";
-import { writeMachineTrails } from "../rule-checks/machine/backfill.js";
+import { promoteDrafts } from "../importers/promote.js";
 import { detectAnomalies, quarantine, sourceHash, type QuarantineEvent } from "./anomaly.js";
-import { budget, changeKinds, policy } from "./budget.js";
+import { budget, policy } from "./budget.js";
 import { checkAccuracy } from "./accuracy.js";
 import { checkCanary } from "./canary.js";
 import { git } from "./git.js";
@@ -38,39 +36,6 @@ export function planImporter(
   return { diff, limited, reasons, hash, decision: quarantine(state.pending, hash, reasons, carried) };
 }
 
-export function applyBatch(registry: RegistryV2, drafts: DraftRegistry, plan: ReturnType<typeof planImporter>) {
-  const existing = new Map(registry.rules.map((rule) => [rule.id, rule]));
-  const proposed = new Map(drafts.rules.map((rule) => [rule.id, rule]));
-  const batch = plan.limited?.batch;
-  if (!batch || !plan.diff || !plan.decision.allow) return { registry, ids: [], removed: [] };
-  const duplicateIds = new Set(plan.diff.duplicates.map(({ draft }) => draft));
-  const ids: string[] = [];
-  for (const { id } of [...batch.added, ...batch.changed]) {
-    const current = existing.get(id);
-    const draft = proposed.get(id)!;
-    if (duplicateIds.has(id) || (current && current.provenance.importer !== drafts.importer)) continue;
-    const updated = canonicalRule({
-      ...current,
-      ...draft,
-      provenance: {
-        ...current?.provenance,
-        ...draft.provenance,
-        observedAt: current?.provenance.observedAt ?? draft.provenance.observedAt,
-        reviewers: current?.provenance.reviewers ?? [],
-      },
-    }) as unknown as RegistryV2Rule;
-    existing.set(id, updated);
-    ids.push(id);
-  }
-  // An absent draft is not proof that the lifecycle fact ceased to be true. Carry
-  // removal candidates in the budgeted draft PR for explicit evidence review.
-  return {
-    registry: { ...registry, rules: [...existing.values()].sort((a, b) => a.id.localeCompare(b.id)) },
-    ids,
-    removed: batch.removed.map(({ id }) => id),
-  };
-}
-
 function rollbackFor(importer: string) {
   const lines = git([
     "log",
@@ -84,7 +49,7 @@ function rollbackFor(importer: string) {
   }
 }
 
-async function makePlan(importer: string, dir: string, run: string, attempt: string) {
+export async function makePlan(importer: string, dir: string, run: string, attempt: string) {
   if (!slug.test(importer) || !/^\d+$/u.test(run) || !/^\d+$/u.test(attempt))
     throw new Error("Invalid importer run identity.");
   const at = new Date().toISOString();
@@ -106,7 +71,7 @@ async function makePlan(importer: string, dir: string, run: string, attempt: str
     throw new Error("Unexpected draft artifact.");
   let clean = !!drafts?.rules.length;
   let admitted = false;
-  let proposal = false;
+
   let details = "No valid source data";
   let events: SafetyState["events"] = [];
   const quarantinePending = state.pending;
@@ -141,51 +106,34 @@ async function makePlan(importer: string, dir: string, run: string, attempt: str
     details = `Carried ${JSON.stringify(counts)}; ${plan.reasons.join(", ") || "no spike"}`;
     const batch = plan.limited?.batch;
     if (batch && plan.decision.allow) {
-      // Preserve the full source observation in the next run. The review artifact only includes
-      // additions and amendments in this batch, while removal IDs are reported separately.
-      const ids = new Set([...batch.added, ...batch.changed].map(({ id }) => id));
-      proposal = changeKinds.some((kind) => batch[kind].length > 0) && !offAtStart;
-      if (proposal) {
-        const batchDrafts = {
-          ...drafts,
-          rules: drafts.rules.filter(({ id }) => ids.has(id)),
-          observedPurls: [],
-          notes: [...drafts.notes, details, ...batch.removed.map(({ id }) => `Removal candidate: ${id}`)],
-        };
-        await writeFile(join(dir, "drafts.json"), `${JSON.stringify(batchDrafts, null, 2)}\n`);
-      }
-      const candidate = applyBatch(registry, drafts, plan);
-      if (candidate.ids.length) {
+      const ids = [...batch.added, ...batch.changed].map(({ id }) => id);
+      const candidate = await promoteDrafts(process.cwd(), registry, drafts, ids, day);
+      const withdrawals = plan.diff?.removed.map(({ id }) => id) ?? [];
+      clean = Object.keys(candidate.failed).length === 0;
+      const report = { promoted: candidate.promoted, failed: candidate.failed, carried: counts, withdrawals };
+      details += `\n${JSON.stringify(report)}`;
+      if (candidate.promoted.length) {
         try {
           await writeFile(path, `${JSON.stringify(candidate.registry, null, 2)}\n`);
-          const { failures } = await writeMachineTrails(process.cwd(), {
-            today: day,
-            ids: candidate.ids,
-            write: true,
-            existingIds: new Set(registry.rules.map(({ id }) => id)),
-          });
-          clean = Object.keys(failures).length === 0;
-          if (!clean) details += `\nEvidence gaps: ${JSON.stringify(failures)}`;
-          if (clean && !switchedByRevert) {
-            execFileSync(process.execPath, ["dist/tools/site-data/pack-routes.js"], { stdio: "inherit" });
-            const accuracy = await checkAccuracy("HEAD", process.env.GITHUB_STEP_SUMMARY);
-            const canary = await checkCanary("HEAD", day, process.env.GITHUB_STEP_SUMMARY);
-            clean = accuracy.passed && canary;
-          }
-          if (clean && !offAtStart) {
+          execFileSync(process.execPath, ["dist/tools/site-data/pack-routes.js"], { stdio: "inherit" });
+          const accuracy = await checkAccuracy("HEAD", process.env.GITHUB_STEP_SUMMARY);
+          const canary = await checkCanary("HEAD", day, process.env.GITHUB_STEP_SUMMARY);
+          clean &&= accuracy.passed && canary;
+          if (accuracy.passed && canary && !offAtStart) {
             await writeFile(join(dir, "candidate.json"), await readFile(path));
             await writeFile(join(dir, "ecosystem"), drafts.ecosystem);
-            await writeFile(join(dir, "rule-count"), String(candidate.ids.length));
+            await writeFile(join(dir, "rule-count"), String(candidate.promoted.length));
             admitted = true;
           }
         } finally {
           await writeFile(path, original);
           execFileSync(process.execPath, ["dist/tools/site-data/pack-routes.js"], { stdio: "inherit" });
         }
-      } else if (batch.added.length || batch.changed.length || batch.removed.length) {
-        clean = false;
       }
-    } else clean = false;
+    } else {
+      clean = false;
+      details += "\nQuarantined without promotion.";
+    }
   } else {
     events = quarantine(quarantinePending, undefined, ["source failure"], false).events.map((event) => ({
       at,
@@ -200,18 +148,8 @@ async function makePlan(importer: string, dir: string, run: string, attempt: str
   state.lastRun = Number(run);
   await writeFile(stateFile, `${JSON.stringify(state, null, 2)}\n`);
   await writeFile(switchFile, `${JSON.stringify(switches, null, 2)}\n`);
-  await writeFile(
-    join(dir, "decision"),
-    admitted ? "candidate" : proposal ? "review" : clean && !offAtStart ? "clean" : "hold",
-  );
+  await writeFile(join(dir, "decision"), admitted ? "candidate" : clean && !offAtStart ? "clean" : "hold");
   const summary = `### ${importer} safety policy v${policy.version}\n\n${next.status} (${next.reason}), ${events.map(({ event }) => event).join(", ") || "no quarantine"}.\n\n${details}\n`;
   process.stdout.write(summary);
   if (process.env.GITHUB_STEP_SUMMARY) await appendFile(process.env.GITHUB_STEP_SUMMARY, summary);
-}
-
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const [importer, dir, run, attempt] = process.argv.slice(2);
-  if (!importer || !dir || !run || !attempt)
-    throw new Error("Usage: importer <importer> <output dir> <run id> <attempt>");
-  await makePlan(importer, dir, run, attempt);
 }

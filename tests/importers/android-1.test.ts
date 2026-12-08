@@ -143,8 +143,8 @@ test("drafts one form-factor rule per Play targetSdk floor from the recording", 
   assert.deepEqual(phoneNew.provenance, {
     observedAt: "2026-10-19",
     reviewedAt: "2026-10-19",
-    reviewer: "pending-review",
-    reviewers: ["pending-review"],
+    reviewer: "ebb-importer",
+    reviewers: ["ebb-importer"],
     method: "imported",
     importer: "android-1",
   });

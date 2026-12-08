@@ -106,7 +106,7 @@ test("the installed release checks each frozen gap and the reviewed rules offlin
     assert.ok(outside, row.key);
     pending.delete(id);
     assert.equal(rule.purl, row.component);
-    assert.notEqual(rule.provenance.reviewer, "pending-review");
+    assert.notEqual(rule.provenance.reviewer, "ebb-importer");
     assert.ok(rule.confidence, row.key);
     assert.ok(rule.sources.every(({ archiveUrl, archivedAt }) => hasArchiveReference(archiveUrl, archivedAt)));
     if (row.coveredBy) {

@@ -22,7 +22,7 @@ test("drafts the Node.js and Python image rules from the vendors' schedules, off
     ],
   );
   for (const rule of drafts.rules) {
-    assert.equal(rule.provenance.reviewer, "pending-review");
+    assert.equal(rule.provenance.reviewer, "ebb-importer");
     assert.equal(rule.provenance.importer, "container-official-images");
     assert.ok(rule.sources.every((source) => source.url.startsWith("https://")));
     assert.ok(

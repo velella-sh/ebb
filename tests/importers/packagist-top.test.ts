@@ -98,7 +98,7 @@ test("weekly Packagist drafts and scheduled refresh writes require explicit opt-
   ]);
   assert.match(weekly, /\{"importer":"php-2","ecosystem":"php"\}/);
   const generate = weekly.split("id: generate")[1]?.split("env:")[0];
-  const propose = weekly.split("name: Open or update the pull request")[1]?.split("env:")[0];
+  const propose = weekly.split("id: observation")[1]?.split("uses:")[0];
   for (const guard of [generate, propose]) {
     assert.match(guard ?? "", /matrix\.importer != 'php-2' \|\| vars\.EBB_PACKAGIST_RANKED == 'true'/);
   }

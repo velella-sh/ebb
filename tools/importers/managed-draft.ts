@@ -97,7 +97,7 @@ function nextSupportedLine(
     .sort((left, right) => versionCompare(left.version, right.version))[0];
 }
 
-/** Reuse the runner's single-registry validation and pending-review provenance. */
+/** Reuse the runner's single-registry validation and ebb-importer provenance. */
 export function managedImporter(
   vendor: ManagedVendor,
   ecosystem: ManagedRegistry,

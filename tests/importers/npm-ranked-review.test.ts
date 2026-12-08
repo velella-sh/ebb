@@ -22,7 +22,7 @@ test("replays the archived npm review sample without treating it as the full ran
   const rules = [...latest.rules, ...versions.rules];
   assert.deepEqual(registryV2Issues({ schemaVersion: "ebb.registry.v2", ecosystem: "npm", rules }), []);
   for (const rule of rules) {
-    assert.equal(rule.provenance.reviewer, "pending-review");
+    assert.equal(rule.provenance.reviewer, "ebb-importer");
     assert.equal(rule.deadline, undefined);
     for (const source of rule.sources) {
       assert.equal(source.archiveUrl, sample.archiveReplayDigests[source.url]?.archiveUrl);

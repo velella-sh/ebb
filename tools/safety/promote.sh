@@ -4,41 +4,75 @@ set -euo pipefail
 importer=$1
 state=$2
 [[ "$GITHUB_REF" == refs/heads/main && "$importer" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]]
-if [[ -z "$EBB_AUTOMATION_TOKEN" ]]; then
-  echo "Automatic registry promotion needs EBB_DATA_AUTOMATION_TOKEN; sending the budgeted draft for review."
-  exit 0
+decision=$(cat "$state/decision" 2>/dev/null || echo skipped)
+[[ "$decision" != skipped ]] || exit 0
+if [[ -z "${EBB_AUTOMATION_TOKEN:-}" ]]; then
+  [[ "$decision" == candidate ]] || exit 0
+  echo "::error::Set EBB_DATA_AUTOMATION_TOKEN to enable verified importer pull requests."
+  exit 1
 fi
+
+export GH_TOKEN="$EBB_AUTOMATION_TOKEN" GH_REPO="$GITHUB_REPOSITORY"
+branch="importers/$importer"
+ref="refs/heads/$branch"
+marker="<!-- ebb-auto-promote:$importer -->"
+base=$(git rev-parse HEAD)
+# Keep retries and overlapping schedules from publishing a superseded observation.
+[[ "$(git ls-remote origin refs/heads/main | cut -f1)" == "$base" ]] || exit 0
+pr=$(gh pr list --head "$branch" --base main --state open --json number,body,isCrossRepository \
+  --jq 'map(select(.isCrossRepository | not)) | .[0] // empty')
+number=
+if [[ -n "$pr" ]]; then
+  jq -e --arg marker "$marker" '.body | startswith($marker + "\n")' <<<"$pr" >/dev/null
+  number=$(jq -er .number <<<"$pr")
+fi
+
+case "$decision" in
+  clean|hold)
+    if [[ -n "$number" ]]; then gh pr close "$number"; fi
+    exit 0
+    ;;
+  candidate) ;;
+  *) exit 2 ;;
+esac
+# Auto-merge may merge immediately when no checks are required. Refuse to
+# publish a candidate unless the production check contexts are enforced.
+gh api "repos/$GH_REPO/rules/branches/main" | jq -e '
+  [ .[] | select(.type == "required_status_checks") | .parameters.required_status_checks[].context ] as $checks
+  | ["check (node 24)", "Registry gates", "Registry accuracy", "Registry canary"] - $checks == []
+' >/dev/null
 ecosystem=$(cat "$state/ecosystem")
 count=$(cat "$state/rule-count")
 [[ "$ecosystem" =~ ^[a-z0-9-]+$ && "$count" =~ ^[1-9][0-9]*$ ]]
 path="registry/$ecosystem.json"
-base=$(git rev-parse HEAD)
-branch="safety/import-$importer-$GITHUB_RUN_ID"
 cp "$state/candidate.json" "$path"
+npm exec --no -- biome format --write "$path"
+title="data: promote verified $importer rules"
+trailers=$(printf 'Ebb-Importer: %s\nEbb-Auto-Merged-Rules: %s' "$importer" "$count")
 git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-  commit -m "data: promote reviewed $importer rules" -m "$(printf 'Ebb-Importer: %s\nEbb-Auto-Merged-Rules: %s' "$importer" "$count")" -- "$path"
+  commit -m "$title" -m "$trailers" -- "$path"
 head=$(git rev-parse HEAD)
-# Keep the normal draft PR available when the registry candidate cannot be promoted.
 trap 'git switch --detach "$base"' EXIT
 npm run build --silent
 if ! node dist/tools/safety/checks.js candidate "$base"; then
-  echo "Registry candidate did not pass the safety gates."
-  exit 0
+  if [[ -n "$number" ]]; then gh pr close "$number"; fi
+  exit 1
 fi
-export GH_TOKEN="$EBB_AUTOMATION_TOKEN"
+
 # Checkout's extra header would otherwise override gh's credential helper.
 git config --local --unset-all http.https://github.com/.extraheader || true
 gh auth setup-git
-if [[ "$(git ls-remote origin refs/heads/main | cut -f1)" != "$base" ]]; then
-  echo "Main changed after drafting. A later run will recompute the batch."
-  exit 0
-fi
-git push origin "$head:refs/heads/$branch"
+remote=$(git ls-remote --refs origin "$ref")
+[[ "$(git ls-remote origin refs/heads/main | cut -f1)" == "$base" ]] || exit 0
+git push --force-with-lease="$ref:${remote%%$'\t'*}" origin "$head:$ref"
 {
-  printf 'Apply the budgeted, machine-reviewed changes from %s.\n\n' "$importer"
+  printf '%s\n\nApply the budgeted, machine-verified changes from %s.\n\n' "$marker" "$importer"
   printf '[Importer run](%s/%s/actions/runs/%s)\n\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID"
-  git log -1 --format=%b
+  printf '%s\n' "$trailers"
 } > "$state/pr.md"
-pr=$(gh pr create --head "$branch" --base main --title "$(git log -1 --format=%s)" --body-file "$state/pr.md")
-gh pr merge "$pr" --auto --squash --match-head-commit "$head" --subject "$(git log -1 --format=%s)" --body "$(git log -1 --format=%b)"
-echo "proposed=true" >> "$GITHUB_OUTPUT"
+if [[ -z "$number" ]]; then
+  number=$(gh pr create --head "$branch" --base main --title "$title" --body-file "$state/pr.md")
+else
+  gh pr edit "$number" --body-file "$state/pr.md"
+fi
+gh pr merge "$number" --auto --squash --match-head-commit "$head" --subject "$title" --body "$trailers"

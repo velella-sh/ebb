@@ -1,3 +1,5 @@
+import type { RegistryV2 } from "../../src/registry.js";
+import { gateVersion } from "../../tools/rule-checks/gates.js";
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import { createServer } from "node:http";
@@ -10,7 +12,7 @@ import { promisify } from "node:util";
 import { registryV2Issues } from "../../src/registry.js";
 import { EXAMPLE_FEED_URL, exampleImporter } from "../../tools/importers/example.js";
 import { ImporterError, liveContext, runImporter } from "../../tools/importers/run.js";
-import { PENDING_REVIEWER } from "../../tools/importers/types.js";
+import { DRAFT_REVIEWER } from "../../tools/importers/types.js";
 import type { DraftRule, Importer, ImporterContext } from "../../tools/importers/types.js";
 
 const run = promisify(execFile);
@@ -77,14 +79,14 @@ test("the runner stamps provenance that marks every draft as unreviewed", async 
   assert.deepEqual(result.rules[0]!.provenance, {
     observedAt: "2026-10-15",
     reviewedAt: "2026-10-15",
-    reviewer: PENDING_REVIEWER,
-    reviewers: [PENDING_REVIEWER],
+    reviewer: DRAFT_REVIEWER,
+    reviewers: [DRAFT_REVIEWER],
     method: "imported",
     importer: "test-importer",
   });
   assert.deepEqual(result.rules[0]!.sources[0]!.accessedAt, "2026-10-15");
   assert.equal(result.observedAt, "2026-10-15");
-  assert.equal(PENDING_REVIEWER, "pending-review");
+  assert.equal(DRAFT_REVIEWER, "ebb-importer");
 });
 
 test("drafts are sorted by id and use the registry's field order", async () => {
@@ -233,16 +235,21 @@ test("the command line lists importers and explains mistakes", async () => {
   );
 });
 
-test("no bundled rule is waiting for review", async () => {
-  for (const name of (await readdir(resolve("registry"))).filter(
-    (file) => file.endsWith(".json") && !file.startsWith("sources."),
-  )) {
-    const registry = JSON.parse(await readFile(resolve("registry", name), "utf8")) as {
-      schemaVersion?: string;
-      rules?: { id: string; provenance: { reviewer: string; method: "manual" } }[];
-    };
-    if (registry.schemaVersion !== "ebb.registry.v2") continue;
-    for (const rule of registry.rules ?? [])
-      assert.notEqual(rule.provenance.reviewer, PENDING_REVIEWER, `${name}: ${rule.id}`);
+test("the bundle rejects an imported draft without a passing gate trail", async () => {
+  const { passingPromotionTrail } = await import("../../tools/importers/promote.js");
+  const registry = JSON.parse(await readFile(resolve("registry/go.json"), "utf8")) as RegistryV2;
+  const promoted = registry.rules.find(({ provenance }) => provenance.reviewer === gateVersion);
+  assert.ok(promoted);
+  assert.equal(passingPromotionTrail(promoted), true);
+  assert.equal(passingPromotionTrail({ ...promoted, provenance: { ...promoted.provenance, checks: [] } }), false);
+  for (const name of (await readdir(resolve("registry"))).filter((file) => file.endsWith(".json"))) {
+    const data = JSON.parse(await readFile(resolve("registry", name), "utf8")) as RegistryV2;
+    if (data.schemaVersion !== "ebb.registry.v2") continue;
+    for (const rule of data.rules) {
+      // Legacy human-reviewed rules predate the machine reviewer. Changed
+      // claims and new rules must also replay their gate trail in CI.
+      assert.notEqual(rule.provenance.reviewer, DRAFT_REVIEWER, rule.id);
+      if (rule.provenance.reviewer === gateVersion) assert.ok(passingPromotionTrail(rule), rule.id);
+    }
   }
 });

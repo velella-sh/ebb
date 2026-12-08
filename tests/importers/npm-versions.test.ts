@@ -77,7 +77,7 @@ test("selected npm rules preserve publisher messages, check successors, and leav
   assert.equal(selected.summary, message);
   assert.equal(selected.vers, "vers:npm/*");
   assert.equal(selected.replacements?.[0]?.purl, "pkg:npm/%40eslint/config-array");
-  assert.equal(selected.provenance.reviewer, "pending-review");
+  assert.equal(selected.provenance.reviewer, "ebb-importer");
   assert.equal(selected.sources[0]?.archiveUrl, undefined);
   assert.equal(selected.deadline, undefined);
   assert.equal(result.rules.find((rule) => rule.purl === "pkg:npm/request")?.vers, "vers:npm/2.0.0");

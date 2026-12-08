@@ -27,7 +27,7 @@ test("bounds provider drafts, distinguishes resource kinds, and withholds contra
   assert.equal(draft.notes.length, 2);
   assert.equal(new Set(draft.rules.map(({ purl }) => purlIdentity(purl))).size, 3);
   assert.equal(draft.rules.find(({ event }) => event === "removed")?.vers, "vers:semver/6.0.0");
-  assert.ok(draft.rules.every(({ provenance }) => provenance.reviewer === "pending-review"));
+  assert.ok(draft.rules.every(({ provenance }) => provenance.reviewer === "ebb-importer"));
 
   const contradictory: ProviderSnapshot = {
     ...snapshot,

@@ -369,7 +369,7 @@ test("required outcomes are recomputed before a recorded trail can approve a rul
       event: "removed",
       provenance: {
         ...candidate.provenance,
-        reviewer: "pending-review",
+        reviewer: "ebb-importer",
       },
     };
     await writeFile(

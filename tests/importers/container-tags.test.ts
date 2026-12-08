@@ -109,7 +109,7 @@ test("historical pinned aliases replay PHP, Tomcat and Go lifecycle rules in an 
     });
     const [rule] = registry.rules;
     assert.equal(rule?.deadline, deadline);
-    assert.equal(rule.provenance.reviewer, "pending-review");
+    assert.equal(rule.provenance.reviewer, "ebb-importer");
     assert.equal(rule.sources[0]?.url, line.source.url);
     assert.match(rule.sources[1]?.url ?? "", new RegExp(snapshot.commit));
     assert.ok(versContains(rule.vers, tag));
@@ -230,7 +230,7 @@ test("historical review drafts preserve archived line-scoped aliases and record 
     const purl = `pkg:docker/library/${image}`;
     const rule = reader.rulesFor(purl).find(({ vers }) => versContains(vers, tag));
     assert.equal(rule?.deadline, deadline);
-    assert.equal(rule?.provenance.reviewer, "pending-review");
+    assert.equal(rule?.provenance.reviewer, "ebb-importer");
     assert.equal(rule?.confidence, "likely");
     assert.match(rule?.sources[0]?.archiveUrl ?? "", /^https:\/\/web\.archive\.org/);
     assert.match(rule?.sources[1]?.archiveUrl ?? "", /^https:\/\/raw\.githubusercontent\.com/);

@@ -52,7 +52,7 @@ test("drafts an end-of-life rule for each ended Redis and MongoDB line from the 
   assert.equal(rule.event, "end-of-life");
   assert.equal(rule.deadline, "2024-02-29");
   assert.equal(rule.provenance.importer, "database-2");
-  assert.equal(rule.provenance.reviewer, "pending-review");
+  assert.equal(rule.provenance.reviewer, "ebb-importer");
   assert.equal(rule.sources[0]!.url, "https://www.mongodb.com/legal/support-policy");
   assert.ok(rule.sources.every((source) => /^https:\/\//.test(source.url)));
 });

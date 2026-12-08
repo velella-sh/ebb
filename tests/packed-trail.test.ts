@@ -6,6 +6,7 @@ import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { describe, it } from "node:test";
 import type { RegistryV2 } from "../src/registry.js";
+import type { CheckResult } from "../src/check.js";
 import { gateVersion, requiredGates } from "../tools/rule-checks/gates.js";
 import { packageTarball } from "./package-tarball.js";
 import { StdioJsonRpcSession } from "./mcp/stdio-wait.js";
@@ -37,6 +38,7 @@ describe("archive references and the review trail in the packed package", () => 
       });
       const installed = join(app, "node_modules", "@velella", "ebb");
       const api = (await import(pathToFileURL(join(installed, "dist", "src", "index.js")).href)) as {
+        check: (purl: string, version: string) => CheckResult;
         sourcesOf: (id: string) => {
           sources: Array<{ url: string; archiveUrl?: string }>;
           reviewDue?: string;
@@ -123,6 +125,13 @@ describe("archive references and the review trail in the packed package", () => 
       };
       assert.deepEqual(viaMcp.checks, checks);
       assert.equal(viaMcp.reviewDue, reviewDue);
+      const packedVerdict = api.check("pkg:golang/github.com/azure/go-autorest/autorest/azure/cli", "v0.4.7");
+      const packedMatch = packedVerdict.matches.find(
+        ({ ruleId }) => ruleId === "go.module.github.com.azure.go.autorest.autorest.azure.cli.deprecated",
+      );
+      assert.equal(packedVerdict.status, "deprecated");
+      assert.ok(packedMatch?.confidence);
+      assert.equal(api.sourcesOf(packedMatch.ruleId).reviewer, gateVersion);
       const samples = [
         ["registry-flag", "go.module.github.com.azure.go.autorest.autorest.azure.cli.deprecated"],
         ["vendor-page", "serverless.aws-lambda.java25"],

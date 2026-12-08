@@ -7,10 +7,7 @@ permalink: /importers/
 
 An importer reads one authoritative, machine-readable source and drafts [lifecycle rules](RULES.md) from it. Importers exist so the registry grows from sources instead of being typed in by hand. They are maintainer tooling: scans never run them, never use the network, and never read their drafts. The decision behind them is [Decision 0005](decisions/0005-lifecycle-importers.md).
 
-Two rules hold for every importer:
-
-- **Importers produce drafts.** A separate promotion step can open a registry pull request after the evidence and safety gates pass. Drafts that need manual review continue through the draft pull requests.
-- **Drafts are marked unreviewed.** The runner stamps every draft with `provenance.reviewer: "pending-review"`, and a test fails if that value ever appears in a bundled registry.
+The runner records the source observation, importer ID and the importer origin marker required by the rule schema. Promotion assigns the versioned gate reviewer and records the passing evidence checks. Only the registry is shipped with the package.
 
 ## The workflow
 
@@ -35,7 +32,7 @@ The diff classifies each draft as **added**, **changed** (split into dates, sour
 
 ### Disagreements between sources
 
-When two importers draft a rule for the same component and affected versions (same `purl` and `vers`) but differ in the event or the deadline, neither draft wins. The weekly workflow's `disagreements` job runs `node dist/tools/importers/disagreements.js all-drafts/*/drafts.json` over every importer's drafts and opens one issue per component with both claims and their sources, for resolution against the cited evidence. Each issue holds a `ebb-source-disagreement` marker: a component with an open or closed issue is not filed again, and at most 10 are open at once. The command exits with 10 when it finds a disagreement; `--dry-run` prints without opening issues.
+The weekly workflow logs disagreements between importers that describe the same component and version range. An incumbent registry rule keeps its ID. New claims must pass the duplicate and conflict gates, and an incumbent owned by another importer or maintained by hand keeps its editorial ownership. Exact, previously reviewed observations in the frozen acknowledgement file retain their historical disposition.
 
 ### Freshness targets
 
@@ -55,17 +52,11 @@ Do not remove a rule only because an importer stopped drafting it. A source can 
 
 ## The weekly run
 
-[`importers.yml`](https://github.com/velella-sh/ebb/blob/main/.github/workflows/importers.yml) runs every importer that has a registry file each Tuesday (and on manual dispatch), except importers whose source rejects automated fetches (`android-1`) and importers whose drafts nothing can use yet (`kubernetes-2` and `rust-2`), and the Terraform provider importers that run in the separate monthly schema workflow; see their rows below. For each one it drafts rules, compares them with the registry, and, only when they differ, opens or updates one pull request on the branch `importers/<importer-id>`. The pull request adds `importer-drafts/<importer-id>.json` and the evidence table from `pr-body.js`; it never edits `registry/`. A separate change can promote rules to the registry after the required evidence checks pass. Python has two importers, so it gets two pull requests.
+[`importers.yml`](https://github.com/velella-sh/ebb/actions/workflows/importers.yml) runs each Tuesday. NuGet and ranked Go have dedicated observations. The source jobs publish artifacts. The promotion job overlays each eligible rule on the registry, carries forward migration and usage fields, and writes the passing subset to a pull request on `importers/<importer-id>`. A later usable observation replaces or closes that pull request. The workflow summary lists failures by gate, carried counts, quarantines and possible source withdrawals. Withdrawal requires independent evidence.
 
-### Registry safety checks
+The versioned limits in `tools/safety/budget.ts` cap the per-run batch. An empty or failed response blocks the run. A publisher spike or an event mix shift holds the batch until a second run produces the same source hash. A rollback or three failed runs pauses an importer. Two clean dry runs restore it. The importer persists quarantine and switch state on `safety/state/<importer-id>`.
 
-Scheduled lifecycle-rule drafts use the versioned limits in `tools/safety/budget.ts`. The plan orders changes by rule ID and reports how many remain for the next run. An empty or failed response blocks the run. A publisher spike or an event mix shift holds the batch until a second run produces the same source hash. The importer keeps its quarantine history and switch state on `safety/state/<importer-id>`.
-
-A rollback or three failed runs pauses proposals. Scheduled checks still collect the source and verify the batch in dry-run mode. Two clean runs restore the switch. An importer stopping publication alone does not establish that a previous rule should be removed. The budget limits removal candidates, and the draft notes retain them for evidence review.
-
-To enable registry promotion and rollback PRs, enable squash auto-merge in GitHub and configure `EBB_DATA_AUTOMATION_TOKEN` with repository contents and pull-request write access. Use an automation identity whose pull requests trigger CI. The required Schema compatibility check includes the offline accuracy and canary checks. The `Registry data rollback` workflow also reruns the checks after registry pushes to main. It restores the original blobs only when the affected paths still match the bad commit.
-
-The drafting jobs have read-only permissions. Proposal jobs can push their draft branch and open a pull request. The candidate job can open issues and applies any requested labels that exist in the repository. It logs missing labels and keeps the candidate marker in the issue body for deduplication. The repository setting "Allow GitHub Actions to create and approve pull requests" must be on. Check the proposal’s workflow results before promoting its rules.
+The repository maintainer enables squash auto-merge and configures `EBB_DATA_AUTOMATION_TOKEN` for a dedicated identity with contents and pull-request write access whose PRs trigger Actions. The main ruleset requires CI, registry gates, offline accuracy and the canary without a bot bypass. Keep the existing history and schema rulesets active. Production acceptance records the scheduled run, its PR and merge commit, and the result of calling the packed package for a promoted rule.
 
 ## The importers
 
@@ -124,7 +115,7 @@ The drafting jobs have read-only permissions. Proposal jobs can push their draft
 | `terraform-3` | `terraform` | Pinned provider schemas and release documentation. Drafts version-bounded resource, data source, and removed attribute rules with archived sources. | `tools/importers/terraform-3.ts` |
 | `runner-images` | `github-actions` | GitHub-hosted runner retirement announcements. Each exact label has a `pkg:generic/github-runner/<label>` rule, scheduled until its announced day and removed beginning that day. | none |
 
-The monthly PyPI selection refresh pins the [30-day download export](https://github.com/hugovk/top-pypi-packages) and takes the first 5,000 distinct PEP 503 names. The publisher queries [ClickPy](https://github.com/ClickHouse/clickpy), whose documented input is PyPI's public BigQuery download data. The selection supplies names and order. The importers read lifecycle evidence directly from PyPI. Index markers take precedence over classifier and summary evidence. A release upload day describes the release, and the draft carries no deprecation deadline. The live importer reads serially, respects server cooldown, and can revalidate a compact Simple response with its ETag on the next run. Failed reads are listed in the draft notes. The weekly jobs use ranked candidates and propose draft pull requests when the registry differs. The monthly job proposes changes to the selection. Set the repository variable `EBB_PYPI_RANKED` to `false` to pause ranked runs; the curated status importer remains available. A maintainer can run either importer with `--pypi-selection tools/importers/selection/pypi-top.json`. Without it, the command uses the curated candidates.
+The monthly PyPI selection refresh pins the [30-day download export](https://github.com/hugovk/top-pypi-packages) and takes the first 5,000 distinct PEP 503 names. The publisher queries [ClickPy](https://github.com/ClickHouse/clickpy), whose documented input is PyPI's public BigQuery download data. The selection supplies names and order. The importers read lifecycle evidence directly from PyPI. Index markers take precedence over classifier and summary evidence. A release upload day describes the release, and the draft carries no deprecation deadline. The live importer reads serially, respects server cooldown, and can revalidate a compact Simple response with its ETag on the next run. Failed reads are listed in the draft notes. The weekly jobs use ranked candidates and propose verified registry changes. The monthly job proposes changes to the selection. Set the repository variable `EBB_PYPI_RANKED` to `false` to pause ranked runs; the curated status importer remains available. A maintainer can run either importer with `--pypi-selection tools/importers/selection/pypi-top.json`. Without it, the command uses the curated candidates.
 
 Keep the observed inputs with the coverage calculation. Run the capture against the pinned selection, then run the offline report from the saved evidence and reviewed registry.
 
@@ -183,7 +174,7 @@ For example, the pinned [AWS v4 guide](https://github.com/hashicorp/terraform-pr
 | Data source | `pkg:generic/hashicorp/terraform-provider-aws/data-source/aws_s3_bucket_object` |
 | Resource attribute | `pkg:generic/hashicorp/terraform-provider-aws/resource-attribute/aws_api_gateway_deployment.invoke_url` |
 
-The schema job produces pending-review rule drafts and per-provider coverage. It bounds each draft at the newest corroborating schema and keeps both reviewed and draft results visible. Registering these identities as public rule keys and enabling automated proposal PRs depend on evidence verification tracked in [#1286](https://github.com/velella-sh/ebb/issues/1286).
+The schema job produces ebb-importer rule drafts and per-provider coverage. It bounds each draft at the newest corroborating schema and keeps both reviewed and draft results visible. Registering these identities as public rule keys and enabling automated proposal PRs depend on evidence verification tracked in [#1286](https://github.com/velella-sh/ebb/issues/1286).
 
 ## Recorded Kubernetes gates and Helm charts
 
@@ -264,7 +255,7 @@ Export the importer and add it to the list in [`tools/importers/index.ts`](https
 
 ### Checks you do not have to write
 
-`npm run check` already verifies that every committed recording is valid and named for its importer, that no bundled rule is still `pending-review`, and that `npm test` includes tests in subdirectories.
+`npm run check` already verifies that every committed recording is valid and named for its importer, that no bundled rule is still `ebb-importer`, and that `npm test` includes tests in subdirectories.
 
 ## Official container image tag inventory
 
@@ -272,9 +263,9 @@ Export the importer and add it to the list in [`tools/importers/index.ts`](https
 
 The current pin omits `php:7.4-apache`, `tomcat:8.5`, and `golang:1.21`. Historical Git revisions establish which versioned spellings Docker declared at the time. The bundled PHP and Tomcat rules use these historical declarations alongside the vendor dates. Historical aliases that can follow newer release lines, such as `php:8`, stay outside the rules. Loose SemVer also treats `php:8.0-apache` and `php:8-apache` as equal, so the 8.0 rule uses versioned patch tags such as `php:8.0.30-apache`. The existing Go container rule agrees with the vendor's line-specific date for `1.21` but reports end of life instead of end of support. [PHP end-of-life table](https://www.php.net/eol.php) · [Go release history](https://go.dev/doc/devel/release) · [Tomcat 8.5 notice](https://tomcat.apache.org/tomcat-85-eol.html) · [Tomcat 10.0 notice](https://tomcat.apache.org/tomcat-10.0-eol.html)
 
-Reproduce the offline report with `node dist/tools/coverage/container-tags.js` and the pending-review rules with `node dist/tools/coverage/container-tags.js --drafts`. The report records counts for the current pin and lists historical declarations and conflicts with their own commits. The separate `container-tags-capture` command reads each policy-bearing image definition at the recorded commit, checks the Git blob, and writes the current snapshot for review.
+Reproduce the offline report with `node dist/tools/coverage/container-tags.js` and the ebb-importer rules with `node dist/tools/coverage/container-tags.js --drafts`. The report records counts for the current pin and lists historical declarations and conflicts with their own commits. The separate `container-tags-capture` command reads each policy-bearing image definition at the recorded commit, checks the Git blob, and writes the current snapshot for review.
 
-The weekly run compares the tag assignments and linked product rules to the reviewed state in `importer-drafts/container-tags-weekly.json`. Changes can open a draft pull request even when no currently declared tag yields a new lifecycle rule. The weekly file is separate from the historical review drafts.
+The weekly run uses the observed tag assignments and linked product rules. Only gated lifecycle changes are proposed for registry promotion.
 
 ## What importers are not
 

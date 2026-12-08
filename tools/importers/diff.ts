@@ -141,6 +141,23 @@ function ruleChange(existing: RegistryV2Rule, draft: RegistryV2Rule): ChangedRul
   return change.dates.length + change.fields.length === 0 && change.sources === null ? null : change;
 }
 
+/** Overlay the fields owned by the importer and keep verified archive metadata
+ * when the draft still cites the same source. */
+export function overlayDraft(current: RegistryV2Rule | undefined, draft: RegistryV2Rule): RegistryV2Rule {
+  const sources = new Map(current?.sources.map((source) => [source.url, source]));
+  const { reviewers: _reviewers, checks: _checks, ...observation } = draft.provenance;
+  return {
+    ...current,
+    ...draft,
+    sources: draft.sources.map((source) => ({ ...sources.get(source.url), ...source })),
+    provenance: {
+      ...current?.provenance,
+      ...observation,
+      observedAt: current?.provenance.observedAt ?? draft.provenance.observedAt,
+    },
+  };
+}
+
 export function componentRangeKey(rule: Pick<RegistryV2Rule, "purl" | "vers">): string {
   return `${rule.purl} ${rule.vers}`;
 }

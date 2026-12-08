@@ -1,13 +1,7 @@
 name: Lifecycle importers
 
-# Drafts lifecycle rules from the authoritative sources every week and opens one pull request per
-# importer when the drafts differ from the registry. It never edits registry/: the pull request adds the
-# draft file and an evidence table, and verified rules can be promoted to the registry in a separate change
-# (docs/IMPORTERS.md). It needs the network, so it is not part of pull-request CI.
-#
-# One pull request per importer: Python and PHP each have two sources, so each gets two.
-# The repository setting "Allow GitHub Actions to create and approve pull requests" must be on.
-
+# Collects authoritative observations and proposes verified registry changes.
+# PR updates use the dedicated automation credential so required CI runs.
 on:
   schedule:
     - cron: "43 5 * * 2" # Tuesdays, 05:43 UTC, after the Monday source-freshness check
@@ -122,6 +116,7 @@ jobs:
         id: generate
         if: >-
           (matrix.importer != 'php-2' || vars.EBB_PACKAGIST_RANKED == 'true')
+          && (matrix.importer != 'go-2' || vars.EBB_GO_RANKED != 'true')
           && (matrix.importer != 'container-tags' || vars.EBB_CONTAINER_TAGS == 'true')
           && (!startsWith(matrix.importer, 'managed-')
           || github.ref == format('refs/heads/{0}', github.event.repository.default_branch))
@@ -173,7 +168,7 @@ jobs:
           if-no-files-found: error
       - name: Compare with the registry
         id: diff
-        if: steps.generate.outcome == 'success'
+        if: steps.generate.outcome == 'success' && github.ref != 'refs/heads/main'
         env:
           ECOSYSTEM: ${{ matrix.ecosystem }}
           IMPORTER: ${{ matrix.importer }}
@@ -182,27 +177,11 @@ jobs:
           node dist/tools/importers/diff.js drafts.json "registry/$ECOSYSTEM.json"
           code=$?
           set -e
-          if [[ "$code" -eq 0 && "$IMPORTER" == container-tags ]]; then
-            code=$(node --input-type=module -e '
-              import { readFileSync } from "node:fs";
-              const read = (file) => JSON.parse(readFileSync(file, "utf8")).notes[0];
-              const state = read("drafts.json");
-              if (!/^Container tag review state: [a-f0-9]{64}$/.test(state)) throw new Error("Missing container tag review state");
-              console.log(state === read("importer-drafts/container-tags-weekly.json") ? 0 : 10);
-            ')
-          fi
-          if [ "$code" -eq 0 ]; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-          elif [ "$code" -eq 10 ]; then
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-          else
-            exit "$code"
-          fi
-      - name: Write the pull request description
-        if: steps.diff.outputs.changed == 'true'
-        env:
-          ECOSYSTEM: ${{ matrix.ecosystem }}
-        run: node dist/tools/importers/pr-body.js drafts.json "registry/$ECOSYSTEM.json" --out body.md
+          case "$code" in
+            0) echo "changed=false" >> "$GITHUB_OUTPUT" ;;
+            10) echo "changed=true" >> "$GITHUB_OUTPUT" ;;
+            *) exit "$code" ;;
+          esac
       - name: Keep every draft for the source comparison
         if: >-
           steps.generate.outcome == 'success'
@@ -224,7 +203,6 @@ jobs:
           name: drafts-${{ matrix.importer }}
           path: |
             drafts.json
-            body.md
           if-no-files-found: error
 
   managed-parser-failures:
@@ -300,10 +278,6 @@ jobs:
           "ruby-1", "rust-1", "rustsec", "serverless-1", "serverless-2", "shell-1",
           "swift-1", "terraform-1"
           ]}') }}
-    env:
-      IMPORTER_DISABLED: >-
-        ${{ needs.draft.result != 'success' && !startsWith(matrix.importer, 'pypi-')
-        && !contains(fromJSON('["kubernetes-gates","helm-deprecated"]'), matrix.importer) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         # zizmor: ignore[artipacked] -- it pushes importer and safety state branches
@@ -312,7 +286,10 @@ jobs:
           fetch-depth: 0
       - name: Fetch the importer observation
         id: observation
-        if: github.ref == 'refs/heads/main'
+        if: >-
+          github.ref == 'refs/heads/main'
+          && (matrix.importer != 'go-2' || vars.EBB_GO_RANKED != 'true')
+          && (matrix.importer != 'php-2' || vars.EBB_PACKAGIST_RANKED == 'true')
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         continue-on-error: true
         with:
@@ -324,95 +301,12 @@ jobs:
         with:
           importer: ${{ matrix.importer }}
           directory: ${{ runner.temp }}/importer-safety
-      - name: Propose verified registry data
-        id: promote
-        if: steps.policy.outputs.decision == 'candidate'
+      - name: Reconcile the verified registry pull request
+        if: steps.policy.outputs.decision != ''
         env:
           EBB_AUTOMATION_TOKEN: ${{ secrets.EBB_DATA_AUTOMATION_TOKEN }}
           IMPORTER: ${{ matrix.importer }}
         run: bash tools/safety/promote.sh "$IMPORTER" "$RUNNER_TEMP/importer-safety"
-      - name: Fetch the drafts, if this importer found a difference
-        id: fetch
-        if: github.ref != 'refs/heads/main'
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        continue-on-error: true
-        with:
-          name: drafts-${{ matrix.importer }}
-      - name: Open or update the pull request
-        if: >-
-          ((github.ref != 'refs/heads/main' && steps.fetch.outcome == 'success')
-          || ((steps.policy.outputs.decision == 'review' || steps.policy.outputs.decision == 'candidate')
-          && steps.promote.outputs.proposed != 'true'))
-          && (matrix.importer != 'php-2' || vars.EBB_PACKAGIST_RANKED == 'true')
-          && (!startsWith(matrix.importer, 'managed-')
-          || github.ref == format('refs/heads/{0}', github.event.repository.default_branch))
-          && ((!startsWith(matrix.importer, 'pypi-') && !contains(fromJSON('["actions-archived","runner-images","php-2","container-tags","kubernetes-gates","helm-deprecated"]'), matrix.importer))
-          || github.ref == format('refs/heads/{0}', github.event.repository.default_branch))
-        env:
-          GH_TOKEN: ${{ github.token }}
-          IMPORTER: ${{ matrix.importer }}
-          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
-          PYPI_RANKED: ${{ vars.EBB_PYPI_RANKED }}
-        run: |
-          branch="importers/${IMPORTER}"
-          pr_args=()
-          if [[ "$IMPORTER" == pypi-* ]]; then
-            if [[ "$PYPI_RANKED" != false ]]; then
-              branch="$branch-ranked"
-            fi
-            pr_args+=(--draft)
-          fi
-          if [[ "$IMPORTER" == php-2 ]]; then
-            branch="$branch-ranked"
-            pr_args+=(--draft)
-          fi
-          if [[ "$IMPORTER" == actions-archived || "$IMPORTER" == runner-images || "$IMPORTER" == container-tags || "$IMPORTER" == kubernetes-gates || "$IMPORTER" == helm-deprecated || "$IMPORTER" == managed-* ]]; then
-            pr_args+=(--draft)
-          fi
-          mkdir -p importer-drafts
-          if [[ "$GITHUB_REF" == refs/heads/main ]]; then
-            state="$RUNNER_TEMP/importer-safety"
-            cp "$state/drafts.json" drafts.json
-            ecosystem=$(jq -er .ecosystem drafts.json)
-            node dist/tools/importers/pr-body.js drafts.json "registry/$ecosystem.json" --out body.md
-          fi
-          artifact="$IMPORTER"
-          if [[ "$IMPORTER" == container-tags ]]; then artifact=container-tags-weekly; fi
-          cp drafts.json "importer-drafts/${artifact}.json"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -B "$branch"
-          git add "importer-drafts/${artifact}.json"
-          if [[ "$IMPORTER" == pypi-* ]] && git diff --cached --quiet; then
-            # The draft can match main while the registry still differs.
-            review="importer-drafts/${artifact}-review.md"
-            {
-              printf '[Workflow run](%s/%s/actions/runs/%s/attempts/%s)\n\n' \
-                "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
-              cat body.md
-            } > "$review"
-            git add "$review"
-          fi
-          if git diff --cached --quiet; then
-            echo "The drafts match what is already proposed."
-            exit 0
-          fi
-          git commit -m "chore: draft lifecycle rules from ${IMPORTER}"
-          if [[ ${#pr_args[@]} -gt 0 ]]; then
-            ref="refs/heads/$branch"
-            remote_head="$(git ls-remote --refs origin "$ref")"
-            expected="${remote_head%%$'	'*}"
-            git push --force-with-lease="$ref:$expected" origin "HEAD:$ref"
-          else
-            git push --force origin "$branch"
-           fi
-          title="chore: review lifecycle drafts from ${IMPORTER}"
-          open_pr=$(gh pr list --state open --head "$branch" --base "$DEFAULT_BRANCH" --json number --jq '.[0].number // empty')
-          if [[ -n "$open_pr" ]]; then
-            gh pr edit "$open_pr" --title "$title" --body-file body.md
-          else
-            gh pr create "${pr_args[@]}" --head "$branch" --base "$DEFAULT_BRANCH" --title "$title" --body-file body.md
-          fi
 
   candidates:
     if: ${{ !inputs.k8s-helm-only && github.ref != 'refs/heads/main' }}
@@ -491,7 +385,6 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: read
-      issues: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -505,15 +398,13 @@ jobs:
         with:
           cache: npm
       - run: npm run build --silent
-      - name: Open an issue for each disagreement between sources
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Log disagreements between sources
         run: |
           set +e
-          node dist/tools/importers/disagreements.js all-drafts/*/drafts.json --max-open 10
+          node dist/tools/importers/disagreements.js all-drafts/*/drafts.json --dry-run
           code=$?
           set -e
-          # Exit 10 means disagreements were found and reported; anything else but 0 is a failure.
+          # Exit 10 means disagreements were found; anything else but 0 is a failure.
           if [ "$code" -ne 0 ] && [ "$code" -ne 10 ]; then exit "$code"; fi
 
   runtime-coverage:
