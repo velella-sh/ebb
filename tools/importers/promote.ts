@@ -1,5 +1,4 @@
 import { join } from "node:path";
-import { pathToFileURL } from "node:url";
 import { type RegistryV2, type RegistryV2Rule } from "../../src/registry.js";
 import { loadRegistries } from "../check-sources.js";
 import { gateConfidence } from "../../src/confidence.js";
@@ -90,12 +89,4 @@ export async function promoteDrafts(
     promoted,
     failed,
   };
-}
-
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const [importer, stateDir, run, attempt] = process.argv.slice(2);
-  if (!importer || !stateDir || !run || !attempt)
-    throw new Error("Usage: promote <importer> <state directory> <run> <attempt>");
-  const { makePlan } = await import("../safety/importer.js");
-  await makePlan(importer, stateDir, run, attempt);
 }

@@ -1,5 +1,8 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { execFileSync } from "node:child_process";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { test } from "node:test";
 import { validateRegistryV2 } from "../../src/registry.js";
 import { gateVersion } from "../../tools/rule-checks/gates.js";
@@ -45,4 +48,19 @@ test("historical acknowledgements are immutable", async () => {
     createHash("sha256").update(history).digest("hex"),
     "25cae30a9ca68794e9af417d85fb03bf2da8809020ffb9419d471a8d77940e6a",
   );
+});
+
+test("the importer safety command processes an observation and records its decision", async () => {
+  const state = await mkdtemp(join(tmpdir(), "ebb-importer-safety-"));
+  try {
+    await Promise.all([
+      writeFile(join(state, "quarantine.json"), '{"version":1,"lastRun":0,"events":[]}'),
+      writeFile(join(state, "switches.json"), "{}"),
+      writeFile(join(state, "generation-status"), "failure"),
+    ]);
+    execFileSync(process.execPath, ["dist/tools/safety/importer.js", "go-2", state, "1", "1"], { timeout: 10000 });
+    assert.equal(await readFile(join(state, "decision"), "utf8"), "hold");
+  } finally {
+    await rm(state, { recursive: true, force: true });
+  }
 });

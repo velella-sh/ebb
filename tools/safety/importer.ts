@@ -1,6 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { appendFile, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
+import { pathToFileURL } from "node:url";
 import { validateRegistryV2, type RegistryV2 } from "../../src/registry.js";
 import { diffDrafts, loadAcknowledged } from "../importers/diff.js";
 import type { DraftRegistry } from "../importers/types.js";
@@ -49,7 +50,7 @@ function rollbackFor(importer: string) {
   }
 }
 
-export async function makePlan(importer: string, dir: string, run: string, attempt: string) {
+async function makePlan(importer: string, dir: string, run: string, attempt: string) {
   if (!slug.test(importer) || !/^\d+$/u.test(run) || !/^\d+$/u.test(attempt))
     throw new Error("Invalid importer run identity.");
   const at = new Date().toISOString();
@@ -152,4 +153,11 @@ export async function makePlan(importer: string, dir: string, run: string, attem
   const summary = `### ${importer} safety policy v${policy.version}\n\n${next.status} (${next.reason}), ${events.map(({ event }) => event).join(", ") || "no quarantine"}.\n\n${details}\n`;
   process.stdout.write(summary);
   if (process.env.GITHUB_STEP_SUMMARY) await appendFile(process.env.GITHUB_STEP_SUMMARY, summary);
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const [importer, stateDir, run, attempt] = process.argv.slice(2);
+  if (!importer || !stateDir || !run || !attempt)
+    throw new Error("Usage: importer <importer> <state directory> <run> <attempt>");
+  await makePlan(importer, stateDir, run, attempt);
 }

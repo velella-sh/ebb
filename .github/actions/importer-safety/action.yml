@@ -23,7 +23,7 @@ runs:
       run: |
         bash tools/safety/state.sh read "$IMPORTER" "$STATE_DIR"
         npm run build --silent
-        node dist/tools/importers/promote.js "$IMPORTER" "$STATE_DIR" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+        node dist/tools/safety/importer.js "$IMPORTER" "$STATE_DIR" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
         bash tools/safety/state.sh write "$IMPORTER" "$STATE_DIR"
         decision=$(cat "$STATE_DIR/decision" 2>/dev/null || echo skipped)
         echo "decision=$decision" >> "$GITHUB_OUTPUT"
