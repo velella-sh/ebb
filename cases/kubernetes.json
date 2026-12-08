@@ -2170,6 +2170,16 @@
       "rules": ["kubernetes.helm-chart.argo.argo.deprecated"]
     },
     {
+      "purl": "pkg:generic/helm-chart/argo/argo",
+      "version": "0.16.10",
+      "rules": ["kubernetes.helm-chart.argo.argo.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/argo/argo-workflows",
+      "version": "2.0.13",
+      "rules": []
+    },
+    {
       "purl": "pkg:generic/helm-chart/argo/argo-cd",
       "version": "10.20.4",
       "rules": []

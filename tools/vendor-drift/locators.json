@@ -4121,5 +4121,17 @@
         }
       ]
     }
+  ],
+  "https://web.archive.org/web/20261017164434id_/https://argoproj.github.io/argo-helm/index.yaml": [
+    {
+      "kind": "text-near",
+      "pattern": "\\bentries: {line}: - apiVersion: v2 (?:(?! - apiVersion:).){0,320}? deprecated: true description: (?:(?! - apiVersion:).){0,400}? name: {line} urls: - argo-1\\.0\\.0\\.tgz version: 1\\.0\\.0\\b",
+      "targets": [
+        {
+          "ruleId": "kubernetes.helm-chart.argo.argo.deprecated",
+          "line": "argo"
+        }
+      ]
+    }
   ]
 }
