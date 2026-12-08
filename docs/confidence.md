@@ -23,7 +23,7 @@ Every match returned by `check()`, displayed by the CLI, answered by the MCP ser
 
 The producer records the check-set name and version in `provenance.reviewer`. Importer and production method identify how the rule was drafted. Rules with failed or skipped required gates are blocked from promotion. Older rules with no current trail still expose a historically supplied confidence value. When a rule has no supplied level or sufficient trail, the reader derives `tentative`.
 
-After building, run `node dist/tools/confidence-assign.js` to report the derived levels. Pass `--write` to persist them or `--check` to validate the stored values against the recorded trail. A stored `tentative` level carries a `confidenceNote`. The registry migration preserved existing notes and left the level derived for older rules without a note. [Lifecycle Format evidence specification](https://velella.sh/ebb/spec/evidence/)
+After building, run `node dist/tools/confidence-assign.js` to report the derived levels. Pass `--write` to persist them or `--check` to validate the stored values against the recorded trail. A stored `tentative` level carries a `confidenceNote`. When a historical rule cannot be re-verified, the migration preserves its previous confidence statement and readers derive `tentative` from the failed replay. Existing CLE and OpenEoX exports continue to use the historical statements. [Lifecycle Format evidence specification](https://velella.sh/ebb/spec/evidence/)
 
 ## Rule coverage
 

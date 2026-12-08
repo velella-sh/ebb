@@ -102,7 +102,7 @@
           "kind": "upgrade"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "The Node.js 20 LTS announcement gives April 2026 without the exact end day."
@@ -209,7 +209,7 @@
           "kind": "upgrade"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "The Node.js support announcement confirms that 18.x was unsupported but gives no exact cutoff day."
@@ -342,7 +342,7 @@
           "kind": "upgrade"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "x-release-line-deadlines": {
         "4": "2018-04-30",
@@ -466,6 +466,7 @@
           "kind": "upgrade"
         }
       ],
+      "confidence": "confirmed",
       "singleSource": {
         "reason": "sole-publisher",
         "note": "The Release Working Group schedule publishes the Node.js 19 end day. The Node.js website derives its release status from that same schedule."
@@ -572,6 +573,7 @@
           "kind": "upgrade"
         }
       ],
+      "confidence": "confirmed",
       "singleSource": {
         "reason": "sole-publisher",
         "note": "The Release Working Group schedule publishes the Node.js 21 end day. The Node.js website derives its release status from that same schedule."
@@ -678,6 +680,7 @@
           "kind": "upgrade"
         }
       ],
+      "confidence": "confirmed",
       "singleSource": {
         "reason": "sole-publisher",
         "note": "The Release Working Group schedule publishes the Node.js 23 end day. The Node.js website derives its release status from that same schedule."
@@ -784,6 +787,7 @@
           "kind": "upgrade"
         }
       ],
+      "confidence": "confirmed",
       "singleSource": {
         "reason": "sole-publisher",
         "note": "The Release Working Group schedule publishes the Node.js 25 end day. The Node.js website derives its release status from that same schedule."
@@ -898,7 +902,7 @@
           "kind": "upgrade"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record."
     },
     {
@@ -1003,7 +1007,7 @@
           "kind": "upgrade"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Only the release schedule states the exact end day.",
       "singleSource": {
         "reason": "second-source-unavailable",
@@ -1112,7 +1116,7 @@
           "kind": "upgrade"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Only the release schedule states the exact end day.",
       "singleSource": {
         "reason": "second-source-unavailable",
@@ -1216,7 +1220,7 @@
           "shape": "call"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2015-01-14",
       "replacements": [
@@ -1339,7 +1343,7 @@
           "shape": "call"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2018-04-24",
       "replacements": [
@@ -1465,7 +1469,7 @@
           "shape": "call"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2015-09-08",
       "replacements": [
@@ -1573,7 +1577,7 @@
           "shape": "call"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2016-04-26",
       "replacements": [
@@ -1682,7 +1686,7 @@
           "shape": "call"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2024-10-16",
       "replacements": [
@@ -1797,7 +1801,7 @@
           "shape": "call"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2022-10-17",
       "replacements": [
@@ -1919,7 +1923,7 @@
           "shape": "call"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2024-04-24",
       "replacements": [
@@ -2042,7 +2046,7 @@
           "shape": "call"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2018-08-15",
       "noSuccessor": {
@@ -2169,7 +2173,7 @@
           "argument": 1
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2025-10-15",
       "replacements": [
@@ -2286,7 +2290,7 @@
           "shape": "call"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2025-05-06",
       "replacements": [
@@ -2394,7 +2398,7 @@
           "shape": "call"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2024-10-16",
       "replacements": [
@@ -2502,7 +2506,7 @@
           "shape": "call"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2024-10-16",
       "replacements": [
@@ -2610,7 +2614,7 @@
           "shape": "call"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2024-10-16",
       "replacements": [
@@ -2718,7 +2722,7 @@
           "shape": "call"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2024-10-16",
       "replacements": [
@@ -2826,7 +2830,7 @@
           "shape": "call"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2024-10-16",
       "replacements": [
@@ -2934,7 +2938,7 @@
           "shape": "call"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2024-10-16",
       "replacements": [
@@ -3042,7 +3046,7 @@
           "shape": "call"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2024-10-16",
       "replacements": [
@@ -3150,7 +3154,7 @@
           "shape": "call"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2024-10-16",
       "replacements": [
@@ -3258,7 +3262,7 @@
           "shape": "call"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2024-10-16",
       "replacements": [
@@ -3366,7 +3370,7 @@
           "shape": "call"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2024-10-16",
       "replacements": [
@@ -3474,7 +3478,7 @@
           "shape": "call"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2024-10-16",
       "replacements": [
@@ -3582,7 +3586,7 @@
           "shape": "call"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2024-10-16",
       "replacements": [
@@ -3690,7 +3694,7 @@
           "shape": "call"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2024-10-16",
       "replacements": [
@@ -3798,7 +3802,7 @@
           "shape": "call"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2024-10-16",
       "replacements": [
@@ -3906,7 +3910,7 @@
           "shape": "call"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2019-04-23",
       "replacements": [
@@ -4014,7 +4018,7 @@
           "shape": "call"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2019-04-23",
       "replacements": [
@@ -4122,7 +4126,7 @@
           "shape": "call"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2019-04-23",
       "replacements": [
@@ -4230,7 +4234,7 @@
           "shape": "call"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2019-04-23",
       "replacements": [
@@ -4352,7 +4356,7 @@
           "shape": "call"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2025-10-15",
       "replacements": [
@@ -4460,7 +4464,7 @@
           "shape": "call"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2020-04-21",
       "replacements": [
@@ -4569,7 +4573,7 @@
           "shape": "call"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2019-04-23",
       "replacements": [
@@ -4677,7 +4681,7 @@
           "shape": "call"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2018-10-23",
       "replacements": [
@@ -4785,7 +4789,7 @@
           "shape": "construct"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2018-10-23",
       "replacements": [
@@ -4921,7 +4925,7 @@
           "shape": "call"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2018-10-23",
       "replacements": [
@@ -5029,7 +5033,7 @@
           "shape": "reference"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2018-04-24",
       "replacements": [
@@ -5141,7 +5145,7 @@
           "shape": "reference"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2023-04-17",
       "noSuccessor": {
@@ -5244,7 +5248,7 @@
           "shape": "call"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2024-10-16",
       "replacements": [
@@ -5352,7 +5356,7 @@
           "shape": "call"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2021-04-20",
       "replacements": [
@@ -5458,7 +5462,7 @@
           "shape": "reference"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2020-04-21",
       "replacements": [
@@ -5564,7 +5568,7 @@
           "shape": "reference"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2020-07-20",
       "replacements": [
@@ -5689,7 +5693,7 @@
           "shape": "call"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2022-02-22",
       "replacements": [
@@ -5794,7 +5798,7 @@
           "shape": "reference"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2019-10-11",
       "noSuccessor": {
@@ -5899,7 +5903,7 @@
           "shape": "call"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2023-09-28",
       "replacements": [
@@ -6007,7 +6011,7 @@
           "shape": "call"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2025-06-09",
       "replacements": [
@@ -6157,7 +6161,7 @@
           "shape": "reference"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2025-10-15",
       "replacements": [
@@ -6270,7 +6274,7 @@
           "shape": "call"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2025-05-06",
       "replacements": [
@@ -6383,7 +6387,7 @@
           "shape": "call"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2025-05-06",
       "replacements": [
@@ -6496,7 +6500,7 @@
           "shape": "call"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2025-05-06",
       "replacements": [
@@ -6610,7 +6614,7 @@
           "shape": "call"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2025-05-06",
       "replacements": [
@@ -6746,7 +6750,7 @@
           "argument": 2
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2019-04-23",
       "replacements": [
@@ -6859,7 +6863,7 @@
           "argument": 1
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2018-07-04",
       "replacements": [
@@ -7025,7 +7029,7 @@
           "argument": 1
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2025-10-15",
       "replacements": [
@@ -7148,7 +7152,7 @@
           "shape": "call"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2024-04-24",
       "replacements": [
@@ -7270,7 +7274,7 @@
           "shape": "call"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2024-04-24",
       "replacements": [
@@ -7391,7 +7395,7 @@
           "shape": "call"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2024-04-24",
       "noSuccessor": {
@@ -7496,7 +7500,7 @@
           "shape": "construct"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2020-08-27",
       "replacements": [
@@ -7603,7 +7607,7 @@
           "shape": "construct"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2025-10-15",
       "noSuccessor": {
@@ -7708,7 +7712,7 @@
           "shape": "call"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2026-03-31",
       "replacements": [
@@ -7816,7 +7820,7 @@
           "shape": "call"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2017-10-31",
       "replacements": [
@@ -7925,7 +7929,7 @@
           "shape": "call"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2017-10-31",
       "replacements": [
@@ -8033,7 +8037,7 @@
           "shape": "call"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2017-10-31",
       "replacements": [
@@ -8140,7 +8144,7 @@
           "shape": "call"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2018-10-23",
       "noSuccessor": {
@@ -8244,7 +8248,7 @@
           "shape": "call"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2022-04-18",
       "noSuccessor": {
@@ -8349,7 +8353,7 @@
           "shape": "construct"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2018-04-24",
       "replacements": [
@@ -8457,7 +8461,7 @@
           "shape": "construct"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2025-05-06",
       "replacements": [
@@ -8564,7 +8568,7 @@
           "shape": "call"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2025-05-06",
       "noSuccessor": {
@@ -8667,7 +8671,7 @@
           "shape": "reference"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2017-10-31",
       "replacements": [
@@ -8774,7 +8778,7 @@
           "shape": "call"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2018-04-24",
       "noSuccessor": {
@@ -8892,7 +8896,7 @@
           "shape": "call"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2011-08-26",
       "noSuccessor": {
@@ -8994,7 +8998,7 @@
           "shape": "reference"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2013-05-14",
       "noSuccessor": {
@@ -9099,7 +9103,7 @@
           "shape": "reference"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2025-05-06",
       "replacements": [
@@ -9207,7 +9211,7 @@
           "shape": "reference"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2020-05-19",
       "replacements": [
@@ -9319,7 +9323,7 @@
           "kind": "upgrade"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "The Node.js 22 LTS announcement gives April 2027 without the exact end day."

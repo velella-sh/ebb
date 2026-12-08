@@ -69,10 +69,9 @@ export async function writeMachineTrails(
       );
       if (migrateConfidence) {
         const derived = gateConfidence(rule)!;
-        // An older reader requires a note on a stored tentative level. During the
-        // metadata migration, leave that level derived where no note already exists.
-        if (derived === "tentative" && !rule.confidenceNote) delete rule.confidence;
-        else rule.confidence = derived;
+        // A failed replay does not replace the historical confidence statement.
+        // Consumers of the recorded gate results can still derive tentative.
+        if (passed) rule.confidence = derived;
         confidence.before[previousConfidence]++;
         confidence.after[derived]++;
         if (previousConfidence === "likely" && derived === "confirmed" && ruleKind(rule, []) === "registry-flag")

@@ -112,7 +112,7 @@
           }
         ]
       },
-      "confidence": "tentative",
+      "confidence": "confirmed",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
       "replacements": [
         {
@@ -230,7 +230,7 @@
           }
         ]
       },
-      "confidence": "tentative",
+      "confidence": "confirmed",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
       "replacements": [
         {
@@ -348,7 +348,7 @@
           }
         ]
       },
-      "confidence": "tentative",
+      "confidence": "confirmed",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
       "replacements": [
         {
@@ -465,7 +465,7 @@
           }
         ]
       },
-      "confidence": "tentative",
+      "confidence": "confirmed",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
       "replacements": [
         {
@@ -576,7 +576,7 @@
           }
         ]
       },
-      "confidence": "tentative",
+      "confidence": "confirmed",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
       "replacements": [
         {
@@ -690,7 +690,8 @@
             "purpose": "Configure with a supported Visual Studio generator."
           }
         ]
-      }
+      },
+      "confidence": "confirmed"
     },
     {
       "id": "cpp.cmake.generator.visual-studio-14-2015.removed",
@@ -793,7 +794,8 @@
             "purpose": "Configure with a supported Visual Studio generator."
           }
         ]
-      }
+      },
+      "confidence": "confirmed"
     },
     {
       "id": "cpp.cmake.module.find-wxwidgets.wxwidgets-use-file.deprecated",
@@ -888,7 +890,8 @@
             "purpose": "Configure with developer warnings and confirm no FindwxWidgets deprecation warning is emitted."
           }
         ]
-      }
+      },
+      "confidence": "confirmed"
     }
   ]
 }

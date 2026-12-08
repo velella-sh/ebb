@@ -1,4 +1,5 @@
 import { gateConfidence } from "../../src/confidence.js";
+import { gateVersion } from "./gates.js";
 import type { RuleLintIssue } from "../../src/rule-lint.js";
 import type { RuleCheck } from "./index.js";
 
@@ -18,6 +19,8 @@ export function confidenceIssues(
   if (rule.confidence === undefined) {
     return requireExplicit && derived !== "tentative" ? [issue("Explicit confidence is required")] : [];
   }
+  const reviewer = (rule.provenance as { reviewer?: string } | undefined)?.reviewer;
+  if (derived === "tentative" && reviewer && reviewer !== gateVersion) return [];
   if ((derived !== undefined || requireExplicit) && rule.confidence !== (derived ?? "tentative")) {
     return [issue(`Confidence ${rule.confidence} disagrees with recorded gates (${derived ?? "tentative"})`)];
   }

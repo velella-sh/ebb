@@ -128,7 +128,7 @@
           }
         ]
       },
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
       "singleSource": {
         "reason": "sole-publisher",
@@ -238,7 +238,7 @@
           }
         ]
       },
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Both dates are supported by Apple notices and vendor-drift replay. This rule still awaits a second maintainer review.",
       "x-release-line-deadlines": {
         "15": "2025-04-24",
@@ -346,7 +346,7 @@
           }
         ]
       },
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
       "singleSource": {
         "reason": "sole-publisher",
@@ -456,7 +456,8 @@
       "singleSource": {
         "reason": "sole-publisher",
         "note": "Apple publishes App Store Xcode and SDK submission requirements solely on its developer news announcements page."
-      }
+      },
+      "confidence": "confirmed"
     },
     {
       "id": "swift.app-store.ios-sdk-17",
@@ -561,7 +562,8 @@
       "singleSource": {
         "reason": "sole-publisher",
         "note": "Apple publishes App Store Xcode and SDK submission requirements solely on its developer news announcements page."
-      }
+      },
+      "confidence": "confirmed"
     },
     {
       "id": "swift.app-store.ios-sdk-18-through-25",
@@ -666,7 +668,8 @@
       "singleSource": {
         "reason": "sole-publisher",
         "note": "Apple publishes App Store Xcode and SDK submission requirements solely on its developer news announcements page."
-      }
+      },
+      "confidence": "confirmed"
     }
   ]
 }

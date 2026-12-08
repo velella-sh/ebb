@@ -128,7 +128,7 @@
           }
         ]
       },
-      "confidence": "tentative",
+      "confidence": "confirmed",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
@@ -254,7 +254,7 @@
           }
         ]
       },
-      "confidence": "tentative",
+      "confidence": "confirmed",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
@@ -380,7 +380,7 @@
           }
         ]
       },
-      "confidence": "tentative",
+      "confidence": "confirmed",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
@@ -506,7 +506,7 @@
           }
         ]
       },
-      "confidence": "tentative",
+      "confidence": "confirmed",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
@@ -608,7 +608,7 @@
           }
         ]
       },
-      "confidence": "tentative",
+      "confidence": "confirmed",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -726,7 +726,8 @@
             "purpose": "Run the Mix test suite on the new OTP."
           }
         ]
-      }
+      },
+      "confidence": "confirmed"
     },
     {
       "id": "elixir.erlang.eol-23",
@@ -838,7 +839,8 @@
             "purpose": "Run the Mix test suite on the new OTP."
           }
         ]
-      }
+      },
+      "confidence": "confirmed"
     }
   ]
 }

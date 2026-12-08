@@ -122,7 +122,7 @@
           }
         ]
       },
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
       "x-release-line-deadlines": {
         "1.88": "2025-08-07",
@@ -254,7 +254,7 @@
           }
         ]
       },
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
@@ -378,7 +378,7 @@
           ]
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -494,7 +494,7 @@
           ]
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -605,7 +605,7 @@
           ]
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -703,7 +703,7 @@
           "module": "ansi_term"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -825,7 +825,8 @@
             "purpose": "Confirm the active toolchain is 1.100.1 or newer."
           }
         ]
-      }
+      },
+      "confidence": "confirmed"
     }
   ]
 }

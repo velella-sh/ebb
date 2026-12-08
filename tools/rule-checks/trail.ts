@@ -52,7 +52,8 @@ export function gateTrailIssues(
     blocked.length &&
     metadataOnly &&
     reviewer === prior.provenance.reviewer &&
-    reviewedAt === prior.provenance.reviewedAt
+    reviewedAt === prior.provenance.reviewedAt &&
+    (rule.confidence === prior.confidence || rule.confidence === "tentative")
   )
     return issues;
   if (

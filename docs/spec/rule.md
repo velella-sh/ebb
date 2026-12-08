@@ -87,6 +87,9 @@ This imported Go rule carries the versioned verification trail and a derived con
     "observedAt": "2026-12-05",
     "reviewedAt": "2026-12-08",
     "reviewer": "ebb-gates@3",
+    "reviewers": [
+      "codex-agent"
+    ],
     "method": "imported",
     "importer": "go-2",
     "importerVersion": "231f9fcb",

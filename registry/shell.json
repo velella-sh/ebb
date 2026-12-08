@@ -118,7 +118,7 @@
           }
         ]
       },
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
       "singleSource": {
         "reason": "sole-publisher",
@@ -238,7 +238,7 @@
           }
         ]
       },
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
       "singleSource": {
         "reason": "sole-publisher",
@@ -358,7 +358,7 @@
           }
         ]
       },
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
       "singleSource": {
         "reason": "sole-publisher",
@@ -478,7 +478,7 @@
           }
         ]
       },
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
       "singleSource": {
         "reason": "sole-publisher",
@@ -598,7 +598,7 @@
           }
         ]
       },
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
       "x-release-line-deadlines": {
         "6.0": "2019-02-13",
@@ -630,7 +630,7 @@
         }
       ],
       "deadline": "2026-11-10",
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "PowerShell 7.6 is built on .NET 10; modules with compiled binaries for older .NET runtimes require separate compatibility testing.",
       "sources": [
         {
@@ -752,7 +752,7 @@
         }
       ],
       "deadline": "2026-11-10",
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "PowerShell 7.6 is built on .NET 10; modules with compiled binaries for older .NET runtimes require separate compatibility testing.",
       "sources": [
         {
@@ -945,7 +945,8 @@
             "purpose": "Confirm the active PowerShell version and edition."
           }
         ]
-      }
+      },
+      "confidence": "confirmed"
     }
   ]
 }

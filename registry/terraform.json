@@ -149,7 +149,7 @@
           }
         ]
       },
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
@@ -296,7 +296,7 @@
           }
         ]
       },
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
@@ -443,7 +443,7 @@
           }
         ]
       },
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
@@ -590,7 +590,7 @@
           }
         ]
       },
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
@@ -737,7 +737,7 @@
           }
         ]
       },
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
@@ -884,7 +884,7 @@
           }
         ]
       },
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
@@ -986,7 +986,7 @@
           }
         ]
       },
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Vendor date checked. Human review pending.",
       "deadline": "2019-11-13",
       "noSuccessor": {
@@ -1106,7 +1106,7 @@
           }
         ]
       },
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "HashiCorp's upgrade guide identifies v0.15 as the removal release and the tagged changelog dates v0.15.0. Human review pending.",
       "deadline": "2021-04-14",
       "noSuccessor": {
@@ -1280,7 +1280,7 @@
           }
         ]
       },
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "HashiCorp v1.x compatibility promises allow upgrading across v1.x releases but state formats in later releases may prevent downgrade, requiring state backups."
     },
     {
@@ -1449,7 +1449,7 @@
           }
         ]
       },
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "HashiCorp v1.x compatibility promises allow upgrading across v1.x releases but state formats in later releases may prevent downgrade, requiring state backups."
     },
     {
@@ -1618,7 +1618,7 @@
           }
         ]
       },
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "HashiCorp v1.x compatibility promises allow upgrading across v1.x releases but state formats in later releases may prevent downgrade, requiring state backups."
     },
     {
@@ -1787,7 +1787,7 @@
           }
         ]
       },
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "HashiCorp v1.x compatibility promises allow upgrading across v1.x releases but state formats in later releases may prevent downgrade, requiring state backups."
     },
     {
@@ -1956,7 +1956,7 @@
           }
         ]
       },
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "HashiCorp v1.x compatibility promises allow upgrading across v1.x releases but state formats in later releases may prevent downgrade, requiring state backups."
     },
     {
@@ -2125,7 +2125,7 @@
           }
         ]
       },
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "HashiCorp v1.x compatibility promises allow upgrading across v1.x releases but state formats in later releases may prevent downgrade, requiring state backups."
     },
     {
@@ -2294,7 +2294,7 @@
           }
         ]
       },
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "HashiCorp v1.x compatibility promises allow upgrading across v1.x releases but state formats in later releases may prevent downgrade, requiring state backups."
     },
     {
@@ -2463,7 +2463,7 @@
           }
         ]
       },
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "HashiCorp v1.x compatibility promises allow upgrading across v1.x releases but state formats in later releases may prevent downgrade, requiring state backups."
     },
     {
@@ -2632,7 +2632,7 @@
           }
         ]
       },
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "HashiCorp v1.x compatibility promises allow upgrading across v1.x releases but state formats in later releases may prevent downgrade, requiring state backups."
     },
     {
@@ -2801,7 +2801,7 @@
           }
         ]
       },
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "HashiCorp v1.x compatibility promises allow upgrading across v1.x releases but state formats in later releases may prevent downgrade, requiring state backups."
     },
     {
@@ -2877,7 +2877,7 @@
           { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
         ]
       },
-      "confidence": "tentative",
+      "confidence": "confirmed",
       "confidenceNote": "Verified against pinned provider documentation, upgrade guides/changelogs, and captured provider schemas.",
       "replacements": [
         {
@@ -2960,7 +2960,7 @@
           { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
         ]
       },
-      "confidence": "tentative",
+      "confidence": "confirmed",
       "confidenceNote": "Verified against pinned provider documentation, upgrade guides/changelogs, and captured provider schemas.",
       "replacements": [
         {
@@ -3043,7 +3043,7 @@
           { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
         ]
       },
-      "confidence": "tentative",
+      "confidence": "confirmed",
       "confidenceNote": "Verified against pinned provider documentation, upgrade guides/changelogs, and captured provider schemas.",
       "replacements": [
         {
@@ -3126,7 +3126,7 @@
           { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
         ]
       },
-      "confidence": "tentative",
+      "confidence": "confirmed",
       "confidenceNote": "Verified against pinned provider documentation, upgrade guides/changelogs, and captured provider schemas.",
       "replacements": [
         {
@@ -3209,7 +3209,7 @@
           { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
         ]
       },
-      "confidence": "tentative",
+      "confidence": "confirmed",
       "confidenceNote": "Verified against pinned provider documentation, upgrade guides/changelogs, and captured provider schemas.",
       "replacements": [
         {

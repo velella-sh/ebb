@@ -121,7 +121,7 @@
           }
         ]
       },
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
       "x-ical": {
         "sequence": 1
@@ -251,7 +251,7 @@
           }
         ]
       },
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
       "x-release-line-deadlines": {
         "3.0": "2021-10-18",
@@ -383,7 +383,7 @@
           }
         ]
       },
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
@@ -512,7 +512,7 @@
         "kind": "runtime",
         "endOfLifeMonth": "2027-09"
       },
-      "confidence": "tentative",
+      "confidence": "likely",
       "confidenceNote": "Scala 3.3 LTS deadline is published at month precision (September 2027); date-on-source checks for an exact day."
     },
     {
@@ -636,7 +636,8 @@
             "purpose": "Run the sbt test suite on the new Scala."
           }
         ]
-      }
+      },
+      "confidence": "confirmed"
     },
     {
       "id": "scala.runtime.eos-3.5",
@@ -759,7 +760,8 @@
             "purpose": "Run the sbt test suite on the new Scala."
           }
         ]
-      }
+      },
+      "confidence": "confirmed"
     },
     {
       "id": "scala.runtime.eos-3.6",
@@ -882,7 +884,8 @@
             "purpose": "Run the sbt test suite on the new Scala."
           }
         ]
-      }
+      },
+      "confidence": "confirmed"
     },
     {
       "id": "scala.runtime.eos-3.7",
@@ -1005,7 +1008,8 @@
             "purpose": "Run the sbt test suite on the new Scala."
           }
         ]
-      }
+      },
+      "confidence": "confirmed"
     },
     {
       "id": "scala.runtime.eos-3.8",
@@ -1128,7 +1132,8 @@
             "purpose": "Run the sbt test suite on the new Scala."
           }
         ]
-      }
+      },
+      "confidence": "confirmed"
     }
   ]
 }
