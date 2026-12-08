@@ -34,3 +34,36 @@ test("native range normalization preserves disjoint arms, wildcard exclusions an
   assert.throws(() => requiresPythonVers("===any"));
   assert.throws(() => nodeEnginesVers("not a range"));
 });
+
+test("the configured runtime-support inventory reports missing and conflicting registry metadata", async () => {
+  const { table, notes } = await runtimeSupportImporter().import({
+    now: new Date("2026-12-08T12:00:00Z"),
+    async fetchText(url) {
+      if (url === "https://registry.npmjs.org/request") {
+        return JSON.stringify({
+          versions: { invalid: { engines: { node: ">=18" } }, "2.88.2": { engines: { node: "unknown" } } },
+        });
+      }
+      if (url === "https://pypi.org/pypi/django/json") {
+        return JSON.stringify({
+          releases: {
+            "4.0": [{ requires_python: ">=3.8" }],
+            "4.0.0": [{ requires_python: ">=3.9" }],
+            "4.1": [{ requires_python: ">=3.8" }, { requires_python: ">=3.9" }],
+            "4.2": [{ requires_python: ">=3.8" }],
+          },
+        });
+      }
+      throw new Error("HTTP 404");
+    },
+  });
+  assert.deepEqual(
+    table.rows.map(({ subject, subjectVers }) => [subject, subjectVers]),
+    [["pkg:pypi/django", "vers:pypi/4.2"]],
+  );
+  assert.ok(notes.some((note) => note.includes("release version could not be ordered")));
+  assert.ok(notes.some((note) => note.includes('could not normalize "unknown"')));
+  assert.ok(notes.some((note) => note.includes("distributions disagreed on Requires-Python")));
+  assert.ok(notes.some((note) => note.includes("equivalent release versions declared different ranges")));
+  assert.ok(notes.some((note) => note.includes("registry returned 404")));
+});
