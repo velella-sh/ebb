@@ -384,6 +384,23 @@ test("fetchObservation reads titles, snippets and retries transient failures", a
   assert.equal(viaGithub.status, 200);
 });
 
+test("a completed observation does not wait for transport cancellation", { timeout: 1_000 }, async () => {
+  const response = new Response(
+    new ReadableStream({
+      start(controller) {
+        controller.enqueue(new TextEncoder().encode("<title>Source evidence</title>"));
+      },
+      cancel() {
+        return new Promise(() => {});
+      },
+    }),
+  );
+  const observe: typeof fetch = async () => response;
+  const result = await fetchObservation(`${base}/slow-cleanup`, 100, 1, undefined, false, undefined, observe);
+  assert.equal(result.title, "Source evidence");
+  assert.equal(result.status, 200);
+});
+
 function fakeRunner(existing: IssueRecord[], withMutators = true) {
   const log: string[] = [];
   const runner: IssueRunner = {
