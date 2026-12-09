@@ -10102,7 +10102,7 @@
       "provenance": {
         "observedAt": "2026-12-05",
         "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@6",
+        "reviewer": "ebb-gates@7",
         "reviewers": [
           "gemini-agent"
         ],
@@ -10113,84 +10113,85 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@7"
           },
           {
             "check": "rule-cases",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@7"
           },
           {
             "check": "source-reachable",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@7"
           },
           {
             "check": "archive-verified",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@7"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@7"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@7"
           },
           {
             "check": "range-sane",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@7"
           },
           {
             "check": "no-conflict",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@7"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@7"
           },
           {
             "check": "successor-valid",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@7"
           },
           {
             "check": "date-on-source",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@7"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates-authority@6"
+            "tool": "ebb-gates-authority@7"
           }
         ]
       },
       "confidence": "confirmed",
-      "singleSource": {
-        "reason": "second-source-unavailable",
-        "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      },
+      "confidenceNote": "The provider calendar supplies the date. Corroboration is pending.",
       "noSuccessor": {
         "reason": "vendor-names-none",
         "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraMySQLReleaseNotes/AuroraMySQL.release-calendars.html"
+      },
+      "singleSource": {
+        "reason": "second-source-unavailable",
+        "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
       }
     },
     {
@@ -10215,7 +10216,7 @@
       "provenance": {
         "observedAt": "2026-12-05",
         "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@6",
+        "reviewer": "ebb-gates@7",
         "reviewers": [
           "gemini-agent"
         ],
@@ -10226,81 +10227,78 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@7"
           },
           {
             "check": "rule-cases",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@7"
           },
           {
             "check": "source-reachable",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@7"
           },
           {
             "check": "archive-verified",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@7"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@7"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@7"
           },
           {
             "check": "range-sane",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@7"
           },
           {
             "check": "no-conflict",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@7"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@7"
           },
           {
             "check": "successor-valid",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@7"
           },
           {
             "check": "date-on-source",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@7"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates-authority@6"
+            "tool": "ebb-gates-authority@7"
           }
         ]
       },
       "confidence": "confirmed",
-      "singleSource": {
-        "reason": "second-source-unavailable",
-        "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      },
+      "confidenceNote": "The provider calendar supplies the date. Corroboration is pending.",
       "replacements": [
         {
           "purl": "pkg:generic/aws-aurora/postgresql",
@@ -10308,7 +10306,11 @@
           "kind": "upgrade",
           "vers": "vers:intdot/>=16|<17"
         }
-      ]
+      ],
+      "singleSource": {
+        "reason": "second-source-unavailable",
+        "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
+      }
     },
     {
       "id": "database.managed.aws-aurora.postgresql.11.9.standard",
@@ -10332,7 +10334,7 @@
       "provenance": {
         "observedAt": "2026-12-05",
         "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@6",
+        "reviewer": "ebb-gates@7",
         "reviewers": [
           "gemini-agent"
         ],
@@ -10343,81 +10345,78 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@7"
           },
           {
             "check": "rule-cases",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@7"
           },
           {
             "check": "source-reachable",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@7"
           },
           {
             "check": "archive-verified",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@7"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@7"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@7"
           },
           {
             "check": "range-sane",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@7"
           },
           {
             "check": "no-conflict",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@7"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@7"
           },
           {
             "check": "successor-valid",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@7"
           },
           {
             "check": "date-on-source",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@7"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates-authority@6"
+            "tool": "ebb-gates-authority@7"
           }
         ]
       },
       "confidence": "confirmed",
-      "singleSource": {
-        "reason": "second-source-unavailable",
-        "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      },
+      "confidenceNote": "The provider calendar supplies the date. Corroboration is pending.",
       "replacements": [
         {
           "purl": "pkg:generic/aws-aurora/postgresql",
@@ -10425,7 +10424,11 @@
           "kind": "upgrade",
           "vers": "vers:intdot/>=16|<17"
         }
-      ]
+      ],
+      "singleSource": {
+        "reason": "second-source-unavailable",
+        "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
+      }
     },
     {
       "id": "database.managed.aws-aurora.postgresql.12.22.standard",
@@ -10449,7 +10452,7 @@
       "provenance": {
         "observedAt": "2026-12-05",
         "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@6",
+        "reviewer": "ebb-gates@7",
         "reviewers": [
           "gemini-agent"
         ],
@@ -10460,81 +10463,78 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@7"
           },
           {
             "check": "rule-cases",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@7"
           },
           {
             "check": "source-reachable",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@7"
           },
           {
             "check": "archive-verified",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@7"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@7"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@7"
           },
           {
             "check": "range-sane",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@7"
           },
           {
             "check": "no-conflict",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@7"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@7"
           },
           {
             "check": "successor-valid",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@7"
           },
           {
             "check": "date-on-source",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@7"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates-authority@6"
+            "tool": "ebb-gates-authority@7"
           }
         ]
       },
       "confidence": "confirmed",
-      "singleSource": {
-        "reason": "second-source-unavailable",
-        "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      },
+      "confidenceNote": "The provider calendar supplies the date. Corroboration is pending.",
       "replacements": [
         {
           "purl": "pkg:generic/aws-aurora/postgresql",
@@ -10542,7 +10542,11 @@
           "kind": "upgrade",
           "vers": "vers:intdot/>=16|<17"
         }
-      ]
+      ],
+      "singleSource": {
+        "reason": "second-source-unavailable",
+        "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
+      }
     },
     {
       "id": "database.managed.aws-aurora.postgresql.12.9.standard",
@@ -10566,7 +10570,7 @@
       "provenance": {
         "observedAt": "2026-12-05",
         "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@6",
+        "reviewer": "ebb-gates@7",
         "reviewers": [
           "gemini-agent"
         ],
@@ -10577,81 +10581,78 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@7"
           },
           {
             "check": "rule-cases",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@7"
           },
           {
             "check": "source-reachable",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@7"
           },
           {
             "check": "archive-verified",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@7"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@7"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@7"
           },
           {
             "check": "range-sane",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@7"
           },
           {
             "check": "no-conflict",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@7"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@7"
           },
           {
             "check": "successor-valid",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@7"
           },
           {
             "check": "date-on-source",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@7"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates-authority@6"
+            "tool": "ebb-gates-authority@7"
           }
         ]
       },
       "confidence": "confirmed",
-      "singleSource": {
-        "reason": "second-source-unavailable",
-        "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
-      },
+      "confidenceNote": "The provider calendar supplies the date. Corroboration is pending.",
       "replacements": [
         {
           "purl": "pkg:generic/aws-aurora/postgresql",
@@ -10659,7 +10660,11 @@
           "kind": "upgrade",
           "vers": "vers:intdot/>=16|<17"
         }
-      ]
+      ],
+      "singleSource": {
+        "reason": "second-source-unavailable",
+        "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
+      }
     },
     {
       "id": "database.managed.aws-aurora.postgresql.13.23.standard",
