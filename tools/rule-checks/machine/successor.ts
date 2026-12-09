@@ -1,6 +1,6 @@
 import { formatPurl, parsePurl, purlIdentity } from "../../../src/purl.js";
 import type { RegistryV2Rule } from "../../../src/registry.js";
-import { parseVers, versionScheme, versContains } from "../../../src/vers.js";
+import { parseVers, validateVersVersions, versionScheme, versContains } from "../../../src/vers.js";
 import { goModUrl, goModulePurl, isGoModule, latestUrl, moduleInfo } from "../../importers/go-mod.js";
 import { observedTags } from "../../importers/container-tags.js";
 import { metadataUrl, pomUrl, relocationOf } from "../../importers/java-2.js";
@@ -213,7 +213,10 @@ function release(component: Component, captures: ReadonlyMap<string, Capture>, r
         retired: doc.info.classifiers?.includes("Development Status :: 7 - Inactive") === true,
       };
     case "nuget":
-      return latest("nuget", nugetInventory(component, captures));
+      return latest(
+        "nuget",
+        nugetInventory(component, captures).filter(({ version }) => !range || versContains(range, version)),
+      );
     case "composer": {
       if (doc.package?.name !== pkg || typeof doc.package.versions !== "object" || !doc.package.versions)
         throw new Error();
@@ -277,6 +280,13 @@ export function successorGate(
     } catch {
       return failed("Invalid successor PURL");
     }
+    if (target.vers) {
+      try {
+        validateVersVersions(parseVers(target.vers));
+      } catch {
+        return failed(`Invalid successor VERS: ${target.vers}`);
+      }
+    }
     const identity = purlIdentity(component);
     const related = byPurl.get(identity) ?? [];
     if (supportedManaged(target)) continue;
@@ -288,6 +298,8 @@ export function successorGate(
     }
     if (!newest && component.type === "docker")
       return failed(`Official Docker Image has no published tag for ${target.vers ?? identity}`);
+    if (!newest && component.type === "nuget" && target.vers && captures.has(registrationUrl(component.name)))
+      return failed(`NuGet has no listed successor release in ${target.vers}`);
     if (!newest && !related.length) return failed(`Successor ${identity} has no registry evidence`);
     if (newest?.retired) return failed(`Latest successor release is deprecated or withdrawn: ${identity}`);
     const ending = related.filter(({ event }) => retired.has(event));

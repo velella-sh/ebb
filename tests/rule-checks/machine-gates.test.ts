@@ -119,7 +119,7 @@ test("the versioned map covers both rule kinds and dated claims", () => {
     "no-duplicate",
     "successor-valid",
   ];
-  assert.equal(gateVersion, "ebb-gates@4");
+  assert.equal(gateVersion, "ebb-gates@5");
   for (const kind of Object.keys(gateSets) as (keyof typeof gateSets)[]) {
     assert.deepEqual(requiredGates(kind, {}), undated);
     assert.deepEqual(requiredGates(kind, { deadline: at }), [...undated, "date-on-source"]);
@@ -163,11 +163,13 @@ test("changes to gate logic require a new version and fingerprint", async () => 
     "tools/rule-checks/trail.ts",
     "tools/rule-cases.ts",
     "tools/importers/java-2.ts",
+    "tools/importers/go-retract.ts",
     "tools/importers/container-tags.ts",
     "tools/importers/kubernetes-gates.ts",
     "tools/vendor-drift/extract.ts",
   ];
   const digests: Record<string, string> = {
+    "ebb-gates@5": "b91b2549420aded8e527a0c2554ae597244c15f1035fad84a378cd54b50fd447",
     "ebb-gates@4": "09fb215ee568a3a55788e441d46bbda3c53ac017a98cfb9cb2199d2e9f50ae99",
     "ebb-gates@3": "98ebb07e9b5abbeabcbbe9e918c6855e51d778c5d15d402577da0286b1fc24f5",
     "ebb-gates@2": "eb5dc6eb108128963b0ae7898921f01db59a9ab38b72a307e63e91f1bd6fdfa5",
@@ -320,6 +322,56 @@ for (const { file, purl, range, event, date, line, locator } of vendorSnapshots)
     assert.equal(vendorClaim({ ...candidate, deadline: "2020-01-01" }, locators, captures).date, false);
   });
 }
+
+test("a Go retraction proves its exact closed interval", () => {
+  const body = `${original}\nretract [v1.0.0, v1.2.0]\n`;
+  const live = capture(go, body);
+  assert.deepEqual(recordedClaimPointers(go, body), ["/retractions"]);
+  const captures = new Map([[go, live]]);
+  const refs = [{ url: go, pointer: "/retractions", sha256: live.sha256 }];
+  const candidate = rule("pkg:golang/example.com/legacy", "vers:golang/>=v1.0.0|<=v1.2.0");
+  assert.equal(registryClaim(candidate, refs, captures).packageWide, false);
+  assert.ok(registryClaim(candidate, refs, captures).location);
+  assert.equal(registryClaim({ ...candidate, vers: "vers:golang/*" }, refs, captures).location, undefined);
+});
+
+test("a pinned NuGet recording must bind the same registry response bytes and date", async () => {
+  const url = "https://api.nuget.org/v3/registration5-gz-semver2/example/index.json";
+  const pin = `https://raw.githubusercontent.com/velella-sh/ebb/${"a".repeat(40)}/importer-evidence/nuget/${at}/example.json`;
+  const candidate = rule("pkg:nuget/Example", "vers:nuget/1.0.0", url);
+  candidate.sources[0] = { ...candidate.sources[0]!, archiveUrl: pin, archivedAt: at };
+  const live = capture(url, '{"items":[]}');
+  const run = async (observedBodySha256: string, capturedAt = at) => {
+    const archived = capture(
+      pin,
+      JSON.stringify({ package: "Example", capturedAt, responses: [{ url, observedBodySha256 }] }),
+    );
+    const evaluate = await machineGates(".", [candidate], at, { captures: [live, archived], claims: {} });
+    return evaluate(candidate, true).find(({ entry }) => entry.check === "archive-verified")?.entry.result;
+  };
+  assert.equal(await run(live.sha256), "pass");
+  assert.equal(await run("0".repeat(64)), "fail");
+  assert.equal(await run(live.sha256, "2026-12-06"), "fail");
+});
+
+test("the three elapsed transitions replay the published product evidence", async () => {
+  const ids = new Set([
+    "ci-images.azure-pipelines.macos-14",
+    "npm.package.angular.core.v20.scheduled-end-of-life",
+    "serverless.azure-app-service.dotnet-8-0",
+  ]);
+  const rules = (await loadRegistries("registry")).flatMap(({ registry }) => registry.rules);
+  const transitioned = rules.filter(({ id }) => ids.has(id));
+  assert.equal(transitioned.length, ids.size);
+  const evaluate = await machineGates(".", rules, "2026-12-09");
+  for (const candidate of transitioned) {
+    assert.ok(candidate.event !== "scheduled-end-of-life", candidate.id);
+    assert.ok(
+      evaluate(candidate, true).every(({ entry }) => entry.result === "pass"),
+      candidate.id,
+    );
+  }
+});
 
 test("required outcomes are recomputed before a recorded trail can approve a rule", async () => {
   const root = await mkdtemp(join(tmpdir(), "ebb-machine-gates-"));

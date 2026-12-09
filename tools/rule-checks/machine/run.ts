@@ -19,7 +19,7 @@ import { readGateDrafts } from "./drafts.js";
 import { readGateEvidence, type GateEvidence } from "./recording.js";
 import { managedCalendarEvidence } from "./managed.js";
 import { successorGate } from "./successor.js";
-import { vendorClaim } from "./vendor.js";
+import { documentedVendorSuccessor, vendorClaim } from "./vendor.js";
 
 type Verdict = { result: GateEntry["result"]; reason?: string; location?: string };
 type Gate = GateEntry["check"];
@@ -35,6 +35,25 @@ async function json<T>(root: string, file: string, fallback?: T): Promise<T> {
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === "ENOENT" && fallback !== undefined) return fallback;
     throw error;
+  }
+}
+
+function verifiesNugetRecording(source: RegistryV2Rule["sources"][number], capture: Capture, live: Capture): boolean {
+  const pin =
+    /^https:\/\/raw\.githubusercontent\.com\/velella-sh\/ebb\/[a-f0-9]{40}\/importer-evidence\/nuget\/(\d{4}-\d{2}-\d{2})\/([\w.-]+)\.json$/u.exec(
+      capture.url,
+    );
+  if (!pin || pin[1] !== source.archivedAt || (live.finalUrl ?? live.url) !== source.url) return false;
+  const [day, packageName] = pin.slice(1);
+  const registration = `https://api.nuget.org/v3/registration5-gz-semver2/${packageName}/`;
+  if (source.url !== `${registration}index.json` && !source.url.startsWith(`${registration}page/`)) return false;
+  try {
+    const recorded = JSON.parse(capture.body);
+    if (recorded.capturedAt !== day || recorded.package?.toLowerCase() !== packageName) return false;
+    const responses = recorded.responses.filter((response: { url?: string }) => response.url === source.url);
+    return responses.length === 1 && responses[0].observedBodySha256 === live.sha256;
+  } catch {
+    return false;
   }
 }
 
@@ -56,7 +75,9 @@ function verifiedArchive(source: RegistryV2Rule["sources"][number], captures: Re
       : fail(`Archive redirected to a different capture: ${finalUrl}`);
   }
   const live = captures.get(source.url);
-  return finalUrl === source.archiveUrl && live?.sha256 === capture.sha256
+  return finalUrl === source.archiveUrl &&
+    live &&
+    (live.sha256 === capture.sha256 || verifiesNugetRecording(source, capture, live))
     ? pass
     : fail(`Archive bytes do not match the recorded source: ${source.archiveUrl}`);
 }
@@ -213,7 +234,11 @@ export async function machineGates(
         rule,
         byPurl,
         captures,
-        (target) => target.purl === rule.purl && !!target.vers && managed.supported(rule, target.vers, today),
+        (target) =>
+          !!target.vers &&
+          target.purl === rule.purl &&
+          (managed.supported(rule, target.vers, today) ||
+            documentedVendorSuccessor(rule, target.purl, target.vers, today, captures)),
       ),
     };
     const outcomes: GateRun[] = requiredGates(kind, rule).map((check) => {

@@ -162,6 +162,11 @@
     },
     {
       "purl": "pkg:npm/%40angular/core",
+      "version": "20.3.15",
+      "rules": ["npm.package.angular.core.v20.scheduled-end-of-life"]
+    },
+    {
+      "purl": "pkg:npm/%40angular/core",
       "version": "19.0.0-0",
       "rules": ["npm.package.angular.core.v19.end-of-support"]
     },
