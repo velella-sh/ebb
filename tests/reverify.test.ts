@@ -23,6 +23,8 @@ const npmRule: RegistryV2Rule = {
   title: "Recorded deprecation of the fixture",
   summary: "The npm registry reports a package-wide deprecation.",
   severity: "low",
+  confidence: "likely",
+  confidenceNote: "The archived source had not been checked.",
   sources: [{ title: "npm registry", url, archiveUrl, archivedAt: oldDay, accessedAt: oldDay }],
   provenance: { observedAt: oldDay, reviewedAt: oldDay, reviewer: "fixture", method: "manual" },
 };
@@ -106,6 +108,8 @@ test("refresh persists passing gates and preserves rule data when source evidenc
     assert.equal(passed.passed, true, JSON.stringify(passed.gates));
     const updated = JSON.parse(await readFile(path, "utf8")).rules[0] as RegistryV2Rule;
     assert.equal(updated.provenance.reviewer, gateVersion);
+    assert.equal(updated.confidence, "confirmed");
+    assert.equal(updated.confidenceNote, undefined);
     assert.equal(updated.provenance.reviewedAt, day);
     assert.equal(updated.sources[0]?.accessedAt, day);
     assert.equal((await verifyRefresh(root, [updated], day, new Map(), false)).passed, true);

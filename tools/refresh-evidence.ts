@@ -1,3 +1,4 @@
+import { gateConfidence } from "../src/confidence.js";
 import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -80,6 +81,9 @@ export async function verifyRefresh(
       today,
       true,
     );
+    const confidence = gateConfidence(rule)!;
+    if (rule.confidence !== confidence) delete rule.confidenceNote;
+    rule.confidence = confidence;
   }
   await saveGateEvidence(root, { captures: [...captures.values()], claims });
   for (const { name, registry } of registries) {
