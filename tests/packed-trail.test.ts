@@ -1,3 +1,7 @@
+import { test } from "node:test";
+import { packRelease } from "../tools/pack-minify.js";
+import { timeTransition } from "../tools/transitions.js";
+
 import assert from "node:assert/strict";
 import { execFileSync, spawn, type ChildProcessWithoutNullStreams } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
@@ -198,4 +202,48 @@ describe("archive references and the review trail in the packed package", () => 
       rmSync(temp, { recursive: true, force: true });
     }
   });
+});
+
+test("the packed reader preserves the verdicts and evidence of all refresh paths", async () => {
+  const temp = mkdtempSync(join(tmpdir(), "ebb-packed-refresh-"));
+  try {
+    const registry = registries().find(({ ecosystem }) => ecosystem === "npm")!;
+    const day = "2026-12-09";
+    const source = { title: "Recorded registry response", url: "https://example.com/current", accessedAt: day };
+    const previous = {
+      id: "npm.package.lifecycle-refresh-fixture",
+      ecosystem: "npm",
+      purl: "pkg:npm/lifecycle-refresh-fixture",
+      vers: "vers:npm/>=1.0.0|<2.0.0",
+      event: "scheduled-end-of-life",
+      deadline: "2026-12-08",
+      title: "Refresh fixture",
+      summary: "Lifecycle notice from the recorded fixture.",
+      severity: "low",
+      provenance: { observedAt: day, reviewedAt: day, reviewer: gateVersion, method: "manual" },
+      sources: [source],
+    } as const;
+    const transition = timeTransition(structuredClone(previous) as unknown as RegistryV2["rules"][number], day)!;
+    const drift = {
+      ...transition,
+      id: "npm.package.lifecycle-drift-fixture",
+      purl: "pkg:npm/lifecycle-drift-fixture",
+      deadline: "2027-01-02",
+    };
+    const healed = { ...transition, id: "npm.package.lifecycle-heal-fixture", purl: "pkg:npm/lifecycle-heal-fixture" };
+    const fixture = { ...registry, rules: [...registry.rules, transition, drift, healed] };
+    const tarball = packRelease({ root: repoRoot, destination: temp, registries: new Map([["npm", fixture]]) });
+    execFileSync("tar", ["-xf", join(temp, tarball.filename), "-C", temp]);
+    const api = (await import(pathToFileURL(join(temp, "package", "dist", "src", "index.js")).href)) as {
+      check: (purl: string, version: string) => CheckResult;
+      sourcesOf: (id: string) => { sources: { url: string }[] };
+    };
+    assert.equal(api.check(transition.purl, "1.0.0").status, "end-of-life");
+    assert.equal(api.check(transition.purl, "2.0.0").status, "ok");
+    assert.equal(api.check(drift.purl, "1.0.0").matches[0]?.date, drift.deadline);
+    assert.equal(api.sourcesOf(healed.id).sources[0]?.url, source.url);
+    assert.equal(api.check("pkg:npm/lifecycle-retired-fixture", "1.0.0").status, "ok");
+  } finally {
+    rmSync(temp, { recursive: true, force: true });
+  }
 });

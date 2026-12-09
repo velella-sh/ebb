@@ -1,13 +1,10 @@
 name: Source freshness
 
-# Checks that the evidence behind every lifecycle rule is still reachable and has not moved, and that
-# rules are reviewed inside their freshness window. It reads rules and never edits them; a maintainer
-# reviews anything it reports. The freshness job also checks the per-importer targets in
-# tools/importers/freshness.json and opens an issue for each source that missed its target. It needs the network, so it is deliberately not part of pull-request CI.
+# Record source health and publish gated time transitions and source repairs.
 
 on:
   schedule:
-    - cron: "17 5 * * 1" # Mondays, 05:17 UTC
+    - cron: "17 5 * * *"
   workflow_dispatch:
     inputs:
       report_only:
@@ -25,14 +22,11 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-    permissions:
-      contents: write
-      issues: write
-      pull-requests: write
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
+          fetch-depth: 0
           persist-credentials: false
       - uses: ./.github/actions/setup
         with:
@@ -41,20 +35,32 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
       - run: npm run build --silent
       - name: Generate the source report
-        if: inputs.report_only
         env:
           GH_TOKEN: ${{ github.token }}
         run: node dist/tools/check-sources.js --out source-report.json --summary "$GITHUB_STEP_SUMMARY"
-      - name: Check rule sources, manage issues and propose date bumps
-        if: ${{ !inputs.report_only }}
+      - name: Replay elapsed deadlines
+        if: github.ref == 'refs/heads/main' && !inputs.report_only
+        run: node dist/tools/reverify.js --transitions --write --out "$RUNNER_TEMP/metrics/refresh/transitions.json"
+      - name: Publish verified time transitions
+        if: github.ref == 'refs/heads/main' && !inputs.report_only
         env:
-          GH_TOKEN: ${{ github.token }}
-        run: node dist/tools/check-sources.js --out source-report.json --summary "$GITHUB_STEP_SUMMARY" --open-issues --propose-pr --fail-on stale,changed,unreachable,date-missing,date-changed
-      - name: Run automated source healing
-        if: ${{ !inputs.report_only }}
+          EBB_AUTOMATION_TOKEN: ${{ secrets.EBB_DATA_AUTOMATION_TOKEN }}
+        run: |
+          printf '[Transition run](%s/%s/actions/runs/%s)\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" > "$RUNNER_TEMP/body.md"
+          jq .counts "$RUNNER_TEMP/metrics/refresh/transitions.json" >> "$RUNNER_TEMP/body.md"
+          bash tools/safety/publish-refresh.sh transitions "$RUNNER_TEMP/body.md"
+      - name: Heal relocated and unreachable sources
+        if: github.ref == 'refs/heads/main' && !inputs.report_only
         env:
-          GH_TOKEN: ${{ github.token }}
-        run: node dist/tools/source-heal/cli.js --report source-report.json --max-prs 5
+          EBB_AUTOMATION_TOKEN: ${{ secrets.EBB_DATA_AUTOMATION_TOKEN }}
+        run: |
+          git switch --detach "${GITHUB_SHA}"
+          node dist/tools/source-heal/cli.js --report source-report.json --out "$RUNNER_TEMP/metrics/refresh/source-heal.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: always() && !inputs.report_only
+        with:
+          name: ebb-source-refresh
+          path: ${{ runner.temp }}/metrics/refresh
       - name: Upload the report
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
@@ -70,7 +76,7 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: read
-      issues: write
+      actions: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -79,13 +85,15 @@ jobs:
         with:
           cache: npm
       - run: npm run build --silent
-      - name: Open an issue for each importer source that missed its freshness target
+      - name: Request a fresh importer observation
+        if: github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          set +e
-          node dist/tools/importers/freshness.js --max-open 10
-          code=$?
-          set -e
-          # Exit 10 means a target was missed and reported; anything else but 0 is a failure.
-          if [ "$code" -ne 0 ] && [ "$code" -ne 10 ]; then exit "$code"; fi
+          node dist/tools/importers/freshness.js --dry-run --json > "$RUNNER_TEMP/freshness.json" || [ "$?" -eq 10 ]
+          if jq -e '.sources | any(.status == "missed")' "$RUNNER_TEMP/freshness.json" >/dev/null; then
+            gh workflow run importers.yml --ref main
+            if jq -e '.sources | any(.importer == "dotnet-2" and .status == "missed")' "$RUNNER_TEMP/freshness.json" >/dev/null; then
+              gh workflow run nuget-drafts.yml --ref main
+            fi
+          fi

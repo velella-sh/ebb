@@ -1,0 +1,66 @@
+name: Reverify lifecycle data
+
+on:
+  schedule:
+    - cron: "23 2 * * *"
+  workflow_dispatch:
+    inputs:
+      report_only:
+        description: Record results without publishing a pull request
+        type: boolean
+        default: true
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: lifecycle-reverify
+  cancel-in-progress: false
+
+jobs:
+  reverify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: npm run build --silent
+      - name: Restore observations from the last completed run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          prior=$(gh run list --workflow reverify.yml --branch main --event schedule --limit 20 --json databaseId,status --jq '[.[] | select(.status == "completed")][0].databaseId // empty')
+          if [ -n "$prior" ]; then
+            gh run download "$prior" --name ebb-reverify --dir "$RUNNER_TEMP/previous" || true
+            if [ -f "$RUNNER_TEMP/previous/reverify.json" ]; then
+              jq -e .state "$RUNNER_TEMP/previous/reverify.json" > "$RUNNER_TEMP/prior.json"
+            fi
+          fi
+      - name: Replay rules approaching their review deadline
+        env:
+          REPORT_ONLY: ${{ inputs.report_only }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/metrics/refresh"
+          args=()
+          if [ "$REPORT_ONLY" != true ]; then args+=(--write); fi
+          node dist/tools/reverify.js --prior "$RUNNER_TEMP/prior.json" \
+            --out "$RUNNER_TEMP/metrics/refresh/reverify.json" "${args[@]}"
+          jq .counts "$RUNNER_TEMP/metrics/refresh/reverify.json" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: ebb-reverify
+          path: ${{ runner.temp }}/metrics/refresh/reverify.json
+          if-no-files-found: error
+      - name: Publish the verified changes
+        if: inputs.report_only != true
+        env:
+          EBB_AUTOMATION_TOKEN: ${{ secrets.EBB_DATA_AUTOMATION_TOKEN }}
+        run: |
+          printf '[Reverification run](%s/%s/actions/runs/%s)\n\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" > "$RUNNER_TEMP/body.md"
+          cat "$GITHUB_STEP_SUMMARY" >> "$RUNNER_TEMP/body.md"
+          bash tools/safety/publish-refresh.sh reverify "$RUNNER_TEMP/body.md"

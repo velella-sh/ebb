@@ -55,7 +55,7 @@ jobs:
 
       - run: npm ci
       - run: npm run check
-      - name: Verify packed confidence and reviewer (review-retire-7)
+      - name: Verify packed evidence and lifecycle refresh verdicts
         run: node --test dist/tests/packed-trail.test.js
       - run: npm run api:check
       - run: npm run lint:rules

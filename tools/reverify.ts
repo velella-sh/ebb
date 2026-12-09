@@ -1,0 +1,216 @@
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { dirname, join } from "node:path";
+import { pathToFileURL } from "node:url";
+import { parseArgs } from "node:util";
+import { isIsoDate, type RegistryV2Rule } from "../src/registry.js";
+import { staleOn } from "../src/stale.js";
+import { loadRegistries } from "./check-sources.js";
+import { evidenceReader, verifyRefresh } from "./refresh-evidence.js";
+import { withdrawalAttempt, storeWithdrawal, type Attempt } from "./refresh-retirement.js";
+import { type Capture } from "./rule-checks/machine/claim.js";
+import { limitFor } from "./safety/budget.js";
+import { timeTransition } from "./transitions.js";
+import { ruleKind } from "./rule-checks/machine/claim.js";
+import { vendorClaim } from "./rule-checks/machine/vendor.js";
+import type { Locators } from "./vendor-drift/locator.js";
+
+type State = Record<string, Attempt>;
+type RunRecord = {
+  id: string;
+  reviewDue: string;
+  action: string;
+  result: string;
+  gates?: Awaited<ReturnType<typeof verifyRefresh>>["gates"][string];
+  backfill: boolean;
+  reason?: string;
+};
+type Entry = { rule: RegistryV2Rule; reviewDue: string };
+
+export function selectReviews<T extends Entry>(entries: readonly T[], prior: State, day: string, count: number) {
+  const cutoff = new Date(Date.parse(day) - Math.ceil(entries.length / count) * 86_400_000).toISOString().slice(0, 10);
+  return entries
+    .filter(({ rule }) => !prior[rule.id] || !!prior[rule.id]?.withdrawal || prior[rule.id]!.day <= cutoff)
+    .sort((a, b) => a.reviewDue.localeCompare(b.reviewDue) || a.rule.id.localeCompare(b.rule.id))
+    .slice(0, count);
+}
+
+async function optionalJson<T>(path: string | undefined, fallback: T): Promise<T> {
+  if (!path) return fallback;
+  try {
+    return JSON.parse(await readFile(path, "utf8")) as T;
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return fallback;
+    throw error;
+  }
+}
+
+async function run() {
+  const { values } = parseArgs({
+    options: {
+      day: { type: "string" },
+      prior: { type: "string" },
+      out: { type: "string" },
+      write: { type: "boolean" },
+      transitions: { type: "boolean" },
+      "batch-size": { type: "string" },
+    },
+  });
+  const day = values.day ?? new Date().toISOString().slice(0, 10);
+  const batchSize = Number(values["batch-size"] ?? 48);
+  if (!isIsoDate(day) || !values.out || !Number.isSafeInteger(batchSize) || batchSize < 1)
+    throw new Error("Provide a valid --out, UTC --day and positive --batch-size.");
+
+  const prior = await optionalJson<State>(values.prior, {});
+  const backfill = await optionalJson<Record<string, unknown>>("metrics/gates/failures.json", {});
+  const registries = await loadRegistries("registry");
+  const entries = registries.flatMap(({ name, registry }) =>
+    registry.rules.map((rule) => ({
+      name,
+      size: registry.rules.length,
+      rule,
+      reviewDue: new Date(
+        Date.parse(staleOn(rule.provenance.reviewedAt, registry.freshness?.maxReviewAgeDays ?? 365)) - 86_400_000,
+      )
+        .toISOString()
+        .slice(0, 10),
+    })),
+  );
+  const due = entries.filter(({ rule }) => timeTransition(rule, day));
+  const selected = values.transitions
+    ? due
+    : selectReviews(
+        entries.filter((entry) => !due.includes(entry)),
+        prior,
+        day,
+        batchSize,
+      );
+  const observe = evidenceReader(day);
+  const locators = await optionalJson<Locators>("tools/vendor-drift/locators.json", {});
+  const state = { ...prior };
+  const accepted: RegistryV2Rule[] = [];
+  const observed = new Map<string, Capture>();
+  const records: RunRecord[] = [];
+  const removed: { rule: RegistryV2Rule; name: string; previous: Attempt; capture: Capture }[] = [];
+  for (const { rule, name, size, reviewDue } of selected) {
+    const action = values.transitions ? "transition" : "reverify";
+    const live = await Promise.all(rule.sources.map(({ url }) => observe(url)));
+    const priorAttempt = prior[rule.id];
+    const { attempt, retired } = withdrawalAttempt(rule, live[0], priorAttempt, day);
+    if (!values.transitions) state[rule.id] = attempt;
+    const history = Object.hasOwn(backfill, rule.id);
+    if (live.some((capture) => !capture)) {
+      records.push({ id: rule.id, reviewDue, action, result: "heal", backfill: history });
+      continue;
+    }
+    let candidate = values.transitions ? timeTransition(rule, day)! : structuredClone(rule);
+    const captures = new Map<string, Capture>();
+    for (const capture of live) if (capture) captures.set(capture.url, capture);
+    const archived = await Promise.all(rule.sources.map(({ archiveUrl }) => archiveUrl && observe(archiveUrl)));
+    for (const capture of archived) if (capture) captures.set(capture.url, capture);
+    let result = await verifyRefresh(".", [candidate], day, captures, false);
+    if (values.transitions && !result.passed) {
+      const support = { ...candidate, event: "end-of-support" as const };
+      const replay = await verifyRefresh(".", [support], day, captures, false);
+      if (replay.passed) {
+        candidate = support;
+        result = replay;
+      }
+    }
+    const gates = result.gates[rule.id]!;
+    if (result.passed && ruleKind(candidate, []) === "vendor-page") {
+      const current = structuredClone(candidate);
+      const liveLocators = { ...locators };
+      for (const source of current.sources) {
+        if (source.archiveUrl && !liveLocators[source.url] && locators[source.archiveUrl]) {
+          liveLocators[source.url] = locators[source.archiveUrl]!;
+        }
+        delete source.archiveUrl;
+        delete source.archivedAt;
+      }
+      const claim = vendorClaim(current, liveLocators, captures);
+      if (!claim.location || ((candidate.deadline || candidate["x-release-line-deadlines"]) && !claim.date)) {
+        records.push({
+          id: rule.id,
+          reviewDue,
+          action,
+          result: "held",
+          gates,
+          backfill: history,
+          reason: "The live source did not corroborate the archived claim and date.",
+        });
+        continue;
+      }
+    }
+    if (
+      !values.transitions &&
+      retired &&
+      priorAttempt &&
+      live[0] &&
+      gates.some(({ entry }) => entry.check === "claim-on-source" && entry.result === "fail") &&
+      removed.length < limitFor("removed", size)
+    ) {
+      removed.push({ rule, name, previous: priorAttempt, capture: live[0] });
+      records.push({ id: rule.id, reviewDue, action: "retire", result: "eligible", gates, backfill: history });
+      continue;
+    }
+    if (!result.passed || attempt.withdrawal) {
+      records.push({ id: rule.id, reviewDue, action, result: "held", gates, backfill: history });
+      continue;
+    }
+    if (
+      values.transitions &&
+      accepted.filter((entry) => entry.ecosystem === rule.ecosystem).length >= limitFor("changed", size)
+    ) {
+      delete state[rule.id];
+      records.push({ id: rule.id, reviewDue, action, result: "budget", gates, backfill: history });
+      continue;
+    }
+    accepted.push(candidate);
+    for (const [url, capture] of captures) observed.set(url, capture);
+    records.push({ id: rule.id, reviewDue, action, result: "eligible", gates, backfill: history });
+  }
+  if (values.write) {
+    const applied = await verifyRefresh(".", accepted, day, observed);
+    if (!applied.passed) throw new Error("The combined refresh candidate failed its gate replay.");
+    for (const removal of removed) await retireRule(removal);
+  }
+  const counts = Object.fromEntries(
+    ["eligible", "held", "heal", "budget"].map((key) => [key, records.filter(({ result }) => result === key).length]),
+  );
+  const report = { day, overdue: entries.filter(({ reviewDue }) => reviewDue < day).length, counts, records, state };
+  await mkdir(dirname(values.out), { recursive: true });
+  await writeFile(values.out, `${JSON.stringify(report, null, 2)}\n`);
+}
+
+async function retireRule({
+  rule,
+  name,
+  previous,
+  capture,
+}: {
+  rule: RegistryV2Rule;
+  name: string;
+  previous: Attempt;
+  capture: Capture;
+}) {
+  await storeWithdrawal(".", rule, previous, capture);
+  const path = join("registry", `${name}.json`);
+  const registry = JSON.parse(await readFile(path, "utf8"));
+  registry.rules = (registry.rules as RegistryV2Rule[]).filter(({ id }) => id !== rule.id);
+  await writeFile(path, `${JSON.stringify(registry, null, 2)}\n`);
+  const file = join("cases", `${name}.json`);
+  const cases = await optionalJson<{ cases: { rules: string[] }[] } | null>(file, null);
+  if (cases) {
+    for (const entry of cases.cases) entry.rules = entry.rules.filter((id) => id !== rule.id);
+    await writeFile(file, `${JSON.stringify(cases, null, 2)}\n`);
+  }
+  const changelog = await readFile("DATA-CHANGELOG.md", "utf8");
+  const message = `- **Removed** \x60${rule.id}\x60 after the [registry response](${capture.url}) withdrew the claim on ${previous.day} and ${capture.at} (SHA-256 \x60${capture.sha256}\x60).`;
+  const heading = "## Automated lifecycle refreshes";
+  const updated = changelog.includes(heading)
+    ? changelog.replace(heading, `${heading}\n\n${message}`)
+    : changelog.replace("\n---\n", `\n---\n\n${heading}\n\n${message}\n`);
+  await writeFile("DATA-CHANGELOG.md", updated);
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await run();

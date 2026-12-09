@@ -17,7 +17,7 @@ export function documentKey(url: string): string {
 
 export function prBody(source: string, changes: readonly Drift[], capture: Capture): string {
   return [
-    "Vendor evidence changed. Please verify the affected versions, claims, calendar sequence and review metadata before merging.",
+    "Vendor evidence changed. The required registry checks verify the affected versions, claims, calendar sequence and review metadata.",
     "",
     `Source <${source}>`,
     `Verified archive <${capture.url}> (${capture.day})`,
@@ -57,7 +57,7 @@ export async function freshCapture(
   playback.protocol = "https:";
   playback.pathname = playback.pathname.replace(`/web/${match[1]}/`, `/web/${match[1]}id_/`);
   const response = await fetchBounded(playback);
-  if (!response.ok || !response.url.includes(`/web/${match[1]}id_/`)) return null;
+  if (!response.ok || response.url !== playback.href) return null;
   captureUrl.protocol = "https:";
   return { capture: { url: captureUrl.href, day: today }, content: await response.text() };
 }

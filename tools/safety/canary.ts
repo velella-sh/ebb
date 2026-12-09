@@ -11,6 +11,8 @@ import { registeredRuleAlias } from "../../src/purl-alias.js";
 import { REGISTRY_V2_SCHEMA_VERSION, type RegistryV2Rule } from "../../src/registry.js";
 import { caseMatcher, readCases, registryRules, type RuleCase } from "../rule-cases.js";
 
+import { verifiedRetirements } from "../refresh-retirement.js";
+
 export interface CanaryQuery {
   purl: string;
   version: string;
@@ -73,6 +75,7 @@ export function compareCanary(
   cases: RuleCase[],
   sample: CanaryQuery[],
   date: string,
+  retired: ReadonlySet<string> = new Set(),
 ) {
   const touched = touchedPurls(before, after);
   const matchBefore = caseMatcher(before);
@@ -80,7 +83,12 @@ export function compareCanary(
   const caseChanges = cases.flatMap((item) => {
     const old = matchBefore(item);
     const next = matchAfter(item);
-    return isDeepStrictEqual(old, next) ? [] : [{ query: item, before: old, after: next }];
+    return isDeepStrictEqual(
+      old.filter((id) => !retired.has(id)),
+      next,
+    )
+      ? []
+      : [{ query: item, before: old, after: next }];
   });
   const old = verdicts(before, sample, date);
   const next = verdicts(after, sample, date);
@@ -111,7 +119,14 @@ export async function checkCanary(ref: string, date: string, summaryPath?: strin
       readCases(temp),
       readFile("tools/repo-scan/canary-sample.json", "utf8").then((raw) => JSON.parse(raw) as CanaryQuery[]),
     ]);
-    const result = compareCanary(before, after, [...cases.values()].flat(), sample, date);
+    const result = compareCanary(
+      before,
+      after,
+      [...cases.values()].flat(),
+      sample,
+      date,
+      await verifiedRetirements(process.cwd(), before, after),
+    );
     const details = JSON.stringify({ cases: result.caseChanges, repoScan: result.scanChanges }, null, 2);
     const report = `### Registry canary\n\n${cases.size} case files and ${sample.length} pinned scan findings.\n\n~~~json\n${details}\n~~~\n`;
     if (summaryPath) await appendFile(summaryPath, `\n${report}`);

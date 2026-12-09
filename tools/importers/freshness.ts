@@ -291,6 +291,7 @@ export async function main(argv: string[], runner?: CandidateIssueRunner): Promi
   const options: FreshnessOptions = {};
   let registryDir = "registry";
   let today: string | undefined;
+  let json = false;
   for (let index = 0; index < argv.length; index++) {
     const argument = argv[index]!;
     const value = () =>
@@ -299,6 +300,7 @@ export async function main(argv: string[], runner?: CandidateIssueRunner): Promi
         throw new Error(`${argument} needs a value.`);
       })();
     if (argument === "--dry-run") options.dryRun = true;
+    else if (argument === "--json") json = true;
     else if (argument === "--max-open") options.maxOpen = numberOption(argv[++index], "--max-open");
     else if (argument === "--repo") options.repo = value();
     else if (argument === "--registry-dir") registryDir = value();
@@ -314,6 +316,10 @@ export async function main(argv: string[], runner?: CandidateIssueRunner): Promi
     (await readDeclaredRuntimeSupport(tableDir))?.rows,
     await readImageVariants(tableDir),
   );
+  if (json) {
+    process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
+    return missedSources(report).length > 0 ? 10 : 0;
+  }
   process.stdout.write(renderFreshnessText(report));
   const { opened, selection } = await reportMisses(report, options);
   process.stdout.write(

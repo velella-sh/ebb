@@ -22,7 +22,7 @@ concurrency:
 
 jobs:
   refresh:
-    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.event == 'schedule' && github.event.workflow_run.head_repository.full_name == github.repository)
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.event == 'schedule' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -30,16 +30,29 @@ jobs:
       contents: write
       pull-requests: write
     steps:
+      - name: Select the weekly source report
+        id: weekly
+        env:
+          EVENT: ${{ github.event_name }}
+          STARTED: ${{ github.event.workflow_run.run_started_at }}
+        run: |
+          if [ "$EVENT" = workflow_dispatch ] || [ "$(date -u -d "$STARTED" +%u)" = 1 ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        if: steps.weekly.outputs.ready == 'true'
         with:
+          fetch-depth: 0
           ref: main
           persist-credentials: false
       - uses: ./.github/actions/setup
+        if: steps.weekly.outputs.ready == 'true'
         with:
           cache: npm
         env:
           GITHUB_TOKEN: ${{ github.token }}
       - name: Download the source freshness report
+        if: steps.weekly.outputs.ready == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           SOURCE_RUN: ${{ github.event.workflow_run.id || inputs.source_run }}
@@ -50,14 +63,17 @@ jobs:
             grep -Fx "$(printf '.github/workflows/sources.yml\tmain\t%s' "$GITHUB_REPOSITORY")"
           gh run download "$SOURCE_RUN" --name source-report --dir "$RUNNER_TEMP/review-trail"
       - name: Refresh the reviewed check outcomes
+        if: steps.weekly.outputs.ready == 'true'
         run: |
           npm run build --silent
           node dist/tools/review-trail.js --report "$RUNNER_TEMP/review-trail/source-report.json" \
             --revision "$(git rev-parse --short HEAD)" --refresh --write > "$RUNNER_TEMP/review-trail/result.json"
       - name: Record the results and open one pull request
+        if: steps.weekly.outputs.ready == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           SOURCE_RUN: ${{ github.event.workflow_run.id || inputs.source_run }}
+          EBB_AUTOMATION_TOKEN: ${{ secrets.EBB_DATA_AUTOMATION_TOKEN }}
         run: |
           summary="$RUNNER_TEMP/review-trail/summary.md"
           {
@@ -69,24 +85,9 @@ jobs:
               "$RUNNER_TEMP/review-trail/result.json"
           } > "$summary"
           cat "$summary" >> "$GITHUB_STEP_SUMMARY"
-          git diff --quiet && exit 0
-          branch="chore/review-trail-$SOURCE_RUN"
-          if gh pr list --state all --head "$branch" --json number --jq '.[0].number' | grep -Eq '^[0-9]+$'; then
-            exit 0
-          fi
-          gh auth setup-git
-          existing=$(git ls-remote --heads origin "refs/heads/$branch")
-          if [[ -n "$existing" ]]; then
-            git fetch --no-tags origin "refs/heads/$branch"
-            if ! git diff --quiet FETCH_HEAD; then
-              echo "The existing review branch differs from the verified changes."
-              exit 1
-            fi
-          else
-            git switch -c "$branch"
-            git add -- registry
-            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-              commit -m 'chore(data): refresh evidence checks'
-            git push origin "$branch"
-          fi
-          gh pr create --base main --head "$branch" --title 'Refresh evidence checks' --body-file "$summary"
+          bash tools/safety/publish-refresh.sh review-trail "$summary"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: always() && steps.weekly.outputs.ready == 'true'
+        with:
+          name: ebb-review-trail
+          path: ${{ runner.temp }}/review-trail/result.json

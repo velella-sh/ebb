@@ -1,6 +1,6 @@
-import { readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { gunzipSync } from "node:zlib";
+import { gzipSync, gunzipSync } from "node:zlib";
 import { loadRegistries } from "../../check-sources.js";
 import { readRecording } from "../../importers/recording.js";
 import { type Capture, type ClaimReference, matchingClaimReferences, recordsClaim } from "./claim.js";
@@ -78,4 +78,28 @@ export async function importGateRecording(root: string, file: string, ids: reado
     .map(({ body, ...capture }) => (compressed.has(capture.sha256) ? capture : { ...capture, body }));
   evidence.claims = Object.fromEntries(Object.entries(evidence.claims).sort(([a], [b]) => a.localeCompare(b)));
   await writeFile(join(root, "tools/rule-checks/evidence.json"), `${JSON.stringify(evidence, null, 2)}\n`);
+}
+
+/** Content-address large bodies so refresh commits never add vendor HTML to the index. */
+export async function saveGateEvidence(root: string, evidence: GateEvidence) {
+  const previous = await readStoredEvidence(root);
+  const old = new Map(previous.captures.map((entry) => [entry.url, entry]));
+  const directory = join(root, "tools/rule-checks/captures");
+  await mkdir(directory, { recursive: true });
+  const captures: StoredEvidence["captures"] = [];
+  for (const { body, ...entry } of evidence.captures.sort((a, b) => a.url.localeCompare(b.url))) {
+    const existing = old.get(entry.url);
+    if (existing?.sha256 === entry.sha256 && (existing.finalUrl ?? existing.url) === (entry.finalUrl ?? entry.url)) {
+      captures.push(existing);
+    } else {
+      await writeFile(join(directory, `${entry.sha256}.gz`), gzipSync(body));
+      captures.push(entry);
+    }
+  }
+  const claims = Object.fromEntries(Object.entries(evidence.claims).sort(([a], [b]) => a.localeCompare(b)));
+  await writeFile(
+    join(root, "tools/rule-checks/evidence.json"),
+    `${JSON.stringify({ captures, claims }, null, 2)}
+`,
+  );
 }
