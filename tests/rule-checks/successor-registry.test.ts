@@ -101,3 +101,35 @@ test("plain registry package names and absent replacement fields", () => {
     "skipped",
   );
 });
+
+test("an invalid successor range becomes a held gate", () => {
+  const rule: RegistryV2Rule = {
+    ...base,
+    replacements: [{ purl: "pkg:npm/next", name: "Next.js", kind: "upgrade", vers: "vers:npm/^22.0.0" }],
+  };
+  assert.deepEqual(successorGate(rule, new Map(), new Map()), {
+    result: "fail",
+    reason: "Invalid successor VERS: vers:npm/^22.0.0",
+  });
+});
+
+test("a NuGet replacement can name a listed, maintained release below the latest preview", () => {
+  const url = "https://api.nuget.org/v3/registration5-gz-semver2/demo/index.json";
+  const body = JSON.stringify({
+    items: [
+      {
+        items: ["3.0.0-preview.1", "2.0.0", "1.0.0"].map((version) => ({
+          catalogEntry: { version, id: "demo", listed: version !== "1.0.0" },
+        })),
+      },
+    ],
+  });
+  const captures = new Map([
+    [url, { url, body, at: "2026-12-07", sha256: createHash("sha256").update(body).digest("hex") }],
+  ]);
+  const replacement = { purl: "pkg:nuget/demo", name: "Demo", kind: "upgrade" } as const;
+  const testRange = (vers: string) =>
+    successorGate({ ...base, replacements: [{ ...replacement, vers }] }, new Map(), captures);
+  assert.equal(testRange("vers:nuget/2.0.0").result, "pass");
+  assert.match(testRange("vers:nuget/1.0.0").reason ?? "", /no listed successor release/u);
+});

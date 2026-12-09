@@ -16,6 +16,11 @@
       "rules": ["ci-images.azure-pipelines.macos-14"]
     },
     {
+      "purl": "pkg:generic/azure-pipelines/macos-image",
+      "version": "15",
+      "rules": []
+    },
+    {
       "purl": "pkg:generic/azure-pipelines/ubuntu-image",
       "version": "20.04",
       "rules": ["ci-images.azure-pipelines.ubuntu-20.04"]

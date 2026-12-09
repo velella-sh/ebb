@@ -14,6 +14,7 @@ import type { rulesFor } from "../src/rules-for.js";
 import { COVERAGE_PATH } from "../tools/coverage/pypi-maven-full.js";
 import type { CheckResult } from "../src/check.js";
 import { gateVersion, requiredGates } from "../tools/rule-checks/gates.js";
+import { previousGateVersions } from "../src/evidence-gates.js";
 import { packageTarball } from "./package-tarball.js";
 import { StdioJsonRpcSession } from "./mcp/stdio-wait.js";
 
@@ -73,9 +74,11 @@ describe("archive references and the review trail in the packed package", () => 
         const verdict = api.check(purl, version);
         const rules = api.rulesFor(purl);
         const matched = verdict.matches.find(({ ruleId }) => ruleId === id);
-        assert.equal(api.sourcesOf(id).reviewer, gateVersion);
+        const expected = registryRules.find(({ id: ruleId, purl: component }) => ruleId === id && component === purl);
+        assert.ok(expected, `Missing registry evidence for ${purl}@${version}`);
+        assert.ok([gateVersion, ...previousGateVersions].some((tool) => tool === expected.provenance.reviewer));
+        assert.equal(api.sourcesOf(id).reviewer, expected.provenance.reviewer);
         assert.ok(matched, `No verified packed finding for ${purl}@${version}`);
-        assert.ok(registryRules.some(({ id, purl: component }) => id === matched.ruleId && component === purl));
         assert.ok(rules.some(({ id }) => id === matched.ruleId));
       }
       for (const { purl, version, id, outcome } of coverage.maven.relocations) {

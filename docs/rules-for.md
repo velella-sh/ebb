@@ -72,6 +72,12 @@ Output:
       "vers": "vers:npm/>=19.0.0-0|<20.0.0-0",
       "event": "end-of-support",
       "replacement": "@angular/core@22"
+    },
+    {
+      "id": "npm.package.angular.core.v20.scheduled-end-of-life",
+      "vers": "vers:npm/>=20.0.0-0|<21.0.0-0",
+      "event": "end-of-support",
+      "replacement": "@angular/core@22"
     }
   ]
 }

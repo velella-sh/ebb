@@ -3,6 +3,7 @@ import type { RegistryV2Rule } from "../../../src/registry.js";
 import { parseVers, validateVersVersions, versContains, versionScheme } from "../../../src/vers.js";
 import { evaluateJsonPointer } from "../../check-sources.js";
 import { goModUrl, goModulePurl, moduleInfo } from "../../importers/go-mod.js";
+import { goRetractionsVers, parseGoRetractions } from "../../importers/go-retract.js";
 import { metadataUrl, pomUrl, relocationOf } from "../../importers/java-2.js";
 import { packageMetadataUrl, registryUrl } from "../../importers/npm.js";
 import { PACKAGIST_LIST_URL } from "../../importers/packagist-list.js";
@@ -41,14 +42,15 @@ export function ruleKind(rule: RegistryV2Rule, references: readonly ClaimReferen
 
 // Text formats get a narrowly scoped JSON projection. The SHA-256 always covers the original bytes.
 export function claimDocument(url: string, body: string): unknown {
-  if (provider(url) === "golang") return { module: moduleInfo(body) };
+  if (provider(url) === "golang")
+    return { module: moduleInfo(body), retractions: goRetractionsVers(parseGoRetractions(body)) };
   if (provider(url) === "maven") return { project: { distributionManagement: { relocation: relocationOf(body) } } };
   return JSON.parse(body);
 }
 
 const text = (value: unknown) => typeof value === "string" && value.trim().length > 0;
 const json = (document: unknown, pointer: string) => evaluateJsonPointer(document, pointer);
-type Scope = "all" | string[];
+type Scope = "all" | "exact-range" | string[];
 
 function readFlag(rule: RegistryV2Rule, url: string, pointer: string, document: unknown): Scope | undefined {
   const { type, namespace, name } = parsePurl(rule.purl);
@@ -121,15 +123,15 @@ function readFlag(rule: RegistryV2Rule, url: string, pointer: string, document: 
       const module = json(document, "/module/module");
       const version = /\/@v\/([^/]+)\.mod$/.exec(source.pathname)?.[1];
       if (
-        version &&
-        typeof module === "string" &&
-        purlIdentity(goModulePurl(module)) === rule.purl &&
-        goModUrl(module, version) === url &&
-        rule.event === "deprecated" &&
-        pointer === "/module/deprecated" &&
-        text(value)
+        !version ||
+        typeof module !== "string" ||
+        purlIdentity(goModulePurl(module)) !== rule.purl ||
+        goModUrl(module, version) !== url ||
+        rule.event !== "deprecated"
       )
-        return "all";
+        return;
+      if (pointer === "/module/deprecated" && text(value)) return "all";
+      if (pointer === "/retractions" && value === rule.vers) return "exact-range";
       return;
     }
     case "cargo": {
@@ -216,6 +218,7 @@ export function registryClaim(
   if (!references.length) return { reason: "No recorded registry flag pointer", packageWide: false };
   const versions = new Set<string>();
   let packageWide = false;
+  let exactRange = false;
   try {
     for (const { url, sha256, pointer } of references) {
       const capture = captures.get(url);
@@ -226,11 +229,12 @@ export function registryClaim(
       const supported = readFlag(rule, url, pointer, claimDocument(url, capture.body));
       if (!supported) return { reason: `Flag ${url}#${pointer} does not support the claim`, packageWide: false };
       if (supported === "all") packageWide = true;
+      else if (supported === "exact-range") exactRange = true;
       else for (const version of supported) versions.add(version);
     }
     const range = parseVers(rule.vers);
     validateVersVersions(range);
-    if (!packageWide) {
+    if (!packageWide && !exactRange) {
       const compare = versionScheme(range.scheme).compare;
       const flagged = (version: string) =>
         versions.has(version) || [...versions].some((observed) => compare(observed, version) === 0);
@@ -269,6 +273,7 @@ export function recordedClaimPointers(url: string, body: string): string[] {
     if (value === undefined || value === null || value === false) return;
     if (
       ["deprecated", "deprecation", "abandoned", "relocation"].includes(key) ||
+      (registry === "golang" && path === "/retractions") ||
       (registry === "cargo" && path === "/id") ||
       path === "/project-status/status" ||
       (path.startsWith("/info/classifiers/") && value === "Development Status :: 7 - Inactive")
@@ -296,7 +301,11 @@ export function matchingClaimReferences(
     return pointers
       .filter((pointer) => {
         const supported = readFlag(rule, url, pointer, document);
-        return supported === "all" || supported?.some((version) => versContains(rule.vers, version));
+        return (
+          supported === "all" ||
+          supported === "exact-range" ||
+          supported?.some((version) => versContains(rule.vers, version))
+        );
       })
       .map((pointer) => ({ url, sha256: capture.sha256, pointer }));
   });

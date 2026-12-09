@@ -9939,16 +9939,16 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40angular/core",
       "vers": "vers:npm/>=20.0.0-0|<21.0.0-0",
-      "event": "scheduled-end-of-life",
+      "event": "end-of-support",
       "deadline": "2026-11-28",
-      "title": "@angular/core v20 reaches end of life on 2026-11-28",
-      "summary": "Angular's release schedule lists v20 as LTS with \"LTS ends 2026-11-28\". LTS receives only critical fixes and security patches until that date.",
+      "title": "Angular 20 long-term support ended on 2026-11-28",
+      "summary": "Angular lists November 28, 2026 as the end of long-term support for Angular 20. The current Angular release policy lists v20 among the unsupported releases.",
       "severity": "low",
       "replacement": "@angular/core@22",
       "replacements": [
         {
           "purl": "pkg:npm/%40angular/core",
-          "vers": "vers:npm/^22.0.0",
+          "vers": "vers:npm/>=22.0.0|<23.0.0-0",
           "name": "@angular/core",
           "kind": "upgrade"
         }
@@ -9958,31 +9958,38 @@
       },
       "sources": [
         {
-          "title": "Angular release and support schedule",
-          "url": "https://angular.dev/reference/releases",
-          "accessedAt": "2026-11-28",
-          "archiveUrl": "https://web.archive.org/web/20261111004816/https://angular.dev/reference/releases",
-          "archivedAt": "2026-11-11"
+          "title": "Angular v21 release policy and historical Angular v20 schedule",
+          "url": "https://v21.angular.dev/reference/releases",
+          "archiveUrl": "https://web.archive.org/web/20260722015055id_/https://v21.angular.dev/reference/releases",
+          "archivedAt": "2026-07-22",
+          "accessedAt": "2026-12-09"
+        },
+        {
+          "title": "Angular release policy and current support status",
+          "url": "https://raw.githubusercontent.com/angular/angular/main/adev/src/content/reference/releases.md",
+          "archiveUrl": "https://raw.githubusercontent.com/angular/angular/040df751c4552fa6f4c84b03d967111871db598b/adev/src/content/reference/releases.md",
+          "archivedAt": "2026-12-02",
+          "accessedAt": "2026-12-09"
         },
         {
           "title": "Angular Update Guide",
           "url": "https://angular.dev/update-guide",
-          "accessedAt": "2026-11-28",
-          "archiveUrl": "https://web.archive.org/web/20261027235406/https://angular.dev/update-guide",
-          "archivedAt": "2026-10-27"
+          "archiveUrl": "https://web.archive.org/web/20261027235406id_/https://angular.dev/update-guide",
+          "archivedAt": "2026-10-27",
+          "accessedAt": "2026-12-09"
         },
         {
           "title": "Angular supported Node.js versions",
           "url": "https://angular.dev/reference/versions",
-          "accessedAt": "2026-11-28",
-          "archiveUrl": "https://web.archive.org/web/20261203195133/https://angular.dev/reference/versions",
-          "archivedAt": "2026-12-03"
+          "archiveUrl": "https://web.archive.org/web/20261203195133id_/https://angular.dev/reference/versions",
+          "archivedAt": "2026-12-03",
+          "accessedAt": "2026-12-09"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-21",
-        "reviewedAt": "2026-11-28",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@5",
         "reviewers": [
           "arminazimi",
           "codex-agent"
@@ -9992,44 +9999,75 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@5"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@5"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
-          },
-          {
-            "check": "date-on-source",
-            "result": "fail",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@5"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@5"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@5"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@5"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@5"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@5"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@5"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@5"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@5"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@5"
+          }
         ]
       },
       "migration": {
@@ -10087,8 +10125,7 @@
       "x-npm": {
         "package": "@angular/core"
       },
-      "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+      "confidence": "confirmed"
     },
     {
       "id": "npm.package.angular.core.v19.end-of-support",
