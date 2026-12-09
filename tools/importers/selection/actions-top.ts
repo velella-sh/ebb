@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { isoDate } from "../canonical.js";
 import { liveContext } from "../run.js";
-import { fetchJson, type ImporterContext } from "../types.js";
+import { fetchJson, ImporterError, type ImporterContext } from "../types.js";
 
 export const GITHUB_API = "https://api.github.com";
 export const githubJson = { accept: "application/vnd.github+json", redirect: "same-origin" } as const;
@@ -45,6 +45,7 @@ function repositoryName(value: string): string {
 export async function inspectActions(
   context: ImporterContext,
   names: readonly string[],
+  fallback?: "archived" | "all",
 ): Promise<Map<string, Repository>> {
   const repositories = new Map<string, Repository>();
   // GitHub offers a REST budget of 1,000 requests per repository per hour in Actions.
@@ -64,12 +65,55 @@ export async function inspectActions(
       `${GITHUB_API}/graphql`,
       { ...githubJson, body: JSON.stringify({ query: `query { ${fields.join("\n")} }` }) },
     );
-    if (!result.data || result.errors?.some((error) => error.type !== "NOT_FOUND"))
-      throw new Error("GitHub repository lookup failed; selection is incomplete.");
+    if (!result.data || result.errors?.some((error) => error.type !== "NOT_FOUND")) {
+      if (fallback) return inspectActionsRest(context, names, fallback === "archived");
+      const types = result.errors?.map(({ type }) => type ?? "unknown").join(", ");
+      throw new Error(`GitHub repository lookup failed; selection is incomplete (${types || "no data"}).`);
+    }
     for (const [index, name] of batch.entries()) {
       const repo = result.data[`r${index}`];
       if (repo?.defaultBranchRef) repositories.set(name, repo);
     }
+  }
+  return repositories;
+}
+
+// The workflow token may have REST access to public metadata without GraphQL access to branch objects.
+async function inspectActionsRest(context: ImporterContext, names: readonly string[], archivedOnly: boolean) {
+  async function get<T>(url: string): Promise<T | undefined> {
+    try {
+      return await fetchJson<T>(context, url, githubJson);
+    } catch (error) {
+      if (error instanceof ImporterError && error.message.endsWith("HTTP 404")) return;
+      throw error;
+    }
+  }
+
+  const repositories = new Map<string, Repository>();
+  for (const value of names) {
+    const name = repositoryName(value);
+    const url = `${GITHUB_API}/repos/${name}`;
+    const detail = await get<{ full_name?: string; archived?: boolean; default_branch?: string }>(url);
+    if (!detail) continue;
+    if (
+      detail.full_name?.toLowerCase() !== name ||
+      typeof detail.archived !== "boolean" ||
+      typeof detail.default_branch !== "string"
+    ) {
+      throw new ImporterError(`GitHub returned unexpected repository metadata for ${name}.`);
+    }
+    const branch = detail.default_branch;
+    const repo: Repository = { isArchived: detail.archived, defaultBranchRef: { name: branch }, yml: null, yaml: null };
+    // Only archived candidates need root manifests for the weekly importer.
+    if (!archivedOnly || detail.archived) {
+      for (const [index, path] of manifests.entries()) {
+        const manifest = await get<{ type?: string }>(`${url}/contents/${path}?ref=${encodeURIComponent(branch)}`);
+        if (manifest?.type !== "file") continue;
+        repo[index === 0 ? "yml" : "yaml"] = { __typename: "Blob" };
+        break;
+      }
+    }
+    repositories.set(name, repo);
   }
   return repositories;
 }
