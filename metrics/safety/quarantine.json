@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastRun": 48367390661,
+  "lastRun": 48373458809,
   "events": [
     {
       "at": "2026-12-09T18:22:31.156Z",
@@ -12,10 +12,24 @@
         "event share shifted: end-of-support",
         "publisher spike: api.osv.dev"
       ]
+    },
+    {
+      "at": "2026-12-09T18:32:54.946Z",
+      "run": "48373458809",
+      "event": "confirmed",
+      "hash": "bd33cfbec6f0cd028fd4fe891c59195b8da427800cdea0ca6623c0b1367bda47",
+      "reasons": [
+        "event share shifted: deprecated",
+        "event share shifted: end-of-support",
+        "publisher spike: api.osv.dev"
+      ]
     }
   ],
   "pending": {
     "hash": "bd33cfbec6f0cd028fd4fe891c59195b8da427800cdea0ca6623c0b1367bda47",
-    "confirmed": false
+    "confirmed": true
+  },
+  "resumeAfterFailures": {
+    "changed": "rust.crate.ansi-term.unmaintained"
   }
 }
