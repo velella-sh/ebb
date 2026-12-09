@@ -7,11 +7,11 @@ import { test } from "node:test";
 
 import { validateRegistryV2 } from "../../src/registry.js";
 import { assignConfidence, proposeConfidence } from "../../tools/confidence-assign.js";
-import { gateVersion } from "../../tools/rule-checks/gates.js";
+import { gateConfidence } from "../../src/confidence.js";
 
 test("assignment writes gate confidence and preserves authored notes", async (context) => {
   const registry = validateRegistryV2(await readFile("registry/go.json", "utf8"));
-  const promoted = registry.rules.find(({ provenance }) => provenance.reviewer === gateVersion);
+  const promoted = registry.rules.find((rule) => gateConfidence(rule) === "confirmed");
   assert.ok(promoted);
   const old = { ...promoted, confidence: "likely" as const, confidenceNote: "Existing evidence note." };
   assert.deepEqual(proposeConfidence(old).updated, { ...old, confidence: "confirmed" });

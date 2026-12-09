@@ -6,6 +6,7 @@ import { purlIdentity } from "../../../src/purl.js";
 import { isIsoDate, type RegistryV2Rule } from "../../../src/registry.js";
 import { parseVers, validateVersVersions, versContains, type VersRange } from "../../../src/vers.js";
 import { hasArchiveReference, matchesCaptureSource, replayTimestamp } from "../../archive-reference.js";
+import { type Calendar } from "../../importers/managed-calendars.js";
 import { compareClaims } from "../../importers/disagreements.js";
 import { componentRangeKey } from "../../importers/diff.js";
 import { auditGenericPurls, readRepositoryReviews } from "../../purl-audit.js";
@@ -16,6 +17,7 @@ import { authorityTool, gateVersion, requiredGates, type GateEntry } from "../ga
 import { registryClaim, ruleKind, type Capture } from "./claim.js";
 import { readGateDrafts } from "./drafts.js";
 import { readGateEvidence, type GateEvidence } from "./recording.js";
+import { managedCalendarEvidence } from "./managed.js";
 import { successorGate } from "./successor.js";
 import { vendorClaim } from "./vendor.js";
 
@@ -75,12 +77,13 @@ export async function machineGates(
   today: string,
   evidence?: GateEvidence,
 ) {
-  const [{ captures: recorded, claims }, locators, schema, files, drafts] = await Promise.all([
+  const [{ captures: recorded, claims }, locators, schema, files, drafts, calendars] = await Promise.all([
     evidence ?? readGateEvidence(root),
     json<Locators>(root, "tools/vendor-drift/locators.json", {}),
     JSON.parse(await readFile(new URL("../../../../schemas/rule.v2.schema.json", import.meta.url), "utf8")),
     readCases(root),
     readGateDrafts(root),
+    json<Calendar[]>(root, "tools/importers/managed/calendars.json", []),
   ]);
   const captures = new Map<string, Capture>();
   for (const capture of recorded) {
@@ -93,6 +96,7 @@ export async function machineGates(
     )
       captures.set(capture.url, capture);
   }
+  const managed = managedCalendarEvidence(calendars, captures);
   const byKey = new Map<string, RegistryV2Rule[]>();
   const byPurl = new Map<string, RegistryV2Rule[]>();
   for (const rule of rules) {
@@ -132,14 +136,16 @@ export async function machineGates(
       ? { reason: "Invalid VERS range", location: undefined }
       : kind === "registry-flag"
         ? registryClaim(rule, references, captures)
-        : vendorClaim(rule, locators, captures);
+        : (managed.claim(rule) ?? vendorClaim(rule, locators, captures));
     const key = componentRangeKey(rule);
-    const otherRules = (byKey.get(key) ?? []).filter((other) => other !== rule);
+    const otherRules = (byKey.get(key) ?? []).filter((other) => other !== rule && !managed.complementary(rule, other));
     const candidates = [
       ...otherRules.map((other) => ({ importer: "registry", rule: other })),
       ...(draftsByKey.get(key) ?? []),
     ];
-    const conflict = candidates.find((other) => compareClaims({ importer: "registry", rule }, other));
+    const conflict = candidates.find(
+      (other) => !managed.complementary(rule, other.rule) && compareClaims({ importer: "registry", rule }, other),
+    );
     const firstUnreachable = rule.sources.find(({ url }) => !captures.has(url));
     const archives = rule.sources.map((source) => verifiedArchive(source, captures));
     const archiveProblems = archives.filter(({ result }) => result !== "pass");
@@ -203,7 +209,12 @@ export async function machineGates(
       "no-duplicate": otherRules.length
         ? fail(`Same component and VERS: ${otherRules.map(({ id }) => id).join(", ")}`)
         : pass,
-      "successor-valid": successorGate(rule, byPurl, captures),
+      "successor-valid": successorGate(
+        rule,
+        byPurl,
+        captures,
+        (target) => target.purl === rule.purl && !!target.vers && managed.supported(rule, target.vers, today),
+      ),
     };
     const outcomes: GateRun[] = requiredGates(kind, rule).map((check) => {
       const { result, ...details } = checks[check]!;

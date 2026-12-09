@@ -13,7 +13,7 @@ test("promotion preserves editorial fields, records gates, and drops only the fa
   const current = structuredClone(
     full.rules.find(({ id }) => id === "go.module.github.com.azure.go.autorest.autorest.azure.cli.deprecated")!,
   );
-  assert.equal(current.provenance.reviewer, gateVersion);
+  assert.match(current.provenance.reviewer, /^ebb-gates@\d+$/u);
   current.provenance.importer = "go-2";
   current.migration = {
     constraints: ["Preserve the handwritten constraint."],
@@ -33,6 +33,7 @@ test("promotion preserves editorial fields, records gates, and drops only the fa
   assert.ok(result.failed[bad.id]?.["claim-on-source"]);
   const promoted = result.registry.rules.find(({ id }) => id === good.id);
   assert.ok(promoted);
+  assert.equal(promoted.provenance.reviewer, gateVersion);
   assert.equal(promoted.title, good.title);
   assert.deepEqual(promoted.migration, current.migration);
   assert.equal(promoted.sources[0]?.archiveUrl, current.sources[0]?.archiveUrl);

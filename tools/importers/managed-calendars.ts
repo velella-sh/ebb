@@ -140,18 +140,33 @@ function versionIn(value: string, mode: ScheduleTable["mode"]): string | undefin
   return version;
 }
 
-function parseRow(calendar: Calendar, table: ScheduleTable, cells: string[]): ScheduleRow | undefined {
+function monthEnd(text: string | undefined): string | undefined {
+  const match = /^([a-z]+) (\d{4})$/iu.exec(text ?? "");
+  if (!match) return undefined;
+  const month = MONTHS.findIndex(
+    (name) => name === match[1]?.toLowerCase() || name.slice(0, 3) === match[1]?.toLowerCase(),
+  );
+  return month < 0 ? undefined : new Date(Date.UTC(Number(match[2]), month + 1, 0)).toISOString().slice(0, 10);
+}
+
+function parseRow(
+  calendar: Calendar,
+  table: ScheduleTable,
+  cells: string[],
+  allowMonthEnd = false,
+): ScheduleRow | undefined {
   const first = cells[0] ?? "";
   if (table.versionPrefix && !first.startsWith(table.versionPrefix)) return undefined;
   const version = versionIn(first, table.mode);
   if (!version) return undefined;
   if (cells.length !== (table.columns ?? table.headers.length))
     throw new ImporterError(`${calendar.product} ${version}: unexpected column count at ${table.url}`);
-  const start = table.start === undefined ? undefined : exactScheduleDay(cells[table.start]);
+  const parseDay = (text: string | undefined) => exactScheduleDay(text) ?? (allowMonthEnd ? monthEnd(text) : undefined);
+  const start = table.start === undefined ? undefined : parseDay(cells[table.start]);
   const standardText = table.standard === undefined ? undefined : cells[table.standard];
   const extendedText = table.extended === undefined ? undefined : cells[table.extended];
-  const standard = exactScheduleDay(standardText);
-  const extended = exactScheduleDay(extendedText);
+  const standard = parseDay(standardText);
+  const extended = parseDay(extendedText);
   const vers = range(calendar, table.mode, version);
   const reason = first.includes("(preview")
     ? "Regional or preview row requires its own scope."
@@ -185,7 +200,11 @@ function parseRow(calendar: Calendar, table: ScheduleTable, cells: string[]): Sc
   };
 }
 
-function parseCalendar(calendar: Calendar, pages: ReadonlyMap<string, string[][][]>): CalendarResult {
+function parseCalendar(
+  calendar: Calendar,
+  pages: ReadonlyMap<string, string[][][]>,
+  monthEndSources: ReadonlySet<string> = new Set(),
+): CalendarResult {
   const rows = calendar.tables.flatMap((schedule) => {
     const expected = schedule.headers.join("\u0000");
     const tables = pages.get(schedule.url) ?? [];
@@ -198,7 +217,9 @@ function parseCalendar(calendar: Calendar, pages: ReadonlyMap<string, string[][]
       ) {
         throw new ImporterError(`${calendar.product}: release-channel headers changed at ${schedule.url}`);
       }
-      return table.slice(schedule.headerRows ?? 1).flatMap((cells) => parseRow(calendar, schedule, cells) ?? []);
+      return table
+        .slice(schedule.headerRows ?? 1)
+        .flatMap((cells) => parseRow(calendar, schedule, cells, monthEndSources.has(schedule.url)) ?? []);
     });
     if (rows.length === 0)
       throw new ImporterError(
@@ -207,6 +228,18 @@ function parseCalendar(calendar: Calendar, pages: ReadonlyMap<string, string[][]
     return rows;
   });
   return { calendar, rows };
+}
+
+/** Offline replay of an actual vendor response, including Azure's explicit month-end policy. */
+export function replayManagedCalendar(calendar: Calendar, sources: ReadonlyMap<string, string>): CalendarResult {
+  const policy =
+    "Unless an explicit date is provided, the End of Life (EOL) date is the last day of the specified month.";
+  const monthEndSources = new Set(
+    calendar.purl === "pkg:generic/azure-aks"
+      ? [...sources].filter(([, body]) => tableText(body).includes(policy)).map(([url]) => url)
+      : [],
+  );
+  return parseCalendar(calendar, new Map([...sources].map(([url, html]) => [url, tablesIn(html)])), monthEndSources);
 }
 
 export async function readManagedSchedules(

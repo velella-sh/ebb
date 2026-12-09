@@ -1,0 +1,79 @@
+{
+  "day": "2026-12-09",
+  "gateVersion": "ebb-gates@4",
+  "evidence": "Official source responses, pinned files and archived responses recorded for offline replay",
+  "corpus": {
+    "rules": 2919,
+    "passing": 190,
+    "held": 2729,
+    "overdue": 0,
+    "unverifiedWithinWindow": 2729
+  },
+  "originalBacklog": {
+    "listed": 2905,
+    "passing": 176,
+    "held": 2729,
+    "absent": 0
+  },
+  "focusedReview": {
+    "passed": 155,
+    "held": [
+      {
+        "id": "kubernetes.feature-gate.podhasnetworkcondition.removed",
+        "failed": [
+          [
+            "successor-valid",
+            "Successor pkg:generic/kubernetes/feature-gate/PodReadyToStartContainersCondition has no registry evidence"
+          ]
+        ]
+      },
+      {
+        "id": "kubernetes.feature-gate.volumecapacitypriority.removed",
+        "failed": [
+          [
+            "successor-valid",
+            "Successor pkg:generic/kubernetes/feature-gate/StorageCapacityScoring has no registry evidence"
+          ]
+        ]
+      }
+    ],
+    "transitioned": [
+      {
+        "id": "container.postgres.eol-14-and-older",
+        "event": "end-of-life",
+        "deadline": "2026-11-12"
+      },
+      {
+        "id": "kubernetes.azure-aks.1-34",
+        "event": "end-of-life",
+        "deadline": "2026-11-30"
+      },
+      {
+        "id": "kubernetes.amazon-eks.1-34",
+        "event": "end-of-support",
+        "deadline": "2026-12-02"
+      }
+    ]
+  },
+  "failingGates": {
+    "claim-on-source": 2713,
+    "archive-verified": 2680,
+    "source-reachable": 2675,
+    "successor-valid": 1534,
+    "date-on-source": 1017,
+    "range-sane": 425,
+    "rule-cases": 240,
+    "no-duplicate": 212,
+    "no-conflict": 185
+  },
+  "liveQueue": {
+    "availableRunIds": [
+      48286577074,
+      48288467539,
+      48293251270,
+      48296922944
+    ],
+    "distinctInspectedRules": 145,
+    "fullCycleConfirmed": false
+  }
+}

@@ -2,6 +2,7 @@ import { join } from "node:path";
 import { isMap, isSeq, parseDocument } from "yaml";
 import { type RegistryV2, type RegistryV2Rule } from "../../src/registry.js";
 import { loadRegistries } from "../check-sources.js";
+import { previousGateVersion } from "../../src/evidence-gates.js";
 import { gateConfidence } from "../../src/confidence.js";
 import { recordMachineTrail } from "../rule-checks/machine/backfill.js";
 import { gateVersion, requiredGates } from "../rule-checks/gates.js";
@@ -13,11 +14,11 @@ import type { DraftRegistry } from "./types.js";
 
 export function passingPromotionTrail(rule: RegistryV2Rule): boolean {
   const { reviewer, reviewedAt, checks = [] } = rule.provenance;
-  const entries = checks.filter(({ tool }) => tool === gateVersion);
+  const entries = checks.filter(({ tool }) => tool === reviewer);
   const required = requiredGates("registry-flag", rule);
   const level = gateConfidence(rule);
   return (
-    reviewer === gateVersion &&
+    (reviewer === gateVersion || reviewer === previousGateVersion) &&
     (level === "confirmed" || level === "likely") &&
     rule.confidence === level &&
     entries.length === required.length &&

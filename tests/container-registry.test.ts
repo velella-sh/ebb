@@ -54,7 +54,8 @@ test("release lines fall on the right side of each range", async () => {
     ["alpine", "3.22.0", false],
     ["postgres", "11.0.0", true],
     ["postgres", "13.0.0", true],
-    ["postgres", "14.0.0", false],
+    ["postgres", "14.0.0", true],
+    ["postgres", "15.0.0", false],
     ["mysql", "5.7.0", true],
     ["mysql", "8.0.0", true],
     ["mysql", "8.4.0", false],
@@ -72,13 +73,13 @@ test("release lines fall on the right side of each range", async () => {
 });
 
 test("scheduled image and host lines have low-severity rules for exactly the sourced ranges", async () => {
-  const scheduled = (await rules()).filter((rule) => rule.event === "scheduled-end-of-life");
+  const allRules = await rules();
+  const scheduled = allRules.filter((rule) => rule.event === "scheduled-end-of-life");
   assert.deepEqual(
     scheduled.map((rule) => [rule.id, rule.vers, rule.severity, rule.deadline]),
     [
       ["container.node.eol-22-and-older", "vers:semver/>=22.0.0|<23.0.0", "low", "2027-04-30"],
       ["container.python.eol-3.11-and-older", "vers:semver/>=3.11.0|<3.12.0", "low", "2027-10-31"],
-      ["container.postgres.eol-14-and-older", "vers:semver/>=14.0.0|<15.0.0", "low", "2026-11-12"],
       ["container.ruby.eol-3.3-and-older", "vers:semver/>=3.3.0|<3.4.0", "low", "2027-03-31"],
       ["container.redis.eol-6.2-and-older", "vers:semver/>=6.2.0|<6.3.0", "low", "2027-04-01"],
       ["container.ubuntu.eol-22.04", "vers:semver/>=22.0.0|<22.10.0", "low", "2027-06-01"],
@@ -128,7 +129,7 @@ test("scheduled image and host lines have low-severity rules for exactly the sou
     ["container.ruby.eol-3.3-and-older", "3.4.1", false],
   ] as const) {
     assert.equal(
-      versContains(scheduled.find((item) => item.id === rule)!.vers, version),
+      versContains(allRules.find((item) => item.id === rule)!.vers, version),
       affected,
       `${rule} ${version}`,
     );
