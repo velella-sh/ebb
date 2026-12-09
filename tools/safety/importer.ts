@@ -174,11 +174,8 @@ async function makePlan(importer: string, dir: string, run: string, attempt: str
             packRoutes();
             const pack = packRelease();
             const limits = registryPackageBudgets(readSizeBudget(), packagedRegistries(pack.files));
-            return [
-              ...limits.ruleErrors,
-              ...packageBudgetErrors(pack, limits),
-              ...(npm ? await npmBundleBudgetErrors() : []),
-            ];
+            const errors = [...limits.ruleErrors, ...packageBudgetErrors(pack, limits)];
+            return npm && errors.length === 0 ? npmBundleBudgetErrors() : errors;
           },
         );
         const withdrawals = plan.diff?.removed.map(({ id }) => id) ?? [];
