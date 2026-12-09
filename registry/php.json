@@ -12091,24 +12091,17 @@
       "severity": "high",
       "sources": [
         {
-          "title": "jakeasmith/http_build_url on Packagist",
-          "url": "https://packagist.org/packages/jakeasmith/http_build_url",
-          "accessedAt": "2026-12-06",
-          "archiveUrl": "https://web.archive.org/web/20261206002228/https://packagist.org/packages/jakeasmith/http_build_url",
-          "archivedAt": "2026-12-06"
-        },
-        {
-          "title": "jakeasmith/http_build_url Composer metadata",
-          "url": "https://repo.packagist.org/p2/jakeasmith/http_build_url.json",
-          "accessedAt": "2026-12-06",
-          "archiveUrl": "https://web.archive.org/web/20261206002301/https://repo.packagist.org/p2/jakeasmith/http_build_url.json",
-          "archivedAt": "2026-12-06"
+          "title": "jakeasmith/http_build_url official Packagist package metadata",
+          "url": "https://packagist.org/packages/jakeasmith/http_build_url.json",
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/b19922f9db6188f23cded17ad69dfdb1549980f906c2adc231be03c23adf5813.snapshot"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "claude-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@8",
         "reviewers": [
           "claude-agent"
         ],
@@ -12118,31 +12111,69 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@8"
+          }
         ]
       },
       "confidence": "confirmed",
@@ -12153,12 +12184,12 @@
       },
       "noDeadline": {
         "reason": "vendor-gives-no-date",
-        "source": "https://packagist.org/packages/jakeasmith/http_build_url",
-        "checkedAt": "2026-12-06"
+        "source": "https://packagist.org/packages/jakeasmith/http_build_url.json",
+        "checkedAt": "2026-12-09"
       },
       "noSuccessor": {
         "reason": "vendor-names-none",
-        "source": "https://packagist.org/packages/jakeasmith/http_build_url"
+        "source": "https://packagist.org/packages/jakeasmith/http_build_url.json"
       }
     },
     {
@@ -15948,24 +15979,17 @@
       "severity": "high",
       "sources": [
         {
-          "title": "longlang/phpkafka on Packagist",
-          "url": "https://packagist.org/packages/longlang/phpkafka",
-          "accessedAt": "2026-12-06",
-          "archiveUrl": "https://web.archive.org/web/20261206004627/https://packagist.org/packages/longlang/phpkafka",
-          "archivedAt": "2026-12-06"
-        },
-        {
-          "title": "longlang/phpkafka Composer metadata",
-          "url": "https://repo.packagist.org/p2/longlang/phpkafka.json",
-          "accessedAt": "2026-12-06",
-          "archiveUrl": "https://web.archive.org/web/20261206004650/https://repo.packagist.org/p2/longlang/phpkafka.json",
-          "archivedAt": "2026-12-06"
+          "title": "longlang/phpkafka official Packagist package metadata",
+          "url": "https://packagist.org/packages/longlang/phpkafka.json",
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/e43c677229b33b417ca4dedb3ef8e5b5fa102839c725edb05210061d9088c134.snapshot"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "claude-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@8",
         "reviewers": [
           "claude-agent"
         ],
@@ -15975,31 +15999,69 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@8"
+          }
         ]
       },
       "confidence": "confirmed",
@@ -16010,12 +16072,12 @@
       },
       "noDeadline": {
         "reason": "vendor-gives-no-date",
-        "source": "https://packagist.org/packages/longlang/phpkafka",
-        "checkedAt": "2026-12-06"
+        "source": "https://packagist.org/packages/longlang/phpkafka.json",
+        "checkedAt": "2026-12-09"
       },
       "noSuccessor": {
         "reason": "vendor-names-none",
-        "source": "https://packagist.org/packages/longlang/phpkafka"
+        "source": "https://packagist.org/packages/longlang/phpkafka.json"
       }
     },
     {
@@ -17958,24 +18020,17 @@
       "replacement": "larastan/larastan",
       "sources": [
         {
-          "title": "nunomaduro/larastan on Packagist",
-          "url": "https://packagist.org/packages/nunomaduro/larastan",
-          "accessedAt": "2026-12-06",
-          "archiveUrl": "https://web.archive.org/web/20260714071200/https://packagist.org/packages/nunomaduro/larastan",
-          "archivedAt": "2026-07-14"
-        },
-        {
-          "title": "nunomaduro/larastan Composer metadata",
-          "url": "https://repo.packagist.org/p2/nunomaduro/larastan.json",
-          "accessedAt": "2026-12-06",
-          "archiveUrl": "https://web.archive.org/web/20261206005902/https://repo.packagist.org/p2/nunomaduro/larastan.json",
-          "archivedAt": "2026-12-06"
+          "title": "nunomaduro/larastan official Packagist package metadata",
+          "url": "https://packagist.org/packages/nunomaduro/larastan.json",
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/01e403e04ef1a2e796ada4eca1b4bccdcb51312346f46eedd8aaa9f840a06eb0.snapshot"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "claude-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@8",
         "reviewers": [
           "claude-agent"
         ],
@@ -17985,31 +18040,69 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@8"
+          }
         ]
       },
       "confidence": "confirmed",
@@ -18027,8 +18120,8 @@
       },
       "noDeadline": {
         "reason": "vendor-gives-no-date",
-        "source": "https://packagist.org/packages/nunomaduro/larastan",
-        "checkedAt": "2026-12-06"
+        "source": "https://packagist.org/packages/nunomaduro/larastan.json",
+        "checkedAt": "2026-12-09"
       }
     },
     {
@@ -18504,24 +18597,17 @@
       "replacement": "paypal/paypal-server-sdk",
       "sources": [
         {
-          "title": "paypal/merchant-sdk-php on Packagist",
-          "url": "https://packagist.org/packages/paypal/merchant-sdk-php",
-          "accessedAt": "2026-12-06",
-          "archiveUrl": "https://web.archive.org/web/20261206010217/https://packagist.org/packages/paypal/merchant-sdk-php",
-          "archivedAt": "2026-12-06"
-        },
-        {
-          "title": "paypal/merchant-sdk-php Composer metadata",
-          "url": "https://repo.packagist.org/p2/paypal/merchant-sdk-php.json",
-          "accessedAt": "2026-12-06",
-          "archiveUrl": "https://web.archive.org/web/20261206010232/https://repo.packagist.org/p2/paypal/merchant-sdk-php.json",
-          "archivedAt": "2026-12-06"
+          "title": "paypal/merchant-sdk-php official Packagist package metadata",
+          "url": "https://packagist.org/packages/paypal/merchant-sdk-php.json",
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/ed8cc9dcfa0eaa35a7d9cf42221977ab03f8ae062dd0f401554c4ddfad66b526.snapshot"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "claude-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@8",
         "reviewers": [
           "claude-agent"
         ],
@@ -18531,31 +18617,69 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@8"
+          }
         ]
       },
       "confidence": "confirmed",
@@ -18573,8 +18697,8 @@
       },
       "noDeadline": {
         "reason": "vendor-gives-no-date",
-        "source": "https://packagist.org/packages/paypal/merchant-sdk-php",
-        "checkedAt": "2026-12-06"
+        "source": "https://packagist.org/packages/paypal/merchant-sdk-php.json",
+        "checkedAt": "2026-12-09"
       }
     },
     {
@@ -18589,24 +18713,17 @@
       "replacement": "paypal/paypal-server-sdk",
       "sources": [
         {
-          "title": "paypal/paypal-checkout-sdk on Packagist",
-          "url": "https://packagist.org/packages/paypal/paypal-checkout-sdk",
-          "accessedAt": "2026-12-06",
-          "archiveUrl": "https://web.archive.org/web/20261206010249/https://packagist.org/packages/paypal/paypal-checkout-sdk",
-          "archivedAt": "2026-12-06"
-        },
-        {
-          "title": "paypal/paypal-checkout-sdk Composer metadata",
-          "url": "https://repo.packagist.org/p2/paypal/paypal-checkout-sdk.json",
-          "accessedAt": "2026-12-06",
-          "archiveUrl": "https://web.archive.org/web/20261206010311/https://repo.packagist.org/p2/paypal/paypal-checkout-sdk.json",
-          "archivedAt": "2026-12-06"
+          "title": "paypal/paypal-checkout-sdk official Packagist package metadata",
+          "url": "https://packagist.org/packages/paypal/paypal-checkout-sdk.json",
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/cb3ad6df5b3acc19ea4e42e6793136a2e7a45f2f299196b902b8ff2ad1a7530a.snapshot"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "claude-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@8",
         "reviewers": [
           "claude-agent"
         ],
@@ -18616,31 +18733,69 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@8"
+          }
         ]
       },
       "confidence": "confirmed",
@@ -18658,8 +18813,8 @@
       },
       "noDeadline": {
         "reason": "vendor-gives-no-date",
-        "source": "https://packagist.org/packages/paypal/paypal-checkout-sdk",
-        "checkedAt": "2026-12-06"
+        "source": "https://packagist.org/packages/paypal/paypal-checkout-sdk.json",
+        "checkedAt": "2026-12-09"
       }
     },
     {
@@ -18673,24 +18828,17 @@
       "severity": "high",
       "sources": [
         {
-          "title": "paypal/paypalhttp on Packagist",
-          "url": "https://packagist.org/packages/paypal/paypalhttp",
-          "accessedAt": "2026-12-06",
-          "archiveUrl": "https://web.archive.org/web/20261206010326/https://packagist.org/packages/paypal/paypalhttp",
-          "archivedAt": "2026-12-06"
-        },
-        {
-          "title": "paypal/paypalhttp Composer metadata",
-          "url": "https://repo.packagist.org/p2/paypal/paypalhttp.json",
-          "accessedAt": "2026-12-06",
-          "archiveUrl": "https://web.archive.org/web/20261206010355/https://repo.packagist.org/p2/paypal/paypalhttp.json",
-          "archivedAt": "2026-12-06"
+          "title": "paypal/paypalhttp official Packagist package metadata",
+          "url": "https://packagist.org/packages/paypal/paypalhttp.json",
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/0a7f9052f8da8170b20bf18e3587807c144495726f0b4cbb37b3c5cba3965c4a.snapshot"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "claude-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@8",
         "reviewers": [
           "claude-agent"
         ],
@@ -18700,31 +18848,69 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@8"
+          }
         ]
       },
       "confidence": "confirmed",
@@ -18735,12 +18921,12 @@
       },
       "noDeadline": {
         "reason": "vendor-gives-no-date",
-        "source": "https://packagist.org/packages/paypal/paypalhttp",
-        "checkedAt": "2026-12-06"
+        "source": "https://packagist.org/packages/paypal/paypalhttp.json",
+        "checkedAt": "2026-12-09"
       },
       "noSuccessor": {
         "reason": "vendor-names-none",
-        "source": "https://packagist.org/packages/paypal/paypalhttp"
+        "source": "https://packagist.org/packages/paypal/paypalhttp.json"
       }
     },
     {
@@ -18870,24 +19056,17 @@
       "severity": "high",
       "sources": [
         {
-          "title": "pear/console_commandline on Packagist",
-          "url": "https://packagist.org/packages/pear/console_commandline",
-          "accessedAt": "2026-12-06",
-          "archiveUrl": "https://web.archive.org/web/20261206010456/https://packagist.org/packages/pear/console_commandline",
-          "archivedAt": "2026-12-06"
-        },
-        {
-          "title": "pear/console_commandline Composer metadata",
-          "url": "https://repo.packagist.org/p2/pear/console_commandline.json",
-          "accessedAt": "2026-12-06",
-          "archiveUrl": "https://web.archive.org/web/20261206010519/https://repo.packagist.org/p2/pear/console_commandline.json",
-          "archivedAt": "2026-12-06"
+          "title": "pear/console_commandline official Packagist package metadata",
+          "url": "https://packagist.org/packages/pear/console_commandline.json",
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/4788c19648767a81ab23a6c4b140b5b4dd14806a73ad71ba9c45676ec07e31a3.snapshot"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "claude-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@8",
         "reviewers": [
           "claude-agent"
         ],
@@ -18897,31 +19076,69 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@8"
+          }
         ]
       },
       "confidence": "confirmed",
@@ -18932,12 +19149,12 @@
       },
       "noDeadline": {
         "reason": "vendor-gives-no-date",
-        "source": "https://packagist.org/packages/pear/console_commandline",
-        "checkedAt": "2026-12-06"
+        "source": "https://packagist.org/packages/pear/console_commandline.json",
+        "checkedAt": "2026-12-09"
       },
       "noSuccessor": {
         "reason": "vendor-names-none",
-        "source": "https://packagist.org/packages/pear/console_commandline"
+        "source": "https://packagist.org/packages/pear/console_commandline.json"
       }
     },
     {
@@ -19063,24 +19280,17 @@
       "severity": "high",
       "sources": [
         {
-          "title": "pear/math_biginteger on Packagist",
-          "url": "https://packagist.org/packages/pear/math_biginteger",
-          "accessedAt": "2026-12-06",
-          "archiveUrl": "https://web.archive.org/web/20261206010626/https://packagist.org/packages/pear/math_biginteger",
-          "archivedAt": "2026-12-06"
-        },
-        {
-          "title": "pear/math_biginteger Composer metadata",
-          "url": "https://repo.packagist.org/p2/pear/math_biginteger.json",
-          "accessedAt": "2026-12-06",
-          "archiveUrl": "https://web.archive.org/web/20261206010647/https://repo.packagist.org/p2/pear/math_biginteger.json",
-          "archivedAt": "2026-12-06"
+          "title": "pear/math_biginteger official Packagist package metadata",
+          "url": "https://packagist.org/packages/pear/math_biginteger.json",
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/61fd1d75aee8e6af9f4c68c89b4994d83b434e8d7ef666dbc816cb005f6bbef8.snapshot"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "claude-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@8",
         "reviewers": [
           "claude-agent"
         ],
@@ -19090,31 +19300,69 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@8"
+          }
         ]
       },
       "confidence": "confirmed",
@@ -19125,12 +19373,12 @@
       },
       "noDeadline": {
         "reason": "vendor-gives-no-date",
-        "source": "https://packagist.org/packages/pear/math_biginteger",
-        "checkedAt": "2026-12-06"
+        "source": "https://packagist.org/packages/pear/math_biginteger.json",
+        "checkedAt": "2026-12-09"
       },
       "noSuccessor": {
         "reason": "vendor-names-none",
-        "source": "https://packagist.org/packages/pear/math_biginteger"
+        "source": "https://packagist.org/packages/pear/math_biginteger.json"
       }
     },
     {
@@ -19145,24 +19393,17 @@
       "replacement": "mikepultz/netdns2",
       "sources": [
         {
-          "title": "pear/net_dns2 on Packagist",
-          "url": "https://packagist.org/packages/pear/net_dns2",
-          "accessedAt": "2026-12-06",
-          "archiveUrl": "https://web.archive.org/web/20261206010740/https://packagist.org/packages/pear/net_dns2",
-          "archivedAt": "2026-12-06"
-        },
-        {
-          "title": "pear/net_dns2 Composer metadata",
-          "url": "https://repo.packagist.org/p2/pear/net_dns2.json",
-          "accessedAt": "2026-12-06",
-          "archiveUrl": "https://web.archive.org/web/20261206010746/https://repo.packagist.org/p2/pear/net_dns2.json",
-          "archivedAt": "2026-12-06"
+          "title": "pear/net_dns2 official Packagist package metadata",
+          "url": "https://packagist.org/packages/pear/net_dns2.json",
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/9f1997396363a2140e1783c54b8e71cb2f57c879b03f1c95c70495ef5831bf95.snapshot"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "claude-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@8",
         "reviewers": [
           "claude-agent"
         ],
@@ -19172,31 +19413,69 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@8"
+          }
         ]
       },
       "confidence": "confirmed",
@@ -19214,8 +19493,8 @@
       },
       "noDeadline": {
         "reason": "vendor-gives-no-date",
-        "source": "https://packagist.org/packages/pear/net_dns2",
-        "checkedAt": "2026-12-06"
+        "source": "https://packagist.org/packages/pear/net_dns2.json",
+        "checkedAt": "2026-12-09"
       }
     },
     {
@@ -20996,22 +21275,17 @@
       "severity": "high",
       "sources": [
         {
-          "title": "roots/wp-password-bcrypt on Packagist",
-          "url": "https://packagist.org/packages/roots/wp-password-bcrypt",
-          "accessedAt": "2026-12-06",
-          "archiveUrl": "https://web.archive.org/web/20260419120900/https://packagist.org/packages/roots/wp-password-bcrypt",
-          "archivedAt": "2026-04-19"
-        },
-        {
-          "title": "roots/wp-password-bcrypt Composer metadata",
-          "url": "https://repo.packagist.org/p2/roots/wp-password-bcrypt.json",
-          "accessedAt": "2026-12-06"
+          "title": "roots/wp-password-bcrypt official Packagist package metadata",
+          "url": "https://packagist.org/packages/roots/wp-password-bcrypt.json",
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/f7d2c57662c1ff17d6306c8634934eabb6ed14e5c5a9db2f99045230cd2d1a20.snapshot"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "claude-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@8",
         "reviewers": [
           "claude-agent"
         ],
@@ -21021,31 +21295,69 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@8"
+          }
         ]
       },
       "confidence": "confirmed",
@@ -21056,12 +21368,12 @@
       },
       "noDeadline": {
         "reason": "vendor-gives-no-date",
-        "source": "https://packagist.org/packages/roots/wp-password-bcrypt",
-        "checkedAt": "2026-12-06"
+        "source": "https://packagist.org/packages/roots/wp-password-bcrypt.json",
+        "checkedAt": "2026-12-09"
       },
       "noSuccessor": {
         "reason": "vendor-names-none",
-        "source": "https://packagist.org/packages/roots/wp-password-bcrypt"
+        "source": "https://packagist.org/packages/roots/wp-password-bcrypt.json"
       }
     },
     {
@@ -21187,22 +21499,17 @@
       "severity": "high",
       "sources": [
         {
-          "title": "sebastian/phpcpd on Packagist",
-          "url": "https://packagist.org/packages/sebastian/phpcpd",
-          "accessedAt": "2026-12-06",
-          "archiveUrl": "https://web.archive.org/web/20261021170116/https://packagist.org/packages/sebastian/phpcpd",
-          "archivedAt": "2026-10-21"
-        },
-        {
-          "title": "sebastian/phpcpd Composer metadata",
-          "url": "https://repo.packagist.org/p2/sebastian/phpcpd.json",
-          "accessedAt": "2026-12-06"
+          "title": "sebastian/phpcpd official Packagist package metadata",
+          "url": "https://packagist.org/packages/sebastian/phpcpd.json",
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/8fa013cd18aa0ff2ab30f747cc3c74304fb8a232743c32328126feb68607279a.snapshot"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "claude-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@8",
         "reviewers": [
           "claude-agent"
         ],
@@ -21212,31 +21519,69 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@8"
+          }
         ]
       },
       "confidence": "confirmed",
@@ -21247,12 +21592,12 @@
       },
       "noDeadline": {
         "reason": "vendor-gives-no-date",
-        "source": "https://packagist.org/packages/sebastian/phpcpd",
-        "checkedAt": "2026-12-06"
+        "source": "https://packagist.org/packages/sebastian/phpcpd.json",
+        "checkedAt": "2026-12-09"
       },
       "noSuccessor": {
         "reason": "vendor-names-none",
-        "source": "https://packagist.org/packages/sebastian/phpcpd"
+        "source": "https://packagist.org/packages/sebastian/phpcpd.json"
       }
     },
     {
@@ -22063,22 +22408,17 @@
       "replacement": "shopify/shopify-app-php",
       "sources": [
         {
-          "title": "shopify/shopify-api on Packagist",
-          "url": "https://packagist.org/packages/shopify/shopify-api",
-          "accessedAt": "2026-12-06",
-          "archiveUrl": "https://web.archive.org/web/20260617130146/https://packagist.org/packages/shopify/shopify-api",
-          "archivedAt": "2026-06-17"
-        },
-        {
-          "title": "shopify/shopify-api Composer metadata",
-          "url": "https://repo.packagist.org/p2/shopify/shopify-api.json",
-          "accessedAt": "2026-12-06"
+          "title": "shopify/shopify-api official Packagist package metadata",
+          "url": "https://packagist.org/packages/shopify/shopify-api.json",
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/9f42d8865f46dc9d930d7e338150e4d68e1ec07ff162805d021ba3edb29be47f.snapshot"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "claude-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@8",
         "reviewers": [
           "claude-agent"
         ],
@@ -22088,31 +22428,69 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@8"
+          }
         ]
       },
       "confidence": "confirmed",
@@ -22130,8 +22508,8 @@
       },
       "noDeadline": {
         "reason": "vendor-gives-no-date",
-        "source": "https://packagist.org/packages/shopify/shopify-api",
-        "checkedAt": "2026-12-06"
+        "source": "https://packagist.org/packages/shopify/shopify-api.json",
+        "checkedAt": "2026-12-09"
       }
     },
     {
@@ -23157,22 +23535,17 @@
       "severity": "high",
       "sources": [
         {
-          "title": "sonata-project/cache on Packagist",
-          "url": "https://packagist.org/packages/sonata-project/cache",
-          "accessedAt": "2026-12-06",
-          "archiveUrl": "https://web.archive.org/web/20260117131532/https://packagist.org/packages/sonata-project/cache",
-          "archivedAt": "2026-01-17"
-        },
-        {
-          "title": "sonata-project/cache Composer metadata",
-          "url": "https://repo.packagist.org/p2/sonata-project/cache.json",
-          "accessedAt": "2026-12-06"
+          "title": "sonata-project/cache official Packagist package metadata",
+          "url": "https://packagist.org/packages/sonata-project/cache.json",
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/1df335a5d4869756e8f5dccba68290415ccd6b809c92b3f35d456652f92c0dd9.snapshot"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "claude-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@8",
         "reviewers": [
           "claude-agent"
         ],
@@ -23182,31 +23555,69 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@8"
+          }
         ]
       },
       "confidence": "confirmed",
@@ -23217,12 +23628,12 @@
       },
       "noDeadline": {
         "reason": "vendor-gives-no-date",
-        "source": "https://packagist.org/packages/sonata-project/cache",
-        "checkedAt": "2026-12-06"
+        "source": "https://packagist.org/packages/sonata-project/cache.json",
+        "checkedAt": "2026-12-09"
       },
       "noSuccessor": {
         "reason": "vendor-names-none",
-        "source": "https://packagist.org/packages/sonata-project/cache"
+        "source": "https://packagist.org/packages/sonata-project/cache.json"
       }
     },
     {
@@ -23236,22 +23647,17 @@
       "severity": "high",
       "sources": [
         {
-          "title": "sonata-project/google-authenticator on Packagist",
-          "url": "https://packagist.org/packages/sonata-project/google-authenticator",
-          "accessedAt": "2026-12-06",
-          "archiveUrl": "https://web.archive.org/web/20260608110451/https://packagist.org/packages/sonata-project/google-authenticator",
-          "archivedAt": "2026-06-08"
-        },
-        {
-          "title": "sonata-project/google-authenticator Composer metadata",
-          "url": "https://repo.packagist.org/p2/sonata-project/google-authenticator.json",
-          "accessedAt": "2026-12-06"
+          "title": "sonata-project/google-authenticator official Packagist package metadata",
+          "url": "https://packagist.org/packages/sonata-project/google-authenticator.json",
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/a1400d5a82f7e32e62bb5f33d16c080c15829a79f2658570a33a4ad05b2dd286.snapshot"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "claude-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@8",
         "reviewers": [
           "claude-agent"
         ],
@@ -23261,31 +23667,69 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@8"
+          }
         ]
       },
       "confidence": "confirmed",
@@ -23296,12 +23740,12 @@
       },
       "noDeadline": {
         "reason": "vendor-gives-no-date",
-        "source": "https://packagist.org/packages/sonata-project/google-authenticator",
-        "checkedAt": "2026-12-06"
+        "source": "https://packagist.org/packages/sonata-project/google-authenticator.json",
+        "checkedAt": "2026-12-09"
       },
       "noSuccessor": {
         "reason": "vendor-names-none",
-        "source": "https://packagist.org/packages/sonata-project/google-authenticator"
+        "source": "https://packagist.org/packages/sonata-project/google-authenticator.json"
       }
     },
     {
@@ -23427,22 +23871,17 @@
       "severity": "high",
       "sources": [
         {
-          "title": "stack/builder on Packagist",
-          "url": "https://packagist.org/packages/stack/builder",
-          "accessedAt": "2026-12-06",
-          "archiveUrl": "https://web.archive.org/web/20260414220919/https://packagist.org/packages/stack/builder",
-          "archivedAt": "2026-04-14"
-        },
-        {
-          "title": "stack/builder Composer metadata",
-          "url": "https://repo.packagist.org/p2/stack/builder.json",
-          "accessedAt": "2026-12-06"
+          "title": "stack/builder official Packagist package metadata",
+          "url": "https://packagist.org/packages/stack/builder.json",
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/38404d0cfb84b893265b988362b8c9ecfee081a2ba909e6f4c5e29c9cec16afa.snapshot"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "claude-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@8",
         "reviewers": [
           "claude-agent"
         ],
@@ -23452,31 +23891,69 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@8"
+          }
         ]
       },
       "confidence": "confirmed",
@@ -23487,12 +23964,12 @@
       },
       "noDeadline": {
         "reason": "vendor-gives-no-date",
-        "source": "https://packagist.org/packages/stack/builder",
-        "checkedAt": "2026-12-06"
+        "source": "https://packagist.org/packages/stack/builder.json",
+        "checkedAt": "2026-12-09"
       },
       "noSuccessor": {
         "reason": "vendor-names-none",
-        "source": "https://packagist.org/packages/stack/builder"
+        "source": "https://packagist.org/packages/stack/builder.json"
       }
     },
     {
@@ -23934,24 +24411,17 @@
       "replacement": "symfony/error-handler",
       "sources": [
         {
-          "title": "symfony/debug on Packagist",
-          "url": "https://packagist.org/packages/symfony/debug",
-          "accessedAt": "2026-12-06",
-          "archiveUrl": "https://web.archive.org/web/20260518004452/https://packagist.org/packages/symfony/debug",
-          "archivedAt": "2026-05-18"
-        },
-        {
-          "title": "symfony/debug Composer metadata",
-          "url": "https://repo.packagist.org/p2/symfony/debug.json",
-          "accessedAt": "2026-12-06",
-          "archiveUrl": "https://web.archive.org/web/20261018060640/https://repo.packagist.org/p2/symfony/debug.json",
-          "archivedAt": "2026-10-18"
+          "title": "symfony/debug official Packagist package metadata",
+          "url": "https://packagist.org/packages/symfony/debug.json",
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/35a9a9be0d447a32ec481c3fef16beb849fac188e38c2e41b9254096ce484bfc.snapshot"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "claude-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@8",
         "reviewers": [
           "claude-agent"
         ],
@@ -23961,31 +24431,69 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@8"
+          }
         ]
       },
       "confidence": "confirmed",
@@ -24003,8 +24511,8 @@
       },
       "noDeadline": {
         "reason": "vendor-gives-no-date",
-        "source": "https://packagist.org/packages/symfony/debug",
-        "checkedAt": "2026-12-06"
+        "source": "https://packagist.org/packages/symfony/debug.json",
+        "checkedAt": "2026-12-09"
       }
     },
     {
@@ -24364,22 +24872,17 @@
       "replacement": "symfony/mailer",
       "sources": [
         {
-          "title": "symfony/swiftmailer-bundle on Packagist",
-          "url": "https://packagist.org/packages/symfony/swiftmailer-bundle",
-          "accessedAt": "2026-12-06",
-          "archiveUrl": "https://web.archive.org/web/20260613181109/https://packagist.org/packages/symfony/swiftmailer-bundle",
-          "archivedAt": "2026-06-13"
-        },
-        {
-          "title": "symfony/swiftmailer-bundle Composer metadata",
-          "url": "https://repo.packagist.org/p2/symfony/swiftmailer-bundle.json",
-          "accessedAt": "2026-12-06"
+          "title": "symfony/swiftmailer-bundle official Packagist package metadata",
+          "url": "https://packagist.org/packages/symfony/swiftmailer-bundle.json",
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/366054c43b271b69b53b53bddb1f8a076da552fde1d51c8e2745c267027c207f.snapshot"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "claude-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@8",
         "reviewers": [
           "claude-agent"
         ],
@@ -24389,31 +24892,69 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@8"
+          }
         ]
       },
       "confidence": "confirmed",
@@ -24431,8 +24972,8 @@
       },
       "noDeadline": {
         "reason": "vendor-gives-no-date",
-        "source": "https://packagist.org/packages/symfony/swiftmailer-bundle",
-        "checkedAt": "2026-12-06"
+        "source": "https://packagist.org/packages/symfony/swiftmailer-bundle.json",
+        "checkedAt": "2026-12-09"
       }
     },
     {
@@ -24559,22 +25100,17 @@
       "replacement": "symplify/phpstan-rules",
       "sources": [
         {
-          "title": "symplify/phpstan-extensions on Packagist",
-          "url": "https://packagist.org/packages/symplify/phpstan-extensions",
-          "accessedAt": "2026-12-06",
-          "archiveUrl": "https://web.archive.org/web/20260809102215/https://packagist.org/packages/symplify/phpstan-extensions",
-          "archivedAt": "2026-08-09"
-        },
-        {
-          "title": "symplify/phpstan-extensions Composer metadata",
-          "url": "https://repo.packagist.org/p2/symplify/phpstan-extensions.json",
-          "accessedAt": "2026-12-06"
+          "title": "symplify/phpstan-extensions official Packagist package metadata",
+          "url": "https://packagist.org/packages/symplify/phpstan-extensions.json",
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/5ca9ffcf166526deb543102e1564c0eadaf3b7d9912978aa0ac71c00bad37fa5.snapshot"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "claude-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@8",
         "reviewers": [
           "claude-agent"
         ],
@@ -24584,31 +25120,69 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@8"
+          }
         ]
       },
       "confidence": "confirmed",
@@ -24626,8 +25200,8 @@
       },
       "noDeadline": {
         "reason": "vendor-gives-no-date",
-        "source": "https://packagist.org/packages/symplify/phpstan-extensions",
-        "checkedAt": "2026-12-06"
+        "source": "https://packagist.org/packages/symplify/phpstan-extensions.json",
+        "checkedAt": "2026-12-09"
       }
     },
     {
@@ -25098,22 +25672,17 @@
       "replacement": "shipmonk/dead-code-detector",
       "sources": [
         {
-          "title": "tomasvotruba/unused-public on Packagist",
-          "url": "https://packagist.org/packages/tomasvotruba/unused-public",
-          "accessedAt": "2026-12-06",
-          "archiveUrl": "https://web.archive.org/web/20260412135824/https://packagist.org/packages/tomasvotruba/unused-public",
-          "archivedAt": "2026-04-12"
-        },
-        {
-          "title": "tomasvotruba/unused-public Composer metadata",
-          "url": "https://repo.packagist.org/p2/tomasvotruba/unused-public.json",
-          "accessedAt": "2026-12-06"
+          "title": "tomasvotruba/unused-public official Packagist package metadata",
+          "url": "https://packagist.org/packages/tomasvotruba/unused-public.json",
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/4901da4f1ac0dfbbd8467c9fe2578ff088396a74d285aa228855a273ee9395d7.snapshot"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "claude-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@8",
         "reviewers": [
           "claude-agent"
         ],
@@ -25123,31 +25692,69 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@8"
+          }
         ]
       },
       "confidence": "confirmed",
@@ -25165,8 +25772,8 @@
       },
       "noDeadline": {
         "reason": "vendor-gives-no-date",
-        "source": "https://packagist.org/packages/tomasvotruba/unused-public",
-        "checkedAt": "2026-12-06"
+        "source": "https://packagist.org/packages/tomasvotruba/unused-public.json",
+        "checkedAt": "2026-12-09"
       }
     },
     {
@@ -25517,22 +26124,17 @@
       "replacement": "composer/semver",
       "sources": [
         {
-          "title": "vierbergenlars/php-semver on Packagist",
-          "url": "https://packagist.org/packages/vierbergenlars/php-semver",
-          "accessedAt": "2026-12-06",
-          "archiveUrl": "https://web.archive.org/web/20260617073501/https://packagist.org/packages/vierbergenlars/php-semver",
-          "archivedAt": "2026-06-17"
-        },
-        {
-          "title": "vierbergenlars/php-semver Composer metadata",
-          "url": "https://repo.packagist.org/p2/vierbergenlars/php-semver.json",
-          "accessedAt": "2026-12-06"
+          "title": "vierbergenlars/php-semver official Packagist package metadata",
+          "url": "https://packagist.org/packages/vierbergenlars/php-semver.json",
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/a0e981681f9338642e9dca10ef64d9450cbff3abc0794cff73872941ea78ed99.snapshot"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "claude-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@8",
         "reviewers": [
           "claude-agent"
         ],
@@ -25542,31 +26144,69 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@8"
+          }
         ]
       },
       "confidence": "confirmed",
@@ -25584,8 +26224,8 @@
       },
       "noDeadline": {
         "reason": "vendor-gives-no-date",
-        "source": "https://packagist.org/packages/vierbergenlars/php-semver",
-        "checkedAt": "2026-12-06"
+        "source": "https://packagist.org/packages/vierbergenlars/php-semver.json",
+        "checkedAt": "2026-12-09"
       }
     },
     {
@@ -25599,22 +26239,17 @@
       "severity": "high",
       "sources": [
         {
-          "title": "vipnytt/sitemapparser on Packagist",
-          "url": "https://packagist.org/packages/vipnytt/sitemapparser",
-          "accessedAt": "2026-12-06",
-          "archiveUrl": "https://web.archive.org/web/20260608151955/https://packagist.org/packages/vipnytt/sitemapparser",
-          "archivedAt": "2026-06-08"
-        },
-        {
-          "title": "vipnytt/sitemapparser Composer metadata",
-          "url": "https://repo.packagist.org/p2/vipnytt/sitemapparser.json",
-          "accessedAt": "2026-12-06"
+          "title": "vipnytt/sitemapparser official Packagist package metadata",
+          "url": "https://packagist.org/packages/vipnytt/sitemapparser.json",
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/a09c24695c34fc08f37dc5c00e729f3a41edee514bd5b1da7aa3fddd4a475e05.snapshot"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "claude-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@8",
         "reviewers": [
           "claude-agent"
         ],
@@ -25624,31 +26259,69 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@8"
+          }
         ]
       },
       "confidence": "confirmed",
@@ -25659,12 +26332,12 @@
       },
       "noDeadline": {
         "reason": "vendor-gives-no-date",
-        "source": "https://packagist.org/packages/vipnytt/sitemapparser",
-        "checkedAt": "2026-12-06"
+        "source": "https://packagist.org/packages/vipnytt/sitemapparser.json",
+        "checkedAt": "2026-12-09"
       },
       "noSuccessor": {
         "reason": "vendor-names-none",
-        "source": "https://packagist.org/packages/vipnytt/sitemapparser"
+        "source": "https://packagist.org/packages/vipnytt/sitemapparser.json"
       }
     },
     {
@@ -25791,22 +26464,17 @@
       "replacement": "web-token/jwt-library",
       "sources": [
         {
-          "title": "web-token/jwt-checker on Packagist",
-          "url": "https://packagist.org/packages/web-token/jwt-checker",
-          "accessedAt": "2026-12-06",
-          "archiveUrl": "https://web.archive.org/web/20260711060037/https://packagist.org/packages/web-token/jwt-checker",
-          "archivedAt": "2026-07-11"
-        },
-        {
-          "title": "web-token/jwt-checker Composer metadata",
-          "url": "https://repo.packagist.org/p2/web-token/jwt-checker.json",
-          "accessedAt": "2026-12-06"
+          "title": "web-token/jwt-checker official Packagist package metadata",
+          "url": "https://packagist.org/packages/web-token/jwt-checker.json",
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/819fc5d7466c1ac4d5b2427fb9d3aa74e3ca7c7de50dccc79c08be4451202ac5.snapshot"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "claude-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@8",
         "reviewers": [
           "claude-agent"
         ],
@@ -25816,31 +26484,69 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@8"
+          }
         ]
       },
       "confidence": "confirmed",
@@ -25858,8 +26564,8 @@
       },
       "noDeadline": {
         "reason": "vendor-gives-no-date",
-        "source": "https://packagist.org/packages/web-token/jwt-checker",
-        "checkedAt": "2026-12-06"
+        "source": "https://packagist.org/packages/web-token/jwt-checker.json",
+        "checkedAt": "2026-12-09"
       }
     },
     {
@@ -26222,22 +26928,17 @@
       "replacement": "web-token/jwt-library",
       "sources": [
         {
-          "title": "web-token/jwt-signature-algorithm-ecdsa on Packagist",
-          "url": "https://packagist.org/packages/web-token/jwt-signature-algorithm-ecdsa",
-          "accessedAt": "2026-12-06",
-          "archiveUrl": "https://web.archive.org/web/20260710103736/https://packagist.org/packages/web-token/jwt-signature-algorithm-ecdsa",
-          "archivedAt": "2026-07-10"
-        },
-        {
-          "title": "web-token/jwt-signature-algorithm-ecdsa Composer metadata",
-          "url": "https://repo.packagist.org/p2/web-token/jwt-signature-algorithm-ecdsa.json",
-          "accessedAt": "2026-12-06"
+          "title": "web-token/jwt-signature-algorithm-ecdsa official Packagist package metadata",
+          "url": "https://packagist.org/packages/web-token/jwt-signature-algorithm-ecdsa.json",
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/e2142a712ac185a4cfd117a927ad15ad95fcaac265c0c8c564b312e2fecc5d87.snapshot"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "claude-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@8",
         "reviewers": [
           "claude-agent"
         ],
@@ -26247,31 +26948,69 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@8"
+          }
         ]
       },
       "confidence": "confirmed",
@@ -26289,8 +27028,8 @@
       },
       "noDeadline": {
         "reason": "vendor-gives-no-date",
-        "source": "https://packagist.org/packages/web-token/jwt-signature-algorithm-ecdsa",
-        "checkedAt": "2026-12-06"
+        "source": "https://packagist.org/packages/web-token/jwt-signature-algorithm-ecdsa.json",
+        "checkedAt": "2026-12-09"
       }
     },
     {
@@ -26421,22 +27160,17 @@
       "replacement": "web-token/jwt-library",
       "sources": [
         {
-          "title": "web-token/jwt-signature on Packagist",
-          "url": "https://packagist.org/packages/web-token/jwt-signature",
-          "accessedAt": "2026-12-06",
-          "archiveUrl": "https://web.archive.org/web/20260710225336/https://packagist.org/packages/web-token/jwt-signature",
-          "archivedAt": "2026-07-10"
-        },
-        {
-          "title": "web-token/jwt-signature Composer metadata",
-          "url": "https://repo.packagist.org/p2/web-token/jwt-signature.json",
-          "accessedAt": "2026-12-06"
+          "title": "web-token/jwt-signature official Packagist package metadata",
+          "url": "https://packagist.org/packages/web-token/jwt-signature.json",
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/337a2e68ca80a8501639a2ebe4a2af6e6284e858a0acbc84a7a76d84050b9f4c.snapshot"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "claude-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@8",
         "reviewers": [
           "claude-agent"
         ],
@@ -26446,31 +27180,69 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@8"
+          }
         ]
       },
       "confidence": "confirmed",
@@ -26488,8 +27260,8 @@
       },
       "noDeadline": {
         "reason": "vendor-gives-no-date",
-        "source": "https://packagist.org/packages/web-token/jwt-signature",
-        "checkedAt": "2026-12-06"
+        "source": "https://packagist.org/packages/web-token/jwt-signature.json",
+        "checkedAt": "2026-12-09"
       }
     },
     {
@@ -26620,24 +27392,17 @@
       "replacement": "symfony/filesystem",
       "sources": [
         {
-          "title": "webmozart/path-util on Packagist",
-          "url": "https://packagist.org/packages/webmozart/path-util",
-          "accessedAt": "2026-12-06",
-          "archiveUrl": "https://web.archive.org/web/20260712025643/https://packagist.org/packages/webmozart/path-util",
-          "archivedAt": "2026-07-12"
-        },
-        {
-          "title": "webmozart/path-util Composer metadata",
-          "url": "https://repo.packagist.org/p2/webmozart/path-util.json",
-          "accessedAt": "2026-12-06",
-          "archiveUrl": "https://web.archive.org/web/20261018060721/https://repo.packagist.org/p2/webmozart/path-util.json",
-          "archivedAt": "2026-10-18"
+          "title": "webmozart/path-util official Packagist package metadata",
+          "url": "https://packagist.org/packages/webmozart/path-util.json",
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/1708780e0cd0f1190673f25bc593b298b3a222e850173392797d56dd3c78f5ef.snapshot"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "claude-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@8",
         "reviewers": [
           "claude-agent"
         ],
@@ -26647,31 +27412,69 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@8"
+          }
         ]
       },
       "confidence": "confirmed",
@@ -26689,8 +27492,8 @@
       },
       "noDeadline": {
         "reason": "vendor-gives-no-date",
-        "source": "https://packagist.org/packages/webmozart/path-util",
-        "checkedAt": "2026-12-06"
+        "source": "https://packagist.org/packages/webmozart/path-util.json",
+        "checkedAt": "2026-12-09"
       }
     },
     {
@@ -26705,22 +27508,17 @@
       "replacement": "yiisoft/yii2-symfonymailer",
       "sources": [
         {
-          "title": "yiisoft/yii2-swiftmailer on Packagist",
-          "url": "https://packagist.org/packages/yiisoft/yii2-swiftmailer",
-          "accessedAt": "2026-12-06",
-          "archiveUrl": "https://web.archive.org/web/20260610125954/https://packagist.org/packages/yiisoft/yii2-swiftmailer",
-          "archivedAt": "2026-06-10"
-        },
-        {
-          "title": "yiisoft/yii2-swiftmailer Composer metadata",
-          "url": "https://repo.packagist.org/p2/yiisoft/yii2-swiftmailer.json",
-          "accessedAt": "2026-12-06"
+          "title": "yiisoft/yii2-swiftmailer official Packagist package metadata",
+          "url": "https://packagist.org/packages/yiisoft/yii2-swiftmailer.json",
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/a85d7072ed5d251cb0cdc649c56c947e6360fcf6fb8dac0b0b7b5ea845b6d674.snapshot"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "claude-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@8",
         "reviewers": [
           "claude-agent"
         ],
@@ -26730,31 +27528,69 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@8"
+          }
         ]
       },
       "confidence": "confirmed",
@@ -26772,8 +27608,8 @@
       },
       "noDeadline": {
         "reason": "vendor-gives-no-date",
-        "source": "https://packagist.org/packages/yiisoft/yii2-swiftmailer",
-        "checkedAt": "2026-12-06"
+        "source": "https://packagist.org/packages/yiisoft/yii2-swiftmailer.json",
+        "checkedAt": "2026-12-09"
       }
     },
     {
@@ -26787,22 +27623,17 @@
       "severity": "high",
       "sources": [
         {
-          "title": "yubico/u2flib-server on Packagist",
-          "url": "https://packagist.org/packages/yubico/u2flib-server",
-          "accessedAt": "2026-12-06",
-          "archiveUrl": "https://web.archive.org/web/20260124060532/https://packagist.org/packages/yubico/u2flib-server",
-          "archivedAt": "2026-01-24"
-        },
-        {
-          "title": "yubico/u2flib-server Composer metadata",
-          "url": "https://repo.packagist.org/p2/yubico/u2flib-server.json",
-          "accessedAt": "2026-12-06"
+          "title": "yubico/u2flib-server official Packagist package metadata",
+          "url": "https://packagist.org/packages/yubico/u2flib-server.json",
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/ac88379c5e05af1ba1bb274b9c8ebec5ff1c42e352160f674f31a54c4cb9c46c.snapshot"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "claude-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@8",
         "reviewers": [
           "claude-agent"
         ],
@@ -26812,31 +27643,69 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@8"
+          }
         ]
       },
       "confidence": "confirmed",
@@ -26847,12 +27716,12 @@
       },
       "noDeadline": {
         "reason": "vendor-gives-no-date",
-        "source": "https://packagist.org/packages/yubico/u2flib-server",
-        "checkedAt": "2026-12-06"
+        "source": "https://packagist.org/packages/yubico/u2flib-server.json",
+        "checkedAt": "2026-12-09"
       },
       "noSuccessor": {
         "reason": "vendor-names-none",
-        "source": "https://packagist.org/packages/yubico/u2flib-server"
+        "source": "https://packagist.org/packages/yubico/u2flib-server.json"
       }
     },
     {
@@ -26983,22 +27852,17 @@
       "replacement": "laminas/laminas-code",
       "sources": [
         {
-          "title": "zendframework/zend-code on Packagist",
-          "url": "https://packagist.org/packages/zendframework/zend-code",
-          "accessedAt": "2026-12-06",
-          "archiveUrl": "https://web.archive.org/web/20260412084731/https://packagist.org/packages/zendframework/zend-code",
-          "archivedAt": "2026-04-12"
-        },
-        {
-          "title": "zendframework/zend-code Composer metadata",
-          "url": "https://repo.packagist.org/p2/zendframework/zend-code.json",
-          "accessedAt": "2026-12-06"
+          "title": "zendframework/zend-code official Packagist package metadata",
+          "url": "https://packagist.org/packages/zendframework/zend-code.json",
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/5fb94f0714eee95d8efd13ac7b5cb77716b049ede78092842b15a33f319af9ce.snapshot"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "claude-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@8",
         "reviewers": [
           "claude-agent"
         ],
@@ -27008,31 +27872,69 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@8"
+          }
         ]
       },
       "confidence": "confirmed",
@@ -27050,8 +27952,8 @@
       },
       "noDeadline": {
         "reason": "vendor-gives-no-date",
-        "source": "https://packagist.org/packages/zendframework/zend-code",
-        "checkedAt": "2026-12-06"
+        "source": "https://packagist.org/packages/zendframework/zend-code.json",
+        "checkedAt": "2026-12-09"
       }
     },
     {
@@ -27182,22 +28084,17 @@
       "replacement": "laminas/laminas-escaper",
       "sources": [
         {
-          "title": "zendframework/zend-escaper on Packagist",
-          "url": "https://packagist.org/packages/zendframework/zend-escaper",
-          "accessedAt": "2026-12-06",
-          "archiveUrl": "https://web.archive.org/web/20260718051705/https://packagist.org/packages/zendframework/zend-escaper",
-          "archivedAt": "2026-07-18"
-        },
-        {
-          "title": "zendframework/zend-escaper Composer metadata",
-          "url": "https://repo.packagist.org/p2/zendframework/zend-escaper.json",
-          "accessedAt": "2026-12-06"
+          "title": "zendframework/zend-escaper official Packagist package metadata",
+          "url": "https://packagist.org/packages/zendframework/zend-escaper.json",
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/654789226915d4cf575cc24c7168ae20d10604ead2a014c402e1fdc1957e881c.snapshot"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "claude-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@8",
         "reviewers": [
           "claude-agent"
         ],
@@ -27207,31 +28104,69 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@8"
+          }
         ]
       },
       "confidence": "confirmed",
@@ -27249,8 +28184,8 @@
       },
       "noDeadline": {
         "reason": "vendor-gives-no-date",
-        "source": "https://packagist.org/packages/zendframework/zend-escaper",
-        "checkedAt": "2026-12-06"
+        "source": "https://packagist.org/packages/zendframework/zend-escaper.json",
+        "checkedAt": "2026-12-09"
       }
     },
     {
@@ -27497,22 +28432,17 @@
       "replacement": "laminas/laminas-hydrator",
       "sources": [
         {
-          "title": "zendframework/zend-hydrator on Packagist",
-          "url": "https://packagist.org/packages/zendframework/zend-hydrator",
-          "accessedAt": "2026-12-06",
-          "archiveUrl": "https://web.archive.org/web/20260813094023/https://packagist.org/packages/zendframework/zend-hydrator",
-          "archivedAt": "2026-08-13"
-        },
-        {
-          "title": "zendframework/zend-hydrator Composer metadata",
-          "url": "https://repo.packagist.org/p2/zendframework/zend-hydrator.json",
-          "accessedAt": "2026-12-06"
+          "title": "zendframework/zend-hydrator official Packagist package metadata",
+          "url": "https://packagist.org/packages/zendframework/zend-hydrator.json",
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/27542ece871b6de431feb0552fca1ab5c90128c1aeec6cf2063214a2e0fc32fc.snapshot"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "claude-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@8",
         "reviewers": [
           "claude-agent"
         ],
@@ -27522,31 +28452,69 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@8"
+          }
         ]
       },
       "confidence": "confirmed",
@@ -27564,8 +28532,8 @@
       },
       "noDeadline": {
         "reason": "vendor-gives-no-date",
-        "source": "https://packagist.org/packages/zendframework/zend-hydrator",
-        "checkedAt": "2026-12-06"
+        "source": "https://packagist.org/packages/zendframework/zend-hydrator.json",
+        "checkedAt": "2026-12-09"
       }
     },
     {
@@ -27580,22 +28548,17 @@
       "replacement": "laminas/laminas-server",
       "sources": [
         {
-          "title": "zendframework/zend-server on Packagist",
-          "url": "https://packagist.org/packages/zendframework/zend-server",
-          "accessedAt": "2026-12-06",
-          "archiveUrl": "https://web.archive.org/web/20260710234634/https://packagist.org/packages/zendframework/zend-server",
-          "archivedAt": "2026-07-10"
-        },
-        {
-          "title": "zendframework/zend-server Composer metadata",
-          "url": "https://repo.packagist.org/p2/zendframework/zend-server.json",
-          "accessedAt": "2026-12-06"
+          "title": "zendframework/zend-server official Packagist package metadata",
+          "url": "https://packagist.org/packages/zendframework/zend-server.json",
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/38ff37fcc71d1084745d94038a0e34c2db1302451f3aaa46b6718e8fafaf8c05.snapshot"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "claude-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@8",
         "reviewers": [
           "claude-agent"
         ],
@@ -27605,31 +28568,69 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@8"
+          }
         ]
       },
       "confidence": "confirmed",
@@ -27647,8 +28648,8 @@
       },
       "noDeadline": {
         "reason": "vendor-gives-no-date",
-        "source": "https://packagist.org/packages/zendframework/zend-server",
-        "checkedAt": "2026-12-06"
+        "source": "https://packagist.org/packages/zendframework/zend-server.json",
+        "checkedAt": "2026-12-09"
       }
     },
     {
@@ -27663,22 +28664,17 @@
       "replacement": "laminas/laminas-servicemanager",
       "sources": [
         {
-          "title": "zendframework/zend-servicemanager on Packagist",
-          "url": "https://packagist.org/packages/zendframework/zend-servicemanager",
-          "accessedAt": "2026-12-06",
-          "archiveUrl": "https://web.archive.org/web/20260518010145/https://packagist.org/packages/zendframework/zend-servicemanager",
-          "archivedAt": "2026-05-18"
-        },
-        {
-          "title": "zendframework/zend-servicemanager Composer metadata",
-          "url": "https://repo.packagist.org/p2/zendframework/zend-servicemanager.json",
-          "accessedAt": "2026-12-06"
+          "title": "zendframework/zend-servicemanager official Packagist package metadata",
+          "url": "https://packagist.org/packages/zendframework/zend-servicemanager.json",
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/a52f4f30ce435f220a1bd401ca15bf79a1e2b31cb99c3aa98bab517ba7250c7e.snapshot"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "claude-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@8",
         "reviewers": [
           "claude-agent"
         ],
@@ -27688,31 +28684,69 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@8"
+          }
         ]
       },
       "confidence": "confirmed",
@@ -27730,8 +28764,8 @@
       },
       "noDeadline": {
         "reason": "vendor-gives-no-date",
-        "source": "https://packagist.org/packages/zendframework/zend-servicemanager",
-        "checkedAt": "2026-12-06"
+        "source": "https://packagist.org/packages/zendframework/zend-servicemanager.json",
+        "checkedAt": "2026-12-09"
       }
     },
     {
@@ -27746,22 +28780,17 @@
       "replacement": "laminas/laminas-soap",
       "sources": [
         {
-          "title": "zendframework/zend-soap on Packagist",
-          "url": "https://packagist.org/packages/zendframework/zend-soap",
-          "accessedAt": "2026-12-06",
-          "archiveUrl": "https://web.archive.org/web/20260719071043/https://packagist.org/packages/zendframework/zend-soap",
-          "archivedAt": "2026-07-19"
-        },
-        {
-          "title": "zendframework/zend-soap Composer metadata",
-          "url": "https://repo.packagist.org/p2/zendframework/zend-soap.json",
-          "accessedAt": "2026-12-06"
+          "title": "zendframework/zend-soap official Packagist package metadata",
+          "url": "https://packagist.org/packages/zendframework/zend-soap.json",
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/9df5303819eef84405fb5d0587d7b2a2bd9d5413a9b1beee67fe233bdb318af3.snapshot"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "claude-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@8",
         "reviewers": [
           "claude-agent"
         ],
@@ -27771,31 +28800,69 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@8"
+          }
         ]
       },
       "confidence": "confirmed",
@@ -27813,8 +28880,8 @@
       },
       "noDeadline": {
         "reason": "vendor-gives-no-date",
-        "source": "https://packagist.org/packages/zendframework/zend-soap",
-        "checkedAt": "2026-12-06"
+        "source": "https://packagist.org/packages/zendframework/zend-soap.json",
+        "checkedAt": "2026-12-09"
       }
     },
     {
@@ -27829,22 +28896,17 @@
       "replacement": "laminas/laminas-uri",
       "sources": [
         {
-          "title": "zendframework/zend-uri on Packagist",
-          "url": "https://packagist.org/packages/zendframework/zend-uri",
-          "accessedAt": "2026-12-06",
-          "archiveUrl": "https://web.archive.org/web/20260717152912/https://packagist.org/packages/zendframework/zend-uri",
-          "archivedAt": "2026-07-17"
-        },
-        {
-          "title": "zendframework/zend-uri Composer metadata",
-          "url": "https://repo.packagist.org/p2/zendframework/zend-uri.json",
-          "accessedAt": "2026-12-06"
+          "title": "zendframework/zend-uri official Packagist package metadata",
+          "url": "https://packagist.org/packages/zendframework/zend-uri.json",
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/c7a9a445aaba934c59e514d9a36f143a66c6f8cde791788ef631f2063b8aba11.snapshot"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "claude-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@8",
         "reviewers": [
           "claude-agent"
         ],
@@ -27854,31 +28916,69 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@8"
+          }
         ]
       },
       "confidence": "confirmed",
@@ -27896,8 +28996,8 @@
       },
       "noDeadline": {
         "reason": "vendor-gives-no-date",
-        "source": "https://packagist.org/packages/zendframework/zend-uri",
-        "checkedAt": "2026-12-06"
+        "source": "https://packagist.org/packages/zendframework/zend-uri.json",
+        "checkedAt": "2026-12-09"
       }
     },
     {
@@ -27912,22 +29012,17 @@
       "replacement": "laminas/laminas-validator",
       "sources": [
         {
-          "title": "zendframework/zend-validator on Packagist",
-          "url": "https://packagist.org/packages/zendframework/zend-validator",
-          "accessedAt": "2026-12-06",
-          "archiveUrl": "https://web.archive.org/web/20260617134906/https://packagist.org/packages/zendframework/zend-validator",
-          "archivedAt": "2026-06-17"
-        },
-        {
-          "title": "zendframework/zend-validator Composer metadata",
-          "url": "https://repo.packagist.org/p2/zendframework/zend-validator.json",
-          "accessedAt": "2026-12-06"
+          "title": "zendframework/zend-validator official Packagist package metadata",
+          "url": "https://packagist.org/packages/zendframework/zend-validator.json",
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/ed1fb2fd403e41f1c6a545931ffff88fc26c0aadd1026bc18002c91f5e1d9ea8.snapshot"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "claude-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@8",
         "reviewers": [
           "claude-agent"
         ],
@@ -27937,31 +29032,69 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@8"
+          }
         ]
       },
       "confidence": "confirmed",
@@ -27979,8 +29112,8 @@
       },
       "noDeadline": {
         "reason": "vendor-gives-no-date",
-        "source": "https://packagist.org/packages/zendframework/zend-validator",
-        "checkedAt": "2026-12-06"
+        "source": "https://packagist.org/packages/zendframework/zend-validator.json",
+        "checkedAt": "2026-12-09"
       }
     },
     {

@@ -1,6 +1,8 @@
 import { parsePurl } from "../../../src/purl.js";
 import { isIsoDate, type LifecycleEvent, type RegistryV2Rule } from "../../../src/registry.js";
 import { parseVers, versContains, versionScheme } from "../../../src/vers.js";
+import { kubernetesRuleVersion } from "../../../src/rule-versions.js";
+import { KUBERNETES_DEPRECATION_GUIDE_URL, parseKubernetesDeprecationGuide } from "../../importers/kubernetes-1.js";
 import { GATE_FOLDER, gateRemovals, readGate } from "../../importers/kubernetes-gates.js";
 import { locate } from "../../vendor-drift/extract.js";
 import { pageText } from "../../vendor-drift/content.js";
@@ -140,12 +142,42 @@ const googleRuntimeSchedules = [
   [googleFunctions, "https://cloud.google.com/functions/docs/runtime-support", "Deprecation"],
 ] as const;
 const postgresPolicy = "https://www.postgresql.org/support/versioning/";
+const alpinePolicy = "https://alpinelinux.org/releases/";
+const redisPolicy = "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/";
 const phpPolicy = "https://www.php.net/supported-versions.php";
 const phpRetired = "https://www.php.net/eol.php";
 
 function citedCapture(rule: RegistryV2Rule, url: string, captures: ReadonlyMap<string, Capture>, historical = false) {
   const citation = rule.sources.find((source) => source.url === url);
   return citation && captures.get(historical ? (citation.archiveUrl ?? url) : url);
+}
+
+const kubernetesGuides = new WeakMap<Capture, ReturnType<typeof parseKubernetesDeprecationGuide>["rules"]>();
+
+function kubernetesApiRemoval(rule: RegistryV2Rule, guide: Capture) {
+  if (rule.event !== "removed" || !rule.purl.startsWith("pkg:generic/kubernetes/")) return;
+  const cached = kubernetesGuides.get(guide);
+  const rules = cached ?? parseKubernetesDeprecationGuide(guide.body).rules;
+  if (!cached) kubernetesGuides.set(guide, rules);
+  const matches = rules.filter((draft) => draft.purl === rule.purl && draft.vers === rule.vers);
+  if (matches.length === 1) return { removal: matches[0]!, removals: rules };
+}
+
+function kubernetesApiClaim(rule: RegistryV2Rule, captures: ReadonlyMap<string, Capture>) {
+  const guide = citedCapture(rule, KUBERNETES_DEPRECATION_GUIDE_URL, captures, true);
+  if (!guide) return;
+  const match = kubernetesApiRemoval(rule, guide);
+  const release = match?.removal.sources[1];
+  if (!match || !release) return;
+  const announcement = citedCapture(rule, release.url, captures, true);
+  if (!announcement) return;
+  const dates = [
+    ...announcement.body.matchAll(
+      /<meta\s+property=["']article:published_time["']\s+content=["'](\d{4}-\d{2}-\d{2})T[^"']+["'][^>]*>/giu,
+    ),
+  ];
+  const date = dates.length === 1 && dates[0]?.[1] === rule.deadline && rule.deadline === match.removal.deadline;
+  return { location: `${guide.url} and ${announcement.url}`, date, authoritative: date };
 }
 
 function dotnetChannel(capture: Capture, line: string) {
@@ -230,7 +262,7 @@ function googleFunctionsClaim(rule: RegistryV2Rule, captures: ReadonlyMap<string
 }
 
 function postgresMajor(range: string) {
-  const parsed = /^(?:vers:semver\/>=(\d+)\.0\.0\|<(\d+)\.0\.0|vers:intdot\/>=(\d+)\|<(\d+))$/u.exec(range);
+  const parsed = /^(?:vers:semver\/>=(\d+)\.0\.0\|<(\d+)\.0\.0(?:-0)?|vers:intdot\/>=(\d+)\|<(\d+))$/u.exec(range);
   if (!parsed) return;
   const low = parsed[1] ?? parsed[3];
   const high = parsed[2] ?? parsed[4];
@@ -256,15 +288,37 @@ function postgresSupportClaim(rule: RegistryV2Rule, captures: ReadonlyMap<string
   };
 }
 
-function phpBranch(range: string) {
+function minorBranch(range: string) {
   const line = /^vers:semver\/>=(\d+)\.(\d+)\.0\|<(\d+)\.(\d+)\.0$/u.exec(range);
   if (!line || line[1] !== line[3] || Number(line[4]) !== Number(line[2]) + 1) return;
   return `${line[1]}.${line[2]}`;
 }
 
+function dotnetSupportClaim(rule: RegistryV2Rule, captures: ReadonlyMap<string, Capture>) {
+  if (
+    rule.purl !== "pkg:generic/dotnet" ||
+    (rule.event !== "end-of-support" && rule.event !== "scheduled-end-of-life") ||
+    !rule.deadline
+  )
+    return;
+  const channel = minorBranch(rule.vers);
+  const index = citedCapture(rule, dotnetIndex, captures, true);
+  if (!channel || !index) return;
+  const release = dotnetChannel(index, channel);
+  if (!release || !["active", "maintenance", "eol"].includes(release["support-phase"])) return;
+  if (rule.event === "scheduled-end-of-life" && release["support-phase"] === "eol") return;
+  const end = release["eol-date"];
+  if (!isIsoDate(end)) return;
+  return {
+    location: `${index.url}: .NET ${channel} | End of support: ${end}`,
+    date: end === rule.deadline,
+    authoritative: true,
+  };
+}
+
 function phpSupportClaim(rule: RegistryV2Rule, captures: ReadonlyMap<string, Capture>) {
   if (rule.purl !== "pkg:generic/php" || !rule.deadline) return;
-  const branch = phpBranch(rule.vers);
+  const branch = minorBranch(rule.vers);
   if (!branch) return;
   const { event } = rule;
   const sources =
@@ -317,6 +371,23 @@ export function documentedVendorSuccessor(
   today: string,
   captures: ReadonlyMap<string, Capture>,
 ) {
+  if (rule.event === "removed" && purl.startsWith("pkg:generic/kubernetes/") && range) {
+    const guide = citedCapture(rule, KUBERNETES_DEPRECATION_GUIDE_URL, captures);
+    const match = guide && kubernetesApiRemoval(rule, guide);
+    const recommendation = /^([a-z0-9][a-z0-9.-]*)\/(v\d+) ([A-Z][A-Za-z0-9]*)(?:, available since v1\.\d+)?$/u.exec(
+      match?.removal.replacement ?? "",
+    );
+    if (match && recommendation) {
+      const [, group, version, kind] = recommendation;
+      const target = `pkg:generic/kubernetes/${group}/${kind}`;
+      const exact = `vers:semver/${kubernetesRuleVersion(version!)}`;
+      return (
+        purl === target &&
+        range === exact &&
+        !match.removals.some((entry) => entry.purl === target && entry.vers === exact)
+      );
+    }
+  }
   if (rule.purl.startsWith(lambdaPrefix) && purl.startsWith(lambdaPrefix) && purl !== rule.purl) {
     const inventory = citedCapture(rule, lambdaRuntimes, captures);
     const date = inventory && lambdaDate(inventory.body, rule.id, purl.slice(lambdaPrefix.length));
@@ -336,8 +407,8 @@ export function documentedVendorSuccessor(
   if (purl !== rule.purl || !range) return false;
   if (purl === "pkg:generic/php") {
     const inventory = citedCapture(rule, phpPolicy, captures);
-    const branch = phpBranch(range);
-    if (!inventory || !branch || phpBranch(rule.vers) === branch) return false;
+    const branch = minorBranch(range);
+    if (!inventory || !branch || minorBranch(rule.vers) === branch) return false;
     const result = exactTableCell(inventory.body, rule.id, "Branch", "Security Support Until", branch);
     return result?.dates?.length === 1 && !!result.dates[0] && result.dates[0].iso >= today;
   }
@@ -347,6 +418,39 @@ export function documentedVendorSuccessor(
     if (!inventory || !major || postgresMajor(rule.vers) === major) return false;
     return (
       exactTableCell(inventory.body, rule.id, "Version", "Supported", major)?.block === `${major} | Supported: Yes`
+    );
+  }
+  if (purl === "pkg:generic/alpine" || purl === "pkg:generic/redis") {
+    const alpine = purl === "pkg:generic/alpine";
+    const inventory = citedCapture(rule, alpine ? alpinePolicy : redisPolicy, captures);
+    const branch = minorBranch(range);
+    if (!inventory || !branch || versContains(rule.vers, `${branch}.0`)) return false;
+    const level = alpine
+      ? exactTableCell(inventory.body, rule.id, "Branch", "Support level", `v${branch}`)?.block
+      : exactTableCell(inventory.body, rule.id, "Version", "Status", `Redis ${branch}`)?.block;
+    if (alpine ? !/ \| Support level: main(?: and community)?$/u.test(level ?? "") : !level?.endsWith(" | Status: GA"))
+      return false;
+    const result = alpine
+      ? exactTableCell(inventory.body, rule.id, "Branch", "End of support", `v${branch}`)
+      : exactTableCell(inventory.body, rule.id, "Version", "EOL Date", `Redis ${branch}`);
+    return result?.dates?.length === 1 && !!result.dates[0] && result.dates[0].iso > today;
+  }
+  if (purl === "pkg:generic/dotnet") {
+    const index = citedCapture(rule, dotnetIndex, captures);
+    const major = /^vers:semver\/>=(\d+)\.0\.0\|<(\d+)\.0\.0$/u.exec(range);
+    if (!index || !major || Number(major[2]) !== Number(major[1]) + 1) return false;
+    const release = dotnetChannel(index, `${major[1]}.0`);
+    const runtime = release?.["latest-runtime"];
+    return (
+      release?.["support-phase"] === "active" &&
+      isIsoDate(release["latest-release-date"]) &&
+      release["latest-release-date"] <= today &&
+      isIsoDate(release["eol-date"]) &&
+      release["eol-date"] > today &&
+      typeof runtime === "string" &&
+      /^\d+\.\d+\.\d+$/u.test(runtime) &&
+      versContains(range, runtime) &&
+      !versContains(rule.vers, runtime)
     );
   }
   if (purl === "pkg:generic/nodejs") {
@@ -408,9 +512,11 @@ export function vendorClaim(
   captures: ReadonlyMap<string, Capture>,
 ): VendorClaim {
   const typed =
+    kubernetesApiClaim(rule, captures) ??
     kubernetesFeatureGateClaim(rule, captures) ??
     angularSupportClaim(rule, captures) ??
     appServiceSupportClaim(rule, captures) ??
+    dotnetSupportClaim(rule, captures) ??
     lambdaSupportClaim(rule, captures) ??
     googleFunctionsClaim(rule, captures) ??
     postgresSupportClaim(rule, captures) ??

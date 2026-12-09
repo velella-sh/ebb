@@ -183,6 +183,35 @@ function rule(removal: Removal): DraftRule | undefined {
   };
 }
 
+export function parseKubernetesDeprecationGuide(html: string) {
+  const text = pageText(html);
+  const { found, sentences } = removals(text);
+  if (found.length === 0) return { rules: [], notes: ["No removal statements were found in the migration guide."] };
+
+  const rules = found
+    .map((removal) => rule(flowControlSuccessor(removal, found)))
+    .filter((draft): draft is DraftRule => draft !== undefined);
+  const unknown = [...new Set(found.map((entry) => entry.release))]
+    .filter((release) => !RELEASE_ANNOUNCEMENTS[release])
+    .sort((left, right) => Number(left.split(".")[1]) - Number(right.split(".")[1]));
+
+  const notes: string[] = [];
+  if (unknown.length > 0) {
+    notes.push(
+      `No verified release date for ${unknown.map((release) => `v${release}`).join(", ")}; those rules have no deadline until a row is added to RELEASE_ANNOUNCEMENTS.`,
+    );
+  }
+  if (rules.length < found.length) {
+    notes.push(
+      `${found.length - rules.length} API versions were skipped because their version is not in the vN, vNalphaM, or vNbetaM form.`,
+    );
+  }
+  const stated = (text.match(/no longer served as of v1\.\d+/g) ?? []).length;
+  if (stated > sentences)
+    notes.push(`${stated - sentences} removal statements do not match a known sentence form and were not drafted.`);
+  return { rules, notes };
+}
+
 export const kubernetesDeprecationGuideImporter: Importer = {
   id: "kubernetes-1",
   ecosystem: "kubernetes",
@@ -191,31 +220,8 @@ export const kubernetesDeprecationGuideImporter: Importer = {
   sources: [{ title: GUIDE_TITLE, url: KUBERNETES_DEPRECATION_GUIDE_URL }],
 
   async import(context) {
-    const text = pageText(await context.fetchText(KUBERNETES_DEPRECATION_GUIDE_URL, { accept: "text/html" }));
-    const { found, sentences } = removals(text);
-    if (found.length === 0) return { rules: [], notes: ["No removal statements were found in the migration guide."] };
-
-    const rules = found
-      .map((removal) => rule(flowControlSuccessor(removal, found)))
-      .filter((draft): draft is DraftRule => draft !== undefined);
-    const unknown = [...new Set(found.map((entry) => entry.release))]
-      .filter((release) => !RELEASE_ANNOUNCEMENTS[release])
-      .sort((left, right) => Number(left.split(".")[1]) - Number(right.split(".")[1]));
-
-    const notes: string[] = [];
-    if (unknown.length > 0) {
-      notes.push(
-        `No verified release date for ${unknown.map((release) => `v${release}`).join(", ")}; those rules have no deadline until a row is added to RELEASE_ANNOUNCEMENTS.`,
-      );
-    }
-    if (rules.length < found.length) {
-      notes.push(
-        `${found.length - rules.length} API versions were skipped because their version is not in the vN, vNalphaM, or vNbetaM form.`,
-      );
-    }
-    const stated = (text.match(/no longer served as of v1\.\d+/g) ?? []).length;
-    if (stated > sentences)
-      notes.push(`${stated - sentences} removal statements do not match a known sentence form and were not drafted.`);
-    return { rules, notes };
+    return parseKubernetesDeprecationGuide(
+      await context.fetchText(KUBERNETES_DEPRECATION_GUIDE_URL, { accept: "text/html" }),
+    );
   },
 };

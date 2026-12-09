@@ -172,12 +172,25 @@ test("the candidate list holds valid, sorted projects with distinct normalized n
   for (const name of ["", "-x", "x-", "has space", "a/b"]) assert.doesNotMatch(name, PYPI_NAME, name);
 });
 
-test("today's drafts are all reviewed rules already in the registry", async () => {
+test("the recording agrees with the reviewed PyPI claims and identifies the replaced PIL citations", async () => {
   const existing = JSON.parse(await readFile(resolve("registry/python.json"), "utf8")) as RegistryV2;
   const diff = diffDrafts(await execute(pypiStatusImporter, { replay: recording }), existing);
   assert.equal(diff.added.length, 0);
-  assert.equal(diff.unchanged.length, 6);
-  assert.deepEqual([diff.changed, diff.removed, diff.duplicates], [[], [], []]);
+  assert.equal(diff.unchanged.length, 5);
+  assert.deepEqual([diff.removed, diff.duplicates], [[], []]);
+  assert.equal(diff.changed.length, 1);
+  const [pil] = diff.changed;
+  assert.equal(pil?.id, "python.package.pil.archived");
+  assert.deepEqual([pil?.dates, pil?.fields], [[], []]);
+  assert.deepEqual(
+    pil?.sources?.retitled.map(({ url }) => url),
+    ["https://pypi.org/simple/pil/"],
+  );
+  const reviewed = existing.rules.find(({ id }) => id === pil?.id);
+  assert.deepEqual(
+    reviewed?.sources.map(({ url }) => url),
+    ["https://pypi.org/simple/pil/"],
+  );
 });
 
 test("a response that is not JSON is reported with its URL", async () => {
