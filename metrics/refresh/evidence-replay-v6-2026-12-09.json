@@ -4,37 +4,37 @@
   "evidence": "Offline gate replay of official live publisher responses, checked archives and publisher deprecation flags",
   "corpus": {
     "rules": 2927,
-    "passing": 1778,
-    "held": 1149,
+    "passing": 1816,
+    "held": 1111,
     "overdue": 0
   },
   "previousHeld": {
     "rules": 1870,
-    "passing": 721,
-    "held": 1149
+    "passing": 759,
+    "held": 1111
   },
   "updated": {
-    "rules": 721,
+    "rules": 759,
     "byEcosystem": {
-      "container": 6,
-      "database": 118,
-      "dotnet": 1,
+      "container": 9,
+      "database": 119,
+      "dotnet": 33,
       "go": 18,
       "kubernetes": 10,
       "nodejs": 7,
-      "npm": 232,
+      "npm": 233,
       "php": 204,
       "python": 30,
-      "serverless": 95
+      "serverless": 96
     }
   },
   "elapsedTransitions": [],
   "failingGates": {
-    "archive-verified": 1110,
-    "claim-on-source": 1101,
-    "source-reachable": 1086,
-    "successor-valid": 809,
-    "date-on-source": 741,
+    "archive-verified": 1076,
+    "claim-on-source": 1067,
+    "source-reachable": 1053,
+    "successor-valid": 798,
+    "date-on-source": 736,
     "rule-cases": 171,
     "no-duplicate": 158,
     "no-conflict": 131,

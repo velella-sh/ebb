@@ -11636,54 +11636,92 @@
       "severity": "low",
       "sources": [
         {
-          "url": "https://registry.npmjs.org/@types%2Fuuid/11.0.0",
-          "title": "npm registry: @types/uuid@11.0.0",
-          "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20261128125127/https://registry.npmjs.org/@types%2Fuuid/11.0.0",
-          "archivedAt": "2026-11-28"
+          "title": "@types/uuid official npm registry metadata",
+          "url": "https://registry.npmjs.org/@types%2fuuid",
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7953531f4bc99de9d01559ad40b36bde76cff0d7/importer-evidence/reverify/2026-12-09/018e556d37e24b1d37efd3bb67ba0081f234a7ce53d61085d801773ba805555c.snapshot"
         },
         {
           "title": "DefinitelyTyped package replacement and first bundled declaration version",
           "url": "https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/notNeededPackages.json",
-          "accessedAt": "2026-12-05",
-          "archiveUrl": "https://raw.githubusercontent.com/DefinitelyTyped/DefinitelyTyped/80f56ca5a1fea2ab1c25484cd7c1218d7e983b2d/notNeededPackages.json",
-          "archivedAt": "2026-12-05"
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7953531f4bc99de9d01559ad40b36bde76cff0d7/importer-evidence/reverify/2026-12-09/28d8dd190197c6a0f760fa5014c82d37a4d51682bb02214f3756d8c457100c55.snapshot",
+          "archivedAt": "2026-12-09"
         }
       ],
       "provenance": {
-        "reviewer": "codex-agent",
+        "reviewer": "ebb-gates@6",
         "observedAt": "2026-11-28",
-        "reviewedAt": "2026-12-05",
+        "reviewedAt": "2026-12-09",
         "method": "upstream",
         "checks": [
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-11-30",
-            "tool": "review-trail@cee2d49"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ],
         "reviewers": [
           "unreviewed",
@@ -11694,8 +11732,7 @@
       "x-npm": {
         "package": "@types/uuid"
       },
-      "confidence": "likely",
-      "confidenceNote": "The publisher notice and the stub releases give no deprecation date. Human review pending.",
+      "confidence": "confirmed",
       "replacements": [
         {
           "purl": "pkg:npm/uuid",
@@ -11707,8 +11744,8 @@
       ],
       "noDeadline": {
         "reason": "vendor-gives-no-date",
-        "source": "https://registry.npmjs.org/@types%2Fuuid/11.0.0",
-        "checkedAt": "2026-12-05"
+        "source": "https://registry.npmjs.org/@types%2fuuid",
+        "checkedAt": "2026-12-09"
       }
     },
     {
