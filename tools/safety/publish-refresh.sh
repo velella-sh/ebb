@@ -23,7 +23,7 @@ gh api "repos/$GH_REPO/rules/branches/main" | jq -e '
 git add -- registry cases DATA-CHANGELOG.md tools/rule-checks tools/vendor-drift/locators.json
 if [ -d metrics/refresh ]; then git add -- metrics/refresh; fi
 git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-  commit -m "$title"
+  commit -m "$title" >&2
 head=$(git rev-parse HEAD)
 npm run build --silent >&2
 node dist/tools/safety/checks.js candidate "$base" >&2
