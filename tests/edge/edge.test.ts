@@ -1,53 +1,16 @@
 import assert from "node:assert/strict";
-import { gzipSync } from "node:zlib";
 import { test } from "node:test";
 import esbuild from "esbuild";
 import { Miniflare } from "miniflare";
 
-// https://developers.cloudflare.com/workers/platform/limits/#worker-size
+import { workerBundleSize, workerGzipBudget, workerRawLimit } from "../../tools/bundle-size.js";
 const packedProject = process.env.EBB_PACKED_PROJECT;
 const edgeEntry = packedProject ? "@velella/ebb" : "./dist/src/browser.js";
-const CF_WORKER_LIMIT_BYTES = 64 * 1024 * 1024;
-const WORKER_GZIP_BUDGET = 516 * 1024;
 
 test("edge: checks the Cloudflare Worker limit and the project's gzip budget", async () => {
-  const workerEntry = `
-    import { check, checkAll, createEbb, preload, replacementFor, rulesFor } from "${edgeEntry}";
-
-    export default {
-      async fetch(request) {
-        const url = new URL(request.url);
-        const purl = url.searchParams.get("purl") || "pkg:npm/request";
-        const version = url.searchParams.get("version") || "2.88.2";
-        const result = check(purl, version);
-        return new Response(JSON.stringify(result), {
-          headers: { "content-type": "application/json" },
-        });
-      },
-    };
-  `;
-
-  const buildResult = await esbuild.build({
-    stdin: {
-      contents: workerEntry,
-      resolveDir: packedProject ?? process.cwd(),
-      loader: "ts",
-    },
-    bundle: true,
-    format: "esm",
-    platform: "browser",
-    target: "es2022",
-    minify: true,
-    write: false,
-    conditions: ["workerd", "worker", "edge-light", "browser"],
-  });
-
-  const bundledText = buildResult.outputFiles[0]!.text;
-  const rawBytes = Buffer.byteLength(bundledText, "utf8");
-  const gzipBytes = gzipSync(bundledText).length;
-
-  assert.ok(rawBytes < CF_WORKER_LIMIT_BYTES, `Worker raw size ${rawBytes} exceeds ${CF_WORKER_LIMIT_BYTES} bytes`);
-  assert.ok(gzipBytes < WORKER_GZIP_BUDGET, `Worker gzip size ${gzipBytes} exceeds ${WORKER_GZIP_BUDGET} bytes`);
+  const { rawBytes, gzipBytes } = await workerBundleSize(edgeEntry, packedProject);
+  assert.ok(rawBytes < workerRawLimit, `Worker raw size ${rawBytes} exceeds ${workerRawLimit} bytes`);
+  assert.ok(gzipBytes < workerGzipBudget, `Worker gzip size ${gzipBytes} exceeds ${workerGzipBudget} bytes`);
 });
 
 test("edge: runs under workerd (Cloudflare Workers runtime)", async () => {

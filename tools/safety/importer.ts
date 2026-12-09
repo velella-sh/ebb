@@ -20,6 +20,7 @@ import { git } from "./git.js";
 import { packRelease } from "../pack-minify.js";
 import { packagedRegistries, readSizeBudget, registryPackageBudgets } from "../size-budget.js";
 import { packageBudgetErrors } from "../size.js";
+import { npmBundleBudgetErrors } from "../bundle-size.js";
 import { nextSwitch, type ImporterSwitch } from "./switches.js";
 
 export interface SafetyState {
@@ -173,7 +174,11 @@ async function makePlan(importer: string, dir: string, run: string, attempt: str
             packRoutes();
             const pack = packRelease();
             const limits = registryPackageBudgets(readSizeBudget(), packagedRegistries(pack.files));
-            return [...limits.ruleErrors, ...packageBudgetErrors(pack, limits)];
+            return [
+              ...limits.ruleErrors,
+              ...packageBudgetErrors(pack, limits),
+              ...(npm ? await npmBundleBudgetErrors() : []),
+            ];
           },
         );
         const withdrawals = plan.diff?.removed.map(({ id }) => id) ?? [];
