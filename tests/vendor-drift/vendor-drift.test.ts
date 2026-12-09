@@ -103,6 +103,8 @@ test("each recorded official source produces one date per configured locator lin
   const { captures } = await readGateEvidence(".");
   const recorded = new Map(captures.map(({ url, body }) => [url, body]));
   const snapshot = async (url: string) => {
+    // The full publisher response includes retired PHP branches that the older table fixture omits.
+    if (url === "https://www.php.net/eol.php" && recorded.has(url)) return recorded.get(url)!;
     const file = sources[url];
     if (file) return readFile(`tests/fixtures/vendor-drift/${file}`, "utf8");
     const body = recorded.get(url);

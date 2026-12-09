@@ -2680,19 +2680,310 @@
       "version": "3.25.2",
       "rules": []
     },
-    { "purl": "pkg:npm/%40types/rimraf", "version": "4.0.5", "rules": ["npm.package.types.rimraf.deprecated"] },
-    { "purl": "pkg:npm/%40types/rimraf", "version": "3.0.0", "rules": [] },
+    {
+      "purl": "pkg:npm/%40types/rimraf",
+      "version": "4.0.5",
+      "rules": ["npm.package.types.rimraf.deprecated"]
+    },
+    {
+      "purl": "pkg:npm/%40types/rimraf",
+      "version": "3.0.0",
+      "rules": []
+    },
     {
       "purl": "pkg:npm/%40modelcontextprotocol/inspector-server",
       "version": "1.0.8",
       "rules": ["npm.package.modelcontextprotocol.inspector-server.deprecated"]
     },
-    { "purl": "pkg:npm/%40modelcontextprotocol/inspector-server", "version": "2.0.0", "rules": [] },
+    {
+      "purl": "pkg:npm/%40modelcontextprotocol/inspector-server",
+      "version": "2.0.0",
+      "rules": []
+    },
     {
       "purl": "pkg:npm/passkit-generator",
       "version": "2.0.8",
       "rules": ["npm.package.passkit-generator.major-1.deprecated"]
     },
-    { "purl": "pkg:npm/passkit-generator", "version": "3.7.1", "rules": [] }
+    {
+      "purl": "pkg:npm/passkit-generator",
+      "version": "3.7.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/%40hapi/joi",
+      "version": "0.0.0-0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/babel-preset-es2015",
+      "version": "0.0.0-0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/boom",
+      "version": "0.0.0-0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/har-validator",
+      "version": "0.0.0-0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/inflight",
+      "version": "0.0.0-0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/jade",
+      "version": "0.0.0-0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/karma-phantomjs-launcher",
+      "version": "0.0.0-0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/nomnom",
+      "version": "0.0.0-0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/sntp",
+      "version": "0.0.0-0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/%40humanwhocodes/config-array",
+      "version": "0.0.0-0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/%40npmcli/move-file",
+      "version": "0.0.0-0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/source-map-url",
+      "version": "0.0.0-0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/eslint-plugin-nuxt",
+      "version": "0.0.0-0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/aws-sdk",
+      "version": "0.0.0-0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/axios-retry",
+      "version": "0.0.0-0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/%40babel/plugin-proposal-async-generator-functions",
+      "version": "0.0.0-0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/%40babel/plugin-proposal-class-properties",
+      "version": "0.0.0-0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/%40babel/plugin-proposal-class-static-block",
+      "version": "0.0.0-0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/%40babel/plugin-proposal-dynamic-import",
+      "version": "0.0.0-0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/%40babel/plugin-proposal-export-namespace-from",
+      "version": "0.0.0-0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/%40babel/plugin-proposal-json-strings",
+      "version": "0.0.0-0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/%40babel/plugin-proposal-logical-assignment-operators",
+      "version": "0.0.0-0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/%40babel/plugin-proposal-nullish-coalescing-operator",
+      "version": "0.0.0-0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/%40babel/plugin-proposal-numeric-separator",
+      "version": "0.0.0-0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/%40babel/plugin-proposal-object-rest-spread",
+      "version": "0.0.0-0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/%40babel/plugin-proposal-optional-catch-binding",
+      "version": "0.0.0-0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/%40babel/plugin-proposal-optional-chaining",
+      "version": "0.0.0-0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/%40babel/plugin-proposal-private-methods",
+      "version": "0.0.0-0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/%40babel/plugin-proposal-unicode-property-regex",
+      "version": "0.0.0-0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/%40cloudflare/vitest-pool-workers",
+      "version": "0.0.0-0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/debuglog",
+      "version": "0.0.0-0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/deep-diff",
+      "version": "0.0.0-0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/dottie",
+      "version": "0.0.0-0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/%40esbuild-kit/esm-loader",
+      "version": "0.0.0-0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/fluent-ffmpeg",
+      "version": "0.0.0-0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/hoek",
+      "version": "0.0.0-0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/intersection-observer",
+      "version": "0.0.0-0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/lodash.template",
+      "version": "0.0.0-0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/node-abort-controller",
+      "version": "0.0.0-0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/npmlog",
+      "version": "0.0.0-0",
+      "rules": ["npm.package.npmlog.eol"]
+    },
+    {
+      "purl": "pkg:npm/%40octokit/webhooks-types",
+      "version": "0.0.0-0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/osenv",
+      "version": "0.0.0-0",
+      "rules": ["npm.package.osenv.eol"]
+    },
+    {
+      "purl": "pkg:npm/prebuild-install",
+      "version": "0.0.0-0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/prom-client",
+      "version": "0.0.0-0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/read-package-json",
+      "version": "0.0.0-0",
+      "rules": ["npm.package.read-package-json.eol"]
+    },
+    {
+      "purl": "pkg:npm/scmp",
+      "version": "0.0.0-0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/text-encoding",
+      "version": "0.0.0-0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/urix",
+      "version": "0.0.0-0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/whatwg-encoding",
+      "version": "0.0.0-0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/yuku-ast",
+      "version": "0.0.0-0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/yuku-codegen",
+      "version": "0.0.0-0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/yuku-parser",
+      "version": "0.0.0-0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/istanbul",
+      "version": "0.0.0-0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/popper.js",
+      "version": "0.0.0-0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/babel-eslint",
+      "version": "0.0.0-0",
+      "rules": []
+    }
   ]
 }
