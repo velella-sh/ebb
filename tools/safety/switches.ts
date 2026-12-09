@@ -12,12 +12,13 @@ export interface ImporterSwitch {
 export function nextSwitch(
   previous: ImporterSwitch | undefined,
   day: string,
-  clean: boolean,
+  clean: boolean | undefined,
   rollback?: string,
 ): ImporterSwitch {
   const current = previous ?? { status: "on", reason: "initial", day, failures: 0, cleanRuns: 0 };
   if (rollback && rollback !== current.rollback)
     return { status: "off", reason: "data rollback", day, failures: 0, cleanRuns: 0, rollback };
+  if (clean === undefined) return current;
   if (current.status === "off") {
     const cleanRuns = clean ? current.cleanRuns + 1 : 0;
     return cleanRuns >= policy.cleanDryRuns
