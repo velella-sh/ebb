@@ -65,8 +65,16 @@ test("recorded drafts match the curated registry lines and leave nothing to add"
   const registry = JSON.parse(await readFile(resolve("registry/php.json"), "utf8")) as RegistryV2;
   const drafts = await execute(phpSupportedVersionsImporter, { replay: recording, now: "2026-10-19" });
   const diff = diffDrafts(drafts, registry);
-  assert.ok(diff.unchanged.includes("php.runtime.eol-7.3"));
-  assert.ok(diff.unchanged.includes("php.runtime.eol-7.0"));
+  for (const id of ["php.runtime.eol-7.3", "php.runtime.eol-7.0"]) {
+    const change = diff.changed.find((entry) => entry.id === id);
+    assert.ok(change, id);
+    assert.deepEqual(change.fields, []);
+    assert.deepEqual(change.dates, []);
+    assert.deepEqual(
+      change.sources?.removed.map(({ url }) => url),
+      ["https://www.php.net/eol.php"],
+    );
+  }
   assert.equal(diff.added.length, 0);
   assert.ok(!diff.added.some((rule) => rule.id === "php.runtime.eol-5.6"));
   assert.ok(

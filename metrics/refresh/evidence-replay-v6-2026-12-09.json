@@ -1,0 +1,49 @@
+{
+  "day": "2026-12-09",
+  "gateVersion": "ebb-gates@6",
+  "evidence": "Offline gate replay of official live publisher responses, checked archives and publisher deprecation flags",
+  "corpus": {
+    "rules": 2927,
+    "passing": 1816,
+    "held": 1111,
+    "overdue": 0
+  },
+  "previousHeld": {
+    "rules": 1870,
+    "passing": 759,
+    "held": 1111
+  },
+  "updated": {
+    "rules": 759,
+    "byEcosystem": {
+      "container": 9,
+      "database": 119,
+      "dotnet": 33,
+      "go": 18,
+      "kubernetes": 10,
+      "nodejs": 7,
+      "npm": 233,
+      "php": 204,
+      "python": 30,
+      "serverless": 96
+    }
+  },
+  "elapsedTransitions": [],
+  "failingGates": {
+    "archive-verified": 1076,
+    "claim-on-source": 1067,
+    "source-reachable": 1053,
+    "successor-valid": 798,
+    "date-on-source": 736,
+    "rule-cases": 171,
+    "no-duplicate": 158,
+    "no-conflict": 131,
+    "range-sane": 112
+  },
+  "outsidePriorBacklogHeld": [],
+  "liveQueue": {
+    "previousRun": 48306191299,
+    "distinctInspectedRules": 241,
+    "fullCycleConfirmed": false
+  }
+}

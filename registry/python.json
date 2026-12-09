@@ -15882,22 +15882,22 @@
         {
           "title": "avro-python3 on PyPI",
           "url": "https://pypi.org/project/avro-python3/",
-          "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20260710133211id_/https://pypi.org/project/avro-python3/",
-          "archivedAt": "2026-07-10"
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/4efc2d520265ce3a16a64d4e338cfdedbac8b3b57a5a34405b967d8131d632ed.snapshot",
+          "archivedAt": "2026-12-09"
         },
         {
           "title": "avro-python3 latest release metadata",
           "url": "https://pypi.org/pypi/avro-python3/json",
-          "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20260704185646id_/https://pypi.org/pypi/avro-python3/json",
-          "archivedAt": "2026-07-04"
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/b27acd0d224fd546aef395502624bf27b0ff49814ef2ac48fc8c876d2531260e.snapshot",
+          "archivedAt": "2026-12-09"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "reviewers": [
           "codex-agent"
         ],
@@ -15908,35 +15908,72 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "registry-v2@2"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "pypi-source-review@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "wayback-replay@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "The Inactive classifier applies to the current project metadata and gives no effective deprecation date.",
+      "confidence": "confirmed",
       "x-pypi": {
         "evidence": {
           "version": "1.10.2",
@@ -15976,22 +16013,22 @@
         {
           "title": "bleach on PyPI",
           "url": "https://pypi.org/project/bleach/",
-          "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20261116092659id_/https://pypi.org/project/bleach/",
-          "archivedAt": "2026-11-16"
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/15967055ceda4c44152c89c0e5ebb0572c3c43f935c030c2c1585a660fda0984.snapshot",
+          "archivedAt": "2026-12-09"
         },
         {
           "title": "bleach latest release metadata",
           "url": "https://pypi.org/pypi/bleach/json",
-          "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20260619071054id_/https://pypi.org/pypi/bleach/json",
-          "archivedAt": "2026-06-19"
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/fcc0fb375af179890d8004f092ed91942dd5521f824ff511efe5dc85e2f12da1.snapshot",
+          "archivedAt": "2026-12-09"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "reviewers": [
           "codex-agent"
         ],
@@ -16002,35 +16039,72 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "registry-v2@2"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "pypi-source-review@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "wayback-replay@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "The Inactive classifier applies to the current project metadata and gives no effective deprecation date.",
+      "confidence": "confirmed",
       "x-pypi": {
         "evidence": {
           "version": "6.4.0",
@@ -16156,22 +16230,22 @@
         {
           "title": "google-generativeai on PyPI",
           "url": "https://pypi.org/project/google-generativeai/",
-          "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20261029212145id_/https://pypi.org/project/google-generativeai/",
-          "archivedAt": "2026-10-29"
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/cd9d42b4f384ad290329be2a221a2eda35f581c4e414239bfc18ac1b8b5f52e6.snapshot",
+          "archivedAt": "2026-12-09"
         },
         {
           "title": "google-generativeai latest release metadata",
           "url": "https://pypi.org/pypi/google-generativeai/json",
-          "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20260711104818id_/https://pypi.org/pypi/google-generativeai/json",
-          "archivedAt": "2026-07-11"
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/d5c5a40ad0304aee137bded25dc3ba2cc2d966c996854860ce90dae80587c61c.snapshot",
+          "archivedAt": "2026-12-09"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "reviewers": [
           "codex-agent"
         ],
@@ -16182,35 +16256,72 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "registry-v2@2"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "pypi-source-review@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "wayback-replay@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "The Inactive classifier applies to the current project metadata and gives no effective deprecation date.",
+      "confidence": "confirmed",
       "x-pypi": {
         "evidence": {
           "version": "0.8.6",
@@ -16539,29 +16650,29 @@
         {
           "title": "opentracing on PyPI",
           "url": "https://pypi.org/project/opentracing/",
-          "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20261205194808id_/https://pypi.org/project/opentracing/",
-          "archivedAt": "2026-12-05"
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/4c2e2f4f858c3bf6f40fa8f5d67c6d3905b77ebba3b8449efe3bcf78f0d9e28c.snapshot",
+          "archivedAt": "2026-12-09"
         },
         {
           "title": "opentracing project status (PyPI Simple API)",
           "url": "https://pypi.org/simple/opentracing/",
-          "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20261205195131id_/https://pypi.org/simple/opentracing/",
-          "archivedAt": "2026-12-05"
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/86feed8e75966d45d982c0bbee237480b198dab253e23d840ba6a0ddd8287e8c.snapshot",
+          "archivedAt": "2026-12-09"
         },
         {
           "title": "Project status markers (PEP 792)",
           "url": "https://packaging.python.org/en/latest/specifications/project-status-markers/",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-09",
           "archiveUrl": "https://web.archive.org/web/20261205194637id_/https://packaging.python.org/en/latest/specifications/project-status-markers/",
           "archivedAt": "2026-12-05"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "reviewers": [
           "codex-agent"
         ],
@@ -16572,31 +16683,69 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "registry-v2@2"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "pypi-source-review@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "wayback-replay@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
       "x-python": {
@@ -16607,8 +16756,7 @@
         "reason": "sole-publisher",
         "note": "PyPI is the sole publisher of this project status marker."
       },
-      "confidence": "likely",
-      "confidenceNote": "The archived PyPI Simple status confirms the marker. It does not publish an effective date.",
+      "confidence": "confirmed",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://pypi.org/simple/opentracing/",
@@ -16632,29 +16780,29 @@
         {
           "title": "rsa on PyPI",
           "url": "https://pypi.org/project/rsa/",
-          "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20261108212921id_/https://pypi.org/project/rsa/",
-          "archivedAt": "2026-11-08"
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/599198474df3a7b73a9fa79801961cb5c28ec381083c42fa3e534d1585fb1677.snapshot",
+          "archivedAt": "2026-12-09"
         },
         {
           "title": "rsa project status (PyPI Simple API)",
           "url": "https://pypi.org/simple/rsa/",
-          "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20261205194424id_/https://pypi.org/simple/rsa/",
-          "archivedAt": "2026-12-05"
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/bca1c1887c8e56a42ec17a81fd5c2897f099ffbb93c292f5251c8486b266e7be.snapshot",
+          "archivedAt": "2026-12-09"
         },
         {
           "title": "Project status markers (PEP 792)",
           "url": "https://packaging.python.org/en/latest/specifications/project-status-markers/",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-09",
           "archiveUrl": "https://web.archive.org/web/20261205194637id_/https://packaging.python.org/en/latest/specifications/project-status-markers/",
           "archivedAt": "2026-12-05"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "reviewers": [
           "codex-agent"
         ],
@@ -16665,31 +16813,69 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "registry-v2@2"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "pypi-source-review@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "wayback-replay@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
       "x-python": {
@@ -16700,8 +16886,7 @@
         "reason": "sole-publisher",
         "note": "PyPI is the sole publisher of this project status marker."
       },
-      "confidence": "likely",
-      "confidenceNote": "The archived PyPI Simple status confirms the marker. It does not publish an effective date.",
+      "confidence": "confirmed",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://pypi.org/simple/rsa/",
@@ -16725,15 +16910,15 @@
         {
           "title": "apify-shared latest release metadata",
           "url": "https://pypi.org/pypi/apify-shared/json",
-          "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20260702202543/https://pypi.org/pypi/apify-shared/json",
-          "archivedAt": "2026-07-02"
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/facdf94e61bee777fb820212f4dcb404a687222733acc118fc013c6b9fee3776.snapshot",
+          "archivedAt": "2026-12-09"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "reviewers": [
           "codex-agent"
         ],
@@ -16744,29 +16929,72 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "registry-v2@2"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "pypi-source-review@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "PyPI’s latest-release metadata contains the Inactive classifier without an effective deprecation date.",
+      "confidence": "confirmed",
       "x-pypi": {
         "evidence": {
           "version": "2.3.0",
@@ -16982,15 +17210,15 @@
         {
           "title": "azure-mgmt-scheduler latest release metadata",
           "url": "https://pypi.org/pypi/azure-mgmt-scheduler/json",
-          "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20260623211241/https://pypi.org/pypi/azure-mgmt-scheduler/json",
-          "archivedAt": "2026-06-23"
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/1977f823aa9275427eb904b73f31f41a49340d66c61fe555c2a203d7a43d53f6.snapshot",
+          "archivedAt": "2026-12-09"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "reviewers": [
           "codex-agent"
         ],
@@ -17001,29 +17229,72 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "registry-v2@2"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "pypi-source-review@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "PyPI’s latest-release metadata contains the Inactive classifier without an effective deprecation date.",
+      "confidence": "confirmed",
       "x-pypi": {
         "evidence": {
           "version": "7.0.0",
@@ -17063,15 +17334,15 @@
         {
           "title": "azure-mgmt latest release metadata",
           "url": "https://pypi.org/pypi/azure-mgmt/json",
-          "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20260623091358/https://pypi.org/pypi/azure-mgmt/json",
-          "archivedAt": "2026-06-23"
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/abc42d6cd07beaf21a6f0e05b3df80b1f6b74c784985912b6bb82ee61f026612.snapshot",
+          "archivedAt": "2026-12-09"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "reviewers": [
           "codex-agent"
         ],
@@ -17082,29 +17353,72 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "registry-v2@2"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "pypi-source-review@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "PyPI’s latest-release metadata contains the Inactive classifier without an effective deprecation date.",
+      "confidence": "confirmed",
       "x-pypi": {
         "evidence": {
           "version": "5.0.0",
@@ -17306,15 +17620,15 @@
         {
           "title": "bumpversion latest release metadata",
           "url": "https://pypi.org/pypi/bumpversion/json",
-          "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20260623191717/https://pypi.org/pypi/bumpversion/json",
-          "archivedAt": "2026-06-23"
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/67353c71fb1e6dc8630f2d5f46291523757bf24cb12360496d976ada7e449579.snapshot",
+          "archivedAt": "2026-12-09"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "reviewers": [
           "codex-agent"
         ],
@@ -17325,29 +17639,72 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "registry-v2@2"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "pypi-source-review@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "PyPI’s latest-release metadata contains the Inactive classifier without an effective deprecation date.",
+      "confidence": "confirmed",
       "x-pypi": {
         "evidence": {
           "version": "0.6.0",
@@ -17559,15 +17916,15 @@
         {
           "title": "msrestazure latest release metadata",
           "url": "https://pypi.org/pypi/msrestazure/json",
-          "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20260701070713/https://pypi.org/pypi/msrestazure/json",
-          "archivedAt": "2026-07-01"
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/89bbaabcd0f07792ba3bfc42b9d6095acf1635b9a56b75d4c5674a8e2d106933.snapshot",
+          "archivedAt": "2026-12-09"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "reviewers": [
           "codex-agent"
         ],
@@ -17578,29 +17935,72 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "registry-v2@2"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "pypi-source-review@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "PyPI’s latest-release metadata contains the Inactive classifier without an effective deprecation date.",
+      "confidence": "confirmed",
       "x-pypi": {
         "evidence": {
           "version": "0.6.4.post1",
@@ -17728,15 +18128,15 @@
         {
           "title": "oauth2client latest release metadata",
           "url": "https://pypi.org/pypi/oauth2client/json",
-          "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20241018070044/https://pypi.org/pypi/oauth2client/json",
-          "archivedAt": "2024-10-18"
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/138499d2062e9b3543193c9071f91b49eae13d4f5f4438959d64be0a6ba63d5e.snapshot",
+          "archivedAt": "2026-12-09"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "reviewers": [
           "codex-agent"
         ],
@@ -17747,29 +18147,72 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "registry-v2@2"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "pypi-source-review@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "PyPI’s latest-release metadata contains the Inactive classifier without an effective deprecation date.",
+      "confidence": "confirmed",
       "x-pypi": {
         "evidence": {
           "version": "4.1.3",
@@ -17817,15 +18260,15 @@
         {
           "title": "pynvml latest release metadata",
           "url": "https://pypi.org/pypi/pynvml/json",
-          "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20260715214841/https://pypi.org/pypi/pynvml/json",
-          "archivedAt": "2026-07-15"
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/3a8de1ce65d959f216386503c28655fc0cf010d091b802f7431a7129e4453686.snapshot",
+          "archivedAt": "2026-12-09"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "reviewers": [
           "codex-agent"
         ],
@@ -17836,29 +18279,72 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "registry-v2@2"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "pypi-source-review@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "PyPI’s latest-release metadata contains the Inactive classifier without an effective deprecation date.",
+      "confidence": "confirmed",
       "x-pypi": {
         "evidence": {
           "version": "13.0.1",
@@ -17902,15 +18388,15 @@
         {
           "title": "pytest-forked latest release metadata",
           "url": "https://pypi.org/pypi/pytest-forked/json",
-          "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20260625232514/https://pypi.org/pypi/pytest-forked/json",
-          "archivedAt": "2026-06-25"
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/ff98caebf7baa9f6adaa1836aeb46e1bae134dc2dfb0aea9e9ca02f971d1676e.snapshot",
+          "archivedAt": "2026-12-09"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "reviewers": [
           "codex-agent"
         ],
@@ -17921,29 +18407,72 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "registry-v2@2"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "pypi-source-review@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "PyPI’s latest-release metadata contains the Inactive classifier without an effective deprecation date.",
+      "confidence": "confirmed",
       "x-pypi": {
         "evidence": {
           "version": "1.7.5",
@@ -17983,15 +18512,15 @@
         {
           "title": "python-chess latest release metadata",
           "url": "https://pypi.org/pypi/python-chess/json",
-          "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20260716030222/https://pypi.org/pypi/python-chess/json",
-          "archivedAt": "2026-07-16"
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/7af6b69bf95d9926c35cd77c453d36ab4d7d2a4db4bb5b3403885eab14f4c1ec.snapshot",
+          "archivedAt": "2026-12-09"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "reviewers": [
           "codex-agent"
         ],
@@ -18002,29 +18531,72 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "registry-v2@2"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "pypi-source-review@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "PyPI’s latest-release metadata contains the Inactive classifier without an effective deprecation date.",
+      "confidence": "confirmed",
       "x-pypi": {
         "evidence": {
           "version": "1.999",
@@ -18152,15 +18724,15 @@
         {
           "title": "supafunc latest release metadata",
           "url": "https://pypi.org/pypi/supafunc/json",
-          "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20260717184830/https://pypi.org/pypi/supafunc/json",
-          "archivedAt": "2026-07-17"
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/114cdfe211dfaf9cd22f0615f939fdcea3c07ba32359dc5b1725e7880dd96a42.snapshot",
+          "archivedAt": "2026-12-09"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "reviewers": [
           "codex-agent"
         ],
@@ -18171,29 +18743,72 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "registry-v2@2"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "pypi-source-review@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "PyPI’s latest-release metadata contains the Inactive classifier without an effective deprecation date.",
+      "confidence": "confirmed",
       "x-pypi": {
         "evidence": {
           "version": "0.10.2",
@@ -18236,15 +18851,15 @@
         {
           "title": "svgwrite latest release metadata",
           "url": "https://pypi.org/pypi/svgwrite/json",
-          "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20260626133207/https://pypi.org/pypi/svgwrite/json",
-          "archivedAt": "2026-06-26"
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/c0b220af2f1063d8ee9f8afbc722081f5d76c884c30462a7ccfd983f28fb30d8.snapshot",
+          "archivedAt": "2026-12-09"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "reviewers": [
           "codex-agent"
         ],
@@ -18255,29 +18870,72 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "registry-v2@2"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "pypi-source-review@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "PyPI’s latest-release metadata contains the Inactive classifier without an effective deprecation date.",
+      "confidence": "confirmed",
       "x-pypi": {
         "evidence": {
           "version": "1.4.3",
@@ -18317,22 +18975,22 @@
         {
           "title": "adal project status (PyPI Simple API)",
           "url": "https://pypi.org/simple/adal/",
-          "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20250709212202/https://pypi.org/simple/adal/",
-          "archivedAt": "2025-07-09"
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/d682e8511fbbf7489807dd87c324610d0aa7749a75c249d520084e322a71cf06.snapshot",
+          "archivedAt": "2026-12-09"
         },
         {
           "title": "adal publisher metadata on PyPI",
           "url": "https://pypi.org/pypi/adal/json",
-          "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20260618164447/https://pypi.org/pypi/adal/json",
-          "archivedAt": "2026-06-18"
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/2d29e04021fe7a9ccb1766995fdf128143c06a9057eb8b20884cf4d76e841887.snapshot",
+          "archivedAt": "2026-12-09"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "reviewers": [
           "codex-agent"
         ],
@@ -18343,25 +19001,69 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "registry-v2@2"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "pypi-source-review@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
       "x-python": {
@@ -18375,8 +19077,7 @@
           "kind": "successor"
         }
       ],
-      "confidence": "likely",
-      "confidenceNote": "PyPI’s Simple API identifies the project as archived without an effective date.",
+      "confidence": "confirmed",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://pypi.org/simple/adal/",
@@ -18396,15 +19097,15 @@
         {
           "title": "aioredis project status (PyPI Simple API)",
           "url": "https://pypi.org/simple/aioredis/",
-          "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20250709221822/https://pypi.org/simple/aioredis/",
-          "archivedAt": "2025-07-09"
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/2fded3f7b9f3f20bdf051c25d2e5b7ae05bbd177b0a5e88038bb25a3a7043b7d.snapshot",
+          "archivedAt": "2026-12-09"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "reviewers": [
           "codex-agent"
         ],
@@ -18415,33 +19116,76 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "registry-v2@2"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "pypi-source-review@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
       "x-python": {
         "kind": "package",
         "package": "aioredis"
       },
-      "confidence": "likely",
-      "confidenceNote": "PyPI’s Simple API identifies the project as archived without an effective date.",
+      "confidence": "confirmed",
       "singleSource": {
         "reason": "sole-publisher",
         "note": "PyPI is the sole publisher of this project status marker."
@@ -18469,15 +19213,15 @@
         {
           "title": "asyncio-mqtt project status (PyPI Simple API)",
           "url": "https://pypi.org/simple/asyncio-mqtt/",
-          "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20261205195743id_/https://pypi.org/simple/asyncio-mqtt/",
-          "archivedAt": "2026-12-05"
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/8e5e48a1d0bebfd70134000264df4536dfcf371f8b8a3e74d207b692922e95bb.snapshot",
+          "archivedAt": "2026-12-09"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "reviewers": [
           "codex-agent"
         ],
@@ -18488,39 +19232,76 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "registry-v2@2"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "pypi-source-review@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "wayback-replay@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
       "x-python": {
         "kind": "package",
         "package": "asyncio-mqtt"
       },
-      "confidence": "likely",
-      "confidenceNote": "PyPI’s Simple API identifies the project as archived without an effective date.",
+      "confidence": "confirmed",
       "singleSource": {
         "reason": "sole-publisher",
         "note": "PyPI is the sole publisher of this project status marker."
@@ -18627,22 +19408,22 @@
         {
           "title": "azure-loganalytics project status (PyPI Simple API)",
           "url": "https://pypi.org/simple/azure-loganalytics/",
-          "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20250709222531/https://pypi.org/simple/azure-loganalytics/",
-          "archivedAt": "2025-07-09"
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/7eb0b681a84e963a2961777ace09ac53be07005d5f0edbf5f75516a7121164cb.snapshot",
+          "archivedAt": "2026-12-09"
         },
         {
           "title": "azure-loganalytics publisher metadata on PyPI",
           "url": "https://pypi.org/pypi/azure-loganalytics/json",
-          "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20260623092235/https://pypi.org/pypi/azure-loganalytics/json",
-          "archivedAt": "2026-06-23"
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/c42ce216807fe3f373f412a2cf81723a62816c78b39a91b1b4bd95c7a2508b67.snapshot",
+          "archivedAt": "2026-12-09"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "reviewers": [
           "codex-agent"
         ],
@@ -18653,25 +19434,69 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "registry-v2@2"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "pypi-source-review@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
       "x-python": {
@@ -18685,8 +19510,7 @@
           "kind": "successor"
         }
       ],
-      "confidence": "likely",
-      "confidenceNote": "PyPI’s Simple API identifies the project as archived without an effective date.",
+      "confidence": "confirmed",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://pypi.org/simple/azure-loganalytics/",
@@ -18706,15 +19530,15 @@
         {
           "title": "botbuilder-core project status (PyPI Simple API)",
           "url": "https://pypi.org/simple/botbuilder-core/",
-          "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20250709211618/https://pypi.org/simple/botbuilder-core/",
-          "archivedAt": "2025-07-09"
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/0d05c74d2293187f460a2a944bd697dafc4feabad29cf916b1a292567e7a3d22.snapshot",
+          "archivedAt": "2026-12-09"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "reviewers": [
           "codex-agent"
         ],
@@ -18725,33 +19549,76 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "registry-v2@2"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "pypi-source-review@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
       "x-python": {
         "kind": "package",
         "package": "botbuilder-core"
       },
-      "confidence": "likely",
-      "confidenceNote": "PyPI’s Simple API identifies the project as archived without an effective date.",
+      "confidence": "confirmed",
       "singleSource": {
         "reason": "sole-publisher",
         "note": "PyPI is the sole publisher of this project status marker."
@@ -18779,15 +19646,15 @@
         {
           "title": "botbuilder-schema project status (PyPI Simple API)",
           "url": "https://pypi.org/simple/botbuilder-schema/",
-          "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20250709214206/https://pypi.org/simple/botbuilder-schema/",
-          "archivedAt": "2025-07-09"
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/9074a2da789ef826388b929eddb28401cae2aa51646a95a0deff5182f6c25fde.snapshot",
+          "archivedAt": "2026-12-09"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "reviewers": [
           "codex-agent"
         ],
@@ -18798,33 +19665,76 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "registry-v2@2"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "pypi-source-review@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
       "x-python": {
         "kind": "package",
         "package": "botbuilder-schema"
       },
-      "confidence": "likely",
-      "confidenceNote": "PyPI’s Simple API identifies the project as archived without an effective date.",
+      "confidence": "confirmed",
       "singleSource": {
         "reason": "sole-publisher",
         "note": "PyPI is the sole publisher of this project status marker."
@@ -18852,15 +19762,15 @@
         {
           "title": "botframework-connector project status (PyPI Simple API)",
           "url": "https://pypi.org/simple/botframework-connector/",
-          "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20250709220959/https://pypi.org/simple/botframework-connector/",
-          "archivedAt": "2025-07-09"
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/dbe6804480724d9c444f9d2c78071d0bd5852820bb791f25585f211cae3433fd.snapshot",
+          "archivedAt": "2026-12-09"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "reviewers": [
           "codex-agent"
         ],
@@ -18871,33 +19781,76 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "registry-v2@2"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "pypi-source-review@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
       "x-python": {
         "kind": "package",
         "package": "botframework-connector"
       },
-      "confidence": "likely",
-      "confidenceNote": "PyPI’s Simple API identifies the project as archived without an effective date.",
+      "confidence": "confirmed",
       "singleSource": {
         "reason": "sole-publisher",
         "note": "PyPI is the sole publisher of this project status marker."
@@ -18925,20 +19878,22 @@
         {
           "title": "braintrust-langchain project status (PyPI Simple API)",
           "url": "https://pypi.org/simple/braintrust-langchain/",
-          "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20250709212432/https://pypi.org/simple/braintrust-langchain/",
-          "archivedAt": "2025-07-09"
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/e2afcdb312f4a7f4a54b8b75d53842bac2001f90e08997e8d1ebdf41b78d88b7.snapshot",
+          "archivedAt": "2026-12-09"
         },
         {
           "title": "braintrust-langchain publisher metadata on PyPI",
           "url": "https://pypi.org/pypi/braintrust-langchain/json",
-          "accessedAt": "2026-12-05"
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/019fba23a4e3a69ea5bbf2095609508a9541a0279780b1c6cf9de918aa0e8679.snapshot"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "reviewers": [
           "codex-agent"
         ],
@@ -18949,25 +19904,69 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "registry-v2@2"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "pypi-source-review@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
       "x-python": {
@@ -18981,8 +19980,7 @@
           "kind": "successor"
         }
       ],
-      "confidence": "likely",
-      "confidenceNote": "PyPI’s Simple API identifies the project as archived without an effective date.",
+      "confidence": "confirmed",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://pypi.org/simple/braintrust-langchain/",
@@ -19002,15 +20000,15 @@
         {
           "title": "brotlipy project status (PyPI Simple API)",
           "url": "https://pypi.org/simple/brotlipy/",
-          "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20250709220051/https://pypi.org/simple/brotlipy/",
-          "archivedAt": "2025-07-09"
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/0fdcb95b82db4bfbd3d74d603e6d9737fc0eaa079ad0e15076659bd0ff09c314.snapshot",
+          "archivedAt": "2026-12-09"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "reviewers": [
           "codex-agent"
         ],
@@ -19021,33 +20019,76 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "registry-v2@2"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "pypi-source-review@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
       "x-python": {
         "kind": "package",
         "package": "brotlipy"
       },
-      "confidence": "likely",
-      "confidenceNote": "PyPI’s Simple API identifies the project as archived without an effective date.",
+      "confidence": "confirmed",
       "singleSource": {
         "reason": "sole-publisher",
         "note": "PyPI is the sole publisher of this project status marker."
@@ -19075,22 +20116,22 @@
         {
           "title": "compact-json project status (PyPI Simple API)",
           "url": "https://pypi.org/simple/compact-json/",
-          "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20260301123333/https://pypi.org/simple/compact-json/",
-          "archivedAt": "2026-03-01"
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/2b801f038b72891a4767ac07dd0fce1c93360560d0101c4ccd1570becd711065.snapshot",
+          "archivedAt": "2026-12-09"
         },
         {
           "title": "compact-json publisher metadata on PyPI",
           "url": "https://pypi.org/pypi/compact-json/json",
-          "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20260707190244/https://pypi.org/pypi/compact-json/json",
-          "archivedAt": "2026-07-07"
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/c73075052b0ac29dc983224277ca432d2049670be8f3cb79fd55ea34a9c6e293.snapshot",
+          "archivedAt": "2026-12-09"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "reviewers": [
           "codex-agent"
         ],
@@ -19101,25 +20142,69 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "registry-v2@2"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "pypi-source-review@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
       "x-python": {
@@ -19133,8 +20218,7 @@
           "kind": "successor"
         }
       ],
-      "confidence": "likely",
-      "confidenceNote": "PyPI’s Simple API identifies the project as archived without an effective date.",
+      "confidence": "confirmed",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://pypi.org/simple/compact-json/",
@@ -19318,15 +20402,15 @@
         {
           "title": "langchain-community project status (PyPI Simple API)",
           "url": "https://pypi.org/simple/langchain-community/",
-          "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20250709220342/https://pypi.org/simple/langchain-community/",
-          "archivedAt": "2025-07-09"
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/964c4736f1d9604fc352dddaff841b5557f1cc3c005370de17a43e4c1caeb801.snapshot",
+          "archivedAt": "2026-12-09"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "reviewers": [
           "codex-agent"
         ],
@@ -19337,33 +20421,76 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "registry-v2@2"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "pypi-source-review@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
       "x-python": {
         "kind": "package",
         "package": "langchain-community"
       },
-      "confidence": "likely",
-      "confidenceNote": "PyPI’s Simple API identifies the project as archived without an effective date.",
+      "confidence": "confirmed",
       "singleSource": {
         "reason": "sole-publisher",
         "note": "PyPI is the sole publisher of this project status marker."
@@ -19391,15 +20518,15 @@
         {
           "title": "langchain-experimental project status (PyPI Simple API)",
           "url": "https://pypi.org/simple/langchain-experimental/",
-          "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20250709215152/https://pypi.org/simple/langchain-experimental/",
-          "archivedAt": "2025-07-09"
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/3d9b6a7a8693f7f2e48e396cac8f44769a8a251ee3dbe29e88346922de4bd803.snapshot",
+          "archivedAt": "2026-12-09"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "reviewers": [
           "codex-agent"
         ],
@@ -19410,33 +20537,76 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "registry-v2@2"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "pypi-source-review@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
       "x-python": {
         "kind": "package",
         "package": "langchain-experimental"
       },
-      "confidence": "likely",
-      "confidenceNote": "PyPI’s Simple API identifies the project as archived without an effective date.",
+      "confidence": "confirmed",
       "singleSource": {
         "reason": "sole-publisher",
         "note": "PyPI is the sole publisher of this project status marker."
@@ -19464,22 +20634,22 @@
         {
           "title": "plotly-express project status (PyPI Simple API)",
           "url": "https://pypi.org/simple/plotly-express/",
-          "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20250709220557/https://pypi.org/simple/plotly-express/",
-          "archivedAt": "2025-07-09"
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/091d458f60fbeb21bdbc5f20256cc3608a55c2941a5a2029350e3cc311ae6f21.snapshot",
+          "archivedAt": "2026-12-09"
         },
         {
           "title": "plotly-express publisher metadata on PyPI",
           "url": "https://pypi.org/pypi/plotly-express/json",
-          "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20241019212441/https://pypi.org/pypi/plotly-express/json",
-          "archivedAt": "2024-10-19"
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/60c3ac353ddf94c8a034e4c176f2aa10cede234126b2373235a9323ddb1da33d.snapshot",
+          "archivedAt": "2026-12-09"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "reviewers": [
           "codex-agent"
         ],
@@ -19490,25 +20660,69 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "registry-v2@2"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "pypi-source-review@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
       "x-python": {
@@ -19524,8 +20738,7 @@
           "note": "Use plotly.express, included in Plotly.py 4 and later."
         }
       ],
-      "confidence": "likely",
-      "confidenceNote": "PyPI’s Simple API identifies the project as archived without an effective date.",
+      "confidence": "confirmed",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://pypi.org/simple/plotly-express/",
@@ -19625,22 +20838,22 @@
         {
           "title": "verspec project status (PyPI Simple API)",
           "url": "https://pypi.org/simple/verspec/",
-          "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20250709224551/https://pypi.org/simple/verspec/",
-          "archivedAt": "2025-07-09"
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/93463fa906e0bfde3900cef092ea8f93c845efb258acb15f9a82d8ab5b023cee.snapshot",
+          "archivedAt": "2026-12-09"
         },
         {
           "title": "verspec publisher metadata on PyPI",
           "url": "https://pypi.org/pypi/verspec/json",
-          "accessedAt": "2026-12-05",
-          "archiveUrl": "https://web.archive.org/web/20241018083045/https://pypi.org/pypi/verspec/json",
-          "archivedAt": "2024-10-18"
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/635b6e94b0a5b3453444695ebe733006303a17ab5180b2b7a87d9b00060aaa4c.snapshot",
+          "archivedAt": "2026-12-09"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "reviewers": [
           "codex-agent"
         ],
@@ -19651,25 +20864,69 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "registry-v2@2"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "pypi-source-review@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
       "x-python": {
@@ -19683,8 +20940,7 @@
           "kind": "successor"
         }
       ],
-      "confidence": "likely",
-      "confidenceNote": "PyPI’s Simple API identifies the project as archived without an effective date.",
+      "confidence": "confirmed",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://pypi.org/simple/verspec/",

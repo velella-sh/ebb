@@ -11,7 +11,7 @@ import { gateSets, gateVersion, requiredGates } from "../../tools/rule-checks/ga
 import { recordMachineTrail } from "../../tools/rule-checks/machine/backfill.js";
 import { recordedClaimPointers, registryClaim, type Capture } from "../../tools/rule-checks/machine/claim.js";
 import { machineGates } from "../../tools/rule-checks/machine/run.js";
-import { vendorClaim } from "../../tools/rule-checks/machine/vendor.js";
+import { documentedVendorPhases, vendorClaim } from "../../tools/rule-checks/machine/vendor.js";
 import { gateTrailIssues } from "../../tools/rule-checks/trail.js";
 import type { Locators } from "../../tools/vendor-drift/locator.js";
 
@@ -119,7 +119,7 @@ test("the versioned map covers both rule kinds and dated claims", () => {
     "no-duplicate",
     "successor-valid",
   ];
-  assert.equal(gateVersion, "ebb-gates@5");
+  assert.equal(gateVersion, "ebb-gates@6");
   for (const kind of Object.keys(gateSets) as (keyof typeof gateSets)[]) {
     assert.deepEqual(requiredGates(kind, {}), undated);
     assert.deepEqual(requiredGates(kind, { deadline: at }), [...undated, "date-on-source"]);
@@ -169,6 +169,7 @@ test("changes to gate logic require a new version and fingerprint", async () => 
     "tools/vendor-drift/extract.ts",
   ];
   const digests: Record<string, string> = {
+    "ebb-gates@6": "f3d4b2f9a0a61339b29f425894df99c76476fc7fed519bcb61e754164026bf1d",
     "ebb-gates@5": "b91b2549420aded8e527a0c2554ae597244c15f1035fad84a378cd54b50fd447",
     "ebb-gates@4": "09fb215ee568a3a55788e441d46bbda3c53ac017a98cfb9cb2199d2e9f50ae99",
     "ebb-gates@3": "98ebb07e9b5abbeabcbbe9e918c6855e51d778c5d15d402577da0286b1fc24f5",
@@ -323,6 +324,33 @@ for (const { file, purl, range, event, date, line, locator } of vendorSnapshots)
   });
 }
 
+test("vendor-dated PHP phases can share one release range only with independent phase dates", () => {
+  const url = "https://www.php.net/supported-versions.php";
+  const body =
+    "<table><tr><th>Branch</th><th>Active Support Until</th><th>Security Support Until</th></tr>" +
+    "<tr><td>8.3</td><td>31 Dec 2025</td><td>31 Dec 2027</td></tr></table>";
+  const captures = new Map([[url, capture(url, body)]]);
+  const candidate = rule("pkg:generic/php", "vers:semver/>=8.3.0|<8.4.0", url);
+  const active = { ...candidate, event: "end-of-active-support" as const, deadline: "2025-12-31" };
+  const security = { ...candidate, event: "scheduled-end-of-life" as const, deadline: "2027-12-31" };
+  assert.equal(documentedVendorPhases(active, security, captures), true);
+  assert.equal(documentedVendorPhases(active, { ...security, deadline: "2027-12-30" }, captures), false);
+});
+
+test("the Packagist package flag proves abandonment only for the named package", () => {
+  const url = "https://packagist.org/packages/example/demo.json";
+  const body = JSON.stringify({ package: { name: "example/demo", abandoned: "example/replacement" } });
+  const response = capture(url, body);
+  const captures = new Map([[url, response]]);
+  const claims = [{ url, pointer: "/package/abandoned", sha256: response.sha256 }];
+  const candidate = rule("pkg:composer/example/demo", "vers:composer/*", url);
+  assert.equal(registryClaim(candidate, claims, captures).packageWide, true);
+  assert.equal(
+    registryClaim({ ...candidate, purl: "pkg:composer/example/other" }, claims, captures).location,
+    undefined,
+  );
+});
+
 test("a Go retraction proves its exact closed interval", () => {
   const body = `${original}\nretract [v1.0.0, v1.2.0]\n`;
   const live = capture(go, body);
@@ -333,6 +361,28 @@ test("a Go retraction proves its exact closed interval", () => {
   assert.equal(registryClaim(candidate, refs, captures).packageWide, false);
   assert.ok(registryClaim(candidate, refs, captures).location);
   assert.equal(registryClaim({ ...candidate, vers: "vers:golang/*" }, refs, captures).location, undefined);
+});
+
+test("a compact npm archive must agree with the publisher's recorded version flags", async () => {
+  const url = "https://registry.npmjs.org/example";
+  const body = JSON.stringify({
+    url,
+    name: "example",
+    upstreamSha256: "b".repeat(64),
+    versions: { "1.0.0": { deprecated: "Retired" } },
+  });
+  const digest = createHash("sha256").update(body).digest("hex");
+  const pin = `https://raw.githubusercontent.com/velella-sh/ebb/${"a".repeat(40)}/importer-evidence/reverify/${at}/${digest}.snapshot`;
+  const candidate = rule("pkg:npm/example", "vers:npm/1.0.0", url);
+  candidate.sources[0] = { ...candidate.sources[0]!, archiveUrl: pin, archivedAt: at };
+  const archived = capture(pin, body);
+  const run = async (deprecated: string) => {
+    const live = capture(url, JSON.stringify({ name: "example", versions: { "1.0.0": { deprecated }, "2.0.0": {} } }));
+    const evaluate = await machineGates(".", [candidate], at, { captures: [live, archived], claims: {} });
+    return evaluate(candidate, true).find(({ entry }) => entry.check === "archive-verified")?.entry.result;
+  };
+  assert.equal(await run("Retired"), "pass");
+  assert.equal(await run("Different publisher flag"), "fail");
 });
 
 test("a pinned NuGet recording must bind the same registry response bytes and date", async () => {

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+    <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>Building Lambda Event Functions with Node.js - AWS Lambda</title><meta name="viewport" content="width=device-width,initial-scale=1" /><meta name="assets_root" content="/assets" /><meta name="target_state" content="lambda-nodejs" /><meta name="default_state" content="lambda-nodejs" /><link rel="icon" type="image/ico" href="/assets/images/favicon.ico" /><link rel="shortcut icon" type="image/ico" href="/assets/images/favicon.ico" /><link rel="canonical" href="https://docs.aws.amazon.com/lambda/latest/dg/lambda-nodejs.html" /><link rel="alternate" type="text/markdown" href="https://docs.aws.amazon.com/lambda/latest/dg/lambda-nodejs.md" title="Markdown version" /><meta name="description" content="Run Node.js code in Lambda Event Functions. Your code runs in an environment that includes the AWS SDK for JavaScript and credentials from an IAM role that you manage." /><meta name="deployment_region" content="IAD" /><meta name="product" content="AWS Lambda" /><meta name="guide" content="Developer Guide" /><meta name="abstract" content="Lambda is a compute service that lets you run code without provisioning or managing servers." /><meta name="guide-locale" content="en_us" /><meta name="tocs" content="toc-contents.json" /><link rel="canonical" href="https://docs.aws.amazon.com/lambda/latest/dg/lambda-nodejs.html" /><link rel="alternate" href="https://docs.aws.amazon.com/id_id/lambda/latest/dg/lambda-nodejs.html" hreflang="id-id" /><link rel="alternate" href="https://docs.aws.amazon.com/id_id/lambda/latest/dg/lambda-nodejs.html" hreflang="id" /><link rel="alternate" href="https://docs.aws.amazon.com/de_de/lambda/latest/dg/lambda-nodejs.html" hreflang="de-de" /><link rel="alternate" href="https://docs.aws.amazon.com/de_de/lambda/latest/dg/lambda-nodejs.html" hreflang="de" /><link rel="alternate" href="https://docs.aws.amazon.com/lambda/latest/dg/lambda-nodejs.html" hreflang="en-us" /><link rel="alternate" href="https://docs.aws.amazon.com/lambda/latest/dg/lambda-nodejs.html" hreflang="en" /><link rel="alternate" href="https://docs.aws.amazon.com/es_es/lambda/latest/dg/lambda-nodejs.html" hreflang="es-es" /><link rel="alternate" href="https://docs.aws.amazon.com/es_es/lambda/latest/dg/lambda-nodejs.html" hreflang="es" /><link rel="alternate" href="https://docs.aws.amazon.com/fr_fr/lambda/latest/dg/lambda-nodejs.html" hreflang="fr-fr" /><link rel="alternate" href="https://docs.aws.amazon.com/fr_fr/lambda/latest/dg/lambda-nodejs.html" hreflang="fr" /><link rel="alternate" href="https://docs.aws.amazon.com/it_it/lambda/latest/dg/lambda-nodejs.html" hreflang="it-it" /><link rel="alternate" href="https://docs.aws.amazon.com/it_it/lambda/latest/dg/lambda-nodejs.html" hreflang="it" /><link rel="alternate" href="https://docs.aws.amazon.com/ja_jp/lambda/latest/dg/lambda-nodejs.html" hreflang="ja-jp" /><link rel="alternate" href="https://docs.aws.amazon.com/ja_jp/lambda/latest/dg/lambda-nodejs.html" hreflang="ja" /><link rel="alternate" href="https://docs.aws.amazon.com/ko_kr/lambda/latest/dg/lambda-nodejs.html" hreflang="ko-kr" /><link rel="alternate" href="https://docs.aws.amazon.com/ko_kr/lambda/latest/dg/lambda-nodejs.html" hreflang="ko" /><link rel="alternate" href="https://docs.aws.amazon.com/pt_br/lambda/latest/dg/lambda-nodejs.html" hreflang="pt-br" /><link rel="alternate" href="https://docs.aws.amazon.com/pt_br/lambda/latest/dg/lambda-nodejs.html" hreflang="pt" /><link rel="alternate" href="https://docs.aws.amazon.com/zh_cn/lambda/latest/dg/lambda-nodejs.html" hreflang="zh-cn" /><link rel="alternate" href="https://docs.aws.amazon.com/zh_tw/lambda/latest/dg/lambda-nodejs.html" hreflang="zh-tw" /><link rel="alternate" href="https://docs.aws.amazon.com/lambda/latest/dg/lambda-nodejs.html" hreflang="x-default" /><meta name="feedback-item" content="Lambda" /><meta name="this_doc_product" content="AWS Lambda" /><meta name="this_doc_guide" content="Developer Guide" /><head xmlns="http://www.w3.org/1999/xhtml"> <script defer="" src="/assets/r/awsdocs-doc-page.2.0.0.js"></script><link href="/assets/r/awsdocs-doc-page.2.0.0.css" rel="stylesheet"/></head>
+<script defer="" id="awsc-panorama-bundle" type="text/javascript" src="https://prod.pa.cdn.uis.awsstatic.com/panorama-nav-init.js" data-config="{'appEntity':'aws-documentation','region':'us-east-1','service':'lambda'}"></script><meta id="panorama-serviceSubSection" value="Developer Guide" /><meta id="panorama-serviceConsolePage" value="Building Lambda Event Functions with Node.js" /></head><body class="awsdocs awsui"><div class="awsdocs-container"><p><a href="lambda-nodejs.md">View a markdown version of this page</a></p><awsdocs-header></awsdocs-header><awsui-app-layout id="app-layout" class="awsui-util-no-gutters" ng-controller="ContentController as $ctrl" header-selector="awsdocs-header" navigation-hide="false" navigation-width="$ctrl.navWidth" navigation-open="$ctrl.navOpen" navigation-change="$ctrl.onNavChange($event)" tools-hide="$ctrl.hideTools" tools-width="$ctrl.toolsWidth" tools-open="$ctrl.toolsOpen" tools-change="$ctrl.onToolsChange($event)"><div id="guide-toc" dom-region="navigation"><awsdocs-toc></awsdocs-toc></div><div id="main-column" dom-region="content" tabindex="-1"><awsdocs-view class="awsdocs-view"><div id="awsdocs-content"><head><title>Building Lambda Event Functions with Node.js - AWS Lambda</title><meta name="pdf" content="/pdfs/lambda/latest/dg/lambda-dg.pdf#lambda-nodejs" /><meta name="rss" content="lambda-updates.rss" /><meta name="forums" content="https://repost.aws/tags/TA5uNafDy2TpGNjidWLMSxDw" /><meta name="feedback" content="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=Lambda&amp;topic_url=https://docs.aws.amazon.com/en_us/lambda/latest/dg/lambda-nodejs.html" /><meta name="feedback-yes" content="feedbackyes.html?topic_url=https://docs.aws.amazon.com/en_us/lambda/latest/dg/lambda-nodejs.html" /><meta name="feedback-no" content="feedbackno.html?topic_url=https://docs.aws.amazon.com/en_us/lambda/latest/dg/lambda-nodejs.html" /><meta name="keywords" content="Lambda,AWS Lambda,serverless,serverless applications,cloud computing,compute,function,Event Function,High Availability,js function,javascript Lambda,javascript define function,javascript Lambda function,Lambda node.js" /><script type="application/ld+json">
+{
+    "@context" : "https://schema.org",
+    "@type" : "BreadcrumbList",
+    "itemListElement" : [
+      {
+        "@type" : "ListItem",
+        "position" : 1,
+        "name" : "AWS",
+        "item" : "https://aws.amazon.com"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 2,
+        "name" : "AWS Lambda",
+        "item" : "https://docs.aws.amazon.com/lambda/index.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 3,
+        "name" : "Developer Guide",
+        "item" : "https://docs.aws.amazon.com/lambda/latest/dg"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 4,
+        "name" : "AWS Lambda Event Functions (formerly Lambda functions)",
+        "item" : "https://docs.aws.amazon.com/lambda/latest/dg/lambda-functions-chapter.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 5,
+        "name" : "Programming languages",
+        "item" : "https://docs.aws.amazon.com/lambda/latest/dg/lambda-programming-languages.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 6,
+        "name" : "Building Lambda Event Functions with Node.js",
+        "item" : "https://docs.aws.amazon.com/lambda/latest/dg/lambda-programming-languages.html"
+      }
+    ]
+}
+</script></head><body><div id="main"><div style="display: none"><a href="/pdfs/lambda/latest/dg/lambda-dg.pdf#lambda-nodejs" target="_blank" rel="noopener noreferrer" title="Open PDF"></a></div><div id="breadcrumbs" class="breadcrumb"><a href="/index.html">Documentation</a><a href="/lambda/index.html">AWS Lambda</a><a href="welcome.html">Developer Guide</a></div><div id="page-toc-src"><a href="#nodejs-sdk-included">Runtime-included SDK versions</a><a href="#nodejs-keep-alive">Using keep-alive</a><a href="#nodejs-certificate-loading">CA certificate loading</a><a href="#nodejs-experimental-features">Experimental Node.js features</a></div><div id="main-content" class="awsui-util-container"><div id="main-col-body"><awsdocs-language-banner data-service="$ctrl.pageService"></awsdocs-language-banner><h1 class="topictitle" id="lambda-nodejs">Building Lambda Event Functions with Node.js</h1><div class="awsdocs-page-header-container"><awsdocs-page-header></awsdocs-page-header><awsdocs-filter-selector id="awsdocs-filter-selector"></awsdocs-filter-selector></div><p>You can run JavaScript code with Node.js in AWS Lambda Event Functions. Lambda provides <a href="./lambda-runtimes.html">runtimes</a> for Node.js that run your code to process events. Your code runs
+    in an environment that includes the AWS SDK for JavaScript, with credentials from an AWS Identity and Access Management (IAM) role that you manage. To learn more 
+    about the SDK versions included with the Node.js runtimes, see <a href="#nodejs-sdk-included">Runtime-included SDK versions</a>.</p><p>Lambda supports the following Node.js runtimes.</p><div id="nodejs-supported-runtimes"></div><div class="table-container"><div class="table-contents"><table id="d0e1"><thead>
+      <tr>
+        <th>Name</th>
+        <th>Identifier</th>
+        <th>Operating system</th>
+        <th>Deprecation date</th>
+        <th>Block function create</th>
+        <th>Block function update</th>
+      </tr>
+    </thead>
+      <tr>
+        <td tabindex="-1">
+          <p>Node.js 26</p>
+        </td>
+        <td tabindex="-1">
+          <p><code class="code">nodejs26.x</code></p>
+        </td>
+        <td tabindex="-1">
+          <p>Amazon Linux 2023</p>
+        </td>
+
+        <td tabindex="-1">
+          <p>            Apr 30, 2029
+            </p>
+        </td>
+        <td tabindex="-1">
+          <p>            Jun 1, 2029
+            </p>
+        </td>
+        <td tabindex="-1">
+          <p>            Jul 1, 2029
+            </p>
+        </td>
+
+      </tr>
+      <tr>
+        <td tabindex="-1">
+          <p>Node.js 24</p>
+        </td>
+        <td tabindex="-1">
+          <p><code class="code">nodejs24.x</code></p>
+        </td>
+        <td tabindex="-1">
+          <p>Amazon Linux 2023</p>
+        </td>
+
+        <td tabindex="-1">
+          <p>            Apr 30, 2028
+            </p>
+        </td>
+        <td tabindex="-1">
+          <p>            Jun 1, 2028
+            </p>
+        </td>
+        <td tabindex="-1">
+          <p>            Jul 1, 2028
+            </p>
+        </td>
+
+      </tr>
+      <tr>
+        <td tabindex="-1">
+          <p>Node.js 22</p>
+        </td>
+        <td tabindex="-1">
+          <p><code class="code">nodejs22.x</code></p>
+        </td>
+        <td tabindex="-1">
+          <p>Amazon Linux 2023</p>
+        </td>
+
+        <td tabindex="-1">
+          <p>            May 30, 2027
+            </p>
+        </td>
+        <td tabindex="-1">
+          <p>            Jul 29, 2027
+            </p>
+        </td>
+        <td tabindex="-1">
+          <p>            Aug 31, 2027
+            </p>
+        </td>
+
+      </tr>
+    </table></div></div><div class="procedure"><h6 class="awsdocs-block-title">To create a Node.js Event Function</h6><ol><li>
+      <p>Open the <a href="https://console.aws.amazon.com/lambda" rel="noopener noreferrer" target="_blank"><span>Lambda console</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a>.</p>
+    </li><li>
+      <p>Choose <b>Create Event Function</b>.</p>
+    </li><li>
+      <p>Configure the following settings:</p>
+      <div class="itemizedlist">
+         
+         
+      <ul class="itemizedlist"><li class="listitem">
+          <p><b>Function name</b>: Enter a name for the function.</p>
+        </li><li class="listitem">
+          <p><b>Runtime</b>: Choose <b>Node.js 24.x</b>.</p>
+        </li></ul></div>
+    </li><li>
+      <p>Choose <b>Create Event Function</b>.</p>
+    </li></ol></div><p>The console creates a Lambda Event Function with a single source file named <code class="code">index.mjs</code>. You can edit this file and add more files in the built-in code editor. In the <b>DEPLOY</b> section, choose <b>Deploy</b> to update your function's code. Then, to run your code, choose <b>Create test event</b> in the <b>TEST EVENTS</b> section.</p><p>The <code class="code">index.mjs</code> file exports a function named <code class="code">handler</code> that takes an event object and a
+    context object. This is the <a href="./nodejs-handler.html">handler function</a> that Lambda calls when the
+    function is invoked. The Node.js function runtime gets invocation events from Lambda and passes them to the
+    handler. In the function configuration, the handler value is <code class="code">index.handler</code>.</p><p>When you save your function code, the Lambda console creates a .zip file archive deployment package. 
+   When you develop your function code outside of the console (using an IDE) you need to <a href="./nodejs-package.html">create a
+      deployment package</a> to upload your code to the Lambda function.</p><p>The function runtime passes a context object to the handler, in addition to the invocation event. The <a href="./nodejs-context.html">context object</a> contains additional information about the invocation, the
+    function, and the execution environment. More information is available from environment variables.</p><p>Your Lambda function comes with a CloudWatch Logs log group. The function runtime sends details about each invocation to
+    CloudWatch Logs. It relays any <a href="./nodejs-logging.html">logs that your function outputs</a> during invocation. If
+    your function returns an error, Lambda formats the error and returns it to the
+    invoker.</p><div class="highlights"><h2 class="awsdocs-topiclist-title">Topics</h2><ul><li><p><a href="#nodejs-sdk-included">Runtime-included SDK versions</a></p></li><li><p><a href="#nodejs-keep-alive">Using keep-alive for TCP connections</a></p></li><li><p><a href="#nodejs-certificate-loading">CA certificate loading</a></p></li><li><p><a href="#nodejs-experimental-features">Experimental Node.js features</a></p></li><li><p><a href="./nodejs-handler.html">Define Lambda Event Function handler in Node.js</a></p></li><li><p><a href="./nodejs-package.html">Deploy Node.js Lambda Event Functions with .zip file archives</a></p></li><li><p><a href="./nodejs-image.html">Deploy Node.js Lambda Event Functions with container images</a></p></li><li><p><a href="./nodejs-layers.html">Working with layers for Node.js Lambda Event Functions</a></p></li><li><p><a href="./nodejs-context.html">Using the Lambda context object to retrieve Node.js Event Function information</a></p></li><li><p><a href="./nodejs-logging.html">Log and monitor Node.js Lambda Event Functions</a></p></li><li><p><a href="./nodejs-tracing.html">Instrumenting Node.js code in AWS Lambda</a></p></li></ul></div>
+    <h2 id="nodejs-sdk-included">Runtime-included SDK versions</h2>
+    <p>All <a href="#nodejs-supported-runtimes">supported Lambda Node.js runtimes</a> include a specific minor version of the AWS SDK for JavaScript v3, not the <a href="https://github.com/aws/aws-sdk-js-v3/releases" rel="noopener noreferrer" target="_blank"><span>latest version</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a>. The specific minor version that's included in the runtime depends on the runtime version and your AWS Region. To find the specific version of the SDK included in the runtime that you're using, create a Lambda Event Function with the following code.</p>
+    <div class="example"><h6 class="awsdocs-block-title">Example index.mjs</h6><div class="example-contents"><pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (JavaScript)--><code class="JavaScript ">import packageJson from '@aws-sdk/client-s3/package.json' with <span>{</span> type: 'json' };
+
+export const handler = async () =&gt; (<span>{</span> version: packageJson.version });</code></pre><p>This returns a response in the following format:</p><pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (JSON)--><code class="JSON "><span>{</span>
+  "version": "3.632.0"
+}</code></pre></div></div>
+    <p>For more information, see <a href="./nodejs-handler.html#nodejs-example-sdk-usage">Using the SDK for JavaScript v3 in your handler</a>.</p>
+   
+    <h2 id="nodejs-keep-alive">Using keep-alive for TCP connections</h2>
+    <p>The default Node.js HTTP/HTTPS agent creates a new TCP connection for every new request. To avoid the cost of
+      establishing new connections, keep-alive is enabled by default in all <a href="#nodejs-supported-runtimes">supported Node.js runtimes</a>. Keep-alive can reduce request times for Lambda functions that make multiple API calls using the SDK.</p>
+    <p>To disable keep-alive, see
+      <a href="https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/node-reusing-connections.html">Reusing connections with keep-alive in Node.js</a> in the <em>AWS SDK for JavaScript 3.x Developer Guide</em>. For more information about using keep-alive, see
+      <a href="https://aws.amazon.com/blogs/developer/http-keep-alive-is-on-by-default-in-modular-aws-sdk-for-javascript/" rel="noopener noreferrer" target="_blank"><span>HTTP keep-alive is on by default in modular AWS SDK for JavaScript</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a>
+      on the AWS Developer Tools Blog.</p>
+   
+    <h2 id="nodejs-certificate-loading">CA certificate loading</h2>
+    <p>For Node.js runtime versions up to Node.js 18, Lambda automatically loads Amazon-specific CA (certificate
+      authority) certificates to make it easier for you to create functions that interact with other AWS services.
+      For example, Lambda includes the Amazon RDS certificates necessary for validating the
+      <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.SSL.html">server identity certificate</a>
+      installed on your Amazon RDS database. This behavior can have a performance impact during cold starts.</p>
+    <p>Starting with Node.js 20, Lambda no longer loads additional CA certificates by default. The Node.js 20 runtime
+      contains a certificate file with all Amazon CA certificates located at <code class="code">/var/runtime/ca-cert.pem</code>. To
+      restore the same behavior from Node.js 18 and earlier runtimes, set the <code class="code">NODE_EXTRA_CA_CERTS</code>
+      <a href="./configuration-envvars.html">environment variable</a> to <code class="code">/var/runtime/ca-cert.pem</code>.</p>
+    <p>For optimal performance, we recommend bundling only the certificates that you need with your deployment package
+      and loading them through the <code class="code">NODE_EXTRA_CA_CERTS</code> environment variable. The certificates file should
+      consist of one or more trusted root or intermediate CA certificates in PEM format. For example, for RDS, include
+      the required certificates alongside your code as <code class="code">certificates/rds.pem</code>. Then, load the certificates
+      by setting <code class="code">NODE_EXTRA_CA_CERTS</code> to <code class="code">/var/task/certificates/rds.pem</code>.</p>
+   
+    <h2 id="nodejs-experimental-features">Experimental Node.js features</h2>
+    <p>The upstream Node.js language releases enable some experimental features by default. Lambda disables these features to
+      ensure runtime stability and consistent performance. The following table lists the experimental
+      features that Lambda disables.</p>
+    <div class="table-container"><div class="table-contents"><table id="d0e2"><thead>
+          <tr>
+            <th>Experimental feature</th>
+            <th>Supported Node.js versions</th>
+            <th>Node.js flag applied by Lambda</th>
+            <th>Lambda flag to re-enable</th>
+          </tr>
+        </thead>
+          <tr>
+            <td tabindex="-1">
+              <p>Support for importing modules using require in ES modules</p>
+            </td>
+            <td tabindex="-1">
+              <p>Node.js 20, Node.js 22, Node.js 24</p>
+            </td>
+            <td tabindex="-1">
+              <p><code class="code">--no-experimental-require-module</code></p>
+            </td>
+            <td tabindex="-1">
+              <p><code class="code">--experimental-require-module</code></p>
+            </td>
+          </tr>
+          <tr>
+            <td tabindex="-1">
+              <p>Support for automatically detecting ES vs CommonJS modules</p>
+            </td>
+            <td tabindex="-1">
+              <p>Node.js 22, Node.js 24</p>
+            </td>
+            <td tabindex="-1">
+              <p><code class="code">--no-experimental-detect-module</code></p>
+            </td>
+            <td tabindex="-1">
+              <p><code class="code">--experimental-detect-module</code></p>
+            </td>
+          </tr>
+        </table></div></div>
+    <p>To enable a disabled experimental feature, set the re-enable flag in the <code class="code">NODE_OPTIONS</code>
+      environment variable. For example, to enable ES module require support, set <code class="code">NODE_OPTIONS</code> to
+       <code class="code">--experimental-require-module</code>. Lambda detects this override and removes the corresponding
+      disable flag.</p>
+    <div class="awsdocs-note awsdocs-important"><div class="awsdocs-note-title"><awsui-icon name="status-warning" variant="error"></awsui-icon><div class="awsdocs-block-title">Important</div></div><div class="awsdocs-note-text"><p> Using experimental features can lead to instability and performance issues. These features
+        might be changed or removed in future Node.js versions. Functions that use experimental
+        features aren't eligible for the Lambda Service Level Agreement (SLA) or AWS Support.</p></div></div>
+  <awsdocs-copyright class="copyright-print"></awsdocs-copyright><awsdocs-thumb-feedback right-edge="{{$ctrl.thumbFeedbackRightEdge}}"></awsdocs-thumb-feedback></div><noscript><div><div><div><div id="js_error_message"><p><img src="https://d1ge0kk1l5kms0.cloudfront.net/images/G/01/webservices/console/warning.png" alt="Warning" /> <strong>Javascript is disabled or is unavailable in your browser.</strong></p><p>To use the Amazon Web Services Documentation, Javascript must be enabled. Please refer to your browser's Help pages for instructions.</p></div></div></div></div></noscript><div id="main-col-footer" class="awsui-util-font-size-0"><div id="doc-conventions"><a target="_top" href="/general/latest/gr/docconventions.html">Document Conventions</a></div><div class="prev-next"><div id="previous" class="prev-link" accesskey="p" href="./lambda-programming-languages.html">Programming languages</div><div id="next" class="next-link" accesskey="n" href="./nodejs-handler.html">Handler</div></div></div><awsdocs-page-utilities></awsdocs-page-utilities></div><div id="quick-feedback-yes" style="display: none;"><div class="title">Did this page help you? - Yes</div><div class="content"><p>Thanks for letting us know we're doing a good job!</p><p>If you've got a moment, please tell us what we did right so we can do more of it.</p><p><awsui-button id="fblink" rel="noopener noreferrer" target="_blank" text="Feedback" click="linkClick($event)" href="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=Lambda&amp;topic_url=https://docs.aws.amazon.com/en_us/lambda/latest/dg/lambda-nodejs.html"></awsui-button></p></div></div><div id="quick-feedback-no" style="display: none;"><div class="title">Did this page help you? - No</div><div class="content"><p>Thanks for letting us know this page needs work. We're sorry we let you down.</p><p>If you've got a moment, please tell us how we can make the documentation better.</p><p><awsui-button id="fblink" rel="noopener noreferrer" target="_blank" text="Feedback" click="linkClick($event)" href="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=Lambda&amp;topic_url=https://docs.aws.amazon.com/en_us/lambda/latest/dg/lambda-nodejs.html"></awsui-button></p></div></div></div></body></div></awsdocs-view><div class="page-loading-indicator" id="page-loading-indicator"><awsui-spinner size="large"></awsui-spinner></div></div><div id="tools-panel" dom-region="tools"><awsdocs-tools-panel id="awsdocs-tools-panel"></awsdocs-tools-panel></div></awsui-app-layout><awsdocs-cookie-banner class="doc-cookie-banner"></awsdocs-cookie-banner></div></body></html>
