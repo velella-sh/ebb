@@ -130,10 +130,12 @@ export function rustUnmaintainedImporter(candidates: readonly RustSecCandidate[]
           title: `${name} is unmaintained`,
           summary: `RustSec advisory ${id} marks the ${name} crate as unmaintained.`,
           severity: "medium",
-          ...(replacement && {
-            replacement,
-            replacements: [{ purl: `pkg:cargo/${replacement}`, name: replacement, kind: "alternative" }],
-          }),
+          ...(replacement
+            ? {
+                replacement,
+                replacements: [{ purl: `pkg:cargo/${replacement}`, name: replacement, kind: "alternative" }],
+              }
+            : { noSuccessor: { reason: "vendor-names-none", source: url } }),
           noDeadline: { reason: "vendor-gives-no-date", source: url, checkedAt: isoDate(context.now) },
           sources: [
             { title: `RustSec advisory ${id} (OSV response)`, url },

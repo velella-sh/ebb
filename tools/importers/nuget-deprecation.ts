@@ -152,15 +152,17 @@ export async function scanNugetRegistrations<T>(
   for (let index = 0; index < ids.length; index += batchSize) {
     const batch = await Promise.all(
       ids.slice(index, index + batchSize).map(async (id) => {
-        const versions = await nugetVersions(batchSize === 1 ? context : pacedContext, id).catch((error: unknown) => {
-          if (
-            allowDeleted &&
-            error instanceof ImporterError &&
-            error.message === `GET ${registrationUrl(id)} failed: HTTP 404`
-          )
-            return [];
-          throw error;
-        });
+        const versions = await nugetVersions(batchSize === 1 || allowDeleted ? context : pacedContext, id).catch(
+          (error: unknown) => {
+            if (
+              allowDeleted &&
+              error instanceof ImporterError &&
+              error.message === `GET ${registrationUrl(id)} failed: HTTP 404`
+            )
+              return [];
+            throw error;
+          },
+        );
         return project(id, versions);
       }),
     );

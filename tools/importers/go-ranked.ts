@@ -82,7 +82,11 @@ async function draftModule(context: ImporterContext, module: string): Promise<Mo
       summary: deprecated
         ? `The latest ${module} module declares: "${shortMessage(deprecated)}"`
         : `The latest ${module} module includes a Deprecated directive.`,
-      ...(target && { replacement: target.name, replacements: [target] }),
+      ...(target
+        ? { replacement: target.name, replacements: [target] }
+        : !/\b(?:use|using|moved to|migrate to|switch to)\b/iu.test(deprecated) && {
+            noSuccessor: { reason: "vendor-names-none", source: sourceUrl },
+          }),
     });
   }
 
@@ -95,6 +99,7 @@ async function draftModule(context: ImporterContext, module: string): Promise<Mo
       id: `go.module.${slug}.retracted`,
       vers,
       title: `${module} versions retracted by its author`,
+      noSuccessor: { reason: "vendor-names-none", source: sourceUrl },
       summary: retractions
         .map(
           ({ low, high, rationale }) =>
@@ -187,6 +192,7 @@ export async function rankedGoImporter(path: string, depth = 0): Promise<Importe
     );
   }
   const importer = goImporterFor([...GO_MODULE_CANDIDATES, ...selection.modules.map(({ module }) => module)], 4, depth);
+  if (depth > 0) return importer;
   return {
     ...importer,
     import(context) {

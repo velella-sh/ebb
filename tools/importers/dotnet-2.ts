@@ -1,3 +1,4 @@
+import { isoDate } from "./canonical.js";
 import { createHash } from "node:crypto";
 import { isIsoDate } from "../../src/registry.js";
 import { versContains } from "../../src/vers.js";
@@ -101,7 +102,19 @@ export function nugetDeprecationImporterFor(
                   ],
                 }
               : {}),
-            ...(deadline ? { deadline } : {}),
+            ...(deadline
+              ? { deadline }
+              : allowDeleted && {
+                  noDeadline: {
+                    reason: "vendor-gives-no-date",
+                    source: sourceByVersion.get(range.versions[0]!)!,
+                    checkedAt: isoDate(context.now),
+                  },
+                }),
+            ...(allowDeleted &&
+              !alternate && {
+                noSuccessor: { reason: "vendor-names-none", source: sourceByVersion.get(range.versions[0]!)! },
+              }),
             sources: [
               { title: `${id} on NuGet (deprecation metadata)`, url: `https://www.nuget.org/packages/${id}` },
               { title: `${id} NuGet registration`, url: index },

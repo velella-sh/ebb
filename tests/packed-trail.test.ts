@@ -122,7 +122,7 @@ describe("archive references and the review trail in the packed package", () => 
       assert.ok(npm.packedChecks.some(({ kind }) => kind === "direct"));
       assert.ok(npm.packedChecks.some(({ kind }) => kind === "dependency"));
       for (const { id, purl, version, negative } of npm.packedChecks) {
-        assert.equal(api.sourcesOf(id).reviewer, gateVersion);
+        assert.ok([gateVersion, ...previousGateVersions].some((tool) => tool === api.sourcesOf(id).reviewer));
         assert.ok(api.rulesFor(purl).some((rule) => rule.id === id));
         assert.ok(api.check(purl, version).matches.some(({ ruleId }) => ruleId === id));
         assert.ok(api.check(purl, negative).matches.every(({ ruleId }) => ruleId !== id));

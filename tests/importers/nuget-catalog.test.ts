@@ -57,7 +57,7 @@ test("the NuGet catalog resumes through tied commits and drafts only confirmed p
     },
     1,
   ).import(context);
-  const direct = await nugetDeprecationImporterFor(["present"], [], []).import(context);
+  const direct = await nugetDeprecationImporterFor(["present"], [], [], true).import(context);
   assert.deepEqual(output.rules, direct.rules);
   assert.deepEqual(saved, { cursor: through, packages: ["Below", "present"] });
   assert.equal(output.rules.length, 1);

@@ -480,6 +480,15 @@ export async function main(argv: string[]): Promise<number> {
 
   const directory = values.get("--scan-checkpoint");
   if (directory && !selectionKey) throw new ImporterError("--scan-checkpoint requires a ranked selection.");
+  const requestSpacingMs = flags.has("--full-packagist")
+    ? 200
+    : flags.has("--go-closure")
+      ? 120
+      : cursorPath
+        ? 100
+        : rustsecDb
+          ? 1050
+          : undefined;
   const drafts = await execute(importer, {
     ...(directory && {
       checkpoint: {
@@ -491,7 +500,7 @@ export async function main(argv: string[]): Promise<number> {
     ...(flags.has("--full-packagist") || flags.has("--go-closure") || cursorPath || rustsecDb
       ? { deferredEvidence: true }
       : {}),
-    ...(flags.has("--full-packagist") ? { requestSpacingMs: 200 } : rustsecDb ? { requestSpacingMs: 1_050 } : {}),
+    ...(requestSpacingMs === undefined ? {} : { requestSpacingMs }),
     ...(values.has("--evidence-out") ? { evidenceOut: values.get("--evidence-out")! } : {}),
     ...(values.has("--source-hash") ? { sourceHash: values.get("--source-hash")! } : {}),
     ...(values.has("--pypi-cache") ? { pypiCache: values.get("--pypi-cache")! } : {}),

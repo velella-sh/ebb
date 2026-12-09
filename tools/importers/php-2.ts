@@ -1,4 +1,5 @@
 import { readFile } from "node:fs/promises";
+import { isoDate } from "./canonical.js";
 import { formatPurl } from "../../src/purl.js";
 import { PHP_PACKAGE_CANDIDATES } from "./php-candidates.js";
 import {
@@ -135,7 +136,17 @@ export async function importAbandonedPackages(
       notes.push(`Skipped ${name}: Composer metadata and the package list disagree about the abandoned flag.`);
       continue;
     }
-    rules.push(draft(name, abandoned, index));
+    const candidate = draft(name, abandoned, index);
+    if (candidateIndex) {
+      const source = metadataUrl(name);
+      candidate.singleSource = {
+        reason: "sole-publisher",
+        note: "Packagist is the publisher of the flag shown on the package page and in the Composer metadata.",
+      };
+      candidate.noDeadline = { reason: "vendor-gives-no-date", source, checkedAt: isoDate(context.now) };
+      if (!abandoned.replacement) candidate.noSuccessor = { reason: "vendor-names-none", source };
+    }
+    rules.push(candidate);
   }
 
   return { rules, notes };

@@ -22218,6 +22218,19 @@
       "title": "blablacar/redis-client is abandoned",
       "summary": "Packagist marks blablacar/redis-client as abandoned and no longer maintained.",
       "severity": "high",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://repo.packagist.org/p2/blablacar/redis-client.json"
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://repo.packagist.org/p2/blablacar/redis-client.json",
+        "checkedAt": "2026-12-09"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Packagist is the publisher of the flag shown on the package page and in the Composer metadata."
+      },
       "sources": [
         {
           "title": "blablacar/redis-client on Packagist",
@@ -22237,76 +22250,21 @@
       "provenance": {
         "observedAt": "2026-12-09",
         "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@5",
+        "reviewer": "ebb-gates@6",
         "method": "imported",
         "importer": "php-2",
         "checks": [
-          {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@5"
-          },
-          {
-            "check": "rule-cases",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@5"
-          },
-          {
-            "check": "source-reachable",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@5"
-          },
-          {
-            "check": "archive-verified",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@5"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@5"
-          },
-          {
-            "check": "purl-canonical",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@5"
-          },
-          {
-            "check": "range-sane",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@5"
-          },
-          {
-            "check": "no-conflict",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@5"
-          },
-          {
-            "check": "no-duplicate",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@5"
-          },
-          {
-            "check": "successor-valid",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@5"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates-authority@5"
-          }
+          { "check": "schema", "result": "pass", "at": "2026-12-09", "tool": "ebb-gates@6" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-09", "tool": "ebb-gates@6" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-09", "tool": "ebb-gates@6" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-09", "tool": "ebb-gates@6" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-09", "tool": "ebb-gates@6" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-09", "tool": "ebb-gates@6" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-09", "tool": "ebb-gates@6" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-09", "tool": "ebb-gates@6" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-09", "tool": "ebb-gates@6" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-09", "tool": "ebb-gates@6" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-09", "tool": "ebb-gates-authority@6" }
         ]
       },
       "confidence": "confirmed",

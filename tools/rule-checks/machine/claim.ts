@@ -114,7 +114,11 @@ function readFlag(rule: RegistryV2Rule, url: string, pointer: string, document: 
       if (url === `https://repo.packagist.org/p2/${pkg}.json` && rule.event === "deprecated") {
         const path = `/packages/${pointerToken(pkg)}`;
         const versions = json(document, path);
-        if (pointer.startsWith(`${path}/`) && pointer.endsWith("/abandoned") && Array.isArray(versions)) {
+        if (
+          pointer.startsWith(path) &&
+          /^\/\d+\/abandoned$/u.test(pointer.slice(path.length)) &&
+          Array.isArray(versions)
+        ) {
           const flag = abandonmentOf(versions);
           if (typeof flag === "object" && (flag.replacement ?? true) === value) return "all";
         }

@@ -100,6 +100,11 @@ export async function prepareRegistryEvidence(
         }),
       );
       for (const target of successorEvidenceUrls(rule)) {
+        if (
+          target.startsWith("https://proxy.golang.org/") &&
+          [...replies.keys()].some((url) => url.endsWith("/@latest") && recordsSuccessor(rule, url))
+        )
+          continue;
         const match = /^https:\/\/api\.nuget\.org\/v3\/registration5-gz-semver2\/([^/]+)\/index\.json$/u.exec(target);
         if (match) await nugetVersions(context, match[1]!);
         else await context.fetchText(target);
