@@ -132,7 +132,13 @@ describe("archive references and the review trail in the packed package", () => 
       for (const { ecosystem, rules } of expandedRegistries) {
         const sample = expanded.packedChecks.find(({ id }) => rules.some((rule) => rule.id === id));
         assert.ok(sample, `Missing packed acceptance case for ${ecosystem}`);
-        assert.equal(api.sourcesOf(sample.id).reviewer, gateVersion);
+        const trail = api.sourcesOf(sample.id);
+        const packaged = rules.find(({ id }) => id === sample.id);
+        assert.equal(trail.reviewer, packaged?.provenance.reviewer);
+        assert.ok(
+          [gateVersion, ...previousGateVersions].some((tool) => tool === trail.reviewer),
+          sample.id,
+        );
         assert.ok(api.rulesFor(sample.purl).some(({ id }) => id === sample.id));
         assert.ok(api.check(sample.purl, sample.version).matches.some(({ ruleId }) => ruleId === sample.id));
       }
