@@ -6,12 +6,7 @@ import { test } from "node:test";
 
 import type { RegistryV2 } from "../../src/registry.js";
 import { diffDrafts, loadAcknowledged } from "../../tools/importers/diff.js";
-import {
-  MAVEN_CENTRAL,
-  mavenRelocationImporter,
-  metadataUrl,
-  pomUrl,
-} from "../../tools/importers/java-2.js";
+import { MAVEN_CENTRAL, mavenRelocationImporter, metadataUrl, pomUrl } from "../../tools/importers/java-2.js";
 import { MAVEN_CANDIDATES, readMavenSelection } from "../../tools/importers/maven-candidates.js";
 import { rankedMavenImporter } from "../../tools/importers/maven-ranked.js";
 import { scanCheckpoint } from "../../tools/importers/scan-checkpoint.js";
