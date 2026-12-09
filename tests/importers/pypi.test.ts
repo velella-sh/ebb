@@ -7,7 +7,7 @@ import { test } from "node:test";
 import type { RegistryV2 } from "../../src/registry.js";
 import { diffDrafts } from "../../tools/importers/diff.js";
 import { PYPI_CANDIDATES, rankedPypiImporter } from "../../tools/importers/pypi-candidates.js";
-import { normalizeProject, PYPI_NAME, pypiStatusImporter, simpleUrl } from "../../tools/importers/pypi.js";
+import { normalizeProject, PYPI_NAME, pypiStatus, pypiStatusImporter, simpleUrl } from "../../tools/importers/pypi.js";
 import { INACTIVE, pypiJsonUrl } from "../../tools/importers/pypi-inactive.js";
 import { scanCheckpoint } from "../../tools/importers/scan-checkpoint.js";
 import { execute, runImporter } from "../../tools/importers/run.js";
@@ -244,5 +244,39 @@ test("follows base-install requirements transitively and can resume both PyPI im
     }
   } finally {
     await rm(folder, { recursive: true, force: true });
+  }
+});
+
+test("ranked scan checkpoints replay PyPI 404s and retry transient failures", async () => {
+  const directory = await mkdtemp(join(tmpdir(), "ebb-scan-missing-"));
+  const missing = simpleUrl("missing");
+  const throttled = simpleUrl("throttled");
+  let paused = true;
+  const requested: string[] = [];
+  const live: ImporterContext = {
+    now: new Date("2026-12-09T12:00:00Z"),
+    async fetchText(url) {
+      requested.push(url);
+      if (url === missing) throw new ImporterError("GET project failed: HTTP 404");
+      if (paused) throw new ImporterError("GET project failed: HTTP 429");
+      return JSON.stringify({ name: "throttled", "project-status": { status: "archived" } });
+    },
+  };
+  try {
+    const importer = pypiStatus(["missing", "throttled"]);
+    await assert.rejects(
+      runImporter(importer, await scanCheckpoint(live, directory, "fixture", 5)),
+      /paused: .*HTTP 429/,
+    );
+    paused = false;
+    const resumed = await runImporter(importer, await scanCheckpoint(live, directory, "fixture", 5));
+    assert.deepEqual(requested, [missing, throttled, throttled]);
+    assert.deepEqual(
+      resumed.rules.map(({ purl }) => purl),
+      ["pkg:pypi/throttled"],
+    );
+    assert.ok(resumed.notes.includes("Skipped missing: not found on PyPI."));
+  } finally {
+    await rm(directory, { recursive: true, force: true });
   }
 });

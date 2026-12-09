@@ -37,7 +37,7 @@ export async function scanCheckpoint(inner: ImporterContext, directory: string, 
         result = { body: await inner.fetchText(url, options) };
       } catch (error) {
         const message = (error as Error).message;
-        if (!/HTTP 404\\b/u.test(message)) throw new ImporterError(`Registry scan paused: ${message}`);
+        if (!/HTTP 404\b/u.test(message)) throw new ImporterError(`Registry scan paused: ${message}`);
         result = { error: message };
       }
       const temporary = `${file}.${process.pid}.tmp`;
