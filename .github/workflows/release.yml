@@ -385,7 +385,7 @@ jobs:
           if [[ "$VERSION" == 0.2.3 ]]; then
             cat >> "$notes" <<'EOF'
 
-          Starting in 0.2.4, registry JSON inside the npm package will use a compact format. Use `@velella/ebb/data/<ecosystem>` for the full registry or the package root for queries. The static API and signed data releases retain the full format.
+          Starting in 0.2.5, registry JSON inside the npm package will use a compact format. Use `@velella/ebb/data/<ecosystem>` for the full registry or the package root for queries. The static API and signed data releases retain the full format.
           EOF
           fi
 

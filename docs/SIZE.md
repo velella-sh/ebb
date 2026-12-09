@@ -25,9 +25,9 @@ The [package diet decision](/decisions/package-diet-budget/) records the baselin
 
 The published [`@velella/ebb@0.2.2` tarball](https://registry.npmjs.org/@velella/ebb/-/ebb-0.2.2.tgz) measured 781,977 packed bytes, 8,873,195 unpacked bytes, and 404 files. The unpacked size and file count match the [npm registry metadata](https://registry.npmjs.org/@velella%2febb/0.2.2). These are historical measurements for the tagged release.
 
-## Registry format in 0.2.4
+## Registry format in 0.2.5
 
-Starting in 0.2.4, the ecosystem documents under `registry/*.json` in the npm package will use a compact representation. For the full registry shape, import `data` or `rules` from `@velella/ebb/data/<ecosystem>`. The package root continues to return the same results. The repository registry files, static API, and signed data releases keep the full format.
+Starting in 0.2.5, the ecosystem documents under `registry/*.json` in the npm package will use a compact representation. For the full registry shape, import `data` or `rules` from `@velella/ebb/data/<ecosystem>`. The package root continues to return the same results. The repository registry files, static API, and signed data releases keep the full format.
 
 ## Package Contents
 
