@@ -9,6 +9,9 @@ on:
         description: Record results without publishing a pull request
         type: boolean
         default: true
+      rule:
+        description: Reverify a specific rule by ID
+        type: string
 
 permissions:
   actions: read
@@ -44,10 +47,12 @@ jobs:
       - name: Replay rules approaching their review deadline
         env:
           REPORT_ONLY: ${{ inputs.report_only }}
+          RULE_ID: ${{ inputs.rule }}
         run: |
           mkdir -p "$RUNNER_TEMP/metrics/refresh"
           args=()
           if [ "$REPORT_ONLY" != true ]; then args+=(--write); fi
+          if [ -n "$RULE_ID" ]; then args+=(--rule "$RULE_ID"); fi
           node dist/tools/reverify.js --prior "$RUNNER_TEMP/prior.json" \
             --out "$RUNNER_TEMP/metrics/refresh/reverify.json" "${args[@]}"
           jq .counts "$RUNNER_TEMP/metrics/refresh/reverify.json" >> "$GITHUB_STEP_SUMMARY"

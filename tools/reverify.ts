@@ -52,6 +52,7 @@ async function run() {
       out: { type: "string" },
       write: { type: "boolean" },
       transitions: { type: "boolean" },
+      rule: { type: "string" },
       "batch-size": { type: "string" },
     },
   });
@@ -76,14 +77,20 @@ async function run() {
     })),
   );
   const due = entries.filter(({ rule }) => timeTransition(rule, day));
+  const requested = values.rule ? entries.find(({ rule }) => rule.id === values.rule) : undefined;
+  if (values.rule && (!requested || values.transitions || due.includes(requested))) {
+    throw new Error("Provide an existing rule that is eligible for reverification.");
+  }
   const selected = values.transitions
     ? due
-    : selectReviews(
-        entries.filter((entry) => !due.includes(entry)),
-        prior,
-        day,
-        batchSize,
-      );
+    : requested
+      ? [requested]
+      : selectReviews(
+          entries.filter((entry) => !due.includes(entry)),
+          prior,
+          day,
+          batchSize,
+        );
   const observe = evidenceReader(day);
   const locators = await optionalJson<Locators>("tools/vendor-drift/locators.json", {});
   const state = { ...prior };
