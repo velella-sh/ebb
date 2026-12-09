@@ -161,7 +161,7 @@ jobs:
             npm pack "@velella/ebb@$PACKAGE_VERSION" --pack-destination "$RUNNER_TEMP"
           fi
           echo "EBB_QUICKSTART_TARBALL=$RUNNER_TEMP/velella-ebb-$PACKAGE_VERSION.tgz" >> "$GITHUB_ENV"
-      - uses: charmbracelet/vhs-action@f6d7db07a432fcd3b06772628d36a57f96d95dcf # v2.1.1
+      - uses: charmbracelet/vhs-action@0aaf74bab0f8f2acdeb31659800925cce8923073 # v3.0.0
         with:
           version: v0.12.1
           path: docs/demo/terminal.tape
