@@ -31,7 +31,7 @@ on:
 permissions: {}
 
 concurrency:
-  group: ${{ (inputs.registry-scope && inputs.registry-scope != 'weekly') && 'importers-expanded-registries' || inputs.npm-only && 'importers-npm' || (inputs.k8s-helm-only || inputs.helm-chart) && 'importers-k8s-helm' || 'importers' }}
+  group: ${{ (inputs.registry-scope && inputs.registry-scope != 'weekly') && format('importers-registry-{0}', inputs.registry-scope) || inputs.npm-only && 'importers-npm' || (inputs.k8s-helm-only || inputs.helm-chart) && 'importers-k8s-helm' || 'importers' }}
   cancel-in-progress: false
 
 jobs:
