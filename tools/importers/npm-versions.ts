@@ -305,7 +305,7 @@ async function main(args: string[]): Promise<void> {
   if (mode === "both" && (!values.out || values.record || values.replay))
     throw new Error("--mode both needs an output directory and a live scan.");
   const selection = JSON.parse(await readFile(values.selection ?? NPM_SELECTION, "utf8")) as NpmSelection;
-  validateSelection(selection);
+  validateSelection(selection, values.selection ? selection.packages?.length : undefined);
   if (values.replay && values.record) throw new Error("Choose --record or --replay.");
   const live = values.replay ? undefined : await npmCache(values.cache ?? ".cache/npm-ranked");
   const names = selection.packages.map(({ name }) => name);

@@ -67,6 +67,7 @@ test("the weekly workflow runs every schedulable importer whose registry file ex
   const workflow = parse(await read(".github/workflows/importers.yml")) as {
     permissions: unknown;
     jobs: {
+      "ranked-npm": { uses: string; with: { weekly: boolean } };
       draft: {
         permissions: Record<string, string>;
         strategy: { matrix: string };
@@ -102,7 +103,18 @@ test("the weekly workflow runs every schedulable importer whose registry file ex
     workflow.jobs.draft.strategy.matrix,
   );
   const [scopedPropose, weeklyPropose] = matrixOptions<{ importer: string[] }>(workflow.jobs.propose.strategy.matrix);
-  const drafted = weeklyDraft.include.map(({ importer, ecosystem }) => [importer, ecosystem]).sort();
+  const npm = parse(await read(".github/workflows/npm-ranked.yml"));
+  assert.equal(workflow.jobs["ranked-npm"].uses, "./.github/workflows/npm-ranked.yml");
+  assert.equal(workflow.jobs["ranked-npm"].with.weekly, true);
+  assert.deepEqual(npm.jobs.review.permissions, { contents: "read" });
+  assert.ok(npm.jobs.review.steps.some(({ run }: { run?: string }) => run?.includes("npm-versions.js --mode both")));
+  const acquired = npm.jobs.review.steps.flatMap(
+    (step: { with?: { name?: string } }) => /^safety-observation-(npm-.+)$/.exec(step.with?.name ?? "")?.slice(1) ?? [],
+  ) as string[];
+  const drafted = [
+    ...weeklyDraft.include.map(({ importer, ecosystem }) => [importer, ecosystem]),
+    ...acquired.map((importer) => [importer, "npm"]),
+  ].sort();
   assert.deepEqual(drafted, expected);
   assert.deepEqual(
     [...weeklyPropose.importer].sort(),

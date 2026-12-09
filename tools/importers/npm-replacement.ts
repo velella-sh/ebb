@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { isValidStrictSemver } from "../../src/vers/semver.js";
 import type { ReplacementItem } from "../../src/domain.js";
 import { successorGate } from "../rule-checks/machine/successor.js";
 import { NPM_NAME, purlFor, registryUrl } from "./npm.js";
@@ -53,10 +54,16 @@ export async function npmReplacement(
     typeof result.name !== "string" ||
     result.name.toLowerCase() !== mention.name.toLowerCase() ||
     typeof result.version !== "string" ||
-    !result.version.trim()
+    !isValidStrictSemver(result.version)
   )
     throw new Error(`Invalid npm replacement manifest at ${url}.`);
-  const replacement = { purl: purlFor(result.name), name: result.name, kind: mention.kind, note: message };
+  const replacement = {
+    purl: purlFor(result.name),
+    name: result.name,
+    kind: mention.kind,
+    vers: `vers:npm/${result.version}`,
+    note: message,
+  };
   const draft = { purl: purlFor(original), replacements: [replacement] };
   const capture = {
     url,
