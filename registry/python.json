@@ -19797,6 +19797,10 @@
       "noSuccessor": {
         "reason": "vendor-names-none",
         "source": "https://pypi.org/simple/importlib/"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "PyPI is the sole publisher of this project's index status marker."
       }
     },
     {
@@ -19913,6 +19917,10 @@
       "noSuccessor": {
         "reason": "vendor-names-none",
         "source": "https://pypi.org/pypi/aws-cdk-aws-cloudfront/json"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The package maintainer declares this classifier in the release metadata published on PyPI."
       }
     },
     {
@@ -20029,6 +20037,10 @@
       "noSuccessor": {
         "reason": "vendor-names-none",
         "source": "https://pypi.org/pypi/aws-cdk-aws-glue-alpha/json"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The package maintainer declares this classifier in the release metadata published on PyPI."
       }
     }
   ]
