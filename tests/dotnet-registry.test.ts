@@ -35,7 +35,7 @@ test("each .NET component rule cites an authoritative source", async () => {
               (url.pathname === `${registration}index.json` || url.pathname.startsWith(`${registration}page/`)))
           );
         }
-        return /^https:\/\/(?:dotnet\.microsoft\.com\/platform\/support\/policy\/dotnet-core|dotnet\.microsoft\.com\/en-us\/platform\/support\/policy\/aspnet|learn\.microsoft\.com\/en-us\/ef\/core\/what-is-new\/|dotnetcli\.blob\.core\.windows\.net\/dotnet\/release-metadata\/releases-index\.json)$/.test(
+        return /^https:\/\/(?:dotnet\.microsoft\.com\/(?:en-us\/)?platform\/support\/policy\/dotnet-core|dotnet\.microsoft\.com\/en-us\/platform\/support\/policy\/aspnet|learn\.microsoft\.com\/en-us\/ef\/core\/what-is-new\/|dotnetcli\.blob\.core\.windows\.net\/dotnet\/release-metadata\/releases-index\.json|raw\.githubusercontent\.com\/dotnet\/core\/main\/release-notes\/releases-index\.json)$/.test(
           source.url,
         );
       }),

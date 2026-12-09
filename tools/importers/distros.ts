@@ -43,7 +43,7 @@ function alpineBranches(body: string): AlpineBranch[] {
 
 export function supportedDistroLines(distro: keyof typeof distroSources, body: string, today: string): string[] {
   const supported = (start: unknown, end: unknown) =>
-    isIsoDate(start) && start <= today && isIsoDate(end) && end >= today;
+    isIsoDate(start) && start <= today && isIsoDate(end) && end > today;
   if (distro === "alpine")
     return alpineBranches(body).flatMap((entry) => {
       const line = /^v(\d+\.\d+)$/u.exec(entry?.rel_branch ?? "")?.[1];
