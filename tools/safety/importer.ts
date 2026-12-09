@@ -112,13 +112,15 @@ async function makePlan(importer: string, dir: string, run: string, attempt: str
     details = `Carried ${JSON.stringify(counts)}; ${plan.reasons.join(", ") || "no spike"}`;
     const batch = plan.limited?.batch;
     const npm = importer === "npm-deprecated" || importer === "npm-deprecated-versions";
+    const reportDispositions =
+      npm || importer === "pypi-status" || importer === "pypi-inactive" || importer === "java-2";
     const dispositions = new Map(
       drafts.rules.map(({ id }) => [
         id,
         { outcome: "covered" } as { outcome: string; reasons?: Record<string, string> },
       ]),
     );
-    if (npm) {
+    if (reportDispositions) {
       for (const id of plan.diff?.acknowledged ?? []) dispositions.set(id, { outcome: "acknowledged" });
       for (const { id } of [...(plan.diff?.added ?? []), ...(plan.diff?.changed ?? [])])
         dispositions.set(id, { outcome: plan.decision.allow ? "carried" : "quarantined" });
@@ -184,11 +186,19 @@ async function makePlan(importer: string, dir: string, run: string, attempt: str
       clean = false;
       details += "\nQuarantined without promotion.";
     }
-    if (npm)
+    if (reportDispositions)
       await writeFile(
-        join(dir, "npm-promotion-report.json"),
-        JSON.stringify({ importer, observedAt: drafts.observedAt, drafts: Object.fromEntries(dispositions) }, null, 2) +
-          "\n",
+        join(dir, npm ? "npm-promotion-report.json" : "promotion-report.json"),
+        JSON.stringify(
+          {
+            importer,
+            observedAt: drafts.observedAt,
+            ...(!npm && { holds: plan.decision.allow ? [] : plan.reasons }),
+            drafts: Object.fromEntries(dispositions),
+          },
+          null,
+          2,
+        ) + "\n",
       );
   } else {
     events = quarantine(quarantinePending, undefined, ["source failure"], false).events.map((event) => ({
