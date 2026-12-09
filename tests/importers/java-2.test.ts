@@ -14,6 +14,7 @@ import {
   pomUrl,
 } from "../../tools/importers/java-2.js";
 import { MAVEN_CANDIDATES, readMavenSelection } from "../../tools/importers/maven-candidates.js";
+import { rankedMavenImporter } from "../../tools/importers/maven-ranked.js";
 import { scanCheckpoint } from "../../tools/importers/scan-checkpoint.js";
 import { execute, runImporter } from "../../tools/importers/run.js";
 import { ImporterError } from "../../tools/importers/types.js";
@@ -61,6 +62,7 @@ test("drafts relocation rules from the real recording", async () => {
 test("reviewed rules match their drafts", async () => {
   const registry = JSON.parse(await readFile(resolve("registry/java.json"), "utf8")) as RegistryV2;
   const drafts = await execute(mavenRelocationImporter, { replay: recording });
+  drafts.observedPurls = MAVEN_CANDIDATES.map((candidate) => `pkg:maven/${candidate.replace(":", "/")}`);
   const diff = diffDrafts(drafts, registry, await loadAcknowledged());
   assert.deepEqual(diff.acknowledged, [
     "java.maven.mysql.mysql-connector-java.relocated",
@@ -144,18 +146,20 @@ test("pins the ranked Maven cohort and resumes verification at the request cap",
   assert.equal(snapshot.rows[0]?.[1], "org.apache.maven.plugins:maven-compiler-plugin");
   assert.equal(snapshot.rows.length + snapshot.additional.rows.length, 102);
 
+  const inventory = (group: string, versions: string[]) =>
+    metadata(versions).replace("<metadata>", `<metadata><groupId>${group}</groupId><artifactId>artifact</artifactId>`);
   const old = "old.group";
   const moved = "<relocation><groupId>new.group</groupId></relocation>";
   const files = {
-    [metadataUrl(old, "artifact")]: metadata(["1", "2"]),
+    [metadataUrl(old, "artifact")]: inventory(old, ["1", "2"]),
     [pomUrl(old, "artifact", "2")]: pom(moved),
     [pomUrl(old, "artifact", "1")]: pom(""),
-    [metadataUrl("new.group", "artifact")]: metadata(["2"]),
+    [metadataUrl("new.group", "artifact")]: inventory("new.group", ["2"]),
     [pomUrl("new.group", "artifact", "2")]: pom(""),
   };
   const directory = await mkdtemp(join(tmpdir(), "ebb-ranked-maven-"));
   try {
-    const importer = mavenRelocation([`${old}:artifact`], true);
+    const importer = rankedMavenImporter([`${old}:artifact`]);
     const paused = await scanCheckpoint(context(files), directory, snapshot.sha256, 2);
     await assert.rejects(runImporter(importer, paused), /request cap/);
     const resumed = await scanCheckpoint(context(files), directory, snapshot.sha256, 4);

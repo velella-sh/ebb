@@ -71,6 +71,8 @@ test("relocation rules name Maven coordinates and cite the artifact's own POM", 
       "pkg:maven/mysql/mysql-connector-java",
       "pkg:maven/org.slf4j/slf4j-log4j12",
       "pkg:maven/org.hibernate/hibernate-entitymanager",
+      "pkg:maven/org.hibernate/hibernate-core",
+      "pkg:maven/org.hibernate/hibernate-validator",
     ],
   );
   for (const rule of relocations) {

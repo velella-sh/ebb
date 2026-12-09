@@ -315,13 +315,12 @@ export async function main(argv: string[]): Promise<number> {
   if (mavenSelection) {
     if (id !== "java-2") throw new ImporterError("--maven-selection is only supported by java-2.");
     const { MAVEN_CANDIDATES, readMavenSelection } = await import("./maven-candidates.js");
-    const { mavenRelocation } = await import("./java-2.js");
+    const { rankedMavenImporter } = await import("./maven-ranked.js");
     const { rows, additional, sha256 } = await readMavenSelection(mavenSelection);
     selectionKey = sha256;
-    importer = mavenRelocation(
-      [...new Set([...MAVEN_CANDIDATES, ...[...rows, ...additional.rows].map(([, coordinate]) => coordinate)])],
-      true,
-    );
+    importer = rankedMavenImporter([
+      ...new Set([...MAVEN_CANDIDATES, ...[...rows, ...additional.rows].map(([, coordinate]) => coordinate)]),
+    ]);
   }
   const goSelectionPath = values.get("--go-selection");
   if (goSelectionPath) {

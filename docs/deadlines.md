@@ -5,7 +5,7 @@ layout: doc
 permalink: /deadline-coverage/
 ---
 
-The December 6, 2026 full-coverage audit covers all 2,919 rules in `registry/` with zero unresolved entries, enforced in CI by `tests/deadline-coverage.test.ts`. The earlier December 5, 2026 snapshot below shows the initial baseline and source review before the full-coverage pass.
+The 2026-12-06 full-coverage audit covered all 2,919 rules in `registry/` with zero unresolved entries. CI enforces the same policy for current rules in `tests/deadline-coverage.test.ts`. The earlier December 5, 2026 snapshot below shows the initial baseline and source review before the full-coverage pass.
 
 | Deadline status | Baseline (Dec 5) | After full-coverage pass (Dec 6) |
 | --- | ---: | ---: |
@@ -16,7 +16,7 @@ The December 6, 2026 full-coverage audit covers all 2,919 rules in `registry/` w
 | [End date to research](/rules/#end-date-to-research) | 101 | 0 |
 | [Likely no vendor date](/rules/#likely-no-vendor-date) | 75 | 0 |
 
-The full-coverage corpus records 1,211 vendor dates and 1,708 explicit `noDeadline` markers (`vendor-gives-no-date`), with zero entries awaiting evidence across all 2,919 rules.
+The 2026-12-06 full-coverage audit recorded 1,211 vendor dates and 1,708 explicit `noDeadline` markers (`vendor-gives-no-date`), with zero entries awaiting evidence across all 2,919 rules.
 
 The three review classes prioritize source checks. An absence marker records the result of a source check and
 stays outside the dated total. Per-line dates on grouped rules have their own evidence and do not supply a

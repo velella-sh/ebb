@@ -29,7 +29,7 @@ After building, run `node dist/tools/confidence-assign.js` to report the derived
 
 In the first three columns each cell gives the previous reader's level on 2026-12-05, followed by the number of rules that now store that level explicitly. The last column counts rules without an explicit value. `npm run badges` regenerates the current counts from the registry.
 
-The December 8 gate replay evaluated all 2,919 rules. It confirmed 14, including one registry flag promoted from `likely`, and recorded missing or failed evidence for the other 2,905. A tentative rule can still match and carry its original evidence. SBOM enrichment writes a definitive date only for confirmed calendar-day milestones. [Migration counts](https://github.com/velella-sh/ebb/blob/main/metrics/confidence/before-after.json)
+The 2026-12-08 gate replay evaluated all 2,919 rules. It confirmed 14, including one registry flag promoted from `likely`, and recorded missing or failed evidence for the other 2,905. A tentative rule can still match and carry its original evidence. SBOM enrichment writes a definitive date only for confirmed calendar-day milestones. [Migration counts](https://github.com/velella-sh/ebb/blob/main/metrics/confidence/before-after.json)
 
 <!-- ebb-confidence-counts:start -->
 | Registry | Confirmed | Likely | Tentative | Without explicit |

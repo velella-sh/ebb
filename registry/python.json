@@ -19712,7 +19712,7 @@
       "provenance": {
         "observedAt": "2026-12-09",
         "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@3",
+        "reviewer": "ebb-gates@4",
         "method": "imported",
         "importer": "pypi-status",
         "checks": [
@@ -19720,67 +19720,67 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@3"
+            "tool": "ebb-gates@4"
           },
           {
             "check": "rule-cases",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@3"
+            "tool": "ebb-gates@4"
           },
           {
             "check": "source-reachable",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@3"
+            "tool": "ebb-gates@4"
           },
           {
             "check": "archive-verified",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@3"
+            "tool": "ebb-gates@4"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@3"
+            "tool": "ebb-gates@4"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@3"
+            "tool": "ebb-gates@4"
           },
           {
             "check": "range-sane",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@3"
+            "tool": "ebb-gates@4"
           },
           {
             "check": "no-conflict",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@3"
+            "tool": "ebb-gates@4"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@3"
+            "tool": "ebb-gates@4"
           },
           {
             "check": "successor-valid",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@3"
+            "tool": "ebb-gates@4"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates-authority@3"
+            "tool": "ebb-gates-authority@4"
           }
         ]
       },
@@ -19788,6 +19788,15 @@
       "x-python": {
         "kind": "package",
         "package": "importlib"
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/simple/importlib/",
+        "checkedAt": "2026-12-09"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://pypi.org/simple/importlib/"
       }
     },
     {
@@ -19811,7 +19820,7 @@
       "provenance": {
         "observedAt": "2026-12-09",
         "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@3",
+        "reviewer": "ebb-gates@4",
         "method": "imported",
         "importer": "pypi-inactive",
         "checks": [
@@ -19819,72 +19828,71 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@3"
+            "tool": "ebb-gates@4"
           },
           {
             "check": "rule-cases",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@3"
+            "tool": "ebb-gates@4"
           },
           {
             "check": "source-reachable",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@3"
+            "tool": "ebb-gates@4"
           },
           {
             "check": "archive-verified",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@3"
+            "tool": "ebb-gates@4"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@3"
+            "tool": "ebb-gates@4"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@3"
+            "tool": "ebb-gates@4"
           },
           {
             "check": "range-sane",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@3"
+            "tool": "ebb-gates@4"
           },
           {
             "check": "no-conflict",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@3"
+            "tool": "ebb-gates@4"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@3"
+            "tool": "ebb-gates@4"
           },
           {
             "check": "successor-valid",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@3"
+            "tool": "ebb-gates@4"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates-authority@3"
+            "tool": "ebb-gates-authority@4"
           }
         ]
       },
       "confidence": "confirmed",
-      "confidenceNote": "PyPI lists the Inactive release classifier without an effective date. The draft awaits review.",
       "x-pypi": {
         "evidence": {
           "version": "1.204.0",
@@ -19896,6 +19904,15 @@
       "x-python": {
         "kind": "package",
         "package": "aws-cdk-aws-cloudfront"
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/pypi/aws-cdk-aws-cloudfront/json",
+        "checkedAt": "2026-12-09"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://pypi.org/pypi/aws-cdk-aws-cloudfront/json"
       }
     },
     {
@@ -19919,7 +19936,7 @@
       "provenance": {
         "observedAt": "2026-12-09",
         "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@3",
+        "reviewer": "ebb-gates@4",
         "method": "imported",
         "importer": "pypi-inactive",
         "checks": [
@@ -19927,72 +19944,71 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@3"
+            "tool": "ebb-gates@4"
           },
           {
             "check": "rule-cases",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@3"
+            "tool": "ebb-gates@4"
           },
           {
             "check": "source-reachable",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@3"
+            "tool": "ebb-gates@4"
           },
           {
             "check": "archive-verified",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@3"
+            "tool": "ebb-gates@4"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@3"
+            "tool": "ebb-gates@4"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@3"
+            "tool": "ebb-gates@4"
           },
           {
             "check": "range-sane",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@3"
+            "tool": "ebb-gates@4"
           },
           {
             "check": "no-conflict",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@3"
+            "tool": "ebb-gates@4"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@3"
+            "tool": "ebb-gates@4"
           },
           {
             "check": "successor-valid",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@3"
+            "tool": "ebb-gates@4"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates-authority@3"
+            "tool": "ebb-gates-authority@4"
           }
         ]
       },
       "confidence": "confirmed",
-      "confidenceNote": "PyPI lists the Inactive release classifier without an effective date. The draft awaits review.",
       "x-pypi": {
         "evidence": {
           "version": "2.274.0a0",
@@ -20004,6 +20020,15 @@
       "x-python": {
         "kind": "package",
         "package": "aws-cdk-aws-glue-alpha"
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/pypi/aws-cdk-aws-glue-alpha/json",
+        "checkedAt": "2026-12-09"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://pypi.org/pypi/aws-cdk-aws-glue-alpha/json"
       }
     }
   ]

@@ -4481,7 +4481,7 @@
       "provenance": {
         "observedAt": "2026-12-09",
         "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@3",
+        "reviewer": "ebb-gates@4",
         "method": "imported",
         "importer": "java-2",
         "checks": [
@@ -4489,67 +4489,67 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@3"
+            "tool": "ebb-gates@4"
           },
           {
             "check": "rule-cases",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@3"
+            "tool": "ebb-gates@4"
           },
           {
             "check": "source-reachable",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@3"
+            "tool": "ebb-gates@4"
           },
           {
             "check": "archive-verified",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@3"
+            "tool": "ebb-gates@4"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@3"
+            "tool": "ebb-gates@4"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@3"
+            "tool": "ebb-gates@4"
           },
           {
             "check": "range-sane",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@3"
+            "tool": "ebb-gates@4"
           },
           {
             "check": "no-conflict",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@3"
+            "tool": "ebb-gates@4"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@3"
+            "tool": "ebb-gates@4"
           },
           {
             "check": "successor-valid",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@3"
+            "tool": "ebb-gates@4"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates-authority@3"
+            "tool": "ebb-gates-authority@4"
           }
         ]
       },
@@ -4560,7 +4560,12 @@
           "name": "org.hibernate.orm:hibernate-core",
           "kind": "successor"
         }
-      ]
+      ],
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://repo1.maven.org/maven2/org/hibernate/hibernate-core/8.0.0.Beta1/hibernate-core-8.0.0.Beta1.pom",
+        "checkedAt": "2026-12-09"
+      }
     },
     {
       "id": "java.maven.org.hibernate.hibernate-validator.relocated",
@@ -4584,7 +4589,7 @@
       "provenance": {
         "observedAt": "2026-12-09",
         "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@3",
+        "reviewer": "ebb-gates@4",
         "method": "imported",
         "importer": "java-2",
         "checks": [
@@ -4592,67 +4597,67 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@3"
+            "tool": "ebb-gates@4"
           },
           {
             "check": "rule-cases",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@3"
+            "tool": "ebb-gates@4"
           },
           {
             "check": "source-reachable",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@3"
+            "tool": "ebb-gates@4"
           },
           {
             "check": "archive-verified",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@3"
+            "tool": "ebb-gates@4"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@3"
+            "tool": "ebb-gates@4"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@3"
+            "tool": "ebb-gates@4"
           },
           {
             "check": "range-sane",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@3"
+            "tool": "ebb-gates@4"
           },
           {
             "check": "no-conflict",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@3"
+            "tool": "ebb-gates@4"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@3"
+            "tool": "ebb-gates@4"
           },
           {
             "check": "successor-valid",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@3"
+            "tool": "ebb-gates@4"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates-authority@3"
+            "tool": "ebb-gates-authority@4"
           }
         ]
       },
@@ -4663,7 +4668,12 @@
           "name": "org.hibernate.validator:hibernate-validator",
           "kind": "successor"
         }
-      ]
+      ],
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://repo1.maven.org/maven2/org/hibernate/hibernate-validator/9.0.0.Beta3/hibernate-validator-9.0.0.Beta3.pom",
+        "checkedAt": "2026-12-09"
+      }
     }
   ]
 }
