@@ -92202,6 +92202,118 @@
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support page documents this; no second independent official document was found."
       }
+    },
+    {
+      "id": "dotnet.package.system-data-sqlclient.deprecated-4-6-0",
+      "ecosystem": "dotnet",
+      "purl": "pkg:nuget/System.Data.SqlClient",
+      "vers": "vers:nuget/>=4.6.0|<=4.6.1",
+      "event": "deprecated",
+      "title": "System.Data.SqlClient is deprecated on NuGet",
+      "summary": "NuGet marks 2 listed stable version(s) of System.Data.SqlClient as deprecated (reasons: Legacy, Other). The publisher's message: \"This package has been deprecated as part of the .NET Package Deprecation effort. You can learn more about it from https://github.com/dotnet/announcements/issues/217\"",
+      "severity": "medium",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://api.nuget.org/v3/registration5-gz-semver2/system.data.sqlclient/index.json"
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://api.nuget.org/v3/registration5-gz-semver2/system.data.sqlclient/index.json",
+        "checkedAt": "2026-12-09"
+      },
+      "sources": [
+        {
+          "title": "System.Data.SqlClient on NuGet (deprecation metadata)",
+          "url": "https://www.nuget.org/packages/System.Data.SqlClient",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/aa5aa2e19314c73adbe384b0107dea48308d61cc/importer-evidence/registries-rest/2026-12-09/ca2f3db4c83dfc213279060ae44219b765c889cff40ae24a443d43329dde59fe",
+          "archivedAt": "2026-12-09"
+        },
+        {
+          "title": "System.Data.SqlClient NuGet registration",
+          "url": "https://api.nuget.org/v3/registration5-gz-semver2/system.data.sqlclient/index.json",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/aa5aa2e19314c73adbe384b0107dea48308d61cc/importer-evidence/registries-rest/2026-12-09/28736a4743cd2d61521c294e69b79dc62fe0cbbfd620fc185529f3c07aa233ed",
+          "archivedAt": "2026-12-09"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-09",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@7",
+        "method": "imported",
+        "importer": "dotnet-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@7"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@7"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@7"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@7"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@7"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@7"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@7"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@7"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@7"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@7"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@7"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "confidenceNote": "NuGet's publisher registration verifies the affected versions. Confidence reflects automated source review."
     }
   ]
 }

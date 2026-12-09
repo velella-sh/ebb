@@ -7189,6 +7189,16 @@
       "purl": "pkg:nuget/EntityFramework",
       "version": "6.5.0",
       "rules": []
+    },
+    {
+      "purl": "pkg:nuget/System.Data.SqlClient",
+      "version": "4.6.0",
+      "rules": ["dotnet.package.system-data-sqlclient.deprecated-4-6-0"]
+    },
+    {
+      "purl": "pkg:nuget/System.Data.SqlClient",
+      "version": "1.0.0-beta1",
+      "rules": []
     }
   ]
 }

@@ -6,7 +6,7 @@ import { goModUrl, goModulePurl, moduleInfo } from "../../importers/go-mod.js";
 import { goRetractionsVers, parseGoRetractions } from "../../importers/go-retract.js";
 import { metadataUrl, pomUrl, relocationOf } from "../../importers/java-2.js";
 import { packageMetadataUrl, registryUrl } from "../../importers/npm.js";
-import { PACKAGIST_LIST_URL } from "../../importers/packagist-list.js";
+import { abandonmentOf, PACKAGIST_LIST_URL } from "../../importers/packagist-list.js";
 import { simpleUrl } from "../../importers/pypi.js";
 import { rustSecUnmaintained, rustSecUrl } from "../../importers/rustsec.js";
 import type { RuleKind } from "../gates.js";
@@ -115,7 +115,19 @@ function readFlag(rule: RegistryV2Rule, url: string, pointer: string, document: 
         return [version];
       return;
     }
-    case "composer":
+    case "composer": {
+      if (url === `https://repo.packagist.org/p2/${pkg}.json` && rule.event === "deprecated") {
+        const path = `/packages/${pointerToken(pkg)}`;
+        const versions = json(document, path);
+        if (
+          pointer.startsWith(path) &&
+          /^\/\d+\/abandoned$/u.test(pointer.slice(path.length)) &&
+          Array.isArray(versions)
+        ) {
+          const flag = abandonmentOf(versions);
+          if (typeof flag === "object" && (flag.replacement ?? true) === value) return "all";
+        }
+      }
       if (rule.event !== "deprecated" || (value !== true && !text(value))) return;
       if (
         url === `https://packagist.org/packages/${pkg}.json` &&
@@ -129,6 +141,7 @@ function readFlag(rule: RegistryV2Rule, url: string, pointer: string, document: 
       )
         return "all";
       return;
+    }
     case "golang": {
       const module = json(document, "/module/module");
       const version = /\/@v\/([^/]+)\.mod$/.exec(source.pathname)?.[1];

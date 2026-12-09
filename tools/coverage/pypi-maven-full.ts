@@ -1,12 +1,15 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import type { RegistryV2 } from "../../src/registry.js";
-import { gateVersion } from "../rule-checks/gates.js";
+import { gateVersion, previousGateVersions } from "../../src/evidence-gates.js";
 import type { PypiObservations } from "../importers/pypi-audit.js";
 import { readMavenSelection, MAVEN_CANDIDATES } from "../importers/maven-candidates.js";
 import { readPypiSelection } from "../importers/selection/pypi-top.js";
 import { measurePypiInactive, type PypiObservation } from "./pypi-inactive.js";
 import { versContains } from "../../src/vers.js";
+
+const reviewed = (reviewer: string | undefined) =>
+  [gateVersion, ...previousGateVersions].some((version) => version === reviewer);
 
 export const COVERAGE_PATH = "metrics/coverage/pypi-maven-full.json";
 const INPUT_PATH = "metrics/coverage/pypi-maven-full-observations.json";
@@ -100,17 +103,13 @@ export async function fullCoverage() {
       purl,
       version,
       url,
-      outcome: !existing
-        ? "uncovered"
-        : existing.provenance.reviewer === gateVersion
-          ? "verified"
-          : "previously-reviewed",
+      outcome: !existing ? "uncovered" : reviewed(existing.provenance.reviewer) ? "verified" : "previously-reviewed",
     };
   });
   const newCoverage = [
     ...extended.findings.flatMap(({ name, evidence }) => {
       const rule = pythonRegistry.rules.find(
-        ({ purl, provenance }) => purl === `pkg:pypi/${name}` && provenance.reviewer === gateVersion,
+        ({ purl, provenance }) => purl === `pkg:pypi/${name}` && reviewed(provenance.reviewer),
       );
       if (!evidence?.version || !rule) return [];
       return [{ id: rule.id, purl: rule.purl, version: evidence.version }];

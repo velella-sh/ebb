@@ -21,9 +21,18 @@ export function limitFor(kind: (typeof changeKinds)[number], size: number): numb
   return Math.min(count, Math.max(1, Math.floor(size * share)));
 }
 
-export function budget(diff: DraftDiff, registrySize: number) {
-  const sorted = <T extends { id: string }>(rules: T[], kind: (typeof changeKinds)[number]) =>
-    [...rules].sort((a, b) => a.id.localeCompare(b.id, "en")).slice(0, limitFor(kind, registrySize));
+export function budget(
+  diff: DraftDiff,
+  registrySize: number,
+  after: Partial<Record<(typeof changeKinds)[number], string>> = {},
+) {
+  function sorted<T extends { id: string }>(rules: T[], kind: (typeof changeKinds)[number]): T[] {
+    const order = [...rules].sort((a, b) => a.id.localeCompare(b.id, "en"));
+    const cursor = after[kind];
+    const next = cursor === undefined ? 0 : order.findIndex(({ id }) => id.localeCompare(cursor, "en") > 0);
+    const start = Math.max(0, next);
+    return [...order.slice(start), ...order.slice(0, start)].slice(0, limitFor(kind, registrySize));
+  }
   const batch = {
     added: sorted(diff.added, "added"),
     changed: sorted(diff.changed, "changed"),

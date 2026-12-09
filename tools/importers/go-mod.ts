@@ -59,11 +59,13 @@ export function moduleInfo(text: string): { module: string; deprecated?: string 
 }
 
 /** Reads the require directives of a root manifest. Replace and exclude do not add requirements. */
-export function requiredGoModules(text: string): string[] {
+export function requiredGoModules(text: string, includeIndirect = true): string[] {
   const modules = new Set<string>();
   let block = false;
   for (const line of goModLines(text)) {
-    const statement = line.split("//", 1)[0]!.trim();
+    const [code, comment] = line.split("//", 2);
+    if (!includeIndirect && comment?.trim() === "indirect") continue;
+    const statement = code!.trim();
     if (/^require\s*\($/.test(statement)) {
       block = true;
       continue;

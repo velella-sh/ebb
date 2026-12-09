@@ -1,7 +1,7 @@
 import { setTimeout as sleep } from "node:timers/promises";
 import { formatVers, validateVersVersions, versionScheme } from "../../src/vers.js";
 import type { VersConstraint } from "../../src/vers.js";
-import { fetchJson } from "./types.js";
+import { ImporterError, fetchJson } from "./types.js";
 import type { ImporterContext } from "./types.js";
 
 export const NUGET_REGISTRATION_BASE = "https://api.nuget.org/v3/registration5-gz-semver2";
@@ -135,6 +135,7 @@ export async function scanNugetRegistrations<T>(
   context: ImporterContext,
   ids: readonly string[],
   project: (id: string, versions: Version[]) => T,
+  allowDeleted = false,
 ): Promise<T[]> {
   const results: T[] = [];
   let nextRequest = 0;
@@ -150,9 +151,20 @@ export async function scanNugetRegistrations<T>(
   const batchSize = ids.length > 100 ? 24 : 1;
   for (let index = 0; index < ids.length; index += batchSize) {
     const batch = await Promise.all(
-      ids
-        .slice(index, index + batchSize)
-        .map(async (id) => project(id, await nugetVersions(batchSize === 1 ? context : pacedContext, id))),
+      ids.slice(index, index + batchSize).map(async (id) => {
+        const versions = await nugetVersions(batchSize === 1 || allowDeleted ? context : pacedContext, id).catch(
+          (error: unknown) => {
+            if (
+              allowDeleted &&
+              error instanceof ImporterError &&
+              error.message === `GET ${registrationUrl(id)} failed: HTTP 404`
+            )
+              return [];
+            throw error;
+          },
+        );
+        return project(id, versions);
+      }),
     );
     results.push(...batch);
   }

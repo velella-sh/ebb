@@ -64,6 +64,11 @@ test("published NuGet capture links name the matching package evidence", async (
   for (const rule of rules) {
     for (const source of rule.sources.filter(({ archiveUrl }) => archiveUrl?.startsWith(archivePrefix))) {
       const path = source.archiveUrl!.slice(archivePrefix.length + 41);
+      if (path.startsWith("importer-evidence/registries-rest/")) {
+        const response = await readFile(path);
+        assert.equal(path.split("/").at(-1), createHash("sha256").update(response).digest("hex"));
+        continue;
+      }
       const packageId = new URL(source.url).pathname.split("/")[3];
       const key = `${path}:${source.url}`;
       if (checked.has(key)) continue;

@@ -7,7 +7,10 @@ export async function goReplacement(
   paragraph: string,
   context: ImporterContext,
 ): Promise<ReplacementItem | undefined> {
-  const declared = /\b(moved\s+to|use|consider\s+using)\s+(?:the\s+)?["'`]?([\w.~-]+(?:\/[\w.~-]+)+)/i.exec(paragraph);
+  const declared =
+    /\b(moved\s+to|use|consider\s+using)\s+(?:the\s+)?["'`]?(?:https:\/\/pkg\.go\.dev\/)?([\w.~-]+(?:\/[\w.~-]+)+)/i.exec(
+      paragraph,
+    );
   if (!declared) return undefined;
   const moved = /^moved/i.test(declared[1]!);
   const rest = paragraph.slice(declared.index + declared[0].length);

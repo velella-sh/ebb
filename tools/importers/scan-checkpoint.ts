@@ -1,6 +1,7 @@
-import { createHash } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { join } from "node:path";
+import { gunzipSync, gzipSync } from "node:zlib";
 import { ImporterError, type ImporterContext } from "./types.js";
 
 /** A checkpoint belongs to one scan and one candidate pin. Replays consume the same responses. */
@@ -22,11 +23,12 @@ export async function scanCheckpoint(inner: ImporterContext, directory: string, 
           .update(JSON.stringify([url, options]))
           .digest("hex"),
       );
-      const prior = await readFile(file, "utf8").catch((error: NodeJS.ErrnoException) => {
+      const prior = await readFile(file).catch((error: NodeJS.ErrnoException) => {
         if (error.code !== "ENOENT") throw error;
       });
       if (prior !== undefined) {
-        const { body, error } = JSON.parse(prior) as { body?: string; error?: string };
+        const text = prior[0] === 0x1f ? gunzipSync(prior).toString("utf8") : prior.toString("utf8");
+        const { body, error } = JSON.parse(text) as { body?: string; error?: string };
         if (error !== undefined) throw new ImporterError(error);
         return body!;
       }
@@ -37,11 +39,12 @@ export async function scanCheckpoint(inner: ImporterContext, directory: string, 
         result = { body: await inner.fetchText(url, options) };
       } catch (error) {
         const message = (error as Error).message;
-        if (!/HTTP 404\b/u.test(message)) throw new ImporterError(`Registry scan paused: ${message}`);
+        if (!/HTTP (?:404|410)\b/u.test(message)) throw new ImporterError(`Registry scan paused: ${message}`);
         result = { error: message };
       }
-      const temporary = `${file}.${process.pid}.tmp`;
-      await writeFile(temporary, JSON.stringify(result));
+      const temporary = `${file}.${randomUUID()}.tmp`;
+      const text = JSON.stringify(result);
+      await writeFile(temporary, text.length >= 4096 ? gzipSync(text) : text);
       await rename(temporary, file);
       if ("error" in result) throw new ImporterError(result.error);
       return result.body;

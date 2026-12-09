@@ -1,12 +1,22 @@
 import { readFile } from "node:fs/promises";
+import { isoDate } from "./canonical.js";
 import { formatPurl } from "../../src/purl.js";
 import { PHP_PACKAGE_CANDIDATES } from "./php-candidates.js";
-import { isComposerPackageName, PACKAGIST_LIST_URL, readPackagistIndex, replacementKind } from "./packagist-list.js";
+import {
+  abandonmentOf,
+  type Abandoned,
+  abandonedAboveFloor,
+  isComposerPackageName,
+  PACKAGIST_DOWNLOAD_FLOOR,
+  PACKAGIST_LIST_URL,
+  readPackagistIndex,
+  replacementKind,
+} from "./packagist-list.js";
 import { PACKAGIST_SELECTION_FILE, parseSelection } from "./selection/packagist-top.js";
 import { fetchJson, ImporterError } from "./types.js";
 import type { DraftRule, Importer, ImporterContext, ImporterOutput } from "./types.js";
 
-export { isComposerPackageName };
+export { abandonmentOf, isComposerPackageName };
 
 /** Packagist's description of the Composer metadata this importer reads. */
 export const PACKAGIST_API_URL = "https://packagist.org/apidoc";
@@ -30,34 +40,6 @@ export function abandonedRuleId(name: string): string {
     .replace(/[^a-z0-9.]+/g, "-")
     .replace(/^[.-]+|[.-]+$/g, "");
   return `php.package.${slug}.abandoned`;
-}
-
-interface Abandoned {
-  /** What the author named, when the flag is a string rather than `true`. */
-  replacement?: string;
-}
-
-/**
- * The package-level `abandoned` flag copied onto versions.
- *
- * A metadata file often carries the flag on only one version and omits it on the rest. One
- * consistent value is the package signal. `false` and a missing flag both mean "not abandoned".
- * Two different values are a conflict: the importer does not guess which one is current.
- */
-export function abandonmentOf(versions: readonly unknown[]): Abandoned | "none" | "conflict" | "unusable" {
-  const flags: unknown[] = [];
-  for (const version of versions) {
-    if (typeof version !== "object" || version === null || !("abandoned" in version)) continue;
-    flags.push((version as { abandoned: unknown }).abandoned);
-  }
-  const distinct = [...new Map(flags.map((flag) => [JSON.stringify(flag), flag])).values()];
-  if (distinct.length === 0) return "none";
-  if (distinct.length > 1) return "conflict";
-  const flag = distinct[0];
-  if (flag === false) return "none";
-  if (flag === true) return {};
-  if (typeof flag === "string" && flag.trim()) return { replacement: flag.trim() };
-  return "unusable";
 }
 
 function versionsOf(body: unknown, name: string): unknown[] | undefined {
@@ -108,10 +90,11 @@ function draft(name: string, { replacement }: Abandoned, names: ReadonlyMap<stri
 export async function importAbandonedPackages(
   context: ImporterContext,
   names: readonly string[],
+  candidateIndex?: Awaited<ReturnType<typeof readPackagistIndex>>,
 ): Promise<ImporterOutput> {
   const rules: DraftRule[] = [];
   const notes: string[] = [];
-  const index = await readPackagistIndex(context);
+  const index = candidateIndex ?? (await readPackagistIndex(context));
 
   for (const name of [...new Set(names)].sort()) {
     if (!isComposerPackageName(name)) {
@@ -153,7 +136,17 @@ export async function importAbandonedPackages(
       notes.push(`Skipped ${name}: Composer metadata and the package list disagree about the abandoned flag.`);
       continue;
     }
-    rules.push(draft(name, abandoned, index));
+    const candidate = draft(name, abandoned, index);
+    if (candidateIndex) {
+      const source = metadataUrl(name);
+      candidate.singleSource = {
+        reason: "sole-publisher",
+        note: "Packagist is the publisher of the flag shown on the package page and in the Composer metadata.",
+      };
+      candidate.noDeadline = { reason: "vendor-gives-no-date", source, checkedAt: isoDate(context.now) };
+      if (!abandoned.replacement) candidate.noSuccessor = { reason: "vendor-names-none", source };
+    }
+    rules.push(candidate);
   }
 
   return { rules, notes };
@@ -169,5 +162,23 @@ export const phpPackagistAbandonedImporter: Importer = {
 
   import(context) {
     return importAbandonedPackages(context, [...selection.names, ...PHP_PACKAGE_CANDIDATES]);
+  },
+};
+
+export const fullPackagistImporter: Importer = {
+  ...phpPackagistAbandonedImporter,
+  description: "Abandoned Packagist packages above the download floor, confirmed by Composer metadata",
+  async import(context) {
+    const index = await readPackagistIndex(context);
+    const candidates = await abandonedAboveFloor(context, index);
+    const output = await importAbandonedPackages(context, candidates, index);
+    return {
+      ...output,
+      observedPurls: output.rules.map(({ purl }) => purl),
+      notes: [
+        `${candidates.length} abandoned packages have at least ${PACKAGIST_DOWNLOAD_FLOOR} lifetime downloads.`,
+        ...output.notes,
+      ],
+    };
   },
 };
