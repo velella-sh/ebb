@@ -42,6 +42,10 @@ test("per-kind budgets enforce the count and share, in id order across runs", ()
     acknowledged: [],
     duplicates: [],
   };
+  assert.deepEqual(
+    budget(draft, 40, { added: "06" }).batch.added.map(({ id }) => id),
+    ["14", "01"],
+  );
   const applied: string[] = [];
   while (draft.added.length) {
     const { batch, carried } = budget(draft, 40 + applied.length);

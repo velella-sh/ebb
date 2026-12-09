@@ -2,16 +2,36 @@
   "observedAt": "2026-12-09",
   "measurements": {
     "dotnet": {
-      "source": "https://api.nuget.org/v3/catalog0/index.json",
-      "checked": 787,
+      "source": "https://api.nuget.org/v3/catalog0/page23753.json",
+      "checked": 749,
       "downloadFloor": 10000,
-      "scope": "One catalog page and a separate verified public acceptance package",
+      "scope": "Official catalog page registration sample",
       "candidatePurls": [
-        "pkg:nuget/System.Data.SqlClient"
+        "pkg:nuget/MassiveJobs.Core",
+        "pkg:nuget/MassiveJobs.RabbitMqBroker",
+        "pkg:nuget/Qowaiv"
       ],
-      "from": "2026-12-09T11:24:18.5695272Z",
-      "through": "2026-12-09T13:41:21.0230086Z",
-      "catalogSampleComplete": false
+      "catalogPilot": {
+        "page": "https://api.nuget.org/v3/catalog0/page23753.json",
+        "through": "2026-12-09T13:41:21.0230086Z",
+        "population": 787,
+        "checked": 749,
+        "flagged": 5,
+        "downloadFloors": [
+          {
+            "floor": 1000,
+            "matches": 5
+          },
+          {
+            "floor": 10000,
+            "matches": 3
+          },
+          {
+            "floor": 100000,
+            "matches": 1
+          }
+        ]
+      }
     },
     "php": {
       "source": "https://packagist.org/packages/list.json?fields[]=abandoned",
@@ -69,7 +89,7 @@
     },
     "go": {
       "source": "https://proxy.golang.org/",
-      "checked": 2126,
+      "checked": 3917,
       "depth": 2,
       "scope": "Partial Go proxy observation of ranked modules and explicit requirements",
       "candidatePurls": [
@@ -85,6 +105,7 @@
         "pkg:golang/github.com/azure/go-autorest/autorest/azure/auth",
         "pkg:golang/github.com/azure/go-autorest/autorest/azure/cli",
         "pkg:golang/github.com/azure/go-autorest/autorest/date",
+        "pkg:golang/github.com/azure/go-autorest/autorest/mocks",
         "pkg:golang/github.com/azure/go-autorest/autorest/to",
         "pkg:golang/github.com/azure/go-autorest/autorest/validation",
         "pkg:golang/github.com/azure/go-autorest/logger",
@@ -108,12 +129,26 @@
         "pkg:golang/github.com/googlecloudplatform/opentelemetry-operations-go/detectors/gcp",
         "pkg:golang/github.com/googlecloudplatform/opentelemetry-operations-go/exporter/metric",
         "pkg:golang/github.com/googlecloudplatform/opentelemetry-operations-go/exporter/trace",
+        "pkg:golang/github.com/hajimehoshi/oto/v2",
         "pkg:golang/github.com/lestrrat-go/jwx",
         "pkg:golang/github.com/lestrrat-go/jwx/v2",
-        "pkg:golang/github.com/packethost/packngo"
+        "pkg:golang/github.com/packethost/packngo",
+        "pkg:golang/github.com/shabbyrobe/gocovmerge",
+        "pkg:golang/github.com/streadway/amqp",
+        "pkg:golang/github.com/theupdateframework/go-tuf",
+        "pkg:golang/github.com/xanzy/go-gitlab",
+        "pkg:golang/go.mongodb.org/mongo-driver",
+        "pkg:golang/go.opentelemetry.io/collector/semconv",
+        "pkg:golang/go.opentelemetry.io/contrib/propagators/aws",
+        "pkg:golang/go.opentelemetry.io/contrib/propagators/ot",
+        "pkg:golang/go.opentelemetry.io/otel/exporters/jaeger",
+        "pkg:golang/go.opentelemetry.io/otel/exporters/zipkin",
+        "pkg:golang/go.opentelemetry.io/otel/log/global",
+        "pkg:golang/golang.org/x/crypto/openpgp",
+        "pkg:golang/golang.org/x/tools/go/vcs"
       ],
       "rankedRoots": 3000,
-      "observedOutsideRanking": 12
+      "observedOutsideRanking": 948
     },
     "rust": {
       "source": "https://github.com/RustSec/advisory-db/tree/94bf588e60c2b4779286058de56a44d65725d6ec",
@@ -384,10 +419,10 @@
   },
   "coverage": {
     "dotnet": {
-      "rules": 1,
-      "candidates": 1,
-      "covered": 1,
-      "percent": 100
+      "rules": 0,
+      "candidates": 3,
+      "covered": 0,
+      "percent": 0
     },
     "php": {
       "rules": 4,
@@ -396,10 +431,10 @@
       "percent": 14.29
     },
     "go": {
-      "rules": 42,
-      "candidates": 38,
-      "covered": 38,
-      "percent": 100
+      "rules": 56,
+      "candidates": 53,
+      "covered": 50,
+      "percent": 94.34
     },
     "rust": {
       "rules": 6,
