@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 
@@ -54,16 +55,28 @@ test("archived NuGet registration evidence replays all observed deprecation rang
 
 test("published NuGet capture links name the matching package evidence", async () => {
   const { rules } = validateRegistryV2(await readFile("registry/dotnet.json", "utf8"));
+  const { captures } = JSON.parse(await readFile("tools/rule-checks/evidence.json", "utf8")) as {
+    captures: { url: string; sha256: string }[];
+  };
+  const capturesByUrl = new Map(captures.map((capture) => [capture.url, capture]));
   const archivePrefix = "https://raw.githubusercontent.com/velella-sh/ebb/";
   const checked = new Set<string>();
   for (const rule of rules) {
     for (const source of rule.sources.filter(({ archiveUrl }) => archiveUrl?.startsWith(archivePrefix))) {
       const path = source.archiveUrl!.slice(archivePrefix.length + 41);
       const packageId = new URL(source.url).pathname.split("/")[3];
-      assert.equal(path, `importer-evidence/nuget/${source.archivedAt}/${packageId}.json`);
       const key = `${path}:${source.url}`;
       if (checked.has(key)) continue;
       checked.add(key);
+      if (path.startsWith("importer-evidence/reverify/")) {
+        const body = await readFile(path);
+        const digest = createHash("sha256").update(body).digest("hex");
+        assert.equal(path, `importer-evidence/reverify/${source.archivedAt}/${digest}.snapshot`);
+        assert.equal(capturesByUrl.get(source.archiveUrl!)?.sha256, digest, key);
+        assert.equal(capturesByUrl.get(source.url)?.sha256, digest, key);
+        continue;
+      }
+      assert.equal(path, `importer-evidence/nuget/${source.archivedAt}/${packageId}.json`);
       const archived = JSON.parse(await readFile(path, "utf8")) as PackageEvidence;
       assert.ok(
         archived.responses.some(({ url }) => url === source.url),
