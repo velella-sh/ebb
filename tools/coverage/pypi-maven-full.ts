@@ -1,11 +1,12 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
+import { gunzipSync } from "node:zlib";
 import type { RegistryV2 } from "../../src/registry.js";
 import { gateVersion, previousGateVersions } from "../../src/evidence-gates.js";
 import type { PypiObservations } from "../importers/pypi-audit.js";
 import { readMavenSelection, MAVEN_CANDIDATES } from "../importers/maven-candidates.js";
 import { readPypiSelection } from "../importers/selection/pypi-top.js";
-import { measurePypiInactive, type PypiObservation } from "./pypi-inactive.js";
+import { measurePypiInactive, selectionForPypiObservations, type PypiObservation } from "./pypi-inactive.js";
 import { versContains } from "../../src/vers.js";
 
 const reviewed = (reviewer: string | undefined) =>
@@ -13,6 +14,7 @@ const reviewed = (reviewer: string | undefined) =>
 
 export const COVERAGE_PATH = "metrics/coverage/pypi-maven-full.json";
 const INPUT_PATH = "metrics/coverage/pypi-maven-full-observations.json";
+const FULL_PYPI_PATH = "metrics/coverage/pypi-full-observations.json.gz";
 const json = async <T>(file: string): Promise<T> => JSON.parse(await readFile(file, "utf8")) as T;
 
 interface Sample {
@@ -36,21 +38,39 @@ interface Sample {
     date: string;
     checked: number;
     requests: number;
-    relocations: { id: string; purl: string; version: string; url: string; vers: string }[];
+    relocations: {
+      id: string;
+      purl: string;
+      version: string;
+      url: string;
+      vers: string;
+    }[];
+    workflowObservation: {
+      date: string;
+      run: string;
+      observed: number;
+      drafts: number;
+      captures: number;
+      claimPointers: number;
+    };
   };
 }
 
 export async function fullCoverage() {
-  const [sample, pypi, maven, pythonRegistry, javaRegistry] = await Promise.all([
+  const [sample, pypi, maven, pythonRegistry, javaRegistry, audit] = await Promise.all([
     json<Sample>(INPUT_PATH),
     readPypiSelection(),
     readMavenSelection(),
     json<RegistryV2>("registry/python.json"),
     json<RegistryV2>("registry/java.json"),
+    readFile(FULL_PYPI_PATH).then((bytes) => JSON.parse(gunzipSync(bytes).toString("utf8")) as PypiObservations),
   ]);
   const base = await json<PypiObservations>(sample.pypi.base);
   const extended = sample.pypi.extended;
-  const sampled = extended.names.map((name, index) => ({ name, rank: extended.firstRank + index * extended.rankStep }));
+  const sampled = extended.names.map((name, index) => ({
+    name,
+    rank: extended.firstRank + index * extended.rankStep,
+  }));
   const byName = new Map(extended.findings.map((item) => [item.name, item]));
   const mavenCoordinates = new Set([
     ...MAVEN_CANDIDATES,
@@ -63,12 +83,20 @@ export async function fullCoverage() {
     (pypi.sha256 === sample.pypi.pin && sampled.some(({ name, rank }) => pypi.packages[rank - 1]?.name !== name)) ||
     extended.findings.some(({ name }) => !sampled.some((item) => item.name === name)) ||
     maven.sha256 !== sample.maven.pin ||
-    mavenCoordinates.size !== sample.maven.checked
+    mavenCoordinates.size !== sample.maven.checked ||
+    sample.maven.workflowObservation.observed !== mavenCoordinates.size ||
+    !audit.dependencyParents ||
+    audit.selection?.count !== audit.observations.length
   ) {
     throw new Error("Coverage observations do not match their candidate pins.");
   }
 
-  const original = base.observations.map(({ name }, index) => ({ name, rank: index + 1 }));
+  const original = base.observations.map(({ name }, index) => ({
+    name,
+    rank: index + 1,
+  }));
+  const auditSelection = await selectionForPypiObservations(audit);
+  const auditCoverage = measurePypiInactive(auditSelection, audit.date, audit.observations, pythonRegistry);
   const depths = [5_000, 10_000, sample.pypi.depth].map((depth) => {
     const tail = sampled.filter(({ rank }) => rank <= depth);
     const selection = { ...pypi, packages: [...original, ...tail] };
@@ -126,8 +154,11 @@ export async function fullCoverage() {
       baselineDate: base.date,
       sampleDate: extended.date,
       sampleStep: extended.rankStep,
-      dependencyClosureMeasured: false,
       depths,
+      fullAudit: {
+        ...auditCoverage,
+        dependencyCandidates: Object.keys(audit.dependencyParents).length,
+      },
     },
     maven: {
       sourceUrls: [maven.sourceUrl, maven.additional.sourceUrl],
@@ -137,6 +168,7 @@ export async function fullCoverage() {
       checked: sample.maven.checked,
       weeklyRequests: sample.maven.requests,
       relocations: relocationOutcomes,
+      workflowObservation: sample.maven.workflowObservation,
     },
     packedChecks: newCoverage,
   };
