@@ -10,6 +10,8 @@ import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { describe, it } from "node:test";
 import type { RegistryV2 } from "../src/registry.js";
+import type { rulesFor } from "../src/rules-for.js";
+import { COVERAGE_PATH } from "../tools/coverage/pypi-maven-full.js";
 import type { CheckResult } from "../src/check.js";
 import { gateVersion, requiredGates } from "../tools/rule-checks/gates.js";
 import { packageTarball } from "./package-tarball.js";
@@ -43,6 +45,7 @@ describe("archive references and the review trail in the packed package", () => 
       const installed = join(app, "node_modules", "@velella", "ebb");
       const api = (await import(pathToFileURL(join(installed, "dist", "src", "index.js")).href)) as {
         check: (purl: string, version: string) => CheckResult;
+        rulesFor: typeof rulesFor;
         sourcesOf: (id: string) => {
           sources: Array<{ url: string; archiveUrl?: string }>;
           reviewDue?: string;
@@ -57,6 +60,30 @@ describe("archive references and the review trail in the packed package", () => 
           }>;
         };
       };
+
+      const coverage = JSON.parse(readFileSync(join(repoRoot, COVERAGE_PATH), "utf8")) as {
+        packedChecks: { id: string; purl: string; version: string }[];
+        maven: { relocations: { id: string; purl: string; version: string; outcome: string }[] };
+      };
+      const cases = coverage.packedChecks;
+      assert.ok(cases.some(({ purl }) => purl.startsWith("pkg:pypi/")));
+      assert.ok(cases.some(({ purl }) => purl.startsWith("pkg:maven/")));
+      const registryRules = registries().flatMap(({ rules }) => rules);
+      for (const { id, purl, version } of cases) {
+        const verdict = api.check(purl, version);
+        const rules = api.rulesFor(purl);
+        const matched = verdict.matches.find(({ ruleId }) => ruleId === id);
+        assert.equal(api.sourcesOf(id).reviewer, gateVersion);
+        assert.ok(matched, `No verified packed finding for ${purl}@${version}`);
+        assert.ok(registryRules.some(({ id, purl: component }) => id === matched.ruleId && component === purl));
+        assert.ok(rules.some(({ id }) => id === matched.ruleId));
+      }
+      for (const { purl, version, id, outcome } of coverage.maven.relocations) {
+        assert.equal(
+          api.check(purl, version).matches.some(({ ruleId }) => ruleId === id),
+          outcome !== "uncovered",
+        );
+      }
 
       // One rule per registry file: the packed data returns the registry's archive references unchanged.
       for (const registry of registries()) {

@@ -1,0 +1,189 @@
+{
+  "pypi": {
+    "pin": "d502e930718526669932733ad284d921e2bcd6b315148c810382a9d20113c9e0",
+    "base": "metrics/coverage/pypi-inactive-observations.json",
+    "extended": {
+      "date": "2026-12-09",
+      "rankStep": 100,
+      "firstRank": 5050,
+      "lastRank": 14950,
+      "checked": 100,
+      "findings": [
+        {
+          "name": "importlib",
+          "evidence": {
+            "version": "1.0.4",
+            "uploadedAt": "2016-08-31",
+            "classifier": false
+          },
+          "status": "archived"
+        },
+        {
+          "name": "aws-cdk-aws-glue-alpha",
+          "evidence": {
+            "version": "2.274.0a0",
+            "uploadedAt": "2026-10-20",
+            "classifier": true
+          },
+          "status": "active"
+        },
+        {
+          "name": "aws-cdk-aws-cloudfront",
+          "evidence": {
+            "version": "1.204.0",
+            "uploadedAt": "2023-06-19",
+            "classifier": true
+          },
+          "status": "active"
+        }
+      ],
+      "names": [
+        "clikit",
+        "mypy-boto3-redshift",
+        "sqlalchemy-continuum",
+        "advanced-alchemy",
+        "pythran",
+        "fairscale",
+        "rsl-rl-lib",
+        "opentelemetry-instrumentation-exceptions",
+        "elasticsearch8",
+        "pygal",
+        "fastdtw",
+        "kaldifst",
+        "tombi",
+        "agentscope",
+        "pytest-pylint",
+        "genanki",
+        "aiodebug",
+        "single-source",
+        "cle",
+        "ncnn",
+        "cybrid-api-id-python",
+        "pyhidra",
+        "hermes-agent",
+        "stumpy",
+        "claripy",
+        "importlib",
+        "instaloader",
+        "clean-text",
+        "fcm-django",
+        "aws-cdk-aws-glue-alpha",
+        "aws-shell",
+        "pytailwindcss",
+        "mo-dots",
+        "klaviyo-api",
+        "geoarrow-c",
+        "readline",
+        "dataframe-image",
+        "pycoingecko",
+        "schedulefree",
+        "jupyter-collaboration",
+        "opentelemetry-instrumentation-absurd",
+        "opendataloader-pdf",
+        "pymzml",
+        "pytensor-distributions",
+        "zyte-parsers",
+        "kcli",
+        "stemming",
+        "torchft-nightly",
+        "khatt",
+        "spacy-lookups-data",
+        "netgen-mesher",
+        "django-soft-delete",
+        "hunter",
+        "brazilfiscalreport",
+        "volcenginesdk-dms",
+        "pyavm",
+        "sphinx-substitution-extensions",
+        "pyldavis",
+        "pint-xarray",
+        "woocommerce",
+        "pyprind",
+        "aws-cdk-aws-cloudfront",
+        "pyvi",
+        "sqlbag",
+        "longbridge",
+        "gxformat2",
+        "cyseq",
+        "llama-index-storage-docstore-postgres",
+        "opentelemetry-resource-detector-containerid",
+        "accelerated-scan",
+        "dnsdb2",
+        "django-fixture-magic",
+        "mo-sql-parsing",
+        "pyobjc-framework-coremediaio",
+        "import-ipynb",
+        "pytest-embedded-idf",
+        "telebot",
+        "otio-cmx3600-adapter",
+        "fspath",
+        "airflow-exporter",
+        "clickhouse-migrations",
+        "safeio",
+        "honeybee-energy",
+        "shiboken2",
+        "ufo2ft",
+        "django-log-formatter-asim",
+        "py-lets-be-rational",
+        "duckdb-extensions",
+        "dataclasses-jsonschema",
+        "ur-rtde",
+        "guacamole",
+        "openbb-etf",
+        "airflow-nomad",
+        "robyn",
+        "py-zipkin",
+        "lgpio",
+        "snownlp",
+        "catt",
+        "mypy-boto3-iotsecuretunneling",
+        "livekit-plugins-tavus"
+      ]
+    },
+    "sourceUrl": "https://raw.githubusercontent.com/hugovk/top-pypi-packages/59933253cae12571f75535600e0cbfe39f02562b/top-pypi-packages-30-days.min.json",
+    "depth": 15000
+  },
+  "maven": {
+    "pin": "f206cdff23352180abfb5aefc9efbd2e0c3ed9ee35ef2215c9d6038033ebafd8",
+    "date": "2026-12-09",
+    "checked": 104,
+    "requests": 246,
+    "relocations": [
+      {
+        "id": "java.maven.mysql.mysql-connector-java.relocated",
+        "purl": "pkg:maven/mysql/mysql-connector-java",
+        "vers": "vers:maven/>=8.0.31|<=8.0.33",
+        "version": "8.0.33",
+        "url": "https://repo1.maven.org/maven2/mysql/mysql-connector-java/8.0.33/mysql-connector-java-8.0.33.pom"
+      },
+      {
+        "id": "java.maven.org.hibernate.hibernate-core.relocated",
+        "purl": "pkg:maven/org.hibernate/hibernate-core",
+        "vers": "vers:maven/>=7.4.11.Final|<=8.0.0.Beta1",
+        "version": "8.0.0.Beta1",
+        "url": "https://repo1.maven.org/maven2/org/hibernate/hibernate-core/8.0.0.Beta1/hibernate-core-8.0.0.Beta1.pom"
+      },
+      {
+        "id": "java.maven.org.hibernate.hibernate-entitymanager.relocated",
+        "purl": "pkg:maven/org.hibernate/hibernate-entitymanager",
+        "vers": "vers:maven/>=6.0.0.Alpha3|<=6.0.0.Alpha7",
+        "version": "6.0.0.Alpha7",
+        "url": "https://repo1.maven.org/maven2/org/hibernate/hibernate-entitymanager/6.0.0.Alpha7/hibernate-entitymanager-6.0.0.Alpha7.pom"
+      },
+      {
+        "id": "java.maven.org.hibernate.hibernate-validator.relocated",
+        "purl": "pkg:maven/org.hibernate/hibernate-validator",
+        "vers": "vers:maven/>=9.0.0.Beta2|<=9.0.0.Beta3",
+        "version": "9.0.0.Beta3",
+        "url": "https://repo1.maven.org/maven2/org/hibernate/hibernate-validator/9.0.0.Beta3/hibernate-validator-9.0.0.Beta3.pom"
+      },
+      {
+        "id": "java.maven.org.slf4j.slf4j-log4j12.relocated",
+        "purl": "pkg:maven/org.slf4j/slf4j-log4j12",
+        "vers": "vers:maven/>=2.0.13|<=2.1.0-alpha1",
+        "version": "2.1.0-alpha1",
+        "url": "https://repo1.maven.org/maven2/org/slf4j/slf4j-log4j12/2.1.0-alpha1/slf4j-log4j12-2.1.0-alpha1.pom"
+      }
+    ]
+  }
+}

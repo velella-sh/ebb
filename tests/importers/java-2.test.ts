@@ -1,12 +1,20 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
-import { resolve } from "node:path";
+import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
 import { test } from "node:test";
 
 import type { RegistryV2 } from "../../src/registry.js";
 import { diffDrafts, loadAcknowledged } from "../../tools/importers/diff.js";
-import { MAVEN_CENTRAL, mavenRelocationImporter, metadataUrl, pomUrl } from "../../tools/importers/java-2.js";
-import { MAVEN_CANDIDATES } from "../../tools/importers/maven-candidates.js";
+import {
+  MAVEN_CENTRAL,
+  mavenRelocation,
+  mavenRelocationImporter,
+  metadataUrl,
+  pomUrl,
+} from "../../tools/importers/java-2.js";
+import { MAVEN_CANDIDATES, readMavenSelection } from "../../tools/importers/maven-candidates.js";
+import { scanCheckpoint } from "../../tools/importers/scan-checkpoint.js";
 import { execute, runImporter } from "../../tools/importers/run.js";
 import { ImporterError } from "../../tools/importers/types.js";
 import type { ImporterContext } from "../../tools/importers/types.js";
@@ -129,4 +137,38 @@ test("a failure other than a missing file stops the run", async () => {
   };
   await assert.rejects(runImporter(mavenRelocationImporter, broken), /HTTP 503/);
   assert.ok(MAVEN_CENTRAL.startsWith("https://"));
+});
+
+test("pins the ranked Maven cohort and resumes verification at the request cap", async () => {
+  const snapshot = await readMavenSelection();
+  assert.equal(snapshot.rows[0]?.[1], "org.apache.maven.plugins:maven-compiler-plugin");
+  assert.equal(snapshot.rows.length + snapshot.additional.rows.length, 102);
+
+  const old = "old.group";
+  const moved = "<relocation><groupId>new.group</groupId></relocation>";
+  const files = {
+    [metadataUrl(old, "artifact")]: metadata(["1", "2"]),
+    [pomUrl(old, "artifact", "2")]: pom(moved),
+    [pomUrl(old, "artifact", "1")]: pom(""),
+    [metadataUrl("new.group", "artifact")]: metadata(["2"]),
+    [pomUrl("new.group", "artifact", "2")]: pom(""),
+  };
+  const directory = await mkdtemp(join(tmpdir(), "ebb-ranked-maven-"));
+  try {
+    const importer = mavenRelocation([`${old}:artifact`], true);
+    const paused = await scanCheckpoint(context(files), directory, snapshot.sha256, 2);
+    await assert.rejects(runImporter(importer, paused), /request cap/);
+    const resumed = await scanCheckpoint(context(files), directory, snapshot.sha256, 4);
+    const result = await runImporter(importer, resumed);
+    assert.deepEqual(result, await runImporter(importer, context(files)));
+    assert.equal(result.rules[0]?.replacement, "new.group:artifact");
+    assert.equal(result.rules[0]?.vers, "vers:maven/2");
+    const relocatedAgain = {
+      ...files,
+      [pomUrl("new.group", "artifact", "2")]: pom(moved.replace("new.group", "another.group")),
+    };
+    assert.deepEqual((await runImporter(importer, context(relocatedAgain))).rules, []);
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
 });

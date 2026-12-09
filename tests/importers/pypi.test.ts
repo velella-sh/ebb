@@ -1,12 +1,15 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
-import { resolve } from "node:path";
+import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
 import { test } from "node:test";
 
 import type { RegistryV2 } from "../../src/registry.js";
 import { diffDrafts } from "../../tools/importers/diff.js";
-import { PYPI_CANDIDATES } from "../../tools/importers/pypi-candidates.js";
+import { PYPI_CANDIDATES, rankedPypiImporter } from "../../tools/importers/pypi-candidates.js";
 import { normalizeProject, PYPI_NAME, pypiStatusImporter, simpleUrl } from "../../tools/importers/pypi.js";
+import { INACTIVE, pypiJsonUrl } from "../../tools/importers/pypi-inactive.js";
+import { scanCheckpoint } from "../../tools/importers/scan-checkpoint.js";
 import { execute, runImporter } from "../../tools/importers/run.js";
 import { ImporterError } from "../../tools/importers/types.js";
 import type { ImporterContext } from "../../tools/importers/types.js";
@@ -183,4 +186,63 @@ test("a response that is not JSON is reported with its URL", async () => {
     fetchText: async () => "<html>",
   });
   assert.match(drafts.notes[0]!, /https:\/\/pypi\.org\/simple\/pil\/.*not valid JSON/u);
+});
+
+test("follows base-install requirements transitively and can resume both PyPI importers", async () => {
+  const folder = await mkdtemp(join(tmpdir(), "ebb-ranked-pypi-"));
+  const projects: Record<string, string[]> = {
+    example: [
+      "Dependency_One >= 1",
+      "test-only; extra == 'test'",
+      "docs-only; extra == 'docs'",
+      "old-python; python_version < '3.11'",
+      "new-python; python_version >= '3.14' and os_name == 'nt'",
+      "old-or-extra; python_full_version < '3.11.0' or extra != ''",
+      "new-patch; python_full_version >= '3.14.20'",
+    ],
+    "dependency-one": ["transitive", "example"],
+  };
+  const accessed = new Set<string>();
+  const live: ImporterContext = {
+    now: new Date("2026-12-09T12:00:00Z"),
+    async fetchText(url) {
+      accessed.add(url);
+      const name = url.split("/")[4]!;
+      if (url.includes("/pypi/")) {
+        return JSON.stringify({
+          info: {
+            name,
+            version: "1.0",
+            requires_dist: projects[name],
+            classifiers: name === "transitive" ? [INACTIVE] : [],
+          },
+        });
+      }
+      return JSON.stringify({ name, "project-status": { status: name === "dependency-one" ? "archived" : "active" } });
+    },
+  };
+  try {
+    for (const id of ["pypi-inactive", "pypi-status"] as const) {
+      const importer = await rankedPypiImporter(id, ["example"]);
+      const paused = await scanCheckpoint(live, folder, id, 4);
+      await assert.rejects(runImporter(importer, paused), /request cap/);
+      const resumed = await runImporter(importer, await scanCheckpoint(live, folder, id, 100));
+      assert.deepEqual(resumed, await runImporter(importer, live));
+      assert.deepEqual(resumed.dependencyParents, {
+        "dependency-one": "example",
+        "new-python": "example",
+        "new-patch": "example",
+        transitive: "dependency-one",
+      });
+      assert.deepEqual(
+        resumed.rules.map(({ purl }) => purl),
+        [id === "pypi-inactive" ? "pkg:pypi/transitive" : "pkg:pypi/dependency-one"],
+      );
+    }
+    for (const project of ["test-only", "docs-only", "old-python", "old-or-extra"]) {
+      assert.equal(accessed.has(pypiJsonUrl(project)), false);
+    }
+  } finally {
+    await rm(folder, { recursive: true, force: true });
+  }
 });

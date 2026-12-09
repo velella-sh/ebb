@@ -38,7 +38,7 @@ jobs:
     name: draft (${{ matrix.importer }})
     runs-on: ubuntu-latest
     timeout-minutes: >-
-      ${{ (startsWith(matrix.importer, 'pypi-') && vars.EBB_PYPI_RANKED != 'false') && 55 || 20 }}
+      ${{ (startsWith(matrix.importer, 'pypi-') && vars.EBB_PYPI_RANKED != 'false') && 330 || 20 }}
     permissions:
       contents: read
     strategy:
@@ -99,6 +99,13 @@ jobs:
         with:
           cache: npm
       - run: npm run build --silent
+      - name: Restore ranked scan checkpoint
+        if: matrix.importer == 'java-2' || (startsWith(matrix.importer, 'pypi-') && vars.EBB_PYPI_RANKED != 'false')
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/ranked-scan
+          key: ranked-scan-v1-${{ matrix.importer }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: ranked-scan-v1-${{ matrix.importer }}-
       - name: Reuse the compact PyPI status cache
         if: startsWith(matrix.importer, 'pypi-') && vars.EBB_PYPI_RANKED != 'false'
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -117,6 +124,7 @@ jobs:
           sparse-checkout: content/en/docs/reference/command-line-tools-reference/feature-gates
       - name: Draft rules from the source
         id: generate
+        timeout-minutes: ${{ matrix.importer == 'java-2' && 17 || 310 }}
         if: >-
           (!inputs.helm-chart || matrix.importer == 'helm-deprecated')
           && (matrix.importer != 'php-2' || vars.EBB_PACKAGIST_RANKED == 'true')
@@ -134,13 +142,24 @@ jobs:
           if [[ "$IMPORTER" == kubernetes-gates ]]; then
             args+=(--gate-website .kubernetes-website)
           fi
+          if [[ -f .cache/ranked-scan/complete ]]; then
+            rm -r -- .cache/ranked-scan
+          fi
           if [[ "$IMPORTER" == pypi-* && "$PYPI_RANKED" != false ]]; then
-            args+=(--pypi-selection tools/importers/selection/pypi-top.json --pypi-cache .cache/pypi-status)
+            args+=(--pypi-selection tools/importers/selection/pypi-top.json --pypi-cache .cache/pypi-status --scan-checkpoint .cache/ranked-scan --evidence-out registry-evidence.json)
+          fi
+          if [[ "$IMPORTER" == java-2 ]]; then
+            args+=(--maven-selection tools/importers/selection/maven-top.json --scan-checkpoint .cache/ranked-scan --evidence-out registry-evidence.json)
           fi
           if [[ "$IMPORTER" == rustsec ]]; then
             args+=(--record rustsec-recording.json)
           fi
           node dist/tools/importers/run.js "${args[@]}"
+          if [[ -d .cache/ranked-scan ]]; then
+            rm -r -- .cache/ranked-scan
+            mkdir -p .cache/ranked-scan
+            touch .cache/ranked-scan/complete
+          fi
           if [[ -n "$HELM_CHART" ]]; then
             # Scope withdrawals as well as additions and changes to this observed identity.
             jq -e --arg purl "pkg:generic/helm-chart/$HELM_CHART" '
@@ -150,6 +169,12 @@ jobs:
             ' drafts.json > selected-draft.json
             mv selected-draft.json drafts.json
           fi
+      - name: Save ranked scan progress
+        if: ${{ !cancelled() && (matrix.importer == 'java-2' || (startsWith(matrix.importer, 'pypi-') && vars.EBB_PYPI_RANKED != 'false')) && hashFiles('.cache/ranked-scan/**') != '' }}
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/ranked-scan
+          key: ranked-scan-v1-${{ matrix.importer }}-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Record the importer observation
         if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
         env:
@@ -160,6 +185,9 @@ jobs:
           if [[ "$IMPORTER_OUTCOME" == success ]]; then
             cp drafts.json safety-observation/source.json
             cp source-hash safety-observation/
+            if [[ -f registry-evidence.json ]]; then
+              cp registry-evidence.json safety-observation/
+            fi
           fi
       - name: Keep the importer observation
         if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}

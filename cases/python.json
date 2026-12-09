@@ -1007,6 +1007,31 @@
       "purl": "pkg:pypi/verspec",
       "version": "0.2.1",
       "rules": ["python.package.verspec.archived"]
+    },
+    {
+      "purl": "pkg:pypi/importlib",
+      "version": "1.0.4",
+      "rules": ["python.package.importlib.archived"]
+    },
+    {
+      "purl": "pkg:pypi/importlib-metadata",
+      "version": "1.0.4",
+      "rules": []
+    },
+    {
+      "purl": "pkg:pypi/aws-cdk-aws-cloudfront",
+      "version": "1.204.0",
+      "rules": ["python.package.aws-cdk-aws-cloudfront.deprecated"]
+    },
+    {
+      "purl": "pkg:pypi/aws-cdk-lib",
+      "version": "1.204.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:pypi/aws-cdk-aws-glue-alpha",
+      "version": "2.274.0a0",
+      "rules": ["python.package.aws-cdk-aws-glue-alpha.deprecated"]
     }
   ]
 }

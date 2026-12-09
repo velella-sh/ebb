@@ -1,0 +1,178 @@
+{
+  "pypi": {
+    "sourceUrl": "https://raw.githubusercontent.com/hugovk/top-pypi-packages/59933253cae12571f75535600e0cbfe39f02562b/top-pypi-packages-30-days.min.json",
+    "sha256": "d502e930718526669932733ad284d921e2bcd6b315148c810382a9d20113c9e0",
+    "selectedDepth": 15000,
+    "baselineDate": "2026-12-05",
+    "sampleDate": "2026-12-09",
+    "sampleStep": 100,
+    "dependencyClosureMeasured": false,
+    "depths": [
+      {
+        "depth": 5000,
+        "checked": 5000,
+        "failed": 1,
+        "totals": {
+          "archived": {
+            "flagged": 25,
+            "covered": 25
+          },
+          "deprecated": {
+            "flagged": 0,
+            "covered": 0
+          },
+          "quarantined": {
+            "flagged": 0,
+            "covered": 0
+          },
+          "inactive-classifier": {
+            "flagged": 25,
+            "covered": 25
+          },
+          "summary-notice": {
+            "flagged": 1,
+            "covered": 1
+          }
+        },
+        "estimatedRegistryFlags": 50,
+        "weeklyRequestsBeforeClosure": 15000,
+        "estimatedMinutesAtFourRequestsPerSecond": 63
+      },
+      {
+        "depth": 10000,
+        "checked": 5050,
+        "failed": 1,
+        "totals": {
+          "archived": {
+            "flagged": 26,
+            "covered": 26
+          },
+          "deprecated": {
+            "flagged": 0,
+            "covered": 0
+          },
+          "quarantined": {
+            "flagged": 0,
+            "covered": 0
+          },
+          "inactive-classifier": {
+            "flagged": 26,
+            "covered": 26
+          },
+          "summary-notice": {
+            "flagged": 1,
+            "covered": 1
+          }
+        },
+        "estimatedRegistryFlags": 250,
+        "weeklyRequestsBeforeClosure": 30000,
+        "estimatedMinutesAtFourRequestsPerSecond": 125
+      },
+      {
+        "depth": 15000,
+        "checked": 5100,
+        "failed": 1,
+        "totals": {
+          "archived": {
+            "flagged": 26,
+            "covered": 26
+          },
+          "deprecated": {
+            "flagged": 0,
+            "covered": 0
+          },
+          "quarantined": {
+            "flagged": 0,
+            "covered": 0
+          },
+          "inactive-classifier": {
+            "flagged": 27,
+            "covered": 27
+          },
+          "summary-notice": {
+            "flagged": 1,
+            "covered": 1
+          }
+        },
+        "estimatedRegistryFlags": 350,
+        "weeklyRequestsBeforeClosure": 45000,
+        "estimatedMinutesAtFourRequestsPerSecond": 188
+      }
+    ]
+  },
+  "maven": {
+    "sourceUrls": [
+      "https://gitranks.com/packages/maven/dependents/1",
+      "https://mvnrepository.com/artifact/org.hibernate?repo=central"
+    ],
+    "sha256": "f206cdff23352180abfb5aefc9efbd2e0c3ed9ee35ef2215c9d6038033ebafd8",
+    "date": "2026-12-09",
+    "selectedDepth": 104,
+    "checked": 104,
+    "weeklyRequests": 246,
+    "relocations": [
+      {
+        "id": "java.maven.mysql.mysql-connector-java.relocated",
+        "purl": "pkg:maven/mysql/mysql-connector-java",
+        "version": "8.0.33",
+        "url": "https://repo1.maven.org/maven2/mysql/mysql-connector-java/8.0.33/mysql-connector-java-8.0.33.pom",
+        "outcome": "previously-reviewed"
+      },
+      {
+        "id": "java.maven.org.hibernate.hibernate-core.relocated",
+        "purl": "pkg:maven/org.hibernate/hibernate-core",
+        "version": "8.0.0.Beta1",
+        "url": "https://repo1.maven.org/maven2/org/hibernate/hibernate-core/8.0.0.Beta1/hibernate-core-8.0.0.Beta1.pom",
+        "outcome": "verified"
+      },
+      {
+        "id": "java.maven.org.hibernate.hibernate-entitymanager.relocated",
+        "purl": "pkg:maven/org.hibernate/hibernate-entitymanager",
+        "version": "6.0.0.Alpha7",
+        "url": "https://repo1.maven.org/maven2/org/hibernate/hibernate-entitymanager/6.0.0.Alpha7/hibernate-entitymanager-6.0.0.Alpha7.pom",
+        "outcome": "previously-reviewed"
+      },
+      {
+        "id": "java.maven.org.hibernate.hibernate-validator.relocated",
+        "purl": "pkg:maven/org.hibernate/hibernate-validator",
+        "version": "9.0.0.Beta3",
+        "url": "https://repo1.maven.org/maven2/org/hibernate/hibernate-validator/9.0.0.Beta3/hibernate-validator-9.0.0.Beta3.pom",
+        "outcome": "verified"
+      },
+      {
+        "id": "java.maven.org.slf4j.slf4j-log4j12.relocated",
+        "purl": "pkg:maven/org.slf4j/slf4j-log4j12",
+        "version": "2.1.0-alpha1",
+        "url": "https://repo1.maven.org/maven2/org/slf4j/slf4j-log4j12/2.1.0-alpha1/slf4j-log4j12-2.1.0-alpha1.pom",
+        "outcome": "previously-reviewed"
+      }
+    ]
+  },
+  "packedChecks": [
+    {
+      "id": "python.package.importlib.archived",
+      "purl": "pkg:pypi/importlib",
+      "version": "1.0.4"
+    },
+    {
+      "id": "python.package.aws-cdk-aws-glue-alpha.deprecated",
+      "purl": "pkg:pypi/aws-cdk-aws-glue-alpha",
+      "version": "2.274.0a0"
+    },
+    {
+      "id": "python.package.aws-cdk-aws-cloudfront.deprecated",
+      "purl": "pkg:pypi/aws-cdk-aws-cloudfront",
+      "version": "1.204.0"
+    },
+    {
+      "id": "java.maven.org.hibernate.hibernate-core.relocated",
+      "purl": "pkg:maven/org.hibernate/hibernate-core",
+      "version": "8.0.0.Beta1"
+    },
+    {
+      "id": "java.maven.org.hibernate.hibernate-validator.relocated",
+      "purl": "pkg:maven/org.hibernate/hibernate-validator",
+      "version": "9.0.0.Beta3"
+    }
+  ]
+}

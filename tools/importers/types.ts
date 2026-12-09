@@ -48,6 +48,8 @@ export interface ImporterOutput {
   declarationEntries?: DeclaredIndexEntry[];
   /** Package identities this run could evaluate for the removal comparison. */
   observedPurls?: string[];
+  /** A discovered project name and the project whose metadata brought it into the scan. */
+  dependencyParents?: Record<string, string>;
 }
 
 export interface Importer {
@@ -103,6 +105,8 @@ export interface DraftRegistry {
   declarationEntries?: DeclaredIndexEntry[];
   /** Package identities this run could evaluate for the removal comparison. */
   observedPurls?: string[];
+  /** A discovered project name and the project whose metadata brought it into the scan. */
+  dependencyParents?: Record<string, string>;
 }
 
 export async function fetchJson<T>(context: ImporterContext, url: string, options?: FetchOptions): Promise<T> {

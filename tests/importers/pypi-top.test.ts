@@ -20,9 +20,11 @@ test("normalizes names and keeps the first distinct projects in their snapshot o
   ]);
 });
 
-test("pins 5,000 distinct ranked names and the source digest", async () => {
+test("pins 15,000 distinct ranked names and the source digest", async () => {
   const selection = await readPypiSelection();
+  assert.equal(PYPI_TOP_COUNT, 15_000);
   assert.equal(selection.packages.length, PYPI_TOP_COUNT);
+  assert.match(selection.sha256, /^[a-f0-9]{64}$/u);
   assert.equal(selection.packages[0]?.rank, 1);
   assert.match(selection.sourceUrl, /hugovk\/top-pypi-packages\/[a-f0-9]{40}\//u);
   assert.match(selection.sourceDate, /^\d{4}-\d{2}-\d{2}$/u);

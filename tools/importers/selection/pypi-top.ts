@@ -3,7 +3,7 @@ import { pathToFileURL } from "node:url";
 import { isIsoDate } from "../../../src/registry.js";
 import { fetchTopList, type TopList } from "../../coverage/top-lists.js";
 
-export const PYPI_TOP_COUNT = 5_000;
+export const PYPI_TOP_COUNT = 15_000;
 export const PYPI_TOP_PATH = "tools/importers/selection/pypi-top.json";
 
 type PypiSelectionFile = Omit<TopList, "packages"> & { names: string[] };
@@ -16,6 +16,9 @@ export async function readPypiSelection(path = PYPI_TOP_PATH): Promise<TopList> 
   const { names, ...snapshot } = JSON.parse(await readFile(path, "utf8")) as PypiSelectionFile;
   if (
     snapshot.registry !== "pypi" ||
+    !/^https:\/\/raw\.githubusercontent\.com\/hugovk\/top-pypi-packages\/[a-f0-9]{40}\/top-pypi-packages-30-days\.min\.json$/u.test(
+      snapshot.sourceUrl,
+    ) ||
     !/^[0-9a-f]{64}$/u.test(snapshot.sha256) ||
     !isIsoDate(snapshot.sourceDate) ||
     !Array.isArray(names) ||

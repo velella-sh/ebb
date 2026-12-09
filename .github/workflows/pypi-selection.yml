@@ -28,7 +28,7 @@ jobs:
         with:
           cache: npm
       - run: npm run build --silent
-      - name: Refresh the 5,000 project names
+      - name: Refresh the 15,000 project names
         id: selection
         run: |
           node dist/tools/importers/selection/pypi-top.js
@@ -76,7 +76,7 @@ jobs:
           remote_head="$(git ls-remote --refs origin "$ref")"
           expected="${remote_head%%$'\t'*}"
           git push --force-with-lease="$ref:$expected" origin "HEAD:$ref"
-          title="chore: refresh the top 5,000 PyPI projects"
+          title="chore: refresh the top 15,000 PyPI projects"
           body="Refreshes normalized project names and rank from the pinned 30-day download export. Lifecycle evidence is read separately from PyPI."
           open_pr="$(gh pr list --repo "$GH_REPO" --base "$DEFAULT_BRANCH" --head "$branch" \
             --state open --json number,isCrossRepository --jq 'map(select(.isCrossRepository == false)) | .[0].number // empty')"

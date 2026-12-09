@@ -91,7 +91,7 @@ export function pypiStatus(names: readonly string[] = PYPI_CANDIDATES): Importer
         try {
           detail = await readProject(context, name);
         } catch (error) {
-          if ((error as Error).message.startsWith("PyPI scan paused:")) throw error;
+          if (/^(?:PyPI|Registry) scan paused:/u.test((error as Error).message)) throw error;
           if (/HTTP 404/.test((error as Error).message)) {
             notes.push(`Skipped ${name}: not found on PyPI.`);
             continue;

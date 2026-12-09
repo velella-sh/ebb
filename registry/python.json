@@ -19690,6 +19690,321 @@
         "source": "https://pypi.org/simple/verspec/",
         "checkedAt": "2026-12-05"
       }
+    },
+    {
+      "id": "python.package.importlib.archived",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/importlib",
+      "vers": "vers:pypi/*",
+      "event": "end-of-life",
+      "title": "importlib is archived on PyPI",
+      "summary": "PyPI marks importlib as archived: the project does not expect to be updated in the future.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "importlib project status (PyPI Simple API)",
+          "url": "https://pypi.org/simple/importlib/",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/60c0043d981cc07f69ea748abcfe11882057ebfc/importer-evidence/pypi-maven-full/2026-12-09/importlib-simple.json",
+          "archivedAt": "2026-12-09"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-09",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@3",
+        "method": "imported",
+        "importer": "pypi-status",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@3"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "x-python": {
+        "kind": "package",
+        "package": "importlib"
+      }
+    },
+    {
+      "id": "python.package.aws-cdk-aws-cloudfront.deprecated",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/aws-cdk-aws-cloudfront",
+      "vers": "vers:pypi/*",
+      "event": "deprecated",
+      "title": "aws-cdk-aws-cloudfront is deprecated on PyPI",
+      "summary": "PyPI lists aws-cdk-aws-cloudfront 1.204.0 as Development Status :: 7 - Inactive.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "aws-cdk-aws-cloudfront latest release metadata",
+          "url": "https://pypi.org/pypi/aws-cdk-aws-cloudfront/json",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/60c0043d981cc07f69ea748abcfe11882057ebfc/importer-evidence/pypi-maven-full/2026-12-09/aws-cdk-aws-cloudfront.json",
+          "archivedAt": "2026-12-09"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-09",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@3",
+        "method": "imported",
+        "importer": "pypi-inactive",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@3"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "confidenceNote": "PyPI lists the Inactive release classifier without an effective date. The draft awaits review.",
+      "x-pypi": {
+        "evidence": {
+          "version": "1.204.0",
+          "uploadedAt": "2023-06-19",
+          "classifier": true
+        },
+        "statusUrl": "https://pypi.org/simple/aws-cdk-aws-cloudfront/"
+      },
+      "x-python": {
+        "kind": "package",
+        "package": "aws-cdk-aws-cloudfront"
+      }
+    },
+    {
+      "id": "python.package.aws-cdk-aws-glue-alpha.deprecated",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/aws-cdk-aws-glue-alpha",
+      "vers": "vers:pypi/*",
+      "event": "deprecated",
+      "title": "aws-cdk-aws-glue-alpha is deprecated on PyPI",
+      "summary": "PyPI lists aws-cdk-aws-glue-alpha 2.274.0a0 as Development Status :: 7 - Inactive.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "aws-cdk-aws-glue-alpha latest release metadata",
+          "url": "https://pypi.org/pypi/aws-cdk-aws-glue-alpha/json",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/60c0043d981cc07f69ea748abcfe11882057ebfc/importer-evidence/pypi-maven-full/2026-12-09/aws-cdk-aws-glue-alpha.json",
+          "archivedAt": "2026-12-09"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-09",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@3",
+        "method": "imported",
+        "importer": "pypi-inactive",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@3"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "confidenceNote": "PyPI lists the Inactive release classifier without an effective date. The draft awaits review.",
+      "x-pypi": {
+        "evidence": {
+          "version": "2.274.0a0",
+          "uploadedAt": "2026-10-20",
+          "classifier": true
+        },
+        "statusUrl": "https://pypi.org/simple/aws-cdk-aws-glue-alpha/"
+      },
+      "x-python": {
+        "kind": "package",
+        "package": "aws-cdk-aws-glue-alpha"
+      }
     }
   ]
 }

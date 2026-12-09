@@ -301,6 +301,26 @@
       "purl": "pkg:software-id/apache.org/maven",
       "version": "3.5.0-alpha-1",
       "rules": ["java.cle.maven.28290.99dc3ccd51057036"]
+    },
+    {
+      "purl": "pkg:maven/org.hibernate/hibernate-core",
+      "version": "8.0.0.Beta1",
+      "rules": ["java.maven.org.hibernate.hibernate-core.relocated"]
+    },
+    {
+      "purl": "pkg:maven/org.hibernate/hibernate-core",
+      "version": "7.4.10.Final",
+      "rules": []
+    },
+    {
+      "purl": "pkg:maven/org.hibernate/hibernate-validator",
+      "version": "9.0.0.Beta3",
+      "rules": ["java.maven.org.hibernate.hibernate-validator.relocated"]
+    },
+    {
+      "purl": "pkg:maven/org.hibernate/hibernate-validator",
+      "version": "8.0.6.Final",
+      "rules": []
     }
   ]
 }

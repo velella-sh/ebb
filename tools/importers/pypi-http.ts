@@ -24,7 +24,13 @@ function releaseBody(value: unknown): string {
   }
   const { info, urls } = value as { info?: Record<string, unknown>; urls?: Record<string, unknown>[] };
   return JSON.stringify({
-    info: { name: info?.name, classifiers: info?.classifiers, summary: info?.summary, version: info?.version },
+    info: {
+      name: info?.name,
+      classifiers: info?.classifiers,
+      summary: info?.summary,
+      version: info?.version,
+      requires_dist: info?.requires_dist,
+    },
     urls: Array.isArray(urls) ? urls.map((file) => ({ upload_time_iso_8601: file?.upload_time_iso_8601 })) : [],
   });
 }
@@ -56,6 +62,7 @@ export function pypiHttpContext(
   directory?: string,
   request: typeof fetch = fetch,
   wait: (milliseconds: number) => Promise<unknown> = delay,
+  preserveClaims = false,
 ): ImporterContext {
   let lastStart = 0;
   return {
@@ -64,7 +71,7 @@ export function pypiHttpContext(
       const match = /^https:\/\/pypi\.org\/(simple|pypi)\/([a-z0-9][a-z0-9-]*)(?:\/json|\/)$/u.exec(url);
       if (!match || options?.body !== undefined) return inner.fetchText(url, options);
       const [, endpoint, name] = match;
-      const key = `${endpoint}-${name}.json`;
+      const key = `${preserveClaims ? "claims-" : ""}${endpoint}-${name}.json`;
       const cached = directory && endpoint === "simple" ? await cacheEntry(directory, key) : undefined;
       let error = "unable to load response";
       for (let attempt = 0; attempt < 3; attempt++) {
@@ -89,16 +96,29 @@ export function pypiHttpContext(
         }
         if (response.status === 304 && cached) return cached.body;
         if (response.ok) {
+          let raw: string;
           let value: unknown;
           try {
-            value = await response.json();
+            raw = await response.text();
+            value = JSON.parse(raw);
           } catch (failure) {
             if (failure instanceof SyntaxError) throw new Error(`Response from ${url} is not valid JSON.`);
             error = failure instanceof Error ? failure.message : String(failure);
             if (attempt < 2) await wait(1000 * 2 ** attempt);
             continue;
           }
-          const body = endpoint === "simple" ? projectStatusBody(value) : releaseBody(value);
+          const compact = endpoint === "simple" ? projectStatusBody(value) : releaseBody(value);
+          const fields = value as {
+            "project-status"?: { status?: string };
+            info?: { classifiers?: string[] };
+          };
+          const status = fields["project-status"]?.status;
+          const flagged =
+            endpoint === "simple"
+              ? status === "archived" || status === "deprecated" || status === "quarantined"
+              : Array.isArray(fields.info?.classifiers) &&
+                fields.info.classifiers.includes("Development Status :: 7 - Inactive");
+          const body = preserveClaims && flagged ? raw : compact;
           const etag = response.headers.get("etag");
           if (directory && endpoint === "simple" && etag) {
             await mkdir(directory, { recursive: true });

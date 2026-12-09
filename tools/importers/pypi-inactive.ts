@@ -57,7 +57,7 @@ async function successor(context: ImporterContext, name: string, notice?: string
       if (typeof project.info?.name === "string" && normalizeProject(project.info.name) === target) return target;
       throw new Error(`Invalid successor metadata at ${pypiJsonUrl(target)}.`);
     } catch (error) {
-      if ((error as Error).message.startsWith("PyPI scan paused:")) throw error;
+      if (/^(?:PyPI|Registry) scan paused:/u.test((error as Error).message)) throw error;
       if (!/HTTP 404\b/u.test((error as Error).message)) throw error;
     }
   }
@@ -100,7 +100,7 @@ export function pypiInactive(names: readonly string[] = PYPI_CANDIDATES): Import
           try {
             target = await successor(context, slug, evidence.notice);
           } catch (error) {
-            if ((error as Error).message.startsWith("PyPI scan paused:")) throw error;
+            if (/^(?:PyPI|Registry) scan paused:/u.test((error as Error).message)) throw error;
             notes.push(`Could not verify the successor for ${slug}: ${(error as Error).message}`);
           }
           rules.push({
@@ -125,7 +125,7 @@ export function pypiInactive(names: readonly string[] = PYPI_CANDIDATES): Import
             ...(target && { replacements: [{ purl: `pkg:pypi/${target}`, name: target, kind: "successor" }] }),
           });
         } catch (error) {
-          if ((error as Error).message.startsWith("PyPI scan paused:")) throw error;
+          if (/^(?:PyPI|Registry) scan paused:/u.test((error as Error).message)) throw error;
           notes.push(`Skipped ${slug}: ${(error as Error).message}`);
         }
       }

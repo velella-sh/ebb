@@ -89,6 +89,7 @@ export async function runImporter(importer: Importer, context: ImporterContext):
     rules,
     notes: output.notes,
     ...(output.observedPurls !== undefined && { observedPurls: output.observedPurls }),
+    ...(output.dependencyParents !== undefined && { dependencyParents: output.dependencyParents }),
     ...(output.declarationEntries !== undefined && { declarationEntries: output.declarationEntries }),
   };
 }
@@ -156,6 +157,9 @@ export interface ExecuteOptions {
   pypiCache?: string;
   /** Save a fingerprint of all source responses without saving their bodies. */
   sourceHash?: string;
+  /** Save only successful claim and successor responses for the produced drafts. */
+  evidenceOut?: string;
+  checkpoint?: { directory: string; key: string; cap: number };
   /** Run date (YYYY-MM-DD). Defaults to today, or to the recording's date when replaying. */
   now?: string;
 }
@@ -223,14 +227,30 @@ export async function execute(
   let live = liveContext(now, undefined, githubToken);
   if (importer.id === "pypi-status" || importer.id === "pypi-inactive") {
     const { pypiHttpContext } = await import("./pypi-http.js");
-    live = pypiHttpContext(live, options.pypiCache);
+    live = pypiHttpContext(live, options.pypiCache, undefined, undefined, !!options.evidenceOut);
   }
-  if (options.record) {
+  if (options.checkpoint) {
+    const { scanCheckpoint } = await import("./scan-checkpoint.js");
+    const { directory, key, cap } = options.checkpoint;
+    live = await scanCheckpoint(live, directory, key, cap);
+  }
+  if (options.record || options.evidenceOut) {
     const recorder = recordingContext(live);
     try {
-      return await run(recorder.context);
+      const result = await run(recorder.context);
+      if (options.evidenceOut && "rules" in result) {
+        const { recordsClaim } = await import("../rule-checks/machine/claim.js");
+        const { recordsSuccessor } = await import("../rule-checks/machine/successor.js");
+        const recorded = recorder.recording(importer.id);
+        const responses = recorded.responses.filter(
+          ({ url, body }) =>
+            body !== undefined && result.rules.some((rule) => recordsClaim(rule, url) || recordsSuccessor(rule, url)),
+        );
+        await writeRecording(options.evidenceOut, { ...recorded, responses });
+      }
+      return result;
     } finally {
-      await writeRecording(options.record, recorder.recording(importer.id));
+      if (options.record) await writeRecording(options.record, recorder.recording(importer.id));
     }
   }
   return run(live);
@@ -278,16 +298,30 @@ export async function main(argv: string[]): Promise<number> {
       `Unknown importer "${id}". Known: ${importers.map((candidate) => candidate.id).join(", ") || "none"}.`,
     );
 
+  let selectionKey: string | undefined;
   if ((id === "pypi-status" || id === "pypi-inactive") && values.has("--pypi-selection")) {
-    const [{ readPypiSelection }, { PYPI_CANDIDATES }, { pypiStatus }, { pypiInactive }] = await Promise.all([
+    const [{ readPypiSelection }, { rankedPypiImporter }] = await Promise.all([
       import("./selection/pypi-top.js"),
       import("./pypi-candidates.js"),
-      import("./pypi.js"),
-      import("./pypi-inactive.js"),
     ]);
-    const { packages } = await readPypiSelection(values.get("--pypi-selection"));
-    const names = [...PYPI_CANDIDATES, ...packages.map(({ name }) => name)];
-    importer = id === "pypi-status" ? pypiStatus(names) : pypiInactive(names);
+    const { packages, sha256 } = await readPypiSelection(values.get("--pypi-selection"));
+    selectionKey = sha256;
+    importer = await rankedPypiImporter(
+      id,
+      packages.map(({ name }) => name),
+    );
+  }
+  const mavenSelection = values.get("--maven-selection");
+  if (mavenSelection) {
+    if (id !== "java-2") throw new ImporterError("--maven-selection is only supported by java-2.");
+    const { MAVEN_CANDIDATES, readMavenSelection } = await import("./maven-candidates.js");
+    const { mavenRelocation } = await import("./java-2.js");
+    const { rows, additional, sha256 } = await readMavenSelection(mavenSelection);
+    selectionKey = sha256;
+    importer = mavenRelocation(
+      [...new Set([...MAVEN_CANDIDATES, ...[...rows, ...additional.rows].map(([, coordinate]) => coordinate)])],
+      true,
+    );
   }
   const goSelectionPath = values.get("--go-selection");
   if (goSelectionPath) {
@@ -349,7 +383,17 @@ export async function main(argv: string[]): Promise<number> {
     importer = kubernetesGateImporter(readGateDirectory(join(gateWebsite, GATE_FOLDER), commit, commitDate));
   }
 
+  const directory = values.get("--scan-checkpoint");
+  if (directory && !selectionKey) throw new ImporterError("--scan-checkpoint requires a ranked selection.");
   const drafts = await execute(importer, {
+    ...(directory && {
+      checkpoint: {
+        directory,
+        key: `v1:${id}:${selectionKey}:${values.has("--evidence-out")}`,
+        cap: id === "java-2" ? 1_500 : 60_000,
+      },
+    }),
+    ...(values.has("--evidence-out") ? { evidenceOut: values.get("--evidence-out")! } : {}),
     ...(values.has("--source-hash") ? { sourceHash: values.get("--source-hash")! } : {}),
     ...(values.has("--pypi-cache") ? { pypiCache: values.get("--pypi-cache")! } : {}),
     ...(values.has("--record") ? { record: values.get("--record")! } : {}),
