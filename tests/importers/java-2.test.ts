@@ -8,7 +8,6 @@ import type { RegistryV2 } from "../../src/registry.js";
 import { diffDrafts, loadAcknowledged } from "../../tools/importers/diff.js";
 import {
   MAVEN_CENTRAL,
-  mavenRelocation,
   mavenRelocationImporter,
   metadataUrl,
   pomUrl,
