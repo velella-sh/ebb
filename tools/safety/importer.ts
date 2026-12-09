@@ -8,6 +8,7 @@ import type { DraftRegistry } from "../importers/types.js";
 import { promoteDrafts, renderPromotion } from "../importers/promote.js";
 import { detectAnomalies, quarantine, sourceHash, type QuarantineEvent } from "./anomaly.js";
 import { registryRules } from "../rule-cases.js";
+import { prepareRegistryEvidence } from "./registry-evidence.js";
 import { prepareNpmEvidence } from "./npm-evidence.js";
 import { budget, fitPackageBudget, policy } from "./budget.js";
 import { checkAccuracy } from "./accuracy.js";
@@ -112,13 +113,22 @@ async function makePlan(importer: string, dir: string, run: string, attempt: str
     details = `Carried ${JSON.stringify(counts)}; ${plan.reasons.join(", ") || "no spike"}`;
     const batch = plan.limited?.batch;
     const npm = importer === "npm-deprecated" || importer === "npm-deprecated-versions";
+    const expanded =
+      ["dotnet-2", "go-2", "php-2", "rust-2"].includes(importer) &&
+      (await readFile(join(dir, "registry-evidence.json"), "utf8").then(
+        () => true,
+        (error: NodeJS.ErrnoException) => {
+          if (error.code !== "ENOENT") throw error;
+          return false;
+        },
+      ));
     const dispositions = new Map(
       drafts.rules.map(({ id }) => [
         id,
         { outcome: "covered" } as { outcome: string; reasons?: Record<string, string> },
       ]),
     );
-    if (npm) {
+    if (npm || expanded) {
       for (const id of plan.diff?.acknowledged ?? []) dispositions.set(id, { outcome: "acknowledged" });
       for (const { id } of [...(plan.diff?.added ?? []), ...(plan.diff?.changed ?? [])])
         dispositions.set(id, { outcome: plan.decision.allow ? "carried" : "quarantined" });
@@ -128,9 +138,10 @@ async function makePlan(importer: string, dir: string, run: string, attempt: str
       const packRoutes = () =>
         execFileSync(process.execPath, ["dist/tools/site-data/pack-routes.js"], { stdio: "inherit" });
       try {
-        const prepared = npm ? await prepareNpmEvidence(process.cwd(), dir, drafts, ids, day) : undefined;
+        const prepare = npm ? prepareNpmEvidence : expanded ? prepareRegistryEvidence : undefined;
+        const prepared = await prepare?.(process.cwd(), dir, drafts, ids, day);
         const other = prepared
-          ? (await registryRules(process.cwd())).filter(({ ecosystem }) => ecosystem !== "npm")
+          ? (await registryRules(process.cwd())).filter(({ ecosystem }) => ecosystem !== drafts.ecosystem)
           : undefined;
         const admittedIds = prepared?.drafts.rules.map(({ id }) => id) ?? ids;
         const { candidate, carried, reasons } = await fitPackageBudget(
@@ -184,9 +195,9 @@ async function makePlan(importer: string, dir: string, run: string, attempt: str
       clean = false;
       details += "\nQuarantined without promotion.";
     }
-    if (npm)
+    if (npm || expanded)
       await writeFile(
-        join(dir, "npm-promotion-report.json"),
+        join(dir, npm ? "npm-promotion-report.json" : "registry-promotion-report.json"),
         JSON.stringify({ importer, observedAt: drafts.observedAt, drafts: Object.fromEntries(dispositions) }, null, 2) +
           "\n",
       );

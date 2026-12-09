@@ -86,7 +86,7 @@ The repository maintainer enables squash auto-merge and configures `EBB_DATA_AUT
 | `managed-google-kubernetes` | `kubernetes` | GKE standard and extended release schedule. | `tools/importers/managed/calendars.json` |
 | `nodejs-schedule` | `nodejs` | The Node.js Release Working Group's `schedule.json`: one `end-of-life` rule per release line from v18 whose end date has passed. | none |
 | `php-1` | `php` | The PHP release-branch JSON (`/releases/branches.php`), the machine-readable form of the [supported versions](https://www.php.net/supported-versions.php) / eol tables: one `end-of-life` rule per branch from 7.0 whose security-support end date has passed. Older lines are noted and skipped. Replacement is the lowest branch still in active support (`state: stable`), not security-only. | none |
-| `php-2` | `php` | [Packagist list](https://packagist.org/apidoc#list-packages) and the committed top 5,000 selection, plus direct dependencies in `php-candidates.ts`. Composer metadata confirms each `deprecated` draft. | Ranked packages and watched direct dependencies |
+| `php-2` | `php` | [Packagist list](https://packagist.org/apidoc#list-packages) with a floor of 100,000 lifetime downloads. Composer metadata confirms each `deprecated` draft. | Full abandonment list in the weekly scan |
 | `python-release-cycle` | `python` | `peps.python.org/api/release-cycle.json`: the single "Python X.Y and older" runtime rule the Python detector reads. | none |
 | `npm-deprecated` | `npm` | `registry.npmjs.org/<name>`: packages whose latest version carries a deprecation notice, with publisher-named replacements when valid. | `tools/importers/selection/npm-top.json` plus `tools/importers/npm-candidates.ts` |
 | `npm-deprecated-versions` | `npm` | `registry.npmjs.org/<name>`: whole major release lines deprecated by npm publishers when `latest` is not deprecated. | `tools/importers/selection/npm-top.json` plus `tools/importers/npm-candidates.ts` |
@@ -98,7 +98,7 @@ The repository maintainer enables squash auto-merge and configures `EBB_DATA_AUT
 | `runtime-support` | `runtime-support` | npm `engines.node` and PyPI `Requires-Python`. Run on demand to draft a compatibility table. | npm and PyPI subjects in the registry and the documented frameworks |
 | `ruby-1` | `ruby` | The Ruby maintenance branches page: one `end-of-life` rule per release line the page marks eol, with its published end-of-life date. | none |
 | `rust-1` | `rust` | `RELEASES.md` in the Rust repository: the one 'Rust 1.N and older are no longer supported' rule, from the policy that only the most recent stable release is supported. It moves every six weeks; headings dated in the future are ignored. | none |
-| `rust-2` | `rust` | The crates.io sparse index (what Cargo reads): one rule per candidate crate listing its yanked versions. Not scheduled in the weekly workflow: the Rust registry tests accept only `deprecated` crate rules that cite RustSec, so a yanked-version rule cannot be accepted yet; run it by hand. | `tools/importers/rust-candidates.ts` |
+| `rust-2` | `rust` | Pinned RustSec unmaintained advisories confirmed by the registry. The original sparse-index yank inspection remains available as a manual draft. | `tools/importers/rust-candidates.ts` |
 | `rustsec` | `rust` | Reviewed RustSec advisories marking a crate unmaintained. The weekly workflow keeps the original response and advisory ID pointer. | `tools/importers/rustsec.ts` |
 | `serverless-1` | `serverless` | The AWS Lambda supported and deprecated runtimes tables: one rule per deprecated managed runtime identifier (`pkg:generic/aws-lambda-runtime/<id>`), with the published deprecation date. Past dates are `end-of-life`; dates within twelve months are `scheduled-end-of-life`. Replacement is up to two currently supported identifiers in the same language family. | none |
 | `serverless-2` | `serverless` | The Google Cloud Functions / Cloud Run functions runtime support schedule: one rule per runtime identifier with a calendar decommission date (`pkg:generic/google-cloud-functions-runtime/<id>`). Past decommission dates are `end-of-life`; dates within twelve months are `scheduled-end-of-life`. Replacement is up to two non-preview runtimes in the same language family that are not yet decommissioned. | none |
@@ -136,7 +136,7 @@ The committed NuGet evidence snapshots preserve the official registration respon
 
 Some registries have no list of what is deprecated (pub.dev, npm, and PyPI expose a flag per package), so those importers check a **candidate list**. To widen coverage, add a name to the list in a pull request: one line, in sorted order. A candidate that is not deprecated produces no rule, and the importer names it in its notes so it can be removed.
 
-Set the repository variable `EBB_PACKAGIST_RANKED` to `true` to enable the weekly Packagist draft and monthly selection proposal. A manual selection refresh produces a read-only artifact. Packagist orders the selection by weekly downloads. The stored count for the last package is the lifetime count returned on that row. The [coverage file](https://github.com/velella-sh/ebb/blob/main/metrics/coverage/packagist-abandoned.json) counts package-wide deprecation and exact structured successors from the committed snapshot.
+Set the repository variable `EBB_PACKAGIST_RANKED` to `true` to enable the monthly ranked selection proposal. A manual selection refresh produces a read-only artifact. Packagist orders the selection by weekly downloads. The stored count for the last package is the lifetime count returned on that row. The [coverage file](https://github.com/velella-sh/ebb/blob/main/metrics/coverage/packagist-abandoned.json) counts package-wide deprecation and exact structured successors from the committed snapshot.
 
 Prepare ranked Packagist drafts and look up their archive captures before registry review. The archive command only updates the pending draft file. Its progress file lets the lookup resume without repeating successful requests. The [first review sample](https://github.com/velella-sh/ebb/blob/main/importer-drafts/php-2-review-sample.json) records seven pairs of captures.
 
@@ -161,6 +161,19 @@ For `macos-13`, GitHub Actions reported [deprecation earlier on December 8, 2025
 The [NuGet search API](https://learn.microsoft.com/en-us/nuget/api/search-query-service-resource#search-for-packages) permits a maximum `skip` of 3,000 and `take` of 1,000. The monthly workflow preserves the previous 4,000-package selection when it cannot retrieve a complete replacement.
 
 After building, run `node dist/tools/importers/nuget-audit.js metrics/coverage/nuget-deprecated-observations.json` to refresh every registration in the pinned selection. Run `node dist/tools/coverage/nuget-deprecated.js` to rebuild the report offline from those observations and the published registry.
+
+## Expanded registry promotion
+
+The Tuesday lifecycle workflow uses the same budgeted promotion jobs for NuGet, Packagist, Go and RustSec. Each registry gets its own generated pull request, and the required CI checks control auto-merge. The run artifacts record covered, carried, held and failed candidates. Updates preserve established rule IDs and require an archived registry response that passes the claim gate.
+
+- NuGet uses a catalog cursor and confirms the affected versions against registration. New candidates require 10,000 lifetime downloads. The cursor starts on December 8, 2026, with the historical ranked data already in the registry. The importer saves its cursor after processing the catalog batch and revisits flagged packages in later runs.
+- Packagist checks the complete official abandonment list and requires 100,000 lifetime downloads. The importer confirms the flag in the package's Composer metadata.
+- Go checks the pinned 3,000-module list and two levels of explicit requirements from the proxy. The importer skips indirect requirements in dependency manifests, including those brought in only by tests.
+- Rust reads the pinned RustSec advisory database. The importer verifies each crate-wide advisory against RustSec's OSV response and the crates.io package record.
+
+Use the same `--scan-checkpoint` directory when retrying a scan. The weekly workflow saves progress between attempts. For a local run, use `--nuget-catalog-state FILE` with `dotnet-2`, `--full-packagist` with `php-2`, `--go-selection tools/importers/selection/go-top.json --go-closure` with `go-2`, or `--rustsec-db DIR` with `rust-2`. Use `--evidence-out FILE` to keep registry evidence.
+
+The [coverage observations](https://github.com/velella-sh/ebb/blob/main/metrics/coverage/registries-rest.json) identify where the denominator is a sample. Run `node dist/tools/coverage/registries-rest.js` after building to recalculate coverage against the checked-in rules. The release workflow checks all four registries from the installed tarball.
 
 ## Terraform provider schemas
 

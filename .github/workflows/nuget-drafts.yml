@@ -1,8 +1,6 @@
-name: Weekly NuGet promotion
+name: Review ranked NuGet registrations
 
 on:
-  schedule:
-    - cron: "43 5 * * 2"
   workflow_dispatch: {}
 
 permissions: {}
@@ -13,7 +11,6 @@ concurrency:
 
 jobs:
   draft:
-    if: vars.EBB_NUGET_RANKED == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 55
     permissions:
@@ -47,28 +44,3 @@ jobs:
           name: nuget-observation
           path: observation
           if-no-files-found: error
-  publish:
-    needs: draft
-    if: ${{ !cancelled() && vars.EBB_NUGET_RANKED == 'true' && github.ref == 'refs/heads/main' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    permissions:
-      contents: write
-      pull-requests: write
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
-        with:
-          name: nuget-observation
-          path: ${{ runner.temp }}/nuget-safety
-      - uses: ./.github/actions/importer-safety
-        id: safety
-        with:
-          importer: dotnet-2
-          directory: ${{ runner.temp }}/nuget-safety
-      - name: Reconcile the verified registry pull request
-        env:
-          EBB_AUTOMATION_TOKEN: ${{ secrets.EBB_DATA_AUTOMATION_TOKEN }}
-        run: bash tools/safety/promote.sh dotnet-2 "$RUNNER_TEMP/nuget-safety"

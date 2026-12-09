@@ -1,4 +1,4 @@
-import { createHash } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImporterError, type ImporterContext } from "./types.js";
@@ -37,10 +37,10 @@ export async function scanCheckpoint(inner: ImporterContext, directory: string, 
         result = { body: await inner.fetchText(url, options) };
       } catch (error) {
         const message = (error as Error).message;
-        if (!/HTTP 404\\b/u.test(message)) throw new ImporterError(`Registry scan paused: ${message}`);
+        if (!/HTTP (?:404|410)$/u.test(message)) throw new ImporterError(`Registry scan paused: ${message}`);
         result = { error: message };
       }
-      const temporary = `${file}.${process.pid}.tmp`;
+      const temporary = `${file}.${randomUUID()}.tmp`;
       await writeFile(temporary, JSON.stringify(result));
       await rename(temporary, file);
       if ("error" in result) throw new ImporterError(result.error);

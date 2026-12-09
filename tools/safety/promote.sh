@@ -53,9 +53,18 @@ if [[ -f "$state/archive-head" ]]; then
   read -r archive_head < "$state/archive-head"
   [[ "$archive_head" =~ ^[a-f0-9]{40}$ && "$(git rev-parse "$archive_head^")" == "$base" ]]
   git reset --mixed "$archive_head"
-  git restore --source="$archive_head" --worktree -- importer-evidence/npm-full
-  paths+=(cases/npm.json metrics/coverage/npm-full.json tools/rule-checks/evidence.json tools/rule-checks/captures)
-  npm exec --no -- biome format --write "$path" cases/npm.json metrics/coverage/npm-full.json tools/rule-checks/evidence.json
+  if [[ "$ecosystem" == npm ]]; then
+    git restore --source="$archive_head" --worktree -- importer-evidence/npm-full
+    paths+=(metrics/coverage/npm-full.json)
+  else
+    git restore --source="$archive_head" --worktree -- importer-evidence/registries-rest
+    paths+=(metrics/coverage/registries-rest.json)
+  fi
+  paths+=("cases/$ecosystem.json" tools/rule-checks/evidence.json tools/rule-checks/captures)
+  npm exec --no -- biome format --write "$path" "cases/$ecosystem.json" tools/rule-checks/evidence.json
+  if [[ "$ecosystem" == npm ]]; then
+    npm exec --no -- biome format --write metrics/coverage/npm-full.json
+  fi
   git add -- "${paths[@]}"
 fi
 git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \

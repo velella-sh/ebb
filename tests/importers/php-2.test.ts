@@ -135,3 +135,37 @@ test("skips missing or contradictory metadata but propagates registry service fa
     /HTTP 503/,
   );
 });
+
+test("the full Packagist importer checks packages outside the rank and enforces the download floor", async () => {
+  const { fullPackagistImporter } = await import("../../tools/importers/php-2.js");
+  const { PACKAGIST_DOWNLOAD_FLOOR, PACKAGIST_LIST_URL } = await import("../../tools/importers/packagist-list.js");
+  const calls: string[] = [];
+  const result = await fullPackagistImporter.import({
+    now: new Date("2026-12-09"),
+    async fetchText(url) {
+      calls.push(url);
+      if (url === PACKAGIST_LIST_URL)
+        return JSON.stringify({
+          packages: {
+            "fixtures/outside": { abandoned: true },
+            "fixtures/below": { abandoned: true },
+            "fixtures/active": {},
+          },
+        });
+      if (url.endsWith("/stats.json"))
+        return JSON.stringify({
+          downloads: { total: PACKAGIST_DOWNLOAD_FLOOR - Number(url.includes("/below/")) },
+        });
+      if (url.endsWith("/outside.json"))
+        return JSON.stringify({
+          packages: { "fixtures/outside": [{ version: "1.0.0", abandoned: true }] },
+        });
+      throw new Error(`Unexpected request: ${url}`);
+    },
+  });
+  assert.deepEqual(
+    result.rules.map(({ purl }) => purl),
+    ["pkg:composer/fixtures/outside"],
+  );
+  assert.ok(calls.every((url) => !url.includes("/active") && !url.endsWith("/below.json")));
+});

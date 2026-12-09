@@ -22713,6 +22713,114 @@
         "reason": "sole-publisher",
         "note": "The module author publishes the applicable directive in go.mod. Go Packages displays upstream module metadata."
       }
+    },
+    {
+      "id": "go.module.github.com.azure.azure.sdk.for.go.sdk.messaging.azeventhubs.deprecated",
+      "ecosystem": "go",
+      "purl": "pkg:golang/github.com/azure/azure-sdk-for-go/sdk/messaging/azeventhubs",
+      "vers": "vers:golang/*",
+      "event": "deprecated",
+      "title": "github.com/Azure/azure-sdk-for-go/sdk/messaging/azeventhubs is deprecated",
+      "summary": "The latest github.com/Azure/azure-sdk-for-go/sdk/messaging/azeventhubs module declares: \"This module is deprecated. Please use https://pkg.go.dev/github.com/Azure/azure-sdk-for-go/sdk/messaging/azeventhubs/v2 instead. This upgrade changes the Offset field to a string (from an int), and should be a non-breaking change for most users.\"",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "github.com/Azure/azure-sdk-for-go/sdk/messaging/azeventhubs v1.4.0 go.mod",
+          "url": "https://proxy.golang.org/github.com/!azure/azure-sdk-for-go/sdk/messaging/azeventhubs/@v/v1.4.0.mod",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/2477e6b001d0967d4e5ec7e974f7d058a662dbe6/importer-evidence/registries-rest/2026-12-09/e2d525cc379009f194fb2aa1d0fff248c6dc6d2046bd9e4009fbbed54d5014a2",
+          "archivedAt": "2026-12-09"
+        },
+        {
+          "title": "github.com/Azure/azure-sdk-for-go/sdk/messaging/azeventhubs package page",
+          "url": "https://pkg.go.dev/github.com/Azure/azure-sdk-for-go/sdk/messaging/azeventhubs",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/2477e6b001d0967d4e5ec7e974f7d058a662dbe6/importer-evidence/registries-rest/2026-12-09/c9255c4e0cfdf6a4e4d68d48c173db31d6524db02f3ea1a73f9f0004cc42a24b",
+          "archivedAt": "2026-12-09"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-09",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@5",
+        "method": "imported",
+        "importer": "go-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@5"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@5"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@5"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@5"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@5"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@5"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@5"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@5"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@5"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@5"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@5"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "confidenceNote": "The package page identifies the module. The author's go.mod supplies the lifecycle notice.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://proxy.golang.org/github.com/!azure/azure-sdk-for-go/sdk/messaging/azeventhubs/@v/v1.4.0.mod",
+        "checkedAt": "2026-12-09"
+      }
     }
   ]
 }

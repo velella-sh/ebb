@@ -8,6 +8,7 @@ import {
   NUGET_PACKAGE_ID,
   registrationUrl,
   scanNugetRegistrations,
+  type nugetVersions,
 } from "./nuget-deprecation.js";
 import type { DraftRule, Importer } from "./types.js";
 
@@ -35,6 +36,7 @@ export function nugetDeprecationImporterFor(
   selection: readonly string[],
   notesOnSelection: readonly string[] = [],
   seeds = NUGET_CANDIDATES,
+  allowDeleted = false,
 ): Importer {
   return {
     id: "dotnet-2",
@@ -46,7 +48,7 @@ export function nugetDeprecationImporterFor(
 
     async import(context) {
       const ids = [...new Map([...selection, ...seeds].map((id) => [id.toLowerCase(), id])).values()];
-      const packages = await scanNugetRegistrations(context, ids, (id, versions) => {
+      const project = (id: string, versions: Awaited<ReturnType<typeof nugetVersions>>) => {
         const rules: DraftRule[] = [];
         const notes: string[] = [];
         const stable = versions.filter((entry) => entry.stable);
@@ -110,7 +112,8 @@ export function nugetDeprecationImporterFor(
           });
         }
         return { rules, notes };
-      });
+      };
+      const packages = await scanNugetRegistrations(context, ids, project, allowDeleted);
       return {
         rules: packages.flatMap(({ rules }) => rules),
         notes: [...notesOnSelection, ...packages.flatMap(({ notes }) => notes)],

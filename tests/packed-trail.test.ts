@@ -13,6 +13,7 @@ import type { RegistryV2 } from "../src/registry.js";
 import type { rulesFor } from "../src/rules-for.js";
 import { NPM_FULL_COVERAGE, npmRegistryCoverage, type NpmPackedCheck } from "../tools/coverage/npm-full.js";
 import { NPM_SELECTION, type NpmSelection } from "../tools/importers/selection/npm-top.js";
+import { readRegistriesRest, registriesRest, registryRestCoverage } from "../tools/coverage/registries-rest.js";
 import { COVERAGE_PATH } from "../tools/coverage/pypi-maven-full.js";
 import type { CheckResult } from "../src/check.js";
 import { gateVersion, requiredGates } from "../tools/rule-checks/gates.js";
@@ -89,6 +90,25 @@ describe("archive references and the review trail in the packed package", () => 
           api.check(purl, version).matches.some(({ ruleId }) => ruleId === id),
           outcome !== "uncovered",
         );
+      }
+
+      const expanded = await readRegistriesRest(repoRoot);
+      const expandedRegistries = registriesRest.map(
+        (ecosystem) => JSON.parse(readFileSync(join(installed, "registry", `${ecosystem}.json`), "utf8")) as RegistryV2,
+      );
+      assert.deepEqual(
+        registryRestCoverage(
+          expanded.measurements,
+          expandedRegistries.flatMap(({ rules }) => rules),
+        ),
+        expanded.coverage,
+      );
+      for (const { ecosystem, rules } of expandedRegistries) {
+        const sample = expanded.packedChecks.find(({ id }) => rules.some((rule) => rule.id === id));
+        assert.ok(sample, `Missing packed acceptance case for ${ecosystem}`);
+        assert.equal(api.sourcesOf(sample.id).reviewer, gateVersion);
+        assert.ok(api.rulesFor(sample.purl).some(({ id }) => id === sample.id));
+        assert.ok(api.check(sample.purl, sample.version).matches.some(({ ruleId }) => ruleId === sample.id));
       }
 
       const npm = JSON.parse(readFileSync(join(repoRoot, NPM_FULL_COVERAGE), "utf8")) as {

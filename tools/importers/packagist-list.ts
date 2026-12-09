@@ -78,3 +78,72 @@ export function replacementKind(value: string, names: ReadonlyMap<string, unknow
   if (URL.canParse(value) && ["https:", "http:"].includes(new URL(value).protocol)) return "url";
   return "text";
 }
+
+export const PACKAGIST_DOWNLOAD_FLOOR = 100_000;
+export const packagistStatsUrl = (name: string) => `https://packagist.org/packages/${name}/stats.json`;
+
+export async function packagistDownloads(context: ImporterContext, name: string): Promise<number | undefined> {
+  const url = packagistStatsUrl(name);
+  try {
+    const { downloads } = await fetchJson<{ downloads?: { total?: number } }>(context, url, {
+      redirect: "error",
+      accept: "application/json",
+    });
+    const total = downloads?.total;
+    if (total === undefined || !Number.isSafeInteger(total) || total < 0)
+      throw new ImporterError(`Invalid Packagist download statistics: ${name}`);
+    return total;
+  } catch (error) {
+    if (error instanceof ImporterError && /HTTP 404$/.test(error.message)) return undefined;
+    throw error;
+  }
+}
+
+export async function abandonedAboveFloor(
+  context: ImporterContext,
+  index: ReadonlyMap<string, AbandonedFlag | undefined>,
+) {
+  const names = [...index]
+    .filter(([, flag]) => flag !== undefined)
+    .map(([name]) => name)
+    .sort();
+  const qualified: string[] = [];
+  let next = 0;
+  await Promise.all(
+    Array.from({ length: 8 }, async () => {
+      while (next < names.length) {
+        const name = names[next++]!;
+        const total = await packagistDownloads(context, name);
+        if (total !== undefined && total >= PACKAGIST_DOWNLOAD_FLOOR) qualified.push(name);
+      }
+    }),
+  );
+  return qualified.sort();
+}
+export interface Abandoned {
+  /** What the author named, when the flag is a string rather than `true`. */
+  replacement?: string;
+}
+
+/**
+ * The package-level `abandoned` flag copied onto versions.
+ *
+ * A metadata file often carries the flag on only one version and omits it on the rest. One
+ * consistent value is the package signal. `false` and a missing flag both mean "not abandoned".
+ * Two different values are a conflict: the importer does not guess which one is current.
+ */
+export function abandonmentOf(versions: readonly unknown[]): Abandoned | "none" | "conflict" | "unusable" {
+  const flags: unknown[] = [];
+  for (const version of versions) {
+    if (typeof version !== "object" || version === null || !("abandoned" in version)) continue;
+    flags.push((version as { abandoned: unknown }).abandoned);
+  }
+  const distinct = [...new Map(flags.map((flag) => [JSON.stringify(flag), flag])).values()];
+  if (distinct.length === 0) return "none";
+  if (distinct.length > 1) return "conflict";
+  const flag = distinct[0];
+  if (flag === false) return "none";
+  if (flag === true) return {};
+  if (typeof flag === "string" && flag.trim()) return { replacement: flag.trim() };
+  return "unusable";
+}
