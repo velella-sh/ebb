@@ -5,7 +5,7 @@ import { parseArgs } from "node:util";
 import { compareStrictSemver, isValidStrictSemver } from "../../src/vers/semver.js";
 import { npmCache } from "./npm-cache.js";
 import { NPM_CANDIDATES, runtimeDependencyNames } from "./npm-candidates.js";
-import { npmReplacement } from "./npm-replacement.js";
+import { npmReplacement, replacementMention } from "./npm-replacement.js";
 import { NPM_NAME, npmDeprecatedImporter, packageMetadataUrl, purlFor, ruleSlug } from "./npm.js";
 import { recordingContext, writeRecording } from "./recording.js";
 import { execute, runImporter } from "./run.js";
@@ -147,9 +147,13 @@ async function draft(
     confidence: "likely",
     ...(replacement
       ? { replacements: [replacement], replacement: replacement.name }
-      : /\b(?:use|switch to) (?:your platform|native |the native )/iu.test(span.message)
-        ? { replacement: span.message }
-        : {}),
+      : replacementMention(span.message, name)
+        ? {}
+        : { noSuccessor: { reason: "vendor-names-none", source: packageMetadataUrl(name) } }),
+    singleSource: {
+      reason: "sole-publisher",
+      note: "The npm registry publishes the maintainer's deprecation flags for these releases.",
+    },
     sources: [{ title: `${name} registry metadata`, url: packageMetadataUrl(name) }],
     "x-npm": { package: name, ...observation },
   };

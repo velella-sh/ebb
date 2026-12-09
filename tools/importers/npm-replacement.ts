@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { isValidStrictSemver } from "../../src/vers/semver.js";
+import type { RegistryV2Rule } from "../../src/registry.js";
 import type { ReplacementItem } from "../../src/domain.js";
 import { successorGate } from "../rule-checks/machine/successor.js";
 import { NPM_NAME, purlFor, registryUrl } from "./npm.js";
@@ -64,7 +65,7 @@ export async function npmReplacement(
     vers: `vers:npm/${result.version}`,
     note: message,
   };
-  const draft = { purl: purlFor(original), replacements: [replacement] };
+  const draft = { purl: purlFor(original), replacements: [replacement] } as RegistryV2Rule;
   const capture = {
     url,
     body,

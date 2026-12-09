@@ -97,7 +97,6 @@ export async function machineGates(
   rules: readonly RegistryV2Rule[],
   today: string,
   evidence?: GateEvidence,
-  additionalCases: readonly RuleCase[] = [],
 ) {
   const [{ captures: recorded, claims }, locators, schema, files, drafts, calendars] = await Promise.all([
     evidence ?? readGateEvidence(root),
@@ -138,7 +137,7 @@ export async function machineGates(
     draftsByKey.set(key, group);
   }
   const reviews = readRepositoryReviews(root);
-  const cases = [...[...files.values()].flat(), ...additionalCases];
+  const cases = [...files.values()].flat();
   const match = caseMatcher(rules);
   const invalidCases = new Set(cases.filter((item) => match(item).join("\n") !== [...item.rules].sort().join("\n")));
   const schemaValid = new Ajv2020().compile(schema);

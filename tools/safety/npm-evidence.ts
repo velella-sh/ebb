@@ -75,6 +75,10 @@ export async function prepareNpmEvidence(
   const prepared = new Map<string, { rule: RegistryV2Rule; captures: Capture[]; versions: string[]; path: string }>();
   const failed: Record<string, Record<string, string>> = {};
   for (const original of input.rules.filter(({ id }) => ids.includes(id))) {
+    if (!original.replacements?.length && !original.noSuccessor) {
+      failed[original.id] = { "successor-valid": "The publisher-named package did not pass the successor check." };
+      continue;
+    }
     const name = original["x-npm"]?.package;
     if (typeof name !== "string") continue;
     const url = packageMetadataUrl(name);
@@ -166,26 +170,38 @@ export async function prepareNpmEvidence(
     return cases;
   }
 
+  function caseDocument(rules: readonly RegistryV2Rule[]) {
+    const old = JSON.parse(originalCases) as { cases: RuleCase[] };
+    old.cases.push(
+      ...casesFor(rules).filter(
+        (entry) =>
+          !old.cases.some((prior) => prior.purl === entry.purl && prior.version === entry.version && !prior.scope),
+      ),
+    );
+    return JSON.stringify(old, null, 2) + "\n";
+  }
+
   return {
     failed,
     drafts: { ...input, rules: [...prepared.values()].map(({ rule }) => rule) },
     validation: {
       evidence: buildEvidence([...prepared.values()].map(({ rule }) => rule)),
-      casesFor,
+      async withCases<T>(rules: readonly RegistryV2Rule[], evaluate: () => Promise<T>) {
+        const path = join(root, casePath);
+        await writeFile(path, caseDocument(rules));
+        try {
+          return await evaluate();
+        } finally {
+          await writeFile(path, originalCases);
+        }
+      },
     },
     async save(registry: RegistryV2, rules: readonly RegistryV2Rule[], accepted: readonly string[]) {
       const promoted = rules.filter(({ id }) => accepted.includes(id));
       const evidence = buildEvidence(promoted);
       // The publisher captures and case data must travel with the registry PR.
       await saveGateEvidence(root, evidence);
-      const old = JSON.parse(originalCases) as { cases: RuleCase[] };
-      old.cases.push(
-        ...casesFor(rules).filter(
-          (entry) =>
-            !old.cases.some((prior) => prior.purl === entry.purl && prior.version === entry.version && !prior.scope),
-        ),
-      );
-      await writeFile(join(root, casePath), JSON.stringify(old, null, 2) + "\n");
+      await writeFile(join(root, casePath), caseDocument(rules));
       const coverageFile = join(root, NPM_FULL_COVERAGE);
       const selection = JSON.parse(await readFile(join(root, NPM_SELECTION), "utf8")) as NpmSelection;
       const coverage = JSON.parse(await readFile(coverageFile, "utf8"));

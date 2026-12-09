@@ -30536,6 +30536,10 @@
       "x-npm": {
         "package": "@modelcontextprotocol/inspector-server",
         "latest": "1.0.8"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry publishes the maintainer's deprecation flags for these releases."
       }
     },
     {
@@ -30650,6 +30654,10 @@
       "x-npm": {
         "package": "@types/rimraf",
         "latest": "4.0.5"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry publishes the maintainer's deprecation flags for these releases."
       }
     },
     {
@@ -30790,7 +30798,21 @@
           "2.0.7",
           "2.0.8"
         ]
-      }
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry publishes the maintainer's deprecation flags for these releases."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:npm/passkit-generator",
+          "name": "passkit-generator",
+          "kind": "upgrade",
+          "vers": "vers:npm/>=3.1.0",
+          "note": "The publisher recommends upgrading to passkit-generator 3.1.0 or later."
+        }
+      ],
+      "replacement": "passkit-generator"
     }
   ]
 }
