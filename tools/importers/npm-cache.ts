@@ -72,26 +72,38 @@ export async function npmCache(
   now = new Date(),
   cap = NPM_WEEKLY_CAP,
   read: typeof readPublic = readPublic,
+  wait: (milliseconds: number) => Promise<void> = delay,
 ) {
   await mkdir(directory, { recursive: true });
   const stateFile = join(directory, "changes.json");
   const week = Math.floor(now.getTime() / (7 * 86_400_000));
   let requests = 0;
   let next = 0;
-  async function claimRequest() {
+  async function claimRequest(downloadLookup: boolean) {
     if (requests >= cap)
       throw new ImporterError(`npm scan paused at the request cap (${cap}); resume with the same cache.`);
     requests++;
     if (read === readPublic) {
       const start = Math.max(Date.now(), next);
-      next = start + 125;
-      await delay(Math.max(0, start - Date.now()));
+      next = start + (downloadLookup ? 1000 : 125);
+      await wait(Math.max(0, start - Date.now()));
     }
   }
   async function request(url: string, accept?: string, allowMissing = false) {
-    if (read === readPublic) return read(url, accept, allowMissing, claimRequest);
-    await claimRequest();
-    return read(url, accept, allowMissing);
+    const downloadLookup = url.startsWith(`${downloads}/`);
+    for (let attempt = 0; ; attempt++) {
+      try {
+        if (read === readPublic) return await read(url, accept, allowMissing, () => claimRequest(downloadLookup));
+        await claimRequest(downloadLookup);
+        return await read(url, accept, allowMissing);
+      } catch (error) {
+        const message = error instanceof Error ? error.message : "";
+        // Scoped download lookups cannot be batched. Let a shared runner's rate window cool down.
+        if (!downloadLookup || attempt >= 2 || !/^HTTP 429\b/u.test(message) || /Retry-After exceeds/u.test(message))
+          throw error;
+        await wait(30_000 * (attempt + 1));
+      }
+    }
   }
   const trackedFile = join(directory, "tracked");
   const tracked = new Set(
