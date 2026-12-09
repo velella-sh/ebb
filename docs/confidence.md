@@ -36,7 +36,7 @@ The 2026-12-08 gate replay evaluated all 2,919 rules. It confirmed 14, including
 |---|---:|---:|---:|---:|
 | android | 5 / 1 | 1 / 6 | 0 / 0 | 0 |
 | ci-images | 5 / 0 | 0 / 5 | 0 / 0 | 0 |
-| container | 28 / 0 | 25 / 90 | 4 / 4 | 0 |
+| container | 28 / 2 | 25 / 88 | 4 / 4 | 0 |
 | cpp | 5 / 8 | 0 / 0 | 0 / 0 | 0 |
 | dart | 14 / 15 | 1 / 0 | 0 / 0 | 0 |
 | database | 16 / 0 | 33 / 194 | 2 / 2 | 0 |
@@ -46,13 +46,13 @@ The 2026-12-08 gate replay evaluated all 2,919 rules. It confirmed 14, including
 | github-actions | 54 / 0 | 0 / 120 | 0 / 0 | 0 |
 | go | 14 / 1 | 0 / 207 | 0 / 0 | 0 |
 | infrastructure | 0 / 0 | 22 / 22 | 0 / 0 | 0 |
-| java | 27 / 20 | 3 / 30 | 0 / 0 | 0 |
-| kubernetes | 72 / 0 | 8 / 294 | 0 / 0 | 0 |
+| java | 27 / 22 | 3 / 30 | 0 / 0 | 0 |
+| kubernetes | 72 / 156 | 8 / 138 | 0 / 0 | 0 |
 | nodejs | 79 / 4 | 4 / 79 | 0 / 0 | 0 |
-| npm | 22 / 287 | 68 / 32 | 0 / 0 | 0 |
+| npm | 22 / 290 | 68 / 32 | 0 / 0 | 0 |
 | osv | 0 / 1 | 2 / 1 | 0 / 0 | 0 |
 | php | 25 / 235 | 0 / 25 | 0 / 0 | 0 |
-| python | 137 / 21 | 1 / 162 | 0 / 1 | 0 |
+| python | 137 / 24 | 1 / 162 | 0 / 1 | 0 |
 | ruby | 19 / 0 | 0 / 19 | 0 / 0 | 0 |
 | rust | 5 / 1 | 1 / 6 | 0 / 0 | 0 |
 | scala | 3 / 5 | 0 / 4 | 0 / 0 | 0 |
@@ -60,5 +60,5 @@ The 2026-12-08 gate replay evaluated all 2,919 rules. It confirmed 14, including
 | shell | 5 / 1 | 2 / 7 | 0 / 0 | 0 |
 | swift | 3 / 3 | 0 / 3 | 0 / 0 | 0 |
 | terraform | 23 / 5 | 10 / 18 | 0 / 0 | 0 |
-| **Total** | 726 / 715 | 190 / 2197 | 6 / 7 | 0 |
+| **Total** | 726 / 881 | 190 / 2039 | 6 / 7 | 0 |
 <!-- ebb-confidence-counts:end -->

@@ -1,25 +1,41 @@
-import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { setTimeout as delay } from "node:timers/promises";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import { compareStrictSemver, isValidStrictSemver } from "../../src/vers/semver.js";
-import { readPublic } from "../coverage/top-flags.js";
-import { NPM_CANDIDATES } from "./npm-candidates.js";
-import { npmReplacement } from "./npm-replacement.js";
+import { npmCache } from "./npm-cache.js";
+import { NPM_CANDIDATES, runtimeDependencyNames } from "./npm-candidates.js";
+import { npmReplacement, replacementMention } from "./npm-replacement.js";
 import { NPM_NAME, npmDeprecatedImporter, packageMetadataUrl, purlFor, ruleSlug } from "./npm.js";
 import { recordingContext, writeRecording } from "./recording.js";
 import { execute, runImporter } from "./run.js";
-import { NPM_SELECTION, validateSelection, type NpmSelection } from "./selection/npm-top.js";
-import { fetchJson, ImporterError, type DraftRule, type Importer, type ImporterContext } from "./types.js";
+import {
+  downloadBatches,
+  NPM_SELECTION,
+  rankDownloads,
+  validateSelection,
+  type NpmSelection,
+} from "./selection/npm-top.js";
+import { sourceHash } from "../safety/anomaly.js";
+import { recordsClaim } from "../rule-checks/machine/claim.js";
+import { recordsSuccessor } from "../rule-checks/machine/successor.js";
+import { fetchJson, type DraftRule, type Importer, type ImporterContext } from "./types.js";
 
+export const NPM_DOWNLOAD_FLOOR = 100_000;
 export const NPM_INSTALL_V1 = "application/vnd.npm.install-v1+json";
 
 export interface NpmPackument {
   name?: string;
   "dist-tags"?: { latest?: string };
-  versions?: Record<string, { deprecated?: unknown }>;
+  modified?: string;
+  time?: { modified?: string };
+  versions?: Record<string, NpmManifest>;
+}
+
+interface NpmManifest {
+  deprecated?: unknown;
+  dependencies?: Record<string, unknown>;
+  optionalDependencies?: Record<string, unknown>;
 }
 
 export interface DeprecatedMajorRange {
@@ -60,7 +76,13 @@ export function deprecatedMajorRanges(packument: NpmPackument): DeprecatedMajorR
     versions.sort(([a], [b]) => compareStrictSemver(a, b));
     const [version, message] = versions.at(-1)!;
     const previous = ranges.at(-1);
-    if (previous?.lastMajor === major - 1) {
+    const uniform = versions.every(([, text]) => text === message);
+    if (
+      uniform &&
+      previous?.lastMajor === major - 1 &&
+      previous.message === message &&
+      previous.versions.every((version) => npmMessage(packument.versions?.[version]) === message)
+    ) {
       previous.lastMajor = major;
       previous.version = version;
       previous.message = message!;
@@ -74,17 +96,20 @@ export function deprecatedMajorRanges(packument: NpmPackument): DeprecatedMajorR
         versions: versions.map(([version]) => version),
       });
   }
-  return ranges.map((range) => {
-    const lower = `${range.firstMajor}.0.0`;
-    const exclusions = [...unflaggedPrereleases]
-      .filter(([major]) => range.firstMajor <= major && major <= range.lastMajor)
-      .flatMap(([, prereleases]) => prereleases)
-      .filter((version) => !range.firstMajor || compareStrictSemver(version, lower) >= 0)
-      .sort(compareStrictSemver)
-      .map((version) => `!=${version}`);
-    const bounds = [...(range.firstMajor ? [`>=${lower}`] : []), ...exclusions, `<${range.lastMajor + 1}.0.0-0`];
-    return { ...range, vers: `vers:npm/${bounds.join("|")}` };
-  });
+  return ranges
+    .filter(({ versions }) => versions.length > 1)
+    .map((range) => {
+      const lower = range.versions[0]!;
+      const upper = range.version;
+      const exclusions = [...unflaggedPrereleases]
+        .filter(([major]) => range.firstMajor <= major && major <= range.lastMajor)
+        .flatMap(([, prereleases]) => prereleases)
+        .filter((version) => compareStrictSemver(version, lower) >= 0 && compareStrictSemver(version, upper) <= 0)
+        .sort(compareStrictSemver)
+        .map((version) => `!=${version}`);
+      const bounds = [`>=${lower}`, ...exclusions, `<=${upper}`];
+      return { ...range, vers: `vers:npm/${bounds.join("|")}` };
+    });
 }
 
 export async function readPackument(context: ImporterContext, name: string): Promise<NpmPackument | undefined> {
@@ -122,18 +147,70 @@ async function draft(
     confidence: "likely",
     ...(replacement
       ? { replacements: [replacement], replacement: replacement.name }
-      : /\b(?:use|switch to) (?:your platform|native |the native )/iu.test(span.message)
-        ? { replacement: span.message }
-        : {}),
-    sources: [
-      { title: `${name} on npm`, url: `https://www.npmjs.com/package/${name}` },
-      { title: `${name} registry metadata`, url: packageMetadataUrl(name) },
-    ],
+      : replacementMention(span.message, name)
+        ? {}
+        : { noSuccessor: { reason: "vendor-names-none", source: packageMetadataUrl(name) } }),
+    singleSource: {
+      reason: "sole-publisher",
+      note: "The npm registry publishes the maintainer's deprecation flags for these releases.",
+    },
+    sources: [{ title: `${name} registry metadata`, url: packageMetadataUrl(name) }],
     "x-npm": { package: name, ...observation },
   };
 }
 
-export function npmSelectionImporter(mode: "latest" | "versions", candidates: readonly string[]): Importer {
+export async function npmDependencyClosure(
+  context: ImporterContext,
+  selection: Pick<NpmSelection, "window" | "packages">,
+  load: (name: string) => Promise<NpmPackument | undefined>,
+): Promise<Record<string, string>> {
+  const seen = new Set(selection.packages.map(({ name }) => name));
+  const floor = NPM_DOWNLOAD_FLOOR;
+  const { start, end } = selection.window;
+  const parents: Record<string, string> = Object.create(null);
+  let frontier = [...seen];
+  while (frontier.length) {
+    const discovered = new Map<string, string>();
+    for (const parent of frontier) {
+      const packument = await load(parent);
+      const latest = packument?.["dist-tags"]?.latest;
+      const manifest = latest ? packument.versions?.[latest] : undefined;
+      if (!manifest) continue;
+      for (const name of runtimeDependencyNames(manifest)) {
+        if (NPM_NAME.test(name) && !seen.has(name)) {
+          seen.add(name);
+          discovered.set(name, parent);
+        }
+      }
+    }
+    frontier = [];
+    for (const names of downloadBatches([...discovered.keys()])) {
+      const url = `https://api.npmjs.org/downloads/point/${start}:${end}/${names.join(",")}`;
+      let body: string;
+      try {
+        body = await context.fetchText(url, { redirect: "error" });
+      } catch (error) {
+        if (names.length === 1 && error instanceof Error && /HTTP 404\b/u.test(error.message)) continue;
+        throw error;
+      }
+      const result = rankDownloads([{ names, body }], 0);
+      if (result.window && (result.window.start !== start || result.window.end !== end))
+        throw new Error("Dependency downloads did not match the ranked selection window.");
+      for (const { name, weeklyDownloads } of result.packages) {
+        if (weeklyDownloads < floor) continue;
+        parents[name] = discovered.get(name)!;
+        frontier.push(name);
+      }
+    }
+  }
+  return parents;
+}
+
+export function npmSelectionImporter(
+  mode: "latest" | "versions",
+  candidates: readonly string[],
+  selection?: Pick<NpmSelection, "window" | "packages">,
+): Importer {
   return {
     ...npmDeprecatedImporter,
     id: mode === "latest" ? "npm-deprecated" : "npm-deprecated-versions",
@@ -147,6 +224,13 @@ export function npmSelectionImporter(mode: "latest" | "versions", candidates: re
       for (const name of NPM_CANDIDATES) {
         if (mode === "latest" || names.has(name.toLowerCase())) names.set(name.toLowerCase(), name);
       }
+      const packuments = new Map<string, NpmPackument | undefined>();
+      const load = async (name: string) => {
+        if (!packuments.has(name)) packuments.set(name, await readPackument(context, name));
+        return packuments.get(name);
+      };
+      const dependencyParents = selection ? await npmDependencyClosure(context, selection, load) : undefined;
+      for (const name of Object.keys(dependencyParents ?? {})) names.set(name, name);
       const ids = new Set<string>();
       for (const name of [...names.values()].sort()) {
         if (!NPM_NAME.test(name)) throw new Error(`Invalid npm package name: ${name}.`);
@@ -156,7 +240,7 @@ export function npmSelectionImporter(mode: "latest" | "versions", candidates: re
           continue;
         }
         ids.add(slug);
-        const packument = await readPackument(context, name);
+        const packument = await load(name);
         if (!packument) {
           notes.push(`Skipped ${name}: not found on npm.`);
           continue;
@@ -168,9 +252,6 @@ export function npmSelectionImporter(mode: "latest" | "versions", candidates: re
           if (!latestMessage) continue;
           const flagged = entries.filter(([version, manifest]) => isValidStrictSemver(version) && npmMessage(manifest));
           if (flagged.length === 0) continue;
-          const allFlagged = entries.every(
-            ([version, manifest]) => isValidStrictSemver(version) && npmMessage(manifest),
-          );
           const exact = flagged
             .map(([version]) => version)
             .sort(compareStrictSemver)
@@ -180,7 +261,7 @@ export function npmSelectionImporter(mode: "latest" | "versions", candidates: re
             await draft(
               context,
               name,
-              { vers: `vers:npm/${allFlagged ? "*" : exact}`, message: latestMessage },
+              { vers: `vers:npm/${exact}`, message: latestMessage },
               "",
               `${name} is deprecated`,
               { latest: latest! },
@@ -205,7 +286,7 @@ export function npmSelectionImporter(mode: "latest" | "versions", candidates: re
         notes.push(
           "Official flags captured. Archive and review evidence are pending; review these drafts before adding rules.",
         );
-      return { notes, rules };
+      return { notes, rules, ...(dependencyParents && { dependencyParents }) };
     },
   };
 }
@@ -223,72 +304,43 @@ async function main(args: string[]): Promise<void> {
     },
   });
   const mode = values.mode;
-  if (mode !== "latest" && mode !== "versions") throw new Error("Choose --mode latest or --mode versions.");
+  if (mode !== "latest" && mode !== "versions" && mode !== "both")
+    throw new Error("Choose --mode latest, --mode versions, or --mode both.");
+  if (mode === "both" && (!values.out || values.record || values.replay))
+    throw new Error("--mode both needs an output directory and a live scan.");
   const selection = JSON.parse(await readFile(values.selection ?? NPM_SELECTION, "utf8")) as NpmSelection;
-  validateSelection(selection);
-  const importer = npmSelectionImporter(
-    mode,
-    selection.packages.map(({ name }) => name),
-  );
+  validateSelection(selection, values.selection ? selection.packages?.length : undefined);
   if (values.replay && values.record) throw new Error("Choose --record or --replay.");
-  const now = new Date();
-  const day = now.toISOString().slice(0, 10);
-  const cacheDirectory = values.cache === undefined ? undefined : join(values.cache, day);
-  if (cacheDirectory) await mkdir(cacheDirectory, { recursive: true });
-  let nextRequest = 0;
-  const live: ImporterContext = {
-    now,
-    async fetchText(url, options) {
-      const file =
-        cacheDirectory &&
-        join(
-          cacheDirectory,
-          createHash("sha256")
-            .update(url + "\n" + (options?.accept ?? ""))
-            .digest("hex"),
-        );
-      if (file) {
-        const cached = await readFile(file, "utf8").catch((error: NodeJS.ErrnoException) => {
-          if (error.code !== "ENOENT") throw error;
-          return undefined;
-        });
-        if (cached !== undefined) return cached;
-      }
-      // Up to eight official registry requests per second, including successor lookups.
-      await delay(Math.max(0, nextRequest - Date.now()));
-      nextRequest = Date.now() + 125;
-      const response = await readPublic(url, options?.accept, true);
-      if (response.status === 404) throw new ImporterError(`GET ${url} failed: HTTP 404`);
-      if (!file) return response.body;
-      const manifest = JSON.parse(response.body) as NpmPackument & { version?: string; deprecated?: unknown };
-      // Keep every registry field this importer uses, without storing installation metadata for 5,000 packages.
-      const body = JSON.stringify(
-        options?.accept === NPM_INSTALL_V1
-          ? {
-              name: manifest.name,
-              "dist-tags": manifest["dist-tags"],
-              versions:
-                manifest.versions &&
-                Object.fromEntries(
-                  Object.entries(manifest.versions).map(([version, row]) => [version, { deprecated: row.deprecated }]),
-                ),
-            }
-          : { name: manifest.name, version: manifest.version, deprecated: manifest.deprecated },
+  const live = values.replay ? undefined : await npmCache(values.cache ?? ".cache/npm-ranked");
+  const names = selection.packages.map(({ name }) => name);
+  const modes: ("latest" | "versions")[] = mode === "both" ? ["latest", "versions"] : [mode];
+  for (const kind of modes) {
+    const importer = npmSelectionImporter(kind, names, selection);
+    const recorder = live && (values.record || mode === "both") ? recordingContext(live) : undefined;
+    const result = await (values.replay
+      ? execute(importer, { replay: values.replay })
+      : runImporter(importer, recorder?.context ?? live!)
+    ).finally(async () => {
+      if (values.record && recorder) await writeRecording(values.record, recorder.recording(importer.id));
+    });
+    const output = JSON.stringify(result, null, 2) + "\n";
+    if (mode === "both") {
+      const directory = join(values.out!, importer.id);
+      await mkdir(directory, { recursive: true });
+      const recorded = recorder!.recording(importer.id);
+      const responses = recorded.responses.filter(
+        ({ url, body }) =>
+          body !== undefined && result.rules.some((rule) => recordsClaim(rule, url) || recordsSuccessor(rule, url)),
       );
-      await writeFile(file, body);
-      return body;
-    },
-  };
-  const recorder = values.record === undefined ? undefined : recordingContext(live);
-  const result = await (values.replay
-    ? execute(importer, { replay: values.replay })
-    : runImporter(importer, recorder?.context ?? live)
-  ).finally(async () => {
-    if (values.record && recorder) await writeRecording(values.record, recorder.recording(importer.id));
-  });
-  const output = JSON.stringify(result, null, 2) + "\n";
-  if (values.out === undefined) process.stdout.write(output);
-  else await writeFile(values.out, output);
+      await Promise.all([
+        writeFile(join(directory, "source.json"), output),
+        writeFile(join(directory, "source-hash"), sourceHash(result) + "\n"),
+        writeFile(join(directory, "generation-status"), "success\n"),
+        writeRecording(join(directory, "registry-evidence.json"), { ...recorded, responses }),
+      ]);
+    } else if (values.out === undefined) process.stdout.write(output);
+    else await writeFile(values.out, output);
+  }
 }
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {

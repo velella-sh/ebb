@@ -1,0 +1,2790 @@
+{
+  "survey": {
+    "observedAt": "2026-12-09",
+    "chosenDepth": 10000,
+    "dependencyDownloadFloor": 100000,
+    "weeklyRequestCap": 15000,
+    "estimatedWeekModel": "One cold packument per ranked candidate, plus closure and successor lookups. A warm week adds changed packages and replica requests to the rotation estimate.",
+    "selectionRationale": "10,000 is the largest tested depth whose cold packument fetch alone fits the weekly cap. Dependency expansion uses a separate 100,000 weekly download floor.",
+    "discoverySources": [
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Areact&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Avue&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aangular&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Anode&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Ajavascript&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Atypescript&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aeslint&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Ababel&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Awebpack&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Avite&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Arollup&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Ajest&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Acss&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Ahtml&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aapi&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Atest&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Acli&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aemail&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aaws&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Agoogle&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aazure&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Afirebase&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Agraphql&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aelectron&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Asvelte&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Anuxt&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Anext&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aexpo&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Amobile&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Abrowser&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Amarkdown&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aparser&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aweb&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aserver&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Adatabase&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Asql&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Apostgres&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aredis&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Acrypto&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Abitcoin&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Awallet&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aweb3&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aauth&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Acloud&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aplugin&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Atypes&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Abuild&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aconfig&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Ajson&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Ahttp&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Autility&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Awebpack-loader&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aeslint-plugin&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Anpm&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aexpress&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Alambda&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Adiscord&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Abot&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aframework&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Acomponents&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Atheme&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Anative&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Arust&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Awasm&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Acss-in-js&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aredux&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aemoji&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Alogger&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Afile&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Ayaml&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aopenapi&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aimage&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aaudio&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Avideo&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Adashboard&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Achart&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Adata&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Amaps&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Anetwork&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Astream&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Asocket&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Apromise&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aterminal&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Agithub&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aactions&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Alodash&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Atypescript-eslint&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aremix&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aprisma&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aastro&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Adeno&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Anx&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Anestjs&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aelectron-builder&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Agraphql-codegen&size=250&from=0",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Areact&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Avue&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aangular&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Anode&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Ajavascript&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Atypescript&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aeslint&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Ababel&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Awebpack&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Avite&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Arollup&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Ajest&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Acss&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Ahtml&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aapi&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Atest&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Acli&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aemail&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aaws&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Agoogle&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aazure&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Afirebase&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Agraphql&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aelectron&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Asvelte&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Anuxt&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Anext&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aexpo&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Amobile&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Abrowser&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Amarkdown&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aparser&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aweb&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aserver&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Adatabase&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Asql&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Apostgres&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aredis&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Acrypto&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Abitcoin&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Awallet&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aweb3&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aauth&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Acloud&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aplugin&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Atypes&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Abuild&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aconfig&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Ajson&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Ahttp&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Autility&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Awebpack-loader&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aeslint-plugin&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Anpm&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aexpress&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Alambda&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Adiscord&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Abot&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aframework&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Acomponents&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Atheme&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Anative&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Arust&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Awasm&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Acss-in-js&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aredux&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aemoji&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Alogger&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Afile&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Ayaml&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aopenapi&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aimage&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aaudio&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Avideo&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Adashboard&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Achart&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Adata&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Amaps&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Anetwork&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Astream&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Asocket&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Apromise&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aterminal&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Agithub&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aactions&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Alodash&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aremix&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aprisma&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aastro&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Adeno&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Anx&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Anestjs&size=250&from=250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Areact&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Avue&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aangular&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Anode&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Ajavascript&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Atypescript&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aeslint&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Ababel&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Awebpack&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Avite&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Arollup&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Ajest&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Acss&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Ahtml&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aapi&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Atest&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Acli&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aemail&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aaws&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Agoogle&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aazure&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Afirebase&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Agraphql&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aelectron&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Asvelte&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Anuxt&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Anext&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aexpo&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Amobile&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Abrowser&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Amarkdown&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aparser&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aweb&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aserver&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Adatabase&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Asql&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Apostgres&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aredis&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Acrypto&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Abitcoin&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Awallet&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aweb3&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aauth&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Acloud&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aplugin&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Atypes&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Abuild&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aconfig&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Ajson&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Ahttp&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Autility&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Awebpack-loader&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aeslint-plugin&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Anpm&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aexpress&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Alambda&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Adiscord&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Abot&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aframework&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Acomponents&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Atheme&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Anative&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Arust&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Awasm&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Acss-in-js&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aredux&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aemoji&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Alogger&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Afile&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Ayaml&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aopenapi&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aimage&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aaudio&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Avideo&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Adashboard&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Achart&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Adata&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Amaps&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Anetwork&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Astream&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Asocket&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Apromise&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aterminal&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Agithub&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aactions&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Alodash&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aremix&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aprisma&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aastro&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Adeno&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Anx&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Anestjs&size=250&from=500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Areact&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Avue&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aangular&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Anode&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Ajavascript&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Atypescript&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aeslint&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Ababel&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Awebpack&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Avite&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Arollup&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Ajest&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Acss&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Ahtml&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aapi&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Atest&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Acli&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aemail&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aaws&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Agoogle&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aazure&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Afirebase&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Agraphql&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aelectron&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Asvelte&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Anuxt&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Anext&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aexpo&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Amobile&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Abrowser&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Amarkdown&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aparser&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aweb&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aserver&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Adatabase&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Asql&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Apostgres&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aredis&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Acrypto&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Abitcoin&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Awallet&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aweb3&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aauth&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Acloud&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aplugin&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Atypes&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Abuild&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aconfig&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Ajson&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Ahttp&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Autility&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aeslint-plugin&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Anpm&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aexpress&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Alambda&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Adiscord&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Abot&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aframework&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Acomponents&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Atheme&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Anative&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Arust&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Awasm&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Acss-in-js&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aredux&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aemoji&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Alogger&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Afile&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Ayaml&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aopenapi&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aimage&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aaudio&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Avideo&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Adashboard&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Achart&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Adata&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Amaps&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Anetwork&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Astream&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Asocket&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Apromise&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aterminal&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Agithub&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aactions&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Alodash&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aremix&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aprisma&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aastro&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Adeno&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Anx&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Anestjs&size=250&from=750",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Areact&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Avue&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aangular&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Anode&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Ajavascript&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Atypescript&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aeslint&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Ababel&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Awebpack&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Avite&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Arollup&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Ajest&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Acss&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Ahtml&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aapi&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Atest&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Acli&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aemail&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aaws&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Agoogle&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aazure&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Afirebase&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Agraphql&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aelectron&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Asvelte&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Anuxt&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Anext&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aexpo&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Amobile&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Abrowser&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Amarkdown&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aparser&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aweb&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aserver&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Adatabase&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Asql&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Apostgres&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aredis&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Acrypto&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Abitcoin&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Awallet&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aweb3&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aauth&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Acloud&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aplugin&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Atypes&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Abuild&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aconfig&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Ajson&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Ahttp&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Autility&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aeslint-plugin&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Anpm&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aexpress&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Alambda&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Adiscord&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Abot&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aframework&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Acomponents&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Atheme&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Anative&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Arust&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Awasm&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Acss-in-js&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aredux&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aemoji&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Alogger&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Afile&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Ayaml&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aopenapi&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aimage&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aaudio&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Avideo&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Adashboard&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Achart&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Adata&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Amaps&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Anetwork&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Astream&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Asocket&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Apromise&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aterminal&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Agithub&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aactions&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Alodash&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aprisma&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aastro&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Adeno&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Anestjs&size=250&from=1000",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Areact&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Avue&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aangular&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Anode&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Ajavascript&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Atypescript&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aeslint&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Ababel&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Awebpack&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Avite&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Arollup&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Ajest&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Acss&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Ahtml&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aapi&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Atest&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Acli&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aemail&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aaws&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Agoogle&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aazure&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Afirebase&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Agraphql&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aelectron&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Asvelte&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Anuxt&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Anext&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aexpo&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Amobile&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Abrowser&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Amarkdown&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aparser&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aweb&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aserver&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Adatabase&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Asql&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Apostgres&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aredis&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Acrypto&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Abitcoin&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Awallet&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aweb3&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aauth&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Acloud&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aplugin&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Atypes&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Abuild&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aconfig&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Ajson&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Ahttp&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Autility&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aeslint-plugin&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Anpm&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aexpress&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Alambda&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Adiscord&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Abot&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aframework&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Acomponents&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Atheme&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Anative&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Arust&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Awasm&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Acss-in-js&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aredux&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aemoji&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Alogger&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Afile&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Ayaml&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aopenapi&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aimage&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aaudio&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Avideo&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Adashboard&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Achart&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Adata&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Amaps&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Anetwork&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Astream&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Asocket&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Apromise&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aterminal&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Agithub&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aactions&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Alodash&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aprisma&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aastro&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Adeno&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Anestjs&size=250&from=1250",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Areact&size=250&from=1500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Avue&size=250&from=1500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aangular&size=250&from=1500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Anode&size=250&from=1500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Ajavascript&size=250&from=1500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Atypescript&size=250&from=1500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aeslint&size=250&from=1500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Ababel&size=250&from=1500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Awebpack&size=250&from=1500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Avite&size=250&from=1500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Arollup&size=250&from=1500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Ajest&size=250&from=1500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Acss&size=250&from=1500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Ahtml&size=250&from=1500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Aapi&size=250&from=1500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Atest&size=250&from=1500",
+      "https://registry.npmjs.org/-/v1/search?text=keywords%3Acli&size=250&from=1500"
+    ],
+    "bands": [
+      {
+        "depth": 10000,
+        "firstRank": 5001,
+        "source": "pinned-downloads",
+        "rankingNames": 10000,
+        "depthDownloads": 197628,
+        "sampleSize": 64,
+        "observed": 64,
+        "latestDeprecated": 1,
+        "wholePackage": 0,
+        "versionLineDrafts": 2,
+        "estimatedDraftsInBand": 234,
+        "coldPackumentRequests": 10000,
+        "rotatingPackumentRequestsPerWeek": 834,
+        "sampled": [
+          {
+            "name": "@protobuf-ts/grpc-transport",
+            "rank": 8607,
+            "latest": "2.11.1",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@capacitor/synapse",
+            "rank": 5018,
+            "latest": "1.0.4",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "lifecycle-utils",
+            "rank": 7450,
+            "latest": "4.5.2",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "pm2-deploy",
+            "rank": 5569,
+            "latest": "1.0.2",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "esbuild-linux-mips64le",
+            "rank": 7697,
+            "latest": "0.15.18",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "pgsql-deparser",
+            "rank": 6366,
+            "latest": "18.5.9",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@pnpm/cli-meta",
+            "rank": 9497,
+            "latest": "1000.0.16",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@turf/shortest-path",
+            "rank": 5441,
+            "latest": "7.5.1",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@azure/app-configuration",
+            "rank": 8745,
+            "latest": "1.13.2",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@sap/cds-compiler",
+            "rank": 9725,
+            "latest": "7.2.1",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": [
+              {
+                "vers": "vers:npm/>=1.0.27|<=5.9.16",
+                "version": "5.9.16"
+              }
+            ]
+          },
+          {
+            "name": "@pandacss/dev",
+            "rank": 6922,
+            "latest": "2.6.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "vinyl-contents",
+            "rank": 6004,
+            "latest": "2.0.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@aws-crypto/caching-materials-manager-node",
+            "rank": 6242,
+            "latest": "5.0.2",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@capacitor/share",
+            "rank": 5236,
+            "latest": "9.0.2",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "find-chrome-bin",
+            "rank": 8386,
+            "latest": "2.0.4",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@lwc/shared",
+            "rank": 7511,
+            "latest": "9.7.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@babel/plugin-external-helpers",
+            "rank": 9107,
+            "latest": "8.1.5",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "eslint-interactive",
+            "rank": 9642,
+            "latest": "14.0.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "vite-plugin-devtools-json",
+            "rank": 7853,
+            "latest": "1.1.2",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "prism-theme-vars",
+            "rank": 9378,
+            "latest": "0.2.5",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@docusaurus/types",
+            "rank": 5351,
+            "latest": "3.10.2",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "web3-core-subscriptions",
+            "rank": 7975,
+            "latest": "1.10.3",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@daypicker/react",
+            "rank": 6052,
+            "latest": "10.0.2",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "run-series",
+            "rank": 5448,
+            "latest": "1.1.9",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@salesforce/plugin-trust",
+            "rank": 9706,
+            "latest": "4.1.14",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "vaul-vue",
+            "rank": 6392,
+            "latest": "0.4.1",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@s2-dev/streamstore",
+            "rank": 5303,
+            "latest": "0.33.1",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "uint8-varint",
+            "rank": 7636,
+            "latest": "3.0.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "sequencify",
+            "rank": 9650,
+            "latest": "0.0.7",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "speakeasy",
+            "rank": 6488,
+            "latest": "2.0.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "brotli-size",
+            "rank": 8632,
+            "latest": "4.0.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@turf/line-arc",
+            "rank": 5341,
+            "latest": "7.5.1",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "reprism",
+            "rank": 6971,
+            "latest": "0.0.11",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "react-native-image-picker",
+            "rank": 7578,
+            "latest": "8.3.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": [
+              {
+                "vers": "vers:npm/>=6.0.0|<=6.0.1",
+                "version": "6.0.1"
+              }
+            ]
+          },
+          {
+            "name": "gulp-cli",
+            "rank": 5797,
+            "latest": "3.1.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "vfile-sort",
+            "rank": 5730,
+            "latest": "4.0.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "plotly.js",
+            "rank": 6813,
+            "latest": "4.3.1",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "response-time",
+            "rank": 7354,
+            "latest": "2.3.4",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "angular-sanitize",
+            "rank": 9189,
+            "latest": "1.8.3",
+            "latestDeprecated": true,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "facebook-nodejs-business-sdk",
+            "rank": 7897,
+            "latest": "27.0.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "passport-microsoft",
+            "rank": 9268,
+            "latest": "2.1.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@react-stately/list",
+            "rank": 5087,
+            "latest": "3.14.1",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@parcel/package-manager",
+            "rank": 5943,
+            "latest": "2.16.4",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "asl-path-validator",
+            "rank": 8324,
+            "latest": "0.17.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "detab",
+            "rank": 6416,
+            "latest": "3.0.2",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@solana/wallet-standard-features",
+            "rank": 5479,
+            "latest": "1.5.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "nested-obj",
+            "rank": 7722,
+            "latest": "0.2.5",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "vega-regression",
+            "rank": 5088,
+            "latest": "2.1.3",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "use-deep-compare",
+            "rank": 5584,
+            "latest": "1.3.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@prefresh/core",
+            "rank": 6133,
+            "latest": "1.5.11",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@wordpress/ui",
+            "rank": 8195,
+            "latest": "0.28.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@jsverse/utils",
+            "rank": 8198,
+            "latest": "1.0.0-beta.6",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "millisecond",
+            "rank": 9626,
+            "latest": "0.1.2",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "string-collapse-leading-whitespace",
+            "rank": 7480,
+            "latest": "7.3.1",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "it-to-stream",
+            "rank": 9990,
+            "latest": "1.0.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@canvas/image-data",
+            "rank": 6205,
+            "latest": "1.1.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@ionic/core",
+            "rank": 7452,
+            "latest": "9.0.15",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@backstage/plugin-catalog-node",
+            "rank": 8671,
+            "latest": "3.0.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "format-number",
+            "rank": 9355,
+            "latest": "3.0.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "lodash.support",
+            "rank": 8614,
+            "latest": "3.0.4",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@libpg-query/parser",
+            "rank": 6572,
+            "latest": "18.0.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@tldraw/editor",
+            "rank": 7020,
+            "latest": "5.7.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "mutation-observer",
+            "rank": 9928,
+            "latest": "1.0.3",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "apollo-cache",
+            "rank": 7485,
+            "latest": "1.3.5",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          }
+        ]
+      },
+      {
+        "depth": 25000,
+        "firstRank": 10001,
+        "source": "npm-search",
+        "rankingNames": 106087,
+        "depthDownloads": 9056,
+        "sampleSize": 64,
+        "observed": 64,
+        "latestDeprecated": 0,
+        "wholePackage": 0,
+        "versionLineDrafts": 3,
+        "estimatedDraftsInBand": 703,
+        "coldPackumentRequests": 25000,
+        "rotatingPackumentRequestsPerWeek": 2084,
+        "sampled": [
+          {
+            "name": "@arco-design/web-vue",
+            "rank": 16293,
+            "latest": "2.59.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@genkit-ai/next",
+            "rank": 14977,
+            "latest": "1.45.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "color-json",
+            "rank": 11368,
+            "latest": "3.0.5",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "vue-cli-plugin-apollo",
+            "rank": 21759,
+            "latest": "0.22.2",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@computer-use/libnut-linux",
+            "rank": 21932,
+            "latest": "2.7.1",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "typescript-telegram-bot-api",
+            "rank": 23483,
+            "latest": "0.19.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@kariudo/ng2-pdfjs-viewer",
+            "rank": 12967,
+            "latest": "19.1.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "vue3-lazy-hydration",
+            "rank": 19196,
+            "latest": "1.2.1",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "grapesjs-parser-postcss",
+            "rank": 11378,
+            "latest": "1.0.3",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@kolkov/angular-editor",
+            "rank": 11667,
+            "latest": "3.4.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@pnpm/cafs-types",
+            "rank": 10837,
+            "latest": "1000.1.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "graphql-ast-types-browser",
+            "rank": 18921,
+            "latest": "1.0.2",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@ngneat/content-loader",
+            "rank": 15991,
+            "latest": "7.0.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "bunyan-middleware",
+            "rank": 19414,
+            "latest": "1.0.2",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "lodash.product",
+            "rank": 19185,
+            "latest": "18.10.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "quill-image-uploader",
+            "rank": 16047,
+            "latest": "1.3.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "v-money",
+            "rank": 15873,
+            "latest": "0.8.1",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "header-range-parser",
+            "rank": 11172,
+            "latest": "2.0.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@ts-audio/wav",
+            "rank": 19179,
+            "latest": "0.2.1",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "devexpress-richedit",
+            "rank": 15014,
+            "latest": "26.1.7",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "node-scp",
+            "rank": 14442,
+            "latest": "1.0.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "stampit",
+            "rank": 14598,
+            "latest": "5.1.1",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@fontsource/exo",
+            "rank": 21600,
+            "latest": "5.3.1",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@fontsource-variable/noto-kufi-arabic",
+            "rank": 17952,
+            "latest": "5.3.1",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "rollup-plugin-tree-shakeable",
+            "rank": 22362,
+            "latest": "2.0.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "android-string-resource",
+            "rank": 11605,
+            "latest": "2.5.1",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "slice-stream",
+            "rank": 14216,
+            "latest": "1.0.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "ic0",
+            "rank": 17760,
+            "latest": "0.3.2",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "nm-prune",
+            "rank": 16853,
+            "latest": "5.0.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@pothos/plugin-prisma-utils",
+            "rank": 15804,
+            "latest": "1.3.6",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": [
+              {
+                "vers": "vers:npm/>=2.0.0|<=6.0.0",
+                "version": "6.0.0"
+              }
+            ]
+          },
+          {
+            "name": "@tetherto/wdk-wallet-evm",
+            "rank": 17774,
+            "latest": "1.0.0-beta.29",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@undecaf/zbar-wasm",
+            "rank": 10412,
+            "latest": "0.11.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "webpack-v5-chain",
+            "rank": 23988,
+            "latest": "2.2.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@fontsource-variable/noto-sans-myanmar",
+            "rank": 22546,
+            "latest": "5.3.1",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "openapi-typesafe",
+            "rank": 24407,
+            "latest": "1.0.0-rc.16",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@redux-devtools/dock-monitor",
+            "rank": 23884,
+            "latest": "5.0.1",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@sapphire/discord.js-utilities",
+            "rank": 22946,
+            "latest": "8.0.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": [
+              {
+                "vers": "vers:npm/>=1.0.0|<=1.6.0",
+                "version": "1.6.0"
+              }
+            ]
+          },
+          {
+            "name": "@nestjs/authorization",
+            "rank": 17509,
+            "latest": "1.0.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "ml-kernel",
+            "rank": 13124,
+            "latest": "4.0.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "canonical",
+            "rank": 14950,
+            "latest": "3.2.1",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@nestjs/outbox",
+            "rank": 18791,
+            "latest": "1.0.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "bootstrap-switch",
+            "rank": 12781,
+            "latest": "3.4.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@cdk-cloudformation/datadog-dashboards-dashboard",
+            "rank": 18266,
+            "latest": "2.1.0-alpha.7",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@logtail/edge",
+            "rank": 16831,
+            "latest": "0.6.1",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "cdk-rds-sql",
+            "rank": 18050,
+            "latest": "9.2.1",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "unplugin-oxc",
+            "rank": 10604,
+            "latest": "0.6.2",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@renoun/screenshot",
+            "rank": 19174,
+            "latest": "0.3.3",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "react-text-transition",
+            "rank": 15670,
+            "latest": "3.1.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "maz-ui",
+            "rank": 16008,
+            "latest": "5.8.1",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": [
+              {
+                "vers": "vers:npm/>=0.2.0|<=2.4.7",
+                "version": "2.4.7"
+              }
+            ]
+          },
+          {
+            "name": "emotion-server",
+            "rank": 17139,
+            "latest": "11.0.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@jsprismarine/native-library",
+            "rank": 14703,
+            "latest": "0.28.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@fontsource/comic-neue",
+            "rank": 12623,
+            "latest": "5.3.1",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "nuxt-property-decorator",
+            "rank": 20612,
+            "latest": "2.9.1",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "joi-to-json-schema",
+            "rank": 19963,
+            "latest": "5.1.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "xng-breadcrumb",
+            "rank": 15621,
+            "latest": "15.0.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@verdaccio/proxy",
+            "rank": 12919,
+            "latest": "6.0.0-6-next.54",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "mailhog",
+            "rank": 14798,
+            "latest": "4.16.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@fontsource/noto-sans-ol-chiki",
+            "rank": 22197,
+            "latest": "5.3.1",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@fontsource-variable/baskervville",
+            "rank": 17378,
+            "latest": "5.3.1",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "svg-to-vue",
+            "rank": 12637,
+            "latest": "0.7.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "winston-mongodb",
+            "rank": 14960,
+            "latest": "7.0.1",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "karma-remap-coverage",
+            "rank": 20108,
+            "latest": "0.1.5",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@mmailaender/convex-better-auth-svelte",
+            "rank": 16336,
+            "latest": "0.10.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@daypilot/daypilot-lite-javascript",
+            "rank": 18013,
+            "latest": "6.4.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          }
+        ]
+      },
+      {
+        "depth": 50000,
+        "firstRank": 25001,
+        "source": "npm-search",
+        "rankingNames": 106087,
+        "depthDownloads": 959,
+        "sampleSize": 64,
+        "observed": 64,
+        "latestDeprecated": 0,
+        "wholePackage": 0,
+        "versionLineDrafts": 0,
+        "estimatedDraftsInBand": 0,
+        "coldPackumentRequests": 50000,
+        "rotatingPackumentRequestsPerWeek": 4167,
+        "sampled": [
+          {
+            "name": "@alephic/eslint-plugin",
+            "rank": 48172,
+            "latest": "0.3.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "secure-web-storage",
+            "rank": 25095,
+            "latest": "1.0.2",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "named-logs",
+            "rank": 25599,
+            "latest": "0.4.1",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@naskot/node-hmac-auth-core-propagation",
+            "rank": 46122,
+            "latest": "1.0.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "jest-runner-tsd",
+            "rank": 32418,
+            "latest": "6.0.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@master/css-runtime",
+            "rank": 46402,
+            "latest": "2.1.9",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@vueuse/electron",
+            "rank": 49901,
+            "latest": "15.1.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "pixl-server-web",
+            "rank": 37415,
+            "latest": "3.0.7",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@picovoice/react-native-voice-processor",
+            "rank": 36751,
+            "latest": "1.2.3",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "kinesis-readable",
+            "rank": 38628,
+            "latest": "1.2.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "unpoly",
+            "rank": 26524,
+            "latest": "3.15.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "svelte-repository-provider",
+            "rank": 49228,
+            "latest": "2.0.111",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "promise.pipe",
+            "rank": 37742,
+            "latest": "3.0.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@ctx-core/html",
+            "rank": 37437,
+            "latest": "11.8.86",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@mumbrane/leto",
+            "rank": 40529,
+            "latest": "0.24.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@simpleapps-com/augur-api",
+            "rank": 44369,
+            "latest": "2026.12.5",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "http-problem-details-mapper",
+            "rank": 34713,
+            "latest": "0.1.7",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@plumeria/codemod",
+            "rank": 42048,
+            "latest": "22.7.2",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@stdlib/assert-has-bigint-support",
+            "rank": 25690,
+            "latest": "0.2.3",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@enkaku/server",
+            "rank": 47476,
+            "latest": "0.23.7",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@waveform-playlist/annotations",
+            "rank": 29579,
+            "latest": "14.0.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "angular-froala",
+            "rank": 28464,
+            "latest": "4.0.19",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@kadaliao/dsh-images",
+            "rank": 37242,
+            "latest": "0.12.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "eslint-config-videojs",
+            "rank": 26643,
+            "latest": "6.1.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "jev-test-filter",
+            "rank": 37907,
+            "latest": "0.1.5",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@signpdf/placeholder-pdfkit",
+            "rank": 25403,
+            "latest": "4.1.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "prettyopenapi",
+            "rank": 49886,
+            "latest": "0.1.3",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "webpack-command",
+            "rank": 33298,
+            "latest": "0.5.1",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@juspay/svelte-ui-components",
+            "rank": 33570,
+            "latest": "4.63.2",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "geoiq-frontend-ui-kit",
+            "rank": 43559,
+            "latest": "2.1.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "eslint-config-uber-es5",
+            "rank": 40593,
+            "latest": "2.0.3",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "keyv-aerospike",
+            "rank": 45767,
+            "latest": "1.1.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "llama-cpp-capacitor",
+            "rank": 35847,
+            "latest": "0.1.5",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "dymojs",
+            "rank": 43436,
+            "latest": "1.2.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "vite-plugin-vue-tailwind-auto-reference",
+            "rank": 42334,
+            "latest": "2.0.2",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@sodax/types",
+            "rank": 37663,
+            "latest": "2.4.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "react-native-age-signals",
+            "rank": 31275,
+            "latest": "0.5.1",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@ox-content/theme-zine",
+            "rank": 47788,
+            "latest": "3.15.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@delightstack/components",
+            "rank": 46732,
+            "latest": "2.6.1",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@molecule/api-database-sqlite",
+            "rank": 41624,
+            "latest": "1.5.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@anupha/claude-bridge",
+            "rank": 43755,
+            "latest": "1.7.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@magnit-ce/browser-mockup",
+            "rank": 33936,
+            "latest": "1.1.1",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "uint8array-loader",
+            "rank": 25480,
+            "latest": "1.0.2",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "cli-html",
+            "rank": 31054,
+            "latest": "6.1.2",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "gulp-dom",
+            "rank": 28751,
+            "latest": "1.0.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@tapflowio/audiotap-helper",
+            "rank": 48654,
+            "latest": "0.3.18",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@ng-openapi/http-resource",
+            "rank": 44854,
+            "latest": "0.3.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "claude-sessions-ui",
+            "rank": 49708,
+            "latest": "0.10.6",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "react-file-reader-input",
+            "rank": 43326,
+            "latest": "2.0.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@capsulos/provider-docker",
+            "rank": 41660,
+            "latest": "0.13.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "ampersand-collection-lodash-mixin",
+            "rank": 40553,
+            "latest": "4.0.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@ruckc/truss-code",
+            "rank": 36892,
+            "latest": "1.73.1",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@atlassian/webresource-webpack-plugin",
+            "rank": 46007,
+            "latest": "8.0.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@bullstudio/express",
+            "rank": 25559,
+            "latest": "2.6.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "domparser-linux-arm64-musl",
+            "rank": 26989,
+            "latest": "0.1.1",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "markdown-it-obsidian-callouts",
+            "rank": 28014,
+            "latest": "0.3.5",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@jedmao/redux-mock-store",
+            "rank": 34566,
+            "latest": "3.0.5",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "sparktype",
+            "rank": 43301,
+            "latest": "0.1.3",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@globetrotte/altimeter",
+            "rank": 49114,
+            "latest": "0.1.2",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "tinypg-parser",
+            "rank": 46218,
+            "latest": "1.0.6",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "circom_tester",
+            "rank": 26250,
+            "latest": "0.0.24",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@taqueria/node-sdk",
+            "rank": 28916,
+            "latest": "0.81.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@lmc-eu/prettier-config",
+            "rank": 41171,
+            "latest": "2.0.1",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@preline/dropdown",
+            "rank": 25670,
+            "latest": "5.1.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          }
+        ]
+      },
+      {
+        "depth": 100000,
+        "firstRank": 50001,
+        "source": "npm-search",
+        "rankingNames": 106087,
+        "depthDownloads": 24,
+        "sampleSize": 64,
+        "observed": 64,
+        "latestDeprecated": 0,
+        "wholePackage": 0,
+        "versionLineDrafts": 0,
+        "estimatedDraftsInBand": 0,
+        "coldPackumentRequests": 100000,
+        "rotatingPackumentRequestsPerWeek": 8334,
+        "sampled": [
+          {
+            "name": "ws-server-side-client",
+            "rank": 97667,
+            "latest": "0.1.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@nx-js/queue-util",
+            "rank": 85061,
+            "latest": "1.1.1",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "import-package",
+            "rank": 70306,
+            "latest": "1.0.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@sab-js/adapter-local",
+            "rank": 52179,
+            "latest": "3.0.5",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@alauda/chart",
+            "rank": 62908,
+            "latest": "0.1.12",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "serverless-aws-code-signer",
+            "rank": 81053,
+            "latest": "1.1.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@red_dot/redotkit",
+            "rank": 78285,
+            "latest": "2.2.1",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "sir-claude",
+            "rank": 64672,
+            "latest": "0.8.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@babylonjs/smart-filters-blocks",
+            "rank": 51583,
+            "latest": "9.39.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "next-restore-scroll",
+            "rank": 89974,
+            "latest": "1.2.1",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "carapace-mail-runtime",
+            "rank": 85325,
+            "latest": "1.1.2",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@kalm/ipc",
+            "rank": 95497,
+            "latest": "9.0.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@yaakdoc/next",
+            "rank": 96012,
+            "latest": "0.6.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "aor-firebase-client",
+            "rank": 90244,
+            "latest": "0.4.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "mocha-css",
+            "rank": 65486,
+            "latest": "1.0.1",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "fts5-sql-bundle",
+            "rank": 50400,
+            "latest": "1.0.2",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@stackpress/idea-transformer",
+            "rank": 69339,
+            "latest": "0.10.8",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@libsql/knex-libsql",
+            "rank": 67141,
+            "latest": "0.1.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "qman",
+            "rank": 85604,
+            "latest": "0.2.10",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@gophenberg/astro",
+            "rank": 97133,
+            "latest": "0.16.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@justybase/db2",
+            "rank": 67037,
+            "latest": "0.1.0-alpha.1",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "graphql-cli-generate-fragments",
+            "rank": 62618,
+            "latest": "1.4.1",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "xaq-cli",
+            "rank": 92908,
+            "latest": "0.1.0-nightly.99",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "dsh-trust-panel",
+            "rank": 81602,
+            "latest": "0.1.4",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "dsh-visualizer",
+            "rank": 96261,
+            "latest": "0.3.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@act-aks/eslint-config",
+            "rank": 93088,
+            "latest": "1.0.6",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "crypto-exchange-arbitrage",
+            "rank": 59071,
+            "latest": "0.1.2",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@alhassanaraouf/paseo-blue-topaz-theme",
+            "rank": 53812,
+            "latest": "0.1.1",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "swiss-army",
+            "rank": 56247,
+            "latest": "1.2.1",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@aws-solutions-constructs/aws-alb-fargate",
+            "rank": 52281,
+            "latest": "2.107.1",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@tradejs/strategy-gartley",
+            "rank": 55904,
+            "latest": "0.1.4",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "custome-go",
+            "rank": 77760,
+            "latest": "1.0.2",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "transone-chart",
+            "rank": 74573,
+            "latest": "0.4.3",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "orcaq",
+            "rank": 66411,
+            "latest": "1.1.19",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@yomguithereal/eslint-config",
+            "rank": 66666,
+            "latest": "4.4.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "keychat-save",
+            "rank": 75502,
+            "latest": "2.6.24",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "cfnless",
+            "rank": 88273,
+            "latest": "1.0.3",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "git-json-resolver",
+            "rank": 70358,
+            "latest": "1.3.7",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "deskfy-custom-popup-picker",
+            "rank": 97842,
+            "latest": "1.0.4",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@ffras4vnpm/totam-cum-distinctio",
+            "rank": 89550,
+            "latest": "1.0.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@sivanai/sdk",
+            "rank": 97496,
+            "latest": "0.0.6",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@riebeckite/plugin-discord-embed",
+            "rank": 60122,
+            "latest": "0.3.3",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@pico-brief/speech-services",
+            "rank": 87771,
+            "latest": "1.1.6",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "claude-view",
+            "rank": 66405,
+            "latest": "0.46.3",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "bybit-api-node",
+            "rank": 84996,
+            "latest": "1.0.3",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@nextbitlabs/trend-line",
+            "rank": 96409,
+            "latest": "1.2.1",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "electron-inspector",
+            "rank": 71574,
+            "latest": "0.1.4",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@audio/neural-tag",
+            "rank": 79502,
+            "latest": "0.1.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@unmap/nuxt",
+            "rank": 50968,
+            "latest": "0.40.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "serverless-ssm-provider",
+            "rank": 58320,
+            "latest": "1.1.2",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@juit/pgproxy-cli",
+            "rank": 59682,
+            "latest": "1.5.12",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "electron-workers",
+            "rank": 69305,
+            "latest": "1.10.3",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@moku-labs/web",
+            "rank": 56495,
+            "latest": "2.4.30",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "serverless-plugin-lambda-warmup-fork",
+            "rank": 97356,
+            "latest": "1.1.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@cogitator-ai/types",
+            "rank": 52483,
+            "latest": "0.89.1",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "eslint-plugin-prefer-node-builtin-imports",
+            "rank": 79031,
+            "latest": "0.0.4",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "program-basis-time-seems",
+            "rank": 65771,
+            "latest": "42.28.332",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@storm-stack/server-result",
+            "rank": 98650,
+            "latest": "0.18.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@duskmoon-dev/el-menu",
+            "rank": 58740,
+            "latest": "2.6.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@typescript-auth/server-adapter",
+            "rank": 88418,
+            "latest": "0.0.26",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@ng-desktop/http",
+            "rank": 62004,
+            "latest": "0.10.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "pushwoosh-expo-plugin",
+            "rank": 50035,
+            "latest": "2.0.7",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "@minip2p/node-linux-arm64-musl",
+            "rank": 79586,
+            "latest": "0.16.0",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          },
+          {
+            "name": "expo-livekit-screen-share",
+            "rank": 62261,
+            "latest": "0.2.1",
+            "latestDeprecated": false,
+            "allVersionsDeprecated": false,
+            "ranges": []
+          }
+        ]
+      }
+    ],
+    "discoveryRankingSha256": "d85dde9df5cfb54c5dfded4740cd95083423ef3bb600163594ff4f07a33a3533",
+    "discoveryRankingNames": 106087,
+    "additionalNamesInPinnedPoolAboveDependencyFloor": 1251
+  },
+  "registry": {
+    "selected": 10000,
+    "registryDeprecatedRules": 254,
+    "selectedPackagesWithRule": 229,
+    "selectedShareWithRule": 0.0229
+  },
+  "packedChecks": [
+    {
+      "id": "npm.package.types.rimraf.deprecated",
+      "purl": "pkg:npm/%40types/rimraf",
+      "version": "4.0.5",
+      "negative": "3.0.0",
+      "kind": "direct"
+    },
+    {
+      "id": "npm.package.modelcontextprotocol.inspector-server.deprecated",
+      "purl": "pkg:npm/%40modelcontextprotocol/inspector-server",
+      "version": "1.0.8",
+      "negative": "2.0.0",
+      "kind": "dependency"
+    },
+    {
+      "id": "npm.package.passkit-generator.major-1.deprecated",
+      "purl": "pkg:npm/passkit-generator",
+      "version": "2.0.8",
+      "negative": "3.7.1",
+      "kind": "direct"
+    }
+  ],
+  "dependencyParents": {
+    "@modelcontextprotocol/inspector-server": "@modelcontextprotocol/inspector-client"
+  },
+  "dependencyDownloadObservations": [
+    {
+      "name": "@modelcontextprotocol/inspector-server",
+      "parent": "@modelcontextprotocol/inspector-client",
+      "weeklyDownloads": 176359,
+      "window": {
+        "start": "2026-11-29",
+        "end": "2026-12-05"
+      },
+      "downloadSource": "https://api.npmjs.org/downloads/point/2026-11-29:2026-12-05/@modelcontextprotocol/inspector-server"
+    }
+  ],
+  "rollout": {
+    "promotionBudget": 10,
+    "promoted": [
+      "npm.package.types.rimraf.deprecated",
+      "npm.package.modelcontextprotocol.inspector-server.deprecated",
+      "npm.package.passkit-generator.major-1.deprecated"
+    ],
+    "sampleDraftsCarried": [
+      {
+        "package": "@sap/cds-compiler",
+        "version": "5.9.16"
+      },
+      {
+        "package": "react-native-image-picker",
+        "version": "6.0.1"
+      },
+      {
+        "package": "angular-sanitize",
+        "version": "1.8.3"
+      }
+    ],
+    "scope": "The initial merge promotes three evidence-backed drafts. Remaining observations are eligible for the scheduled scan and its per-draft gate report."
+  }
+}

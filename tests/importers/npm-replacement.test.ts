@@ -64,6 +64,7 @@ test("validates the target latest manifest, rejected candidates and upstream out
     purl: "pkg:npm/%40eslint/config-array",
     name: "@eslint/config-array",
     kind: "alternative",
+    vers: "vers:npm/1.2.3",
     note: message,
   });
   assert.equal(await npmReplacement(context, "Use absent instead", "old"), undefined);
