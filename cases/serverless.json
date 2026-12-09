@@ -1,7 +1,15 @@
 {
   "cases": [
-    { "purl": "pkg:generic/aws-lambda-runtime/java25", "version": "25.0.0", "rules": ["serverless.aws-lambda.java25"] },
-    { "purl": "pkg:generic/aws-lambda-runtime/java99", "version": "99.0.0", "rules": [] },
+    {
+      "purl": "pkg:generic/aws-lambda-runtime/java25",
+      "version": "25.0.0",
+      "rules": ["serverless.aws-lambda.java25"]
+    },
+    {
+      "purl": "pkg:generic/aws-lambda-runtime/java99",
+      "version": "99.0.0",
+      "rules": []
+    },
     {
       "purl": "pkg:generic/aws-lambda-runtime/nodejs14.x",
       "version": "1.0.0",
@@ -716,6 +724,16 @@
       "purl": "pkg:generic/azure-app-service/php",
       "version": "8.1.0",
       "rules": ["serverless.azure-app-service.php-8-1"]
+    },
+    {
+      "purl": "pkg:generic/aws-lambda-runtime/dotnet10",
+      "version": "0",
+      "rules": ["serverless.aws-lambda.dotnet10"]
+    },
+    {
+      "purl": "pkg:generic/aws-lambda-runtime/ruby4.0",
+      "version": "0",
+      "rules": ["serverless.aws-lambda.ruby4.0"]
     }
   ]
 }

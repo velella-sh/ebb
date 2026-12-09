@@ -27,7 +27,12 @@ function provider(url: string) {
       return "pypi";
     if (source.hostname === "api.nuget.org" && source.pathname.startsWith("/v3/registration5-gz-semver2/"))
       return "nuget";
-    if (url === PACKAGIST_LIST_URL || source.hostname === "repo.packagist.org") return "composer";
+    if (
+      url === PACKAGIST_LIST_URL ||
+      source.hostname === "repo.packagist.org" ||
+      (source.hostname === "packagist.org" && /^\/packages\/[\w.-]+\/[\w.-]+\.json$/u.test(source.pathname))
+    )
+      return "composer";
     if (source.hostname === "proxy.golang.org" && source.pathname.endsWith(".mod")) return "golang";
     if (source.hostname === "api.osv.dev" && /^\/v1\/vulns\/RUSTSEC-/.test(source.pathname)) return "cargo";
     if (source.hostname === "repo1.maven.org" && source.pathname.endsWith(".pom")) return "maven";
@@ -111,11 +116,16 @@ function readFlag(rule: RegistryV2Rule, url: string, pointer: string, document: 
       return;
     }
     case "composer":
+      if (rule.event !== "deprecated" || (value !== true && !text(value))) return;
+      if (
+        url === `https://packagist.org/packages/${pkg}.json` &&
+        pointer === "/package/abandoned" &&
+        json(document, "/package/name") === pkg
+      )
+        return "all";
       if (
         url === PACKAGIST_LIST_URL &&
-        rule.event === "deprecated" &&
-        ["package", "packages"].some((key) => pointer === `/${key}/${pointerToken(pkg)}/abandoned`) &&
-        (value === true || text(value))
+        ["package", "packages"].some((key) => pointer === `/${key}/${pointerToken(pkg)}/abandoned`)
       )
         return "all";
       return;

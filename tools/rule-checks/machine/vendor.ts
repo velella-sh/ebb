@@ -129,6 +129,19 @@ const appPolicy = "https://learn.microsoft.com/en-us/azure/app-service/language-
 const appQuickstart = "https://learn.microsoft.com/en-us/azure/app-service/quickstart-dotnetcore";
 const pipelineImage = "pkg:generic/azure-pipelines/macos-image";
 const pipelineInventory = "https://learn.microsoft.com/en-us/azure/devops/pipelines/agents/hosted?view=azure-devops";
+const lambdaPrefix = "pkg:generic/aws-lambda-runtime/";
+const lambdaRuntimes = "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html";
+const lambdaPolicy = "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html";
+const nodeSchedule = "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json";
+const googleAppEngine = "pkg:generic/google-appengine-runtime/";
+const googleFunctions = "pkg:generic/google-cloud-functions-runtime/";
+const googleRuntimeSchedules = [
+  [googleAppEngine, "https://cloud.google.com/appengine/docs/standard/lifecycle/support-schedule", "End of support"],
+  [googleFunctions, "https://cloud.google.com/functions/docs/runtime-support", "Deprecation"],
+] as const;
+const postgresPolicy = "https://www.postgresql.org/support/versioning/";
+const phpPolicy = "https://www.php.net/supported-versions.php";
+const phpRetired = "https://www.php.net/eol.php";
 
 function citedCapture(rule: RegistryV2Rule, url: string, captures: ReadonlyMap<string, Capture>, historical = false) {
   const citation = rule.sources.find((source) => source.url === url);
@@ -162,14 +175,197 @@ function appServiceSupportClaim(rule: RegistryV2Rule, captures: ReadonlyMap<stri
   return { location: `${policy.url} and ${index.url}`, date: true, authoritative: true };
 }
 
+function exactTableCell(body: string, id: string, lineHeader: string, dateHeader: string, line: string) {
+  const [match] = locate(body, {
+    kind: "html-table",
+    lineHeader,
+    dateHeader,
+    targets: [{ ruleId: id, line }],
+  });
+  return match && "block" in match ? match : undefined;
+}
+
+function lambdaDate(body: string, id: string, runtime: string) {
+  const found = exactTableCell(body, id, "Identifier", "Deprecation date", runtime);
+  return found?.dates?.length === 1 ? found.dates[0]?.iso : undefined;
+}
+
+function lambdaSupportClaim(rule: RegistryV2Rule, captures: ReadonlyMap<string, Capture>) {
+  if (!rule.purl.startsWith(lambdaPrefix) || !parseVers(rule.vers).all || !rule.deadline) return;
+  if (
+    !(["end-of-support", "end-of-life", "scheduled-end-of-life", "deprecated"] as const).some(
+      (event) => event === rule.event,
+    )
+  )
+    return;
+  const policy = citedCapture(rule, lambdaPolicy, captures, true);
+  if (
+    !policy ||
+    !pageText(policy.body).includes("functions using that runtime are no longer eligible for technical support")
+  )
+    return;
+  const runtime = rule.purl.slice(lambdaPrefix.length);
+  const sources = [policy, citedCapture(rule, lambdaRuntimes, captures, true)].filter((source) => source !== undefined);
+  const dates = sources.map(({ body }) => lambdaDate(body, rule.id, runtime)).filter((date) => date !== undefined);
+  if (new Set(dates).size !== 1) return;
+  return {
+    location: sources.map(({ url }) => url).join(" and "),
+    date: dates[0] === rule.deadline,
+    authoritative: true,
+  };
+}
+
+function googleFunctionsClaim(rule: RegistryV2Rule, captures: ReadonlyMap<string, Capture>) {
+  if (!rule.purl.startsWith(googleFunctions) || !parseVers(rule.vers).all || rule.event !== "end-of-life") return;
+  const schedule = citedCapture(rule, googleRuntimeSchedules[1][1], captures, true);
+  if (!schedule) return;
+  const runtime = rule.purl.slice(googleFunctions.length);
+  const result = exactTableCell(schedule.body, rule.id, "Runtime ID", "Decommission", runtime);
+  if (!result?.dates?.length || result.dates.length !== 1) return;
+  return {
+    location: `${schedule.url}: ${result.block}`,
+    date: result.dates[0]?.iso === rule.deadline,
+    authoritative: true,
+  };
+}
+
+function postgresMajor(range: string) {
+  const parsed = /^(?:vers:semver\/>=(\d+)\.0\.0\|<(\d+)\.0\.0|vers:intdot\/>=(\d+)\|<(\d+))$/u.exec(range);
+  if (!parsed) return;
+  const low = parsed[1] ?? parsed[3];
+  const high = parsed[2] ?? parsed[4];
+  return Number(high) === Number(low) + 1 ? low : undefined;
+}
+
+function postgresSupportClaim(rule: RegistryV2Rule, captures: ReadonlyMap<string, Capture>) {
+  if (
+    rule.purl !== "pkg:generic/postgresql" ||
+    !rule.deadline ||
+    !["end-of-life", "scheduled-end-of-life"].some((event) => event === rule.event)
+  )
+    return;
+  const calendar = citedCapture(rule, postgresPolicy, captures, true);
+  const major = postgresMajor(rule.vers);
+  if (!calendar || !major) return;
+  const result = exactTableCell(calendar.body, rule.id, "Version", "Final Release", major);
+  if (result?.dates?.length !== 1) return;
+  return {
+    location: `${calendar.url}: ${result.block}`,
+    date: result.dates[0]?.iso === rule.deadline,
+    authoritative: true,
+  };
+}
+
+function phpBranch(range: string) {
+  const line = /^vers:semver\/>=(\d+)\.(\d+)\.0\|<(\d+)\.(\d+)\.0$/u.exec(range);
+  if (!line || line[1] !== line[3] || Number(line[4]) !== Number(line[2]) + 1) return;
+  return `${line[1]}.${line[2]}`;
+}
+
+function phpSupportClaim(rule: RegistryV2Rule, captures: ReadonlyMap<string, Capture>) {
+  if (rule.purl !== "pkg:generic/php" || !rule.deadline) return;
+  const branch = phpBranch(rule.vers);
+  if (!branch) return;
+  const { event } = rule;
+  const sources =
+    event === "end-of-active-support"
+      ? [[phpPolicy, "Active Support Until"]]
+      : event === "scheduled-end-of-life"
+        ? [[phpPolicy, "Security Support Until"]]
+        : event === "end-of-life"
+          ? [
+              [phpRetired, "Date"],
+              [phpPolicy, "Security Support Until"],
+            ]
+          : [];
+  const rows = sources.flatMap(([url, column]) => {
+    const observed = citedCapture(rule, url!, captures, true);
+    if (!observed || !column) return [];
+    const cell = exactTableCell(observed.body, rule.id, "Branch", column, branch);
+    return cell?.dates?.length === 1 ? [{ observed, cell, date: cell.dates[0]!.iso }] : [];
+  });
+  if (!rows.length || new Set(rows.map(({ date }) => date)).size !== 1) return;
+  return {
+    location: `${rows[0]!.observed.url}: ${rows[0]!.cell.block}`,
+    date: rows[0]!.date === rule.deadline,
+    authoritative: true,
+  };
+}
+
+export function documentedVendorPhases(
+  left: RegistryV2Rule,
+  right: RegistryV2Rule,
+  captures: ReadonlyMap<string, Capture>,
+) {
+  if (left.purl !== "pkg:generic/php" || right.purl !== left.purl || right.vers !== left.vers) return false;
+  const [active, security] = left.event === "end-of-active-support" ? [left, right] : [right, left];
+  return (
+    active.event === "end-of-active-support" &&
+    (security.event === "scheduled-end-of-life" || security.event === "end-of-life") &&
+    !!active.deadline &&
+    !!security.deadline &&
+    active.deadline < security.deadline &&
+    phpSupportClaim(active, captures)?.date === true &&
+    phpSupportClaim(security, captures)?.date === true
+  );
+}
+
 export function documentedVendorSuccessor(
   rule: RegistryV2Rule,
   purl: string,
-  range: string,
+  range: string | undefined,
   today: string,
   captures: ReadonlyMap<string, Capture>,
 ) {
-  if (purl !== rule.purl) return false;
+  if (rule.purl.startsWith(lambdaPrefix) && purl.startsWith(lambdaPrefix) && purl !== rule.purl) {
+    const inventory = citedCapture(rule, lambdaRuntimes, captures);
+    const date = inventory && lambdaDate(inventory.body, rule.id, purl.slice(lambdaPrefix.length));
+    return !!date && date >= today && (!range || parseVers(range).all);
+  }
+  for (const [prefix, url, dateHeader] of googleRuntimeSchedules) {
+    if (!rule.purl.startsWith(prefix) || !purl.startsWith(prefix) || purl === rule.purl) continue;
+    if (range && !parseVers(range).all) return false;
+    const inventory = citedCapture(rule, url, captures);
+    if (!inventory) return false;
+    const result = exactTableCell(inventory.body, rule.id, "Runtime ID", dateHeader, purl.slice(prefix.length));
+    if (result?.dates?.length === 1) return !!result.dates[0] && result.dates[0].iso >= today;
+    // A vendor's approximate month in a strictly later year proves current support, without assigning a day.
+    const estimate = /: [A-Z][a-z]+(?:\/[A-Z][a-z]+)? (\d{4})$/u.exec(result?.block ?? "");
+    return !!estimate && estimate[1]! > today.slice(0, 4);
+  }
+  if (purl !== rule.purl || !range) return false;
+  if (purl === "pkg:generic/php") {
+    const inventory = citedCapture(rule, phpPolicy, captures);
+    const branch = phpBranch(range);
+    if (!inventory || !branch || phpBranch(rule.vers) === branch) return false;
+    const result = exactTableCell(inventory.body, rule.id, "Branch", "Security Support Until", branch);
+    return result?.dates?.length === 1 && !!result.dates[0] && result.dates[0].iso >= today;
+  }
+  if (purl === "pkg:generic/postgresql") {
+    const inventory = citedCapture(rule, postgresPolicy, captures);
+    const major = postgresMajor(range);
+    if (!inventory || !major || postgresMajor(rule.vers) === major) return false;
+    return (
+      exactTableCell(inventory.body, rule.id, "Version", "Supported", major)?.block === `${major} | Supported: Yes`
+    );
+  }
+  if (purl === "pkg:generic/nodejs") {
+    const schedule = citedCapture(rule, nodeSchedule, captures);
+    const major = /^vers:semver\/>=(\d+)\.0\.0\|<(\d+)\.0\.0$/u.exec(range);
+    if (!schedule || !major || Number(major[2]) !== Number(major[1]) + 1) return false;
+    try {
+      const release = JSON.parse(schedule.body)[`v${major[1]}`];
+      return (
+        isIsoDate(release?.lts) &&
+        release.lts <= today &&
+        isIsoDate(release.end) &&
+        release.end >= today &&
+        !versContains(rule.vers, `${major[1]}.0.0`)
+      );
+    } catch {
+      return false;
+    }
+  }
   if (purl === pipelineImage) {
     const inventory = citedCapture(rule, pipelineInventory, captures);
     const exact = /^vers:intdot\/(\d+)$/u.exec(range);
@@ -214,7 +410,11 @@ export function vendorClaim(
   const typed =
     kubernetesFeatureGateClaim(rule, captures) ??
     angularSupportClaim(rule, captures) ??
-    appServiceSupportClaim(rule, captures);
+    appServiceSupportClaim(rule, captures) ??
+    lambdaSupportClaim(rule, captures) ??
+    googleFunctionsClaim(rule, captures) ??
+    postgresSupportClaim(rule, captures) ??
+    phpSupportClaim(rule, captures);
   if (typed) return typed;
   const found: { target: Target; block: string; date: boolean; url: string; official: boolean }[] = [];
   for (const { url, archiveUrl } of rule.sources) {
