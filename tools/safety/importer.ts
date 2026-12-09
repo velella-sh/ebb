@@ -191,7 +191,11 @@ async function makePlan(importer: string, dir: string, run: string, attempt: str
         }
         if (candidate.promoted.length) {
           const accuracy = await checkAccuracy("HEAD", process.env.GITHUB_STEP_SUMMARY);
-          const canary = await checkCanary("HEAD", day, process.env.GITHUB_STEP_SUMMARY);
+          const checkCandidate = () => checkCanary("HEAD", day, process.env.GITHUB_STEP_SUMMARY);
+          const canary =
+            vendor && prepared
+              ? await prepared.validation.withCases([...other!, ...candidate.registry.rules], checkCandidate)
+              : await checkCandidate();
           clean &&= accuracy.passed && canary;
           if (accuracy.passed && canary && !offAtStart) {
             await writeFile(join(dir, "candidate.json"), await readFile(path));

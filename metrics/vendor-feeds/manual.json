@@ -1,348 +1,622 @@
 {
   "at": "2026-12-09",
   "target": 798,
+  "baseline": 823,
+  "baselineCounts": {
+    "existing-importer": 116,
+    "machine-feed": 16,
+    "vendor-locator": 309,
+    "no-automatable-source": 382
+  },
   "counts": {
     "existing-importer": 57,
     "machine-feed": 10,
     "vendor-locator": 307,
     "no-automatable-source": 382
   },
-  "baseline": 823,
   "adopted": [
     {
       "id": "container.host-alpine.eol-3.22",
       "draftId": "container.host-alpine.eol-3.22",
-      "importer": "distro-alpine"
+      "importer": "distro-alpine",
+      "registry": "registry/container.json",
+      "source": "https://alpinelinux.org/releases/",
+      "class": "machine-feed",
+      "evidence": "distro-alpine reproduced the exact lifecycle claim. Required evidence gates passed."
     },
     {
       "id": "container.host-alpine.eol-3.23",
       "draftId": "container.host-alpine.eol-3.23",
-      "importer": "distro-alpine"
+      "importer": "distro-alpine",
+      "registry": "registry/container.json",
+      "source": "https://alpinelinux.org/releases/",
+      "class": "machine-feed",
+      "evidence": "distro-alpine reproduced the exact lifecycle claim. Required evidence gates passed."
     },
     {
       "id": "container.host-alpine.eol-3.24",
       "draftId": "container.host-alpine.eol-3.24",
-      "importer": "distro-alpine"
+      "importer": "distro-alpine",
+      "registry": "registry/container.json",
+      "source": "https://alpinelinux.org/releases/",
+      "class": "machine-feed",
+      "evidence": "distro-alpine reproduced the exact lifecycle claim. Required evidence gates passed."
     },
     {
       "id": "container.host-debian.end-of-active-support-13",
       "draftId": "container.host-debian.end-of-active-support-13",
-      "importer": "distro-debian"
+      "importer": "distro-debian",
+      "registry": "registry/container.json",
+      "source": "https://www.debian.org/releases/trixie/",
+      "class": "machine-feed",
+      "evidence": "distro-debian reproduced the exact lifecycle claim. Required evidence gates passed."
     },
     {
       "id": "container.host-debian.eol-13",
       "draftId": "container.host-debian.eol-13",
-      "importer": "distro-debian"
+      "importer": "distro-debian",
+      "registry": "registry/container.json",
+      "source": "https://www.debian.org/releases/trixie/",
+      "class": "machine-feed",
+      "evidence": "distro-debian reproduced the exact lifecycle claim. Required evidence gates passed."
     },
     {
       "id": "container.host-sles.eol-16.1",
       "draftId": "container.host-sles.eol-16.1",
-      "importer": "vendor-sles"
+      "importer": "vendor-sles",
+      "registry": "registry/container.json",
+      "source": "https://www.suse.com/lifecycle/",
+      "class": "vendor-locator",
+      "evidence": "vendor-sles reproduced the exact lifecycle claim. Required evidence gates passed."
     },
     {
       "id": "container.host-ubuntu.eol-24.04",
       "draftId": "container.host-ubuntu.eol-24.04",
-      "importer": "distro-ubuntu"
+      "importer": "distro-ubuntu",
+      "registry": "registry/container.json",
+      "source": "https://ubuntu.com/about/release-cycle",
+      "class": "machine-feed",
+      "evidence": "distro-ubuntu reproduced the exact lifecycle claim. Required evidence gates passed."
     },
     {
       "id": "database.aws-rds-postgres.scheduled-end-of-support-15",
       "draftId": "database.aws-rds-postgres.scheduled-end-of-support-15",
-      "importer": "vendor-rds-postgres"
+      "importer": "vendor-rds-postgres",
+      "registry": "registry/database.json",
+      "source": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
+      "class": "vendor-locator",
+      "evidence": "vendor-rds-postgres reproduced the exact lifecycle claim. Required evidence gates passed."
     },
     {
       "id": "database.postgresql.end-of-life-10",
       "draftId": "database.postgresql.end-of-life-10",
-      "importer": "database-1"
+      "importer": "database-1",
+      "registry": "registry/database.json",
+      "source": "https://www.postgresql.org/support/versioning/",
+      "class": "existing-importer",
+      "evidence": "database-1 reproduced the exact lifecycle claim. Required evidence gates passed."
     },
     {
       "id": "database.postgresql.end-of-life-11",
       "draftId": "database.postgresql.end-of-life-11",
-      "importer": "database-1"
+      "importer": "database-1",
+      "registry": "registry/database.json",
+      "source": "https://www.postgresql.org/support/versioning/",
+      "class": "existing-importer",
+      "evidence": "database-1 reproduced the exact lifecycle claim. Required evidence gates passed."
     },
     {
       "id": "database.postgresql.end-of-life-12",
       "draftId": "database.postgresql.end-of-life-12",
-      "importer": "database-1"
+      "importer": "database-1",
+      "registry": "registry/database.json",
+      "source": "https://www.postgresql.org/support/versioning/",
+      "class": "existing-importer",
+      "evidence": "database-1 reproduced the exact lifecycle claim. Required evidence gates passed."
     },
     {
       "id": "database.postgresql.end-of-life-13",
       "draftId": "database.postgresql.end-of-life-13",
-      "importer": "database-1"
+      "importer": "database-1",
+      "registry": "registry/database.json",
+      "source": "https://www.postgresql.org/support/versioning/",
+      "class": "existing-importer",
+      "evidence": "database-1 reproduced the exact lifecycle claim. Required evidence gates passed."
     },
     {
       "id": "database.postgresql.end-of-life-14",
       "draftId": "database.postgresql.end-of-life-14",
-      "importer": "database-1"
+      "importer": "database-1",
+      "registry": "registry/database.json",
+      "source": "https://www.postgresql.org/support/versioning/",
+      "class": "existing-importer",
+      "evidence": "database-1 reproduced the exact lifecycle claim. Required evidence gates passed."
     },
     {
       "id": "nodejs.runtime.eol-18",
       "draftId": "nodejs.runtime.eol-18",
-      "importer": "nodejs-schedule"
+      "importer": "nodejs-schedule",
+      "registry": "registry/nodejs.json",
+      "source": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json",
+      "class": "existing-importer",
+      "evidence": "nodejs-schedule reproduced the exact lifecycle claim. Required evidence gates passed."
     },
     {
       "id": "nodejs.runtime.eol-20",
       "draftId": "nodejs.runtime.eol-20",
-      "importer": "nodejs-schedule"
+      "importer": "nodejs-schedule",
+      "registry": "registry/nodejs.json",
+      "source": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json",
+      "class": "existing-importer",
+      "evidence": "nodejs-schedule reproduced the exact lifecycle claim. Required evidence gates passed."
     },
     {
       "id": "nodejs.runtime.eol-22",
       "draftId": "nodejs.runtime.eol-22",
-      "importer": "nodejs-schedule"
+      "importer": "nodejs-schedule",
+      "registry": "registry/nodejs.json",
+      "source": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json",
+      "class": "existing-importer",
+      "evidence": "nodejs-schedule reproduced the exact lifecycle claim. Required evidence gates passed."
     },
     {
       "id": "serverless.aws-lambda.dotnet5.0",
       "draftId": "serverless.aws-lambda.dotnet5.0",
-      "importer": "serverless-1"
+      "importer": "serverless-1",
+      "registry": "registry/serverless.json",
+      "source": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+      "class": "existing-importer",
+      "evidence": "serverless-1 reproduced the exact lifecycle claim. Required evidence gates passed."
     },
     {
       "id": "serverless.aws-lambda.dotnet6",
       "draftId": "serverless.aws-lambda.dotnet6",
-      "importer": "serverless-1"
+      "importer": "serverless-1",
+      "registry": "registry/serverless.json",
+      "source": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+      "class": "existing-importer",
+      "evidence": "serverless-1 reproduced the exact lifecycle claim. Required evidence gates passed."
     },
     {
       "id": "serverless.aws-lambda.dotnet7",
       "draftId": "serverless.aws-lambda.dotnet7",
-      "importer": "serverless-1"
+      "importer": "serverless-1",
+      "registry": "registry/serverless.json",
+      "source": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+      "class": "existing-importer",
+      "evidence": "serverless-1 reproduced the exact lifecycle claim. Required evidence gates passed."
     },
     {
       "id": "serverless.aws-lambda.dotnetcore1.0",
       "draftId": "serverless.aws-lambda.dotnetcore1.0",
-      "importer": "serverless-1"
+      "importer": "serverless-1",
+      "registry": "registry/serverless.json",
+      "source": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+      "class": "existing-importer",
+      "evidence": "serverless-1 reproduced the exact lifecycle claim. Required evidence gates passed."
     },
     {
       "id": "serverless.aws-lambda.dotnetcore2.0",
       "draftId": "serverless.aws-lambda.dotnetcore2.0",
-      "importer": "serverless-1"
+      "importer": "serverless-1",
+      "registry": "registry/serverless.json",
+      "source": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+      "class": "existing-importer",
+      "evidence": "serverless-1 reproduced the exact lifecycle claim. Required evidence gates passed."
     },
     {
       "id": "serverless.aws-lambda.dotnetcore2.1",
       "draftId": "serverless.aws-lambda.dotnetcore2.1",
-      "importer": "serverless-1"
+      "importer": "serverless-1",
+      "registry": "registry/serverless.json",
+      "source": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+      "class": "existing-importer",
+      "evidence": "serverless-1 reproduced the exact lifecycle claim. Required evidence gates passed."
     },
     {
       "id": "serverless.aws-lambda.dotnetcore3.1",
       "draftId": "serverless.aws-lambda.dotnetcore3.1",
-      "importer": "serverless-1"
+      "importer": "serverless-1",
+      "registry": "registry/serverless.json",
+      "source": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+      "class": "existing-importer",
+      "evidence": "serverless-1 reproduced the exact lifecycle claim. Required evidence gates passed."
     },
     {
       "id": "serverless.aws-lambda.go1.x",
       "draftId": "serverless.aws-lambda.go1.x",
-      "importer": "serverless-1"
+      "importer": "serverless-1",
+      "registry": "registry/serverless.json",
+      "source": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+      "class": "existing-importer",
+      "evidence": "serverless-1 reproduced the exact lifecycle claim. Required evidence gates passed."
     },
     {
       "id": "serverless.aws-lambda.java8",
       "draftId": "serverless.aws-lambda.java8",
-      "importer": "serverless-1"
+      "importer": "serverless-1",
+      "registry": "registry/serverless.json",
+      "source": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+      "class": "existing-importer",
+      "evidence": "serverless-1 reproduced the exact lifecycle claim. Required evidence gates passed."
     },
     {
       "id": "serverless.aws-lambda.nodejs",
       "draftId": "serverless.aws-lambda.nodejs",
-      "importer": "serverless-1"
+      "importer": "serverless-1",
+      "registry": "registry/serverless.json",
+      "source": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+      "class": "existing-importer",
+      "evidence": "serverless-1 reproduced the exact lifecycle claim. Required evidence gates passed."
     },
     {
       "id": "serverless.aws-lambda.nodejs10.x",
       "draftId": "serverless.aws-lambda.nodejs10.x",
-      "importer": "serverless-1"
+      "importer": "serverless-1",
+      "registry": "registry/serverless.json",
+      "source": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+      "class": "existing-importer",
+      "evidence": "serverless-1 reproduced the exact lifecycle claim. Required evidence gates passed."
     },
     {
       "id": "serverless.aws-lambda.nodejs12.x",
       "draftId": "serverless.aws-lambda.nodejs12.x",
-      "importer": "serverless-1"
+      "importer": "serverless-1",
+      "registry": "registry/serverless.json",
+      "source": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+      "class": "existing-importer",
+      "evidence": "serverless-1 reproduced the exact lifecycle claim. Required evidence gates passed."
     },
     {
       "id": "serverless.aws-lambda.nodejs14.x",
       "draftId": "serverless.aws-lambda.nodejs14.x",
-      "importer": "serverless-1"
+      "importer": "serverless-1",
+      "registry": "registry/serverless.json",
+      "source": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+      "class": "existing-importer",
+      "evidence": "serverless-1 reproduced the exact lifecycle claim. Required evidence gates passed."
     },
     {
       "id": "serverless.aws-lambda.nodejs18.x",
       "draftId": "serverless.aws-lambda.nodejs18.x",
-      "importer": "serverless-1"
+      "importer": "serverless-1",
+      "registry": "registry/serverless.json",
+      "source": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+      "class": "existing-importer",
+      "evidence": "serverless-1 reproduced the exact lifecycle claim. Required evidence gates passed."
     },
     {
       "id": "serverless.aws-lambda.nodejs4.3",
       "draftId": "serverless.aws-lambda.nodejs4.3",
-      "importer": "serverless-1"
+      "importer": "serverless-1",
+      "registry": "registry/serverless.json",
+      "source": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+      "class": "existing-importer",
+      "evidence": "serverless-1 reproduced the exact lifecycle claim. Required evidence gates passed."
     },
     {
       "id": "serverless.aws-lambda.nodejs4.3-edge",
       "draftId": "serverless.aws-lambda.nodejs4.3-edge",
-      "importer": "serverless-1"
+      "importer": "serverless-1",
+      "registry": "registry/serverless.json",
+      "source": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+      "class": "existing-importer",
+      "evidence": "serverless-1 reproduced the exact lifecycle claim. Required evidence gates passed."
     },
     {
       "id": "serverless.aws-lambda.nodejs6.10",
       "draftId": "serverless.aws-lambda.nodejs6.10",
-      "importer": "serverless-1"
+      "importer": "serverless-1",
+      "registry": "registry/serverless.json",
+      "source": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+      "class": "existing-importer",
+      "evidence": "serverless-1 reproduced the exact lifecycle claim. Required evidence gates passed."
     },
     {
       "id": "serverless.aws-lambda.nodejs8.10",
       "draftId": "serverless.aws-lambda.nodejs8.10",
-      "importer": "serverless-1"
+      "importer": "serverless-1",
+      "registry": "registry/serverless.json",
+      "source": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+      "class": "existing-importer",
+      "evidence": "serverless-1 reproduced the exact lifecycle claim. Required evidence gates passed."
     },
     {
       "id": "serverless.aws-lambda.provided",
       "draftId": "serverless.aws-lambda.provided",
-      "importer": "serverless-1"
+      "importer": "serverless-1",
+      "registry": "registry/serverless.json",
+      "source": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+      "class": "existing-importer",
+      "evidence": "serverless-1 reproduced the exact lifecycle claim. Required evidence gates passed."
     },
     {
       "id": "serverless.aws-lambda.provided.al2",
       "draftId": "serverless.aws-lambda.provided.al2",
-      "importer": "serverless-1"
+      "importer": "serverless-1",
+      "registry": "registry/serverless.json",
+      "source": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+      "class": "existing-importer",
+      "evidence": "serverless-1 reproduced the exact lifecycle claim. Required evidence gates passed."
     },
     {
       "id": "serverless.aws-lambda.python2.7",
       "draftId": "serverless.aws-lambda.python2.7",
-      "importer": "serverless-1"
+      "importer": "serverless-1",
+      "registry": "registry/serverless.json",
+      "source": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+      "class": "existing-importer",
+      "evidence": "serverless-1 reproduced the exact lifecycle claim. Required evidence gates passed."
     },
     {
       "id": "serverless.aws-lambda.python3.6",
       "draftId": "serverless.aws-lambda.python3.6",
-      "importer": "serverless-1"
+      "importer": "serverless-1",
+      "registry": "registry/serverless.json",
+      "source": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+      "class": "existing-importer",
+      "evidence": "serverless-1 reproduced the exact lifecycle claim. Required evidence gates passed."
     },
     {
       "id": "serverless.aws-lambda.python3.7",
       "draftId": "serverless.aws-lambda.python3.7",
-      "importer": "serverless-1"
+      "importer": "serverless-1",
+      "registry": "registry/serverless.json",
+      "source": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+      "class": "existing-importer",
+      "evidence": "serverless-1 reproduced the exact lifecycle claim. Required evidence gates passed."
     },
     {
       "id": "serverless.aws-lambda.python3.8",
       "draftId": "serverless.aws-lambda.python3.8",
-      "importer": "serverless-1"
+      "importer": "serverless-1",
+      "registry": "registry/serverless.json",
+      "source": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+      "class": "existing-importer",
+      "evidence": "serverless-1 reproduced the exact lifecycle claim. Required evidence gates passed."
     },
     {
       "id": "serverless.aws-lambda.ruby2.5",
       "draftId": "serverless.aws-lambda.ruby2.5",
-      "importer": "serverless-1"
+      "importer": "serverless-1",
+      "registry": "registry/serverless.json",
+      "source": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+      "class": "existing-importer",
+      "evidence": "serverless-1 reproduced the exact lifecycle claim. Required evidence gates passed."
     },
     {
       "id": "serverless.aws-lambda.ruby3.2",
       "draftId": "serverless.aws-lambda.ruby3.2",
-      "importer": "serverless-1"
+      "importer": "serverless-1",
+      "registry": "registry/serverless.json",
+      "source": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+      "class": "existing-importer",
+      "evidence": "serverless-1 reproduced the exact lifecycle claim. Required evidence gates passed."
     },
     {
       "id": "serverless.google-cloud-functions.dotnet3",
       "draftId": "serverless.google-cloud-functions.dotnet3",
-      "importer": "serverless-2"
+      "importer": "serverless-2",
+      "registry": "registry/serverless.json",
+      "source": "https://cloud.google.com/functions/docs/runtime-support",
+      "class": "existing-importer",
+      "evidence": "serverless-2 reproduced the exact lifecycle claim. Required evidence gates passed."
     },
     {
       "id": "serverless.google-cloud-functions.dotnet6",
       "draftId": "serverless.google-cloud-functions.dotnet6",
-      "importer": "serverless-2"
+      "importer": "serverless-2",
+      "registry": "registry/serverless.json",
+      "source": "https://cloud.google.com/functions/docs/runtime-support",
+      "class": "existing-importer",
+      "evidence": "serverless-2 reproduced the exact lifecycle claim. Required evidence gates passed."
     },
     {
       "id": "serverless.google-cloud-functions.go113",
       "draftId": "serverless.google-cloud-functions.go113",
-      "importer": "serverless-2"
+      "importer": "serverless-2",
+      "registry": "registry/serverless.json",
+      "source": "https://cloud.google.com/functions/docs/runtime-support",
+      "class": "existing-importer",
+      "evidence": "serverless-2 reproduced the exact lifecycle claim. Required evidence gates passed."
     },
     {
       "id": "serverless.google-cloud-functions.go116",
       "draftId": "serverless.google-cloud-functions.go116",
-      "importer": "serverless-2"
+      "importer": "serverless-2",
+      "registry": "registry/serverless.json",
+      "source": "https://cloud.google.com/functions/docs/runtime-support",
+      "class": "existing-importer",
+      "evidence": "serverless-2 reproduced the exact lifecycle claim. Required evidence gates passed."
     },
     {
       "id": "serverless.google-cloud-functions.go118",
       "draftId": "serverless.google-cloud-functions.go118",
-      "importer": "serverless-2"
+      "importer": "serverless-2",
+      "registry": "registry/serverless.json",
+      "source": "https://cloud.google.com/functions/docs/runtime-support",
+      "class": "existing-importer",
+      "evidence": "serverless-2 reproduced the exact lifecycle claim. Required evidence gates passed."
     },
     {
       "id": "serverless.google-cloud-functions.go119",
       "draftId": "serverless.google-cloud-functions.go119",
-      "importer": "serverless-2"
+      "importer": "serverless-2",
+      "registry": "registry/serverless.json",
+      "source": "https://cloud.google.com/functions/docs/runtime-support",
+      "class": "existing-importer",
+      "evidence": "serverless-2 reproduced the exact lifecycle claim. Required evidence gates passed."
     },
     {
       "id": "serverless.google-cloud-functions.go120",
       "draftId": "serverless.google-cloud-functions.go120",
-      "importer": "serverless-2"
+      "importer": "serverless-2",
+      "registry": "registry/serverless.json",
+      "source": "https://cloud.google.com/functions/docs/runtime-support",
+      "class": "existing-importer",
+      "evidence": "serverless-2 reproduced the exact lifecycle claim. Required evidence gates passed."
     },
     {
       "id": "serverless.google-cloud-functions.go121",
       "draftId": "serverless.google-cloud-functions.go121",
-      "importer": "serverless-2"
+      "importer": "serverless-2",
+      "registry": "registry/serverless.json",
+      "source": "https://cloud.google.com/functions/docs/runtime-support",
+      "class": "existing-importer",
+      "evidence": "serverless-2 reproduced the exact lifecycle claim. Required evidence gates passed."
     },
     {
       "id": "serverless.google-cloud-functions.go122",
       "draftId": "serverless.google-cloud-functions.go122",
-      "importer": "serverless-2"
+      "importer": "serverless-2",
+      "registry": "registry/serverless.json",
+      "source": "https://cloud.google.com/functions/docs/runtime-support",
+      "class": "existing-importer",
+      "evidence": "serverless-2 reproduced the exact lifecycle claim. Required evidence gates passed."
     },
     {
       "id": "serverless.google-cloud-functions.go123",
       "draftId": "serverless.google-cloud-functions.go123",
-      "importer": "serverless-2"
+      "importer": "serverless-2",
+      "registry": "registry/serverless.json",
+      "source": "https://cloud.google.com/functions/docs/runtime-support",
+      "class": "existing-importer",
+      "evidence": "serverless-2 reproduced the exact lifecycle claim. Required evidence gates passed."
     },
     {
       "id": "serverless.google-cloud-functions.java11",
       "draftId": "serverless.google-cloud-functions.java11",
-      "importer": "serverless-2"
+      "importer": "serverless-2",
+      "registry": "registry/serverless.json",
+      "source": "https://cloud.google.com/functions/docs/runtime-support",
+      "class": "existing-importer",
+      "evidence": "serverless-2 reproduced the exact lifecycle claim. Required evidence gates passed."
     },
     {
       "id": "serverless.google-cloud-functions.nodejs10",
       "draftId": "serverless.google-cloud-functions.nodejs10",
-      "importer": "serverless-2"
+      "importer": "serverless-2",
+      "registry": "registry/serverless.json",
+      "source": "https://cloud.google.com/functions/docs/runtime-support",
+      "class": "existing-importer",
+      "evidence": "serverless-2 reproduced the exact lifecycle claim. Required evidence gates passed."
     },
     {
       "id": "serverless.google-cloud-functions.nodejs12",
       "draftId": "serverless.google-cloud-functions.nodejs12",
-      "importer": "serverless-2"
+      "importer": "serverless-2",
+      "registry": "registry/serverless.json",
+      "source": "https://cloud.google.com/functions/docs/runtime-support",
+      "class": "existing-importer",
+      "evidence": "serverless-2 reproduced the exact lifecycle claim. Required evidence gates passed."
     },
     {
       "id": "serverless.google-cloud-functions.nodejs14",
       "draftId": "serverless.google-cloud-functions.nodejs14",
-      "importer": "serverless-2"
+      "importer": "serverless-2",
+      "registry": "registry/serverless.json",
+      "source": "https://cloud.google.com/functions/docs/runtime-support",
+      "class": "existing-importer",
+      "evidence": "serverless-2 reproduced the exact lifecycle claim. Required evidence gates passed."
     },
     {
       "id": "serverless.google-cloud-functions.nodejs16",
       "draftId": "serverless.google-cloud-functions.nodejs16",
-      "importer": "serverless-2"
+      "importer": "serverless-2",
+      "registry": "registry/serverless.json",
+      "source": "https://cloud.google.com/functions/docs/runtime-support",
+      "class": "existing-importer",
+      "evidence": "serverless-2 reproduced the exact lifecycle claim. Required evidence gates passed."
     },
     {
       "id": "serverless.google-cloud-functions.nodejs20",
       "draftId": "serverless.google-cloud-functions.nodejs20",
-      "importer": "serverless-2"
+      "importer": "serverless-2",
+      "registry": "registry/serverless.json",
+      "source": "https://cloud.google.com/functions/docs/runtime-support",
+      "class": "existing-importer",
+      "evidence": "serverless-2 reproduced the exact lifecycle claim. Required evidence gates passed."
     },
     {
       "id": "serverless.google-cloud-functions.php74",
       "draftId": "serverless.google-cloud-functions.php74",
-      "importer": "serverless-2"
+      "importer": "serverless-2",
+      "registry": "registry/serverless.json",
+      "source": "https://cloud.google.com/functions/docs/runtime-support",
+      "class": "existing-importer",
+      "evidence": "serverless-2 reproduced the exact lifecycle claim. Required evidence gates passed."
     },
     {
       "id": "serverless.google-cloud-functions.php81",
       "draftId": "serverless.google-cloud-functions.php81",
-      "importer": "serverless-2"
+      "importer": "serverless-2",
+      "registry": "registry/serverless.json",
+      "source": "https://cloud.google.com/functions/docs/runtime-support",
+      "class": "existing-importer",
+      "evidence": "serverless-2 reproduced the exact lifecycle claim. Required evidence gates passed."
     },
     {
       "id": "serverless.google-cloud-functions.python37",
       "draftId": "serverless.google-cloud-functions.python37",
-      "importer": "serverless-2"
+      "importer": "serverless-2",
+      "registry": "registry/serverless.json",
+      "source": "https://cloud.google.com/functions/docs/runtime-support",
+      "class": "existing-importer",
+      "evidence": "serverless-2 reproduced the exact lifecycle claim. Required evidence gates passed."
     },
     {
       "id": "serverless.google-cloud-functions.python38",
       "draftId": "serverless.google-cloud-functions.python38",
-      "importer": "serverless-2"
+      "importer": "serverless-2",
+      "registry": "registry/serverless.json",
+      "source": "https://cloud.google.com/functions/docs/runtime-support",
+      "class": "existing-importer",
+      "evidence": "serverless-2 reproduced the exact lifecycle claim. Required evidence gates passed."
     },
     {
       "id": "serverless.google-cloud-functions.python39",
       "draftId": "serverless.google-cloud-functions.python39",
-      "importer": "serverless-2"
+      "importer": "serverless-2",
+      "registry": "registry/serverless.json",
+      "source": "https://cloud.google.com/functions/docs/runtime-support",
+      "class": "existing-importer",
+      "evidence": "serverless-2 reproduced the exact lifecycle claim. Required evidence gates passed."
     },
     {
       "id": "serverless.google-cloud-functions.ruby26",
       "draftId": "serverless.google-cloud-functions.ruby26",
-      "importer": "serverless-2"
+      "importer": "serverless-2",
+      "registry": "registry/serverless.json",
+      "source": "https://cloud.google.com/functions/docs/runtime-support",
+      "class": "existing-importer",
+      "evidence": "serverless-2 reproduced the exact lifecycle claim. Required evidence gates passed."
     },
     {
       "id": "serverless.google-cloud-functions.ruby27",
       "draftId": "serverless.google-cloud-functions.ruby27",
-      "importer": "serverless-2"
+      "importer": "serverless-2",
+      "registry": "registry/serverless.json",
+      "source": "https://cloud.google.com/functions/docs/runtime-support",
+      "class": "existing-importer",
+      "evidence": "serverless-2 reproduced the exact lifecycle claim. Required evidence gates passed."
     },
     {
       "id": "serverless.google-cloud-functions.ruby30",
       "draftId": "serverless.google-cloud-functions.ruby30",
-      "importer": "serverless-2"
+      "importer": "serverless-2",
+      "registry": "registry/serverless.json",
+      "source": "https://cloud.google.com/functions/docs/runtime-support",
+      "class": "existing-importer",
+      "evidence": "serverless-2 reproduced the exact lifecycle claim. Required evidence gates passed."
     },
     {
       "id": "serverless.google-cloud-functions.ruby32",
       "draftId": "serverless.google-cloud-functions.ruby32",
-      "importer": "serverless-2"
+      "importer": "serverless-2",
+      "registry": "registry/serverless.json",
+      "source": "https://cloud.google.com/functions/docs/runtime-support",
+      "class": "existing-importer",
+      "evidence": "serverless-2 reproduced the exact lifecycle claim. Required evidence gates passed."
     }
   ],
   "remaining": [

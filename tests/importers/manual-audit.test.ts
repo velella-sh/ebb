@@ -12,9 +12,15 @@ test("every manual rule is accounted for, with a reason and a committed target",
   assert.ok(current.length < audit.target);
   const rules = (await loadRegistries("registry")).flatMap(({ registry }) => registry.rules);
   const lookup = new Map(rules.map((rule) => [rule.id, rule]));
-  for (const { id, importer } of audit.adopted) {
+  for (const { id, importer, registry, source, class: sourceClass, evidence } of audit.adopted) {
     assert.equal(lookup.get(id)?.provenance.method, "imported", id);
     assert.equal(lookup.get(id)?.provenance.importer, importer, id);
+    assert.equal(registry, `registry/${lookup.get(id)?.ecosystem}.json`);
+    assert.ok(
+      lookup.get(id)?.sources.some(({ url }) => url === source),
+      id,
+    );
+    assert.ok(Object.hasOwn(audit.baselineCounts, sourceClass) && evidence.trim(), id);
   }
   assert.throws(
     () =>

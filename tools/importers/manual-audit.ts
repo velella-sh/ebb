@@ -21,8 +21,9 @@ export interface ManualAudit {
   at: string;
   target: number;
   counts: Record<ManualClass, number>;
+  baselineCounts: Record<ManualClass, number>;
   baseline: number;
-  adopted: Ownership[];
+  adopted: (ManualRow & Ownership)[];
   remaining: ManualRow[];
 }
 
@@ -56,6 +57,9 @@ export function verifyManualAudit(audit: ManualAudit, current: readonly Registry
     counts[row.class]++;
   }
   for (const key of Object.keys(counts) as ManualClass[]) {
+    const adopted = audit.adopted.filter((row) => row.class === key).length;
+    if (audit.baselineCounts[key] !== counts[key] + adopted)
+      throw new Error(`Baseline manual count for ${key} is stale.`);
     if (counts[key] !== audit.counts[key]) throw new Error(`Manual count for ${key} is stale.`);
   }
 }

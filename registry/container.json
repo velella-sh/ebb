@@ -4636,80 +4636,80 @@
       "provenance": {
         "observedAt": "2026-12-02",
         "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@7",
+        "reviewer": "ebb-gates@8",
         "method": "imported",
         "checks": [
           {
             "check": "schema",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "rule-cases",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "source-reachable",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "archive-verified",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "range-sane",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "no-conflict",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "successor-valid",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "date-on-source",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates-authority@7"
+            "tool": "ebb-gates-authority@8"
           }
         ],
         "reviewers": [
@@ -4721,10 +4721,6 @@
       "noSuccessor": {
         "reason": "vendor-names-none",
         "source": "https://alpinelinux.org/releases/"
-      },
-      "singleSource": {
-        "reason": "sole-publisher",
-        "note": "Alpine Linux publishes its branch support dates solely on its releases page."
       }
     },
     {
@@ -4756,80 +4752,80 @@
       "provenance": {
         "observedAt": "2026-12-02",
         "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@7",
+        "reviewer": "ebb-gates@8",
         "method": "imported",
         "checks": [
           {
             "check": "schema",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "rule-cases",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "source-reachable",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "archive-verified",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "range-sane",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "no-conflict",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "successor-valid",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "date-on-source",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates-authority@7"
+            "tool": "ebb-gates-authority@8"
           }
         ],
         "reviewers": [
@@ -4847,11 +4843,7 @@
           "vers": "vers:semver/>=3.24.0|<3.25.0",
           "note": "The Alpine release schedule lists 3.24 with support until 2028-06-01. Check each installed package repository."
         }
-      ],
-      "singleSource": {
-        "reason": "sole-publisher",
-        "note": "Alpine Linux publishes its branch support dates solely on its releases page."
-      }
+      ]
     },
     {
       "id": "container.host-alpine.eol-3.22",
@@ -4882,80 +4874,80 @@
       "provenance": {
         "observedAt": "2026-12-02",
         "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@7",
+        "reviewer": "ebb-gates@8",
         "method": "imported",
         "checks": [
           {
             "check": "schema",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "rule-cases",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "source-reachable",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "archive-verified",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "range-sane",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "no-conflict",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "successor-valid",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "date-on-source",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates-authority@7"
+            "tool": "ebb-gates-authority@8"
           }
         ],
         "reviewers": [
@@ -4973,11 +4965,7 @@
           "vers": "vers:semver/>=3.23.0|<3.24.0",
           "note": "The Alpine release schedule lists 3.23 with support until 2027-11-01. Check each installed package repository."
         }
-      ],
-      "singleSource": {
-        "reason": "sole-publisher",
-        "note": "Alpine Linux publishes its branch support dates solely on its releases page."
-      }
+      ]
     },
     {
       "id": "container.host-alpine.end-of-support-3.21",
@@ -7057,90 +7045,86 @@
       "provenance": {
         "observedAt": "2026-12-05",
         "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@7",
+        "reviewer": "ebb-gates@8",
         "method": "imported",
         "checks": [
           {
             "check": "schema",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "rule-cases",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "source-reachable",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "archive-verified",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "range-sane",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "no-conflict",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "successor-valid",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "date-on-source",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates-authority@7"
+            "tool": "ebb-gates-authority@8"
           }
         ],
         "importer": "distro-debian"
       },
       "confidence": "confirmed",
       "confidenceNote": "Single vendor schedule; no second source or human review.",
-      "singleSource": {
-        "reason": "sole-publisher",
-        "note": "The vendor is the sole publisher of its support schedule."
-      },
       "noSuccessor": {
         "reason": "vendor-names-none",
         "source": "https://www.debian.org/releases/trixie/"
@@ -7175,90 +7159,86 @@
       "provenance": {
         "observedAt": "2026-12-05",
         "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@7",
+        "reviewer": "ebb-gates@8",
         "method": "imported",
         "checks": [
           {
             "check": "schema",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "rule-cases",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "source-reachable",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "archive-verified",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "range-sane",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "no-conflict",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "successor-valid",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "date-on-source",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates-authority@7"
+            "tool": "ebb-gates-authority@8"
           }
         ],
         "importer": "distro-debian"
       },
       "confidence": "confirmed",
       "confidenceNote": "Single vendor schedule; no second source or human review.",
-      "singleSource": {
-        "reason": "sole-publisher",
-        "note": "The vendor is the sole publisher of its support schedule."
-      },
       "noSuccessor": {
         "reason": "vendor-names-none",
         "source": "https://www.debian.org/releases/trixie/"
@@ -9362,80 +9342,80 @@
       "provenance": {
         "observedAt": "2026-12-05",
         "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@7",
+        "reviewer": "ebb-gates@8",
         "method": "imported",
         "checks": [
           {
             "check": "schema",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "rule-cases",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "source-reachable",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "archive-verified",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "range-sane",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "no-conflict",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "successor-valid",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "date-on-source",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates-authority@7"
+            "tool": "ebb-gates-authority@8"
           }
         ],
         "importer": "vendor-sles"
@@ -9654,14 +9634,10 @@
           "archivedAt": "2026-12-09"
         }
       ],
-      "singleSource": {
-        "reason": "sole-publisher",
-        "note": "Canonical publishes Ubuntu release standard-support schedules solely on its release cycle page."
-      },
       "provenance": {
         "observedAt": "2026-12-06",
         "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@7",
+        "reviewer": "ebb-gates@8",
         "reviewers": [
           "antigravity-agent"
         ],
@@ -9671,73 +9647,73 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "rule-cases",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "source-reachable",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "archive-verified",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "range-sane",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "no-conflict",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "successor-valid",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "date-on-source",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@7"
+            "tool": "ebb-gates@8"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates-authority@7"
+            "tool": "ebb-gates-authority@8"
           }
         ],
         "importer": "distro-ubuntu"

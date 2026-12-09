@@ -11,6 +11,8 @@ import { registeredRuleAlias } from "../../src/purl-alias.js";
 import { REGISTRY_V2_SCHEMA_VERSION, type RegistryV2Rule } from "../../src/registry.js";
 import { caseMatcher, readCases, registryRules, type RuleCase } from "../rule-cases.js";
 
+import { passingPromotionTrail } from "../importers/promote.js";
+import { vendorFeeds } from "../rule-checks/machine/vendor-feed.js";
 import { verifiedRetirements } from "../refresh-retirement.js";
 
 export interface CanaryQuery {
@@ -76,19 +78,42 @@ export function compareCanary(
   sample: CanaryQuery[],
   date: string,
   retired: ReadonlySet<string> = new Set(),
+  recordedCases: readonly RuleCase[] = [],
 ) {
   const touched = touchedPurls(before, after);
   const matchBefore = caseMatcher(before);
   const matchAfter = caseMatcher(after);
+  const previousIds = new Set(before.map(({ id }) => id));
+  const scheduledAdditions = new Set(
+    after
+      .filter(
+        (rule) =>
+          !previousIds.has(rule.id) &&
+          rule.event === "scheduled-end-of-life" &&
+          !!rule.provenance.importer &&
+          vendorFeeds.has(rule.provenance.importer) &&
+          passingPromotionTrail(rule),
+      )
+      .map(({ id }) => id),
+  );
+  const caseKey = ({ purl, version, scope }: RuleCase) => JSON.stringify([purl, version, scope]);
+  const recorded = new Map(recordedCases.map((item) => [caseKey(item), [...item.rules].sort()]));
   const caseChanges = cases.flatMap((item) => {
     const old = matchBefore(item);
     const next = matchAfter(item);
-    return isDeepStrictEqual(
-      old.filter((id) => !retired.has(id)),
-      next,
+    const previous = old.filter((id) => !retired.has(id));
+    if (isDeepStrictEqual(previous, next)) return [];
+    // A verified, newly published vendor deadline can add a match only when the
+    // PR updates the affected case to record exactly that expected verdict.
+    if (
+      isDeepStrictEqual(recorded.get(caseKey(item)), next) &&
+      isDeepStrictEqual(
+        previous,
+        next.filter((id) => !scheduledAdditions.has(id)),
+      )
     )
-      ? []
-      : [{ query: item, before: old, after: next }];
+      return [];
+    return [{ query: item, before: old, after: next }];
   });
   const old = verdicts(before, sample, date);
   const next = verdicts(after, sample, date);
@@ -113,11 +138,12 @@ export async function checkCanary(ref: string, date: string, summaryPath?: strin
     const archive = join(temp, "base.tar");
     execFileSync("git", ["archive", "--output", archive, ref, "registry", "cases", "conformance/vectors"]);
     execFileSync("tar", ["-xf", archive, "-C", temp]);
-    const [before, after, cases, sample] = await Promise.all([
+    const [before, after, cases, sample, recordedCases] = await Promise.all([
       registryRules(temp),
       registryRules(process.cwd()),
       readCases(temp),
       readFile("tools/repo-scan/canary-sample.json", "utf8").then((raw) => JSON.parse(raw) as CanaryQuery[]),
+      readCases(process.cwd()),
     ]);
     const result = compareCanary(
       before,
@@ -126,6 +152,7 @@ export async function checkCanary(ref: string, date: string, summaryPath?: strin
       sample,
       date,
       await verifiedRetirements(process.cwd(), before, after),
+      [...recordedCases.values()].flat(),
     );
     const details = JSON.stringify({ cases: result.caseChanges, repoScan: result.scanChanges }, null, 2);
     const report = `### Registry canary\n\n${cases.size} case files and ${sample.length} pinned scan findings.\n\n~~~json\n${details}\n~~~\n`;
