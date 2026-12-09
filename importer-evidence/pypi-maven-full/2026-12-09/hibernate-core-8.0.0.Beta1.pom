@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd" xmlns="http://maven.apache.org/POM/4.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>org.hibernate</groupId>
+  <artifactId>hibernate-core</artifactId>
+  <version>8.0.0.Beta1</version>
+  <packaging>pom</packaging>
+  <name>Relocation : org.hibernate:hibernate-core -> org.hibernate.orm:hibernate-core</name>
+  <description>The `hibernate-core` module has been relocated to the `org.hibernate.orm` group</description>
+  <url>https://hibernate.org/orm</url>
+  <organization>
+    <name>Hibernate.org</name>
+    <url>https://hibernate.org</url>
+  </organization>
+  <licenses>
+    <license>
+      <name>Apache License, Version 2.0</name>
+      <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
+      <distribution>repo</distribution>
+      <comments>See discussion at https://hibernate.org/community/license/ for more details.</comments>
+    </license>
+  </licenses>
+  <developers>
+    <developer>
+      <id>hibernate-team</id>
+      <name>The Hibernate Development Team</name>
+      <organization>Hibernate.org</organization>
+      <organizationUrl>https://hibernate.org</organizationUrl>
+    </developer>
+  </developers>
+  <scm>
+    <connection>scm:git:https://github.com/hibernate/hibernate-orm.git</connection>
+    <developerConnection>scm:git:git@github.com:hibernate/hibernate-orm.git</developerConnection>
+    <url>https://github.com/hibernate/hibernate-orm</url>
+  </scm>
+  <issueManagement>
+    <system>jira</system>
+    <url>https://hibernate.atlassian.net/browse/HHH</url>
+  </issueManagement>
+  <distributionManagement>
+    <relocation>
+      <groupId>org.hibernate.orm</groupId>
+      <artifactId>hibernate-core</artifactId>
+      <version>8.0.0.Beta1</version>
+    </relocation>
+  </distributionManagement>
+</project>
