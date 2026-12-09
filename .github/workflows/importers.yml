@@ -161,7 +161,7 @@ jobs:
           || github.ref == format('refs/heads/{0}', github.event.repository.default_branch))
         env:
           IMPORTER: ${{ matrix.importer }}
-          GH_TOKEN: ${{ contains(fromJSON('["actions-archived","container-tags","terraform-1"]'), matrix.importer) && github.token || '' }}
+          GH_TOKEN: ${{ contains(fromJSON('["actions-archived","container-tags","runner-images","terraform-1"]'), matrix.importer) && github.token || '' }}
           PYPI_RANKED: ${{ vars.EBB_PYPI_RANKED }}
           HELM_CHART: ${{ inputs.helm-chart }}
         run: |

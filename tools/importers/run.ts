@@ -224,7 +224,9 @@ export async function execute(
     }
     return drafts;
   }
-  const githubToken = ["declared", "actions-archived", "container-tags", "terraform-1"].includes(importer.id)
+  const githubToken = ["declared", "actions-archived", "container-tags", "runner-images", "terraform-1"].includes(
+    importer.id,
+  )
     ? (process.env.GH_TOKEN ?? process.env.GITHUB_TOKEN)
     : undefined;
   let live = liveContext(now, undefined, githubToken);

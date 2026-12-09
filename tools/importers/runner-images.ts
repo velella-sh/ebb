@@ -199,6 +199,7 @@ export async function collectRunnerAnnouncements(
       `https://api.github.com/repos/${REPO}/issues/${issue}`,
       {
         accept: GITHUB_JSON,
+        redirect: "same-origin",
       },
     );
     if (
