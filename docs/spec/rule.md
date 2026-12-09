@@ -78,15 +78,15 @@ This imported Go rule carries the versioned verification trail and a derived con
     {
       "title": "github.com/Azure/go-autorest/autorest/azure/cli v0.4.7 go.mod",
       "url": "https://proxy.golang.org/github.com/!azure/go-autorest/autorest/azure/cli/@v/v0.4.7.mod",
-      "accessedAt": "2026-12-07",
+      "accessedAt": "2026-12-09",
       "archiveUrl": "https://raw.githubusercontent.com/Azure/go-autorest/33e12ab7683c1c236a863ccfbfdd78c626f7fe28/autorest/azure/cli/go.mod",
       "archivedAt": "2025-01-28"
     }
   ],
   "provenance": {
     "observedAt": "2026-12-05",
-    "reviewedAt": "2026-12-08",
-    "reviewer": "ebb-gates@3",
+    "reviewedAt": "2026-12-09",
+    "reviewer": "ebb-gates@9",
     "reviewers": [
       "codex-agent"
     ],
@@ -97,68 +97,68 @@ This imported Go rule carries the versioned verification trail and a derived con
       {
         "check": "schema",
         "result": "pass",
-        "at": "2026-12-08",
-        "tool": "ebb-gates@3"
+        "at": "2026-12-09",
+        "tool": "ebb-gates@9"
       },
       {
         "check": "rule-cases",
         "result": "pass",
-        "at": "2026-12-08",
-        "tool": "ebb-gates@3"
+        "at": "2026-12-09",
+        "tool": "ebb-gates@9"
       },
       {
         "check": "source-reachable",
         "result": "pass",
-        "at": "2026-12-08",
-        "tool": "ebb-gates@3"
+        "at": "2026-12-09",
+        "tool": "ebb-gates@9"
       },
       {
         "check": "archive-verified",
         "result": "pass",
-        "at": "2026-12-08",
-        "tool": "ebb-gates@3"
+        "at": "2026-12-09",
+        "tool": "ebb-gates@9"
       },
       {
         "check": "claim-on-source",
         "result": "pass",
-        "at": "2026-12-08",
-        "tool": "ebb-gates@3"
+        "at": "2026-12-09",
+        "tool": "ebb-gates@9"
       },
       {
         "check": "purl-canonical",
         "result": "pass",
-        "at": "2026-12-08",
-        "tool": "ebb-gates@3"
+        "at": "2026-12-09",
+        "tool": "ebb-gates@9"
       },
       {
         "check": "range-sane",
         "result": "pass",
-        "at": "2026-12-08",
-        "tool": "ebb-gates@3"
+        "at": "2026-12-09",
+        "tool": "ebb-gates@9"
       },
       {
         "check": "no-conflict",
         "result": "pass",
-        "at": "2026-12-08",
-        "tool": "ebb-gates@3"
+        "at": "2026-12-09",
+        "tool": "ebb-gates@9"
       },
       {
         "check": "no-duplicate",
         "result": "pass",
-        "at": "2026-12-08",
-        "tool": "ebb-gates@3"
+        "at": "2026-12-09",
+        "tool": "ebb-gates@9"
       },
       {
         "check": "successor-valid",
         "result": "pass",
-        "at": "2026-12-08",
-        "tool": "ebb-gates@3"
+        "at": "2026-12-09",
+        "tool": "ebb-gates@9"
       },
       {
         "check": "claim-on-source",
         "result": "pass",
-        "at": "2026-12-08",
-        "tool": "ebb-gates-authority@3"
+        "at": "2026-12-09",
+        "tool": "ebb-gates-authority@9"
       }
     ]
   },
