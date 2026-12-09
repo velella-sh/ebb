@@ -147,8 +147,11 @@ async function makePlan(importer: string, dir: string, run: string, attempt: str
       const packRoutes = () =>
         execFileSync(process.execPath, ["dist/tools/site-data/pack-routes.js"], { stdio: "inherit" });
       try {
-        const prepare = npm ? prepareNpmEvidence : expanded ? prepareRegistryEvidence : undefined;
-        const prepared = await prepare?.(process.cwd(), dir, drafts, ids, day);
+        const prepared = npm
+          ? await prepareNpmEvidence(process.cwd(), dir, drafts, ids, day, registry)
+          : expanded
+            ? await prepareRegistryEvidence(process.cwd(), dir, drafts, ids, day)
+            : undefined;
         const other = prepared
           ? (await registryRules(process.cwd())).filter(({ ecosystem }) => ecosystem !== drafts.ecosystem)
           : undefined;
