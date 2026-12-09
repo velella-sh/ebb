@@ -5,7 +5,7 @@ import { ImporterError, fetchJson } from "./types.js";
 import type { ImporterContext } from "./types.js";
 
 export const NUGET_REGISTRATION_BASE = "https://api.nuget.org/v3/registration5-gz-semver2";
-export const NUGET_PACKAGE_ID = /^[a-z0-9][a-z0-9_.-]*$/i;
+export const NUGET_PACKAGE_ID = /^[a-z0-9_][a-z0-9_.-]*$/i;
 const compare = versionScheme("nuget").compare;
 const reasonNames = { criticalbugs: "CriticalBugs", legacy: "Legacy", other: "Other" } as const;
 
