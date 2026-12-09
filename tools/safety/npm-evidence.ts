@@ -17,7 +17,8 @@ import { successorEvidenceUrls } from "../rule-checks/machine/successor.js";
 
 const casePath = "cases/npm.json";
 // Registry flags can name a dated event or a deprecating release in their free text.
-const possibleDeadline = /\b(?:19|20)\d{2}\b|\bdeprecat(?:ed|ion)\s+(?:since|in|from|as of|starting)\b/iu;
+const possibleDeadline =
+  /\b(?:19|20)\d{2}\b|\bdeprecat(?:ed|ion)\s+(?:since|in|from|as of|starting)\s+(?:v(?:ersion)?\s*)?\d/iu;
 const digest = (body: string) => createHash("sha256").update(body).digest("hex");
 
 export async function archiveCommit(root: string, directory: string, files: ReadonlyMap<string, string>) {
@@ -104,11 +105,15 @@ export async function prepareNpmEvidence(
       incumbent?.deadline ||
       incumbent?.noDeadline
     );
-    if (needsDateEvidence && possibleDeadline.test(original.summary ?? "")) {
+    const versions = Object.keys(doc.versions).filter(isValidStrictSemver);
+    const mentionsDeadline = (version: string) => {
+      const flag = doc.versions[version].deprecated;
+      return typeof flag === "string" && possibleDeadline.test(flag) && versContains(original.vers, version);
+    };
+    if (needsDateEvidence && versions.some(mentionsDeadline)) {
       failed[original.id] = { "deadline-evidence": "Review the date or release named by the npm deprecation notice." };
       continue;
     }
-    const versions = Object.keys(doc.versions).filter(isValidStrictSemver);
     const body =
       JSON.stringify({
         url,
