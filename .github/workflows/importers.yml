@@ -11,6 +11,11 @@ on:
         description: Run only ranked npm observation and automatic promotion
         type: boolean
         default: false
+      registry-scope:
+        description: Run the expanded registries together or retry one importer
+        type: choice
+        options: [weekly, expanded, dotnet-2, go-2, php-2, rust-2]
+        default: weekly
       k8s-helm-only:
         description: Run only the Kubernetes feature-gate and Helm chart importers
         type: boolean
@@ -26,19 +31,19 @@ on:
 permissions: {}
 
 concurrency:
-  group: ${{ inputs.npm-only && 'importers-npm' || (inputs.k8s-helm-only || inputs.helm-chart) && 'importers-k8s-helm' || 'importers' }}
+  group: ${{ (inputs.registry-scope && inputs.registry-scope != 'weekly') && format('importers-registry-{0}', inputs.registry-scope) || inputs.npm-only && 'importers-npm' || (inputs.k8s-helm-only || inputs.helm-chart) && 'importers-k8s-helm' || 'importers' }}
   cancel-in-progress: false
 
 jobs:
   declared:
-    if: ${{ !inputs.npm-only && !inputs.coverage-only && !inputs.k8s-helm-only && !inputs.helm-chart && vars.EBB_DECLARED_WEEKLY == 'true' }}
+    if: ${{ (!inputs.registry-scope || inputs.registry-scope == 'weekly') && !inputs.npm-only && !inputs.coverage-only && !inputs.k8s-helm-only && !inputs.helm-chart && vars.EBB_DECLARED_WEEKLY == 'true' }}
     permissions:
       contents: write
       pull-requests: write
     uses: ./.github/workflows/declared-importer.yml
 
   ranked-npm:
-    if: ${{ !inputs.coverage-only && !inputs.k8s-helm-only && !inputs.helm-chart }}
+    if: ${{ (!inputs.registry-scope || inputs.registry-scope == 'weekly') && !inputs.coverage-only && !inputs.k8s-helm-only && !inputs.helm-chart }}
     permissions:
       contents: write
       pull-requests: write
@@ -47,7 +52,7 @@ jobs:
       weekly: true
 
   draft:
-    if: ${{ !inputs.npm-only && !inputs.coverage-only }}
+    if: ${{ (inputs.registry-scope && inputs.registry-scope != 'weekly') || (!inputs.npm-only && !inputs.coverage-only) }}
     name: draft (${{ matrix.importer }})
     runs-on: ubuntu-latest
     timeout-minutes: >-
@@ -57,7 +62,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix: >-
-        ${{ fromJSON((inputs.k8s-helm-only || inputs.helm-chart)
+        ${{ fromJSON((inputs.registry-scope && inputs.registry-scope != 'weekly')
+          && '{"include":[{"importer":"dotnet-2","ecosystem":"dotnet"},{"importer":"go-2","ecosystem":"go"},{"importer":"php-2","ecosystem":"php"},{"importer":"rust-2","ecosystem":"rust"}]}'
+          || (inputs.k8s-helm-only || inputs.helm-chart)
           && '{"include":[{"importer":"kubernetes-gates","ecosystem":"kubernetes"},{"importer":"helm-deprecated","ecosystem":"kubernetes"}]}'
           || '{"include":[
           {"importer":"ci-images-1","ecosystem":"ci-images"},
@@ -161,7 +168,8 @@ jobs:
         id: generate
         timeout-minutes: ${{ matrix.importer == 'java-2' && 17 || 310 }}
         if: >-
-          (!inputs.helm-chart || matrix.importer == 'helm-deprecated')
+          (!inputs.registry-scope || inputs.registry-scope == 'weekly' || inputs.registry-scope == 'expanded' || inputs.registry-scope == matrix.importer)
+          && (!inputs.helm-chart || (inputs.registry-scope && inputs.registry-scope != 'weekly') || matrix.importer == 'helm-deprecated')
           && (matrix.importer != 'container-tags' || vars.EBB_CONTAINER_TAGS == 'true')
           && (!startsWith(matrix.importer, 'managed-')
           || github.ref == format('refs/heads/{0}', github.event.repository.default_branch))
@@ -169,7 +177,7 @@ jobs:
           IMPORTER: ${{ matrix.importer }}
           GH_TOKEN: ${{ contains(fromJSON('["actions-archived","container-tags","runner-images","terraform-1"]'), matrix.importer) && github.token || '' }}
           PYPI_RANKED: ${{ vars.EBB_PYPI_RANKED }}
-          HELM_CHART: ${{ inputs.helm-chart }}
+          HELM_CHART: ${{ (!inputs.registry-scope || inputs.registry-scope == 'weekly') && inputs.helm-chart || '' }}
         run: |
           args=("$IMPORTER" --out drafts.json)
           case "$IMPORTER" in
@@ -219,7 +227,7 @@ jobs:
             mv selected-draft.json drafts.json
           fi
       - name: Save ranked scan progress
-        if: ${{ !cancelled() && (contains(fromJSON('["dotnet-2","go-2","php-2","rust-2"]'), matrix.importer) || matrix.importer == 'java-2' || (startsWith(matrix.importer, 'pypi-') && vars.EBB_PYPI_RANKED != 'false')) && hashFiles('.cache/ranked-scan/**') != '' }}
+        if: ${{ !cancelled() && steps.generate.outcome != 'skipped' && (contains(fromJSON('["dotnet-2","go-2","php-2","rust-2"]'), matrix.importer) || matrix.importer == 'java-2' || (startsWith(matrix.importer, 'pypi-') && vars.EBB_PYPI_RANKED != 'false')) && hashFiles('.cache/ranked-scan/**') != '' }}
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .cache/ranked-scan
@@ -305,7 +313,7 @@ jobs:
   managed-parser-failures:
     needs: draft
     if: >-
-      ${{ always() && !inputs.k8s-helm-only && !inputs.helm-chart && needs.draft.result == 'failure'
+      ${{ always() && (!inputs.registry-scope || inputs.registry-scope == 'weekly') && !inputs.k8s-helm-only && !inputs.helm-chart && needs.draft.result == 'failure'
       && vars.EBB_MANAGED_CALENDARS == 'true'
       && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}
     runs-on: ubuntu-latest
@@ -350,7 +358,7 @@ jobs:
   propose:
     name: propose (${{ matrix.importer }})
     needs: [draft, ranked-npm]
-    if: ${{ !cancelled() && !inputs.coverage-only && (!inputs.npm-only || needs.ranked-npm.result == 'success') }}
+    if: ${{ !cancelled() && ((inputs.registry-scope && inputs.registry-scope != 'weekly') || (!inputs.coverage-only && (!inputs.npm-only || needs.ranked-npm.result == 'success'))) }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     concurrency:
@@ -362,7 +370,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix: >-
-        ${{ fromJSON(inputs.npm-only && '{"importer":["npm-deprecated","npm-deprecated-versions"]}'
+        ${{ fromJSON((inputs.registry-scope && inputs.registry-scope != 'weekly')
+          && '{"importer":["dotnet-2","go-2","php-2","rust-2"]}'
+          || inputs.npm-only && '{"importer":["npm-deprecated","npm-deprecated-versions"]}'
           || (inputs.k8s-helm-only || inputs.helm-chart)
           && '{"importer":["kubernetes-gates","helm-deprecated"]}'
           || '{"importer":[
@@ -387,7 +397,8 @@ jobs:
         id: observation
         if: >-
           github.ref == 'refs/heads/main'
-          && (!inputs.helm-chart || matrix.importer == 'helm-deprecated')
+          && (!inputs.registry-scope || inputs.registry-scope == 'weekly' || inputs.registry-scope == 'expanded' || inputs.registry-scope == matrix.importer)
+          && (!inputs.helm-chart || (inputs.registry-scope && inputs.registry-scope != 'weekly') || matrix.importer == 'helm-deprecated')
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         continue-on-error: true
         with:
@@ -399,7 +410,7 @@ jobs:
         with:
           importer: ${{ matrix.importer }}
           directory: ${{ runner.temp }}/importer-safety
-          persist-state: ${{ !inputs.helm-chart }}
+          persist-state: ${{ (inputs.registry-scope && inputs.registry-scope != 'weekly') || !inputs.helm-chart }}
       - name: Reconcile the verified registry pull request
         if: steps.policy.outputs.decision == 'candidate' || (!inputs.helm-chart && steps.policy.outputs.decision != '')
         env:
@@ -418,7 +429,7 @@ jobs:
           if-no-files-found: ignore
 
   candidates:
-    if: ${{ !inputs.npm-only && !inputs.k8s-helm-only && !inputs.helm-chart && github.ref != 'refs/heads/main' }}
+    if: ${{ (!inputs.registry-scope || inputs.registry-scope == 'weekly') && !inputs.npm-only && !inputs.k8s-helm-only && !inputs.helm-chart && github.ref != 'refs/heads/main' }}
     name: candidates (${{ matrix.importer }})
     needs: draft
     runs-on: ubuntu-latest
@@ -485,7 +496,7 @@ jobs:
         run: node dist/tools/importers/candidate-issues.js drafts.json --max-open 10
 
   disagreements:
-    if: ${{ !inputs.npm-only && !inputs.k8s-helm-only && !inputs.helm-chart }}
+    if: ${{ (!inputs.registry-scope || inputs.registry-scope == 'weekly') && !inputs.npm-only && !inputs.k8s-helm-only && !inputs.helm-chart }}
     name: source disagreements
     needs: draft
     runs-on: ubuntu-latest
@@ -515,7 +526,7 @@ jobs:
           if [ "$code" -ne 0 ] && [ "$code" -ne 10 ]; then exit "$code"; fi
 
   runtime-coverage:
-    if: ${{ !inputs.npm-only && !inputs.k8s-helm-only && !inputs.helm-chart }}
+    if: ${{ (!inputs.registry-scope || inputs.registry-scope == 'weekly') && !inputs.npm-only && !inputs.k8s-helm-only && !inputs.helm-chart }}
     name: runtime coverage
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -601,7 +612,7 @@ jobs:
           if-no-files-found: warn
 
   actions-coverage:
-    if: ${{ !inputs.npm-only && !inputs.k8s-helm-only && !inputs.helm-chart }}
+    if: ${{ (!inputs.registry-scope || inputs.registry-scope == 'weekly') && !inputs.npm-only && !inputs.k8s-helm-only && !inputs.helm-chart }}
     name: actions coverage
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -645,7 +656,7 @@ jobs:
           if-no-files-found: warn
 
   actions-inventory:
-    if: ${{ !inputs.npm-only && !inputs.coverage-only && !inputs.k8s-helm-only && !inputs.helm-chart }}
+    if: ${{ (!inputs.registry-scope || inputs.registry-scope == 'weekly') && !inputs.npm-only && !inputs.coverage-only && !inputs.k8s-helm-only && !inputs.helm-chart }}
     name: actions inventory
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -743,7 +754,7 @@ jobs:
           if-no-files-found: warn
 
   image-variants-draft:
-    if: ${{ !inputs.npm-only && !inputs.coverage-only && !inputs.k8s-helm-only && !inputs.helm-chart }}
+    if: ${{ (!inputs.registry-scope || inputs.registry-scope == 'weekly') && !inputs.npm-only && !inputs.coverage-only && !inputs.k8s-helm-only && !inputs.helm-chart }}
     name: draft official image variants
     runs-on: ubuntu-latest
     timeout-minutes: 10

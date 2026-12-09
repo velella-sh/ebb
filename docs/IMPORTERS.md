@@ -177,6 +177,11 @@ The Tuesday lifecycle workflow uses the same budgeted promotion jobs for NuGet, 
 - Go checks the pinned 3,000-module list and two levels of explicit requirements from the proxy. The importer skips indirect requirements in dependency manifests, including those brought in only by tests.
 - Rust reads the pinned RustSec advisory database. The importer verifies each crate-wide advisory against RustSec's OSV response and the crates.io package record.
 
+To verify production without waiting behind the full weekly workflow, run
+`gh workflow run importers.yml --ref main -f registry-scope=expanded`.
+To retry one source, pass its importer ID as `registry-scope`. Both paths use
+the same budget, gates and importer state as the weekly workflow.
+
 Use the same `--scan-checkpoint` directory when retrying a scan. The weekly workflow saves progress between attempts. For a local run, use `--nuget-catalog-state FILE` with `dotnet-2`, `--full-packagist` with `php-2`, `--go-selection tools/importers/selection/go-top.json --go-closure` with `go-2`, or `--rustsec-db DIR` with `rust-2`. Use `--evidence-out FILE` to keep registry evidence.
 
 The [coverage observations](https://github.com/velella-sh/ebb/blob/main/metrics/coverage/registries-rest.json) identify where the denominator is a sample. Run `node dist/tools/coverage/registries-rest.js` after building to recalculate coverage against the checked-in rules. The release workflow checks all four registries from the installed tarball.
