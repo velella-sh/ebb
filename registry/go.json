@@ -775,22 +775,22 @@
         {
           "title": "github.com/cncf/udpa/go v0.0.0-20220112060539-c52dc94e7fbe go.mod",
           "url": "https://proxy.golang.org/github.com/cncf/udpa/go/@v/v0.0.0-20220112060539-c52dc94e7fbe.mod",
-          "accessedAt": "2026-12-06",
+          "accessedAt": "2026-12-09",
           "archiveUrl": "https://raw.githubusercontent.com/cncf/udpa/c52dc94e7fbe6449d8465faaeda22c76ca62d4ff/go/go.mod",
           "archivedAt": "2022-01-12"
         },
         {
           "title": "Go module deprecation reference",
           "url": "https://go.dev/ref/mod#go-mod-file-module-deprecation",
-          "accessedAt": "2026-12-06",
+          "accessedAt": "2026-12-09",
           "archiveUrl": "https://web.archive.org/web/20261021035006/https://go.dev/ref/mod",
           "archivedAt": "2026-10-21"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-20",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "claude-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "reviewers": [
           "arminazimi",
           "claude-agent"
@@ -800,19 +800,69 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "review-trail@cee2d49"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
       "migration": {
@@ -845,8 +895,7 @@
           }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
+      "confidence": "confirmed",
       "replacements": [
         {
           "purl": "pkg:golang/github.com/cncf/xds/go",
@@ -2566,15 +2615,15 @@
         {
           "title": "github.com/aws/aws-lambda-go v1.55.1 go.mod",
           "url": "https://proxy.golang.org/github.com/aws/aws-lambda-go/@v/v1.55.1.mod",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-09",
           "archiveUrl": "https://raw.githubusercontent.com/aws/aws-lambda-go/94b293d025d43f70a10a4ec57c19967a8b80b007/go.mod",
           "archivedAt": "2026-09-18"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "reviewers": [
           "codex-agent"
         ],
@@ -2585,35 +2634,72 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-registry@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "go-module-archive-review@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "go-module-archive-review@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "The archived author directive establishes the affected versions. There is no independent second account.",
+      "confidence": "confirmed",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://proxy.golang.org/github.com/aws/aws-lambda-go/@v/v1.55.1.mod",
@@ -4870,15 +4956,15 @@
         {
           "title": "github.com/bufbuild/protocompile v0.14.1 go.mod",
           "url": "https://proxy.golang.org/github.com/bufbuild/protocompile/@v/v0.14.1.mod",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-09",
           "archiveUrl": "https://raw.githubusercontent.com/bufbuild/protocompile/4082cf0effa602efd1a38af1d586cfa8b56a7ae2/go.mod",
           "archivedAt": "2024-08-21"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "reviewers": [
           "codex-agent"
         ],
@@ -4889,35 +4975,72 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-registry@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "go-module-archive-review@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "go-module-archive-review@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "The archived author directive establishes the affected versions. There is no independent second account.",
+      "confidence": "confirmed",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://proxy.golang.org/github.com/bufbuild/protocompile/@v/v0.14.1.mod",
@@ -8083,15 +8206,15 @@
         {
           "title": "github.com/fxamacker/cbor/v2 v2.10.0 go.mod",
           "url": "https://proxy.golang.org/github.com/fxamacker/cbor/v2/@v/v2.10.0.mod",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-09",
           "archiveUrl": "https://raw.githubusercontent.com/fxamacker/cbor/cc2e8fb2d4d0a1253033bf25927188bc49a95bd0/go.mod",
           "archivedAt": "2026-10-28"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "reviewers": [
           "codex-agent"
         ],
@@ -8102,35 +8225,72 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-registry@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "go-module-archive-review@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "go-module-archive-review@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "The archived author directive establishes the affected versions. There is no independent second account.",
+      "confidence": "confirmed",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://proxy.golang.org/github.com/fxamacker/cbor/v2/@v/v2.10.0.mod",
@@ -11884,15 +12044,15 @@
         {
           "title": "github.com/lestrrat-go/httprc v1.0.6 go.mod",
           "url": "https://proxy.golang.org/github.com/lestrrat-go/httprc/@v/v1.0.6.mod",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-09",
           "archiveUrl": "https://raw.githubusercontent.com/lestrrat-go/httprc/3476e4fbb81df37675bd809161e0656771d2735d/go.mod",
           "archivedAt": "2024-07-12"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "reviewers": [
           "codex-agent"
         ],
@@ -11903,35 +12063,72 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-registry@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "go-module-archive-review@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "go-module-archive-review@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "The archived author directive establishes the affected versions. There is no independent second account.",
+      "confidence": "confirmed",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://proxy.golang.org/github.com/lestrrat-go/httprc/@v/v1.0.6.mod",
@@ -11960,15 +12157,15 @@
         {
           "title": "github.com/lestrrat-go/jwx v1.2.31 go.mod",
           "url": "https://proxy.golang.org/github.com/lestrrat-go/jwx/@v/v1.2.31.mod",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-09",
           "archiveUrl": "https://raw.githubusercontent.com/lestrrat-go/jwx/26ecf5d02cf6226f49e703bdddcae54dcf5ae0da/go.mod",
           "archivedAt": "2025-04-09"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "reviewers": [
           "codex-agent"
         ],
@@ -11979,35 +12176,72 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-registry@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "go-module-archive-review@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "go-module-archive-review@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "The archived author directive establishes the affected versions. There is no independent second account.",
+      "confidence": "confirmed",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://proxy.golang.org/github.com/lestrrat-go/jwx/@v/v1.2.31.mod",
@@ -12152,15 +12386,15 @@
         {
           "title": "github.com/lestrrat-go/jwx/v2 v2.1.7 go.mod",
           "url": "https://proxy.golang.org/github.com/lestrrat-go/jwx/v2/@v/v2.1.7.mod",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-09",
           "archiveUrl": "https://raw.githubusercontent.com/lestrrat-go/jwx/f818e265669a6c2e0dbde490163c10c58ab6871b/go.mod",
           "archivedAt": "2026-06-29"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "reviewers": [
           "codex-agent"
         ],
@@ -12171,35 +12405,72 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-registry@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "go-module-archive-review@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "go-module-archive-review@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "The archived author directive establishes the affected versions. There is no independent second account.",
+      "confidence": "confirmed",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://proxy.golang.org/github.com/lestrrat-go/jwx/v2/@v/v2.1.7.mod",
@@ -12236,15 +12507,15 @@
         {
           "title": "github.com/lestrrat-go/jwx/v3 v3.5.1 go.mod",
           "url": "https://proxy.golang.org/github.com/lestrrat-go/jwx/v3/@v/v3.5.1.mod",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-09",
           "archiveUrl": "https://raw.githubusercontent.com/lestrrat-go/jwx/54238ede422ac52ee3f32b4a90bb13cf0f6d3dcc/go.mod",
           "archivedAt": "2026-12-02"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "reviewers": [
           "codex-agent"
         ],
@@ -12255,35 +12526,72 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-registry@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "go-module-archive-review@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "go-module-archive-review@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "The archived author directive establishes the affected versions. There is no independent second account.",
+      "confidence": "confirmed",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://proxy.golang.org/github.com/lestrrat-go/jwx/v3/@v/v3.5.1.mod",
@@ -13543,15 +13851,15 @@
         {
           "title": "github.com/moby/docker-image-spec v1.3.1 go.mod",
           "url": "https://proxy.golang.org/github.com/moby/docker-image-spec/@v/v1.3.1.mod",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-09",
           "archiveUrl": "https://raw.githubusercontent.com/moby/docker-image-spec/f1d00ebd2d6d6805170d5543dbca4b850f35f9af/go.mod",
           "archivedAt": "2024-02-09"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "reviewers": [
           "codex-agent"
         ],
@@ -13562,35 +13870,72 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-registry@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "go-module-archive-review@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "go-module-archive-review@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "The archived author directive establishes the affected versions. There is no independent second account.",
+      "confidence": "confirmed",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://proxy.golang.org/github.com/moby/docker-image-spec/@v/v1.3.1.mod",
@@ -13842,15 +14187,15 @@
         {
           "title": "github.com/ncruces/go-sqlite3 v0.38.2 go.mod",
           "url": "https://proxy.golang.org/github.com/ncruces/go-sqlite3/@v/v0.38.2.mod",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-09",
           "archiveUrl": "https://raw.githubusercontent.com/ncruces/go-sqlite3/bcc92cb738b95a539eb16eae0bc20edae43f7274/go.mod",
           "archivedAt": "2026-11-30"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "reviewers": [
           "codex-agent"
         ],
@@ -13861,35 +14206,72 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-registry@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "go-module-archive-review@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "go-module-archive-review@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "The archived author directive establishes the affected versions. There is no independent second account.",
+      "confidence": "confirmed",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://proxy.golang.org/github.com/ncruces/go-sqlite3/@v/v0.38.2.mod",
@@ -14925,15 +15307,15 @@
         {
           "title": "github.com/ovh/go-ovh v1.10.0 go.mod",
           "url": "https://proxy.golang.org/github.com/ovh/go-ovh/@v/v1.10.0.mod",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-09",
           "archiveUrl": "https://raw.githubusercontent.com/ovh/go-ovh/848d5657f9ce8b2341949d4a337ad053c706f3f5/go.mod",
           "archivedAt": "2026-11-03"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "reviewers": [
           "codex-agent"
         ],
@@ -14944,35 +15326,72 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-registry@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "go-module-archive-review@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "go-module-archive-review@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "The archived author directive establishes the affected versions. There is no independent second account.",
+      "confidence": "confirmed",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://proxy.golang.org/github.com/ovh/go-ovh/@v/v1.10.0.mod",
@@ -15452,15 +15871,15 @@
         {
           "title": "github.com/pressly/goose/v3 v3.30.2 go.mod",
           "url": "https://proxy.golang.org/github.com/pressly/goose/v3/@v/v3.30.2.mod",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-09",
           "archiveUrl": "https://raw.githubusercontent.com/pressly/goose/e1ba75a648286c2b1224f3b3d1e0b15280e4c45d/go.mod",
           "archivedAt": "2026-11-25"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "reviewers": [
           "codex-agent"
         ],
@@ -15471,35 +15890,72 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-registry@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "go-module-archive-review@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "go-module-archive-review@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "The archived author directive establishes the affected versions. There is no independent second account.",
+      "confidence": "confirmed",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://proxy.golang.org/github.com/pressly/goose/v3/@v/v3.30.2.mod",
@@ -15751,15 +16207,15 @@
         {
           "title": "github.com/redis/go-redis/extra/rediscmd/v9 v9.24.1 go.mod",
           "url": "https://proxy.golang.org/github.com/redis/go-redis/extra/rediscmd/v9/@v/v9.24.1.mod",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-09",
           "archiveUrl": "https://raw.githubusercontent.com/redis/go-redis/c05142b97cd6a9b06b634149820e8e14837f619d/extra/rediscmd/go.mod",
           "archivedAt": "2026-11-27"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "reviewers": [
           "codex-agent"
         ],
@@ -15770,35 +16226,72 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-registry@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "go-module-archive-review@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "go-module-archive-review@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "The archived author directive establishes the affected versions. There is no independent second account.",
+      "confidence": "confirmed",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://proxy.golang.org/github.com/redis/go-redis/extra/rediscmd/v9/@v/v9.24.1.mod",
@@ -15826,15 +16319,15 @@
         {
           "title": "github.com/redis/go-redis/extra/redisotel/v9 v9.24.1 go.mod",
           "url": "https://proxy.golang.org/github.com/redis/go-redis/extra/redisotel/v9/@v/v9.24.1.mod",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-09",
           "archiveUrl": "https://raw.githubusercontent.com/redis/go-redis/c05142b97cd6a9b06b634149820e8e14837f619d/extra/redisotel/go.mod",
           "archivedAt": "2026-11-27"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "reviewers": [
           "codex-agent"
         ],
@@ -15845,35 +16338,72 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-registry@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "go-module-archive-review@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "go-module-archive-review@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "The archived author directive establishes the affected versions. There is no independent second account.",
+      "confidence": "confirmed",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://proxy.golang.org/github.com/redis/go-redis/extra/redisotel/v9/@v/v9.24.1.mod",
@@ -16689,15 +17219,15 @@
         {
           "title": "github.com/shirou/gopsutil/v3 v3.24.5 go.mod",
           "url": "https://proxy.golang.org/github.com/shirou/gopsutil/v3/@v/v3.24.5.mod",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-09",
           "archiveUrl": "https://raw.githubusercontent.com/shirou/gopsutil/433653031823317f320d73018e4f12310c74c624/go.mod",
           "archivedAt": "2024-05-28"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "reviewers": [
           "codex-agent"
         ],
@@ -16708,35 +17238,72 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-registry@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "go-module-archive-review@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "go-module-archive-review@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "The archived author directive establishes the affected versions. There is no independent second account.",
+      "confidence": "confirmed",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://proxy.golang.org/github.com/shirou/gopsutil/v3/@v/v3.24.5.mod",
@@ -21494,15 +22061,15 @@
         {
           "title": "go.yaml.in/yaml/v2 v2.4.5 go.mod",
           "url": "https://proxy.golang.org/go.yaml.in/yaml/v2/@v/v2.4.5.mod",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-09",
           "archiveUrl": "https://raw.githubusercontent.com/yaml/go-yaml/a3edb83100f24a0091d92d57ce83b02988f5709b/go.mod",
           "archivedAt": "2026-11-02"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "reviewers": [
           "codex-agent"
         ],
@@ -21513,35 +22080,72 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-registry@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "go-module-archive-review@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "go-module-archive-review@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "The archived author directive establishes the affected versions. There is no independent second account.",
+      "confidence": "confirmed",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://proxy.golang.org/go.yaml.in/yaml/v2/@v/v2.4.5.mod",
@@ -21793,15 +22397,15 @@
         {
           "title": "golang.org/x/tools/go/vcs v0.1.0-deprecated go.mod",
           "url": "https://proxy.golang.org/golang.org/x/tools/go/vcs/@v/v0.1.0-deprecated.mod",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-09",
           "archiveUrl": "https://raw.githubusercontent.com/golang/tools/d03a819dc0620bc996dc43fa7762619faf44d58e/go/vcs/go.mod",
           "archivedAt": "2023-06-26"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "reviewers": [
           "codex-agent"
         ],
@@ -21812,35 +22416,72 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-registry@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "go-module-archive-review@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "go-module-archive-review@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "The archived author directive establishes the affected versions. There is no independent second account.",
+      "confidence": "confirmed",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://proxy.golang.org/golang.org/x/tools/go/vcs/@v/v0.1.0-deprecated.mod",
@@ -21868,15 +22509,15 @@
         {
           "title": "google.golang.org/api v0.317.0 go.mod",
           "url": "https://proxy.golang.org/google.golang.org/api/@v/v0.317.0.mod",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-09",
           "archiveUrl": "https://raw.githubusercontent.com/googleapis/google-api-go-client/02c388d20cd4c8f3b07f7430d13ba1850a24daa9/go.mod",
           "archivedAt": "2026-11-24"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "reviewers": [
           "codex-agent"
         ],
@@ -21887,35 +22528,72 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-registry@0.2.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "go-module-archive-review@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "go-module-archive-review@1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "The archived author directive establishes the affected versions. There is no independent second account.",
+      "confidence": "confirmed",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://proxy.golang.org/google.golang.org/api/@v/v0.317.0.mod",

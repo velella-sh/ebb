@@ -667,6 +667,543 @@
       "purl": "pkg:generic/mysql",
       "version": "5.6.51",
       "rules": ["database.mysql.end-of-life-5.6"]
+    },
+    {
+      "purl": "pkg:generic/aws-aurora/postgresql",
+      "version": "11.21",
+      "rules": [
+        "database.aws-aurora-postgresql.end-of-support-11",
+        "database.managed.aws-aurora.postgresql.11.21.standard"
+      ]
+    },
+    {
+      "purl": "pkg:generic/aws-aurora/postgresql",
+      "version": "11.9",
+      "rules": [
+        "database.aws-aurora-postgresql.end-of-support-11",
+        "database.managed.aws-aurora.postgresql.11.9.standard"
+      ]
+    },
+    {
+      "purl": "pkg:generic/aws-aurora/postgresql",
+      "version": "12.22",
+      "rules": [
+        "database.aws-aurora-postgresql.end-of-support-12",
+        "database.managed.aws-aurora.postgresql.12.22.standard"
+      ]
+    },
+    {
+      "purl": "pkg:generic/aws-aurora/postgresql",
+      "version": "12.9",
+      "rules": [
+        "database.aws-aurora-postgresql.end-of-support-12",
+        "database.managed.aws-aurora.postgresql.12.9.standard"
+      ]
+    },
+    {
+      "purl": "pkg:generic/aws-aurora/postgresql",
+      "version": "13.23",
+      "rules": [
+        "database.aws-aurora-postgresql.end-of-support-13",
+        "database.managed.aws-aurora.postgresql.13.23.standard"
+      ]
+    },
+    {
+      "purl": "pkg:generic/aws-aurora/postgresql",
+      "version": "13.9",
+      "rules": [
+        "database.aws-aurora-postgresql.end-of-support-13",
+        "database.managed.aws-aurora.postgresql.13.9.standard"
+      ]
+    },
+    {
+      "purl": "pkg:generic/aws-aurora/postgresql",
+      "version": "14.17",
+      "rules": [
+        "database.aws-aurora-postgresql.scheduled-end-of-support-14",
+        "database.managed.aws-aurora.postgresql.14.17.standard"
+      ]
+    },
+    {
+      "purl": "pkg:generic/aws-aurora/postgresql",
+      "version": "14.18",
+      "rules": [
+        "database.aws-aurora-postgresql.scheduled-end-of-support-14",
+        "database.managed.aws-aurora.postgresql.14.18.standard"
+      ]
+    },
+    {
+      "purl": "pkg:generic/aws-aurora/postgresql",
+      "version": "14.19",
+      "rules": [
+        "database.aws-aurora-postgresql.scheduled-end-of-support-14",
+        "database.managed.aws-aurora.postgresql.14.19.standard"
+      ]
+    },
+    {
+      "purl": "pkg:generic/aws-aurora/postgresql",
+      "version": "14.20",
+      "rules": [
+        "database.aws-aurora-postgresql.scheduled-end-of-support-14",
+        "database.managed.aws-aurora.postgresql.14.20.standard"
+      ]
+    },
+    {
+      "purl": "pkg:generic/aws-aurora/postgresql",
+      "version": "14.22",
+      "rules": [
+        "database.aws-aurora-postgresql.scheduled-end-of-support-14",
+        "database.managed.aws-aurora.postgresql.14.22.standard"
+      ]
+    },
+    {
+      "purl": "pkg:generic/aws-aurora/postgresql",
+      "version": "14.23",
+      "rules": [
+        "database.aws-aurora-postgresql.scheduled-end-of-support-14",
+        "database.managed.aws-aurora.postgresql.14.23.standard"
+      ]
+    },
+    {
+      "purl": "pkg:generic/aws-aurora/postgresql",
+      "version": "14.24",
+      "rules": [
+        "database.aws-aurora-postgresql.scheduled-end-of-support-14",
+        "database.managed.aws-aurora.postgresql.14.24.standard"
+      ]
+    },
+    {
+      "purl": "pkg:generic/aws-aurora/postgresql",
+      "version": "14.6",
+      "rules": [
+        "database.aws-aurora-postgresql.scheduled-end-of-support-14",
+        "database.managed.aws-aurora.postgresql.14.6.standard"
+      ]
+    },
+    {
+      "purl": "pkg:generic/aws-aurora/postgresql",
+      "version": "15.12",
+      "rules": [
+        "database.aurora-15-standard",
+        "database.managed.aws-aurora.postgresql.15.12.standard",
+        "database.managed.aws-aurora.postgresql.15.standard"
+      ]
+    },
+    {
+      "purl": "pkg:generic/aws-aurora/postgresql",
+      "version": "15.13",
+      "rules": [
+        "database.aurora-15-standard",
+        "database.managed.aws-aurora.postgresql.15.13.standard",
+        "database.managed.aws-aurora.postgresql.15.standard"
+      ]
+    },
+    {
+      "purl": "pkg:generic/aws-aurora/postgresql",
+      "version": "15.14",
+      "rules": [
+        "database.aurora-15-standard",
+        "database.managed.aws-aurora.postgresql.15.14.standard",
+        "database.managed.aws-aurora.postgresql.15.standard"
+      ]
+    },
+    {
+      "purl": "pkg:generic/aws-aurora/postgresql",
+      "version": "15.15",
+      "rules": [
+        "database.aurora-15-standard",
+        "database.managed.aws-aurora.postgresql.15.15.standard",
+        "database.managed.aws-aurora.postgresql.15.standard"
+      ]
+    },
+    {
+      "purl": "pkg:generic/aws-aurora/postgresql",
+      "version": "15.17",
+      "rules": [
+        "database.aurora-15-standard",
+        "database.managed.aws-aurora.postgresql.15.17.standard",
+        "database.managed.aws-aurora.postgresql.15.standard"
+      ]
+    },
+    {
+      "purl": "pkg:generic/aws-aurora/postgresql",
+      "version": "15.18",
+      "rules": [
+        "database.aurora-15-standard",
+        "database.managed.aws-aurora.postgresql.15.18.standard",
+        "database.managed.aws-aurora.postgresql.15.standard"
+      ]
+    },
+    {
+      "purl": "pkg:generic/aws-aurora/postgresql",
+      "version": "16.10",
+      "rules": [
+        "database.managed.aws-aurora.postgresql.16.10.standard",
+        "database.managed.aws-aurora.postgresql.16.standard"
+      ]
+    },
+    {
+      "purl": "pkg:generic/aws-aurora/postgresql",
+      "version": "16.11",
+      "rules": [
+        "database.managed.aws-aurora.postgresql.16.11.standard",
+        "database.managed.aws-aurora.postgresql.16.standard"
+      ]
+    },
+    {
+      "purl": "pkg:generic/aws-aurora/postgresql",
+      "version": "16.13",
+      "rules": [
+        "database.managed.aws-aurora.postgresql.16.13.standard",
+        "database.managed.aws-aurora.postgresql.16.standard"
+      ]
+    },
+    {
+      "purl": "pkg:generic/aws-aurora/postgresql",
+      "version": "16.14",
+      "rules": [
+        "database.managed.aws-aurora.postgresql.16.14.standard",
+        "database.managed.aws-aurora.postgresql.16.standard"
+      ]
+    },
+    {
+      "purl": "pkg:generic/aws-aurora/postgresql",
+      "version": "16.15",
+      "rules": [
+        "database.managed.aws-aurora.postgresql.16.15.standard",
+        "database.managed.aws-aurora.postgresql.16.standard"
+      ]
+    },
+    {
+      "purl": "pkg:generic/aws-aurora/postgresql",
+      "version": "16.8",
+      "rules": [
+        "database.managed.aws-aurora.postgresql.16.8.standard",
+        "database.managed.aws-aurora.postgresql.16.standard"
+      ]
+    },
+    {
+      "purl": "pkg:generic/aws-aurora/postgresql",
+      "version": "16.9",
+      "rules": [
+        "database.managed.aws-aurora.postgresql.16.9.standard",
+        "database.managed.aws-aurora.postgresql.16.standard"
+      ]
+    },
+    {
+      "purl": "pkg:generic/aws-aurora/postgresql",
+      "version": "17.10",
+      "rules": [
+        "database.managed.aws-aurora.postgresql.17.10.standard",
+        "database.managed.aws-aurora.postgresql.17.standard"
+      ]
+    },
+    {
+      "purl": "pkg:generic/aws-aurora/postgresql",
+      "version": "17.11",
+      "rules": [
+        "database.managed.aws-aurora.postgresql.17.11.standard",
+        "database.managed.aws-aurora.postgresql.17.standard"
+      ]
+    },
+    {
+      "purl": "pkg:generic/aws-aurora/postgresql",
+      "version": "17.4",
+      "rules": [
+        "database.managed.aws-aurora.postgresql.17.4.standard",
+        "database.managed.aws-aurora.postgresql.17.standard"
+      ]
+    },
+    {
+      "purl": "pkg:generic/aws-aurora/postgresql",
+      "version": "17.5",
+      "rules": [
+        "database.managed.aws-aurora.postgresql.17.5.standard",
+        "database.managed.aws-aurora.postgresql.17.standard"
+      ]
+    },
+    {
+      "purl": "pkg:generic/aws-aurora/postgresql",
+      "version": "17.6",
+      "rules": [
+        "database.managed.aws-aurora.postgresql.17.6.standard",
+        "database.managed.aws-aurora.postgresql.17.standard"
+      ]
+    },
+    {
+      "purl": "pkg:generic/aws-aurora/postgresql",
+      "version": "17.7",
+      "rules": [
+        "database.managed.aws-aurora.postgresql.17.7.standard",
+        "database.managed.aws-aurora.postgresql.17.standard"
+      ]
+    },
+    {
+      "purl": "pkg:generic/aws-aurora/postgresql",
+      "version": "17.9",
+      "rules": [
+        "database.managed.aws-aurora.postgresql.17.9.standard",
+        "database.managed.aws-aurora.postgresql.17.standard"
+      ]
+    },
+    {
+      "purl": "pkg:generic/aws-aurora/postgresql",
+      "version": "18.3",
+      "rules": [
+        "database.managed.aws-aurora.postgresql.18.3.standard",
+        "database.managed.aws-aurora.postgresql.18.standard"
+      ]
+    },
+    {
+      "purl": "pkg:generic/aws-aurora/postgresql",
+      "version": "18.4",
+      "rules": [
+        "database.managed.aws-aurora.postgresql.18.4.standard",
+        "database.managed.aws-aurora.postgresql.18.standard"
+      ]
+    },
+    {
+      "purl": "pkg:generic/aws-aurora/postgresql",
+      "version": "18.6",
+      "rules": [
+        "database.managed.aws-aurora.postgresql.18.6.standard",
+        "database.managed.aws-aurora.postgresql.18.standard"
+      ]
+    },
+    {
+      "purl": "pkg:generic/aws-rds/mariadb",
+      "version": "11.8.3",
+      "rules": ["database.managed.aws-rds.mariadb.11.8.3.standard"]
+    },
+    {
+      "purl": "pkg:generic/aws-rds/mariadb",
+      "version": "11.8.5",
+      "rules": ["database.managed.aws-rds.mariadb.11.8.5.standard"]
+    },
+    {
+      "purl": "pkg:generic/aws-rds/mysql",
+      "version": "8.0.46",
+      "rules": [
+        "database.aws-rds-mysql.end-of-support-8.0",
+        "database.managed.aws-rds.mysql.8.0.46.standard",
+        "database.managed.aws-rds.mysql.8.0.extended"
+      ]
+    },
+    {
+      "purl": "pkg:generic/aws-rds/mysql",
+      "version": "8.4.10",
+      "rules": [
+        "database.managed.aws-rds.mysql.8.4.10.standard",
+        "database.managed.aws-rds.mysql.8.4.extended",
+        "database.managed.aws-rds.mysql.8.4.standard"
+      ]
+    },
+    {
+      "purl": "pkg:generic/aws-rds/mysql",
+      "version": "8.4.11",
+      "rules": [
+        "database.managed.aws-rds.mysql.8.4.11.standard",
+        "database.managed.aws-rds.mysql.8.4.extended",
+        "database.managed.aws-rds.mysql.8.4.standard"
+      ]
+    },
+    {
+      "purl": "pkg:generic/aws-rds/mysql",
+      "version": "8.4.13",
+      "rules": [
+        "database.managed.aws-rds.mysql.8.4.13.standard",
+        "database.managed.aws-rds.mysql.8.4.extended",
+        "database.managed.aws-rds.mysql.8.4.standard"
+      ]
+    },
+    {
+      "purl": "pkg:generic/aws-rds/mysql",
+      "version": "8.4.5",
+      "rules": [
+        "database.managed.aws-rds.mysql.8.4.5.standard",
+        "database.managed.aws-rds.mysql.8.4.extended",
+        "database.managed.aws-rds.mysql.8.4.standard"
+      ]
+    },
+    {
+      "purl": "pkg:generic/aws-rds/mysql",
+      "version": "8.4.6",
+      "rules": [
+        "database.managed.aws-rds.mysql.8.4.6.standard",
+        "database.managed.aws-rds.mysql.8.4.extended",
+        "database.managed.aws-rds.mysql.8.4.standard"
+      ]
+    },
+    {
+      "purl": "pkg:generic/aws-rds/mysql",
+      "version": "8.4.7",
+      "rules": [
+        "database.managed.aws-rds.mysql.8.4.7.standard",
+        "database.managed.aws-rds.mysql.8.4.extended",
+        "database.managed.aws-rds.mysql.8.4.standard"
+      ]
+    },
+    {
+      "purl": "pkg:generic/aws-rds/mysql",
+      "version": "8.4.8",
+      "rules": [
+        "database.managed.aws-rds.mysql.8.4.8.standard",
+        "database.managed.aws-rds.mysql.8.4.extended",
+        "database.managed.aws-rds.mysql.8.4.standard"
+      ]
+    },
+    {
+      "purl": "pkg:generic/aws-rds/mysql",
+      "version": "8.4.9",
+      "rules": [
+        "database.managed.aws-rds.mysql.8.4.9.standard",
+        "database.managed.aws-rds.mysql.8.4.extended",
+        "database.managed.aws-rds.mysql.8.4.standard"
+      ]
+    },
+    {
+      "purl": "pkg:generic/aws-rds/mysql",
+      "version": "9.7.4",
+      "rules": [
+        "database.managed.aws-rds.mysql.9.7.4.standard",
+        "database.managed.aws-rds.mysql.9.7.extended",
+        "database.managed.aws-rds.mysql.9.7.standard"
+      ]
+    },
+    {
+      "purl": "pkg:generic/aws-rds/postgres",
+      "version": "11.22",
+      "rules": [
+        "database.aws-rds-postgres.end-of-support-11",
+        "database.managed.aws-rds.postgres.11.22.standard",
+        "database.managed.aws-rds.postgres.11.extended"
+      ]
+    },
+    {
+      "purl": "pkg:generic/aws-rds/postgres",
+      "version": "12.22",
+      "rules": [
+        "database.aws-rds-postgres.end-of-support-12",
+        "database.managed.aws-rds.postgres.12.22.standard",
+        "database.managed.aws-rds.postgres.12.extended"
+      ]
+    },
+    {
+      "purl": "pkg:generic/aws-rds/postgres",
+      "version": "13.23",
+      "rules": [
+        "database.aws-rds-postgres.end-of-support-13",
+        "database.managed.aws-rds.postgres.13.23.standard",
+        "database.managed.aws-rds.postgres.13.extended"
+      ]
+    },
+    {
+      "purl": "pkg:generic/aws-rds/postgres",
+      "version": "14.18",
+      "rules": [
+        "database.aws-rds-postgres.scheduled-end-of-support-14",
+        "database.managed.aws-rds.postgres.14.18.standard",
+        "database.managed.aws-rds.postgres.14.extended"
+      ]
+    },
+    {
+      "purl": "pkg:generic/aws-rds/postgres",
+      "version": "14.19",
+      "rules": [
+        "database.aws-rds-postgres.scheduled-end-of-support-14",
+        "database.managed.aws-rds.postgres.14.19.standard",
+        "database.managed.aws-rds.postgres.14.extended"
+      ]
+    },
+    {
+      "purl": "pkg:generic/aws-rds/postgres",
+      "version": "14.21",
+      "rules": [
+        "database.aws-rds-postgres.scheduled-end-of-support-14",
+        "database.managed.aws-rds.postgres.14.21.standard",
+        "database.managed.aws-rds.postgres.14.extended"
+      ]
+    },
+    {
+      "purl": "pkg:generic/aws-rds/postgres",
+      "version": "14.22",
+      "rules": [
+        "database.aws-rds-postgres.scheduled-end-of-support-14",
+        "database.managed.aws-rds.postgres.14.22.standard",
+        "database.managed.aws-rds.postgres.14.extended"
+      ]
+    },
+    {
+      "purl": "pkg:generic/aws-rds/postgres",
+      "version": "14.23",
+      "rules": [
+        "database.aws-rds-postgres.scheduled-end-of-support-14",
+        "database.managed.aws-rds.postgres.14.23.standard",
+        "database.managed.aws-rds.postgres.14.extended"
+      ]
+    },
+    {
+      "purl": "pkg:generic/aws-rds/postgres",
+      "version": "14.24",
+      "rules": [
+        "database.aws-rds-postgres.scheduled-end-of-support-14",
+        "database.managed.aws-rds.postgres.14.24.standard",
+        "database.managed.aws-rds.postgres.14.extended"
+      ]
+    },
+    {
+      "purl": "pkg:generic/aws-rds/postgres",
+      "version": "15.13",
+      "rules": [
+        "database.aws-rds-postgres.end-of-extended-support-15",
+        "database.aws-rds-postgres.scheduled-end-of-support-15",
+        "database.managed.aws-rds.postgres.15.13.standard"
+      ]
+    },
+    {
+      "purl": "pkg:generic/aws-rds/postgres",
+      "version": "15.14",
+      "rules": [
+        "database.aws-rds-postgres.end-of-extended-support-15",
+        "database.aws-rds-postgres.scheduled-end-of-support-15",
+        "database.managed.aws-rds.postgres.15.14.standard"
+      ]
+    },
+    {
+      "purl": "pkg:generic/aws-rds/postgres",
+      "version": "16.10",
+      "rules": [
+        "database.managed.aws-rds.postgres.16.10.standard",
+        "database.managed.aws-rds.postgres.16.extended",
+        "database.managed.aws-rds.postgres.16.standard"
+      ]
+    },
+    {
+      "purl": "pkg:generic/aws-rds/postgres",
+      "version": "16.9",
+      "rules": [
+        "database.managed.aws-rds.postgres.16.9.standard",
+        "database.managed.aws-rds.postgres.16.extended",
+        "database.managed.aws-rds.postgres.16.standard"
+      ]
+    },
+    {
+      "purl": "pkg:generic/aws-rds/postgres",
+      "version": "17.5",
+      "rules": [
+        "database.managed.aws-rds.postgres.17.5.standard",
+        "database.managed.aws-rds.postgres.17.extended",
+        "database.managed.aws-rds.postgres.17.standard"
+      ]
+    },
+    {
+      "purl": "pkg:generic/aws-rds/postgres",
+      "version": "17.6",
+      "rules": [
+        "database.managed.aws-rds.postgres.17.6.standard",
+        "database.managed.aws-rds.postgres.17.extended",
+        "database.managed.aws-rds.postgres.17.standard"
+      ]
     }
   ]
 }

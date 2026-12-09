@@ -1,15 +1,13 @@
 import type { RegistryV2Rule } from "../../../src/registry.js";
-import { versContains } from "../../../src/vers.js";
 import { replayManagedCalendar, type Calendar, type ScheduleRow } from "../../importers/managed-calendars.js";
 import type { Capture } from "./claim.js";
 
-const managedKubernetes = new Set(["pkg:generic/amazon-eks", "pkg:generic/azure-aks"]);
 const standard = new Set(["end-of-support", "end-of-life", "scheduled-end-of-life"]);
 const phaseOf = (rule: RegistryV2Rule) =>
   standard.has(rule.event) ? "standard" : rule.event === "end-of-extended-support" ? "extended" : undefined;
 
 export function managedCalendarEvidence(calendars: readonly Calendar[], captures: ReadonlyMap<string, Capture>) {
-  const known = new Map(calendars.filter(({ purl }) => managedKubernetes.has(purl)).map((item) => [item.purl, item]));
+  const known = new Map(calendars.map((item) => [item.purl, item]));
   const cache = new Map<string, ScheduleRow[]>();
   function rowsFor(rule: RegistryV2Rule, archived: boolean): ScheduleRow[] {
     const calendar = known.get(rule.purl);
@@ -22,10 +20,11 @@ export function managedCalendarEvidence(calendars: readonly Calendar[], captures
     const key = JSON.stringify([rule.purl, ...responses.map(([url, capture]) => [url, capture?.url])]);
     const old = cache.get(key);
     if (old) return old;
+    const bodies = new Map(responses.flatMap(([url, capture]) => (capture ? ([[url, capture.body]] as const) : [])));
+    const tables = calendar.tables.filter(({ url }) => bodies.has(url));
     let rows: ScheduleRow[] = [];
     try {
-      const bodies = new Map(responses.flatMap(([url, capture]) => (capture ? ([[url, capture.body]] as const) : [])));
-      rows = replayManagedCalendar(calendar, bodies).rows;
+      rows = replayManagedCalendar({ ...calendar, tables }, bodies).rows;
     } catch {
       // Changed or missing calendar tables do not establish a claim.
     }
@@ -36,7 +35,9 @@ export function managedCalendarEvidence(calendars: readonly Calendar[], captures
   const claim = (rule: RegistryV2Rule) => {
     const phase = phaseOf(rule);
     if (!phase || !rule.deadline) return;
-    const matches = rowsFor(rule, true).filter((row) => row.vers === rule.vers && row[phase] && !row.reason);
+    const matches = rowsFor(rule, true).filter(
+      (row) => row.vers === rule.vers && row[phase] && !row.reason && (phase !== "extended" || !row.extendedReason),
+    );
     if (!matches.length || new Set(matches.map((row) => row[phase])).size !== 1) return;
     return {
       location: matches[0]!.url,
@@ -65,9 +66,7 @@ export function managedCalendarEvidence(calendars: readonly Calendar[], captures
       );
     },
     supported(rule: RegistryV2Rule, versionRange: string, today: string) {
-      const rows = rowsFor(rule, false).filter(
-        ({ version }) => /^\d+\.\d+$/u.test(version) && versContains(versionRange, `${version}.0`),
-      );
+      const rows = rowsFor(rule, false).filter(({ vers }) => vers === versionRange);
       return rows.some(
         (row) =>
           row.start &&

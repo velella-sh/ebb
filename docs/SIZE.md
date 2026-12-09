@@ -72,3 +72,5 @@ The five reviewed Terraform provider deprecation and removal rules add 719,974 p
 The 48 archived GitHub Actions and 18 runner retirement rules brought the measured tarball to 735,531 packed bytes and 8,237,450 unpacked bytes. The limits for that cohort were 750,000 packed bytes, 8,500,000 unpacked bytes, `ebb.staticApiBudgets.searchGzip` 46,080 bytes, and `ebb.siteDataBudget` 16,777,216 bytes.
 
 The gaps-to-rules and npm-deprecated-top rule cohorts (#1824, #1825) raised the gzip all-rules response to 447,010 bytes when measured from freshly generated site data. The limit for that response is now 452,000 bytes (about 1% headroom, `ebb.staticApiBudgets.allGzip`). The npm-deprecated-top cohort raised the package limits to 800,000 packed bytes and 9,000,000 unpacked bytes.
+
+Replaying the evidence for 759 existing rules in #1862 brought the gzip all-rules response to 530,742 bytes. The response includes the dated review trails, archive references and exact version sets. Its budget increases from 495,000 to 535,000 bytes.

@@ -4276,9 +4276,9 @@
         {
           "title": "Microsoft.Bcl.AsyncInterfaces NuGet registration",
           "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.bcl.asyncinterfaces/index.json",
-          "accessedAt": "2026-12-05",
-          "archivedAt": "2026-12-05",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.bcl.asyncinterfaces.json"
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7953531f4bc99de9d01559ad40b36bde76cff0d7/importer-evidence/reverify/2026-12-09/69ee5183f22f3f6fe92a33eceda9ed5d729068328aca17b1e42c4cd13b4ad110.snapshot"
         }
       ],
       "singleSource": {
@@ -4287,49 +4287,80 @@
       },
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "method": "imported",
         "importer": "dotnet-2",
         "checks": [
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "node-fetch@22.23.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "nuget-capture@5d3ef777"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "NuGet's publisher registration verifies the affected versions. Confidence reflects automated source review."
+      "confidence": "confirmed"
     },
     {
       "id": "dotnet.package.microsoft-identitymodel-abstractions.8fc9fd241090.deprecated-6-18-0",
@@ -13739,9 +13770,9 @@
         {
           "title": "Microsoft.AspNetCore.Mvc NuGet registration",
           "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc/index.json",
-          "accessedAt": "2026-12-05",
-          "archivedAt": "2026-12-05",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.aspnetcore.mvc.json"
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7953531f4bc99de9d01559ad40b36bde76cff0d7/importer-evidence/reverify/2026-12-09/4b4e0c9d18a84d3fe012a77cd34a9a769725d45deb5425ed3b776645ad977ce7.snapshot"
         }
       ],
       "singleSource": {
@@ -13750,49 +13781,80 @@
       },
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "method": "imported",
         "importer": "dotnet-2",
         "checks": [
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "node-fetch@22.23.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "nuget-capture@5d3ef777"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "NuGet's publisher registration verifies the affected versions. Confidence reflects automated source review."
+      "confidence": "confirmed"
     },
     {
       "id": "dotnet.package.microsoft-aspnetcore-mvc.40feb4131c82.deprecated-2-2-0",
@@ -13816,9 +13878,9 @@
         {
           "title": "Microsoft.AspNetCore.Mvc NuGet registration",
           "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc/index.json",
-          "accessedAt": "2026-12-05",
-          "archivedAt": "2026-12-05",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.aspnetcore.mvc.json"
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7953531f4bc99de9d01559ad40b36bde76cff0d7/importer-evidence/reverify/2026-12-09/4b4e0c9d18a84d3fe012a77cd34a9a769725d45deb5425ed3b776645ad977ce7.snapshot"
         }
       ],
       "singleSource": {
@@ -13827,49 +13889,80 @@
       },
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "method": "imported",
         "importer": "dotnet-2",
         "checks": [
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "node-fetch@22.23.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "nuget-capture@5d3ef777"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "NuGet's publisher registration verifies the affected versions. Confidence reflects automated source review."
+      "confidence": "confirmed"
     },
     {
       "id": "dotnet.package.system-directoryservices-protocols.4a4b4d7269ff.deprecated-5-0-0",
@@ -14544,9 +14637,9 @@
         {
           "title": "System.Net.Http.Json NuGet registration",
           "url": "https://api.nuget.org/v3/registration5-gz-semver2/system.net.http.json/index.json",
-          "accessedAt": "2026-12-05",
-          "archivedAt": "2026-12-05",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/system.net.http.json.json"
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7953531f4bc99de9d01559ad40b36bde76cff0d7/importer-evidence/reverify/2026-12-09/dc87a78b4223eacfd7be5237e325d7708a4792a7d1a5ed5490aa1b7254c28d58.snapshot"
         }
       ],
       "singleSource": {
@@ -14555,49 +14648,80 @@
       },
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "method": "imported",
         "importer": "dotnet-2",
         "checks": [
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "node-fetch@22.23.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "nuget-capture@5d3ef777"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "NuGet's publisher registration verifies the affected versions. Confidence reflects automated source review."
+      "confidence": "confirmed"
     },
     {
       "id": "dotnet.package.system-net-http-json.35a823433f94.deprecated-5-0-0",
@@ -14621,9 +14745,9 @@
         {
           "title": "System.Net.Http.Json NuGet registration",
           "url": "https://api.nuget.org/v3/registration5-gz-semver2/system.net.http.json/index.json",
-          "accessedAt": "2026-12-05",
-          "archivedAt": "2026-12-05",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/system.net.http.json.json"
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7953531f4bc99de9d01559ad40b36bde76cff0d7/importer-evidence/reverify/2026-12-09/dc87a78b4223eacfd7be5237e325d7708a4792a7d1a5ed5490aa1b7254c28d58.snapshot"
         }
       ],
       "singleSource": {
@@ -14632,49 +14756,80 @@
       },
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "method": "imported",
         "importer": "dotnet-2",
         "checks": [
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "node-fetch@22.23.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "nuget-capture@5d3ef777"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "NuGet's publisher registration verifies the affected versions. Confidence reflects automated source review."
+      "confidence": "confirmed"
     },
     {
       "id": "dotnet.package.system-directoryservices.6652be7a735c.deprecated-5-0-0",
@@ -15932,9 +16087,9 @@
         {
           "title": "Microsoft.AspNetCore.Mvc.WebApiCompatShim NuGet registration",
           "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc.webapicompatshim/index.json",
-          "accessedAt": "2026-12-05",
-          "archivedAt": "2026-12-05",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.aspnetcore.mvc.webapicompatshim.json"
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7953531f4bc99de9d01559ad40b36bde76cff0d7/importer-evidence/reverify/2026-12-09/7ee65da6059276f47942c958328fc0894ad834d41f1f0a89d7cb1008607541f6.snapshot"
         }
       ],
       "singleSource": {
@@ -15943,49 +16098,80 @@
       },
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "method": "imported",
         "importer": "dotnet-2",
         "checks": [
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "node-fetch@22.23.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "nuget-capture@5d3ef777"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "NuGet's publisher registration verifies the affected versions. Confidence reflects automated source review."
+      "confidence": "confirmed"
     },
     {
       "id": "dotnet.package.microsoft-aspnetcore-mvc-webapicompatshim.c2e0e3363c2a.deprecated-2-2-0",
@@ -16009,9 +16195,9 @@
         {
           "title": "Microsoft.AspNetCore.Mvc.WebApiCompatShim NuGet registration",
           "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc.webapicompatshim/index.json",
-          "accessedAt": "2026-12-05",
-          "archivedAt": "2026-12-05",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.aspnetcore.mvc.webapicompatshim.json"
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7953531f4bc99de9d01559ad40b36bde76cff0d7/importer-evidence/reverify/2026-12-09/7ee65da6059276f47942c958328fc0894ad834d41f1f0a89d7cb1008607541f6.snapshot"
         }
       ],
       "singleSource": {
@@ -16020,49 +16206,80 @@
       },
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "method": "imported",
         "importer": "dotnet-2",
         "checks": [
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "node-fetch@22.23.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "nuget-capture@5d3ef777"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "NuGet's publisher registration verifies the affected versions. Confidence reflects automated source review."
+      "confidence": "confirmed"
     },
     {
       "id": "dotnet.package.microsoft-identity-web-certificateless.c4bd9761c73b.deprecated-1-24-0",
@@ -19464,9 +19681,9 @@
         {
           "title": "System.Resources.Extensions NuGet registration",
           "url": "https://api.nuget.org/v3/registration5-gz-semver2/system.resources.extensions/index.json",
-          "accessedAt": "2026-12-05",
-          "archivedAt": "2026-12-05",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/system.resources.extensions.json"
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7953531f4bc99de9d01559ad40b36bde76cff0d7/importer-evidence/reverify/2026-12-09/ec6e1c8c46e2a9b294a4895bf427f4d454cce79939c2a49a08d1c4d7a32efa84.snapshot"
         }
       ],
       "singleSource": {
@@ -19475,49 +19692,80 @@
       },
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "method": "imported",
         "importer": "dotnet-2",
         "checks": [
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "node-fetch@22.23.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "nuget-capture@5d3ef777"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "NuGet's publisher registration verifies the affected versions. Confidence reflects automated source review."
+      "confidence": "confirmed"
     },
     {
       "id": "dotnet.package.microsoft-aspnetcore-mvc-versioning-apiexplorer.a6a77fe36109.deprecated",
@@ -24536,9 +24784,9 @@
         {
           "title": "Microsoft.AspNetCore.HostFiltering NuGet registration",
           "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.hostfiltering/index.json",
-          "accessedAt": "2026-12-05",
-          "archivedAt": "2026-12-05",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.aspnetcore.hostfiltering.json"
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7953531f4bc99de9d01559ad40b36bde76cff0d7/importer-evidence/reverify/2026-12-09/32d21e58e84974a53c5519a2f0ffec0e9fec2e13a8638e10b9ae9a0c9ecc7f3b.snapshot"
         }
       ],
       "singleSource": {
@@ -24547,49 +24795,80 @@
       },
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "method": "imported",
         "importer": "dotnet-2",
         "checks": [
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "node-fetch@22.23.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "nuget-capture@5d3ef777"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "NuGet's publisher registration verifies the affected versions. Confidence reflects automated source review."
+      "confidence": "confirmed"
     },
     {
       "id": "dotnet.package.microsoft-extensions-hosting-windowsservices.84b3e787c18d.deprecated-3-0-0",
@@ -27211,9 +27490,9 @@
         {
           "title": "Quartz.Extensions.DependencyInjection NuGet registration",
           "url": "https://api.nuget.org/v3/registration5-gz-semver2/quartz.extensions.dependencyinjection/index.json",
-          "accessedAt": "2026-12-05",
-          "archivedAt": "2026-12-05",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/quartz.extensions.dependencyinjection.json"
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7953531f4bc99de9d01559ad40b36bde76cff0d7/importer-evidence/reverify/2026-12-09/efcea2a80f21e1af6fb19299280a4d69e0a65d8ee89a65420c08ad89fb10880c.snapshot"
         }
       ],
       "singleSource": {
@@ -27222,49 +27501,80 @@
       },
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "method": "imported",
         "importer": "dotnet-2",
         "checks": [
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "node-fetch@22.23.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "nuget-capture@5d3ef777"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "NuGet's publisher registration verifies the affected versions. Confidence reflects automated source review."
+      "confidence": "confirmed"
     },
     {
       "id": "dotnet.package.microsoft-aspnetcore-signalr.5841b2d70596.deprecated-1-1-0",
@@ -27288,9 +27598,9 @@
         {
           "title": "Microsoft.AspNetCore.SignalR NuGet registration",
           "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.signalr/index.json",
-          "accessedAt": "2026-12-05",
-          "archivedAt": "2026-12-05",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.aspnetcore.signalr.json"
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7953531f4bc99de9d01559ad40b36bde76cff0d7/importer-evidence/reverify/2026-12-09/3c609ea8dd195cfeef9f74e593e5b839efa6076585c330b938de98520590d6fe.snapshot"
         }
       ],
       "singleSource": {
@@ -27299,49 +27609,80 @@
       },
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "method": "imported",
         "importer": "dotnet-2",
         "checks": [
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "node-fetch@22.23.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "nuget-capture@5d3ef777"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "NuGet's publisher registration verifies the affected versions. Confidence reflects automated source review."
+      "confidence": "confirmed"
     },
     {
       "id": "dotnet.package.specflow-tools-msbuild-generation.a12403999abb.deprecated",
@@ -27478,9 +27819,9 @@
         {
           "title": "Microsoft.AspNetCore.OData NuGet registration",
           "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.odata/index.json",
-          "accessedAt": "2026-12-05",
-          "archivedAt": "2026-12-05",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.aspnetcore.odata.json"
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7953531f4bc99de9d01559ad40b36bde76cff0d7/importer-evidence/reverify/2026-12-09/12626f814ed2f8393982fa5b7263f28d66a114d5b16b61f1be6937306c00ac17.snapshot"
         }
       ],
       "singleSource": {
@@ -27489,49 +27830,80 @@
       },
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "method": "imported",
         "importer": "dotnet-2",
         "checks": [
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "node-fetch@22.23.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "nuget-capture@5d3ef777"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "NuGet's publisher registration verifies the affected versions. Confidence reflects automated source review."
+      "confidence": "confirmed"
     },
     {
       "id": "dotnet.package.nservicebus.deprecated-7-2-1",
@@ -28002,9 +28374,9 @@
         {
           "title": "Quartz.Extensions.Hosting NuGet registration",
           "url": "https://api.nuget.org/v3/registration5-gz-semver2/quartz.extensions.hosting/index.json",
-          "accessedAt": "2026-12-05",
-          "archivedAt": "2026-12-05",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/quartz.extensions.hosting.json"
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7953531f4bc99de9d01559ad40b36bde76cff0d7/importer-evidence/reverify/2026-12-09/2125ab657d1571c5a73390ed3daaddd88df599608f9bf30c84a9c5bffe4f9f2c.snapshot"
         }
       ],
       "singleSource": {
@@ -28013,49 +28385,80 @@
       },
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "method": "imported",
         "importer": "dotnet-2",
         "checks": [
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "node-fetch@22.23.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "nuget-capture@5d3ef777"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "NuGet's publisher registration verifies the affected versions. Confidence reflects automated source review."
+      "confidence": "confirmed"
     },
     {
       "id": "dotnet.package.microsoft-aspnetcore-components-webassembly.4a94ff8b65d5.deprecated-5-0-0",
@@ -30106,9 +30509,9 @@
         {
           "title": "TestableIO.System.IO.Abstractions.Wrappers NuGet registration",
           "url": "https://api.nuget.org/v3/registration5-gz-semver2/testableio.system.io.abstractions.wrappers/index.json",
-          "accessedAt": "2026-12-05",
-          "archivedAt": "2026-12-05",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/testableio.system.io.abstractions.wrappers.json"
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7953531f4bc99de9d01559ad40b36bde76cff0d7/importer-evidence/reverify/2026-12-09/3eb26946b0a2721954b52a87de898e7028ae95ceff0b0086224cc10576977751.snapshot"
         }
       ],
       "singleSource": {
@@ -30117,49 +30520,80 @@
       },
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "method": "imported",
         "importer": "dotnet-2",
         "checks": [
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "node-fetch@22.23.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "nuget-capture@5d3ef777"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "NuGet's publisher registration verifies the affected versions. Confidence reflects automated source review."
+      "confidence": "confirmed"
     },
     {
       "id": "dotnet.package.microsoft-azure-signalr.e500124564ff.deprecated-1-0-0",
@@ -30188,9 +30622,9 @@
         {
           "title": "Microsoft.Azure.SignalR NuGet registration",
           "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.azure.signalr/index.json",
-          "accessedAt": "2026-12-05",
-          "archivedAt": "2026-12-05",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.azure.signalr.json"
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7953531f4bc99de9d01559ad40b36bde76cff0d7/importer-evidence/reverify/2026-12-09/422e485ae073b2f651892568f2239f48afd75eb16c791403bd310edddf4d0a4d.snapshot"
         }
       ],
       "singleSource": {
@@ -30199,49 +30633,80 @@
       },
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "method": "imported",
         "importer": "dotnet-2",
         "checks": [
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "node-fetch@22.23.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "nuget-capture@5d3ef777"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "NuGet's publisher registration verifies the affected versions. Confidence reflects automated source review."
+      "confidence": "confirmed"
     },
     {
       "id": "dotnet.package.microsoft-entityframeworkcore-relational-design.e3842471703a.deprecated",
@@ -30810,9 +31275,9 @@
         {
           "title": "TestableIO.System.IO.Abstractions NuGet registration",
           "url": "https://api.nuget.org/v3/registration5-gz-semver2/testableio.system.io.abstractions/index.json",
-          "accessedAt": "2026-12-05",
-          "archivedAt": "2026-12-05",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/testableio.system.io.abstractions.json"
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7953531f4bc99de9d01559ad40b36bde76cff0d7/importer-evidence/reverify/2026-12-09/f15501e12d31b19f75ae4105873b8bcfad355871baa4c95456cf072db846bfd9.snapshot"
         }
       ],
       "singleSource": {
@@ -30821,49 +31286,80 @@
       },
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "method": "imported",
         "importer": "dotnet-2",
         "checks": [
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "node-fetch@22.23.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "nuget-capture@5d3ef777"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "NuGet's publisher registration verifies the affected versions. Confidence reflects automated source review."
+      "confidence": "confirmed"
     },
     {
       "id": "dotnet.package.microsoft-netcore-analyzers.e0537fdec3ff.deprecated-3-3-2",
@@ -33183,9 +33679,9 @@
         {
           "title": "Microsoft.Extensions.ServiceDiscovery NuGet registration",
           "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.extensions.servicediscovery/index.json",
-          "accessedAt": "2026-12-05",
-          "archivedAt": "2026-12-05",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.extensions.servicediscovery.json"
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7953531f4bc99de9d01559ad40b36bde76cff0d7/importer-evidence/reverify/2026-12-09/b32ffd15b38c3bfbe905a59e86a1e7e9f72843ae658a0a0974ba5dd4237fa263.snapshot"
         }
       ],
       "singleSource": {
@@ -33194,49 +33690,80 @@
       },
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "method": "imported",
         "importer": "dotnet-2",
         "checks": [
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "node-fetch@22.23.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "nuget-capture@5d3ef777"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "NuGet's publisher registration verifies the affected versions. Confidence reflects automated source review."
+      "confidence": "confirmed"
     },
     {
       "id": "dotnet.package.microsoft-rest-clientruntime-azure-authentication.77d9fd228162.deprecated",
@@ -33382,9 +33909,9 @@
         {
           "title": "Microsoft.Extensions.ServiceDiscovery.Abstractions NuGet registration",
           "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.extensions.servicediscovery.abstractions/index.json",
-          "accessedAt": "2026-12-05",
-          "archivedAt": "2026-12-05",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.extensions.servicediscovery.abstractions.json"
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7953531f4bc99de9d01559ad40b36bde76cff0d7/importer-evidence/reverify/2026-12-09/9db228fe494330e6ba34476dcfe720dd325a3e078b9b30700ecbe71e62777be6.snapshot"
         }
       ],
       "singleSource": {
@@ -33393,49 +33920,80 @@
       },
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "method": "imported",
         "importer": "dotnet-2",
         "checks": [
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "node-fetch@22.23.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "nuget-capture@5d3ef777"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "NuGet's publisher registration verifies the affected versions. Confidence reflects automated source review."
+      "confidence": "confirmed"
     },
     {
       "id": "dotnet.package.microsoft-codeanalysis-versioncheckanalyzer.1ece38bdf7ac.deprecated-3-3-2",
@@ -35655,9 +36213,9 @@
         {
           "title": "Microsoft.AspNetCore.HttpsPolicy NuGet registration",
           "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.httpspolicy/index.json",
-          "accessedAt": "2026-12-05",
-          "archivedAt": "2026-12-05",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.aspnetcore.httpspolicy.json"
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7953531f4bc99de9d01559ad40b36bde76cff0d7/importer-evidence/reverify/2026-12-09/16f5f0347b282712343310096878eb809e5b8519f334b0b9c7818f57d5f12186.snapshot"
         }
       ],
       "singleSource": {
@@ -35666,49 +36224,80 @@
       },
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "method": "imported",
         "importer": "dotnet-2",
         "checks": [
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "node-fetch@22.23.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "nuget-capture@5d3ef777"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "NuGet's publisher registration verifies the affected versions. Confidence reflects automated source review."
+      "confidence": "confirmed"
     },
     {
       "id": "dotnet.package.app-metrics-formatters-json.3476e3360112.deprecated",
@@ -36170,9 +36759,9 @@
         {
           "title": "Microsoft.Extensions.ApiDescription.Client NuGet registration page",
           "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.extensions.apidescription.client/page/9.0.0-preview.4.24267.6/11.0.0-preview.7.26381.103.json",
-          "accessedAt": "2026-12-05",
-          "archivedAt": "2026-12-05",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.extensions.apidescription.client.json"
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7953531f4bc99de9d01559ad40b36bde76cff0d7/importer-evidence/reverify/2026-12-09/4e81a376e5aea0e7e1b58d6a4fa2e4472ba90a95cfe57f9621e1d5b199ac9bc7.snapshot"
         }
       ],
       "singleSource": {
@@ -36181,49 +36770,80 @@
       },
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "method": "imported",
         "importer": "dotnet-2",
         "checks": [
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "node-fetch@22.23.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "nuget-capture@5d3ef777"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "NuGet's publisher registration verifies the affected versions. Confidence reflects automated source review."
+      "confidence": "confirmed"
     },
     {
       "id": "dotnet.package.microsoft-extensions-apidescription-client.1d145db6142f.deprecated-3-0-0",
@@ -36466,9 +37086,9 @@
         {
           "title": "System.Speech NuGet registration",
           "url": "https://api.nuget.org/v3/registration5-gz-semver2/system.speech/index.json",
-          "accessedAt": "2026-12-05",
-          "archivedAt": "2026-12-05",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/system.speech.json"
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7953531f4bc99de9d01559ad40b36bde76cff0d7/importer-evidence/reverify/2026-12-09/64b06801ed7811b4b6e0aa262ca493c7fd5f0e7f0a099eed0a610b76a18b7bfa.snapshot"
         }
       ],
       "singleSource": {
@@ -36477,49 +37097,80 @@
       },
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "method": "imported",
         "importer": "dotnet-2",
         "checks": [
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "node-fetch@22.23.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "nuget-capture@5d3ef777"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "NuGet's publisher registration verifies the affected versions. Confidence reflects automated source review."
+      "confidence": "confirmed"
     },
     {
       "id": "dotnet.package.openiddict-abstractions.f17dcf486692.deprecated-1-0-0",
@@ -39060,9 +39711,9 @@
         {
           "title": "Quartz.Serialization.Json NuGet registration",
           "url": "https://api.nuget.org/v3/registration5-gz-semver2/quartz.serialization.json/index.json",
-          "accessedAt": "2026-12-05",
-          "archivedAt": "2026-12-05",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/quartz.serialization.json.json"
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7953531f4bc99de9d01559ad40b36bde76cff0d7/importer-evidence/reverify/2026-12-09/ab3167f3fd965e1a607031532ffd30aeb92ed9e0da4a0cce8a9eae48589af962.snapshot"
         }
       ],
       "singleSource": {
@@ -39071,49 +39722,80 @@
       },
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "method": "imported",
         "importer": "dotnet-2",
         "checks": [
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "node-fetch@22.23.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "nuget-capture@5d3ef777"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "NuGet's publisher registration verifies the affected versions. Confidence reflects automated source review."
+      "confidence": "confirmed"
     },
     {
       "id": "dotnet.package.app-metrics-aspnetcore-abstractions.d0fde9866e6c.deprecated",
@@ -51355,9 +52037,9 @@
         {
           "title": "AsyncKeyedLock NuGet registration",
           "url": "https://api.nuget.org/v3/registration5-gz-semver2/asynckeyedlock/index.json",
-          "accessedAt": "2026-12-05",
-          "archivedAt": "2026-12-05",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/asynckeyedlock.json"
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7953531f4bc99de9d01559ad40b36bde76cff0d7/importer-evidence/reverify/2026-12-09/c9eff65d1115393b799d59dad1517f600bc23f93b8ebb3f01617a3050a69d975.snapshot"
         }
       ],
       "singleSource": {
@@ -51366,49 +52048,80 @@
       },
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "method": "imported",
         "importer": "dotnet-2",
         "checks": [
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "node-fetch@22.23.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "nuget-capture@5d3ef777"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "NuGet's publisher registration verifies the affected versions. Confidence reflects automated source review."
+      "confidence": "confirmed"
     },
     {
       "id": "dotnet.package.system-linq-dynamic.b71044c66c36.deprecated",
@@ -54521,9 +55234,9 @@
         {
           "title": "Microsoft.NET.Sdk.Razor NuGet registration",
           "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.net.sdk.razor/index.json",
-          "accessedAt": "2026-12-05",
-          "archivedAt": "2026-12-05",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.net.sdk.razor.json"
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7953531f4bc99de9d01559ad40b36bde76cff0d7/importer-evidence/reverify/2026-12-09/073d2673de97cb4674b50180b7cce32dec9004c1b4454fc892b8bb4944df83c9.snapshot"
         }
       ],
       "singleSource": {
@@ -54532,49 +55245,80 @@
       },
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "method": "imported",
         "importer": "dotnet-2",
         "checks": [
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "node-fetch@22.23.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "nuget-capture@5d3ef777"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "NuGet's publisher registration verifies the affected versions. Confidence reflects automated source review."
+      "confidence": "confirmed"
     },
     {
       "id": "dotnet.package.microsoft-net-sdk-razor.ce48d001e897.deprecated-3-0-0",
@@ -54598,9 +55342,9 @@
         {
           "title": "Microsoft.NET.Sdk.Razor NuGet registration",
           "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.net.sdk.razor/index.json",
-          "accessedAt": "2026-12-05",
-          "archivedAt": "2026-12-05",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.net.sdk.razor.json"
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7953531f4bc99de9d01559ad40b36bde76cff0d7/importer-evidence/reverify/2026-12-09/073d2673de97cb4674b50180b7cce32dec9004c1b4454fc892b8bb4944df83c9.snapshot"
         }
       ],
       "singleSource": {
@@ -54609,49 +55353,80 @@
       },
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "method": "imported",
         "importer": "dotnet-2",
         "checks": [
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "node-fetch@22.23.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "nuget-capture@5d3ef777"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "NuGet's publisher registration verifies the affected versions. Confidence reflects automated source review."
+      "confidence": "confirmed"
     },
     {
       "id": "dotnet.package.kubernetesclient-models.ca4dfd8fc12e.deprecated-12-0-16",
@@ -55569,9 +56344,9 @@
         {
           "title": "System.Formats.Cbor NuGet registration",
           "url": "https://api.nuget.org/v3/registration5-gz-semver2/system.formats.cbor/index.json",
-          "accessedAt": "2026-12-05",
-          "archivedAt": "2026-12-05",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/system.formats.cbor.json"
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7953531f4bc99de9d01559ad40b36bde76cff0d7/importer-evidence/reverify/2026-12-09/2fa6b2b628b385a0029a8ec15561e2130f59c9dbce3ae56fc248c16c55b4cd9d.snapshot"
         }
       ],
       "singleSource": {
@@ -55580,49 +56355,80 @@
       },
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "method": "imported",
         "importer": "dotnet-2",
         "checks": [
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "node-fetch@22.23.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "nuget-capture@5d3ef777"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "NuGet's publisher registration verifies the affected versions. Confidence reflects automated source review."
+      "confidence": "confirmed"
     },
     {
       "id": "dotnet.package.npgsql-entityframeworkcore-postgresql-design.79e4b9f0501d.deprecated",
@@ -55980,7 +56786,7 @@
         {
           "title": "Serilog.Sinks.ColoredConsole NuGet registration",
           "url": "https://api.nuget.org/v3/registration5-gz-semver2/serilog.sinks.coloredconsole/index.json",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-09",
           "archivedAt": "2026-12-05",
           "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/serilog.sinks.coloredconsole.json"
         }
@@ -55991,49 +56797,80 @@
       },
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "method": "imported",
         "importer": "dotnet-2",
         "checks": [
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "node-fetch@22.23.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "nuget-capture@5d3ef777"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "NuGet's publisher registration verifies the affected versions. Confidence reflects automated source review."
+      "confidence": "confirmed"
     },
     {
       "id": "dotnet.package.nuget-core.4126b2f538dc.deprecated",
@@ -62228,9 +63065,9 @@
         {
           "title": "Microsoft.GameInput NuGet registration",
           "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.gameinput/index.json",
-          "accessedAt": "2026-12-05",
-          "archivedAt": "2026-12-05",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.gameinput.json"
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7953531f4bc99de9d01559ad40b36bde76cff0d7/importer-evidence/reverify/2026-12-09/b2a99201251bd4c82dfa613077ee09a8c45c74169491a926cf6ea1db658933dd.snapshot"
         }
       ],
       "singleSource": {
@@ -62239,49 +63076,80 @@
       },
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "method": "imported",
         "importer": "dotnet-2",
         "checks": [
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "node-fetch@22.23.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "nuget-capture@5d3ef777"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "NuGet's publisher registration verifies the affected versions. Confidence reflects automated source review."
+      "confidence": "confirmed"
     },
     {
       "id": "dotnet.package.opentk.deprecated-4-9-1",
@@ -68459,9 +69327,9 @@
         {
           "title": "Finbuckle.MultiTenant NuGet registration",
           "url": "https://api.nuget.org/v3/registration5-gz-semver2/finbuckle.multitenant/index.json",
-          "accessedAt": "2026-12-05",
-          "archivedAt": "2026-12-05",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/finbuckle.multitenant.json"
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7953531f4bc99de9d01559ad40b36bde76cff0d7/importer-evidence/reverify/2026-12-09/203943369b2bc19cc07e9f695f683693054f89ace3c0ce6fd29e7d9d17234301.snapshot"
         }
       ],
       "singleSource": {
@@ -68470,49 +69338,80 @@
       },
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "method": "imported",
         "importer": "dotnet-2",
         "checks": [
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "node-fetch@22.23.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "nuget-capture@5d3ef777"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "NuGet's publisher registration verifies the affected versions. Confidence reflects automated source review."
+      "confidence": "confirmed"
     },
     {
       "id": "dotnet.package.anthropic.deprecated-0-1-0",
@@ -68986,9 +69885,9 @@
         {
           "title": "PDFtoImage NuGet registration",
           "url": "https://api.nuget.org/v3/registration5-gz-semver2/pdftoimage/index.json",
-          "accessedAt": "2026-12-05",
-          "archivedAt": "2026-12-05",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/pdftoimage.json"
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7953531f4bc99de9d01559ad40b36bde76cff0d7/importer-evidence/reverify/2026-12-09/644a36bf351b8dd534922da5672e7e412105ea3c07deb831003336aceec87e9a.snapshot"
         }
       ],
       "singleSource": {
@@ -68997,49 +69896,80 @@
       },
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "method": "imported",
         "importer": "dotnet-2",
         "checks": [
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "node-fetch@22.23.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "nuget-capture@5d3ef777"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "NuGet's publisher registration verifies the affected versions. Confidence reflects automated source review."
+      "confidence": "confirmed"
     },
     {
       "id": "dotnet.package.simpleinjector-integration-web.744d88088fae.deprecated-5-4-6",
@@ -70851,9 +71781,9 @@
         {
           "title": "Finbuckle.MultiTenant.AspNetCore NuGet registration",
           "url": "https://api.nuget.org/v3/registration5-gz-semver2/finbuckle.multitenant.aspnetcore/index.json",
-          "accessedAt": "2026-12-05",
-          "archivedAt": "2026-12-05",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/finbuckle.multitenant.aspnetcore.json"
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7953531f4bc99de9d01559ad40b36bde76cff0d7/importer-evidence/reverify/2026-12-09/8c7cacaede495f0a5a6a7eef3cf0088702a5e465adbe07c99cae8a803063232f.snapshot"
         }
       ],
       "singleSource": {
@@ -70862,49 +71792,80 @@
       },
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "method": "imported",
         "importer": "dotnet-2",
         "checks": [
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "node-fetch@22.23.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "nuget-capture@5d3ef777"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "NuGet's publisher registration verifies the affected versions. Confidence reflects automated source review."
+      "confidence": "confirmed"
     },
     {
       "id": "dotnet.package.wiseprogress-frameworkcore.da7001417cb9.deprecated",
@@ -76264,9 +77225,9 @@
         {
           "title": "NCalcSync NuGet registration",
           "url": "https://api.nuget.org/v3/registration5-gz-semver2/ncalcsync/index.json",
-          "accessedAt": "2026-12-05",
-          "archivedAt": "2026-12-05",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/ncalcsync.json"
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7953531f4bc99de9d01559ad40b36bde76cff0d7/importer-evidence/reverify/2026-12-09/f4184e1ff045a9bd6e2a02805c16da693770cc3496f85c65d1dac69ddf411946.snapshot"
         }
       ],
       "singleSource": {
@@ -76275,49 +77236,80 @@
       },
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "method": "imported",
         "importer": "dotnet-2",
         "checks": [
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "node-fetch@22.23.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "nuget-capture@5d3ef777"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "NuGet's publisher registration verifies the affected versions. Confidence reflects automated source review."
+      "confidence": "confirmed"
     },
     {
       "id": "dotnet.package.ximage-ocr.f2dc49f944e1.deprecated-12-1-7-4",
@@ -81306,9 +82298,9 @@
         {
           "title": "Microsoft.ILVerification NuGet registration",
           "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.ilverification/index.json",
-          "accessedAt": "2026-12-05",
-          "archivedAt": "2026-12-05",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.ilverification.json"
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7953531f4bc99de9d01559ad40b36bde76cff0d7/importer-evidence/reverify/2026-12-09/19be4edb4ae520a571369ba9edb7c74c397374982a001b22843ca961eda9d66e.snapshot"
         }
       ],
       "singleSource": {
@@ -81317,49 +82309,80 @@
       },
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
         "method": "imported",
         "importer": "dotnet-2",
         "checks": [
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "node-fetch@22.23.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "nuget-capture@5d3ef777"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "NuGet's publisher registration verifies the affected versions. Confidence reflects automated source review."
+      "confidence": "confirmed"
     },
     {
       "id": "dotnet.package.runtime-win10-x64-microsoft-net-uwpcoreruntimesdk.069800d9cb4b.deprecated-2-2-2",

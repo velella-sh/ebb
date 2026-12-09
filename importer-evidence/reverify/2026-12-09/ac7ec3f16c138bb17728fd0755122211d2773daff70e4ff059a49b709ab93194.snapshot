@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+    <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>MariaDB on Amazon RDS versions - Amazon Relational Database Service</title><meta name="viewport" content="width=device-width,initial-scale=1" /><meta name="assets_root" content="/assets" /><meta name="target_state" content="MariaDB.Concepts.VersionMgmt" /><meta name="default_state" content="MariaDB.Concepts.VersionMgmt" /><link rel="icon" type="image/ico" href="/assets/images/favicon.ico" /><link rel="shortcut icon" type="image/ico" href="/assets/images/favicon.ico" /><link rel="canonical" href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html" /><link rel="alternate" type="text/markdown" href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.md" title="Markdown version" /><meta name="description" content="Learn about Amazon RDS for MariaDB versions." /><meta name="deployment_region" content="IAD" /><meta name="product" content="Amazon Relational Database Service" /><meta name="guide" content="User Guide" /><meta name="abstract" content="Amazon Web Services (AWS) documentation to help you set up, operate, and scale a relational database in the AWS Cloud using Amazon Relational Database Service (Amazon RDS). You can create DB instances that run Amazon Aurora, MariaDB, Microsoft SQL Server, MySQL, Oracle, and PostgreSQL." /><meta name="guide-locale" content="en_us" /><meta name="tocs" content="toc-contents.json" /><link rel="canonical" href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html" /><link rel="alternate" href="https://docs.aws.amazon.com/id_id/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html" hreflang="id-id" /><link rel="alternate" href="https://docs.aws.amazon.com/id_id/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html" hreflang="id" /><link rel="alternate" href="https://docs.aws.amazon.com/de_de/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html" hreflang="de-de" /><link rel="alternate" href="https://docs.aws.amazon.com/de_de/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html" hreflang="de" /><link rel="alternate" href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html" hreflang="en-us" /><link rel="alternate" href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html" hreflang="en" /><link rel="alternate" href="https://docs.aws.amazon.com/es_es/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html" hreflang="es-es" /><link rel="alternate" href="https://docs.aws.amazon.com/es_es/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html" hreflang="es" /><link rel="alternate" href="https://docs.aws.amazon.com/fr_fr/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html" hreflang="fr-fr" /><link rel="alternate" href="https://docs.aws.amazon.com/fr_fr/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html" hreflang="fr" /><link rel="alternate" href="https://docs.aws.amazon.com/it_it/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html" hreflang="it-it" /><link rel="alternate" href="https://docs.aws.amazon.com/it_it/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html" hreflang="it" /><link rel="alternate" href="https://docs.aws.amazon.com/ja_jp/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html" hreflang="ja-jp" /><link rel="alternate" href="https://docs.aws.amazon.com/ja_jp/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html" hreflang="ja" /><link rel="alternate" href="https://docs.aws.amazon.com/ko_kr/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html" hreflang="ko-kr" /><link rel="alternate" href="https://docs.aws.amazon.com/ko_kr/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html" hreflang="ko" /><link rel="alternate" href="https://docs.aws.amazon.com/pt_br/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html" hreflang="pt-br" /><link rel="alternate" href="https://docs.aws.amazon.com/pt_br/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html" hreflang="pt" /><link rel="alternate" href="https://docs.aws.amazon.com/zh_cn/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html" hreflang="zh-cn" /><link rel="alternate" href="https://docs.aws.amazon.com/zh_tw/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html" hreflang="zh-tw" /><link rel="alternate" href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html" hreflang="x-default" /><meta name="feedback-item" content="RDS" /><meta name="this_doc_product" content="Amazon Relational Database Service" /><meta name="this_doc_guide" content="User Guide" /><head xmlns="http://www.w3.org/1999/xhtml"> <script defer="" src="/assets/r/awsdocs-doc-page.2.0.0.js"></script><link href="/assets/r/awsdocs-doc-page.2.0.0.css" rel="stylesheet"/></head>
+<script defer="" id="awsc-panorama-bundle" type="text/javascript" src="https://prod.pa.cdn.uis.awsstatic.com/panorama-nav-init.js" data-config="{'appEntity':'aws-documentation','region':'us-east-1','service':'rds'}"></script><meta id="panorama-serviceSubSection" value="User Guide" /><meta id="panorama-serviceConsolePage" value="MariaDB on Amazon RDS versions" /></head><body class="awsdocs awsui"><div class="awsdocs-container"><p><a href="MariaDB.Concepts.VersionMgmt.md">View a markdown version of this page</a></p><awsdocs-header></awsdocs-header><awsui-app-layout id="app-layout" class="awsui-util-no-gutters" ng-controller="ContentController as $ctrl" header-selector="awsdocs-header" navigation-hide="false" navigation-width="$ctrl.navWidth" navigation-open="$ctrl.navOpen" navigation-change="$ctrl.onNavChange($event)" tools-hide="$ctrl.hideTools" tools-width="$ctrl.toolsWidth" tools-open="$ctrl.toolsOpen" tools-change="$ctrl.onToolsChange($event)"><div id="guide-toc" dom-region="navigation"><awsdocs-toc></awsdocs-toc></div><div id="main-column" dom-region="content" tabindex="-1"><awsdocs-view class="awsdocs-view"><div id="awsdocs-content"><head><title>MariaDB on Amazon RDS versions - Amazon Relational Database Service</title><meta name="pdf" content="/pdfs/AmazonRDS/latest/UserGuide/rds-ug.pdf#MariaDB.Concepts.VersionMgmt" /><meta name="rss" content="rdsupdates.rss" /><meta name="forums" content="https://repost.aws/tags/TAsibBK6ZeQYihN9as4S_psg" /><meta name="feedback" content="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=RDS&amp;topic_url=https://docs.aws.amazon.com/en_us/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html" /><meta name="feedback-yes" content="feedbackyes.html?topic_url=https://docs.aws.amazon.com/en_us/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html" /><meta name="feedback-no" content="feedbackno.html?topic_url=https://docs.aws.amazon.com/en_us/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html" /><meta name="keywords" content="Amazon Relational Database Service,RDS,DB Instance" /><script type="application/ld+json">
+{
+    "@context" : "https://schema.org",
+    "@type" : "BreadcrumbList",
+    "itemListElement" : [
+      {
+        "@type" : "ListItem",
+        "position" : 1,
+        "name" : "AWS",
+        "item" : "https://aws.amazon.com"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 2,
+        "name" : "Amazon RDS",
+        "item" : "https://docs.aws.amazon.com/rds/index.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 3,
+        "name" : "User Guide",
+        "item" : "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 4,
+        "name" : "Amazon RDS for MariaDB",
+        "item" : "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_MariaDB.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 5,
+        "name" : "MariaDB on Amazon RDS versions",
+        "item" : "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_MariaDB.html"
+      }
+    ]
+}
+</script></head><body><div id="main"><div style="display: none"><a href="/pdfs/AmazonRDS/latest/UserGuide/rds-ug.pdf#MariaDB.Concepts.VersionMgmt" target="_blank" rel="noopener noreferrer" title="Open PDF"></a></div><div id="breadcrumbs" class="breadcrumb"><a href="/index.html">Documentation</a><a href="/rds/index.html">Amazon RDS</a><a href="Welcome.html">User Guide</a></div><div id="page-toc-src"><a href="#MariaDB.Concepts.VersionMgmt.VersionCurrencyTimelines">Version currency timelines</a><a href="#MariaDB.Concepts.VersionMgmt.Supported">Supported MariaDB
+                minor versions</a><a href="#MariaDB.Concepts.VersionMgmt.ReleaseCalendar">Supported
+                MariaDB major versions</a><a href="#mariadb-working-with-the-database-preview-environment">The
+                Database Preview environment</a><a href="#mariadb-preview-environment-version-12-3">MariaDB version 12.3.1 in the Database Preview environment</a><a href="#MariaDB.Concepts.DeprecatedVersions">Deprecated MariaDB versions</a></div><div id="main-content" class="awsui-util-container"><div id="main-col-body"><awsdocs-language-banner data-service="$ctrl.pageService"></awsdocs-language-banner><h1 class="topictitle" id="MariaDB.Concepts.VersionMgmt">MariaDB on Amazon RDS versions</h1><div class="awsdocs-page-header-container"><awsdocs-page-header></awsdocs-page-header><awsdocs-filter-selector id="awsdocs-filter-selector"></awsdocs-filter-selector></div><p>For MariaDB, version numbers are organized as version X.Y.Z. In Amazon RDS terminology, X.Y
+        denotes the major version, and Z is the minor version number. For Amazon RDS implementations, a
+        version change is considered major if the major version number changes, for example going
+        from version 10.5 to 10.6. A version change is considered minor if only the minor version
+        number changes, for example going from version 10.6.14 to 10.6.16.</p><div class="highlights" id="inline-topiclist"><h2 class="awsdocs-topiclist-title">Topics</h2><ul><li><p><a href="#MariaDB.Concepts.VersionMgmt.VersionCurrencyTimelines">Version currency timelines</a></p></li><li><p><a href="#MariaDB.Concepts.VersionMgmt.Supported">Supported MariaDB minor versions on Amazon RDS</a></p></li><li><p><a href="#MariaDB.Concepts.VersionMgmt.ReleaseCalendar">Supported MariaDB major versions on Amazon RDS</a></p></li><li><p><a href="#mariadb-working-with-the-database-preview-environment">Working with the Database Preview environment</a></p></li><li><p><a href="#mariadb-preview-environment-version-12-3">MariaDB version 12.3.1 in the Database Preview environment</a></p></li><li><p><a href="#MariaDB.Concepts.DeprecatedVersions">Deprecated versions for Amazon RDS for MariaDB</a></p></li></ul></div>
+        <h2 id="MariaDB.Concepts.VersionMgmt.VersionCurrencyTimelines">Version currency timelines</h2>
+        
+        <p>RDS for MariaDB tracks community database engine releases on a defined cadence. These
+            version currency timelines are published to give you transparency into that cadence.
+            You can use these timelines to:</p>
+        <div class="itemizedlist">
+             
+             
+        <ul class="itemizedlist"><li class="listitem">
+                <p>Plan major version upgrades and estimate when a new RDS for MariaDB major
+                    version will be available.</p>
+            </li><li class="listitem">
+                <p>Schedule minor version upgrades during your maintenance windows.</p>
+            </li></ul></div>
+        <p>The following table lists the version currency timelines for RDS for MariaDB.</p>
+        <div class="table-container" id="rds-mariadb-version-currency-timelines"><div class="table-contents disable-scroll"><table id="d0e1"><thead>
+                    <tr>
+                        <th>Release type</th>
+                        <th>Timelines</th>
+                    </tr>
+                </thead>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>Major versions</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>Within 3 months of the community release of the first patch version</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>Minor versions</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>Within 30 days of the community release</p>
+                        </td>
+                    </tr>
+                </table></div></div>
+     
+        <h2 id="MariaDB.Concepts.VersionMgmt.Supported">Supported MariaDB minor versions on Amazon RDS</h2>
+        
+        <p>Amazon RDS currently supports the following minor versions of MariaDB. </p>
+        
+        <div class="awsdocs-note"><div class="awsdocs-note-title"><awsui-icon name="status-info" variant="link"></awsui-icon><div class="awsdocs-block-title">Note</div></div><div class="awsdocs-note-text"><p>Dates with only a month and a year are approximate and are updated with an exact date when it’s known.</p></div></div>
+        
+        <p>The following table shows the minor versions of MariaDB 12.3 that Amazon RDS currently
+            supports. </p>
+        <div class="table-container" id="rds-mariadb-version-12-3-reference"><div class="table-contents disable-scroll"><table id="d0e2"><thead>
+                    <tr>
+                        <th>MariaDB engine version</th>
+                        <th>Community release date</th>
+                        <th>RDS release date</th>
+                        <th>RDS end of standard support date</th>
+                    </tr>
+                </thead>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>12.3.3</p>
+                        </td>
+                        <td tabindex="-1">24 August 2026</td>
+                        <td tabindex="-1">
+                            <p>4 September 2026</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>September 2027</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>12.3.2</p>
+                        </td>
+                        <td tabindex="-1">28 May 2026</td>
+                        <td tabindex="-1">
+                            <p>7 August 2026</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>August 2027</p>
+                        </td>
+                    </tr>
+                </table></div></div>
+
+        <p>The following table shows the minor versions of MariaDB 11.8 that Amazon RDS currently
+            supports. </p>
+        <div class="table-container" id="rds-mariadb-version-11-8-reference"><div class="table-contents disable-scroll"><table id="d0e3"><thead>
+                    <tr>
+                        <th>MariaDB engine version</th>
+                        <th>Community release date</th>
+                        <th>RDS release date</th>
+                        <th>RDS end of standard support date</th>
+                    </tr>
+                </thead>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>11.8.9</p>
+                        </td>
+                        <td tabindex="-1">24 August 2026</td>
+                        <td tabindex="-1">
+                            <p>4 September 2026</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>September 2027</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>11.8.8</p>
+                        </td>
+                        <td tabindex="-1">27 May 2026</td>
+                        <td tabindex="-1">
+                            <p>5 June 2026</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>June 2027</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>11.8.6</p>
+                        </td>
+                        <td tabindex="-1">4 February 2026</td>
+                        <td tabindex="-1">
+                            <p>10 February 2026</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>February 2027</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>11.8.5</p>
+                        </td>
+                        <td tabindex="-1">14 November 2025</td>
+                        <td tabindex="-1">
+                            <p>20 November 2025</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>31 October 2026</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>11.8.3</p>
+                        </td>
+                        <td tabindex="-1">6 August 2025</td>
+                        <td tabindex="-1">
+                            <p>25 August 2025</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>31 October 2026</p>
+                        </td>
+                    </tr>
+                </table></div></div>
+                    
+                    
+        <p>The following table shows the minor versions of MariaDB 11.4 that Amazon RDS currently
+            supports. </p>
+        <div class="table-container" id="rds-mariadb-version-11-4-reference"><div class="table-contents disable-scroll"><table id="d0e4"><thead>
+                    <tr>
+                        <th>MariaDB engine version</th>
+                        <th>Community release date</th>
+                        <th>RDS release date</th>
+                        <th>RDS end of standard support date</th>
+                    </tr>
+                </thead>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>11.4.13</p>
+                        </td>
+                        <td tabindex="-1">24 August 2026</td>
+                        <td tabindex="-1">
+                            <p>4 September 2026</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>September 2027</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>11.4.12</p>
+                        </td>
+                        <td tabindex="-1">27 May 2026</td>
+                        <td tabindex="-1">
+                            <p>5 June 2026</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>June 2027</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>11.4.10</p>
+                        </td>
+                        <td tabindex="-1">4 February 2026</td>
+                        <td tabindex="-1">
+                            <p>10 February 2026</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>February 2027</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>11.4.9</p>
+                        </td>
+                        <td tabindex="-1">6 November 2025</td>
+                        <td tabindex="-1">
+                            <p>18 November 2025</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>31 October 2026</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>11.4.8</p>
+                        </td>
+                        <td tabindex="-1">6 August 2025</td>
+                        <td tabindex="-1">
+                            <p>13 August 2025</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>31 October 2026</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>11.4.7</p>
+                        </td>
+                        <td tabindex="-1">22 May 2025</td>
+                        <td tabindex="-1">
+                            <p>4 June 2025</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>31 October 2026</p>
+                        </td>
+                    </tr>
+                </table></div></div>
+
+        <p>The following table shows the minor versions of MariaDB 10.11 that Amazon RDS currently
+            supports. </p>
+        <div class="table-container" id="rds-mariadb-version-10-11-reference"><div class="table-contents disable-scroll"><table id="d0e5"><thead>
+                    <tr>
+                        <th>MariaDB engine version</th>
+                        <th>Community release date</th>
+                        <th>RDS release date</th>
+                        <th>RDS end of standard support date</th>
+                    </tr>
+                </thead>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>10.11.19</p>
+                        </td>
+                        <td tabindex="-1">24 August 2026</td>
+                        <td tabindex="-1">4 September 2026</td>
+                        <td tabindex="-1">
+                            <p>September 2027</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>10.11.18</p>
+                        </td>
+                        <td tabindex="-1">27 May 2026</td>
+                        <td tabindex="-1">5 June 2026</td>
+                        <td tabindex="-1">
+                            <p>June 2027</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>10.11.16</p>
+                        </td>
+                        <td tabindex="-1">4 February 2026</td>
+                        <td tabindex="-1">
+                            <p>10 February 2026</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>February 2027</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>10.11.15</p>
+                        </td>
+                        <td tabindex="-1">6 November 2025</td>
+                        <td tabindex="-1">18 November 2025</td>
+                        <td tabindex="-1">
+                            <p>31 October 2026</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>10.11.14</p>
+                        </td>
+                        <td tabindex="-1">6 August 2025</td>
+                        <td tabindex="-1">13 August 2025</td>
+                        <td tabindex="-1">
+                            <p>31 October 2026</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>10.11.13</p>
+                        </td>
+                        <td tabindex="-1">22 May 2025</td>
+                        <td tabindex="-1">4 June 2025</td>
+                        <td tabindex="-1">
+                            <p>31 October 2026</p>
+                        </td>
+                    </tr>
+                </table></div></div>
+        
+        <p>The following table shows the minor versions of MariaDB 10.6 that Amazon RDS currently
+            supports. </p>
+        <div class="table-container" id="rds-mariadb-version-10-6-reference"><div class="table-contents disable-scroll"><table id="d0e6"><thead>
+                    <tr>
+                        <th>MariaDB engine version</th>
+                        <th>Community release date</th>
+                        <th>RDS release date</th>
+                        <th>RDS end of standard support date</th>
+                    </tr>
+                </thead>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>10.6.28</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>13 August 2026</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>4 September 2026</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>31 December 2026</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>10.6.27</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>27 May 2026</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>5 June 2026</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>31 December 2026</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>10.6.25</p>
+                        </td>
+                        <td tabindex="-1">4 February 2026</td>
+                        <td tabindex="-1">
+                            <p>10 February 2026</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>31 December 2026</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>10.6.24</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>6 November 2025</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>18 November 2025</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>November 2026</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>10.6.23</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>6 August 2025</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>13 August 2025</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>November 2026</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>10.6.22</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>6 May 2025</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>20 May 2025</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>November 2026</p>
+                        </td>
+                    </tr>
+                </table></div></div>
+        
+        <p>The following table shows the minor versions of MariaDB 10.5 that Amazon RDS currently
+            supports. </p>
+        <div class="table-container" id="rds-mariadb-version-10-5-reference"><div class="table-contents disable-scroll"><table id="d0e7"><thead>
+                    <tr>
+                        <th>MariaDB engine version</th>
+                        <th>Community release date</th>
+                        <th>RDS release date</th>
+                        <th>RDS end of standard support date</th>
+                    </tr>
+                </thead>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>10.5.29</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>6 May 2025</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>20 May 2025</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>August 2026</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>10.5.28</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>4 February 2025</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>24 February 2025</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>August 2026</p>
+                        </td>
+                    </tr>
+                </table></div></div>
+        
+        <p>You can specify any currently supported MariaDB version when creating a new DB
+            instance. You can specify the major version (such as MariaDB 10.5), and any
+            supported minor version for the specified major version. If no version is specified,
+            Amazon RDS defaults to a supported version, typically the most recent version. If a
+            major version is specified but a minor version is not, Amazon RDS defaults to a recent 
+            release of the major version you have specified. To see a list of supported versions, 
+            as well as defaults for newly created DB instances, use the 
+            <a href="https://docs.aws.amazon.com/cli/latest/reference/rds/describe-db-engine-versions.html"><code class="code">describe-db-engine-versions</code></a> AWS CLI command.</p>
+        
+        <p>For example, to list the supported engine versions for RDS for MariaDB, run the following CLI command:</p>
+        
+        <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (none)--><code class="nohighlight">aws rds describe-db-engine-versions --engine mariadb --query "*[].<span>{</span>Engine:Engine,EngineVersion:EngineVersion}" --output text</code></pre>
+        
+        <p>The default MariaDB version might vary by AWS Region. To create a DB instance with a
+            specific minor version, specify the minor version during DB instance creation. You can
+            determine the default minor version for an AWS Region by running the following AWS CLI
+            command:</p>
+        
+        <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (none)--><code class="nohighlight">aws rds describe-db-engine-versions --default-only --engine mariadb --engine-version <code class="replaceable">major_engine_version</code> --region <code class="replaceable">region</code> --query "*[].<span>{</span>Engine:Engine,EngineVersion:EngineVersion}" --output text</code></pre>
+        
+        <p>Replace <code class="replaceable">major_engine_version</code> with the major engine version,
+            and replace <code class="replaceable">region</code> with the AWS Region. For example, the
+            following AWS CLI command returns the default MariaDB minor engine version for the 10.5
+            major version and the US West (Oregon) AWS Region (us-west-2):</p>
+        
+        <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (none)--><code class="nohighlight">aws rds describe-db-engine-versions --default-only --engine mariadb --engine-version 10.5 --region us-west-2 --query "*[].<span>{</span>Engine:Engine,EngineVersion:EngineVersion}" --output text</code></pre>        
+           
+         
+            <h3 id="MySQL.Concepts.VersionMgmt.Supported.Minor">MariaDB minor versions on Amazon RDS</h3>
+            
+            <div class="highlights" id="inline-topiclist"><h2 class="awsdocs-topiclist-title">Minor versions</h2><ul><li><p><a href="#MariaDB.Concepts.VersionMgmt.Supported.Minor.12.3.3">MariaDB version 12.3.3</a></p></li><li><p><a href="#MariaDB.Concepts.VersionMgmt.Supported.Minor.12.3.2">MariaDB version 12.3.2</a></p></li><li><p><a href="#MariaDB.Concepts.VersionMgmt.Supported.Minor.11.8.9">MariaDB version 11.8.9</a></p></li><li><p><a href="#MariaDB.Concepts.VersionMgmt.Supported.Minor.11.8.8">MariaDB version 11.8.8</a></p></li><li><p><a href="#MariaDB.Concepts.VersionMgmt.Supported.Minor.11.8.6">MariaDB version 11.8.6</a></p></li><li><p><a href="#MariaDB.Concepts.VersionMgmt.Supported.Minor.11.8.5">MariaDB version 11.8.5</a></p></li><li><p><a href="#MariaDB.Concepts.VersionMgmt.Supported.Minor.11.8.3">MariaDB version 11.8.3</a></p></li><li><p><a href="#MariaDB.Concepts.VersionMgmt.Supported.Minor.11.4.13">MariaDB version 11.4.13</a></p></li><li><p><a href="#MariaDB.Concepts.VersionMgmt.Supported.Minor.11.4.12">MariaDB version 11.4.12</a></p></li><li><p><a href="#MariaDB.Concepts.VersionMgmt.Supported.Minor.11.4.10">MariaDB version 11.4.10</a></p></li><li><p><a href="#MariaDB.Concepts.VersionMgmt.Supported.Minor.11.4.9">MariaDB version 11.4.9</a></p></li><li><p><a href="#MariaDB.Concepts.VersionMgmt.Supported.Minor.11.4.8">MariaDB version 11.4.8</a></p></li><li><p><a href="#MariaDB.Concepts.VersionMgmt.Supported.Minor.11.4.7">MariaDB version 11.4.7</a></p></li><li><p><a href="#MariaDB.Concepts.VersionMgmt.Supported.Minor.11.4.5">MariaDB version 11.4.5</a></p></li><li><p><a href="#MariaDB.Concepts.VersionMgmt.Supported.Minor.11.4.4">MariaDB version 11.4.4</a></p></li><li><p><a href="#MariaDB.Concepts.VersionMgmt.Supported.Minor.10.11.19">MariaDB version 10.11.19</a></p></li><li><p><a href="#MariaDB.Concepts.VersionMgmt.Supported.Minor.10.11.18">MariaDB version 10.11.18</a></p></li><li><p><a href="#MariaDB.Concepts.VersionMgmt.Supported.Minor.10.11.16">MariaDB version 10.11.16</a></p></li><li><p><a href="#MariaDB.Concepts.VersionMgmt.Supported.Minor.10.11.15">MariaDB version 10.11.15</a></p></li><li><p><a href="#MariaDB.Concepts.VersionMgmt.Supported.Minor.10.11.14">MariaDB version 10.11.14</a></p></li><li><p><a href="#MariaDB.Concepts.VersionMgmt.Supported.Minor.10.11.13">MariaDB version 10.11.13</a></p></li><li><p><a href="#MariaDB.Concepts.VersionMgmt.Supported.Minor.10.11.11">MariaDB version 10.11.11</a></p></li><li><p><a href="#MariaDB.Concepts.VersionMgmt.Supported.Minor.10.11.10">MariaDB version 10.11.10</a></p></li><li><p><a href="#MariaDB.Concepts.VersionMgmt.Supported.Minor.10.6.28">MariaDB version 10.6.28</a></p></li><li><p><a href="#MariaDB.Concepts.VersionMgmt.Supported.Minor.10.6.27">MariaDB version 10.6.27</a></p></li><li><p><a href="#MariaDB.Concepts.VersionMgmt.Supported.Minor.10.6.25">MariaDB version 10.6.25</a></p></li><li><p><a href="#MariaDB.Concepts.VersionMgmt.Supported.Minor.10.6.24">MariaDB version 10.6.24</a></p></li><li><p><a href="#MariaDB.Concepts.VersionMgmt.Supported.Minor.10.6.23">MariaDB version 10.6.23</a></p></li><li><p><a href="#MariaDB.Concepts.VersionMgmt.Supported.Minor.10.6.22">MariaDB version 10.6.22</a></p></li><li><p><a href="#MariaDB.Concepts.VersionMgmt.Supported.Minor.10.6.21">MariaDB version 10.6.21</a></p></li><li><p><a href="#MariaDB.Concepts.VersionMgmt.Supported.Minor.10.6.20">MariaDB version 10.6.20</a></p></li><li><p><a href="#MariaDB.Concepts.VersionMgmt.Supported.Minor.10.5.29">MariaDB version 10.5.29</a></p></li><li><p><a href="#MariaDB.Concepts.VersionMgmt.Supported.Minor.10.5.28">MariaDB version 10.5.28</a></p></li><li><p><a href="#MariaDB.Concepts.VersionMgmt.Supported.Minor.10.5.27">MariaDB version 10.5.27</a></p></li></ul></div>
+             
+                <h4 id="MariaDB.Concepts.VersionMgmt.Supported.Minor.12.3.3">MariaDB version 12.3.3</h4>
+                <p>MariaDB version 12.3.3 is now available on Amazon RDS. This release contains fixes
+                    and improvements added by the MariaDB community and Amazon RDS.</p>
+                <p><b>New features and enhancements</b></p>
+                <div class="itemizedlist">
+                     
+                     
+                <ul class="itemizedlist"><li class="listitem">
+                        <p>Updated the time zone information to base it on
+                            <code class="code">tzdata2026c</code>.</p>
+                    </li><li class="listitem">
+                        <p>Added support for post-quantum hybrid key exchange
+                            (<code class="code">X25519MLKEM768</code> and <code class="code">SecP256r1MLKEM768</code>) for
+                            TLS 1.3 connections. Clients that support post-quantum key exchange
+                            negotiate a quantum-resistant shared secret automatically. To confirm
+                            which group the current session negotiated, query the
+                            <code class="code">Ssl_named_group</code> status variable. For example:
+                            <code class="code">SHOW STATUS LIKE 'Ssl_named_group';</code>.</p>
+                    </li></ul></div>
+             
+
+             
+                <h4 id="MariaDB.Concepts.VersionMgmt.Supported.Minor.12.3.2">MariaDB version 12.3.2</h4>
+                <p>MariaDB version 12.3.2 is now available on Amazon RDS. This release contains fixes
+                    and improvements added by the MariaDB community and Amazon RDS.</p>
+                <p><b>New features and enhancements</b></p>
+                <div class="itemizedlist">
+                     
+                     
+                <ul class="itemizedlist"><li class="listitem">
+                        <p><b>Reserved user for RDS Proxy</b> – The
+                            <code class="code">rdsproxyadmin</code> user is a reserved user. You can't modify or
+                            drop this user. For more information, see <a href="./MariaDB.Concepts.UsersAndPrivileges.html">MariaDB security on Amazon RDS</a>.</p>
+                    </li><li class="listitem">
+                        <p><b>Drop protection for the replication user
+                            account</b> – Starting with RDS for MariaDB version 12.3, drop
+                            protection applies to the <code class="code">rdsrepladmin</code> account regardless of
+                            its host value. Attempting to drop <code class="code">'rdsrepladmin'@'host'</code> for
+                            any host results in an error. For more information, see <a href="./MariaDB.Concepts.UsersAndPrivileges.html">MariaDB security on Amazon RDS</a>.</p>
+                    </li></ul></div>
+             
+
+             
+                <h4 id="MariaDB.Concepts.VersionMgmt.Supported.Minor.11.8.9">MariaDB version 11.8.9</h4>
+                <p>MariaDB version 11.8.9 is now available on Amazon RDS. This release contains fixes
+                    and improvements added by the MariaDB community and Amazon RDS.</p>
+                <p><b>New features and enhancements</b></p>
+                <div class="itemizedlist">
+                     
+                     
+                <ul class="itemizedlist"><li class="listitem">
+                        <p>Updated the time zone information to base it on
+                            <code class="code">tzdata2026c</code>.</p>
+                    </li><li class="listitem">
+                        <p>Added support for post-quantum hybrid key exchange
+                            (<code class="code">X25519MLKEM768</code> and <code class="code">SecP256r1MLKEM768</code>) for
+                            TLS 1.3 connections. Clients that support post-quantum key exchange
+                            negotiate a quantum-resistant shared secret automatically. To confirm
+                            which group the current session negotiated, query the
+                            <code class="code">Ssl_named_group</code> status variable. For example:
+                            <code class="code">SHOW STATUS LIKE 'Ssl_named_group';</code>.</p>
+                    </li></ul></div>
+             
+
+             
+                <h4 id="MariaDB.Concepts.VersionMgmt.Supported.Minor.11.8.8">MariaDB version 11.8.8</h4>
+                <p>MariaDB version 11.8.8 is now available on Amazon RDS. This release contains fixes
+                    and improvements added by the MariaDB community and Amazon RDS.</p>
+                <p><b>New features and enhancements</b></p>
+                <div class="itemizedlist">
+                     
+                <ul class="itemizedlist"><li class="listitem">
+                        <p>Updated the time zone information to base it on
+                            <code class="code">tzdata2026b</code>.</p>
+                    </li></ul></div>
+             
+
+             
+                <h4 id="MariaDB.Concepts.VersionMgmt.Supported.Minor.11.8.6">MariaDB version 11.8.6</h4>
+                <p>MariaDB version 11.8.6 is now available on Amazon RDS. This release contains fixes
+                    and improvements added by the MariaDB community and Amazon RDS.</p>
+                <p><b>New features and enhancements</b></p>
+                <div class="itemizedlist">
+                     
+                     
+                <ul class="itemizedlist"><li class="listitem">
+                        <p>Updated the time zone information to base it on
+                            <code class="code">tzdata2025c</code>.</p>
+                    </li><li class="listitem">
+                        <p>Fixed an issue which can cause some SQL statements to not get logged in the audit log.</p>
+                    </li></ul></div> 
+             
+
+             
+                <h4 id="MariaDB.Concepts.VersionMgmt.Supported.Minor.11.8.5">MariaDB version 11.8.5</h4>
+                <p>MariaDB version 11.8.5 is now available on Amazon RDS. This release contains fixes
+                    and improvements added by the MariaDB community and Amazon RDS.</p>
+             
+
+             
+                <h4 id="MariaDB.Concepts.VersionMgmt.Supported.Minor.11.8.3">MariaDB version 11.8.3</h4>
+                <p>MariaDB version 11.8.3 is now available on Amazon RDS. This release contains fixes
+                    and improvements added by the MariaDB community and Amazon RDS.</p>
+                <p><b>New features and enhancements</b></p>
+                <div class="itemizedlist">
+                     
+                <ul class="itemizedlist"><li class="listitem">
+                        <p><b>New default value for parameter</b> – The default value of <code class="code">require_secure_transport</code> parameter changed from <code class="code">0</code> to <code class="code">1</code>, enforcing secure transport connections by default. 
+                            For more information, see <a href="./mariadb-ssl-connections.require-ssl.html">Requiring SSL/TLS for all connections to a MariaDB DB instance on Amazon RDS</a>.
+                        </p>
+                    </li></ul></div> 
+             
+
+             
+                <h4 id="MariaDB.Concepts.VersionMgmt.Supported.Minor.11.4.13">MariaDB version 11.4.13</h4>
+                <p>MariaDB version 11.4.13 is now available on Amazon RDS. This release contains fixes
+                    and improvements added by the MariaDB community and Amazon RDS.</p>
+                <p><b>New features and enhancements</b></p>
+                <div class="itemizedlist">
+                     
+                     
+                <ul class="itemizedlist"><li class="listitem">
+                        <p>Updated the time zone information to base it on
+                            <code class="code">tzdata2026c</code>.</p>
+                    </li><li class="listitem">
+                        <p>Added support for post-quantum hybrid key exchange
+                            (<code class="code">X25519MLKEM768</code> and <code class="code">SecP256r1MLKEM768</code>) for
+                            TLS 1.3 connections. Clients that support post-quantum key exchange
+                            negotiate a quantum-resistant shared secret automatically. To confirm
+                            which group the current session negotiated, query the
+                            <code class="code">Ssl_named_group</code> status variable. For example:
+                            <code class="code">SHOW STATUS LIKE 'Ssl_named_group';</code>.</p>
+                    </li></ul></div>
+             
+
+             
+                <h4 id="MariaDB.Concepts.VersionMgmt.Supported.Minor.11.4.12">MariaDB version 11.4.12</h4>
+                <p>MariaDB version 11.4.12 is now available on Amazon RDS. This release contains fixes
+                    and improvements added by the MariaDB community and Amazon RDS.</p>
+                <p><b>New features and enhancements</b></p>
+                <div class="itemizedlist">
+                     
+                <ul class="itemizedlist"><li class="listitem">
+                        <p>Updated the time zone information to base it on
+                            <code class="code">tzdata2026b</code>.</p>
+                    </li></ul></div>
+             
+
+             
+                <h4 id="MariaDB.Concepts.VersionMgmt.Supported.Minor.11.4.10">MariaDB version 11.4.10</h4>
+                <p>MariaDB version 11.4.10 is now available on Amazon RDS. This release contains fixes
+                    and improvements added by the MariaDB community and Amazon RDS.</p>
+                <p><b>New features and enhancements</b></p>
+                <div class="itemizedlist">
+                     
+                     
+                <ul class="itemizedlist"><li class="listitem">
+                        <p>Updated the time zone information to base it on
+                            <code class="code">tzdata2025c</code>.</p>
+                    </li><li class="listitem">
+                        <p>Fixed an issue which can cause some SQL statements to not get logged in the audit log.</p>
+                    </li></ul></div> 
+             
+
+             
+                <h4 id="MariaDB.Concepts.VersionMgmt.Supported.Minor.11.4.9">MariaDB version 11.4.9</h4>
+                <p>MariaDB version 11.4.9 is now available on Amazon RDS. This release contains fixes
+                    and improvements added by the MariaDB community and Amazon RDS.</p>
+             
+
+             
+                <h4 id="MariaDB.Concepts.VersionMgmt.Supported.Minor.11.4.8">MariaDB version 11.4.8</h4>
+                <p>MariaDB version 11.4.8 is now available on Amazon RDS. This release contains fixes
+                    and improvements added by the MariaDB community and Amazon RDS.</p>
+              
+             
+
+             
+                <h4 id="MariaDB.Concepts.VersionMgmt.Supported.Minor.11.4.7">MariaDB version 11.4.7</h4>
+                <p>MariaDB version 11.4.7 is now available on Amazon RDS. This release contains fixes
+                    and improvements added by the MariaDB community and Amazon RDS.</p>
+                <p><b>New features and enhancements</b></p>
+                <div class="itemizedlist">
+                     
+                <ul class="itemizedlist"><li class="listitem">
+                        <p>Updated the time zone information to base it on
+                            <code class="code">tzdata2025b</code>.</p>
+                    </li></ul></div>
+                
+             
+             
+                <h4 id="MariaDB.Concepts.VersionMgmt.Supported.Minor.11.4.5">MariaDB version 11.4.5</h4>
+                <p>MariaDB version 11.4.5 is now available on Amazon RDS. This release contains fixes
+                    and improvements added by the MariaDB community and Amazon RDS.</p>
+                <p><b>New features and enhancements</b></p>
+                <div class="itemizedlist">
+                     
+                <ul class="itemizedlist"><li class="listitem">
+                        <p>Updated the time zone information to base it on
+                                <code class="code">tzdata2025a</code>.</p>
+                    </li></ul></div>
+                
+             
+            
+             
+                <h4 id="MariaDB.Concepts.VersionMgmt.Supported.Minor.11.4.4">MariaDB version 11.4.4</h4>
+                <p>MariaDB version 11.4.4 is now available on Amazon RDS. This release contains fixes
+                    and improvements added by the MariaDB community and Amazon RDS.</p>
+                <p><b>New features and enhancements</b></p>
+                <div class="itemizedlist">
+                     
+                <ul class="itemizedlist"><li class="listitem">
+                        <p>Reverted two MariaDB community changes that cause point-in-time
+                            recovery (PITR) to fail. For more information, see <a href="https://jira.mariadb.org/browse/MDEV-35528" rel="noopener noreferrer" target="_blank"><span>MariaDB Server Jira
+                                issue MDEV-35528</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a>.</p>
+                    </li></ul></div>
+             
+
+             
+                <h4 id="MariaDB.Concepts.VersionMgmt.Supported.Minor.10.11.19">MariaDB version 10.11.19</h4>
+                <p>MariaDB version 10.11.19 is now available on Amazon RDS. This release contains fixes
+                    and improvements added by the MariaDB community and Amazon RDS.</p>
+                <p><b>New features and enhancements</b></p>
+                <div class="itemizedlist">
+                     
+                <ul class="itemizedlist"><li class="listitem">
+                        <p>Updated the time zone information to base it on
+                            <code class="code">tzdata2026c</code>.</p>
+                    </li></ul></div>
+             
+
+             
+                <h4 id="MariaDB.Concepts.VersionMgmt.Supported.Minor.10.11.18">MariaDB version 10.11.18</h4>
+                <p>MariaDB version 10.11.18 is now available on Amazon RDS. This release contains fixes
+                    and improvements added by the MariaDB community and Amazon RDS.</p>
+                <p><b>New features and enhancements</b></p>
+                <div class="itemizedlist">
+                     
+                <ul class="itemizedlist"><li class="listitem">
+                        <p>Updated the time zone information to base it on
+                            <code class="code">tzdata2026b</code>.</p>
+                    </li></ul></div>
+             
+
+             
+                <h4 id="MariaDB.Concepts.VersionMgmt.Supported.Minor.10.11.16">MariaDB version 10.11.16</h4>
+                <p>MariaDB version 10.11.16 is now available on Amazon RDS. This release contains fixes
+                    and improvements added by the MariaDB community and Amazon RDS.</p>
+                <p><b>New features and enhancements</b></p>
+                <div class="itemizedlist">
+                     
+                     
+                <ul class="itemizedlist"><li class="listitem">
+                        <p>Updated the time zone information to base it on
+                            <code class="code">tzdata2025c</code>.</p>
+                    </li><li class="listitem">
+                        <p>Fixed an issue which can cause some SQL statements to not get logged in the audit log.</p>
+                    </li></ul></div> 
+             
+             
+                <h4 id="MariaDB.Concepts.VersionMgmt.Supported.Minor.10.11.15">MariaDB version 10.11.15</h4>
+                <p>MariaDB version 10.11.15 is now available on Amazon RDS. This release contains
+                    fixes and improvements added by the MariaDB community and Amazon RDS.</p>
+             
+             
+                <h4 id="MariaDB.Concepts.VersionMgmt.Supported.Minor.10.11.14">MariaDB version 10.11.14</h4>
+                <p>MariaDB version 10.11.14 is now available on Amazon RDS. This release contains
+                    fixes and improvements added by the MariaDB community and Amazon RDS.</p>
+             
+             
+                <h4 id="MariaDB.Concepts.VersionMgmt.Supported.Minor.10.11.13">MariaDB version 10.11.13</h4>
+                <p>MariaDB version 10.11.13 is now available on Amazon RDS. This release contains
+                    fixes and improvements added by the MariaDB community and Amazon RDS.</p>
+                <p><b>New features and enhancements</b></p>
+                <div class="itemizedlist">
+                     
+                <ul class="itemizedlist"><li class="listitem">
+                        <p>Updated the time zone information to base it on
+                            <code class="code">tzdata2025b</code>.</p>
+                    </li></ul></div>
+             
+             
+                <h4 id="MariaDB.Concepts.VersionMgmt.Supported.Minor.10.11.11">MariaDB version 10.11.11</h4>
+                <p>MariaDB version 10.11.11 is now available on Amazon RDS. This release contains
+                    fixes and improvements added by the MariaDB community and Amazon RDS.</p>
+                <p><b>New features and enhancements</b></p>
+                <div class="itemizedlist">
+                     
+                <ul class="itemizedlist"><li class="listitem">
+                        <p>Updated the time zone information to base it on
+                                <code class="code">tzdata2025a</code>.</p>
+                    </li></ul></div>
+             
+             
+                <h4 id="MariaDB.Concepts.VersionMgmt.Supported.Minor.10.11.10">MariaDB version 10.11.10</h4>
+                <p>MariaDB version 10.11.10 is now available on Amazon RDS. This release contains
+                    fixes and improvements added by the MariaDB community and Amazon RDS.</p>
+                <p><b>New features and enhancements</b></p>
+                <div class="itemizedlist">
+                     
+                <ul class="itemizedlist"><li class="listitem">
+                        <p>Reverted two MariaDB community changes that cause point-in-time
+                            recovery (PITR) to fail. For more information, see <a href="https://jira.mariadb.org/browse/MDEV-35528" rel="noopener noreferrer" target="_blank"><span>MariaDB Server Jira
+                                issue MDEV-35528</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a>.</p>
+                    </li></ul></div>
+             
+
+             
+                <h4 id="MariaDB.Concepts.VersionMgmt.Supported.Minor.10.6.28">MariaDB version 10.6.28</h4>
+                <p>MariaDB version 10.6.28 is now available on Amazon RDS. This release contains fixes
+                    and improvements added by the MariaDB community and Amazon RDS.</p>
+                <p><b>New features and enhancements</b></p>
+                <div class="itemizedlist">
+                     
+                <ul class="itemizedlist"><li class="listitem">
+                        <p>Updated the time zone information to base it on
+                            <code class="code">tzdata2026c</code>.</p>
+                    </li></ul></div>
+             
+
+             
+                <h4 id="MariaDB.Concepts.VersionMgmt.Supported.Minor.10.6.27">MariaDB version 10.6.27</h4>
+                <p>MariaDB version 10.6.27 is now available on Amazon RDS. This release contains fixes
+                    and improvements added by the MariaDB community and Amazon RDS.</p>
+                <p><b>New features and enhancements</b></p>
+                <div class="itemizedlist">
+                     
+                <ul class="itemizedlist"><li class="listitem">
+                        <p>Updated the time zone information to base it on
+                            <code class="code">tzdata2026b</code>.</p>
+                    </li></ul></div>
+             
+
+              
+                <h4 id="MariaDB.Concepts.VersionMgmt.Supported.Minor.10.6.25">MariaDB version 10.6.25</h4>
+                <p>MariaDB version 10.6.25 is now available on Amazon RDS. This release contains fixes
+                    and improvements added by the MariaDB community and Amazon RDS.</p>
+                <p><b>New features and enhancements</b></p>
+                <div class="itemizedlist">
+                     
+                     
+                <ul class="itemizedlist"><li class="listitem">
+                        <p>Updated the time zone information to base it on
+                            <code class="code">tzdata2025c</code>.</p>
+                    </li><li class="listitem">
+                        <p>Fixed an issue which can cause some SQL statements to not get logged in the audit log.</p>
+                    </li></ul></div> 
+             
+             
+                <h4 id="MariaDB.Concepts.VersionMgmt.Supported.Minor.10.6.24">MariaDB version 10.6.24</h4>
+                <p>MariaDB version 10.6.24 is now available on Amazon RDS. This release contains fixes
+                    and improvements added by the MariaDB community and Amazon RDS.</p>             
+             
+              
+                <h4 id="MariaDB.Concepts.VersionMgmt.Supported.Minor.10.6.23">MariaDB version 10.6.23</h4>
+                <p>MariaDB version 10.6.23 is now available on Amazon RDS. This release contains fixes
+                    and improvements added by the MariaDB community and Amazon RDS.</p>               
+             
+             
+                <h4 id="MariaDB.Concepts.VersionMgmt.Supported.Minor.10.6.22">MariaDB version 10.6.22</h4>
+                <p>MariaDB version 10.6.22 is now available on Amazon RDS. This release contains fixes
+                    and improvements added by the MariaDB community and Amazon RDS.</p>
+                <p><b>New features and enhancements</b></p>
+                <div class="itemizedlist">
+                     
+                <ul class="itemizedlist"><li class="listitem">
+                        <p>Updated the time zone information to base it on
+                            <code class="code">tzdata2025b</code>.</p>
+                    </li></ul></div>               
+             
+            
+             
+                <h4 id="MariaDB.Concepts.VersionMgmt.Supported.Minor.10.6.21">MariaDB version 10.6.21</h4>
+                <p>MariaDB version 10.6.21 is now available on Amazon RDS. This release contains fixes
+                    and improvements added by the MariaDB community and Amazon RDS.</p>
+                <p><b>New features and enhancements</b></p>
+                <div class="itemizedlist">
+                     
+                <ul class="itemizedlist"><li class="listitem">
+                        <p>Updated the time zone information to base it on
+                                <code class="code">tzdata2025a</code>.</p>
+                    </li></ul></div>               
+             
+            
+             
+                <h4 id="MariaDB.Concepts.VersionMgmt.Supported.Minor.10.6.20">MariaDB version 10.6.20</h4>
+                <p>MariaDB version 10.6.20 is now available on Amazon RDS. This release contains fixes
+                    and improvements added by the MariaDB community and Amazon RDS.</p>
+                <p><b>New features and enhancements</b></p>
+                <div class="itemizedlist">
+                     
+                <ul class="itemizedlist"><li class="listitem">
+                        <p>Reverted two MariaDB community changes that cause point-in-time
+                            recovery (PITR) to fail. For more information, see <a href="https://jira.mariadb.org/browse/MDEV-35528" rel="noopener noreferrer" target="_blank"><span>MariaDB Server Jira
+                                issue MDEV-35528</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a>.</p>
+                    </li></ul></div>               
+             
+            
+             
+                <h4 id="MariaDB.Concepts.VersionMgmt.Supported.Minor.10.5.29">MariaDB version 10.5.29</h4>
+                <p>MariaDB version 10.5.29 is now available on Amazon RDS. This release contains fixes
+                    and improvements added by the MariaDB community and Amazon RDS.</p>
+                <p><b>New features and enhancements</b></p>
+                <div class="itemizedlist">
+                     
+                <ul class="itemizedlist"><li class="listitem">
+                        <p>Updated the time zone information to base it on
+                            <code class="code">tzdata2025b</code>.</p>
+                    </li></ul></div>               
+             
+             
+                <h4 id="MariaDB.Concepts.VersionMgmt.Supported.Minor.10.5.28">MariaDB version 10.5.28</h4>
+                <p>MariaDB version 10.5.28 is now available on Amazon RDS. This release contains fixes
+                    and improvements added by the MariaDB community and Amazon RDS.</p>
+                <p><b>New features and enhancements</b></p>
+                <div class="itemizedlist">
+                     
+                <ul class="itemizedlist"><li class="listitem">
+                        <p>Updated the time zone information to base it on
+                                <code class="code">tzdata2025a</code>.</p>
+                    </li></ul></div>               
+             
+             
+                <h4 id="MariaDB.Concepts.VersionMgmt.Supported.Minor.10.5.27">MariaDB version 10.5.27</h4>
+                <p>MariaDB version 10.5.27 is now available on Amazon RDS. This release contains fixes
+                    and improvements added by the MariaDB community and Amazon RDS.</p>
+                <p><b>New features and enhancements</b></p>
+                <div class="itemizedlist">
+                     
+                <ul class="itemizedlist"><li class="listitem">
+                        <p>Reverted two MariaDB community changes that cause point-in-time
+                            recovery (PITR) to fail. For more information, see <a href="https://jira.mariadb.org/browse/MDEV-35528" rel="noopener noreferrer" target="_blank"><span>MariaDB Server Jira
+                                issue MDEV-35528</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a>.</p>
+                    </li></ul></div>               
+             
+         
+     
+        <h2 id="MariaDB.Concepts.VersionMgmt.ReleaseCalendar">Supported MariaDB major versions on Amazon RDS</h2>
+        <p>RDS for MariaDB major versions remain available at least until community end of life for
+            the corresponding community version. You can use the following dates to plan your
+            testing and upgrade cycles. If Amazon extends support for an RDS for MariaDB version for
+            longer than originally stated, we plan to update this table to reflect the later date. </p>
+        <div class="awsdocs-note"><div class="awsdocs-note-title"><awsui-icon name="status-info" variant="link"></awsui-icon><div class="awsdocs-block-title">Note</div></div><div class="awsdocs-note-text"><p>Dates with only a month and a year are approximate and are updated with an exact
+                date when it’s known.</p><p>You can also view information about support dates for major engine versions by
+                running the <a href="https://docs.aws.amazon.com/cli/latest/reference/rds/describe-db-major-engine-versions.html">describe-db-major-engine-versions</a> AWS CLI command or by using the <a href="https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_DescribeDBMajorEngineVersions.html">DescribeDBMajorEngineVersions</a> RDS API operation.</p></div></div>
+        <div class="table-container" id="rds-mariadb-version-release-calendar"><div class="table-contents disable-scroll"><table id="d0e8"><thead>
+                    <tr>
+                        <th>MariaDB major version</th>
+                        <th>Community release date</th>
+                        <th>RDS release date</th>
+                        <th>Community end of life date</th>
+                        <th>RDS end of standard support date</th>
+                    </tr>
+                </thead>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>MariaDB 12.3</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>28 May 2026</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>7 August 2026</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>June 2029</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>June 2029</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>MariaDB 11.8</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>6 August 2025</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>25 August 2025</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>June 2028</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>June 2028</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>MariaDB 11.4</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>8 August 2024</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>15 October 2024</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>May 2029</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>May 2029</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>MariaDB 10.11</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>16 February 2023</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>21 August 2023</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>16 February 2028</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>February 2028</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>MariaDB 10.6</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>6 July 2021</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>3 February 2022</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>6 July 2026</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>31 December 2026</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>MariaDB 10.5</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>24 June 2020</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>21 January 2021</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>24 June 2025</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>31 August 2026</p>
+                        </td>
+                    </tr>
+                </table></div></div>
+     
+        <h2 id="mariadb-working-with-the-database-preview-environment">Working with the Database Preview environment</h2>
+        <p>RDS for MariaDB DB instances in the Database Preview environment are functionally similar to
+            other RDS for MariaDB DB instances. However, you can't use the Database Preview environment for
+            production workloads.</p>
+        <p>Preview environments have the following limitations:</p>
+        <div class="itemizedlist">
+             
+             
+             
+             
+        <ul class="itemizedlist"><li class="listitem">
+                <p>Amazon RDS deletes all DB instances 60 days after you create them, along with any
+                    backups and snapshots.</p>
+            </li><li class="listitem">
+                <p>You can only use General Purpose SSD and Provisioned IOPS SSD storage. </p>
+            </li><li class="listitem">
+                <p>You can't get help from Support with DB instances. <span>Instead,
+                    you can post your questions to the AWS‐managed Q&amp;A community,
+                    <a href="https://repost.aws/tags/TAsibBK6ZeQYihN9as4S_psg/amazon-relational-database-service" rel="noopener noreferrer" target="_blank"><span>AWS re:Post</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a>.</span></p>
+            </li><li class="listitem">
+                <p>You can't copy a snapshot of a DB instance to a production environment.</p>
+            </li></ul></div>
+        <p>The following options are supported by the preview.</p>
+        <div class="itemizedlist">
+             
+             
+             
+        <ul class="itemizedlist"><li class="listitem">
+                <p>You can create DB instances using db.m6i, db.r6i, db.m6g, db.m5, db.t3, db.r6g,
+                    and db.r5 DB instance classes. For more information about RDS instance classes, see
+                    <a href="./Concepts.DBInstanceClass.html">DB instance classes</a>. </p>
+            </li><li class="listitem">
+                <p>You can use both single-AZ and Multi-AZ deployments.</p>
+            </li><li class="listitem">
+                <p>You can use standard MariaDB dump and load functions to export databases from or
+                    import databases to the Database Preview environment.</p>
+            </li></ul></div>
+        
+         
+            <h3 id="mariadb-preview-environment-exclusions">Features not supported in the Database Preview environment</h3>
+            <p>The following features aren't available in the Database Preview environment:</p>
+            <div class="itemizedlist">
+                 
+                 
+                 
+            <ul class="itemizedlist"><li class="listitem">
+                    <p>Cross-Region snapshot copy</p>
+                </li><li class="listitem">
+                    <p>Cross-Region read replicas</p>
+                </li><li class="listitem">
+                    <p>RDS Proxy</p>
+                </li></ul></div>
+         
+         
+            <h3 id="mariadb-create-db-instance-in-preview-environment">Creating a new DB instance in the Database Preview environment</h3>
+            <p>You can create a DB instance in the Database Preview environment using the AWS Management Console,
+                AWS CLI, or RDS API.</p>
+            
+            <div class="collapsible" data-expand-section="mariadb-create-db-instance-in-preview-environment.CON"><awsui-expandable-section variant="container" header="Console" id="mariadb-create-db-instance-in-preview-environment.CON" expanded="true"><div class="procedure"><h6 class="awsdocs-block-title">To create a DB instance in the Database Preview environment</h6><ol><li><p>Sign in to the AWS Management Console and open the Amazon RDS console at
+         <a href="https://console.aws.amazon.com/rds/" rel="noopener noreferrer" target="_blank"><span>https://console.aws.amazon.com/rds/</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a>.</p></li><li>
+                            <p>Choose <b>Dashboard</b> from the navigation pane.</p>
+                        </li><li>
+                            <p>In the <b>Dashboard</b> page, locate the
+                                <b>Database Preview Environment</b> section, as shown
+                                in the following image.</p>
+                            <div class="mediaobject">
+                                 
+                                    <img src="/images/AmazonRDS/latest/UserGuide/images/preview-environment-dashboard.png" class="aws-docs-img-whiteBg aws-docs-img-padding" alt="The Database Preview Environment section with link in the Amazon RDS console." style="max-width:100%" />
+                                 
+                                 
+                            </div>
+                            <p>You can navigate directly to the <a href="https://us-east-2.console.aws.amazon.com/rds-preview/home?region=us-east-2#" rel="noopener noreferrer" target="_blank"><span>Database Preview environment</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a>. Before you can proceed, you
+                                must acknowledge and accept the limitations. </p>
+                            <div class="mediaobject">
+                                 
+                                    <img src="/images/AmazonRDS/latest/UserGuide/images/preview-environment-console.png" class="aws-docs-img-whiteBg aws-docs-img-padding" alt="The Database Preview Environment Service Agreement dialog to acknowledge limitations." style="max-width:100%" />
+                                 
+                                 
+                            </div>
+                        </li><li>
+                            <p>To create the RDS for MariaDB DB instance, follow the same process that you
+                                would for creating any Amazon RDS DB instance. For more information, see the
+                                <a href="./USER_CreateDBInstance.html#USER_CreateDBInstance.CON">Console</a> procedure in <a href="./USER_CreateDBInstance.html#USER_CreateDBInstance.Creating">Creating a DB instance</a>.</p>
+                        </li></ol></div></awsui-expandable-section><awsui-expandable-section variant="container" header="AWS CLI" id="mariadb-create-db-instance-in-preview-environment.CLI" expanded="false"><p>To create a DB instance in the Database Preview environment using the AWS CLI,
+                        use the following endpoint.</p><pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (none)--><code class="nohighlight">rds-preview.us-east-2.amazonaws.com</code></pre><p>To create the RDS for MariaDB DB instance, follow the same process that you would
+                        for creating any Amazon RDS DB instance. For more information, see the <a href="./USER_CreateDBInstance.html#USER_CreateDBInstance.CLI">AWS CLI</a> procedure in <a href="./USER_CreateDBInstance.html#USER_CreateDBInstance.Creating">Creating a DB instance</a>.</p></awsui-expandable-section><awsui-expandable-section variant="container" header="RDS API" id="mariadb-create-db-instance-in-preview-environment.API" expanded="false"><p>To create a DB instance in the Database Preview environment using the RDS API,
+                        use the following endpoint.</p><pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (none)--><code class="nohighlight">rds-preview.us-east-2.amazonaws.com</code></pre><p>To create the RDS for MariaDB DB instance, follow the same process that you would
+                        for creating any Amazon RDS DB instance. For more information, see the <a href="./USER_CreateDBInstance.html#USER_CreateDBInstance.API">RDS API</a> procedure in <a href="./USER_CreateDBInstance.html#USER_CreateDBInstance.Creating">Creating a DB instance</a>.</p></awsui-expandable-section></div>
+         
+     
+        <h2 id="mariadb-preview-environment-version-12-3">MariaDB version 12.3.1 in the Database Preview environment</h2>
+        <p>MariaDB version 12.3.1 is now available in the Amazon RDS Database Preview environment.
+            MariaDB version 12.3.1 contains several improvements that are described in <a href="https://mariadb.com/docs/release-notes/community-server/12.3/mariadb-12.3-changes-and-improvements/" rel="noopener noreferrer" target="_blank"><span>Changes and
+                improvements in MariaDB 12.3</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a>.</p>
+        <p>You can use the Database Preview environment to test your workloads against this
+            release before it is available in all AWS Regions for production workloads. For
+            information on the Database Preview environment, see <a href="#mariadb-working-with-the-database-preview-environment">Working with the Database Preview environment</a>. To access the
+            Preview Environment from the console, select <a href="https://console.aws.amazon.com/rds-preview/" rel="noopener noreferrer" target="_blank"><span>rds-preview/</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a>.</p>
+     
+        <h2 id="MariaDB.Concepts.DeprecatedVersions">Deprecated versions for Amazon RDS for MariaDB</h2>
+        
+        <p>Amazon RDS for MariaDB versions 10.0, 10.1, 10.2, 10.3, 10.4 and 10.5 are deprecated.</p>
+        
+        <p>For information about the Amazon RDS deprecation policy for MariaDB, see 
+            <a href="https://aws.amazon.com/rds/faqs/" rel="noopener noreferrer" target="_blank"><span>Amazon RDS FAQs</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a>.</p>
+        
+    <awsdocs-copyright class="copyright-print"></awsdocs-copyright><awsdocs-thumb-feedback right-edge="{{$ctrl.thumbFeedbackRightEdge}}"></awsdocs-thumb-feedback></div><noscript><div><div><div><div id="js_error_message"><p><img src="https://d1ge0kk1l5kms0.cloudfront.net/images/G/01/webservices/console/warning.png" alt="Warning" /> <strong>Javascript is disabled or is unavailable in your browser.</strong></p><p>To use the Amazon Web Services Documentation, Javascript must be enabled. Please refer to your browser's Help pages for instructions.</p></div></div></div></div></noscript><div id="main-col-footer" class="awsui-util-font-size-0"><div id="doc-conventions"><a target="_top" href="/general/latest/gr/docconventions.html">Document Conventions</a></div><div class="prev-next"><div id="previous" class="prev-link" accesskey="p" href="./MariaDB.Concepts.FeatureNonSupport.html">Features not supported</div><div id="next" class="next-link" accesskey="n" href="./USER_ConnectToMariaDBInstance.html">Connecting to a DB instance running MariaDB</div></div></div><awsdocs-page-utilities></awsdocs-page-utilities></div><div id="quick-feedback-yes" style="display: none;"><div class="title">Did this page help you? - Yes</div><div class="content"><p>Thanks for letting us know we're doing a good job!</p><p>If you've got a moment, please tell us what we did right so we can do more of it.</p><p><awsui-button id="fblink" rel="noopener noreferrer" target="_blank" text="Feedback" click="linkClick($event)" href="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=RDS&amp;topic_url=https://docs.aws.amazon.com/en_us/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html"></awsui-button></p></div></div><div id="quick-feedback-no" style="display: none;"><div class="title">Did this page help you? - No</div><div class="content"><p>Thanks for letting us know this page needs work. We're sorry we let you down.</p><p>If you've got a moment, please tell us how we can make the documentation better.</p><p><awsui-button id="fblink" rel="noopener noreferrer" target="_blank" text="Feedback" click="linkClick($event)" href="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=RDS&amp;topic_url=https://docs.aws.amazon.com/en_us/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html"></awsui-button></p></div></div></div></body></div></awsdocs-view><div class="page-loading-indicator" id="page-loading-indicator"><awsui-spinner size="large"></awsui-spinner></div></div><div id="tools-panel" dom-region="tools"><awsdocs-tools-panel id="awsdocs-tools-panel"></awsdocs-tools-panel></div></awsui-app-layout><awsdocs-cookie-banner class="doc-cookie-banner"></awsdocs-cookie-banner></div></body></html>

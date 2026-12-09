@@ -107,14 +107,14 @@ test("package migration details preserve version and runtime boundaries", () => 
 });
 
 test("npm's archived support withdrawals do not invent migration targets", () => {
-  for (const [name, version] of [
-    ["are-we-there-yet", "4.0.2"],
-    ["har-validator", "5.1.5"],
+  for (const [name, version, source] of [
+    ["are-we-there-yet", "4.0.2", "https://www.npmjs.com/package/are-we-there-yet"],
+    ["har-validator", "5.1.5", "https://registry.npmjs.org/har-validator"],
   ] as const) {
     const details = replacementFor(`pkg:npm/${name}`, version, { details: true });
     assert.deepEqual(details.noSuccessor, {
       reason: "vendor-names-none",
-      source: `https://www.npmjs.com/package/${name}`,
+      source,
     });
     assert.deepEqual(details.replacements, []);
   }
@@ -142,7 +142,7 @@ test("authoritative library migrations and withdrawals remain distinct", () => {
   assert.equal(replacementsFor("pkg:composer/doctrine/cache", "2.2.0")[0]?.purl, "pkg:composer/symfony/cache");
 
   for (const [purl, version, source] of [
-    ["pkg:composer/fzaninotto/faker", "1.9.2", "https://packagist.org/packages/fzaninotto/faker"],
+    ["pkg:composer/fzaninotto/faker", "1.9.2", "https://packagist.org/packages/fzaninotto/faker.json"],
     [
       "pkg:golang/github.com/discord/lilliput",
       "1.5.1",

@@ -9,6 +9,7 @@ import { hasArchiveReference, matchesCaptureSource, replayTimestamp } from "../.
 import { type Calendar } from "../../importers/managed-calendars.js";
 import { compareClaims } from "../../importers/disagreements.js";
 import { componentRangeKey } from "../../importers/diff.js";
+import { packageMetadataUrl } from "../../importers/npm.js";
 import { auditGenericPurls, readRepositoryReviews } from "../../purl-audit.js";
 import { caseMatcher, readCases, type RuleCase } from "../../rule-cases.js";
 import { evaluateJsonPointer } from "../../check-sources.js";
@@ -19,7 +20,7 @@ import { readGateDrafts } from "./drafts.js";
 import { readGateEvidence, type GateEvidence } from "./recording.js";
 import { managedCalendarEvidence } from "./managed.js";
 import { successorGate } from "./successor.js";
-import { documentedVendorSuccessor, vendorClaim } from "./vendor.js";
+import { documentedVendorPhases, documentedVendorSuccessor, vendorClaim } from "./vendor.js";
 
 type Verdict = { result: GateEntry["result"]; reason?: string; location?: string };
 type Gate = GateEntry["check"];
@@ -57,6 +58,51 @@ function verifiesNugetRecording(source: RegistryV2Rule["sources"][number], captu
   }
 }
 
+function verifiesNpmRecording(source: RegistryV2Rule["sources"][number], capture: Capture, live: Capture): boolean {
+  const pin =
+    /^https:\/\/raw\.githubusercontent\.com\/velella-sh\/ebb\/[a-f0-9]{40}\/importer-evidence\/(?:npm-full|reverify)\/(\d{4}-\d{2}-\d{2})\/([a-f0-9]{64})\.(?:json|snapshot)$/u.exec(
+      capture.url,
+    );
+  if (!pin || pin[1] !== source.archivedAt || pin[2] !== capture.sha256 || (live.finalUrl ?? live.url) !== source.url)
+    return false;
+  try {
+    const recorded = JSON.parse(capture.body);
+    const current = JSON.parse(live.body);
+    if (
+      typeof recorded.name !== "string" ||
+      recorded.name !== current.name ||
+      packageMetadataUrl(recorded.name) !== source.url ||
+      recorded.url !== source.url ||
+      !/^[a-f0-9]{64}$/u.test(recorded.upstreamSha256)
+    )
+      return false;
+    if (
+      !recorded.versions ||
+      typeof recorded.versions !== "object" ||
+      Array.isArray(recorded.versions) ||
+      !current.versions ||
+      typeof current.versions !== "object" ||
+      Array.isArray(current.versions)
+    )
+      return false;
+    const versions = Object.entries(recorded.versions as Record<string, { deprecated?: unknown }>);
+    return (
+      versions.length !== 0 &&
+      versions.every(
+        ([version, flags]) =>
+          !!flags &&
+          typeof flags === "object" &&
+          !Array.isArray(flags) &&
+          Object.keys(flags).every((key) => key === "deprecated") &&
+          Object.hasOwn(current.versions, version) &&
+          flags.deprecated === current.versions[version]?.deprecated,
+      )
+    );
+  } catch {
+    return false;
+  }
+}
+
 function verifiedArchive(source: RegistryV2Rule["sources"][number], captures: ReadonlyMap<string, Capture>): Verdict {
   if (!source.archiveUrl) return fail(`No archive for ${source.url}`);
   if (!hasArchiveReference(source.archiveUrl, source.archivedAt))
@@ -77,7 +123,9 @@ function verifiedArchive(source: RegistryV2Rule["sources"][number], captures: Re
   const live = captures.get(source.url);
   return finalUrl === source.archiveUrl &&
     live &&
-    (live.sha256 === capture.sha256 || verifiesNugetRecording(source, capture, live))
+    (live.sha256 === capture.sha256 ||
+      verifiesNugetRecording(source, capture, live) ||
+      verifiesNpmRecording(source, capture, live))
     ? pass
     : fail(`Archive bytes do not match the recorded source: ${source.archiveUrl}`);
 }
@@ -159,13 +207,15 @@ export async function machineGates(
         ? registryClaim(rule, references, captures)
         : (managed.claim(rule) ?? vendorClaim(rule, locators, captures));
     const key = componentRangeKey(rule);
-    const otherRules = (byKey.get(key) ?? []).filter((other) => other !== rule && !managed.complementary(rule, other));
+    const complementary = (other: RegistryV2Rule) =>
+      managed.complementary(rule, other) || documentedVendorPhases(rule, other, captures);
+    const otherRules = (byKey.get(key) ?? []).filter((other) => other !== rule && !complementary(other));
     const candidates = [
       ...otherRules.map((other) => ({ importer: "registry", rule: other })),
       ...(draftsByKey.get(key) ?? []),
     ];
     const conflict = candidates.find(
-      (other) => !managed.complementary(rule, other.rule) && compareClaims({ importer: "registry", rule }, other),
+      (other) => !complementary(other.rule) && compareClaims({ importer: "registry", rule }, other),
     );
     const firstUnreachable = rule.sources.find(({ url }) => !captures.has(url));
     const archives = rule.sources.map((source) => verifiedArchive(source, captures));
@@ -235,10 +285,8 @@ export async function machineGates(
         byPurl,
         captures,
         (target) =>
-          !!target.vers &&
-          target.purl === rule.purl &&
-          (managed.supported(rule, target.vers, today) ||
-            documentedVendorSuccessor(rule, target.purl, target.vers, today, captures)),
+          (!!target.vers && target.purl === rule.purl && managed.supported(rule, target.vers, today)) ||
+          documentedVendorSuccessor(rule, target.purl, target.vers, today, captures),
       ),
     };
     const outcomes: GateRun[] = requiredGates(kind, rule).map((check) => {
