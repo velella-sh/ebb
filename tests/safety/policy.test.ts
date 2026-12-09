@@ -120,3 +120,14 @@ test("the committed weekly summary matches the accuracy page and rejects a diffe
   );
   assert.throws(() => verifyPublishedCounts(html, { ...summary, rollbacks: summary.rollbacks + 1 }), /Rollbacks/);
 });
+
+test("a successful observation held for confirmation does not pause or re-enable its importer", () => {
+  const day = "2026-12-09";
+  const prior: ImporterSwitch = { status: "on", reason: "initial", failures: 2, cleanRuns: 0, day };
+  assert.deepEqual(nextSwitch(prior, day, undefined), prior);
+  assert.equal(nextSwitch(prior, day, false).status, "off");
+  const paused: ImporterSwitch = { ...prior, status: "off", reason: "three failed runs", cleanRuns: 1 };
+  assert.deepEqual(nextSwitch(paused, day, undefined), paused);
+  assert.equal(nextSwitch(paused, day, true).status, "on");
+  assert.equal(nextSwitch(prior, day, undefined, "rollback").status, "off");
+});
