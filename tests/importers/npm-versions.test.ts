@@ -73,6 +73,7 @@ test("selected npm rules preserve publisher messages, check successors, and leav
       return JSON.stringify(replies[url]);
     },
   });
+  assert.deepEqual(result.observedPurls, ["pkg:npm/%40humanwhocodes/config-array", "pkg:npm/request"]);
   const selected = result.rules.find((rule) => rule.purl === "pkg:npm/%40humanwhocodes/config-array")!;
   assert.equal(selected.summary, message);
   assert.equal(selected.vers, "vers:npm/1.0.0");

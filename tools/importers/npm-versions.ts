@@ -232,6 +232,7 @@ export function npmSelectionImporter(
       const dependencyParents = selection ? await npmDependencyClosure(context, selection, load) : undefined;
       for (const name of Object.keys(dependencyParents ?? {})) names.set(name, name);
       const ids = new Set<string>();
+      const observedPurls: string[] = [];
       for (const name of [...names.values()].sort()) {
         if (!NPM_NAME.test(name)) throw new Error(`Invalid npm package name: ${name}.`);
         const slug = ruleSlug(name);
@@ -247,7 +248,9 @@ export function npmSelectionImporter(
         }
         const entries = Object.entries(packument.versions ?? {});
         const latest = packument["dist-tags"]?.latest;
-        const latestMessage = latest === undefined ? undefined : npmMessage(packument.versions?.[latest]);
+        const manifest = latest === undefined ? undefined : packument.versions?.[latest];
+        if (manifest && entries.length) observedPurls.push(purlFor(name));
+        const latestMessage = npmMessage(manifest);
         if (mode === "latest") {
           if (!latestMessage) continue;
           const flagged = entries.filter(([version, manifest]) => isValidStrictSemver(version) && npmMessage(manifest));
@@ -286,7 +289,7 @@ export function npmSelectionImporter(
         notes.push(
           "Official flags captured. Archive and review evidence are pending; review these drafts before adding rules.",
         );
-      return { notes, rules, ...(dependencyParents && { dependencyParents }) };
+      return { notes, rules, observedPurls, ...(dependencyParents && { dependencyParents }) };
     },
   };
 }
