@@ -359,12 +359,14 @@ jobs:
           IMPORTER: ${{ matrix.importer }}
         run: bash tools/safety/promote.sh "$IMPORTER" "$RUNNER_TEMP/importer-safety"
 
-      - name: Publish npm draft dispositions
-        if: ${{ !cancelled() && startsWith(matrix.importer, 'npm-') && steps.policy.outputs.decision != '' }}
+      - name: Publish ranked draft dispositions
+        if: >-
+          ${{ !cancelled() && steps.policy.outputs.decision != ''
+          && (startsWith(matrix.importer, 'npm-') || startsWith(matrix.importer, 'pypi-') || matrix.importer == 'java-2') }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: promotion-report-${{ matrix.importer }}
-          path: ${{ runner.temp }}/importer-safety/npm-promotion-report.json
+          path: ${{ runner.temp }}/importer-safety/${{ startsWith(matrix.importer, 'npm-') && 'npm-promotion-report.json' || 'promotion-report.json' }}
           if-no-files-found: ignore
 
   candidates:
