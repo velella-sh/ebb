@@ -2984,6 +2984,116 @@
       "purl": "pkg:npm/babel-eslint",
       "version": "0.0.0-0",
       "rules": []
+    },
+    {
+      "purl": "pkg:npm/antd",
+      "version": "0.0.1",
+      "rules": ["npm.package.antd.major-0.deprecated"]
+    },
+    {
+      "purl": "pkg:npm/antd",
+      "version": "0.1.0-pre",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/%40apollo/server",
+      "version": "4.0.0",
+      "rules": ["npm.package.apollo.server.major-4.deprecated"]
+    },
+    {
+      "purl": "pkg:npm/%40apollo/server",
+      "version": "3.0.0-alpha.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/auth0",
+      "version": "6.0.0",
+      "rules": ["npm.package.auth0.major-6.deprecated"]
+    },
+    {
+      "purl": "pkg:npm/auth0",
+      "version": "0.0.2",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/%40azure/msal-node",
+      "version": "1.0.0",
+      "rules": ["npm.package.azure.msal-node.major-1.deprecated"]
+    },
+    {
+      "purl": "pkg:npm/%40azure/msal-node",
+      "version": "1.0.0-alpha.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/%40azure/storage-blob",
+      "version": "10.3.0",
+      "rules": ["npm.package.azure.storage-blob.major-10.deprecated"]
+    },
+    {
+      "purl": "pkg:npm/%40azure/storage-blob",
+      "version": "10.0.0-preview",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/%40alwaysmeticulous/cli",
+      "version": "1.0.0",
+      "rules": ["npm.package.alwaysmeticulous.cli.major-1.deprecated"]
+    },
+    {
+      "purl": "pkg:npm/%40alwaysmeticulous/cli",
+      "version": "1.0.0-alpha.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/%40alwaysmeticulous/common",
+      "version": "1.3.6",
+      "rules": ["npm.package.alwaysmeticulous.common.major-1.deprecated"]
+    },
+    {
+      "purl": "pkg:npm/%40alwaysmeticulous/common",
+      "version": "2.0.0-alpha.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/%40aptos-labs/aptos-client",
+      "version": "0.0.1",
+      "rules": ["npm.package.aptos-labs.aptos-client.major-0.deprecated"]
+    },
+    {
+      "purl": "pkg:npm/%40aptos-labs/aptos-client",
+      "version": "2.0.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/%40aptos-labs/aptos-client",
+      "version": "3.0.0",
+      "rules": ["npm.package.aptos-labs.aptos-client.major-3.deprecated"]
+    },
+    {
+      "purl": "pkg:npm/%40atlaskit/theme",
+      "version": "12.0.0",
+      "rules": ["npm.package.atlaskit.theme.major-12.deprecated"]
+    },
+    {
+      "purl": "pkg:npm/%40atlaskit/theme",
+      "version": "2.0.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/%40atlaskit/theme",
+      "version": "13.0.0",
+      "rules": ["npm.package.atlaskit.theme.major-13.deprecated"]
+    },
+    {
+      "purl": "pkg:npm/%40atlaskit/theme",
+      "version": "14.0.0",
+      "rules": ["npm.package.atlaskit.theme.major-14.deprecated"]
+    },
+    {
+      "purl": "pkg:npm/%40atlaskit/theme",
+      "version": "15.0.0",
+      "rules": ["npm.package.atlaskit.theme.major-15.deprecated"]
     }
   ]
 }

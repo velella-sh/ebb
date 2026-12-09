@@ -20519,24 +20519,24 @@
       "id": "npm.package.antd.major-0.deprecated",
       "ecosystem": "npm",
       "purl": "pkg:npm/antd",
-      "vers": "vers:npm/0.0.1|0.7.0|0.7.1|0.7.2|0.7.3|0.8.0|0.9.0|0.9.1|0.9.2|0.9.3|0.9.4|0.9.5|0.10.0|0.10.1|0.10.2|0.10.3|0.10.4|0.10.5|0.11.0|0.11.1|0.11.2|0.11.3|0.12.0|0.12.1|0.12.2|0.12.3|0.12.4|0.12.5|0.12.6|0.12.7|0.12.8|0.12.10|0.12.11|0.12.12|0.12.13|0.12.14|0.12.15|0.12.16|0.12.17",
+      "vers": "vers:npm/>=0.0.1|!=0.1.0-beta2|!=0.1.0-pre|!=0.7.0-beta1|!=0.7.0-beta2|!=0.7.0-beta3|!=0.7.3-beta1|!=0.7.3-beta2|!=0.7.3-beta3|!=0.7.3-beta4|!=0.7.3-beta5|!=0.7.3-beta6|!=0.8.0-beta1|!=0.8.0-beta2|!=0.8.0-beta3|!=0.8.0-beta4|!=0.8.0-beta5|!=0.8.0-beta6|!=0.8.0-beta7|!=0.8.1-beta1|!=0.9.0-beta1|!=0.9.0-beta10|!=0.9.0-beta2|!=0.9.0-beta3|!=0.9.0-beta4|!=0.9.0-beta5|!=0.9.0-beta6|!=0.9.0-beta7|!=0.9.0-beta8|!=0.9.0-beta9|!=0.9.1-beta1|!=0.9.1-beta10|!=0.9.1-beta11|!=0.9.1-beta12|!=0.9.1-beta13|!=0.9.1-beta2|!=0.9.1-beta3|!=0.9.1-beta4|!=0.9.1-beta5|!=0.9.1-beta6|!=0.9.1-beta7|!=0.9.1-beta9|!=0.10.0-beta10|!=0.10.0-beta11|!=0.10.0-beta12|!=0.10.0-beta13|!=0.10.0-beta14|!=0.10.0-beta15|!=0.10.0-beta16|!=0.10.0-beta17|!=0.10.0-beta18|!=0.10.0-beta19|!=0.10.0-beta2|!=0.10.0-beta20|!=0.10.0-beta21|!=0.10.0-beta22|!=0.10.0-beta23|!=0.10.0-beta25|!=0.10.0-beta26|!=0.10.0-beta27|!=0.10.0-beta28|!=0.10.0-beta29|!=0.10.0-beta3|!=0.10.0-beta30|!=0.10.0-beta4|!=0.10.0-beta5|!=0.10.0-beta6|!=0.10.0-beta7|!=0.10.0-beta8|!=0.10.0-beta9|!=0.11.0-beta1|!=0.11.0-beta2|!=0.11.0-beta3|!=0.11.0-beta4|!=0.11.0-beta5|!=0.11.0-beta6|!=0.12.0-beta.10|!=0.12.0-beta.11|!=0.12.0-beta.12|!=0.12.0-beta.13|!=0.12.0-beta.14|!=0.12.0-beta.15|!=0.12.0-beta.16|!=0.12.0-beta.17|!=0.12.0-beta.18|!=0.12.0-beta.19|!=0.12.0-beta.20|!=0.12.0-beta.21|!=0.12.0-beta.22|!=0.12.0-beta.23|!=0.12.0-beta.24|!=0.12.0-beta.25|!=0.12.0-beta.26|!=0.12.0-beta.27|!=0.12.0-beta.28|!=0.12.0-beta.29|!=0.12.0-beta.30|!=0.12.0-beta.31|!=0.12.0-beta.32|!=0.12.0-beta.33|!=0.12.0-beta.34|!=0.12.11-beta|<=0.12.17",
       "event": "deprecated",
       "title": "antd majors 0 are deprecated",
       "summary": "antd@<1.0.0 is depreacated, please upgrade to the latest version ASAP",
       "severity": "medium",
       "sources": [
         {
-          "title": "antd official npm registry metadata",
+          "title": "antd registry metadata",
           "url": "https://registry.npmjs.org/antd",
           "accessedAt": "2026-12-09",
           "archivedAt": "2026-12-09",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/4c4230e06eb54be207d18960778cd8b1712dee1a/importer-evidence/reverify/2026-12-09/afe2ecf29e5eae458e677c8fe470a77665d72eceb4632eb802cb96394bdc902f.snapshot"
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e0cc8e81c9fc908d2f64e06f412cab6ccc996c86/importer-evidence/npm-full/2026-12-09/26ac08389c3c7d065d5149245ba55fdd5bb63cd749783edefe492e931dca602e.json"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
         "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@6",
+        "reviewer": "ebb-gates@9",
         "reviewers": [
           "antigravity-agent"
         ],
@@ -20547,111 +20547,152 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@9"
           },
           {
             "check": "rule-cases",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@9"
           },
           {
             "check": "source-reachable",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@9"
           },
           {
             "check": "archive-verified",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@9"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@9"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@9"
           },
           {
             "check": "range-sane",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@9"
           },
           {
             "check": "no-conflict",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@9"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@9"
           },
           {
             "check": "successor-valid",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@9"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates-authority@6"
+            "tool": "ebb-gates-authority@9"
           }
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "antd"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://registry.npmjs.org/antd",
         "checkedAt": "2026-12-06"
       },
-      "singleSource": {
-        "reason": "sole-publisher",
-        "note": "The npm registry publishes the maintainer’s deprecation flag for the affected package versions."
-      },
       "noSuccessor": {
         "reason": "vendor-names-none",
         "source": "https://registry.npmjs.org/antd"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry publishes the maintainer's deprecation flags for these releases."
+      },
+      "x-npm": {
+        "package": "antd",
+        "versions": [
+          "0.0.1",
+          "0.7.0",
+          "0.7.1",
+          "0.7.2",
+          "0.7.3",
+          "0.8.0",
+          "0.9.0",
+          "0.9.1",
+          "0.9.2",
+          "0.9.3",
+          "0.9.4",
+          "0.9.5",
+          "0.10.0",
+          "0.10.1",
+          "0.10.2",
+          "0.10.3",
+          "0.10.4",
+          "0.10.5",
+          "0.11.0",
+          "0.11.1",
+          "0.11.2",
+          "0.11.3",
+          "0.12.0",
+          "0.12.1",
+          "0.12.2",
+          "0.12.3",
+          "0.12.4",
+          "0.12.5",
+          "0.12.6",
+          "0.12.7",
+          "0.12.8",
+          "0.12.10",
+          "0.12.11",
+          "0.12.12",
+          "0.12.13",
+          "0.12.14",
+          "0.12.15",
+          "0.12.16",
+          "0.12.17"
+        ]
       }
     },
     {
       "id": "npm.package.apollo.server.major-4.deprecated",
       "ecosystem": "npm",
       "purl": "pkg:npm/%40apollo/server",
-      "vers": "vers:npm/4.0.0|4.0.1|4.0.2|4.0.3|4.0.4|4.0.5|4.1.0|4.1.1|4.2.0|4.2.1|4.2.2|4.3.0|4.3.1|4.3.2|4.3.3|4.4.0|4.4.1|4.5.0|4.6.0|4.7.0|4.7.1|4.7.2|4.7.3|4.7.4|4.7.5|4.8.0|4.8.1|4.9.0|4.9.1|4.9.2|4.9.3|4.9.4|4.9.5|4.10.0|4.10.1|4.10.2|4.10.3|4.10.4|4.10.5|4.11.0|4.11.1|4.11.2|4.11.3|4.12.0|4.12.1|4.12.2-alpha.0|4.12.2|4.13.0",
+      "vers": "vers:npm/>=4.0.0|<=4.13.0",
       "event": "deprecated",
       "title": "@apollo/server majors 4 are deprecated",
       "summary": "Apollo Server v4 is end-of-life since January 26, 2026. As long as you are already using a non-EOL version of Node.js, upgrading to v5 should take only a few minutes. See https://www.apollographql.com/docs/apollo-server/previous-versions for details.",
       "severity": "medium",
       "sources": [
         {
-          "title": "@apollo/server official npm registry metadata",
+          "title": "@apollo/server registry metadata",
           "url": "https://registry.npmjs.org/@apollo%2fserver",
           "accessedAt": "2026-12-09",
           "archivedAt": "2026-12-09",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/4c4230e06eb54be207d18960778cd8b1712dee1a/importer-evidence/reverify/2026-12-09/67083e2cf050d6a6c78c33c23db8eb0c1a3a94af8f9a1892896b65613ac8edb4.snapshot"
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e0cc8e81c9fc908d2f64e06f412cab6ccc996c86/importer-evidence/npm-full/2026-12-09/680c73ea4e04757fdcea10e35973f4a2a5adfc9cb00956214b7c1f8496b6dc38.json"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
         "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@6",
+        "reviewer": "ebb-gates@9",
         "reviewers": [
           "antigravity-agent"
         ],
@@ -20662,87 +20703,136 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@9"
           },
           {
             "check": "rule-cases",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@9"
           },
           {
             "check": "source-reachable",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@9"
           },
           {
             "check": "archive-verified",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@9"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@9"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@9"
           },
           {
             "check": "range-sane",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@9"
           },
           {
             "check": "no-conflict",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@9"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@9"
           },
           {
             "check": "successor-valid",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@9"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates-authority@6"
+            "tool": "ebb-gates-authority@9"
           }
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "@apollo/server"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://registry.npmjs.org/@apollo%2fserver",
         "checkedAt": "2026-12-06"
       },
-      "singleSource": {
-        "reason": "sole-publisher",
-        "note": "The npm registry publishes the maintainer’s deprecation flag for the affected package versions."
-      },
       "noSuccessor": {
         "reason": "vendor-names-none",
         "source": "https://registry.npmjs.org/@apollo%2fserver"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry publishes the maintainer's deprecation flags for these releases."
+      },
+      "x-npm": {
+        "package": "@apollo/server",
+        "versions": [
+          "4.0.0",
+          "4.0.1",
+          "4.0.2",
+          "4.0.3",
+          "4.0.4",
+          "4.0.5",
+          "4.1.0",
+          "4.1.1",
+          "4.2.0",
+          "4.2.1",
+          "4.2.2",
+          "4.3.0",
+          "4.3.1",
+          "4.3.2",
+          "4.3.3",
+          "4.4.0",
+          "4.4.1",
+          "4.5.0",
+          "4.6.0",
+          "4.7.0",
+          "4.7.1",
+          "4.7.2",
+          "4.7.3",
+          "4.7.4",
+          "4.7.5",
+          "4.8.0",
+          "4.8.1",
+          "4.9.0",
+          "4.9.1",
+          "4.9.2",
+          "4.9.3",
+          "4.9.4",
+          "4.9.5",
+          "4.10.0",
+          "4.10.1",
+          "4.10.2",
+          "4.10.3",
+          "4.10.4",
+          "4.10.5",
+          "4.11.0",
+          "4.11.1",
+          "4.11.2",
+          "4.11.3",
+          "4.12.0",
+          "4.12.1",
+          "4.12.2",
+          "4.13.0"
+        ]
       }
     },
     {
@@ -20864,7 +20954,7 @@
       "id": "npm.package.auth0.major-6.deprecated",
       "ecosystem": "npm",
       "purl": "pkg:npm/auth0",
-      "vers": "vers:npm/6.0.0|6.1.0|6.2.0|6.3.0|6.4.0",
+      "vers": "vers:npm/>=6.0.0|<=6.4.0",
       "event": "deprecated",
       "title": "auth0 majors 6 are deprecated",
       "summary": "auth0 v6 is deprecated and no longer receives updates. v7 is Management-API-only with no breaking changes for Management API usage; the authentication layer moved to @auth0/auth0-auth-js and @auth0/auth0-server-js, which receive all new features. Migration guide: https://github.com/auth0/node-auth0/blob/master/v7_MIGRATION_GUIDE.md",
@@ -20872,17 +20962,17 @@
       "replacement": "@auth0/auth0-auth-js",
       "sources": [
         {
-          "title": "auth0 official npm registry metadata",
+          "title": "auth0 registry metadata",
           "url": "https://registry.npmjs.org/auth0",
           "accessedAt": "2026-12-09",
           "archivedAt": "2026-12-09",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/4c4230e06eb54be207d18960778cd8b1712dee1a/importer-evidence/reverify/2026-12-09/0d047d458a8b4f0635083e7440dbca078533b904e8b75679cc800ad0b32515ea.snapshot"
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e0cc8e81c9fc908d2f64e06f412cab6ccc996c86/importer-evidence/npm-full/2026-12-09/c76504af473af8097afd6b22574cd7e0dee25e403e36cdc5777c3e27736fc4c1.json"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
         "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@6",
+        "reviewer": "ebb-gates@9",
         "reviewers": [
           "antigravity-agent"
         ],
@@ -20893,91 +20983,99 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@9"
           },
           {
             "check": "rule-cases",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@9"
           },
           {
             "check": "source-reachable",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@9"
           },
           {
             "check": "archive-verified",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@9"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@9"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@9"
           },
           {
             "check": "range-sane",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@9"
           },
           {
             "check": "no-conflict",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@9"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@9"
           },
           {
             "check": "successor-valid",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@9"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates-authority@6"
+            "tool": "ebb-gates-authority@9"
           }
         ]
       },
       "confidence": "confirmed",
-      "replacements": [
-        {
-          "purl": "pkg:npm/%40auth0/auth0-auth-js",
-          "name": "@auth0/auth0-auth-js",
-          "kind": "successor",
-          "note": "auth0 v6 is deprecated and no longer receives updates. v7 is Management-API-only with no breaking changes for Management API usage; the authentication layer moved to @auth0/auth0-auth-js and @auth0/auth0-server-js, which receive all new features. Migration guide: https://github.com/auth0/node-auth0/blob/master/v7_MIGRATION_GUIDE.md"
-        }
-      ],
-      "x-npm": {
-        "package": "auth0"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://registry.npmjs.org/auth0",
         "checkedAt": "2026-12-06"
       },
+      "replacements": [
+        {
+          "purl": "pkg:npm/%40auth0/auth0-auth-js",
+          "name": "@auth0/auth0-auth-js",
+          "kind": "successor",
+          "vers": "vers:npm/1.18.0",
+          "note": "auth0 v6 is deprecated and no longer receives updates. v7 is Management-API-only with no breaking changes for Management API usage; the authentication layer moved to @auth0/auth0-auth-js and @auth0/auth0-server-js, which receive all new features. Migration guide: https://github.com/auth0/node-auth0/blob/master/v7_MIGRATION_GUIDE.md"
+        }
+      ],
       "singleSource": {
         "reason": "sole-publisher",
-        "note": "The npm registry publishes the maintainer’s deprecation flag for the affected package versions."
+        "note": "The npm registry publishes the maintainer's deprecation flags for these releases."
+      },
+      "x-npm": {
+        "package": "auth0",
+        "versions": [
+          "6.0.0",
+          "6.1.0",
+          "6.2.0",
+          "6.3.0",
+          "6.4.0"
+        ]
       }
     },
     {
@@ -21674,24 +21772,24 @@
       "id": "npm.package.azure.msal-node.major-1.deprecated",
       "ecosystem": "npm",
       "purl": "pkg:npm/%40azure/msal-node",
-      "vers": "vers:npm/1.0.0|1.0.1|1.0.2|1.0.3|1.1.0|1.2.0|1.3.0|1.3.1|1.3.2|1.3.3|1.4.0|1.5.0|1.6.0|1.7.0|1.8.0|1.9.0|1.9.1|1.10.0|1.11.0|1.12.0|1.12.1|1.13.0|1.14.0|1.14.1|1.14.2|1.14.3|1.14.4|1.14.5|1.14.6|1.15.0|1.16.0|1.17.0|1.17.1|1.17.2|1.17.3|1.18.0|1.18.1|1.18.2|1.18.3|1.18.4",
+      "vers": "vers:npm/>=1.0.0|<=1.18.4",
       "event": "deprecated",
       "title": "@azure/msal-node majors 1 are deprecated",
       "summary": "A newer major version of this library is available. Please upgrade to the latest available version.",
       "severity": "medium",
       "sources": [
         {
-          "title": "@azure/msal-node official npm registry metadata",
+          "title": "@azure/msal-node registry metadata",
           "url": "https://registry.npmjs.org/@azure%2fmsal-node",
           "accessedAt": "2026-12-09",
           "archivedAt": "2026-12-09",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/4c4230e06eb54be207d18960778cd8b1712dee1a/importer-evidence/reverify/2026-12-09/2ec758d18787f8ea63a4a6fc3732dde82154118da7ab3f66927a2a0175a2a1b6.snapshot"
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e0cc8e81c9fc908d2f64e06f412cab6ccc996c86/importer-evidence/npm-full/2026-12-09/e806fcaca6f4f7c5525832cb3119caea3a0ffa7215bb0fe8e6bed48263cbfe88.json"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
         "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@6",
+        "reviewer": "ebb-gates@9",
         "reviewers": [
           "antigravity-agent"
         ],
@@ -21702,111 +21800,153 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@9"
           },
           {
             "check": "rule-cases",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@9"
           },
           {
             "check": "source-reachable",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@9"
           },
           {
             "check": "archive-verified",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@9"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@9"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@9"
           },
           {
             "check": "range-sane",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@9"
           },
           {
             "check": "no-conflict",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@9"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@9"
           },
           {
             "check": "successor-valid",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@9"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates-authority@6"
+            "tool": "ebb-gates-authority@9"
           }
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "@azure/msal-node"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://registry.npmjs.org/@azure%2fmsal-node",
         "checkedAt": "2026-12-06"
       },
-      "singleSource": {
-        "reason": "sole-publisher",
-        "note": "The npm registry publishes the maintainer’s deprecation flag for the affected package versions."
-      },
       "noSuccessor": {
         "reason": "vendor-names-none",
         "source": "https://registry.npmjs.org/@azure%2fmsal-node"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry publishes the maintainer's deprecation flags for these releases."
+      },
+      "x-npm": {
+        "package": "@azure/msal-node",
+        "versions": [
+          "1.0.0",
+          "1.0.1",
+          "1.0.2",
+          "1.0.3",
+          "1.1.0",
+          "1.2.0",
+          "1.3.0",
+          "1.3.1",
+          "1.3.2",
+          "1.3.3",
+          "1.4.0",
+          "1.5.0",
+          "1.6.0",
+          "1.7.0",
+          "1.8.0",
+          "1.9.0",
+          "1.9.1",
+          "1.10.0",
+          "1.11.0",
+          "1.12.0",
+          "1.12.1",
+          "1.13.0",
+          "1.14.0",
+          "1.14.1",
+          "1.14.2",
+          "1.14.3",
+          "1.14.4",
+          "1.14.5",
+          "1.14.6",
+          "1.15.0",
+          "1.16.0",
+          "1.17.0",
+          "1.17.1",
+          "1.17.2",
+          "1.17.3",
+          "1.18.0",
+          "1.18.1",
+          "1.18.2",
+          "1.18.3",
+          "1.18.4"
+        ]
       }
     },
     {
       "id": "npm.package.azure.storage-blob.major-10.deprecated",
       "ecosystem": "npm",
       "purl": "pkg:npm/%40azure/storage-blob",
-      "vers": "vers:npm/10.1.0-preview|10.2.0-preview|10.3.0|10.4.0|10.4.1|10.5.0",
+      "vers": "vers:npm/>=10.3.0|<=10.5.0",
       "event": "deprecated",
       "title": "@azure/storage-blob majors 10 are deprecated",
       "summary": "This version has been deprecated, please upgrade to the version tagged as latest",
       "severity": "medium",
       "sources": [
         {
-          "title": "@azure/storage-blob official npm registry metadata",
+          "title": "@azure/storage-blob registry metadata",
           "url": "https://registry.npmjs.org/@azure%2fstorage-blob",
           "accessedAt": "2026-12-09",
           "archivedAt": "2026-12-09",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/4c4230e06eb54be207d18960778cd8b1712dee1a/importer-evidence/reverify/2026-12-09/41197bcf594c0c7c92daa049bcb006489b34721bb6afa2b0445f24b029b73c02.snapshot"
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e0cc8e81c9fc908d2f64e06f412cab6ccc996c86/importer-evidence/npm-full/2026-12-09/025c3775fa300ca4fb9d82207e258baaa498bc4d51313e7a515e064de1369fef.json"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
         "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@6",
+        "reviewer": "ebb-gates@9",
         "reviewers": [
           "antigravity-agent"
         ],
@@ -21817,87 +21957,93 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@9"
           },
           {
             "check": "rule-cases",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@9"
           },
           {
             "check": "source-reachable",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@9"
           },
           {
             "check": "archive-verified",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@9"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@9"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@9"
           },
           {
             "check": "range-sane",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@9"
           },
           {
             "check": "no-conflict",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@9"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@9"
           },
           {
             "check": "successor-valid",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "tool": "ebb-gates@9"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
             "at": "2026-12-09",
-            "tool": "ebb-gates-authority@6"
+            "tool": "ebb-gates-authority@9"
           }
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "@azure/storage-blob"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://registry.npmjs.org/@azure%2fstorage-blob",
         "checkedAt": "2026-12-06"
       },
-      "singleSource": {
-        "reason": "sole-publisher",
-        "note": "The npm registry publishes the maintainer’s deprecation flag for the affected package versions."
-      },
       "noSuccessor": {
         "reason": "vendor-names-none",
         "source": "https://registry.npmjs.org/@azure%2fstorage-blob"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry publishes the maintainer's deprecation flags for these releases."
+      },
+      "x-npm": {
+        "package": "@azure/storage-blob",
+        "versions": [
+          "10.3.0",
+          "10.4.0",
+          "10.4.1",
+          "10.5.0"
+        ]
       }
     },
     {
@@ -38346,6 +38492,1046 @@
         }
       ],
       "replacement": "passkit-generator"
+    },
+    {
+      "id": "npm.package.alwaysmeticulous.cli.major-1.deprecated",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/%40alwaysmeticulous/cli",
+      "vers": "vers:npm/>=1.0.0|<=1.9.1",
+      "event": "deprecated",
+      "title": "@alwaysmeticulous/cli majors 1 are deprecated",
+      "summary": "1.x is no longer supported",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "@alwaysmeticulous/cli registry metadata",
+          "url": "https://registry.npmjs.org/@alwaysmeticulous%2fcli",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e0cc8e81c9fc908d2f64e06f412cab6ccc996c86/importer-evidence/npm-full/2026-12-09/9d1a9967a71d34fe320c719d4d6c41e4ac225410c375b7c8755d2ca9d0b2a082.json",
+          "archivedAt": "2026-12-09"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-09",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@9",
+        "method": "imported",
+        "importer": "npm-deprecated-versions",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@9"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://registry.npmjs.org/@alwaysmeticulous%2fcli",
+        "checkedAt": "2026-12-09"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://registry.npmjs.org/@alwaysmeticulous%2fcli"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry publishes the maintainer's deprecation flags for these releases."
+      },
+      "x-npm": {
+        "package": "@alwaysmeticulous/cli",
+        "versions": [
+          "1.0.0",
+          "1.1.0",
+          "1.2.0",
+          "1.2.1",
+          "1.2.3",
+          "1.2.4",
+          "1.2.5",
+          "1.2.6",
+          "1.2.8",
+          "1.2.9",
+          "1.2.10",
+          "1.2.11",
+          "1.2.12",
+          "1.2.13",
+          "1.2.14",
+          "1.2.15",
+          "1.2.16",
+          "1.3.0",
+          "1.3.1",
+          "1.3.2",
+          "1.3.3",
+          "1.3.5",
+          "1.3.6",
+          "1.3.7",
+          "1.3.8",
+          "1.3.9",
+          "1.4.0",
+          "1.4.1",
+          "1.4.3",
+          "1.5.0",
+          "1.5.1",
+          "1.5.2",
+          "1.5.3",
+          "1.5.4",
+          "1.6.0",
+          "1.6.1",
+          "1.6.2",
+          "1.7.0",
+          "1.7.1",
+          "1.7.3",
+          "1.7.4",
+          "1.7.6",
+          "1.7.7",
+          "1.7.8",
+          "1.7.9",
+          "1.8.0",
+          "1.9.0",
+          "1.9.1"
+        ]
+      }
+    },
+    {
+      "id": "npm.package.alwaysmeticulous.common.major-1.deprecated",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/%40alwaysmeticulous/common",
+      "vers": "vers:npm/>=1.3.6|<=1.7.6",
+      "event": "deprecated",
+      "title": "@alwaysmeticulous/common majors 1 are deprecated",
+      "summary": "1.x is no longer supported",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "@alwaysmeticulous/common registry metadata",
+          "url": "https://registry.npmjs.org/@alwaysmeticulous%2fcommon",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e0cc8e81c9fc908d2f64e06f412cab6ccc996c86/importer-evidence/npm-full/2026-12-09/b30f5239988572e6b143a25b0c1d6a02766eeea75c64ecd11da14e7203f502b9.json",
+          "archivedAt": "2026-12-09"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-09",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@9",
+        "method": "imported",
+        "importer": "npm-deprecated-versions",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@9"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://registry.npmjs.org/@alwaysmeticulous%2fcommon",
+        "checkedAt": "2026-12-09"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://registry.npmjs.org/@alwaysmeticulous%2fcommon"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry publishes the maintainer's deprecation flags for these releases."
+      },
+      "x-npm": {
+        "package": "@alwaysmeticulous/common",
+        "versions": [
+          "1.3.6",
+          "1.3.7",
+          "1.3.8",
+          "1.3.9",
+          "1.4.0",
+          "1.4.1",
+          "1.4.3",
+          "1.5.0",
+          "1.5.1",
+          "1.5.4",
+          "1.7.1",
+          "1.7.4",
+          "1.7.6"
+        ]
+      }
+    },
+    {
+      "id": "npm.package.aptos-labs.aptos-client.major-0.deprecated",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/%40aptos-labs/aptos-client",
+      "vers": "vers:npm/>=0.0.1|<=1.2.0",
+      "event": "deprecated",
+      "title": "@aptos-labs/aptos-client majors 0–1 are deprecated",
+      "summary": "This version is deprecated.  Please upgrade to version 2.1.0 or later.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "@aptos-labs/aptos-client registry metadata",
+          "url": "https://registry.npmjs.org/@aptos-labs%2faptos-client",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e0cc8e81c9fc908d2f64e06f412cab6ccc996c86/importer-evidence/npm-full/2026-12-09/77a02fdffe7554f72300b20b05a19add7f12129e0f0375685a3695ba54100494.json",
+          "archivedAt": "2026-12-09"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-09",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@9",
+        "method": "imported",
+        "importer": "npm-deprecated-versions",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@9"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://registry.npmjs.org/@aptos-labs%2faptos-client",
+        "checkedAt": "2026-12-09"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://registry.npmjs.org/@aptos-labs%2faptos-client"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry publishes the maintainer's deprecation flags for these releases."
+      },
+      "x-npm": {
+        "package": "@aptos-labs/aptos-client",
+        "versions": [
+          "0.0.1",
+          "0.0.2",
+          "0.1.0",
+          "0.1.1",
+          "1.0.0",
+          "1.1.0",
+          "1.2.0"
+        ]
+      }
+    },
+    {
+      "id": "npm.package.aptos-labs.aptos-client.major-3.deprecated",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/%40aptos-labs/aptos-client",
+      "vers": "vers:npm/>=3.0.0|<=3.0.2",
+      "event": "deprecated",
+      "title": "@aptos-labs/aptos-client majors 3 are deprecated",
+      "summary": "This version is deprecated. Please upgrade to 4.1.0 or later.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "@aptos-labs/aptos-client registry metadata",
+          "url": "https://registry.npmjs.org/@aptos-labs%2faptos-client",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e0cc8e81c9fc908d2f64e06f412cab6ccc996c86/importer-evidence/npm-full/2026-12-09/77a02fdffe7554f72300b20b05a19add7f12129e0f0375685a3695ba54100494.json",
+          "archivedAt": "2026-12-09"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-09",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@9",
+        "method": "imported",
+        "importer": "npm-deprecated-versions",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@9"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://registry.npmjs.org/@aptos-labs%2faptos-client",
+        "checkedAt": "2026-12-09"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://registry.npmjs.org/@aptos-labs%2faptos-client"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry publishes the maintainer's deprecation flags for these releases."
+      },
+      "x-npm": {
+        "package": "@aptos-labs/aptos-client",
+        "versions": [
+          "3.0.0",
+          "3.0.1",
+          "3.0.2"
+        ]
+      }
+    },
+    {
+      "id": "npm.package.atlaskit.theme.major-12.deprecated",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/%40atlaskit/theme",
+      "vers": "vers:npm/>=12.0.0|<=12.12.0",
+      "event": "deprecated",
+      "title": "@atlaskit/theme majors 12 are deprecated",
+      "summary": "Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "@atlaskit/theme registry metadata",
+          "url": "https://registry.npmjs.org/@atlaskit%2ftheme",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e0cc8e81c9fc908d2f64e06f412cab6ccc996c86/importer-evidence/npm-full/2026-12-09/a0af5b88fbb0fa9c422deb4a6b63204fe07ac733dfdf6b874ec5fb0777bf34df.json",
+          "archivedAt": "2026-12-09"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-09",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@9",
+        "method": "imported",
+        "importer": "npm-deprecated-versions",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@9"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://registry.npmjs.org/@atlaskit%2ftheme",
+        "checkedAt": "2026-12-09"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://registry.npmjs.org/@atlaskit%2ftheme"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry publishes the maintainer's deprecation flags for these releases."
+      },
+      "x-npm": {
+        "package": "@atlaskit/theme",
+        "versions": [
+          "12.0.0",
+          "12.0.1",
+          "12.0.2",
+          "12.1.0",
+          "12.1.1",
+          "12.1.2",
+          "12.1.3",
+          "12.1.4",
+          "12.1.5",
+          "12.1.6",
+          "12.1.7",
+          "12.1.8",
+          "12.1.9",
+          "12.1.10",
+          "12.2.0",
+          "12.2.1",
+          "12.2.2",
+          "12.2.3",
+          "12.2.4",
+          "12.2.5",
+          "12.2.6",
+          "12.2.7",
+          "12.2.8",
+          "12.2.9",
+          "12.3.0",
+          "12.4.0",
+          "12.4.1",
+          "12.4.2",
+          "12.5.0",
+          "12.5.1",
+          "12.5.2",
+          "12.5.3",
+          "12.5.4",
+          "12.5.5",
+          "12.5.6",
+          "12.6.0",
+          "12.6.1",
+          "12.6.2",
+          "12.6.3",
+          "12.6.4",
+          "12.6.5",
+          "12.6.6",
+          "12.7.0",
+          "12.7.1",
+          "12.8.0",
+          "12.9.0",
+          "12.10.0",
+          "12.11.0",
+          "12.11.1",
+          "12.11.2",
+          "12.12.0"
+        ]
+      }
+    },
+    {
+      "id": "npm.package.atlaskit.theme.major-13.deprecated",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/%40atlaskit/theme",
+      "vers": "vers:npm/>=13.0.0|<=13.1.0",
+      "event": "deprecated",
+      "title": "@atlaskit/theme majors 13 are deprecated",
+      "summary": "Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "@atlaskit/theme registry metadata",
+          "url": "https://registry.npmjs.org/@atlaskit%2ftheme",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e0cc8e81c9fc908d2f64e06f412cab6ccc996c86/importer-evidence/npm-full/2026-12-09/a0af5b88fbb0fa9c422deb4a6b63204fe07ac733dfdf6b874ec5fb0777bf34df.json",
+          "archivedAt": "2026-12-09"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-09",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@9",
+        "method": "imported",
+        "importer": "npm-deprecated-versions",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@9"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://registry.npmjs.org/@atlaskit%2ftheme",
+        "checkedAt": "2026-12-09"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://registry.npmjs.org/@atlaskit%2ftheme"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry publishes the maintainer's deprecation flags for these releases."
+      },
+      "x-npm": {
+        "package": "@atlaskit/theme",
+        "versions": [
+          "13.0.0",
+          "13.0.1",
+          "13.0.2",
+          "13.1.0"
+        ]
+      }
+    },
+    {
+      "id": "npm.package.atlaskit.theme.major-14.deprecated",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/%40atlaskit/theme",
+      "vers": "vers:npm/>=14.0.0|<=14.1.0",
+      "event": "deprecated",
+      "title": "@atlaskit/theme majors 14 are deprecated",
+      "summary": "This package is deprecated and is no longer maintained or supported.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "@atlaskit/theme registry metadata",
+          "url": "https://registry.npmjs.org/@atlaskit%2ftheme",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e0cc8e81c9fc908d2f64e06f412cab6ccc996c86/importer-evidence/npm-full/2026-12-09/a0af5b88fbb0fa9c422deb4a6b63204fe07ac733dfdf6b874ec5fb0777bf34df.json",
+          "archivedAt": "2026-12-09"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-09",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@9",
+        "method": "imported",
+        "importer": "npm-deprecated-versions",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@9"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://registry.npmjs.org/@atlaskit%2ftheme",
+        "checkedAt": "2026-12-09"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://registry.npmjs.org/@atlaskit%2ftheme"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry publishes the maintainer's deprecation flags for these releases."
+      },
+      "x-npm": {
+        "package": "@atlaskit/theme",
+        "versions": [
+          "14.0.0",
+          "14.0.1",
+          "14.0.2",
+          "14.0.3",
+          "14.0.4",
+          "14.0.5",
+          "14.1.0"
+        ]
+      }
+    },
+    {
+      "id": "npm.package.atlaskit.theme.major-15.deprecated",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/%40atlaskit/theme",
+      "vers": "vers:npm/>=15.0.0|<=17.0.0",
+      "event": "deprecated",
+      "title": "@atlaskit/theme majors 15–17 are deprecated",
+      "summary": "This package is deprecated and is no longer maintained or supported.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "@atlaskit/theme registry metadata",
+          "url": "https://registry.npmjs.org/@atlaskit%2ftheme",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e0cc8e81c9fc908d2f64e06f412cab6ccc996c86/importer-evidence/npm-full/2026-12-09/a0af5b88fbb0fa9c422deb4a6b63204fe07ac733dfdf6b874ec5fb0777bf34df.json",
+          "archivedAt": "2026-12-09"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-09",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@9",
+        "method": "imported",
+        "importer": "npm-deprecated-versions",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@9"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://registry.npmjs.org/@atlaskit%2ftheme",
+        "checkedAt": "2026-12-09"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://registry.npmjs.org/@atlaskit%2ftheme"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry publishes the maintainer's deprecation flags for these releases."
+      },
+      "x-npm": {
+        "package": "@atlaskit/theme",
+        "versions": [
+          "15.0.0",
+          "16.0.0",
+          "17.0.0"
+        ]
+      }
     }
   ]
 }
