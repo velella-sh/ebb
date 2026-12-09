@@ -3,6 +3,9 @@ import { access, appendFile, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { validateRegistryV2, type RegistryV2 } from "../../src/registry.js";
+import { alignAdoptedDrafts, readOwnership } from "../importers/adopt.js";
+import { retainedRule } from "../importers/overlap-policy.js";
+import { vendorFeeds } from "../rule-checks/machine/vendor-feed.js";
 import { diffDrafts, loadAcknowledged } from "../importers/diff.js";
 import type { DraftRegistry } from "../importers/types.js";
 import { promoteDrafts, renderPromotion } from "../importers/promote.js";
@@ -73,21 +76,24 @@ async function makePlan(importer: string, dir: string, run: string, attempt: str
   const offAtStart = previous?.status === "off" || switchedByRevert;
   const status = (await readFile(join(dir, "generation-status"), "utf8")).trim();
   if (status === "skipped" || status === "cancelled") return;
-  const drafts =
+  const observedDrafts =
     status === "success" ? (JSON.parse(await readFile(join(dir, "source.json"), "utf8")) as DraftRegistry) : undefined;
-  if (drafts && (!slug.test(drafts.ecosystem) || drafts.importer !== importer))
+  if (observedDrafts && (!slug.test(observedDrafts.ecosystem) || observedDrafts.importer !== importer))
     throw new Error("Unexpected draft artifact.");
-  let clean: boolean | undefined = !!drafts?.rules.length;
+  let clean: boolean | undefined = !!observedDrafts?.rules.length;
   let admitted = false;
 
   let details = "No valid source data";
   let events: SafetyState["events"] = [];
   const quarantinePending = state.pending;
   delete state.pending;
-  if (drafts) {
-    const path = `registry/${drafts.ecosystem}.json`;
+  if (observedDrafts) {
+    const path = `registry/${observedDrafts.ecosystem}.json`;
     const original = await readFile(path, "utf8");
     const registry = validateRegistryV2(JSON.parse(original));
+    const drafts = alignAdoptedDrafts(observedDrafts, registry.rules, await readOwnership());
+    const vendor = vendorFeeds.has(importer);
+    if (vendor) drafts.rules = drafts.rules.filter((rule) => !retainedRule(rule, registry.rules));
     const source = await readFile(join(dir, "source-hash"), "utf8").then(
       (value) => value.trim(),
       (error: NodeJS.ErrnoException) => {
@@ -96,7 +102,7 @@ async function makePlan(importer: string, dir: string, run: string, attempt: str
       },
     );
     const expanded =
-      ["dotnet-2", "go-2", "php-2", "rust-2"].includes(importer) &&
+      (vendor || ["dotnet-2", "go-2", "php-2", "rust-2"].includes(importer)) &&
       (await access(join(dir, "registry-evidence.json")).then(
         () => true,
         (error: NodeJS.ErrnoException) => {

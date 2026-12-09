@@ -55,6 +55,7 @@ describe("archive references and the review trail in the packed package", () => 
           sources: Array<{ url: string; archiveUrl?: string }>;
           reviewDue?: string;
           reviewer: string;
+          importer?: string;
           checks?: RegistryV2["rules"][number]["provenance"]["checks"];
         };
         stale: (options: { asOf: string }) => {
@@ -65,6 +66,31 @@ describe("archive references and the review trail in the packed package", () => 
           }>;
         };
       };
+
+      for (const [id, purl, version, importer] of [
+        ["nodejs.runtime.eol-20", "pkg:generic/nodejs", "20.18.0", "nodejs-schedule"],
+        ["container.host-alpine.eol-3.24", "pkg:generic/alpine", "3.24.0", "distro-alpine"],
+        ["container.host-debian.eol-13", "pkg:generic/debian", "13.0.0", "distro-debian"],
+        ["container.host-ubuntu.eol-24.04", "pkg:generic/ubuntu", "24.4.0", "distro-ubuntu"],
+        ["container.host-sles.eol-16.1", "pkg:generic/sles", "16.1.0", "vendor-sles"],
+        [
+          "database.aws-rds-postgres.scheduled-end-of-support-15",
+          "pkg:generic/aws-rds/postgres",
+          "15.0",
+          "vendor-rds-postgres",
+        ],
+      ] as const) {
+        assert.ok(
+          api.check(purl, version).matches.some(({ ruleId }) => ruleId === id),
+          id,
+        );
+        const trail = api.sourcesOf(id);
+        assert.equal(trail.importer, importer);
+        assert.ok(
+          [gateVersion, ...previousGateVersions].some((tool) => tool === trail.reviewer),
+          id,
+        );
+      }
 
       const coverage = JSON.parse(readFileSync(join(repoRoot, COVERAGE_PATH), "utf8")) as {
         packedChecks: { id: string; purl: string; version: string }[];

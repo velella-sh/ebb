@@ -56,6 +56,8 @@ if [[ -f "$state/archive-head" ]]; then
   if [[ "$ecosystem" == npm ]]; then
     git restore --source="$archive_head" --worktree -- importer-evidence/npm-full
     paths+=(metrics/coverage/npm-full.json)
+  elif [[ "$importer" == distro-* || "$importer" == vendor-* ]]; then
+    git restore --source="$archive_head" --worktree -- importer-evidence/vendor-feeds
   else
     git restore --source="$archive_head" --worktree -- importer-evidence/registries-rest
     paths+=(metrics/coverage/registries-rest.json)

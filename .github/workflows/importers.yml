@@ -87,6 +87,12 @@ jobs:
           {"importer":"managed-azure-kubernetes","ecosystem":"kubernetes"},
           {"importer":"managed-google-database","ecosystem":"database"},
           {"importer":"managed-google-kubernetes","ecosystem":"kubernetes"},
+          {"importer":"distro-alpine","ecosystem":"container"},
+          {"importer":"distro-debian","ecosystem":"container"},
+          {"importer":"distro-ubuntu","ecosystem":"container"},
+          {"importer":"vendor-rhel","ecosystem":"container"},
+          {"importer":"vendor-sles","ecosystem":"container"},
+          {"importer":"vendor-rds-postgres","ecosystem":"database"},
           {"importer":"nodejs-schedule","ecosystem":"nodejs"},
           {"importer":"osv","ecosystem":"osv"},
           {"importer":"php-1","ecosystem":"php"},
@@ -167,6 +173,7 @@ jobs:
         run: |
           args=("$IMPORTER" --out drafts.json)
           case "$IMPORTER" in
+            distro-*|vendor-*) args+=(--source-hash source-hash --evidence-out registry-evidence.json) ;;
             dotnet-2|go-2|php-2|rust-2)
               args+=(--scan-checkpoint .cache/ranked-scan --evidence-out registry-evidence.json)
               ;;
@@ -367,7 +374,8 @@ jobs:
           "managed-google-database", "managed-google-kubernetes", "nodejs-schedule", "npm-deprecated", "npm-deprecated-versions", "osv",
           "php-1", "php-2", "pypi-inactive", "pypi-status", "python-release-cycle",
           "ruby-1", "rust-1", "rust-2", "rustsec", "serverless-1", "serverless-2", "shell-1",
-          "swift-1", "terraform-1"
+          "swift-1", "terraform-1",
+          "distro-alpine", "distro-debian", "distro-ubuntu", "vendor-rhel", "vendor-sles", "vendor-rds-postgres"
           ]}') }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7

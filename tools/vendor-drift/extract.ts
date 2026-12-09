@@ -24,6 +24,30 @@ function tableRows(html: string): Cell[][][] {
   );
 }
 
+const columns = (header: Cell[], name: string) =>
+  header.flatMap((cell) => (cell.text.toLowerCase() === name.toLowerCase() ? [cell.index] : []));
+
+function tablesWithColumns(content: string, lineHeader: string, dateHeader: string) {
+  return tableRows(content)
+    .filter((rows) => rows.length > 1)
+    .flatMap(([header, ...rows]) => {
+      const line = columns(header!, lineHeader);
+      const date = columns(header!, dateHeader);
+      return line.length === 1 && date.length === 1 ? [{ rows, line: line[0]!, date: date[0]! }] : [];
+    });
+}
+
+/** Discover row labels using the same table and column selection as date extraction. */
+export function tableLabels(content: string, lineHeader: string, dateHeader: string): string[] {
+  return [
+    ...new Set(
+      tablesWithColumns(content, lineHeader, dateHeader).flatMap(({ rows, line }) =>
+        rows.flatMap((row) => row.find((cell) => cell.index === line)?.text ?? []),
+      ),
+    ),
+  ];
+}
+
 export function locate(content: string, locator: Locator, policy?: string) {
   let values: (line: string) => { value: unknown; block: string }[];
   try {
@@ -37,15 +61,7 @@ export function locate(content: string, locator: Locator, policy?: string) {
         break;
       }
       case "html-table": {
-        const columns = (header: Cell[], name: string) =>
-          header.flatMap((cell) => (cell.text.toLowerCase() === name.toLowerCase() ? [cell.index] : []));
-        const tables = tableRows(content)
-          .filter((rows) => rows.length > 1)
-          .flatMap(([header, ...rows]) => {
-            const line = columns(header!, locator.lineHeader);
-            const date = columns(header!, locator.dateHeader);
-            return line.length === 1 && date.length === 1 ? [{ rows, line: line[0]!, date: date[0]! }] : [];
-          });
+        const tables = tablesWithColumns(content, locator.lineHeader, locator.dateHeader);
         if (tables.length === 0)
           throw new Error(`Missing table headers “${locator.lineHeader}” and “${locator.dateHeader}”`);
         values = (line) =>
