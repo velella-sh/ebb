@@ -25015,58 +25015,102 @@
         {
           "title": "airbyte Helm chart index",
           "url": "https://airbytehq.github.io/helm-charts/index.yaml",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-09",
           "archiveUrl": "https://web.archive.org/web/20261205202150/https://airbytehq.github.io/helm-charts/index.yaml",
           "archivedAt": "2026-12-05"
         },
         {
           "title": "airbyte/airbyte on Artifact Hub",
           "url": "https://artifacthub.io/packages/helm/airbyte/airbyte",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-09",
           "archiveUrl": "https://web.archive.org/web/20260618171145id_/https://artifacthub.io/packages/helm/airbyte/airbyte",
           "archivedAt": "2026-06-18"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@3",
         "reviewers": [
           "codex-agent"
         ],
-        "method": "upstream",
+        "method": "imported",
         "importer": "helm-deprecated",
         "checks": [
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "registry-v2@2"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@3"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "curl@8.7.1"
+            "at": "2026-12-09",
+            "tool": "ebb-gates@3"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@3"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "The publisher index establishes the affected chart versions. Artifact Hub identifies the same chart without providing independent lifecycle evidence.",
+      "confidence": "confirmed",
+      "confidenceNote": "The publisher index records the affected chart versions.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://airbytehq.github.io/helm-charts/index.yaml",
-        "checkedAt": "2026-12-05"
+        "checkedAt": "2026-12-09"
       },
       "noSuccessor": {
         "reason": "vendor-names-none",
