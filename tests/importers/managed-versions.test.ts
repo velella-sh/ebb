@@ -87,6 +87,24 @@ for (const vendor of ["aws", "google", "azure"] as const) {
   });
 }
 
+test("Cloud SQL calendar rows can omit their closing tags", async () => {
+  const calendars = await readCalendars();
+  const context = replayContext(await readRecording("tests/importers/recordings/managed-google.json"));
+  const expected = await readManagedSchedules("google", context, calendars);
+  const actual = await readManagedSchedules(
+    "google",
+    {
+      ...context,
+      async fetchText(url, options) {
+        const html = await context.fetchText(url, options);
+        return url.endsWith("/sql/docs/db-versions") ? html.replaceAll("</tr>", "") : html;
+      },
+    },
+    calendars,
+  );
+  assert.deepEqual(actual, expected);
+});
+
 test("calendar inventory has one canonical PURL and one target registry per product", async () => {
   const calendars = await readCalendars();
   assert.equal(calendars.length, 15);

@@ -87,9 +87,15 @@ function tableText(html: string): string {
 
 function tablesIn(html: string): string[][][] {
   return [...html.matchAll(/<table\b[^>]*>([^]*?)<\/table\s*>/giu)].map((table) =>
-    [...table[1]!.matchAll(/<tr\b[^>]*>([^]*?)<\/tr\s*>/giu)].map((row) =>
-      [...row[1]!.matchAll(/<t[hd]\b[^>]*>([^]*?)<\/t[hd]\s*>/giu)].map((cell) => tableText(cell[1]!)),
-    ),
+    // HTML permits an implicit row end before the next row or the end of the table.
+    table[1]!
+      .split(/<tr\b[^>]*>/giu)
+      .slice(1)
+      .map((row) =>
+        [...row.split(/<\/tr\s*>/iu, 1)[0]!.matchAll(/<t[hd]\b[^>]*>([^]*?)<\/t[hd]\s*>/giu)].map((cell) =>
+          tableText(cell[1]!),
+        ),
+      ),
   );
 }
 

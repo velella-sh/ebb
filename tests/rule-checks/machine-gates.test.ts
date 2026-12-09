@@ -6,6 +6,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { test } from "node:test";
 import { REGISTRY_V2_SCHEMA_VERSION, validateRegistryV2, type RegistryV2Rule } from "../../src/registry.js";
+import { loadRegistries } from "../../tools/check-sources.js";
 import { gateSets, gateVersion, requiredGates } from "../../tools/rule-checks/gates.js";
 import { recordMachineTrail } from "../../tools/rule-checks/machine/backfill.js";
 import { recordedClaimPointers, registryClaim, type Capture } from "../../tools/rule-checks/machine/claim.js";
@@ -122,6 +123,27 @@ test("the versioned map covers both rule kinds and dated claims", () => {
   for (const kind of Object.keys(gateSets) as (keyof typeof gateSets)[]) {
     assert.deepEqual(requiredGates(kind, {}), undated);
     assert.deepEqual(requiredGates(kind, { deadline: at }), [...undated, "date-on-source"]);
+  }
+});
+
+test("the Helm recovery batch replays the archived publisher flags", async () => {
+  const rules = (await loadRegistries("registry")).flatMap(({ registry }) => registry.rules);
+  const evaluate = await machineGates(".", rules, "2026-12-08");
+  for (const chart of [
+    "airbyte.airbyte",
+    "argo.argo",
+    "argo.argocd-applicationset",
+    "argo.argocd-notifications",
+    "aws.csi-secrets-store-provider-aws",
+  ]) {
+    const id = `kubernetes.helm-chart.${chart}.deprecated`;
+    const rule = rules.find((entry) => entry.id === id);
+    assert.ok(rule, id);
+    assert.deepEqual(
+      evaluate(rule, true).filter(({ entry }) => entry.result !== "pass"),
+      [],
+      id,
+    );
   }
 });
 

@@ -4133,6 +4133,54 @@
         }
       ],
       "claimOnly": true
+    },
+    {
+      "kind": "text-near",
+      "pattern": "\\b{line}: - (?:annotations:|apiVersion:)(?:(?! - (?:annotations:|apiVersion:)).){0,2300}? deprecated: true (?:(?! - (?:annotations:|apiVersion:)).){0,1500}? name: {line} (?:(?! - (?:annotations:|apiVersion:)).){0,450}? version: 1\\.12\\.1\\b",
+      "targets": [
+        {
+          "ruleId": "kubernetes.helm-chart.argo.argocd-applicationset.deprecated",
+          "line": "argocd-applicationset"
+        }
+      ],
+      "claimOnly": true
+    },
+    {
+      "kind": "text-near",
+      "pattern": "\\b{line}: - (?:annotations:|apiVersion:)(?:(?! - (?:annotations:|apiVersion:)).){0,2300}? deprecated: true (?:(?! - (?:annotations:|apiVersion:)).){0,1500}? name: {line} (?:(?! - (?:annotations:|apiVersion:)).){0,450}? version: 1\\.8\\.1\\b",
+      "targets": [
+        {
+          "ruleId": "kubernetes.helm-chart.argo.argocd-notifications.deprecated",
+          "line": "argocd-notifications"
+        }
+      ],
+      "claimOnly": true
+    }
+  ],
+  "https://web.archive.org/web/20261205202150/https://airbytehq.github.io/helm-charts/index.yaml": [
+    {
+      "kind": "text-near",
+      "pattern": "\\b{line}: - (?:annotations:|apiVersion:)(?:(?! - (?:annotations:|apiVersion:)).){0,2300}? deprecated: true (?:(?! - (?:annotations:|apiVersion:)).){0,1500}? name: {line} (?:(?! - (?:annotations:|apiVersion:)).){0,450}? version: 1\\.9\\.3\\b",
+      "targets": [
+        {
+          "ruleId": "kubernetes.helm-chart.airbyte.airbyte.deprecated",
+          "line": "airbyte"
+        }
+      ],
+      "claimOnly": true
+    }
+  ],
+  "https://raw.githubusercontent.com/aws/eks-charts/a8e1390431f11feddbba3f05b94b4c054a9f9ece/index.yaml": [
+    {
+      "kind": "text-near",
+      "pattern": "\\b{line}: - (?:annotations:|apiVersion:)(?:(?! - (?:annotations:|apiVersion:)).){0,2300}? deprecated: true (?:(?! - (?:annotations:|apiVersion:)).){0,1500}? name: {line} (?:(?! - (?:annotations:|apiVersion:)).){0,450}? version: 0\\.0\\.4\\b",
+      "targets": [
+        {
+          "ruleId": "kubernetes.helm-chart.aws.csi-secrets-store-provider-aws.deprecated",
+          "line": "csi-secrets-store-provider-aws"
+        }
+      ],
+      "claimOnly": true
     }
   ]
 }

@@ -58,12 +58,11 @@ if ! node dist/tools/safety/checks.js candidate "$base"; then
   exit 1
 fi
 
-# Checkout's extra header would otherwise override gh's credential helper.
-git config --local --unset-all http.https://github.com/.extraheader || true
 gh auth setup-git
 remote=$(git ls-remote --refs origin "$ref")
 [[ "$(git ls-remote origin refs/heads/main | cut -f1)" == "$base" ]] || exit 0
-git push --force-with-lease="$ref:${remote%%$'\t'*}" origin "$head:$ref"
+# Reset checkout's Authorization header for this push, including headers from its credential include.
+git -c http.https://github.com/.extraheader= push --force-with-lease="$ref:${remote%%$'\t'*}" origin "$head:$ref"
 {
   printf '%s\n\nApply the budgeted, machine-verified changes from %s.\n\n' "$marker" "$importer"
   printf '[Importer run](%s/%s/actions/runs/%s)\n\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID"
