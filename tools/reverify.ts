@@ -184,7 +184,7 @@ async function run() {
       records.push({ id: rule.id, reviewDue, action, result: "budget", gates, backfill: history });
       continue;
     }
-    accepted.push(candidate);
+    accepted.push({ ...candidate, sources: candidate.sources.map((source) => ({ ...source, accessedAt: day })) });
     delete state[rule.id]; // Retry if the candidate does not reach main.
     for (const [url, capture] of captures) observed.set(url, capture);
     records.push({ id: rule.id, reviewDue, action, result: "eligible", gates, backfill: history });

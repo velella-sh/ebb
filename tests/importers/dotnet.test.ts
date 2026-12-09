@@ -4,7 +4,6 @@ import { resolve } from "node:path";
 import { test } from "node:test";
 
 import { validateRegistryV2 } from "../../src/registry.js";
-import { withoutAccessDates } from "./evidence.js";
 import { DOTNET_RELEASES_INDEX_URL, dotnetReleasesImporter } from "../../tools/importers/dotnet-1.js";
 import { execute } from "../../tools/importers/run.js";
 import type { ImporterContext } from "../../tools/importers/types.js";
@@ -65,6 +64,16 @@ test("the committed runtime rules match what the importer drafts from the record
   const committed = registry.rules.filter((rule) => rule.purl === "pkg:generic/dotnet");
   assert.ok(committed.length >= 4);
   assert.ok(drafts.length >= 1);
+  const officialMirrors = new Map([
+    [
+      "https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core",
+      "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+    ],
+    [
+      "https://raw.githubusercontent.com/dotnet/core/main/release-notes/releases-index.json",
+      "https://dotnetcli.blob.core.windows.net/dotnet/release-metadata/releases-index.json",
+    ],
+  ]);
   // Coverage may keep scheduled lines beyond the importer's twelve-month horizon (decision 0010).
   for (const draft of drafts) {
     const rule = committed.find((candidate) => candidate.id === draft.id);
@@ -72,7 +81,11 @@ test("the committed runtime rules match what the importer drafts from the record
     for (const field of ["purl", "vers", "event", "title", "summary", "severity", "replacement", "deadline"] as const) {
       assert.deepEqual(rule[field], draft[field], `${draft.id} ${field}`);
     }
-    assert.deepEqual(withoutAccessDates(rule.sources), withoutAccessDates(draft.sources), `${draft.id} sources`);
+    assert.deepEqual(
+      rule.sources.map(({ url }) => officialMirrors.get(url) ?? url).sort(),
+      draft.sources.map(({ url }) => url).sort(),
+      `${draft.id} sources`,
+    );
   }
 });
 

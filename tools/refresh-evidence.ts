@@ -16,9 +16,16 @@ export function captureBody(url: string, body: string, at: string, finalUrl = ur
   return { url, body, at, finalUrl, sha256: createHash("sha256").update(body).digest("hex") };
 }
 
-export function evidenceReader(today: string) {
+export function evidenceReader(today: string, fetchFn: typeof fetch = fetch) {
   const cache = new Map<string, Promise<Capture | undefined>>();
   const limiter = new HostRateLimiter(2);
+  const fetchEvidence: typeof fetch = (input, init) => {
+    const url = new URL(input instanceof Request ? input.url : input);
+    if (url.origin !== "https://pypi.org" || !/^\/simple\/[^/]+\/$/u.test(url.pathname)) return fetchFn(input, init);
+    const headers = new Headers(init?.headers);
+    headers.set("Accept", "application/vnd.pypi.simple.v1+json");
+    return fetchFn(input, { ...init, headers });
+  };
   return (url: string) => {
     const current = cache.get(url);
     if (current) return current;
@@ -28,7 +35,16 @@ export function evidenceReader(today: string) {
       try {
         const timestamp = replayTimestamp(url);
         const request = timestamp ? url.replace(/(\/web\/\d{14})(?:[a-z]{2}_)?\//, "$1id_/") : url;
-        const observation = await fetchObservation(request, 12_000, 1, undefined, true, undefined, fetch, 4_194_304);
+        const observation = await fetchObservation(
+          request,
+          12_000,
+          1,
+          undefined,
+          true,
+          undefined,
+          fetchEvidence,
+          4_194_304,
+        );
         if (timestamp && observation.finalUrl !== request) return;
         if (observation.status !== 200 || isBotChallenge(observation) || !observation.contentSnippet) return;
         return captureBody(url, observation.contentSnippet, today, observation.finalUrl ?? url);

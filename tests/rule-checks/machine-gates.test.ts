@@ -11,7 +11,11 @@ import { gateSets, gateVersion, requiredGates } from "../../tools/rule-checks/ga
 import { recordMachineTrail } from "../../tools/rule-checks/machine/backfill.js";
 import { recordedClaimPointers, registryClaim, type Capture } from "../../tools/rule-checks/machine/claim.js";
 import { machineGates } from "../../tools/rule-checks/machine/run.js";
-import { documentedVendorPhases, vendorClaim } from "../../tools/rule-checks/machine/vendor.js";
+import {
+  documentedVendorPhases,
+  documentedVendorSuccessor,
+  vendorClaim,
+} from "../../tools/rule-checks/machine/vendor.js";
 import { gateTrailIssues } from "../../tools/rule-checks/trail.js";
 import type { Locators } from "../../tools/vendor-drift/locator.js";
 
@@ -119,11 +123,81 @@ test("the versioned map covers both rule kinds and dated claims", () => {
     "no-duplicate",
     "successor-valid",
   ];
-  assert.equal(gateVersion, "ebb-gates@7");
+  assert.equal(gateVersion, "ebb-gates@8");
   for (const kind of Object.keys(gateSets) as (keyof typeof gateSets)[]) {
     assert.deepEqual(requiredGates(kind, {}), undated);
     assert.deepEqual(requiredGates(kind, { deadline: at }), [...undated, "date-on-source"]);
   }
+});
+
+test("vendor support requires a distinct published and currently supported successor", () => {
+  const alpine = "https://alpinelinux.org/releases/";
+  const alpineRule = rule("pkg:generic/alpine", "vers:semver/>=3.22.0|<3.23.0", alpine);
+  const alpinePage = capture(
+    alpine,
+    "<table><tr><th>Branch</th><th>End of support</th><th>Support level</th></tr>" +
+      "<tr><td>v3.23</td><td>2027-11-01</td><td>main</td></tr></table>",
+  );
+  const alpineCaptures = new Map([[alpine, alpinePage]]);
+  const nextAlpine = "vers:semver/>=3.23.0|<3.24.0";
+  assert.equal(documentedVendorSuccessor(alpineRule, alpineRule.purl, nextAlpine, at, alpineCaptures), true);
+  assert.equal(documentedVendorSuccessor(alpineRule, alpineRule.purl, nextAlpine, "2027-11-01", alpineCaptures), false);
+
+  const index = "https://raw.githubusercontent.com/dotnet/core/main/release-notes/releases-index.json";
+  const retired = {
+    ...rule("pkg:generic/dotnet", "vers:semver/>=3.0.0|<3.1.0", index),
+    event: "end-of-support" as const,
+    deadline: "2020-03-03",
+  };
+  const releases = {
+    "releases-index": [
+      { "channel-version": "3.0", "support-phase": "eol", "eol-date": "2020-03-03" },
+      {
+        "channel-version": "10.0",
+        "support-phase": "active",
+        "latest-release-date": "2026-11-10",
+        "latest-runtime": "10.0.15",
+        "eol-date": "2028-11-14",
+      },
+    ],
+  };
+  const dotnetCaptures = new Map([[index, capture(index, JSON.stringify(releases))]]);
+  assert.equal(vendorClaim(retired, {}, dotnetCaptures).date, true);
+  assert.equal(vendorClaim({ ...retired, deadline: "2020-03-04" }, {}, dotnetCaptures).date, false);
+  const nextDotnet = "vers:semver/>=10.0.0|<11.0.0";
+  assert.equal(documentedVendorSuccessor(retired, retired.purl, nextDotnet, at, dotnetCaptures), true);
+  assert.equal(documentedVendorSuccessor(retired, retired.purl, nextDotnet, "2026-10-10", dotnetCaptures), false);
+});
+
+test("Kubernetes removal evidence binds the API, removed version, release date and named successor", () => {
+  const guide = "https://kubernetes.io/docs/reference/using-api/deprecation-guide/";
+  const release = "https://kubernetes.io/blog/2021/08/04/kubernetes-1-22-release-announcement/";
+  const ingress: RegistryV2Rule = {
+    ...rule("pkg:generic/kubernetes/extensions/Ingress", "vers:semver/1.0.0-beta.1", guide),
+    event: "removed",
+    deadline: "2021-08-04",
+    sources: [
+      { title: "Migration guide", url: guide, accessedAt: at },
+      { title: "Release announcement", url: release, accessedAt: at },
+    ],
+  };
+  const captures = new Map([
+    [
+      guide,
+      capture(
+        guide,
+        "The extensions/v1beta1 API version of Ingress is no longer served as of v1.22. " +
+          "Migrate manifests and API clients to use the networking.k8s.io/v1 API version, available since v1.19.",
+      ),
+    ],
+    [release, capture(release, '<meta property="article:published_time" content="2021-08-04T00:00:00Z">')],
+  ]);
+  const successor = "pkg:generic/kubernetes/networking.k8s.io/Ingress";
+  assert.equal(vendorClaim(ingress, {}, captures).date, true);
+  assert.equal(vendorClaim({ ...ingress, deadline: "2021-08-05" }, {}, captures).date, false);
+  assert.equal(vendorClaim({ ...ingress, vers: "vers:semver/1.0.0-beta.2" }, {}, captures).location, undefined);
+  assert.equal(documentedVendorSuccessor(ingress, successor, "vers:semver/1.0.0", at, captures), true);
+  assert.equal(documentedVendorSuccessor(ingress, successor, "vers:semver/*", at, captures), false);
 });
 
 test("the Helm recovery batch replays the archived publisher flags", async () => {
@@ -165,10 +239,12 @@ test("changes to gate logic require a new version and fingerprint", async () => 
     "tools/importers/java-2.ts",
     "tools/importers/go-retract.ts",
     "tools/importers/container-tags.ts",
+    "tools/importers/kubernetes-1.ts",
     "tools/importers/kubernetes-gates.ts",
     "tools/vendor-drift/extract.ts",
   ];
   const digests: Record<string, string> = {
+    "ebb-gates@8": "d8887015898c6f4d85c4fafa7839010aea8ae9e019d06eda29ccd0ee22d284e8",
     "ebb-gates@7": "ebbe27bf87a002a2ef17fa5a61fcac1bb05b4a8ecb2ccd697207cd6f4ab62025",
     "ebb-gates@6": "f3d4b2f9a0a61339b29f425894df99c76476fc7fed519bcb61e754164026bf1d",
     "ebb-gates@5": "b91b2549420aded8e527a0c2554ae597244c15f1035fad84a378cd54b50fd447",
