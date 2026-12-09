@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastRun": 48303791175,
+  "lastRun": 48330658584,
   "events": [
     {
       "at": "2026-12-08T15:58:11.087Z",
@@ -51,10 +51,36 @@
         "publisher spike: %40hapi",
         "publisher spike: www.npmjs.com"
       ]
+    },
+    {
+      "at": "2026-12-09T16:17:55.438Z",
+      "run": "48330658584",
+      "event": "dropped",
+      "hash": "b5f935d3ad8b36df0f04b946663e0de29620293fe6693ede9eaedc5a6c2433f2",
+      "reasons": [
+        "publisher spike: %40azure",
+        "publisher spike: %40eslint-react",
+        "publisher spike: %40hapi",
+        "publisher spike: %40react-navigation",
+        "publisher spike: registry.npmjs.org"
+      ]
+    },
+    {
+      "at": "2026-12-09T16:17:55.438Z",
+      "run": "48330658584",
+      "event": "held",
+      "hash": "b5f935d3ad8b36df0f04b946663e0de29620293fe6693ede9eaedc5a6c2433f2",
+      "reasons": [
+        "publisher spike: %40azure",
+        "publisher spike: %40eslint-react",
+        "publisher spike: %40hapi",
+        "publisher spike: %40react-navigation",
+        "publisher spike: registry.npmjs.org"
+      ]
     }
   ],
   "pending": {
-    "hash": "9d6269176c07dcaddb1e04541b9936a0b6ecdbe2f08a4b97bc7f029c6992f444",
+    "hash": "b5f935d3ad8b36df0f04b946663e0de29620293fe6693ede9eaedc5a6c2433f2",
     "confirmed": false
   }
 }
