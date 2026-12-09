@@ -142,7 +142,7 @@ function ruleChange(existing: RegistryV2Rule, draft: RegistryV2Rule): ChangedRul
   }
   change.sources = sourceChange(existing.sources, draft.sources);
   for (const key of Object.keys(canonicalRule(after))) {
-    if (NOT_COMPARED.has(key)) continue;
+    if (NOT_COMPARED.has(key) || (key === "noSuccessor" && before.replacements !== undefined)) continue;
     if (
       key === "noDeadline" &&
       isDeepStrictEqual(deadlineEvidence(existing.noDeadline), deadlineEvidence(draft.noDeadline))
@@ -159,7 +159,7 @@ function ruleChange(existing: RegistryV2Rule, draft: RegistryV2Rule): ChangedRul
 export function overlayDraft(current: RegistryV2Rule | undefined, draft: RegistryV2Rule): RegistryV2Rule {
   const sources = new Map(current?.sources.map((source) => [source.url, source]));
   const { reviewers: _reviewers, checks: _checks, ...observation } = draft.provenance;
-  return {
+  const merged: RegistryV2Rule = {
     ...current,
     ...draft,
     sources: draft.sources.map((source) => ({ ...sources.get(source.url), ...source })),
@@ -169,6 +169,9 @@ export function overlayDraft(current: RegistryV2Rule | undefined, draft: Registr
       observedAt: current?.provenance.observedAt ?? draft.provenance.observedAt,
     },
   };
+  // A new observation can omit a successor without invalidating the verified incumbent.
+  if (merged.replacements !== undefined) delete merged.noSuccessor;
+  return merged;
 }
 
 export function componentRangeKey(rule: Pick<RegistryV2Rule, "purl" | "vers">): string {

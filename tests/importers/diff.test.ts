@@ -7,7 +7,14 @@ import { test } from "node:test";
 import { promisify } from "node:util";
 
 import type { RegistryV2, RegistryV2Rule } from "../../src/registry.js";
-import { diffDrafts, fingerprint, hasChanges, loadAcknowledged, renderDiffText } from "../../tools/importers/diff.js";
+import {
+  diffDrafts,
+  fingerprint,
+  hasChanges,
+  loadAcknowledged,
+  overlayDraft,
+  renderDiffText,
+} from "../../tools/importers/diff.js";
 import type { DraftRegistry } from "../../tools/importers/types.js";
 
 const run = promisify(execFile);
@@ -335,4 +342,20 @@ test("the committed acknowledgements all name a registered importer and a finger
 
 test("a missing acknowledgement file means nothing is acknowledged", async () => {
   assert.deepEqual(await loadAcknowledged(join(tmpdir(), "no-such-acknowledged.json")), {});
+});
+
+test("successor overlays retain verified replacements and clear contradictory absence markers", () => {
+  const id = "nodejs.example";
+  const replacements = [{ purl: "pkg:generic/nodejs@22", name: "Node.js 22", kind: "upgrade" }];
+  const noSuccessor = { reason: "vendor-names-none", source: "https://nodejs.org/en/about/releases" };
+  const existing = rule(id, { replacements }, "node-schedule");
+  const noMention = rule(id, { noSuccessor });
+  const retained = overlayDraft(existing, noMention);
+  assert.deepEqual(retained.replacements, existing.replacements);
+  assert.equal(retained.noSuccessor, undefined);
+  assert.deepEqual(diffDrafts(draftOf([noMention]), registryOf([existing])).unchanged, [id]);
+  const newlyVerified = overlayDraft(noMention, rule(id, { replacements }));
+  assert.deepEqual(newlyVerified.replacements, existing.replacements);
+  assert.equal(newlyVerified.noSuccessor, undefined);
+  assert.deepEqual(overlayDraft(undefined, noMention).noSuccessor, noMention.noSuccessor);
 });
