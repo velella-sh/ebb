@@ -13,6 +13,7 @@ import { caseMatcher, type RuleCase } from "../rule-cases.js";
 import { matchingClaimReferences, recordsClaim, type Capture } from "../rule-checks/machine/claim.js";
 import { readGateEvidence, saveGateEvidence, type GateEvidence } from "../rule-checks/machine/recording.js";
 import { nugetInventory, recordsSuccessor, successorEvidenceUrls } from "../rule-checks/machine/successor.js";
+import { vendorArchiveName, vendorFeeds } from "../rule-checks/machine/vendor-feed.js";
 import { archiveCommit } from "./npm-evidence.js";
 
 const sha256 = (body: string) => createHash("sha256").update(body).digest("hex");
@@ -50,6 +51,7 @@ export async function prepareRegistryEvidence(
   ids: readonly string[],
   day: string,
 ) {
+  const vendor = vendorFeeds.has(input.importer);
   const casePath = join(root, "cases", `${input.ecosystem}.json`);
   const [recording, current, originalCases] = await Promise.all([
     readRecording(join(directory, "registry-evidence.json")),
@@ -85,9 +87,11 @@ export async function prepareRegistryEvidence(
   const prepared = new Map<string, { rule: RegistryV2Rule; captures: Capture[]; versions: string[] }>();
   const archivePaths = new Map<string, string>();
   function remember(capture: Capture) {
-    const path = `importer-evidence/registries-rest/${day}/${capture.sha256}`;
+    const path = vendor
+      ? `importer-evidence/vendor-feeds/${day}/${vendorArchiveName(capture.url, capture.sha256)}`
+      : `importer-evidence/registries-rest/${day}/${capture.sha256}`;
     files.set(path, capture.body);
-    archivePaths.set(capture.sha256, path);
+    archivePaths.set(capture.url, path);
   }
 
   for (const rule of input.rules.filter(({ id }) => ids.includes(id))) {
@@ -121,7 +125,9 @@ export async function prepareRegistryEvidence(
         };
         continue;
       }
-      const versions = sampleVersions(rule, new Map(relevant.map((capture) => [capture.url, capture])));
+      const versions = vendor
+        ? parseVers(rule.vers).constraints.flatMap((entry) => ("version" in entry ? [entry.version] : []))
+        : sampleVersions(rule, new Map(relevant.map((capture) => [capture.url, capture])));
       for (const source of sources) remember(replies.get(source.url)!);
       prepared.set(rule.id, { rule: { ...rule, sources }, captures: relevant, versions });
     } catch (error) {
@@ -135,7 +141,7 @@ export async function prepareRegistryEvidence(
   for (const item of prepared.values()) {
     item.rule.sources = item.rule.sources.map((source) => {
       const live = replies.get(source.url)!;
-      const path = archivePaths.get(live.sha256)!;
+      const path = archivePaths.get(live.url)!;
       const url = `https://raw.githubusercontent.com/${repo}/${archive}/${path}`;
       item.captures.push({ ...live, url, finalUrl: url, at: day });
       return { ...source, archiveUrl: url, archivedAt: day };
@@ -148,7 +154,7 @@ export async function prepareRegistryEvidence(
     for (const rule of rules) {
       for (const capture of prepared.get(rule.id)?.captures ?? []) captures.set(capture.url, capture);
     }
-    for (const rule of rules) claims[rule.id] = matchingClaimReferences(rule, captures);
+    if (!vendor) for (const rule of rules) claims[rule.id] = matchingClaimReferences(rule, captures);
     return { captures: [...captures.values()], claims } satisfies GateEvidence;
   }
 
@@ -206,10 +212,12 @@ export async function prepareRegistryEvidence(
     async save(_registry: RegistryV2, rules: readonly RegistryV2Rule[], accepted: readonly string[]) {
       await saveGateEvidence(root, buildEvidence(rules.filter(({ id }) => accepted.includes(id))));
       await writeFile(casePath, caseDocument(rules));
-      const coverage = await readRegistriesRest(root).catch((error: NodeJS.ErrnoException) => {
-        if (error.code !== "ENOENT") throw error;
-        return undefined;
-      });
+      const coverage =
+        !vendor &&
+        (await readRegistriesRest(root).catch((error: NodeJS.ErrnoException) => {
+          if (error.code !== "ENOENT") throw error;
+          return undefined;
+        }));
       if (coverage) {
         coverage.coverage = registryRestCoverage(coverage.measurements, rules);
         await writeFile(join(root, REGISTRIES_REST_PATH), JSON.stringify(coverage, null, 2) + "\n");
