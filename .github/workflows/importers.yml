@@ -7,6 +7,10 @@ on:
     - cron: "43 5 * * 2" # Tuesdays, 05:43 UTC, after the Monday source-freshness check
   workflow_dispatch:
     inputs:
+      npm-only:
+        description: Run only ranked npm observation and automatic promotion
+        type: boolean
+        default: false
       k8s-helm-only:
         description: Run only the Kubernetes feature-gate and Helm chart importers
         type: boolean
@@ -22,12 +26,12 @@ on:
 permissions: {}
 
 concurrency:
-  group: ${{ (inputs.k8s-helm-only || inputs.helm-chart) && 'importers-k8s-helm' || 'importers' }}
+  group: ${{ inputs.npm-only && 'importers-npm' || (inputs.k8s-helm-only || inputs.helm-chart) && 'importers-k8s-helm' || 'importers' }}
   cancel-in-progress: false
 
 jobs:
   declared:
-    if: ${{ !inputs.coverage-only && !inputs.k8s-helm-only && !inputs.helm-chart && vars.EBB_DECLARED_WEEKLY == 'true' }}
+    if: ${{ !inputs.npm-only && !inputs.coverage-only && !inputs.k8s-helm-only && !inputs.helm-chart && vars.EBB_DECLARED_WEEKLY == 'true' }}
     permissions:
       contents: write
       pull-requests: write
@@ -43,7 +47,7 @@ jobs:
       weekly: true
 
   draft:
-    if: ${{ !inputs.coverage-only }}
+    if: ${{ !inputs.npm-only && !inputs.coverage-only }}
     name: draft (${{ matrix.importer }})
     runs-on: ubuntu-latest
     timeout-minutes: >-
@@ -302,7 +306,7 @@ jobs:
   propose:
     name: propose (${{ matrix.importer }})
     needs: [draft, ranked-npm]
-    if: ${{ !cancelled() && !inputs.coverage-only }}
+    if: ${{ !cancelled() && !inputs.coverage-only && (!inputs.npm-only || needs.ranked-npm.result == 'success') }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     concurrency:
@@ -314,7 +318,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix: >-
-        ${{ fromJSON((inputs.k8s-helm-only || inputs.helm-chart)
+        ${{ fromJSON(inputs.npm-only && '{"importer":["npm-deprecated","npm-deprecated-versions"]}'
+          || (inputs.k8s-helm-only || inputs.helm-chart)
           && '{"importer":["kubernetes-gates","helm-deprecated"]}'
           || '{"importer":[
           "ci-images-1", "cle", "container-official-images", "container-tags", "cpp-1",
@@ -370,7 +375,7 @@ jobs:
           if-no-files-found: ignore
 
   candidates:
-    if: ${{ !inputs.k8s-helm-only && !inputs.helm-chart && github.ref != 'refs/heads/main' }}
+    if: ${{ !inputs.npm-only && !inputs.k8s-helm-only && !inputs.helm-chart && github.ref != 'refs/heads/main' }}
     name: candidates (${{ matrix.importer }})
     needs: draft
     runs-on: ubuntu-latest
@@ -437,7 +442,7 @@ jobs:
         run: node dist/tools/importers/candidate-issues.js drafts.json --max-open 10
 
   disagreements:
-    if: ${{ !inputs.k8s-helm-only && !inputs.helm-chart }}
+    if: ${{ !inputs.npm-only && !inputs.k8s-helm-only && !inputs.helm-chart }}
     name: source disagreements
     needs: draft
     runs-on: ubuntu-latest
@@ -467,7 +472,7 @@ jobs:
           if [ "$code" -ne 0 ] && [ "$code" -ne 10 ]; then exit "$code"; fi
 
   runtime-coverage:
-    if: ${{ !inputs.k8s-helm-only && !inputs.helm-chart }}
+    if: ${{ !inputs.npm-only && !inputs.k8s-helm-only && !inputs.helm-chart }}
     name: runtime coverage
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -553,7 +558,7 @@ jobs:
           if-no-files-found: warn
 
   actions-coverage:
-    if: ${{ !inputs.k8s-helm-only && !inputs.helm-chart }}
+    if: ${{ !inputs.npm-only && !inputs.k8s-helm-only && !inputs.helm-chart }}
     name: actions coverage
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -597,7 +602,7 @@ jobs:
           if-no-files-found: warn
 
   actions-inventory:
-    if: ${{ !inputs.coverage-only && !inputs.k8s-helm-only && !inputs.helm-chart }}
+    if: ${{ !inputs.npm-only && !inputs.coverage-only && !inputs.k8s-helm-only && !inputs.helm-chart }}
     name: actions inventory
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -695,7 +700,7 @@ jobs:
           if-no-files-found: warn
 
   image-variants-draft:
-    if: ${{ !inputs.coverage-only && !inputs.k8s-helm-only && !inputs.helm-chart }}
+    if: ${{ !inputs.npm-only && !inputs.coverage-only && !inputs.k8s-helm-only && !inputs.helm-chart }}
     name: draft official image variants
     runs-on: ubuntu-latest
     timeout-minutes: 10

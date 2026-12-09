@@ -75,7 +75,7 @@ async function makePlan(importer: string, dir: string, run: string, attempt: str
     status === "success" ? (JSON.parse(await readFile(join(dir, "source.json"), "utf8")) as DraftRegistry) : undefined;
   if (drafts && (!slug.test(drafts.ecosystem) || drafts.importer !== importer))
     throw new Error("Unexpected draft artifact.");
-  let clean = !!drafts?.rules.length;
+  let clean: boolean | undefined = !!drafts?.rules.length;
   let admitted = false;
 
   let details = "No valid source data";
@@ -183,7 +183,7 @@ async function makePlan(importer: string, dir: string, run: string, attempt: str
         packRoutes();
       }
     } else {
-      clean = false;
+      clean = plan.hash ? undefined : false;
       details += "\nQuarantined without promotion.";
     }
     if (reportDispositions)

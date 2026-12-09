@@ -93,16 +93,20 @@ test("the weekly workflow runs every schedulable importer whose registry file ex
     })
     .map((importer) => [importer.id, importer.ecosystem])
     .sort();
-  function matrixOptions<T>(expression: string): [T, T] {
-    assert.match(expression, /fromJSON\(\(inputs\.k8s-helm-only \|\| inputs\.helm-chart\)/);
+  function matrixOptions<T>(expression: string, count: number): T[] {
+    assert.match(expression, /\(inputs\.k8s-helm-only \|\| inputs\.helm-chart\)/);
     const entries = expression.split("'").filter((entry) => entry.startsWith("{"));
-    assert.equal(entries.length, 2);
-    return [JSON.parse(entries[0]!) as T, JSON.parse(entries[1]!) as T];
+    assert.equal(entries.length, count);
+    return entries.map((entry) => JSON.parse(entry) as T);
   }
   const [scopedDraft, weeklyDraft] = matrixOptions<{ include: { importer: string; ecosystem: string }[] }>(
     workflow.jobs.draft.strategy.matrix,
+    2,
   );
-  const [scopedPropose, weeklyPropose] = matrixOptions<{ importer: string[] }>(workflow.jobs.propose.strategy.matrix);
+  const [npmPropose, scopedPropose, weeklyPropose] = matrixOptions<{ importer: string[] }>(
+    workflow.jobs.propose.strategy.matrix,
+    3,
+  );
   const npm = parse(await read(".github/workflows/npm-ranked.yml"));
   assert.equal(workflow.jobs["ranked-npm"].uses, "./.github/workflows/npm-ranked.yml");
   assert.equal(workflow.jobs["ranked-npm"].with.weekly, true);
@@ -111,19 +115,20 @@ test("the weekly workflow runs every schedulable importer whose registry file ex
   const acquired = npm.jobs.review.steps.flatMap(
     (step: { with?: { name?: string } }) => /^safety-observation-(npm-.+)$/.exec(step.with?.name ?? "")?.slice(1) ?? [],
   ) as string[];
+  assert.deepEqual([...npmPropose!.importer].sort(), [...acquired].sort());
   const drafted = [
-    ...weeklyDraft.include.map(({ importer, ecosystem }) => [importer, ecosystem]),
+    ...weeklyDraft!.include.map(({ importer, ecosystem }) => [importer, ecosystem]),
     ...acquired.map((importer) => [importer, "npm"]),
   ].sort();
   assert.deepEqual(drafted, expected);
   assert.deepEqual(
-    [...weeklyPropose.importer].sort(),
+    [...weeklyPropose!.importer].sort(),
     expected.map(([id]) => id),
   );
-  assert.deepEqual(scopedPropose.importer, ["kubernetes-gates", "helm-deprecated"]);
+  assert.deepEqual(scopedPropose!.importer, ["kubernetes-gates", "helm-deprecated"]);
   assert.deepEqual(
-    scopedDraft.include,
-    scopedPropose.importer.map((importer) => ({ importer, ecosystem: "kubernetes" })),
+    scopedDraft!.include,
+    scopedPropose!.importer.map((importer) => ({ importer, ecosystem: "kubernetes" })),
   );
   for (const id of UNSCHEDULED_IMPORTERS) {
     assert.ok(!drafted.some(([importerId]) => importerId === id), `${id} must not be in the draft matrix`);
