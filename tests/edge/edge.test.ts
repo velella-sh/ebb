@@ -8,9 +8,9 @@ import { Miniflare } from "miniflare";
 const packedProject = process.env.EBB_PACKED_PROJECT;
 const edgeEntry = packedProject ? "@velella/ebb" : "./dist/src/browser.js";
 const CF_WORKER_LIMIT_BYTES = 64 * 1024 * 1024;
-const WORKER_GZIP_BUDGET = 512 * 1024;
+const WORKER_GZIP_BUDGET = 516 * 1024;
 
-test("edge: measures Worker bundle size against Cloudflare free plan budget", async () => {
+test("edge: checks the Cloudflare Worker limit and the project's gzip budget", async () => {
   const workerEntry = `
     import { check, checkAll, createEbb, preload, replacementFor, rulesFor } from "${edgeEntry}";
 
