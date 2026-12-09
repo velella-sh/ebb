@@ -94,13 +94,12 @@ test("the weekly workflow runs every schedulable importer whose registry file ex
     assert.equal(entries.length, count);
     return entries.map((entry) => JSON.parse(entry) as T);
   }
-  const [scopedDraft, weeklyDraft] = matrixOptions<{ include: { importer: string; ecosystem: string }[] }>(
-    workflow.jobs.draft.strategy.matrix,
-    2,
-  );
-  const [npmPropose, scopedPropose, weeklyPropose] = matrixOptions<{ importer: string[] }>(
+  const [expandedDraft, scopedDraft, weeklyDraft] = matrixOptions<{
+    include: { importer: string; ecosystem: string }[];
+  }>(workflow.jobs.draft.strategy.matrix, 3);
+  const [expandedPropose, npmPropose, scopedPropose, weeklyPropose] = matrixOptions<{ importer: string[] }>(
     workflow.jobs.propose.strategy.matrix,
-    3,
+    4,
   );
   const npm = parse(await read(".github/workflows/npm-ranked.yml"));
   assert.equal(workflow.jobs["ranked-npm"].uses, "./.github/workflows/npm-ranked.yml");
@@ -120,6 +119,13 @@ test("the weekly workflow runs every schedulable importer whose registry file ex
     [...weeklyPropose!.importer].sort(),
     expected.map(([id]) => id),
   );
+  assert.deepEqual(expandedPropose!.importer, ["dotnet-2", "go-2", "php-2", "rust-2"]);
+  assert.deepEqual(expandedDraft!.include, [
+    { importer: "dotnet-2", ecosystem: "dotnet" },
+    { importer: "go-2", ecosystem: "go" },
+    { importer: "php-2", ecosystem: "php" },
+    { importer: "rust-2", ecosystem: "rust" },
+  ]);
   assert.deepEqual(scopedPropose!.importer, ["kubernetes-gates", "helm-deprecated"]);
   assert.deepEqual(
     scopedDraft!.include,
