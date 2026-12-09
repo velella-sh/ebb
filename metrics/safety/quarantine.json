@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastRun": 48303791175,
+  "lastRun": 48330658584,
   "events": [
     {
       "at": "2026-12-08T15:44:40.515Z",
@@ -56,10 +56,36 @@
         "publisher spike: %40types",
         "publisher spike: www.npmjs.com"
       ]
+    },
+    {
+      "at": "2026-12-09T16:18:33.696Z",
+      "run": "48330658584",
+      "event": "dropped",
+      "hash": "3adad339786ac8ee62d58e4083432dd87d5286845e5951d855ebcc03776a910c",
+      "reasons": [
+        "publisher spike: %40babel",
+        "publisher spike: %40ldapjs",
+        "publisher spike: %40types",
+        "publisher spike: registry.npmjs.org",
+        "publisher spike: www.npmjs.com"
+      ]
+    },
+    {
+      "at": "2026-12-09T16:18:33.696Z",
+      "run": "48330658584",
+      "event": "held",
+      "hash": "3adad339786ac8ee62d58e4083432dd87d5286845e5951d855ebcc03776a910c",
+      "reasons": [
+        "publisher spike: %40babel",
+        "publisher spike: %40ldapjs",
+        "publisher spike: %40types",
+        "publisher spike: registry.npmjs.org",
+        "publisher spike: www.npmjs.com"
+      ]
     }
   ],
   "pending": {
-    "hash": "39b7879c2c6deb573585202650fc6d11c737409024bfb179c28b70c8644021a9",
+    "hash": "3adad339786ac8ee62d58e4083432dd87d5286845e5951d855ebcc03776a910c",
     "confirmed": false
   }
 }
