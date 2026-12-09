@@ -88,7 +88,12 @@ test("applyHealToRegistry rewrites matching sources only for actionable decision
   const dir = await mkdtemp(join(tmpdir(), "ebb-heal-"));
   try {
     await mkdir(dir, { recursive: true });
-    const registry = { rules: [{ id: "a", sources: [{ url: OLD }, { url: "https://example.com/keep" }] }] };
+    const registry = {
+      rules: [
+        { id: "a", sources: [{ url: OLD }, { url: "https://example.com/keep" }], noDeadline: { source: OLD } },
+        { id: "b", sources: [{ url: OLD }], "x-release-line-sources": { "1": OLD, "2": "https://example.com/keep" } },
+      ],
+    };
     const file = join(dir, "demo.json");
     await writeFile(file, JSON.stringify(registry));
     await writeFile(join(dir, "notes.txt"), "ignored");
@@ -128,6 +133,8 @@ test("applyHealToRegistry rewrites matching sources only for actionable decision
     assert.equal(relocate.modifiedFiles.length, 1);
     saved = JSON.parse(await readFile(file, "utf8"));
     assert.equal(saved.rules[0].sources[0].url, NEW);
+    assert.equal(saved.rules[0].noDeadline.source, NEW);
+    assert.deepEqual(saved.rules[1]["x-release-line-sources"], { "1": NEW, "2": "https://example.com/keep" });
   } finally {
     await rm(dir, { recursive: true, force: true });
   }

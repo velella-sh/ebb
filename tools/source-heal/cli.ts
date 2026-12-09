@@ -96,11 +96,6 @@ export async function main(argv = process.argv.slice(2)): Promise<number> {
             if (source.url !== newUrl) continue;
             source.archiveUrl = archive.capture.url;
             source.archivedAt = archive.capture.day;
-            const sourceMap = rule["x-release-line-sources"];
-            if (sourceMap)
-              for (const [line, value] of Object.entries(sourceMap)) {
-                if (value === url) sourceMap[line] = newUrl;
-              }
           }
         const locators = JSON.parse(await readFile(locatorsPath, "utf8")) as Locators;
         const previous = locators[url];

@@ -141,7 +141,15 @@ export async function applyHealToRegistry(
       for (const src of rule.sources) {
         if (src.url === report.oldUrl) {
           if (report.decision === "relocate" && report.candidate) {
-            src.url = report.candidate.url;
+            const newUrl = report.candidate.url;
+            src.url = newUrl;
+            if (rule.noDeadline?.source === report.oldUrl) rule.noDeadline.source = newUrl;
+            const sourceMap = rule["x-release-line-sources"];
+            if (sourceMap) {
+              for (const [line, url] of Object.entries(sourceMap)) {
+                if (url === report.oldUrl) sourceMap[line] = newUrl;
+              }
+            }
             modified = true;
           } else if (report.decision === "archive" && report.candidate) {
             src.archiveUrl = report.candidate.url;
