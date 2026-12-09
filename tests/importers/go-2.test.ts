@@ -76,3 +76,28 @@ test("a changed policy page fails closed instead of guessing deprecations", asyn
     "The Go module reference no longer describes module deprecation comments; no drafts were produced.",
   ]);
 });
+
+test("the ranked Go scan finds deprecated dependencies two levels deep and skips indirect edges", async () => {
+  const { goImporterFor } = await import("../../tools/importers/go-ranked.js");
+  const root = "example.com/root";
+  const first = "example.com/direct";
+  const second = "example.com/retired";
+  const { rules, dependencyParents } = await goImporterFor([root], 2, 2).import({
+    now: new Date("2026-12-09"),
+    async fetchText(url) {
+      if (url === "https://go.dev/ref/mod") return "module-deprecation Deprecated:";
+      if (url.endsWith("/@latest")) return '{"Version":"v1.0.0"}';
+      if (url.includes(root))
+        return `module ${root}\nrequire (\n ${first} v1.0.0\n example.com/test v1.0.0 // indirect\n)\n`;
+      if (url.includes(first)) return `module ${first}\nrequire ${second} v1.0.0\n`;
+      if (url.includes(second))
+        return `// Deprecated: Maintenance has ended.\nmodule ${second}\nrequire ${root} v1.0.0\n`;
+      throw new Error(`Unexpected request: ${url}`);
+    },
+  });
+  assert.deepEqual(dependencyParents, { [first]: root, [second]: first });
+  assert.deepEqual(
+    rules.map(({ purl }) => purl),
+    [`pkg:golang/${second}`],
+  );
+});

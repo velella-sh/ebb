@@ -1,4 +1,7 @@
-import { RUST_CRATE_CANDIDATES } from "./rust-candidates.js";
+import { isoDate } from "./canonical.js";
+import { RUSTSEC_COMMIT, RUST_CRATE_CANDIDATES, type RustSecCandidate } from "./rust-candidates.js";
+import { rustSecUnmaintained, rustSecUrl } from "./rustsec.js";
+import { fetchJson, ImporterError } from "./types.js";
 import type { DraftRule, Importer } from "./types.js";
 
 export const CRATES_INDEX_URL = "https://index.crates.io";
@@ -83,3 +86,64 @@ export const rustYankedImporter: Importer = {
     return { rules, notes };
   },
 };
+
+export function rustUnmaintainedImporter(candidates: readonly RustSecCandidate[]): Importer {
+  return {
+    id: "rust-2",
+    ecosystem: "rust",
+    description: "Unmaintained crates in the pinned RustSec advisory database",
+    sources: [
+      { title: "RustSec Advisory Database", url: `https://github.com/RustSec/advisory-db/tree/${RUSTSEC_COMMIT}` },
+    ],
+    async import(context) {
+      const rules: DraftRule[] = [];
+      const notes: string[] = [];
+      const drafted = new Set<string>();
+      for (const { id, name, replacement } of [...candidates].sort((a, b) => b.id.localeCompare(a.id))) {
+        if (drafted.has(name)) continue;
+        const url = rustSecUrl(id);
+        const advisory = await fetchJson<Parameters<typeof rustSecUnmaintained>[0]>(context, url, {
+          redirect: "error",
+        });
+        if (!rustSecUnmaintained(advisory, id, name)) {
+          notes.push(`${id}: RustSec's OSV record does not confirm a crate-wide status for ${name}.`);
+          continue;
+        }
+        const crateUrl = `https://crates.io/api/v1/crates/${name}`;
+        const details = await fetchJson<{ crate?: { id?: string } }>(context, crateUrl, { redirect: "error" }).catch(
+          (error: unknown) => {
+            if (error instanceof ImporterError && /HTTP 404$/.test(error.message)) return undefined;
+            throw error;
+          },
+        );
+        if (details?.crate?.id !== name) {
+          notes.push(`${id}: crates.io did not confirm ${name}.`);
+          continue;
+        }
+        drafted.add(name);
+        rules.push({
+          id: `rust.crate.${name.toLowerCase().replaceAll("_", "-")}.unmaintained`,
+          ecosystem: "rust",
+          purl: `pkg:cargo/${name}`,
+          vers: "vers:cargo/*",
+          event: "deprecated",
+          title: `${name} is unmaintained`,
+          summary: `RustSec advisory ${id} marks the ${name} crate as unmaintained.`,
+          severity: "medium",
+          ...(replacement
+            ? {
+                replacement,
+                replacements: [{ purl: `pkg:cargo/${replacement}`, name: replacement, kind: "alternative" }],
+              }
+            : { noSuccessor: { reason: "vendor-names-none", source: url } }),
+          noDeadline: { reason: "vendor-gives-no-date", source: url, checkedAt: isoDate(context.now) },
+          sources: [
+            { title: `RustSec advisory ${id} (OSV response)`, url },
+            { title: `${name} on crates.io`, url: crateUrl },
+          ],
+        });
+      }
+      return { rules, notes, observedPurls: [] };
+    },
+  };
+}

@@ -51,7 +51,7 @@ jobs:
     name: draft (${{ matrix.importer }})
     runs-on: ubuntu-latest
     timeout-minutes: >-
-      ${{ (startsWith(matrix.importer, 'pypi-') && vars.EBB_PYPI_RANKED != 'false') && 330 || 20 }}
+      ${{ (contains(fromJSON('["dotnet-2","go-2","php-2","rust-2"]'), matrix.importer) || (startsWith(matrix.importer, 'pypi-') && vars.EBB_PYPI_RANKED != 'false')) && 330 || 20 }}
     permissions:
       contents: read
     strategy:
@@ -69,6 +69,7 @@ jobs:
           {"importer":"database-1","ecosystem":"database"},
           {"importer":"database-2","ecosystem":"database"},
           {"importer":"dotnet-1","ecosystem":"dotnet"},
+          {"importer":"dotnet-2","ecosystem":"dotnet"},
           {"importer":"endoflife-date","ecosystem":"container"},
           {"importer":"actions-archived","ecosystem":"github-actions"},
           {"importer":"github-actions-runtime","ecosystem":"github-actions"},
@@ -95,6 +96,7 @@ jobs:
           {"importer":"python-release-cycle","ecosystem":"python"},
           {"importer":"ruby-1","ecosystem":"ruby"},
           {"importer":"rust-1","ecosystem":"rust"},
+          {"importer":"rust-2","ecosystem":"rust"},
           {"importer":"rustsec","ecosystem":"rust"},
           {"importer":"serverless-1","ecosystem":"serverless"},
           {"importer":"serverless-2","ecosystem":"serverless"},
@@ -111,12 +113,28 @@ jobs:
           cache: npm
       - run: npm run build --silent
       - name: Restore ranked scan checkpoint
-        if: matrix.importer == 'java-2' || (startsWith(matrix.importer, 'pypi-') && vars.EBB_PYPI_RANKED != 'false')
+        if: contains(fromJSON('["dotnet-2","go-2","php-2","rust-2"]'), matrix.importer) || matrix.importer == 'java-2' || (startsWith(matrix.importer, 'pypi-') && vars.EBB_PYPI_RANKED != 'false')
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .cache/ranked-scan
           key: ranked-scan-v1-${{ matrix.importer }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: ranked-scan-v1-${{ matrix.importer }}-
+      - name: Restore the NuGet catalog cursor
+        if: matrix.importer == 'dotnet-2'
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/nuget-catalog
+          key: nuget-catalog-v1-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: nuget-catalog-v1-${{ github.ref_name }}-
+      - name: Read the pinned RustSec advisory database
+        if: matrix.importer == 'rust-2'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: RustSec/advisory-db
+          ref: 94bf588e60c2b4779286058de56a44d65725d6ec
+          path: .rustsec
+          persist-credentials: false
+          sparse-checkout: crates
       - name: Reuse the compact PyPI status cache
         if: startsWith(matrix.importer, 'pypi-') && vars.EBB_PYPI_RANKED != 'false'
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -138,8 +156,6 @@ jobs:
         timeout-minutes: ${{ matrix.importer == 'java-2' && 17 || 310 }}
         if: >-
           (!inputs.helm-chart || matrix.importer == 'helm-deprecated')
-          && (matrix.importer != 'php-2' || vars.EBB_PACKAGIST_RANKED == 'true')
-          && (matrix.importer != 'go-2' || vars.EBB_GO_RANKED != 'true')
           && (matrix.importer != 'container-tags' || vars.EBB_CONTAINER_TAGS == 'true')
           && (!startsWith(matrix.importer, 'managed-')
           || github.ref == format('refs/heads/{0}', github.event.repository.default_branch))
@@ -149,7 +165,22 @@ jobs:
           PYPI_RANKED: ${{ vars.EBB_PYPI_RANKED }}
           HELM_CHART: ${{ inputs.helm-chart }}
         run: |
-          args=("$IMPORTER" --out drafts.json --source-hash source-hash)
+          args=("$IMPORTER" --out drafts.json)
+          case "$IMPORTER" in
+            dotnet-2|go-2|php-2|rust-2)
+              args+=(--scan-checkpoint .cache/ranked-scan --evidence-out registry-evidence.json)
+              ;;
+            *) args+=(--source-hash source-hash) ;;
+          esac
+          case "$IMPORTER" in
+            dotnet-2)
+              mkdir -p .cache/nuget-catalog
+              args+=(--nuget-catalog-state .cache/nuget-catalog/state.json)
+              ;;
+            go-2) args+=(--go-selection tools/importers/selection/go-top.json --go-closure) ;;
+            php-2) args+=(--full-packagist) ;;
+            rust-2) args+=(--rustsec-db .rustsec) ;;
+          esac
           if [[ "$IMPORTER" == kubernetes-gates ]]; then
             args+=(--gate-website .kubernetes-website)
           fi
@@ -181,7 +212,7 @@ jobs:
             mv selected-draft.json drafts.json
           fi
       - name: Save ranked scan progress
-        if: ${{ !cancelled() && (matrix.importer == 'java-2' || (startsWith(matrix.importer, 'pypi-') && vars.EBB_PYPI_RANKED != 'false')) && hashFiles('.cache/ranked-scan/**') != '' }}
+        if: ${{ !cancelled() && (contains(fromJSON('["dotnet-2","go-2","php-2","rust-2"]'), matrix.importer) || matrix.importer == 'java-2' || (startsWith(matrix.importer, 'pypi-') && vars.EBB_PYPI_RANKED != 'false')) && hashFiles('.cache/ranked-scan/**') != '' }}
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .cache/ranked-scan
@@ -195,11 +226,17 @@ jobs:
           printf '%s\n' "$IMPORTER_OUTCOME" > safety-observation/generation-status
           if [[ "$IMPORTER_OUTCOME" == success ]]; then
             cp drafts.json safety-observation/source.json
-            cp source-hash safety-observation/
+            if [[ -f source-hash ]]; then cp source-hash safety-observation/; fi
             if [[ -f registry-evidence.json ]]; then
               cp registry-evidence.json safety-observation/
             fi
           fi
+      - name: Save successfully observed NuGet catalog progress
+        if: matrix.importer == 'dotnet-2' && steps.generate.outcome == 'success'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/nuget-catalog
+          key: nuget-catalog-v1-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Keep the importer observation
         if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
@@ -323,13 +360,13 @@ jobs:
           && '{"importer":["kubernetes-gates","helm-deprecated"]}'
           || '{"importer":[
           "ci-images-1", "cle", "container-official-images", "container-tags", "cpp-1",
-          "dart-1", "database-1", "database-2", "dotnet-1",
+          "dart-1", "database-1", "database-2", "dotnet-1", "dotnet-2",
           "endoflife-date", "actions-archived", "github-actions-runtime", "runner-images", "go-1",
           "go-2", "java-1", "java-2", "kubernetes-1", "kubernetes-gates",
           "helm-deprecated", "managed-aws-database", "managed-aws-kubernetes", "managed-azure-database", "managed-azure-kubernetes",
           "managed-google-database", "managed-google-kubernetes", "nodejs-schedule", "npm-deprecated", "npm-deprecated-versions", "osv",
           "php-1", "php-2", "pypi-inactive", "pypi-status", "python-release-cycle",
-          "ruby-1", "rust-1", "rustsec", "serverless-1", "serverless-2", "shell-1",
+          "ruby-1", "rust-1", "rust-2", "rustsec", "serverless-1", "serverless-2", "shell-1",
           "swift-1", "terraform-1"
           ]}') }}
     steps:
@@ -343,8 +380,6 @@ jobs:
         if: >-
           github.ref == 'refs/heads/main'
           && (!inputs.helm-chart || matrix.importer == 'helm-deprecated')
-          && (matrix.importer != 'go-2' || vars.EBB_GO_RANKED != 'true')
-          && (matrix.importer != 'php-2' || vars.EBB_PACKAGIST_RANKED == 'true')
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         continue-on-error: true
         with:
@@ -367,7 +402,7 @@ jobs:
       - name: Publish ranked draft dispositions
         if: >-
           ${{ !cancelled() && steps.policy.outputs.decision != ''
-          && (startsWith(matrix.importer, 'npm-') || startsWith(matrix.importer, 'pypi-') || matrix.importer == 'java-2') }}
+          && (startsWith(matrix.importer, 'npm-') || startsWith(matrix.importer, 'pypi-') || matrix.importer == 'java-2' || contains(fromJSON('["dotnet-2","go-2","php-2","rust-2"]'), matrix.importer)) }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: promotion-report-${{ matrix.importer }}

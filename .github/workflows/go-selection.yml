@@ -3,7 +3,6 @@ name: Ranked Go module review
 on:
   schedule:
     - cron: "31 5 1 * *"
-    - cron: "47 7 * * 2"
   workflow_dispatch:
     inputs:
       mode:
@@ -45,10 +44,7 @@ jobs:
           if-no-files-found: error
 
   review:
-    if: >-
-      vars.EBB_GO_RANKED == 'true' &&
-      github.ref == format('refs/heads/{0}', github.event.repository.default_branch) &&
-      (github.event.schedule == '47 7 * * 2' || inputs.mode == 'review')
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'review'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions:
@@ -78,31 +74,6 @@ jobs:
         with:
           name: go-observation
           path: observation
-
-  promote:
-    needs: review
-    if: ${{ !cancelled() && needs.review.result != 'skipped' && github.ref == 'refs/heads/main' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    permissions:
-      contents: write
-      pull-requests: write
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          fetch-depth: 0
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
-        with:
-          name: go-observation
-          path: ${{ runner.temp }}/go-safety
-      - uses: ./.github/actions/importer-safety
-        with:
-          importer: go-2
-          directory: ${{ runner.temp }}/go-safety
-      - name: Reconcile the verified registry pull request
-        env:
-          EBB_AUTOMATION_TOKEN: ${{ secrets.EBB_DATA_AUTOMATION_TOKEN }}
-        run: bash tools/safety/promote.sh go-2 "$RUNNER_TEMP/go-safety"
 
   propose:
     needs: collect

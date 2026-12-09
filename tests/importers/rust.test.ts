@@ -152,3 +152,56 @@ test("rust-2 builds index paths, orders pre-releases, and says why it drafts not
 test("rust-2 reads the sparse index, not the crates.io API", () => {
   assert.equal(CRATES_INDEX_URL, "https://index.crates.io");
 });
+
+test("RustSec unmaintained advisories need crates.io confirmation and only cite named successors", async () => {
+  const { rustSecCandidate } = await import("../../tools/importers/rust-candidates.js");
+  const { rustUnmaintainedImporter } = await import("../../tools/importers/rust-2.js");
+  const advisory = (name: string, id: string, body: string) =>
+    [
+      "```toml",
+      "[advisory]",
+      `id = "${id}"`,
+      `package = "${name}"`,
+      'informational = "unmaintained"',
+      "```",
+      body,
+    ].join("\n");
+  const entries = [
+    rustSecCandidate(
+      advisory(
+        "first_crate",
+        "RUSTSEC-2026-0001",
+        "The author recommends using the maintained [`new-crate`] crate instead.\n\n[`new-crate`]: https://crates.io/crates/new-crate",
+      ),
+    ),
+    rustSecCandidate(advisory("second-crate", "RUSTSEC-2026-0002", "The crate is no longer maintained.")),
+    rustSecCandidate(advisory("wrong-crate", "RUSTSEC-2026-0003", "The crate is no longer maintained.")),
+  ];
+  const result = await rustUnmaintainedImporter(entries.filter((entry) => entry !== undefined)).import({
+    now: new Date("2026-12-09"),
+    async fetchText(url) {
+      if (url.startsWith("https://crates.io/")) {
+        const id = url.split("/").at(-1);
+        return JSON.stringify({ crate: { id: id === "wrong-crate" ? "unrelated" : id } });
+      }
+      const entry = entries.find((item) => url.endsWith(item!.id))!;
+      return JSON.stringify({
+        id: entry.id,
+        affected: [
+          {
+            package: { name: entry.name, ecosystem: "crates.io" },
+            ranges: [{ type: "SEMVER", events: [{ introduced: "0" }] }],
+            database_specific: { informational: "unmaintained" },
+          },
+        ],
+      });
+    },
+  });
+  assert.deepEqual(
+    result.rules.map(({ id, replacement }) => [id, replacement]),
+    [
+      ["rust.crate.second-crate.unmaintained", undefined],
+      ["rust.crate.first-crate.unmaintained", "new-crate"],
+    ],
+  );
+});

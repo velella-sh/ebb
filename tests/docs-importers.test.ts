@@ -53,12 +53,12 @@ test("other docs point to the importer guide", async () => {
 /**
  * Registered importers that stay out of `.github/workflows/importers.yml` even when their
  * registry file exists: their source rejects automated fetches (android-1), or no detector
- * or registry test can use the rules they draft yet (kubernetes-2, rust-2), so a weekly pull
+ * or registry test can use the rules they draft yet (kubernetes-2), so a weekly pull
  * request would only be noise. Keep them in `tools/importers/index.ts` for local `--replay`
  * / hand runs. Terraform provider evidence and drafts run in the separate monthly schema workflow.
  * Document each row in docs/IMPORTERS.md.
  */
-const UNSCHEDULED_IMPORTERS = new Set(["android-1", "kubernetes-2", "rust-2", "terraform-2", "terraform-3"]);
+const UNSCHEDULED_IMPORTERS = new Set(["android-1", "kubernetes-2", "terraform-2", "terraform-3"]);
 
 test("the weekly workflow runs every schedulable importer whose registry file exists, and nothing else", async () => {
   const { existsSync } = await import("node:fs");
@@ -84,12 +84,7 @@ test("the weekly workflow runs every schedulable importer whose registry file ex
   const expected = importers
     .filter((importer) => {
       const file = `${importer.ecosystem}.json`;
-      return (
-        isRegistryFile(file) &&
-        existsSync(resolve("registry", file)) &&
-        !UNSCHEDULED_IMPORTERS.has(importer.id) &&
-        importer.id !== "dotnet-2"
-      );
+      return isRegistryFile(file) && existsSync(resolve("registry", file)) && !UNSCHEDULED_IMPORTERS.has(importer.id);
     })
     .map((importer) => [importer.id, importer.ecosystem])
     .sort();
@@ -139,13 +134,15 @@ test("the weekly workflow runs every schedulable importer whose registry file ex
   assert.deepEqual(workflow.jobs.propose.permissions, { contents: "write", "pull-requests": "write" });
 });
 
-test("the dedicated NuGet workflow is scheduled and uses the pinned selection", async () => {
+test("the weekly NuGet catalog scan and manual ranked review use separate inputs", async () => {
   const { parse } = await import("yaml");
   const workflow = parse(await read(".github/workflows/nuget-drafts.yml"));
-  assert.ok(workflow.on.schedule.length);
+  assert.equal(workflow.on.schedule, undefined);
+  const weekly = await read(".github/workflows/importers.yml");
+  assert.match(weekly, /--nuget-catalog-state .cache\/nuget-catalog\/state.json/);
   assert.ok(workflow.on.workflow_dispatch);
   assert.deepEqual(workflow.jobs.draft.permissions, { contents: "read" });
-  assert.deepEqual(workflow.jobs.publish.permissions, { contents: "write", "pull-requests": "write" });
+  assert.equal(workflow.jobs.publish, undefined);
   assert.ok(
     workflow.jobs.draft.steps.some(({ run }: { run?: string }) =>
       run?.includes("dotnet-2 --nuget-selection tools/importers/selection/nuget-top.json"),

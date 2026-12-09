@@ -18,7 +18,7 @@ import { successorEvidenceUrls } from "../rule-checks/machine/successor.js";
 const casePath = "cases/npm.json";
 const digest = (body: string) => createHash("sha256").update(body).digest("hex");
 
-async function archiveCommit(root: string, directory: string, files: ReadonlyMap<string, string>) {
+export async function archiveCommit(root: string, directory: string, files: ReadonlyMap<string, string>) {
   const temp = await mkdtemp(join(directory, "archive-"));
   const env = { ...process.env, GIT_INDEX_FILE: join(temp, "index") };
   function git(args: string[], input?: string) {
@@ -41,7 +41,7 @@ async function archiveCommit(root: string, directory: string, files: ReadonlyMap
       git(["update-index", "--add", "--cacheinfo", `100644,${blob},${path}`]);
     }
     const tree = git(["write-tree"]);
-    return git(["commit-tree", tree, "-p", "HEAD", "-m", "Record compact npm registry evidence"]);
+    return git(["commit-tree", tree, "-p", "HEAD", "-m", "Record immutable registry evidence"]);
   } finally {
     await rm(temp, { recursive: true, force: true });
   }

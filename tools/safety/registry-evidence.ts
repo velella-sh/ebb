@@ -1,0 +1,220 @@
+import { createHash } from "node:crypto";
+import { readFile, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import { readRegistriesRest, REGISTRIES_REST_PATH, registryRestCoverage } from "../coverage/registries-rest.js";
+import { parsePurl } from "../../src/purl.js";
+import type { RegistryV2, RegistryV2Rule } from "../../src/registry.js";
+import { parseVers, validateVersVersions, versContains } from "../../src/vers.js";
+import { nugetVersions } from "../importers/nuget-deprecation.js";
+import { readRecording } from "../importers/recording.js";
+import { liveContext } from "../importers/run.js";
+import type { DraftRegistry } from "../importers/types.js";
+import { caseMatcher, type RuleCase } from "../rule-cases.js";
+import { matchingClaimReferences, recordsClaim, type Capture } from "../rule-checks/machine/claim.js";
+import { readGateEvidence, saveGateEvidence, type GateEvidence } from "../rule-checks/machine/recording.js";
+import { nugetInventory, recordsSuccessor, successorEvidenceUrls } from "../rule-checks/machine/successor.js";
+import { archiveCommit } from "./npm-evidence.js";
+
+const sha256 = (body: string) => createHash("sha256").update(body).digest("hex");
+
+function sampleVersions(rule: RegistryV2Rule, captures: ReadonlyMap<string, Capture>): string[] {
+  const component = parsePurl(rule.purl);
+  const pkg = component.namespace ? `${component.namespace}/${component.name}` : component.name;
+  switch (component.type) {
+    case "nuget":
+      return nugetInventory(component, captures).map(({ version }) => version);
+    case "composer": {
+      const body = captures.get(`https://repo.packagist.org/p2/${pkg}.json`)?.body;
+      return body
+        ? (JSON.parse(body).packages[pkg] as { version?: string }[]).flatMap(({ version }) => version ?? [])
+        : [];
+    }
+    case "golang":
+      return rule.sources.flatMap(
+        ({ url }) =>
+          /\/@v\/(.*)\.mod$/u.exec(url)?.[1]?.replace(/!([a-z])/gu, (_, letter: string) => letter.toUpperCase()) ?? [],
+      );
+    case "cargo": {
+      const body = captures.get(`https://crates.io/api/v1/crates/${pkg}`)?.body;
+      return body ? (JSON.parse(body).versions as { num: string }[]).map(({ num }) => num) : [];
+    }
+    default:
+      return [];
+  }
+}
+
+export async function prepareRegistryEvidence(
+  root: string,
+  directory: string,
+  input: DraftRegistry,
+  ids: readonly string[],
+  day: string,
+) {
+  const casePath = join(root, "cases", `${input.ecosystem}.json`);
+  const [recording, current, originalCases] = await Promise.all([
+    readRecording(join(directory, "registry-evidence.json")),
+    readGateEvidence(root),
+    readFile(casePath, "utf8"),
+  ]);
+  if (recording.synthetic || recording.importer !== input.importer || recording.recordedAt !== input.observedAt)
+    throw new Error("Unexpected registry evidence recording.");
+
+  const archived = new Map(current.captures.map((entry) => [entry.url, entry]));
+  const replies = new Map<string, Capture>();
+  for (const { url, body, sha256 } of recording.responses) {
+    if (body && sha256) replies.set(url, { url, sha256, at: recording.recordedAt, body });
+  }
+  // Existing rules can share a registration page or successor. Keep their live capture anchored.
+  const protectedUrls = new Set(Object.values(current.claims).flatMap((refs) => refs.map(({ url }) => url)));
+  for (const { url } of current.captures) {
+    if (url.startsWith("https://raw.githubusercontent.com/")) protectedUrls.add(url);
+  }
+  const live = liveContext();
+  const context = {
+    ...live,
+    async fetchText(url: string) {
+      const prior = replies.get(url);
+      if (prior) return prior.body;
+      const body = await live.fetchText(url, { redirect: "error" });
+      replies.set(url, { url, body, sha256: sha256(body), at: day });
+      return body;
+    },
+  };
+  const failed: Record<string, Record<string, string>> = {};
+  const files = new Map<string, string>();
+  const prepared = new Map<string, { rule: RegistryV2Rule; captures: Capture[]; versions: string[] }>();
+  const archivePaths = new Map<string, string>();
+  function remember(capture: Capture) {
+    const path = `importer-evidence/registries-rest/${day}/${capture.sha256}`;
+    files.set(path, capture.body);
+    archivePaths.set(capture.sha256, path);
+  }
+
+  for (const rule of input.rules.filter(({ id }) => ids.includes(id))) {
+    try {
+      const sources = await Promise.all(
+        rule.sources.map(async (source) => {
+          await context.fetchText(source.url);
+          const capture = replies.get(source.url)!;
+          return { ...source, accessedAt: capture.at };
+        }),
+      );
+      for (const target of successorEvidenceUrls(rule)) {
+        if (
+          target.startsWith("https://proxy.golang.org/") &&
+          [...replies.keys()].some((url) => url.endsWith("/@latest") && recordsSuccessor(rule, url))
+        )
+          continue;
+        const match = /^https:\/\/api\.nuget\.org\/v3\/registration5-gz-semver2\/([^/]+)\/index\.json$/u.exec(target);
+        if (match) await nugetVersions(context, match[1]!);
+        else await context.fetchText(target);
+      }
+      const relevant = [...replies.values()].filter(
+        ({ url }) => recordsClaim(rule, url) || recordsSuccessor(rule, url),
+      );
+      const changed = relevant.find(
+        ({ url, sha256 }) => protectedUrls.has(url) && archived.get(url)?.sha256 !== sha256,
+      );
+      if (changed) {
+        failed[rule.id] = {
+          "claim-on-source": `A checked-in claim still uses the previous capture of ${changed.url}.`,
+        };
+        continue;
+      }
+      const versions = sampleVersions(rule, new Map(relevant.map((capture) => [capture.url, capture])));
+      for (const source of sources) remember(replies.get(source.url)!);
+      prepared.set(rule.id, { rule: { ...rule, sources }, captures: relevant, versions });
+    } catch (error) {
+      failed[rule.id] = { "source-reachable": (error as Error).message };
+    }
+  }
+
+  const repo = process.env.GITHUB_REPOSITORY ?? "velella-sh/ebb";
+  if (!/^[\w.-]+\/[\w.-]+$/u.test(repo)) throw new Error("Invalid registry archive repository.");
+  const archive = files.size ? await archiveCommit(root, directory, files) : undefined;
+  for (const item of prepared.values()) {
+    item.rule.sources = item.rule.sources.map((source) => {
+      const live = replies.get(source.url)!;
+      const path = archivePaths.get(live.sha256)!;
+      const url = `https://raw.githubusercontent.com/${repo}/${archive}/${path}`;
+      item.captures.push({ ...live, url, finalUrl: url, at: day });
+      return { ...source, archiveUrl: url, archivedAt: day };
+    });
+  }
+
+  function buildEvidence(rules: readonly RegistryV2Rule[]) {
+    const captures = new Map(archived);
+    const claims = { ...current.claims };
+    for (const rule of rules) {
+      for (const capture of prepared.get(rule.id)?.captures ?? []) captures.set(capture.url, capture);
+    }
+    for (const rule of rules) claims[rule.id] = matchingClaimReferences(rule, captures);
+    return { captures: [...captures.values()], claims } satisfies GateEvidence;
+  }
+
+  function caseDocument(rules: readonly RegistryV2Rule[]) {
+    const doc = JSON.parse(originalCases) as { cases: RuleCase[] };
+    const match = caseMatcher(rules);
+    const changed = new Set<string>();
+    for (const rule of rules) {
+      const item = prepared.get(rule.id);
+      if (!item || item.rule.sources[0]?.archiveUrl !== rule.sources[0]?.archiveUrl) continue;
+      changed.add(rule.purl);
+      const range = parseVers(rule.vers);
+      const prefix = range.scheme === "golang" ? "v" : "";
+      const versions = [
+        ...item.versions,
+        ...range.constraints.flatMap((entry) => ("version" in entry ? [entry.version] : [])),
+        `${prefix}0.0.0`,
+        `${prefix}999999.0.0`,
+      ].filter((version) => {
+        try {
+          validateVersVersions(`vers:${range.scheme}/${version}`);
+          return true;
+        } catch {
+          return false;
+        }
+      });
+      const positive = item.versions.find((version) => versions.includes(version) && versContains(rule.vers, version));
+      const negative = versions.find((version) => !versContains(rule.vers, version));
+      for (const version of [positive, negative]) {
+        if (
+          version &&
+          !doc.cases.some((entry) => entry.purl === rule.purl && entry.version === version && !entry.scope)
+        )
+          doc.cases.push({ purl: rule.purl, version, rules: [] });
+      }
+    }
+    for (const entry of doc.cases) if (changed.has(entry.purl)) entry.rules = match(entry);
+    return JSON.stringify(doc, null, 2) + "\n";
+  }
+
+  return {
+    failed,
+    drafts: { ...input, rules: [...prepared.values()].map(({ rule }) => rule) },
+    validation: {
+      evidence: buildEvidence([...prepared.values()].map(({ rule }) => rule)),
+      async withCases<T>(rules: readonly RegistryV2Rule[], evaluate: () => Promise<T>) {
+        await writeFile(casePath, caseDocument(rules));
+        try {
+          return await evaluate();
+        } finally {
+          await writeFile(casePath, originalCases);
+        }
+      },
+    },
+    async save(_registry: RegistryV2, rules: readonly RegistryV2Rule[], accepted: readonly string[]) {
+      await saveGateEvidence(root, buildEvidence(rules.filter(({ id }) => accepted.includes(id))));
+      await writeFile(casePath, caseDocument(rules));
+      const coverage = await readRegistriesRest(root).catch((error: NodeJS.ErrnoException) => {
+        if (error.code !== "ENOENT") throw error;
+        return undefined;
+      });
+      if (coverage) {
+        coverage.coverage = registryRestCoverage(coverage.measurements, rules);
+        await writeFile(join(root, REGISTRIES_REST_PATH), JSON.stringify(coverage, null, 2) + "\n");
+      }
+      await writeFile(join(directory, "archive-head"), `${archive}\n`);
+    },
+  };
+}

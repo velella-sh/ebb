@@ -1,7 +1,16 @@
 import { setTimeout as delay } from "node:timers/promises";
 import { isoDate } from "./canonical.js";
 import { GO_MODULE_CANDIDATES, GO_MODULE_DEPRECATION_URL } from "./go-2.js";
-import { GO_PROXY, GO_VERSION, goModUrl, goModulePurl, isGoModule, latestUrl, moduleInfo } from "./go-mod.js";
+import {
+  GO_PROXY,
+  GO_VERSION,
+  goModUrl,
+  goModulePurl,
+  isGoModule,
+  latestUrl,
+  moduleInfo,
+  requiredGoModules,
+} from "./go-mod.js";
 import { goReplacement } from "./go-replacement.js";
 import { goRetractionsVers, parseGoRetractions } from "./go-retract.js";
 import { GO_RANK_LIMIT, readGoSelection } from "./selection/go-top.js";
@@ -12,7 +21,9 @@ function shortMessage(message: string): string {
   return message.length > 280 ? `${message.slice(0, 279).trimEnd()}…` : message;
 }
 
-async function draftModule(context: ImporterContext, module: string): Promise<ImporterOutput> {
+type ModuleDraft = ImporterOutput & { requirements?: string[] };
+
+async function draftModule(context: ImporterContext, module: string): Promise<ModuleDraft> {
   if (!isGoModule(module) || !module.includes("/"))
     return { rules: [], notes: [`Skipped ${module}: no representable public Go module PURL.`] };
 
@@ -71,7 +82,11 @@ async function draftModule(context: ImporterContext, module: string): Promise<Im
       summary: deprecated
         ? `The latest ${module} module declares: "${shortMessage(deprecated)}"`
         : `The latest ${module} module includes a Deprecated directive.`,
-      ...(target && { replacement: target.name, replacements: [target] }),
+      ...(target
+        ? { replacement: target.name, replacements: [target] }
+        : !/\b(?:use|using|moved to|migrate to|switch to)\b/iu.test(deprecated) && {
+            noSuccessor: { reason: "vendor-names-none", source: sourceUrl },
+          }),
     });
   }
 
@@ -84,6 +99,7 @@ async function draftModule(context: ImporterContext, module: string): Promise<Im
       id: `go.module.${slug}.retracted`,
       vers,
       title: `${module} versions retracted by its author`,
+      noSuccessor: { reason: "vendor-names-none", source: sourceUrl },
       summary: retractions
         .map(
           ({ low, high, rationale }) =>
@@ -91,10 +107,12 @@ async function draftModule(context: ImporterContext, module: string): Promise<Im
         )
         .join(" "),
     });
-  return { rules, notes: [] };
+  return { rules, notes: [], requirements: requiredGoModules(latestMod, false) };
 }
 
-export function goImporterFor(modules: readonly string[], concurrency = 1): Importer {
+export const GO_CLOSURE_DEPTH = 2;
+
+export function goImporterFor(modules: readonly string[], concurrency = 1, depth = 0): Importer {
   return {
     id: "go-2",
     ecosystem: "go",
@@ -113,49 +131,68 @@ export function goImporterFor(modules: readonly string[], concurrency = 1): Impo
           notes: ["The Go module reference no longer describes module deprecation comments; no drafts were produced."],
         };
 
-      const identities = new Map<string, string | undefined>();
-      for (const module of modules) {
-        const key = module.toLowerCase();
-        if (!identities.has(key)) identities.set(key, module);
-        else if (identities.get(key) !== module) identities.set(key, undefined);
-      }
       const rules: DraftRule[] = [];
       const notes: string[] = [];
       const observedPurls: string[] = [];
-      const ordered = [...identities].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
-      for (let index = 0; index < ordered.length; index += concurrency) {
-        const batch = ordered.slice(index, index + concurrency);
-        const drafts = await Promise.all(
-          batch.map(([identity, module]) =>
-            module
-              ? draftModule(context, module)
-              : { rules: [], notes: [`Skipped ${identity}: case-distinct Go modules share the same canonical PURL.`] },
-          ),
-        );
-        for (const [position, draft] of drafts.entries()) {
-          const module = batch[position]?.[1];
-          if (module && draft.notes.length === 0) observedPurls.push(goModulePurl(module));
-          rules.push(...draft.rules);
-          notes.push(...draft.notes);
+      const dependencyParents: Record<string, string> = {};
+      const seen = new Set<string>();
+      let frontier = [...modules];
+      for (let level = 0; level <= depth && frontier.length; level++) {
+        const identities = new Map<string, string | undefined>();
+        for (const module of frontier) {
+          const key = module.toLowerCase();
+          if (seen.has(key)) continue;
+          if (!identities.has(key)) identities.set(key, module);
+          else if (identities.get(key) !== module) identities.set(key, undefined);
+        }
+        const ordered = [...identities].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+        frontier = [];
+        for (let index = 0; index < ordered.length; index += concurrency) {
+          const batch = ordered.slice(index, index + concurrency);
+          const drafts = await Promise.all(
+            batch.map(
+              ([identity, module]): Promise<ModuleDraft> =>
+                module
+                  ? draftModule(context, module)
+                  : Promise.resolve({
+                      rules: [],
+                      notes: [`Skipped ${identity}: case-distinct Go modules share the same canonical PURL.`],
+                    }),
+            ),
+          );
+          for (const [position, draft] of drafts.entries()) {
+            const [identity, module] = batch[position]!;
+            seen.add(identity);
+            if (module && draft.notes.length === 0) observedPurls.push(goModulePurl(module));
+            rules.push(...draft.rules);
+            notes.push(...draft.notes);
+            if (!module || level === depth) continue;
+            for (const requirement of draft.requirements ?? []) {
+              frontier.push(requirement);
+              if (!seen.has(requirement.toLowerCase()) && !identities.has(requirement.toLowerCase()))
+                dependencyParents[requirement] ??= module;
+            }
+          }
         }
       }
       if (rules.length)
         notes.push(
           "Rules are drafts. Request source captures with archive-sources --backfill --submit --draft, then verify the evidence and complete the review trail before applying.",
         );
-      return { rules, notes, observedPurls };
+      return { rules, notes, observedPurls, ...(depth > 0 && { dependencyParents }) };
     },
   };
 }
 
-export async function rankedGoImporter(path: string): Promise<Importer> {
+export async function rankedGoImporter(path: string, depth = 0): Promise<Importer> {
   const selection = await readGoSelection(path);
   if (!selection.search.complete || selection.modules.length !== GO_RANK_LIMIT) {
     throw new ImporterError(
       `The ranked Go selection must contain all ${GO_RANK_LIMIT} modules; refresh it before importing.`,
     );
   }
-  const importer = goImporterFor([...GO_MODULE_CANDIDATES, ...selection.modules.map(({ module }) => module)], 4);
+  const importer = goImporterFor([...GO_MODULE_CANDIDATES, ...selection.modules.map(({ module }) => module)], 4, depth);
+  if (depth > 0) return importer;
   return {
     ...importer,
     import(context) {

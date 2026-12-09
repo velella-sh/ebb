@@ -28700,6 +28700,122 @@
         "reason": "vendor-names-none",
         "source": "https://packagist.org/packages/zendframework/zend-mime"
       }
+    },
+    {
+      "id": "php.package.blablacar.redis-client.abandoned",
+      "ecosystem": "php",
+      "purl": "pkg:composer/blablacar/redis-client",
+      "vers": "vers:composer/*",
+      "event": "deprecated",
+      "title": "blablacar/redis-client is abandoned",
+      "summary": "Packagist marks blablacar/redis-client as abandoned and no longer maintained.",
+      "severity": "high",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://repo.packagist.org/p2/blablacar/redis-client.json"
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://repo.packagist.org/p2/blablacar/redis-client.json",
+        "checkedAt": "2026-12-09"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Packagist is the publisher of the flag shown on the package page and in the Composer metadata."
+      },
+      "sources": [
+        {
+          "title": "blablacar/redis-client on Packagist",
+          "url": "https://packagist.org/packages/blablacar/redis-client",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/592ad5dcdea923f7c2b75449b12a27601079a9f5/importer-evidence/registries-rest/2026-12-09/cc5118368dce9e45451b5c1c7b918bf2482fb0ba8e3d6d070423888735e77068",
+          "archivedAt": "2026-12-09"
+        },
+        {
+          "title": "blablacar/redis-client Composer metadata",
+          "url": "https://repo.packagist.org/p2/blablacar/redis-client.json",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/592ad5dcdea923f7c2b75449b12a27601079a9f5/importer-evidence/registries-rest/2026-12-09/efef441a48f8211deb1ab8b018095f324163700a67d63c4c1e860f0631337540",
+          "archivedAt": "2026-12-09"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-09",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@7",
+        "method": "imported",
+        "importer": "php-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@7"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@7"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@7"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@7"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@7"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@7"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@7"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@7"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@7"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@7"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@7"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "confidenceNote": "Packagist directly confirms abandonment. Its metadata gives no abandonment date and the draft awaits review."
     }
   ]
 }
