@@ -11,16 +11,21 @@ on:
         description: Upload the evidence report without managing issues or opening pull requests
         type: boolean
         default: false
+      transitions_only:
+        description: Replay and publish time transitions without scanning other sources
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 concurrency:
-  group: source-freshness
+  group: ${{ inputs.transitions_only && 'source-transitions-only' || 'source-freshness' }}
   cancel-in-progress: false
 
 jobs:
   check:
+    if: ${{ !inputs.transitions_only }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -38,23 +43,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: node dist/tools/check-sources.js --out source-report.json --summary "$GITHUB_STEP_SUMMARY"
-      - name: Replay elapsed deadlines
-        if: github.ref == 'refs/heads/main' && !inputs.report_only
-        run: node dist/tools/reverify.js --transitions --write --out "$RUNNER_TEMP/metrics/refresh/transitions.json"
-      - name: Publish verified time transitions
-        if: github.ref == 'refs/heads/main' && !inputs.report_only
-        env:
-          EBB_AUTOMATION_TOKEN: ${{ secrets.EBB_DATA_AUTOMATION_TOKEN }}
-        run: |
-          printf '[Transition run](%s/%s/actions/runs/%s)\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" > "$RUNNER_TEMP/body.md"
-          jq .counts "$RUNNER_TEMP/metrics/refresh/transitions.json" >> "$RUNNER_TEMP/body.md"
-          bash tools/safety/publish-refresh.sh transitions "$RUNNER_TEMP/body.md"
       - name: Heal relocated and unreachable sources
         if: github.ref == 'refs/heads/main' && !inputs.report_only
         env:
           EBB_AUTOMATION_TOKEN: ${{ secrets.EBB_DATA_AUTOMATION_TOKEN }}
         run: |
-          git switch --detach "${GITHUB_SHA}"
+          mkdir -p "$RUNNER_TEMP/metrics/refresh"
           node dist/tools/source-heal/cli.js --report source-report.json --out "$RUNNER_TEMP/metrics/refresh/source-heal.json"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: always() && !inputs.report_only
@@ -69,8 +63,37 @@ jobs:
           path: source-report.json
           if-no-files-found: error
 
+  transitions:
+    if: github.ref == 'refs/heads/main' && !inputs.report_only
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    concurrency:
+      group: source-transitions
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: npm run build --silent
+      - name: Replay elapsed deadlines
+        run: node dist/tools/reverify.js --transitions --write --out "$RUNNER_TEMP/metrics/refresh/transitions.json"
+      - name: Publish verified time transitions
+        env:
+          EBB_AUTOMATION_TOKEN: ${{ secrets.EBB_DATA_AUTOMATION_TOKEN }}
+        run: |
+          printf '[Transition run](%s/%s/actions/runs/%s)\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" > "$RUNNER_TEMP/body.md"
+          jq .counts "$RUNNER_TEMP/metrics/refresh/transitions.json" >> "$RUNNER_TEMP/body.md"
+          bash tools/safety/publish-refresh.sh transitions "$RUNNER_TEMP/body.md"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: always()
+        with:
+          name: ebb-source-transitions
+          path: ${{ runner.temp }}/metrics/refresh/transitions.json
+
   freshness:
-    if: ${{ !inputs.report_only }}
+    if: ${{ !inputs.report_only && !inputs.transitions_only }}
     name: importer freshness targets
     runs-on: ubuntu-latest
     timeout-minutes: 10

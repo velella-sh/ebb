@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
+import { replayTimestamp } from "./archive-reference.js";
 import { HostRateLimiter, fetchObservation, isBotChallenge, loadRegistries } from "./check-sources.js";
 import { renderPromotion } from "./importers/promote.js";
 import { gateVersion } from "./rule-checks/gates.js";
@@ -24,7 +25,10 @@ export function evidenceReader(today: string) {
       if (!url.startsWith("https://")) return;
       const release = await limiter.acquire(url);
       try {
-        const observation = await fetchObservation(url, 12_000, 1, undefined, true, undefined, fetch, 4_194_304);
+        const timestamp = replayTimestamp(url);
+        const request = timestamp ? url.replace(/(\/web\/\d{14})(?:[a-z]{2}_)?\//, "$1id_/") : url;
+        const observation = await fetchObservation(request, 12_000, 1, undefined, true, undefined, fetch, 4_194_304);
+        if (timestamp && observation.finalUrl !== request) return;
         if (observation.status !== 200 || isBotChallenge(observation) || !observation.contentSnippet) return;
         return captureBody(url, observation.contentSnippet, today, observation.finalUrl ?? url);
       } finally {

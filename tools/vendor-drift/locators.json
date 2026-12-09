@@ -4182,5 +4182,23 @@
       ],
       "claimOnly": true
     }
+  ],
+  "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html": [
+    {
+      "kind": "html-table",
+      "lineHeader": "Identifier",
+      "dateHeader": "Deprecation date",
+      "claimOnly": true,
+      "targets": [
+        {
+          "ruleId": "serverless.aws-lambda.dotnet8",
+          "line": "dotnet8"
+        },
+        {
+          "ruleId": "serverless.aws-lambda.dotnet9",
+          "line": "dotnet9"
+        }
+      ]
+    }
   ]
 }

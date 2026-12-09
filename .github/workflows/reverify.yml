@@ -34,7 +34,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          prior=$(gh run list --workflow reverify.yml --branch main --event schedule --limit 20 --json databaseId,status --jq '[.[] | select(.status == "completed")][0].databaseId // empty')
+          prior=$(gh run list --workflow reverify.yml --branch main --limit 20 --json databaseId,status --jq '[.[] | select(.status == "completed")][0].databaseId // empty')
           if [ -n "$prior" ]; then
             gh run download "$prior" --name ebb-reverify --dir "$RUNNER_TEMP/previous" || true
             if [ -f "$RUNNER_TEMP/previous/reverify.json" ]; then

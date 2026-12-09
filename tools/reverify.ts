@@ -9,7 +9,7 @@ import { evidenceReader, verifyRefresh } from "./refresh-evidence.js";
 import { withdrawalAttempt, storeWithdrawal, type Attempt } from "./refresh-retirement.js";
 import { type Capture } from "./rule-checks/machine/claim.js";
 import { limitFor } from "./safety/budget.js";
-import { timeTransition } from "./transitions.js";
+import { timeTransition, transitionEvents } from "./transitions.js";
 import { ruleKind } from "./rule-checks/machine/claim.js";
 import { vendorClaim } from "./rule-checks/machine/vendor.js";
 import type { Locators } from "./vendor-drift/locator.js";
@@ -108,12 +108,15 @@ async function run() {
     const archived = await Promise.all(rule.sources.map(({ archiveUrl }) => archiveUrl && observe(archiveUrl)));
     for (const capture of archived) if (capture) captures.set(capture.url, capture);
     let result = await verifyRefresh(".", [candidate], day, captures, false);
-    if (values.transitions && !result.passed) {
-      const support = { ...candidate, event: "end-of-support" as const };
-      const replay = await verifyRefresh(".", [support], day, captures, false);
-      if (replay.passed) {
-        candidate = support;
-        result = replay;
+    if (values.transitions) {
+      for (const event of transitionEvents.slice(1)) {
+        if (result.passed) break;
+        const alternate = { ...candidate, event };
+        const replay = await verifyRefresh(".", [alternate], day, captures, false);
+        if (replay.passed) {
+          candidate = alternate;
+          result = replay;
+        }
       }
     }
     const gates = result.gates[rule.id]!;
