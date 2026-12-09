@@ -9,6 +9,8 @@ import { pageText } from "../../vendor-drift/content.js";
 import type { Locators, Target } from "../../vendor-drift/locator.js";
 import { officialDocument } from "../../source-independence.js";
 import type { Capture } from "./claim.js";
+import { vendorPhasePair } from "../../importers/vendor-lines.js";
+import { vendorDistroSuccessor, vendorFeedClaim } from "./vendor-feed.js";
 
 const wording: Record<LifecycleEvent, RegExp> = {
   deprecated: /\bdeprecat(?:ed|ion)\b/i,
@@ -351,6 +353,8 @@ export function documentedVendorPhases(
   right: RegistryV2Rule,
   captures: ReadonlyMap<string, Capture>,
 ) {
+  if (left.purl === "pkg:generic/debian" && vendorPhasePair(left, right))
+    return !!vendorFeedClaim(left, captures) && !!vendorFeedClaim(right, captures);
   if (left.purl !== "pkg:generic/php" || right.purl !== left.purl || right.vers !== left.vers) return false;
   const [active, security] = left.event === "end-of-active-support" ? [left, right] : [right, left];
   return (
@@ -405,6 +409,7 @@ export function documentedVendorSuccessor(
     return !!estimate && estimate[1]! > today.slice(0, 4);
   }
   if (purl !== rule.purl || !range) return false;
+  if (vendorDistroSuccessor(rule, range, today, captures)) return true;
   if (purl === "pkg:generic/php") {
     const inventory = citedCapture(rule, phpPolicy, captures);
     const branch = minorBranch(range);
@@ -520,7 +525,8 @@ export function vendorClaim(
     lambdaSupportClaim(rule, captures) ??
     googleFunctionsClaim(rule, captures) ??
     postgresSupportClaim(rule, captures) ??
-    phpSupportClaim(rule, captures);
+    phpSupportClaim(rule, captures) ??
+    vendorFeedClaim(rule, captures);
   if (typed) return typed;
   const found: { target: Target; block: string; date: boolean; url: string; official: boolean }[] = [];
   for (const { url, archiveUrl } of rule.sources) {
