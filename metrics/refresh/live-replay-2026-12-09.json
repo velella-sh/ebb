@@ -1,0 +1,191 @@
+{
+  "day": "2026-12-09",
+  "registryRules": 2919,
+  "sourceScan": {
+    "run": "https://github.com/velella-sh/ebb/actions/runs/48286583064",
+    "sources": 3547,
+    "reportedStaleRules": 0,
+    "blockedSources": 310,
+    "healsAttempted": 68,
+    "healsEligible": 0
+  },
+  "transitions": {
+    "run": "https://github.com/velella-sh/ebb/actions/runs/48288465646",
+    "generatedPullRequest": "https://github.com/velella-sh/ebb/pull/1991",
+    "eligible": [
+      "serverless.aws-lambda.dotnet9",
+      "serverless.aws-lambda.dotnet8"
+    ],
+    "held": [
+      {
+        "id": "ci-images.azure-pipelines.macos-14",
+        "failedGates": [
+          {
+            "check": "archive-verified",
+            "reason": "Invalid archive timestamp or reference: https://web.archive.org/web/20261107000000/https://learn.microsoft.com/azure/devops/pipelines/agents/hosted-deprecation-schedule"
+          },
+          {
+            "check": "claim-on-source",
+            "reason": "No unambiguous archived vendor block establishes the event and affected range"
+          },
+          {
+            "check": "successor-valid",
+            "reason": "Newest successor release is unknown: pkg:generic/azure-pipelines/macos-image"
+          },
+          {
+            "check": "date-on-source",
+            "reason": "No matching claim was located for the deadline"
+          }
+        ]
+      },
+      {
+        "id": "container.postgres.eol-14-and-older",
+        "failedGates": [
+          {
+            "check": "archive-verified",
+            "reason": "No verified response for https://web.archive.org/web/20261129021120/https://www.postgresql.org/support/versioning/; No verified response for https://web.archive.org/web/20261128124036/https://github.com/docker-library/official-images/blob/master/library/postgres"
+          },
+          {
+            "check": "claim-on-source",
+            "reason": "No unambiguous archived vendor block establishes the event and affected range"
+          },
+          {
+            "check": "successor-valid",
+            "reason": "Newest successor release is unknown: pkg:docker/library/postgres"
+          },
+          {
+            "check": "date-on-source",
+            "reason": "No matching claim was located for the deadline"
+          }
+        ]
+      },
+      {
+        "id": "kubernetes.azure-aks.1-34",
+        "failedGates": [
+          {
+            "check": "archive-verified",
+            "reason": "No verified response for https://web.archive.org/web/20261119191836/https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions"
+          },
+          {
+            "check": "claim-on-source",
+            "reason": "No unambiguous archived vendor block establishes the event and affected range"
+          },
+          {
+            "check": "successor-valid",
+            "reason": "Newest successor release is unknown: pkg:generic/azure-aks"
+          },
+          {
+            "check": "date-on-source",
+            "reason": "No matching claim was located for the deadline"
+          }
+        ]
+      },
+      {
+        "id": "kubernetes.amazon-eks.1-34",
+        "failedGates": [
+          {
+            "check": "archive-verified",
+            "reason": "No verified response for https://web.archive.org/web/20261120100244/https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html"
+          },
+          {
+            "check": "claim-on-source",
+            "reason": "No unambiguous archived vendor block establishes the event and affected range"
+          },
+          {
+            "check": "no-conflict",
+            "reason": "Conflicting event or deadline: kubernetes.managed.amazon-eks.1.34.0.extended"
+          },
+          {
+            "check": "no-duplicate",
+            "reason": "Same component and VERS: kubernetes.managed.amazon-eks.1.34.0.extended"
+          },
+          {
+            "check": "successor-valid",
+            "reason": "Newest successor release is unknown: pkg:generic/amazon-eks"
+          },
+          {
+            "check": "date-on-source",
+            "reason": "No matching claim was located for the deadline"
+          }
+        ]
+      },
+      {
+        "id": "npm.package.angular.core.v20.scheduled-end-of-life",
+        "failedGates": [
+          {
+            "check": "archive-verified",
+            "reason": "No verified response for https://web.archive.org/web/20261111004816/https://angular.dev/reference/releases; No verified response for https://web.archive.org/web/20261027235406/https://angular.dev/update-guide; No verified response for https://web.archive.org/web/20261203195133/https://angular.dev/reference/versions"
+          },
+          {
+            "check": "claim-on-source",
+            "reason": "No unambiguous archived vendor block establishes the event and affected range"
+          },
+          {
+            "check": "successor-valid",
+            "reason": "Newest successor release is unknown: pkg:npm/%40angular/core"
+          },
+          {
+            "check": "date-on-source",
+            "reason": "No matching claim was located for the deadline"
+          }
+        ]
+      },
+      {
+        "id": "serverless.azure-app-service.dotnet-8-0",
+        "failedGates": [
+          {
+            "check": "archive-verified",
+            "reason": "No verified response for https://web.archive.org/web/20261123174406/https://learn.microsoft.com/en-us/azure/app-service/language-support-policy; No verified response for https://web.archive.org/web/20211125162314/https://dotnet.microsoft.com/platform/support/policy/dotnet-core; No verified response for https://web.archive.org/web/20261029153031/https://learn.microsoft.com/en-us/azure/app-service/quickstart-dotnetcore"
+          },
+          {
+            "check": "claim-on-source",
+            "reason": "No unambiguous archived vendor block establishes the event and affected range"
+          },
+          {
+            "check": "successor-valid",
+            "reason": "Newest successor release is unknown: pkg:generic/azure-app-service/dotnet"
+          },
+          {
+            "check": "date-on-source",
+            "reason": "No matching claim was located for the deadline"
+          }
+        ]
+      }
+    ],
+    "mergedCommit": "0a8fc24630a95c109bcf5c830df5c43207e2c7a0"
+  },
+  "backfill": {
+    "listed": 2905,
+    "sharedSourceRulesCheckedLive": 608,
+    "sharedSourceRequests": 662,
+    "successfulSharedSourceResponses": 655,
+    "passedReplay": [
+      "container.host-alpine.eol-3.24",
+      "kubernetes.helm-chart.argo.argo.deprecated",
+      "kubernetes.helm-chart.airbyte.airbyte.deprecated",
+      "kubernetes.helm-chart.argo.argocd-applicationset.deprecated",
+      "kubernetes.helm-chart.argo.argocd-notifications.deprecated",
+      "kubernetes.helm-chart.aws.csi-secrets-store-provider-aws.deprecated",
+      "serverless.aws-lambda.dotnet9",
+      "serverless.aws-lambda.dotnet8"
+    ],
+    "held": 2897,
+    "additionalLocatorAudit": {
+      "rules": 84,
+      "newRequests": 162,
+      "successfulResponses": 162,
+      "additionalPassingRules": 0
+    }
+  },
+  "reviewDue": {
+    "runs": [
+      "https://github.com/velella-sh/ebb/actions/runs/48286577074",
+      "https://github.com/velella-sh/ebb/actions/runs/48288467539"
+    ],
+    "distinctRulesAttempted": 96,
+    "eligible": 0,
+    "held": 90,
+    "routedToHealing": 6,
+    "fullCycleVerified": false
+  }
+}
