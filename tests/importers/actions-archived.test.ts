@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createArchivedActionsImporter, declaredSuccessor } from "../../tools/importers/actions-archived.js";
-import { execute } from "../../tools/importers/run.js";
-import { DRAFT_REVIEWER } from "../../tools/importers/types.js";
+import { execute, runImporter } from "../../tools/importers/run.js";
+import { DRAFT_REVIEWER, ImporterError } from "../../tools/importers/types.js";
 
 test("records an archived flag, a sole owner-approved successor, and omission of an active Action", async () => {
   const importer = createArchivedActionsImporter(async () => [
@@ -30,4 +30,39 @@ test("treats unrelated links, later examples and multiple suggested Actions as i
   assert.equal(declaredSuccessor("# Name\n\n## Usage\nPlease use `owner/example` instead."), undefined);
   assert.equal(declaredSuccessor("# Name\nUse `owner/one` or `owner/two` instead."), undefined);
   assert.equal(declaredSuccessor("# Name\nReplaced by `owner/replacement`."), "owner/replacement");
+});
+
+test("uses public REST metadata and only checks root manifests for archived repositories when GraphQL is unavailable", async () => {
+  const active = "owner/live";
+  const archived = "owner/archived";
+  const attempted: string[] = [];
+  const importer = createArchivedActionsImporter(async () => [active, archived]);
+  const drafts = await runImporter(importer, {
+    now: new Date("2026-12-09T12:00:00Z"),
+    async fetchText(url) {
+      const path = new URL(url).pathname;
+      attempted.push(path);
+      if (path === "/graphql") {
+        return JSON.stringify({
+          data: null,
+          errors: [{ type: "FORBIDDEN", message: "Resource not accessible by integration" }],
+        });
+      }
+      for (const name of [active, archived]) {
+        if (path === `/repos/${name}`) {
+          return JSON.stringify({ full_name: name, archived: name === archived, default_branch: "main" });
+        }
+      }
+      if (path === `/repos/${archived}/contents/action.yaml`) return JSON.stringify({ type: "file" });
+      if (path.startsWith(`/repos/${archived}/`)) throw new ImporterError(`GET ${url} failed: HTTP 404`);
+      throw new Error(`Unexpected request ${url}`);
+    },
+  });
+  assert.deepEqual(
+    drafts.rules.map(({ purl }) => purl),
+    [`pkg:github/${archived}`],
+  );
+  assert.ok(attempted.includes(`/repos/${archived}/contents/action.yml`));
+  assert.ok(attempted.includes(`/repos/${archived}/contents/action.yaml`));
+  assert.ok(!attempted.some((path) => path.startsWith(`/repos/${active}/contents/`)));
 });

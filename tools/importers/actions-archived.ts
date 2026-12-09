@@ -71,7 +71,7 @@ export function createArchivedActionsImporter(readSelection: () => Promise<reado
     sources: [{ title: "GitHub repository API", url: "https://docs.github.com/rest/repos/repos#get-a-repository" }],
     async import(context) {
       const selected = [...new Set(await readSelection())].sort();
-      const repositories = await inspectActions(context, selected);
+      const repositories = await inspectActions(context, selected, "archived");
       const rules: DraftRule[] = [];
       const notes: string[] = [];
       for (const [name, repo] of repositories) {
@@ -89,7 +89,9 @@ export function createArchivedActionsImporter(readSelection: () => Promise<reado
           throw new ImporterError(`GitHub changed the default branch for ${name} during the scan; retry the importer.`);
         const candidate = declaredSuccessor(await ownerReadme(context, name, metadata.default_branch));
         const active =
-          candidate && candidate !== name ? (await inspectActions(context, [candidate])).get(candidate) : undefined;
+          candidate && candidate !== name
+            ? (await inspectActions(context, [candidate], "all")).get(candidate)
+            : undefined;
         const successor = candidate && active && !active.isArchived && hasManifest(active) ? candidate : undefined;
         if (candidate && !successor)
           notes.push(`${name}: README replacement ${candidate} is not a verified active Action.`);
