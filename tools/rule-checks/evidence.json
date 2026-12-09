@@ -264,6 +264,12 @@
       "sha256": "26cded2dacc88a75a0be797a6e6ccc05d10926f6494443dcf6f79f52d5c008e1"
     },
     {
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/asp.versioning.mvc/index.json",
+      "at": "2026-12-09",
+      "finalUrl": "https://api.nuget.org/v3/registration5-gz-semver2/asp.versioning.mvc/index.json",
+      "sha256": "35ee91d5c220548bdf657e585ca5f88b7b1b1ff347bf2af0559881555ed27a34"
+    },
+    {
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/asp.versioning.webapi/index.json",
       "at": "2026-12-09",
       "finalUrl": "https://api.nuget.org/v3/registration5-gz-semver2/asp.versioning.webapi/index.json",
@@ -3670,6 +3676,12 @@
       "at": "2026-12-09",
       "finalUrl": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc.versioning.apiexplorer/index.json",
       "sha256": "6b11a5c616cdc62af264cc647b05cf06acf8901f8c3068a827d5d4cab7a8834f"
+    },
+    {
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc.versioning/index.json",
+      "at": "2026-12-09",
+      "finalUrl": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc.versioning/index.json",
+      "sha256": "55fd8f1fe21e1051de7104e57c3f5dac9f6031a0d15186a42d29bba76db91be3"
     },
     {
       "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.server.iis/index.json",
@@ -14804,6 +14816,12 @@
       "at": "2026-12-09",
       "finalUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.aspnetcore.mvc.versioning.apiexplorer.json",
       "sha256": "9bf9f52f88c7a837fdd7b49594126969fbbd6c8d53cb764a46effdedb2207106"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.aspnetcore.mvc.versioning.json",
+      "at": "2026-12-09",
+      "finalUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.aspnetcore.mvc.versioning.json",
+      "sha256": "373cf9c90168c715eda945944e0f13811f770c2b78b01e7e1fa53db68bbe1b2c"
     },
     {
       "url": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.aspnetcore.server.iis.json",
@@ -53984,6 +54002,213 @@
       {
         "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc.versioning.apiexplorer/index.json",
         "sha256": "6b11a5c616cdc62af264cc647b05cf06acf8901f8c3068a827d5d4cab7a8834f",
+        "pointer": "/items/0/items/9/catalogEntry/deprecation"
+      }
+    ],
+    "dotnet.package.microsoft-aspnetcore-mvc-versioning.63bb897eb576.deprecated": [
+      {
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc.versioning/index.json",
+        "sha256": "55fd8f1fe21e1051de7104e57c3f5dac9f6031a0d15186a42d29bba76db91be3",
+        "pointer": "/items/0/items/10/catalogEntry/deprecation"
+      },
+      {
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc.versioning/index.json",
+        "sha256": "55fd8f1fe21e1051de7104e57c3f5dac9f6031a0d15186a42d29bba76db91be3",
+        "pointer": "/items/0/items/11/catalogEntry/deprecation"
+      },
+      {
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc.versioning/index.json",
+        "sha256": "55fd8f1fe21e1051de7104e57c3f5dac9f6031a0d15186a42d29bba76db91be3",
+        "pointer": "/items/0/items/12/catalogEntry/deprecation"
+      },
+      {
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc.versioning/index.json",
+        "sha256": "55fd8f1fe21e1051de7104e57c3f5dac9f6031a0d15186a42d29bba76db91be3",
+        "pointer": "/items/0/items/13/catalogEntry/deprecation"
+      },
+      {
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc.versioning/index.json",
+        "sha256": "55fd8f1fe21e1051de7104e57c3f5dac9f6031a0d15186a42d29bba76db91be3",
+        "pointer": "/items/0/items/14/catalogEntry/deprecation"
+      },
+      {
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc.versioning/index.json",
+        "sha256": "55fd8f1fe21e1051de7104e57c3f5dac9f6031a0d15186a42d29bba76db91be3",
+        "pointer": "/items/0/items/15/catalogEntry/deprecation"
+      },
+      {
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc.versioning/index.json",
+        "sha256": "55fd8f1fe21e1051de7104e57c3f5dac9f6031a0d15186a42d29bba76db91be3",
+        "pointer": "/items/0/items/16/catalogEntry/deprecation"
+      },
+      {
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc.versioning/index.json",
+        "sha256": "55fd8f1fe21e1051de7104e57c3f5dac9f6031a0d15186a42d29bba76db91be3",
+        "pointer": "/items/0/items/17/catalogEntry/deprecation"
+      },
+      {
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc.versioning/index.json",
+        "sha256": "55fd8f1fe21e1051de7104e57c3f5dac9f6031a0d15186a42d29bba76db91be3",
+        "pointer": "/items/0/items/18/catalogEntry/deprecation"
+      },
+      {
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc.versioning/index.json",
+        "sha256": "55fd8f1fe21e1051de7104e57c3f5dac9f6031a0d15186a42d29bba76db91be3",
+        "pointer": "/items/0/items/19/catalogEntry/deprecation"
+      },
+      {
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc.versioning/index.json",
+        "sha256": "55fd8f1fe21e1051de7104e57c3f5dac9f6031a0d15186a42d29bba76db91be3",
+        "pointer": "/items/0/items/20/catalogEntry/deprecation"
+      },
+      {
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc.versioning/index.json",
+        "sha256": "55fd8f1fe21e1051de7104e57c3f5dac9f6031a0d15186a42d29bba76db91be3",
+        "pointer": "/items/0/items/21/catalogEntry/deprecation"
+      },
+      {
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc.versioning/index.json",
+        "sha256": "55fd8f1fe21e1051de7104e57c3f5dac9f6031a0d15186a42d29bba76db91be3",
+        "pointer": "/items/0/items/22/catalogEntry/deprecation"
+      },
+      {
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc.versioning/index.json",
+        "sha256": "55fd8f1fe21e1051de7104e57c3f5dac9f6031a0d15186a42d29bba76db91be3",
+        "pointer": "/items/0/items/23/catalogEntry/deprecation"
+      },
+      {
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc.versioning/index.json",
+        "sha256": "55fd8f1fe21e1051de7104e57c3f5dac9f6031a0d15186a42d29bba76db91be3",
+        "pointer": "/items/0/items/24/catalogEntry/deprecation"
+      },
+      {
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc.versioning/index.json",
+        "sha256": "55fd8f1fe21e1051de7104e57c3f5dac9f6031a0d15186a42d29bba76db91be3",
+        "pointer": "/items/0/items/25/catalogEntry/deprecation"
+      },
+      {
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc.versioning/index.json",
+        "sha256": "55fd8f1fe21e1051de7104e57c3f5dac9f6031a0d15186a42d29bba76db91be3",
+        "pointer": "/items/0/items/26/catalogEntry/deprecation"
+      },
+      {
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc.versioning/index.json",
+        "sha256": "55fd8f1fe21e1051de7104e57c3f5dac9f6031a0d15186a42d29bba76db91be3",
+        "pointer": "/items/0/items/27/catalogEntry/deprecation"
+      },
+      {
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc.versioning/index.json",
+        "sha256": "55fd8f1fe21e1051de7104e57c3f5dac9f6031a0d15186a42d29bba76db91be3",
+        "pointer": "/items/0/items/28/catalogEntry/deprecation"
+      },
+      {
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc.versioning/index.json",
+        "sha256": "55fd8f1fe21e1051de7104e57c3f5dac9f6031a0d15186a42d29bba76db91be3",
+        "pointer": "/items/0/items/29/catalogEntry/deprecation"
+      },
+      {
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc.versioning/index.json",
+        "sha256": "55fd8f1fe21e1051de7104e57c3f5dac9f6031a0d15186a42d29bba76db91be3",
+        "pointer": "/items/0/items/3/catalogEntry/deprecation"
+      },
+      {
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc.versioning/index.json",
+        "sha256": "55fd8f1fe21e1051de7104e57c3f5dac9f6031a0d15186a42d29bba76db91be3",
+        "pointer": "/items/0/items/30/catalogEntry/deprecation"
+      },
+      {
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc.versioning/index.json",
+        "sha256": "55fd8f1fe21e1051de7104e57c3f5dac9f6031a0d15186a42d29bba76db91be3",
+        "pointer": "/items/0/items/31/catalogEntry/deprecation"
+      },
+      {
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc.versioning/index.json",
+        "sha256": "55fd8f1fe21e1051de7104e57c3f5dac9f6031a0d15186a42d29bba76db91be3",
+        "pointer": "/items/0/items/32/catalogEntry/deprecation"
+      },
+      {
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc.versioning/index.json",
+        "sha256": "55fd8f1fe21e1051de7104e57c3f5dac9f6031a0d15186a42d29bba76db91be3",
+        "pointer": "/items/0/items/33/catalogEntry/deprecation"
+      },
+      {
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc.versioning/index.json",
+        "sha256": "55fd8f1fe21e1051de7104e57c3f5dac9f6031a0d15186a42d29bba76db91be3",
+        "pointer": "/items/0/items/34/catalogEntry/deprecation"
+      },
+      {
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc.versioning/index.json",
+        "sha256": "55fd8f1fe21e1051de7104e57c3f5dac9f6031a0d15186a42d29bba76db91be3",
+        "pointer": "/items/0/items/35/catalogEntry/deprecation"
+      },
+      {
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc.versioning/index.json",
+        "sha256": "55fd8f1fe21e1051de7104e57c3f5dac9f6031a0d15186a42d29bba76db91be3",
+        "pointer": "/items/0/items/36/catalogEntry/deprecation"
+      },
+      {
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc.versioning/index.json",
+        "sha256": "55fd8f1fe21e1051de7104e57c3f5dac9f6031a0d15186a42d29bba76db91be3",
+        "pointer": "/items/0/items/37/catalogEntry/deprecation"
+      },
+      {
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc.versioning/index.json",
+        "sha256": "55fd8f1fe21e1051de7104e57c3f5dac9f6031a0d15186a42d29bba76db91be3",
+        "pointer": "/items/0/items/38/catalogEntry/deprecation"
+      },
+      {
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc.versioning/index.json",
+        "sha256": "55fd8f1fe21e1051de7104e57c3f5dac9f6031a0d15186a42d29bba76db91be3",
+        "pointer": "/items/0/items/39/catalogEntry/deprecation"
+      },
+      {
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc.versioning/index.json",
+        "sha256": "55fd8f1fe21e1051de7104e57c3f5dac9f6031a0d15186a42d29bba76db91be3",
+        "pointer": "/items/0/items/4/catalogEntry/deprecation"
+      },
+      {
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc.versioning/index.json",
+        "sha256": "55fd8f1fe21e1051de7104e57c3f5dac9f6031a0d15186a42d29bba76db91be3",
+        "pointer": "/items/0/items/40/catalogEntry/deprecation"
+      },
+      {
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc.versioning/index.json",
+        "sha256": "55fd8f1fe21e1051de7104e57c3f5dac9f6031a0d15186a42d29bba76db91be3",
+        "pointer": "/items/0/items/41/catalogEntry/deprecation"
+      },
+      {
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc.versioning/index.json",
+        "sha256": "55fd8f1fe21e1051de7104e57c3f5dac9f6031a0d15186a42d29bba76db91be3",
+        "pointer": "/items/0/items/42/catalogEntry/deprecation"
+      },
+      {
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc.versioning/index.json",
+        "sha256": "55fd8f1fe21e1051de7104e57c3f5dac9f6031a0d15186a42d29bba76db91be3",
+        "pointer": "/items/0/items/43/catalogEntry/deprecation"
+      },
+      {
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc.versioning/index.json",
+        "sha256": "55fd8f1fe21e1051de7104e57c3f5dac9f6031a0d15186a42d29bba76db91be3",
+        "pointer": "/items/0/items/5/catalogEntry/deprecation"
+      },
+      {
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc.versioning/index.json",
+        "sha256": "55fd8f1fe21e1051de7104e57c3f5dac9f6031a0d15186a42d29bba76db91be3",
+        "pointer": "/items/0/items/6/catalogEntry/deprecation"
+      },
+      {
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc.versioning/index.json",
+        "sha256": "55fd8f1fe21e1051de7104e57c3f5dac9f6031a0d15186a42d29bba76db91be3",
+        "pointer": "/items/0/items/7/catalogEntry/deprecation"
+      },
+      {
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc.versioning/index.json",
+        "sha256": "55fd8f1fe21e1051de7104e57c3f5dac9f6031a0d15186a42d29bba76db91be3",
+        "pointer": "/items/0/items/8/catalogEntry/deprecation"
+      },
+      {
+        "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc.versioning/index.json",
+        "sha256": "55fd8f1fe21e1051de7104e57c3f5dac9f6031a0d15186a42d29bba76db91be3",
         "pointer": "/items/0/items/9/catalogEntry/deprecation"
       }
     ],
