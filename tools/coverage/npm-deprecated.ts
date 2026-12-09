@@ -95,7 +95,7 @@ async function main(args: string[]): Promise<void> {
     json(values.versions) as Promise<DraftRegistry>,
     json("registry/npm.json") as Promise<RegistryV2>,
   ]);
-  validateSelection(selection);
+  validateSelection(selection, selection.packages.length);
   const output = JSON.stringify(npmDeprecationCoverage(selection, latest, versions, registry.rules), null, 2) + "\n";
   if (values.out === undefined) process.stdout.write(output);
   else await writeFile(values.out, output);

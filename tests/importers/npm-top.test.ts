@@ -1,8 +1,12 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { test } from "node:test";
 import {
   NPM_SELECTION,
+  NPM_LIMIT,
+  rankingCheckpoint,
   downloadBatches,
   npmDownloadWeek,
   parseSeed,
@@ -57,14 +61,14 @@ test("the 5,000-name selection validator rejects duplicate names and unstably ti
       weeklyDownloads: 10,
     })),
   };
-  validateSelection(selection);
+  validateSelection(selection, 5000);
   [selection.packages[0]!.name, selection.packages[1]!.name] = [
     selection.packages[1]!.name,
     selection.packages[0]!.name,
   ];
-  assert.throws(() => validateSelection(selection), /Invalid npm selection row/u);
+  assert.throws(() => validateSelection(selection, 5000), /Invalid npm selection row/u);
   selection.packages[1]!.name = selection.packages[0]!.name;
-  assert.throws(() => validateSelection(selection), /distinct npm packages/u);
+  assert.throws(() => validateSelection(selection, 5000), /distinct npm packages/u);
 });
 
 test("official 2026-12-05 downloads recorded the same window for scoped and bulk requests", () => {
@@ -112,8 +116,46 @@ test("pins the official week and rejects partial, shortened, or mixed download r
   );
 });
 
-test("committed npm-top.json is sorted, unique, and valid up to 5,000 entries", async () => {
+test("committed npm-top.json is sorted, unique, and valid at the configured depth", async () => {
   const selection = JSON.parse(await readFile(NPM_SELECTION, "utf8")) as NpmSelection;
   validateSelection(selection);
-  assert.ok(selection.packages.length <= 5000);
+  assert.equal(selection.packages.length, NPM_LIMIT);
+});
+
+test("ranking resumes a pinned week and keeps completed batches across dates", async () => {
+  const directory = await mkdtemp(join(tmpdir(), "ebb-npm-ranking-"));
+  const names = ["alpha", "beta"];
+  const row = { package: "alpha", downloads: 10, start: "2026-12-01", end: "2026-12-07" };
+  const make = (body: unknown, fetchedAt = "2026-12-08") => ({ body: JSON.stringify(body), fetchedAt, status: 200 });
+  try {
+    const first = await rankingCheckpoint(directory, async (url) => {
+      if (url === "last-week") return make(row);
+      if (url === "alpha") return make(row);
+      throw new Error("HTTP 429");
+    });
+    await first("last-week");
+    await first("alpha");
+    await assert.rejects(first("beta"), /429/u);
+    const second = await rankingCheckpoint(directory, async (url) => {
+      assert.equal(url, "beta");
+      return make({ ...row, package: "beta" }, "2026-12-09");
+    });
+    assert.equal((await second("last-week")).fetchedAt, "2026-12-08");
+    const result = rankDownloads(
+      await Promise.all(
+        names.map(async (name) => ({
+          names: [name],
+          body: (await second(name)).body,
+        })),
+      ),
+      2,
+    );
+    assert.deepEqual(
+      result.packages.map(({ name }) => name),
+      names,
+    );
+    assert.deepEqual(result.window, { start: row.start, end: row.end });
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
 });

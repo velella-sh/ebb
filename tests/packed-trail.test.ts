@@ -11,6 +11,8 @@ import { pathToFileURL } from "node:url";
 import { describe, it } from "node:test";
 import type { RegistryV2 } from "../src/registry.js";
 import type { rulesFor } from "../src/rules-for.js";
+import { NPM_FULL_COVERAGE, npmRegistryCoverage, type NpmPackedCheck } from "../tools/coverage/npm-full.js";
+import { NPM_SELECTION, type NpmSelection } from "../tools/importers/selection/npm-top.js";
 import { COVERAGE_PATH } from "../tools/coverage/pypi-maven-full.js";
 import type { CheckResult } from "../src/check.js";
 import { gateVersion, requiredGates } from "../tools/rule-checks/gates.js";
@@ -18,6 +20,7 @@ import { previousGateVersions } from "../src/evidence-gates.js";
 import { packageTarball } from "./package-tarball.js";
 import { StdioJsonRpcSession } from "./mcp/stdio-wait.js";
 
+const npxCmd = process.platform === "win32" ? "npx.cmd" : "npx";
 const npmCmd = process.platform === "win32" ? "npm.cmd" : "npm";
 const repoRoot = resolve(".");
 
@@ -86,6 +89,30 @@ describe("archive references and the review trail in the packed package", () => 
           api.check(purl, version).matches.some(({ ruleId }) => ruleId === id),
           outcome !== "uncovered",
         );
+      }
+
+      const npm = JSON.parse(readFileSync(join(repoRoot, NPM_FULL_COVERAGE), "utf8")) as {
+        registry: ReturnType<typeof npmRegistryCoverage>;
+        packedChecks: NpmPackedCheck[];
+        dependencyParents: Record<string, string>;
+      };
+      const selection = JSON.parse(readFileSync(join(repoRoot, NPM_SELECTION), "utf8")) as NpmSelection;
+      const packedNpm = JSON.parse(readFileSync(join(installed, "registry", "npm.json"), "utf8")) as RegistryV2;
+      assert.deepEqual(npmRegistryCoverage(selection, packedNpm), npm.registry);
+      assert.ok(npm.packedChecks.some(({ kind }) => kind === "direct"));
+      assert.ok(npm.packedChecks.some(({ kind }) => kind === "dependency"));
+      for (const { id, purl, version, negative } of npm.packedChecks) {
+        assert.equal(api.sourcesOf(id).reviewer, gateVersion);
+        assert.ok(api.rulesFor(purl).some((rule) => rule.id === id));
+        assert.ok(api.check(purl, version).matches.some(({ ruleId }) => ruleId === id));
+        assert.ok(api.check(purl, negative).matches.every(({ ruleId }) => ruleId !== id));
+        const cli = JSON.parse(
+          execFileSync(npxCmd, ["--offline", "@velella/ebb", "check", purl, version, "--json", "--fail-on", "error"], {
+            cwd: app,
+            encoding: "utf8",
+          }),
+        ) as CheckResult;
+        assert.ok(cli.matches.some(({ ruleId }) => ruleId === id));
       }
 
       // One rule per registry file: the packed data returns the registry's archive references unchanged.

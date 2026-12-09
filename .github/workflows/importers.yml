@@ -33,6 +33,15 @@ jobs:
       pull-requests: write
     uses: ./.github/workflows/declared-importer.yml
 
+  ranked-npm:
+    if: ${{ !inputs.coverage-only && !inputs.k8s-helm-only && !inputs.helm-chart }}
+    permissions:
+      contents: write
+      pull-requests: write
+    uses: ./.github/workflows/npm-ranked.yml
+    with:
+      weekly: true
+
   draft:
     if: ${{ !inputs.coverage-only }}
     name: draft (${{ matrix.importer }})
@@ -74,8 +83,6 @@ jobs:
           {"importer":"managed-google-database","ecosystem":"database"},
           {"importer":"managed-google-kubernetes","ecosystem":"kubernetes"},
           {"importer":"nodejs-schedule","ecosystem":"nodejs"},
-          {"importer":"npm-deprecated","ecosystem":"npm"},
-          {"importer":"npm-deprecated-versions","ecosystem":"npm"},
           {"importer":"osv","ecosystem":"osv"},
           {"importer":"php-1","ecosystem":"php"},
           {"importer":"php-2","ecosystem":"php"},
@@ -294,7 +301,7 @@ jobs:
 
   propose:
     name: propose (${{ matrix.importer }})
-    needs: draft
+    needs: [draft, ranked-npm]
     if: ${{ !cancelled() && !inputs.coverage-only }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -352,6 +359,14 @@ jobs:
           IMPORTER: ${{ matrix.importer }}
         run: bash tools/safety/promote.sh "$IMPORTER" "$RUNNER_TEMP/importer-safety"
 
+      - name: Publish npm draft dispositions
+        if: ${{ !cancelled() && startsWith(matrix.importer, 'npm-') && steps.policy.outputs.decision != '' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: promotion-report-${{ matrix.importer }}
+          path: ${{ runner.temp }}/importer-safety/npm-promotion-report.json
+          if-no-files-found: ignore
+
   candidates:
     if: ${{ !inputs.k8s-helm-only && !inputs.helm-chart && github.ref != 'refs/heads/main' }}
     name: candidates (${{ matrix.importer }})
@@ -382,8 +397,6 @@ jobs:
           - java-2
           - kubernetes-1
           - nodejs-schedule
-          - npm-deprecated
-          - npm-deprecated-versions
           - osv
           - php-1
           - php-2

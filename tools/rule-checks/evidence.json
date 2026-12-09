@@ -13810,6 +13810,24 @@
       "sha256": "c2bc0a469898c571afea0b229c5937d1ca9954c03104fe28e3d281113c9e6791"
     },
     {
+      "url": "https://raw.githubusercontent.com/velella-sh/ebb/28c0021a5ad36609b5ba8c229bc35132a1da269b/importer-evidence/npm-full/2026-12-09/modelcontextprotocol-inspector-server.json",
+      "sha256": "caba142cdc2012d384020587691421e55ae9e786156bd4f0985baffe6f474540",
+      "at": "2026-12-09",
+      "finalUrl": "https://raw.githubusercontent.com/velella-sh/ebb/28c0021a5ad36609b5ba8c229bc35132a1da269b/importer-evidence/npm-full/2026-12-09/modelcontextprotocol-inspector-server.json"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/velella-sh/ebb/28c0021a5ad36609b5ba8c229bc35132a1da269b/importer-evidence/npm-full/2026-12-09/passkit-generator.json",
+      "sha256": "3bb7ce43990b8ccab60fceac424995f62bcb1047c4dda930d3576c62201d6fd1",
+      "at": "2026-12-09",
+      "finalUrl": "https://raw.githubusercontent.com/velella-sh/ebb/28c0021a5ad36609b5ba8c229bc35132a1da269b/importer-evidence/npm-full/2026-12-09/passkit-generator.json"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/velella-sh/ebb/28c0021a5ad36609b5ba8c229bc35132a1da269b/importer-evidence/npm-full/2026-12-09/types-rimraf.json",
+      "sha256": "d6ba2bd166a8dae29c66b38eaf43457b42e97b8a32a92a5f1a1723f4f90c972d",
+      "at": "2026-12-09",
+      "finalUrl": "https://raw.githubusercontent.com/velella-sh/ebb/28c0021a5ad36609b5ba8c229bc35132a1da269b/importer-evidence/npm-full/2026-12-09/types-rimraf.json"
+    },
+    {
       "url": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/abcpdf.json",
       "at": "2026-12-09",
       "finalUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/abcpdf.json",
@@ -16856,6 +16874,36 @@
       "at": "2026-12-09",
       "finalUrl": "https://registry.npmjs.org/@angular%2fcore/latest",
       "sha256": "91e6fc9d2ac6d4135d3fc4a2482ceca31a8affe369a3fd67894184bc697d55e4"
+    },
+    {
+      "url": "https://registry.npmjs.org/@modelcontextprotocol%2finspector-client/latest",
+      "sha256": "e2d454be5cbd4960bb42194475ff656db3dd67d3160cd4d8b911c4c63ddbe665",
+      "at": "2026-12-09"
+    },
+    {
+      "url": "https://registry.npmjs.org/@modelcontextprotocol%2finspector-server",
+      "sha256": "caba142cdc2012d384020587691421e55ae9e786156bd4f0985baffe6f474540",
+      "at": "2026-12-09"
+    },
+    {
+      "url": "https://registry.npmjs.org/@modelcontextprotocol%2finspector/latest",
+      "sha256": "856fe60d53239de0cd753873980a3039326e4cd07d911c9e8664538d0a9ee505",
+      "at": "2026-12-09"
+    },
+    {
+      "url": "https://registry.npmjs.org/@types%2frimraf",
+      "sha256": "d6ba2bd166a8dae29c66b38eaf43457b42e97b8a32a92a5f1a1723f4f90c972d",
+      "at": "2026-12-09"
+    },
+    {
+      "url": "https://registry.npmjs.org/passkit-generator",
+      "sha256": "3bb7ce43990b8ccab60fceac424995f62bcb1047c4dda930d3576c62201d6fd1",
+      "at": "2026-12-09"
+    },
+    {
+      "url": "https://registry.npmjs.org/rimraf/latest",
+      "sha256": "ab7fb1603dc1c094a6200395fd0bcbe6cac55c4777393f3f3d9f55a3f957cf7e",
+      "at": "2026-12-09"
     },
     {
       "url": "https://repo1.maven.org/maven2/org/hibernate/hibernate-core/7.4.11.Final/hibernate-core-7.4.11.Final.pom",
@@ -163774,6 +163822,497 @@
         "url": "https://repo1.maven.org/maven2/org/hibernate/hibernate-validator/9.0.0.Beta2/hibernate-validator-9.0.0.Beta2.pom",
         "sha256": "f2fffb6c9cfdd31efb55f4ee316f6bd0545cb70a42cb68394dd944033baa192a",
         "pointer": "/project/distributionManagement/relocation"
+      }
+    ],
+    "npm.package.modelcontextprotocol.inspector-server.deprecated": [
+      {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2finspector-server",
+        "sha256": "caba142cdc2012d384020587691421e55ae9e786156bd4f0985baffe6f474540",
+        "pointer": "/versions/0.1.0/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2finspector-server",
+        "sha256": "caba142cdc2012d384020587691421e55ae9e786156bd4f0985baffe6f474540",
+        "pointer": "/versions/0.1.5/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2finspector-server",
+        "sha256": "caba142cdc2012d384020587691421e55ae9e786156bd4f0985baffe6f474540",
+        "pointer": "/versions/0.1.6/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2finspector-server",
+        "sha256": "caba142cdc2012d384020587691421e55ae9e786156bd4f0985baffe6f474540",
+        "pointer": "/versions/0.1.7/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2finspector-server",
+        "sha256": "caba142cdc2012d384020587691421e55ae9e786156bd4f0985baffe6f474540",
+        "pointer": "/versions/0.10.0/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2finspector-server",
+        "sha256": "caba142cdc2012d384020587691421e55ae9e786156bd4f0985baffe6f474540",
+        "pointer": "/versions/0.10.1/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2finspector-server",
+        "sha256": "caba142cdc2012d384020587691421e55ae9e786156bd4f0985baffe6f474540",
+        "pointer": "/versions/0.10.2/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2finspector-server",
+        "sha256": "caba142cdc2012d384020587691421e55ae9e786156bd4f0985baffe6f474540",
+        "pointer": "/versions/0.11.0/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2finspector-server",
+        "sha256": "caba142cdc2012d384020587691421e55ae9e786156bd4f0985baffe6f474540",
+        "pointer": "/versions/0.12.0/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2finspector-server",
+        "sha256": "caba142cdc2012d384020587691421e55ae9e786156bd4f0985baffe6f474540",
+        "pointer": "/versions/0.13.0/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2finspector-server",
+        "sha256": "caba142cdc2012d384020587691421e55ae9e786156bd4f0985baffe6f474540",
+        "pointer": "/versions/0.14.0/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2finspector-server",
+        "sha256": "caba142cdc2012d384020587691421e55ae9e786156bd4f0985baffe6f474540",
+        "pointer": "/versions/0.14.1/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2finspector-server",
+        "sha256": "caba142cdc2012d384020587691421e55ae9e786156bd4f0985baffe6f474540",
+        "pointer": "/versions/0.14.2/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2finspector-server",
+        "sha256": "caba142cdc2012d384020587691421e55ae9e786156bd4f0985baffe6f474540",
+        "pointer": "/versions/0.14.3/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2finspector-server",
+        "sha256": "caba142cdc2012d384020587691421e55ae9e786156bd4f0985baffe6f474540",
+        "pointer": "/versions/0.15.0/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2finspector-server",
+        "sha256": "caba142cdc2012d384020587691421e55ae9e786156bd4f0985baffe6f474540",
+        "pointer": "/versions/0.16.0/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2finspector-server",
+        "sha256": "caba142cdc2012d384020587691421e55ae9e786156bd4f0985baffe6f474540",
+        "pointer": "/versions/0.16.1/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2finspector-server",
+        "sha256": "caba142cdc2012d384020587691421e55ae9e786156bd4f0985baffe6f474540",
+        "pointer": "/versions/0.16.2/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2finspector-server",
+        "sha256": "caba142cdc2012d384020587691421e55ae9e786156bd4f0985baffe6f474540",
+        "pointer": "/versions/0.16.3/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2finspector-server",
+        "sha256": "caba142cdc2012d384020587691421e55ae9e786156bd4f0985baffe6f474540",
+        "pointer": "/versions/0.16.4/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2finspector-server",
+        "sha256": "caba142cdc2012d384020587691421e55ae9e786156bd4f0985baffe6f474540",
+        "pointer": "/versions/0.16.5/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2finspector-server",
+        "sha256": "caba142cdc2012d384020587691421e55ae9e786156bd4f0985baffe6f474540",
+        "pointer": "/versions/0.16.6/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2finspector-server",
+        "sha256": "caba142cdc2012d384020587691421e55ae9e786156bd4f0985baffe6f474540",
+        "pointer": "/versions/0.16.7/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2finspector-server",
+        "sha256": "caba142cdc2012d384020587691421e55ae9e786156bd4f0985baffe6f474540",
+        "pointer": "/versions/0.16.8/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2finspector-server",
+        "sha256": "caba142cdc2012d384020587691421e55ae9e786156bd4f0985baffe6f474540",
+        "pointer": "/versions/0.17.0/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2finspector-server",
+        "sha256": "caba142cdc2012d384020587691421e55ae9e786156bd4f0985baffe6f474540",
+        "pointer": "/versions/0.17.1/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2finspector-server",
+        "sha256": "caba142cdc2012d384020587691421e55ae9e786156bd4f0985baffe6f474540",
+        "pointer": "/versions/0.17.2/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2finspector-server",
+        "sha256": "caba142cdc2012d384020587691421e55ae9e786156bd4f0985baffe6f474540",
+        "pointer": "/versions/0.17.5/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2finspector-server",
+        "sha256": "caba142cdc2012d384020587691421e55ae9e786156bd4f0985baffe6f474540",
+        "pointer": "/versions/0.18.0/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2finspector-server",
+        "sha256": "caba142cdc2012d384020587691421e55ae9e786156bd4f0985baffe6f474540",
+        "pointer": "/versions/0.19.0/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2finspector-server",
+        "sha256": "caba142cdc2012d384020587691421e55ae9e786156bd4f0985baffe6f474540",
+        "pointer": "/versions/0.2.0/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2finspector-server",
+        "sha256": "caba142cdc2012d384020587691421e55ae9e786156bd4f0985baffe6f474540",
+        "pointer": "/versions/0.2.1/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2finspector-server",
+        "sha256": "caba142cdc2012d384020587691421e55ae9e786156bd4f0985baffe6f474540",
+        "pointer": "/versions/0.2.2/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2finspector-server",
+        "sha256": "caba142cdc2012d384020587691421e55ae9e786156bd4f0985baffe6f474540",
+        "pointer": "/versions/0.2.3/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2finspector-server",
+        "sha256": "caba142cdc2012d384020587691421e55ae9e786156bd4f0985baffe6f474540",
+        "pointer": "/versions/0.2.4/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2finspector-server",
+        "sha256": "caba142cdc2012d384020587691421e55ae9e786156bd4f0985baffe6f474540",
+        "pointer": "/versions/0.2.6/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2finspector-server",
+        "sha256": "caba142cdc2012d384020587691421e55ae9e786156bd4f0985baffe6f474540",
+        "pointer": "/versions/0.2.7/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2finspector-server",
+        "sha256": "caba142cdc2012d384020587691421e55ae9e786156bd4f0985baffe6f474540",
+        "pointer": "/versions/0.20.0/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2finspector-server",
+        "sha256": "caba142cdc2012d384020587691421e55ae9e786156bd4f0985baffe6f474540",
+        "pointer": "/versions/0.21.0/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2finspector-server",
+        "sha256": "caba142cdc2012d384020587691421e55ae9e786156bd4f0985baffe6f474540",
+        "pointer": "/versions/0.21.1/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2finspector-server",
+        "sha256": "caba142cdc2012d384020587691421e55ae9e786156bd4f0985baffe6f474540",
+        "pointer": "/versions/0.21.2/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2finspector-server",
+        "sha256": "caba142cdc2012d384020587691421e55ae9e786156bd4f0985baffe6f474540",
+        "pointer": "/versions/0.22.0/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2finspector-server",
+        "sha256": "caba142cdc2012d384020587691421e55ae9e786156bd4f0985baffe6f474540",
+        "pointer": "/versions/0.3.0/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2finspector-server",
+        "sha256": "caba142cdc2012d384020587691421e55ae9e786156bd4f0985baffe6f474540",
+        "pointer": "/versions/0.4.0/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2finspector-server",
+        "sha256": "caba142cdc2012d384020587691421e55ae9e786156bd4f0985baffe6f474540",
+        "pointer": "/versions/0.4.1/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2finspector-server",
+        "sha256": "caba142cdc2012d384020587691421e55ae9e786156bd4f0985baffe6f474540",
+        "pointer": "/versions/0.5.1/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2finspector-server",
+        "sha256": "caba142cdc2012d384020587691421e55ae9e786156bd4f0985baffe6f474540",
+        "pointer": "/versions/0.6.0/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2finspector-server",
+        "sha256": "caba142cdc2012d384020587691421e55ae9e786156bd4f0985baffe6f474540",
+        "pointer": "/versions/0.7.0/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2finspector-server",
+        "sha256": "caba142cdc2012d384020587691421e55ae9e786156bd4f0985baffe6f474540",
+        "pointer": "/versions/0.8.0/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2finspector-server",
+        "sha256": "caba142cdc2012d384020587691421e55ae9e786156bd4f0985baffe6f474540",
+        "pointer": "/versions/0.8.1/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2finspector-server",
+        "sha256": "caba142cdc2012d384020587691421e55ae9e786156bd4f0985baffe6f474540",
+        "pointer": "/versions/0.8.2/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2finspector-server",
+        "sha256": "caba142cdc2012d384020587691421e55ae9e786156bd4f0985baffe6f474540",
+        "pointer": "/versions/0.9.0/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2finspector-server",
+        "sha256": "caba142cdc2012d384020587691421e55ae9e786156bd4f0985baffe6f474540",
+        "pointer": "/versions/1.0.0/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2finspector-server",
+        "sha256": "caba142cdc2012d384020587691421e55ae9e786156bd4f0985baffe6f474540",
+        "pointer": "/versions/1.0.1/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2finspector-server",
+        "sha256": "caba142cdc2012d384020587691421e55ae9e786156bd4f0985baffe6f474540",
+        "pointer": "/versions/1.0.2/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2finspector-server",
+        "sha256": "caba142cdc2012d384020587691421e55ae9e786156bd4f0985baffe6f474540",
+        "pointer": "/versions/1.0.3/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2finspector-server",
+        "sha256": "caba142cdc2012d384020587691421e55ae9e786156bd4f0985baffe6f474540",
+        "pointer": "/versions/1.0.4/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2finspector-server",
+        "sha256": "caba142cdc2012d384020587691421e55ae9e786156bd4f0985baffe6f474540",
+        "pointer": "/versions/1.0.5/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2finspector-server",
+        "sha256": "caba142cdc2012d384020587691421e55ae9e786156bd4f0985baffe6f474540",
+        "pointer": "/versions/1.0.6/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2finspector-server",
+        "sha256": "caba142cdc2012d384020587691421e55ae9e786156bd4f0985baffe6f474540",
+        "pointer": "/versions/1.0.7/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2finspector-server",
+        "sha256": "caba142cdc2012d384020587691421e55ae9e786156bd4f0985baffe6f474540",
+        "pointer": "/versions/1.0.8/deprecated"
+      }
+    ],
+    "npm.package.passkit-generator.major-1.deprecated": [
+      {
+        "url": "https://registry.npmjs.org/passkit-generator",
+        "sha256": "3bb7ce43990b8ccab60fceac424995f62bcb1047c4dda930d3576c62201d6fd1",
+        "pointer": "/versions/1.3.0/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/passkit-generator",
+        "sha256": "3bb7ce43990b8ccab60fceac424995f62bcb1047c4dda930d3576c62201d6fd1",
+        "pointer": "/versions/1.3.1/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/passkit-generator",
+        "sha256": "3bb7ce43990b8ccab60fceac424995f62bcb1047c4dda930d3576c62201d6fd1",
+        "pointer": "/versions/1.3.2/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/passkit-generator",
+        "sha256": "3bb7ce43990b8ccab60fceac424995f62bcb1047c4dda930d3576c62201d6fd1",
+        "pointer": "/versions/1.3.3/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/passkit-generator",
+        "sha256": "3bb7ce43990b8ccab60fceac424995f62bcb1047c4dda930d3576c62201d6fd1",
+        "pointer": "/versions/1.3.5/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/passkit-generator",
+        "sha256": "3bb7ce43990b8ccab60fceac424995f62bcb1047c4dda930d3576c62201d6fd1",
+        "pointer": "/versions/1.4.0/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/passkit-generator",
+        "sha256": "3bb7ce43990b8ccab60fceac424995f62bcb1047c4dda930d3576c62201d6fd1",
+        "pointer": "/versions/1.4.1/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/passkit-generator",
+        "sha256": "3bb7ce43990b8ccab60fceac424995f62bcb1047c4dda930d3576c62201d6fd1",
+        "pointer": "/versions/1.4.2/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/passkit-generator",
+        "sha256": "3bb7ce43990b8ccab60fceac424995f62bcb1047c4dda930d3576c62201d6fd1",
+        "pointer": "/versions/1.5.0/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/passkit-generator",
+        "sha256": "3bb7ce43990b8ccab60fceac424995f62bcb1047c4dda930d3576c62201d6fd1",
+        "pointer": "/versions/1.5.1/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/passkit-generator",
+        "sha256": "3bb7ce43990b8ccab60fceac424995f62bcb1047c4dda930d3576c62201d6fd1",
+        "pointer": "/versions/1.5.2/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/passkit-generator",
+        "sha256": "3bb7ce43990b8ccab60fceac424995f62bcb1047c4dda930d3576c62201d6fd1",
+        "pointer": "/versions/1.5.3/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/passkit-generator",
+        "sha256": "3bb7ce43990b8ccab60fceac424995f62bcb1047c4dda930d3576c62201d6fd1",
+        "pointer": "/versions/1.5.4/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/passkit-generator",
+        "sha256": "3bb7ce43990b8ccab60fceac424995f62bcb1047c4dda930d3576c62201d6fd1",
+        "pointer": "/versions/1.5.5/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/passkit-generator",
+        "sha256": "3bb7ce43990b8ccab60fceac424995f62bcb1047c4dda930d3576c62201d6fd1",
+        "pointer": "/versions/1.5.6/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/passkit-generator",
+        "sha256": "3bb7ce43990b8ccab60fceac424995f62bcb1047c4dda930d3576c62201d6fd1",
+        "pointer": "/versions/1.5.7/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/passkit-generator",
+        "sha256": "3bb7ce43990b8ccab60fceac424995f62bcb1047c4dda930d3576c62201d6fd1",
+        "pointer": "/versions/1.5.8/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/passkit-generator",
+        "sha256": "3bb7ce43990b8ccab60fceac424995f62bcb1047c4dda930d3576c62201d6fd1",
+        "pointer": "/versions/1.5.9/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/passkit-generator",
+        "sha256": "3bb7ce43990b8ccab60fceac424995f62bcb1047c4dda930d3576c62201d6fd1",
+        "pointer": "/versions/1.6.0/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/passkit-generator",
+        "sha256": "3bb7ce43990b8ccab60fceac424995f62bcb1047c4dda930d3576c62201d6fd1",
+        "pointer": "/versions/1.6.1/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/passkit-generator",
+        "sha256": "3bb7ce43990b8ccab60fceac424995f62bcb1047c4dda930d3576c62201d6fd1",
+        "pointer": "/versions/1.6.2/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/passkit-generator",
+        "sha256": "3bb7ce43990b8ccab60fceac424995f62bcb1047c4dda930d3576c62201d6fd1",
+        "pointer": "/versions/1.6.3/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/passkit-generator",
+        "sha256": "3bb7ce43990b8ccab60fceac424995f62bcb1047c4dda930d3576c62201d6fd1",
+        "pointer": "/versions/1.6.4/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/passkit-generator",
+        "sha256": "3bb7ce43990b8ccab60fceac424995f62bcb1047c4dda930d3576c62201d6fd1",
+        "pointer": "/versions/1.6.5/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/passkit-generator",
+        "sha256": "3bb7ce43990b8ccab60fceac424995f62bcb1047c4dda930d3576c62201d6fd1",
+        "pointer": "/versions/1.6.6/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/passkit-generator",
+        "sha256": "3bb7ce43990b8ccab60fceac424995f62bcb1047c4dda930d3576c62201d6fd1",
+        "pointer": "/versions/1.6.7/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/passkit-generator",
+        "sha256": "3bb7ce43990b8ccab60fceac424995f62bcb1047c4dda930d3576c62201d6fd1",
+        "pointer": "/versions/1.6.8/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/passkit-generator",
+        "sha256": "3bb7ce43990b8ccab60fceac424995f62bcb1047c4dda930d3576c62201d6fd1",
+        "pointer": "/versions/2.0.0/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/passkit-generator",
+        "sha256": "3bb7ce43990b8ccab60fceac424995f62bcb1047c4dda930d3576c62201d6fd1",
+        "pointer": "/versions/2.0.1/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/passkit-generator",
+        "sha256": "3bb7ce43990b8ccab60fceac424995f62bcb1047c4dda930d3576c62201d6fd1",
+        "pointer": "/versions/2.0.3/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/passkit-generator",
+        "sha256": "3bb7ce43990b8ccab60fceac424995f62bcb1047c4dda930d3576c62201d6fd1",
+        "pointer": "/versions/2.0.4/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/passkit-generator",
+        "sha256": "3bb7ce43990b8ccab60fceac424995f62bcb1047c4dda930d3576c62201d6fd1",
+        "pointer": "/versions/2.0.5/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/passkit-generator",
+        "sha256": "3bb7ce43990b8ccab60fceac424995f62bcb1047c4dda930d3576c62201d6fd1",
+        "pointer": "/versions/2.0.6/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/passkit-generator",
+        "sha256": "3bb7ce43990b8ccab60fceac424995f62bcb1047c4dda930d3576c62201d6fd1",
+        "pointer": "/versions/2.0.7/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/passkit-generator",
+        "sha256": "3bb7ce43990b8ccab60fceac424995f62bcb1047c4dda930d3576c62201d6fd1",
+        "pointer": "/versions/2.0.8/deprecated"
+      }
+    ],
+    "npm.package.types.rimraf.deprecated": [
+      {
+        "url": "https://registry.npmjs.org/@types%2frimraf",
+        "sha256": "d6ba2bd166a8dae29c66b38eaf43457b42e97b8a32a92a5f1a1723f4f90c972d",
+        "pointer": "/versions/4.0.5/deprecated"
       }
     ],
     "python.package.aws-cdk-aws-cloudfront.deprecated": [

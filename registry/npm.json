@@ -30423,6 +30423,396 @@
         "reason": "vendor-names-none",
         "source": "https://registry.npmjs.org/zod-to-json-schema"
       }
+    },
+    {
+      "id": "npm.package.modelcontextprotocol.inspector-server.deprecated",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/%40modelcontextprotocol/inspector-server",
+      "vers": "vers:npm/0.1.0|0.1.5|0.1.6|0.1.7|0.2.0|0.2.1|0.2.2|0.2.3|0.2.4|0.2.6|0.2.7|0.3.0|0.4.0|0.4.1|0.5.1|0.6.0|0.7.0|0.8.0|0.8.1|0.8.2|0.9.0|0.10.0|0.10.1|0.10.2|0.11.0|0.12.0|0.13.0|0.14.0|0.14.1|0.14.2|0.14.3|0.15.0|0.16.0|0.16.1|0.16.2|0.16.3|0.16.4|0.16.5|0.16.6|0.16.7|0.16.8|0.17.0|0.17.1|0.17.2|0.17.5|0.18.0|0.19.0|0.20.0|0.21.0|0.21.1|0.21.2|0.22.0|1.0.0|1.0.1|1.0.2|1.0.3|1.0.4|1.0.5|1.0.6|1.0.7|1.0.8",
+      "event": "deprecated",
+      "title": "@modelcontextprotocol/inspector-server is deprecated",
+      "summary": "v1 is deprecated and reaches end of life on 2027-01-01, after which it gets no fixes of any kind, including security. Until then it gets security fixes only, under the v1-latest tag. Upgrade to v2: npm i @modelcontextprotocol/inspector@latest",
+      "severity": "medium",
+      "replacement": "@modelcontextprotocol/inspector",
+      "sources": [
+        {
+          "title": "@modelcontextprotocol/inspector-server registry metadata",
+          "url": "https://registry.npmjs.org/@modelcontextprotocol%2finspector-server",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/28c0021a5ad36609b5ba8c229bc35132a1da269b/importer-evidence/npm-full/2026-12-09/modelcontextprotocol-inspector-server.json",
+          "archivedAt": "2026-12-09"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-09",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@5",
+        "method": "imported",
+        "importer": "npm-deprecated",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@5"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@5"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@5"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@5"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@5"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@5"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@5"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@5"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@5"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@5"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@5"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://registry.npmjs.org/@modelcontextprotocol%2finspector-server",
+        "checkedAt": "2026-12-09"
+      },
+      "replacements": [
+        {
+          "purl": "pkg:npm/%40modelcontextprotocol/inspector",
+          "name": "@modelcontextprotocol/inspector",
+          "kind": "alternative",
+          "vers": "vers:npm/2.18.0",
+          "note": "v1 is deprecated and reaches end of life on 2027-01-01, after which it gets no fixes of any kind, including security. Until then it gets security fixes only, under the v1-latest tag. Upgrade to v2: npm i @modelcontextprotocol/inspector@latest"
+        }
+      ],
+      "x-npm": {
+        "package": "@modelcontextprotocol/inspector-server",
+        "latest": "1.0.8"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry publishes the maintainer's deprecation flags for these releases."
+      }
+    },
+    {
+      "id": "npm.package.types.rimraf.deprecated",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/%40types/rimraf",
+      "vers": "vers:npm/4.0.5",
+      "event": "deprecated",
+      "title": "@types/rimraf is deprecated",
+      "summary": "This is a stub types definition. rimraf provides its own type definitions, so you do not need this installed.",
+      "severity": "medium",
+      "replacement": "rimraf",
+      "sources": [
+        {
+          "title": "@types/rimraf registry metadata",
+          "url": "https://registry.npmjs.org/@types%2frimraf",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/28c0021a5ad36609b5ba8c229bc35132a1da269b/importer-evidence/npm-full/2026-12-09/types-rimraf.json",
+          "archivedAt": "2026-12-09"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-09",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@5",
+        "method": "imported",
+        "importer": "npm-deprecated",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@5"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@5"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@5"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@5"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@5"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@5"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@5"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@5"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@5"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@5"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@5"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://registry.npmjs.org/@types%2frimraf",
+        "checkedAt": "2026-12-09"
+      },
+      "replacements": [
+        {
+          "purl": "pkg:npm/rimraf",
+          "name": "rimraf",
+          "kind": "alternative",
+          "vers": "vers:npm/6.1.4",
+          "note": "This is a stub types definition. rimraf provides its own type definitions, so you do not need this installed."
+        }
+      ],
+      "x-npm": {
+        "package": "@types/rimraf",
+        "latest": "4.0.5"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry publishes the maintainer's deprecation flags for these releases."
+      }
+    },
+    {
+      "id": "npm.package.passkit-generator.major-1.deprecated",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/passkit-generator",
+      "vers": "vers:npm/>=1.3.0|<=2.0.8",
+      "event": "deprecated",
+      "title": "passkit-generator majors 1–2 are deprecated",
+      "summary": "Thanks for using passkit-generator until now, but using this version is now discouraged as unsupported. Please upgrade to a version >=3.1.0. Follow migration guides @ https://github.com/alexandercerutti/passkit-generator/wiki",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "passkit-generator registry metadata",
+          "url": "https://registry.npmjs.org/passkit-generator",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/28c0021a5ad36609b5ba8c229bc35132a1da269b/importer-evidence/npm-full/2026-12-09/passkit-generator.json",
+          "archivedAt": "2026-12-09"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-09",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@5",
+        "method": "imported",
+        "importer": "npm-deprecated-versions",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@5"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@5"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@5"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@5"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@5"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@5"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@5"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@5"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@5"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@5"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@5"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://registry.npmjs.org/passkit-generator",
+        "checkedAt": "2026-12-09"
+      },
+      "x-npm": {
+        "package": "passkit-generator",
+        "versions": [
+          "1.3.0",
+          "1.3.1",
+          "1.3.2",
+          "1.3.3",
+          "1.3.5",
+          "1.4.0",
+          "1.4.1",
+          "1.4.2",
+          "1.5.0",
+          "1.5.1",
+          "1.5.2",
+          "1.5.3",
+          "1.5.4",
+          "1.5.5",
+          "1.5.6",
+          "1.5.7",
+          "1.5.8",
+          "1.5.9",
+          "1.6.0",
+          "1.6.1",
+          "1.6.2",
+          "1.6.3",
+          "1.6.4",
+          "1.6.5",
+          "1.6.6",
+          "1.6.7",
+          "1.6.8",
+          "2.0.0",
+          "2.0.1",
+          "2.0.3",
+          "2.0.4",
+          "2.0.5",
+          "2.0.6",
+          "2.0.7",
+          "2.0.8"
+        ]
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The npm registry publishes the maintainer's deprecation flags for these releases."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:npm/passkit-generator",
+          "name": "passkit-generator",
+          "kind": "upgrade",
+          "vers": "vers:npm/>=3.1.0",
+          "note": "The publisher recommends upgrading to passkit-generator 3.1.0 or later."
+        }
+      ],
+      "replacement": "passkit-generator"
     }
   ]
 }

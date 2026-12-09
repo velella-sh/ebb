@@ -317,27 +317,24 @@ and Aurora's paid-support eligibility remain explicit in the report.
 AKS 1.29 shows the standard and LTS endpoints at month precision. Retain the verified historical
 registry evidence for those lines.
 
-## Rehearse a ranked npm deprecation import
+## Ranked npm deprecations
 
-The selection tool takes package names from the public sampling catalogs and expands only their latest manifest dependencies. It ranks the resulting sample by npm's official weekly download counts. The selection identifies both pinned input revisions, their SHA-256 digests, the request date and the shared download window. It does not claim to rank every package on npm.
+The committed selection ranks 10,000 package names discovered through two pinned sampling catalogs and latest runtime dependencies. npm’s Downloads API provides the counts for a single seven-day window. Alphabetical order breaks ties. The selection records the discovery revision hashes and the download window. The [coverage report](../metrics/coverage/npm-full.json) records the estimates at 10,000, 25,000, 50,000 and 100,000 names and the measured registry coverage for the selected cohort.
 
-The larger catalog comes from npm search candidates. The second catalog covers popular names missed by the first. Neither catalog supplies lifecycle facts. The abbreviated npm registry packuments supply the publisher messages and their exact version flags. The tool records npm’s last available week before the crawl and queries that exact date range throughout the run. Source reads stay capped at eight new requests per second and honor Retry-After. A missing row, mixed date window, or failed observation prevents the tool from writing a selection. The optional cache retains the pinned week and completed reads when a same-day retry is needed.
+The weekly scan follows `dependencies` and `optionalDependencies` transitively from latest versions. It includes a package outside the selection once npm reports at least 100,000 downloads for the pinned week. The report records the parent that discovered each dependency. Publisher deprecation flags come from the npm registry. A latest-version notice produces a rule for the observed flagged versions. Older adjacent majors form one range when their flagged releases share a notice. A lone flagged patch produces no major range. Named replacements must pass `successor-valid`.
+
+Both draft importers share a cache and a 15,000-request cap. The npm replication feed identifies changed packages. A rolling twelfth of the remaining entries is checked each week. The checkpoint stores response URLs, upstream SHA-256 digests, modification timestamps and the fields needed for ranking or lifecycle claims. Keep the same cache directory to resume a scan or retry a rate-limited ranking. Start a ranking refresh with a fresh directory to pin a new download week.
 
 ```sh
 npm run build --silent
 node dist/tools/importers/selection/npm-top.js --cache /tmp/ebb-npm-selection
-node dist/tools/importers/npm-versions.js --mode latest --out /tmp/ebb-npm-latest.json
-node dist/tools/importers/npm-versions.js --mode versions --out /tmp/ebb-npm-versions.json
-node dist/tools/coverage/npm-deprecated.js --latest /tmp/ebb-npm-latest.json --versions /tmp/ebb-npm-versions.json
+node dist/tools/importers/npm-versions.js --mode both --cache /tmp/ebb-npm-metadata --out /tmp/ebb-npm-drafts
+node dist/tools/coverage/npm-full.js \
+  --latest /tmp/ebb-npm-drafts/npm-deprecated/source.json \
+  --versions /tmp/ebb-npm-drafts/npm-deprecated-versions/source.json
 ```
 
-The version importer groups adjacent majors only when all their observed stable releases are flagged. It leaves out incomplete majors and gaps. If a latest flag leaves older releases unflagged, the package draft retains only the correctly flagged versions. Publisher text stays in the draft. The importer attaches a structured replacement only after checking that target's latest registry manifest.
-
-The [four-package evidence sample](../metrics/coverage/npm-deprecated-review-sample.json) records archive replays and offline coverage for inflight, glob, rimraf and acorn-import-assertions. These candidates were deliberately selected to exercise an existing rule, deprecated major ranges and a publisher-named successor. The sample does not count toward the full ranking or its 90% coverage target.
-
-Both rehearsal modes write drafts with pending reviewer provenance. Verify the archives and record the passing evidence checks before registry promotion. The regular weekly importer continues to use its existing hand-reviewed candidate list until the ranked inventory and evidence requirements are complete.
-
-The [ranked npm workflow](https://github.com/velella-sh/ebb/actions/workflows/npm-ranked.yml) is disabled unless the repository explicitly sets `EBB_NPM_RANKED=true`. The monthly path can propose a PR for the selection file only. The weekly acquisition job requires the committed selection and uploads its drafts and coverage with read-only repository permissions. A separate default-branch job can propose those three artifacts in one draft PR for evidence verification. It does not update the canonical registry.
+The monthly selection job can propose a new ranking and recalculated coverage. The Tuesday lifecycle workflow uses the same ranked scan, then applies the existing promotion budgets, quarantine, claim gates and package checks. Each importer publishes a disposition report for its drafts. Candidates within budget carry compact official flag snapshots and matching cases so CI can replay the evidence. Set `EBB_NPM_RANKED=false` to suspend ranked npm acquisition.
 
 ## Go module selection and retractions
 

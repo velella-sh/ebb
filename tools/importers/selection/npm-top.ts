@@ -10,7 +10,7 @@ import { NPM_NAME, registryUrl } from "../npm.js";
 import { replacementMention } from "../npm-replacement.js";
 
 export const NPM_SELECTION = "tools/importers/selection/npm-top.json";
-export const NPM_LIMIT = 5000;
+export const NPM_LIMIT = 10_000;
 const SEEDS = [
   ["curran/npm-top-packages-dataset", "npm-top-10000.csv"],
   ["ConorsCode/open-dependency-risk", "data/packages.json"],
@@ -37,6 +37,7 @@ interface Latest {
   version?: unknown;
   deprecated?: unknown;
   dependencies?: Record<string, unknown>;
+  optionalDependencies?: Record<string, unknown>;
 }
 
 const sortNames = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
@@ -46,7 +47,13 @@ function normalizeNames(names: readonly string[]): string[] {
 }
 
 export function selectionNames(seeds: readonly string[], manifests: readonly Latest[]): string[] {
-  return normalizeNames([...seeds, ...manifests.flatMap(({ dependencies }) => Object.keys(dependencies ?? {}))]);
+  return normalizeNames([
+    ...seeds,
+    ...manifests.flatMap(({ dependencies, optionalDependencies }) => [
+      ...Object.keys(dependencies ?? {}),
+      ...Object.keys(optionalDependencies ?? {}),
+    ]),
+  ]);
 }
 
 export function parseSeed(body: string, csv: boolean): string[] {
@@ -121,16 +128,17 @@ export function rankDownloads(batches: readonly { names: string[]; body: string 
       counts.set(key, row.downloads);
     }
   }
-  if (!window || counts.size < limit)
+  if ((!window && limit !== 0) || counts.size < limit)
     throw new Error(`Only ${counts.size} packages had download figures; need ${limit}.`);
   const packages = [...counts]
     .sort(([a, first], [b, second]) => second - first || sortNames(a, b))
-    .slice(0, limit)
+    .slice(0, limit || undefined)
     .map(([name, weeklyDownloads], index) => ({ name, rank: index + 1, weeklyDownloads }));
   return { window, downloadNames: counts.size, packages };
 }
 
-export function validateSelection(selection: NpmSelection): void {
+export function validateSelection(selection: NpmSelection, limit = NPM_LIMIT): void {
+  if (!Number.isSafeInteger(limit) || limit < 1) throw new Error("Expected a positive npm selection limit.");
   npmDownloadWeek(selection.window);
   if (
     !isIsoDate(selection.requestedAt) ||
@@ -148,8 +156,8 @@ export function validateSelection(selection: NpmSelection): void {
   )
     throw new Error("Invalid npm selection provenance.");
   const { packages } = selection;
-  if (packages.length !== NPM_LIMIT || new Set(packages.map(({ name }) => name)).size !== packages.length)
-    throw new Error(`Expected exactly ${NPM_LIMIT} distinct npm packages.`);
+  if (packages.length !== limit || new Set(packages.map(({ name }) => name)).size !== packages.length)
+    throw new Error(`Expected exactly ${limit} distinct npm packages.`);
   for (const [index, entry] of packages.entries()) {
     const previous = packages[index - 1];
     if (
@@ -207,54 +215,41 @@ async function latestManifest(read: typeof readPublic, name: string): Promise<La
   return latest;
 }
 
-async function main(args: string[]): Promise<void> {
-  const { values } = parseArgs({
-    args,
-    options: { out: { type: "string" }, cache: { type: "string" } },
-  });
-  const requestedAt = new Date().toISOString().slice(0, 10);
-  const cacheDirectory = values.cache === undefined ? undefined : join(values.cache, requestedAt);
-  if (cacheDirectory) await mkdir(cacheDirectory, { recursive: true });
-  let fetches = 0;
-  const read: typeof readPublic = async (url, accept, allowMissing) => {
-    if (!cacheDirectory) {
-      fetches++;
-      return readPublic(url, accept, allowMissing);
-    }
-    const file = join(cacheDirectory, createHash("sha256").update(url).digest("hex"));
+/** Freeze a ranking run across retries, including null responses for removed packages. */
+export async function rankingCheckpoint(directory: string, upstream: typeof readPublic): Promise<typeof readPublic> {
+  await mkdir(directory, { recursive: true });
+  return async (url, accept, allowMissing) => {
+    const file = join(directory, createHash("sha256").update(url).digest("hex"));
     const cached = await readFile(file, "utf8").catch((error: NodeJS.ErrnoException) => {
       if (error.code !== "ENOENT") throw error;
       return undefined;
     });
-    if (cached !== undefined) return { body: cached, status: 200, fetchedAt: requestedAt };
-    fetches++;
-    let response: Awaited<ReturnType<typeof readPublic>> | undefined;
-    for (let attempt = 0; attempt < 5; attempt++) {
-      try {
-        response = await readPublic(url, accept, allowMissing);
-        break;
-      } catch (error) {
-        const message = error instanceof Error ? error.message : "";
-        if (
-          attempt < 4 &&
-          ((/^HTTP 429\b/u.test(message) && !/exceeds 120/u.test(message)) || /^Request failed for\b/u.test(message))
-        ) {
-          await delay(30_000 * (attempt + 1));
-          continue;
-        }
-        throw error;
-      }
-    }
-    if (!response) throw new Error(`Request failed for ${url}.`);
-    if (response.status === 200) {
-      const temporary = `${file}.${process.pid}.tmp`;
-      await writeFile(temporary, response.body);
-      await rename(temporary, file);
-    }
+    if (cached !== undefined) return JSON.parse(cached) as Awaited<ReturnType<typeof readPublic>>;
+    const response = await upstream(url, accept, allowMissing);
+    const temporary = `${file}.${process.pid}.tmp`;
+    await writeFile(temporary, JSON.stringify(response));
+    await rename(temporary, file);
     return response;
   };
+}
+
+async function main(args: string[]): Promise<void> {
+  const { values } = parseArgs({
+    args,
+    options: { out: { type: "string" }, cache: { type: "string" }, limit: { type: "string" } },
+  });
+  const limit = Number(values.limit ?? NPM_LIMIT);
+  if (!Number.isSafeInteger(limit) || limit < 1) throw new Error("Pass a positive integer to --limit.");
+  let fetches = 0;
+  const upstream: typeof readPublic = (...input) => {
+    fetches++;
+    return readPublic(...input);
+  };
+  const read = values.cache ? await rankingCheckpoint(values.cache, upstream) : upstream;
   const downloads = "https://api.npmjs.org/downloads/point";
-  const window = npmDownloadWeek(JSON.parse((await read(`${downloads}/last-week`)).body));
+  const week = await read(`${downloads}/last-week`);
+  const requestedAt = week.fetchedAt.slice(0, 10);
+  const window = npmDownloadWeek(JSON.parse(week.body));
   const period = `${window.start}:${window.end}`;
   const lists = await Promise.all(SEEDS.map(([repo, file]) => seedSnapshot(read, repo, file)));
   const seeds = normalizeNames(lists.flatMap(({ names }) => names));
@@ -277,8 +272,8 @@ async function main(args: string[]): Promise<void> {
     1000,
     () => fetches,
   );
-  const result = rankDownloads(batches);
-  if (result.window.start !== window.start || result.window.end !== window.end) {
+  const result = rankDownloads(batches, limit);
+  if (result.window?.start !== window.start || result.window.end !== window.end) {
     throw new Error("npm download counts did not match the pinned window.");
   }
   const byName = new Map(seeds.map((name, index) => [name, latest[index]!]));
@@ -305,8 +300,9 @@ async function main(args: string[]): Promise<void> {
     namesChecked: names.length,
     requestedAt,
     ...result,
+    window,
   };
-  validateSelection(selection);
+  validateSelection(selection, limit);
   await writeFile(values.out ?? NPM_SELECTION, JSON.stringify(selection, null, 2) + "\n");
   console.log(
     `Read ${names.length} candidate names; ${result.downloadNames} had download figures. ${flags.length} deprecated at latest; ${flags.filter(({ name }) => rules.has(name)).length} with existing npm rule; ${flags.filter(({ name }) => replacementMention(String(byName.get(name)?.deprecated), name)).length} messages name a candidate package.`,

@@ -6,7 +6,7 @@ const timers = createRequire(import.meta.url)("node:timers/promises") as { setTi
 timers.setTimeout = async () => undefined;
 syncBuiltinESMExports();
 
-const count = Number(process.env.FAKE_NPM_PACKAGES ?? 5100);
+const count = Number(process.env.FAKE_NPM_PACKAGES ?? 10_100);
 const names = Array.from({ length: count }, (_, index) => `pkg-${String(index).padStart(5, "0")}`);
 const week = { start: "2026-11-28", end: "2026-12-04" };
 const sha = "a".repeat(40);
@@ -16,7 +16,7 @@ const extras = ["@scope/scoped", "dep-extra"];
 function weekly(name: string): number {
   if (name === "dep-extra") return 9_000_000;
   if (name === "@scope/scoped") return 8_000_000;
-  return 1_000_000 - Number(name.slice(4)) * 100;
+  return Math.max(1, 1_100_000 - Number(name.slice(4)) * 100);
 }
 
 const index = (name: string): number => (/^pkg-\d+$/u.test(name) ? Number(name.slice(4)) : -1);
@@ -41,6 +41,7 @@ function packument(name: string): Record<string, unknown> {
     "dist-tags": { latest: "2.0.0" },
     versions: {
       "1.0.0": old,
+      "1.0.1": old,
       "2.0.0": latest.deprecated === undefined ? {} : { deprecated: latest.deprecated },
     },
   };
@@ -78,6 +79,7 @@ globalThis.fetch = (async (input: string | URL | Request) => {
   if (url.hostname === "api.npmjs.org") {
     return path.endsWith("/last-week") ? json(row()) : downloads(path);
   }
+  if (url.hostname === "replicate.npmjs.com") return json({ update_seq: 10 });
   if (url.hostname === "api.github.com") return json([{ sha }]);
   if (url.hostname === "raw.githubusercontent.com") return new Response(seedBody(path));
   if (url.hostname === "registry.npmjs.org") {

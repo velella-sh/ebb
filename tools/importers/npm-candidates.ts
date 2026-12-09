@@ -58,3 +58,14 @@ export const NPM_CANDIDATES: readonly string[] = [
   "uglify-es",
   "vue2-script-setup-transform",
 ];
+
+export function runtimeDependencyNames(manifest: {
+  dependencies?: Record<string, unknown>;
+  optionalDependencies?: Record<string, unknown>;
+}): string[] {
+  return [
+    ...new Set([...Object.keys(manifest.dependencies ?? {}), ...Object.keys(manifest.optionalDependencies ?? {})]),
+  ]
+    .map((name) => name.toLowerCase())
+    .sort();
+}
