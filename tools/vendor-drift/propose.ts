@@ -1,7 +1,8 @@
 import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import type { RegistryV2Rule } from "../../src/registry.js";
+import type { RegistryV2 } from "../../src/registry.js";
+import { renderPromotion } from "../importers/promote.js";
 import { archiveSource } from "../archive-sources.js";
 import { findArchivedSnapshot } from "../source-heal/archive.js";
 import type { Drift } from "./compare.js";
@@ -72,7 +73,8 @@ export async function updateDraftFiles(
   const files = [...new Set(changes.map(({ target }) => registries.get(target.ruleId)!))];
   for (const file of files) {
     const path = join(directory, "registry", `${file}.json`);
-    const registry = JSON.parse(await readFile(path, "utf8")) as { rules: RegistryV2Rule[] };
+    const original = await readFile(path, "utf8");
+    const registry = JSON.parse(original) as RegistryV2;
     for (const { target, observed } of changes.filter(({ target }) => registries.get(target.ruleId) === file)) {
       const rule = registry.rules.find(({ id }) => id === target.ruleId)!;
       if (target.releaseLine) (rule["x-release-line-deadlines"] ??= {})[target.releaseLine] = observed;
@@ -89,7 +91,14 @@ export async function updateDraftFiles(
         revision.sequence = sequence + 1;
       }
     }
-    await writeFile(path, `${JSON.stringify(registry, null, 2)}\n`);
+    await writeFile(
+      path,
+      renderPromotion(
+        original,
+        registry,
+        changes.map(({ target }) => target.ruleId),
+      ),
+    );
   }
   return files.map((name) => `registry/${name}.json`);
 }

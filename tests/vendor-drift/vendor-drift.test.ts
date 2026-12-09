@@ -4,6 +4,7 @@ import { test } from "node:test";
 import type { RegistryV2Rule } from "../../src/registry.js";
 import { checkSources, failingCategories, loadRegistries, updatedLock } from "../../tools/check-sources.js";
 import type { SourceObservation } from "../../tools/check-sources.js";
+import { readGateEvidence } from "../../tools/rule-checks/machine/recording.js";
 import { containsDate, evidenceDates } from "../../tools/source-date.js";
 import { compare } from "../../tools/vendor-drift/compare.js";
 import { contentFingerprint } from "../../tools/vendor-drift/content.js";
@@ -99,15 +100,22 @@ test("split Xcode announcements cover and replay only their assigned release lin
 });
 
 test("each recorded official source produces one date per configured locator line", async () => {
+  const { captures } = await readGateEvidence(".");
+  const recorded = new Map(captures.map(({ url, body }) => [url, body]));
+  const snapshot = async (url: string) => {
+    const file = sources[url];
+    if (file) return readFile(`tests/fixtures/vendor-drift/${file}`, "utf8");
+    const body = recorded.get(url);
+    assert.ok(body, `missing recorded evidence for ${url}`);
+    return body;
+  };
   for (const [url, entries] of Object.entries(locators)) {
-    const fixture = await readFile(`tests/fixtures/vendor-drift/${sources[url]}`, "utf8");
+    const fixture = await snapshot(url);
     const errors = (
       await Promise.all(
         entries.map(async (entry) => {
           const policy =
-            entry.kind === "text-near" && entry.policySource
-              ? await readFile(`tests/fixtures/vendor-drift/${sources[entry.policySource]}`, "utf8")
-              : undefined;
+            entry.kind === "text-near" && entry.policySource ? await snapshot(entry.policySource) : undefined;
           return extract(fixture, entry, policy);
         }),
       )

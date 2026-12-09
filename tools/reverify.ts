@@ -166,6 +166,7 @@ async function run() {
       continue;
     }
     accepted.push(candidate);
+    delete state[rule.id]; // Retry if the candidate does not reach main.
     for (const [url, capture] of captures) observed.set(url, capture);
     records.push({ id: rule.id, reviewDue, action, result: "eligible", gates, backfill: history });
   }
