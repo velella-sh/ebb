@@ -64,9 +64,6 @@ if [[ -f "$state/archive-head" ]]; then
   fi
   paths+=("cases/$ecosystem.json" tools/rule-checks/evidence.json tools/rule-checks/captures)
   npm exec --no -- biome format --write "$path" "cases/$ecosystem.json" tools/rule-checks/evidence.json
-  if [[ "$ecosystem" == npm ]]; then
-    npm exec --no -- biome format --write metrics/coverage/npm-full.json
-  fi
   git add -- "${paths[@]}"
 fi
 git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
