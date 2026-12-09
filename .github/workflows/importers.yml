@@ -220,7 +220,7 @@ jobs:
             mv selected-draft.json drafts.json
           fi
       - name: Save ranked scan progress
-        if: ${{ !cancelled() && (contains(fromJSON('["dotnet-2","go-2","php-2","rust-2"]'), matrix.importer) || matrix.importer == 'java-2' || (startsWith(matrix.importer, 'pypi-') && vars.EBB_PYPI_RANKED != 'false')) && hashFiles('.cache/ranked-scan/**') != '' }}
+        if: ${{ !cancelled() && steps.generate.outcome != 'skipped' && (contains(fromJSON('["dotnet-2","go-2","php-2","rust-2"]'), matrix.importer) || matrix.importer == 'java-2' || (startsWith(matrix.importer, 'pypi-') && vars.EBB_PYPI_RANKED != 'false')) && hashFiles('.cache/ranked-scan/**') != '' }}
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .cache/ranked-scan
