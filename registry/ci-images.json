@@ -225,7 +225,7 @@
       "migration": {
         "constraints": [
           "Change only Microsoft-hosted pool.vmImage labels. The macOS 14 schedule does not apply to self-hosted macOS 14 agents.",
-          "Move off macos-14 before the scheduled removal on 2026-11-23. The notice names macos-latest or macos-15."
+          "The macos-14 removal date was 2026-11-23. Use macos-latest or macos-15 for Microsoft-hosted pools."
         ],
         "steps": [
           {
@@ -248,11 +248,7 @@
           }
         ]
       },
-      "confidence": "confirmed",
-      "singleSource": {
-        "reason": "sole-publisher",
-        "note": "Microsoft publishes Azure Pipelines hosted agent deprecation dates solely in its hosted deprecation schedule."
-      }
+      "confidence": "confirmed"
     },
     {
       "id": "ci-images.azure-pipelines.ubuntu-20.04",
