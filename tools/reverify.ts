@@ -8,9 +8,12 @@ import { loadRegistries } from "./check-sources.js";
 import { evidenceReader, verifyRefresh } from "./refresh-evidence.js";
 import { withdrawalAttempt, storeWithdrawal, type Attempt } from "./refresh-retirement.js";
 import { type Capture } from "./rule-checks/machine/claim.js";
+import { successorEvidenceUrls } from "./rule-checks/machine/successor.js";
 import { limitFor } from "./safety/budget.js";
 import { timeTransition, transitionEvents } from "./transitions.js";
 import { ruleKind } from "./rule-checks/machine/claim.js";
+import { type Calendar } from "./importers/managed-calendars.js";
+import { managedCalendarEvidence } from "./rule-checks/machine/managed.js";
 import { vendorClaim } from "./rule-checks/machine/vendor.js";
 import type { Locators } from "./vendor-drift/locator.js";
 
@@ -93,6 +96,7 @@ async function run() {
         );
   const observe = evidenceReader(day);
   const locators = await optionalJson<Locators>("tools/vendor-drift/locators.json", {});
+  const calendars = await optionalJson<Calendar[]>("tools/importers/managed/calendars.json", []);
   const state = { ...prior };
   const accepted: RegistryV2Rule[] = [];
   const observed = new Map<string, Capture>();
@@ -112,7 +116,11 @@ async function run() {
     let candidate = values.transitions ? timeTransition(rule, day)! : structuredClone(rule);
     const captures = new Map<string, Capture>();
     for (const capture of live) if (capture) captures.set(capture.url, capture);
-    const archived = await Promise.all(rule.sources.map(({ archiveUrl }) => archiveUrl && observe(archiveUrl)));
+    const supportingUrls = [
+      ...rule.sources.flatMap(({ archiveUrl }) => (archiveUrl ? [archiveUrl] : [])),
+      ...successorEvidenceUrls(candidate),
+    ];
+    const archived = await Promise.all(supportingUrls.map(observe));
     for (const capture of archived) if (capture) captures.set(capture.url, capture);
     let result = await verifyRefresh(".", [candidate], day, captures, false);
     if (values.transitions) {
@@ -137,7 +145,8 @@ async function run() {
         delete source.archiveUrl;
         delete source.archivedAt;
       }
-      const claim = vendorClaim(current, liveLocators, captures);
+      const claim =
+        managedCalendarEvidence(calendars, captures).claim(current) ?? vendorClaim(current, liveLocators, captures);
       if (!claim.location || ((candidate.deadline || candidate["x-release-line-deadlines"]) && !claim.date)) {
         records.push({
           id: rule.id,

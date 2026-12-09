@@ -135,7 +135,7 @@ describe("archive references and the review trail in the packed package", () => 
       );
       assert.equal(packedVerdict.status, "deprecated");
       assert.equal(packedMatch?.confidence, "confirmed");
-      assert.equal(api.sourcesOf(packedMatch.ruleId).reviewer, gateVersion);
+      assert.match(api.sourcesOf(packedMatch.ruleId).reviewer, /^ebb-gates@\d+$/u);
       const samples = [
         ["registry-flag", "go.module.github.com.azure.go.autorest.autorest.azure.cli.deprecated"],
         ["vendor-page", "serverless.aws-lambda.java25"],
@@ -146,15 +146,18 @@ describe("archive references and the review trail in the packed package", () => 
           .find((rule) => rule.id === id);
         assert.ok(rule);
         const apiResult = api.sourcesOf(id);
-        assert.equal(apiResult.reviewer, gateVersion);
+        assert.match(apiResult.reviewer, /^ebb-gates@\d+$/u);
+        assert.equal(apiResult.reviewer, rule.provenance.reviewer);
         const expected = requiredGates(kind, rule);
-        const entries = apiResult.checks?.filter(({ tool, result }) => tool === gateVersion && result === "pass");
+        const entries = apiResult.checks?.filter(
+          ({ tool, result }) => tool === apiResult.reviewer && result === "pass",
+        );
         assert.deepEqual(
           entries?.map(({ check }) => check),
           expected,
         );
         const cli = JSON.parse(execFileSync(bin, ["sources", id, "--json"], { cwd: app, encoding: "utf8" }));
-        assert.equal(cli.reviewer, gateVersion);
+        assert.equal(cli.reviewer, apiResult.reviewer);
         assert.deepEqual(cli.checks, apiResult.checks);
         assert.match(execFileSync(bin, ["sources", id], { cwd: app, encoding: "utf8" }), /Reviewer: ebb-gates@/);
         const requestId = 3 + index;
@@ -169,7 +172,7 @@ describe("archive references and the review trail in the packed package", () => 
         };
         assert.equal(response.result.isError, false);
         const mcp = JSON.parse(response.result.content[0]!.text);
-        assert.equal(mcp.reviewer, gateVersion);
+        assert.equal(mcp.reviewer, apiResult.reviewer);
         assert.deepEqual(mcp.checks, apiResult.checks);
       }
       const importedId = samples[0][1];
@@ -195,7 +198,7 @@ describe("archive references and the review trail in the packed package", () => 
       };
       const findingFromMcp = matches.find(({ ruleId }) => ruleId === importedId);
       assert.equal(findingFromMcp?.confidence, "confirmed");
-      assert.equal(findingFromMcp?.reviewer, gateVersion);
+      assert.equal(findingFromMcp?.reviewer, imported.provenance.reviewer);
     } finally {
       await session?.dispose();
       child?.kill();

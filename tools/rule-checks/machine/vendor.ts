@@ -1,6 +1,7 @@
 import { parsePurl } from "../../../src/purl.js";
 import { isIsoDate, type LifecycleEvent, type RegistryV2Rule } from "../../../src/registry.js";
 import { parseVers, versionScheme } from "../../../src/vers.js";
+import { GATE_FOLDER, gateRemovals, readGate } from "../../importers/kubernetes-gates.js";
 import { locate } from "../../vendor-drift/extract.js";
 import type { Locators, Target } from "../../vendor-drift/locator.js";
 import { officialDocument } from "../../source-independence.js";
@@ -61,7 +62,52 @@ function describesRange(rule: RegistryV2Rule, targets: readonly Target[]): boole
   }
 }
 
-export function vendorClaim(rule: RegistryV2Rule, locators: Locators, captures: ReadonlyMap<string, Capture>) {
+function kubernetesFeatureGateClaim(rule: RegistryV2Rule, captures: ReadonlyMap<string, Capture>) {
+  if (rule.event !== "removed" || !rule.purl.startsWith("pkg:generic/kubernetes/feature-gate/")) return;
+  for (const { url, archiveUrl } of rule.sources) {
+    const prefix = "https://github.com/kubernetes/website/blob/";
+    if (!url.startsWith(prefix)) continue;
+    const [sha, ...path] = url.slice(prefix.length).split("/");
+    const file = path.at(-1);
+    if (!sha || !/^[a-f0-9]{40}$/u.test(sha) || !file || path.slice(0, -1).join("/") !== GATE_FOLDER) continue;
+    const raw = `https://raw.githubusercontent.com/kubernetes/website/${sha}/${path.join("/")}`;
+    if (archiveUrl && archiveUrl !== raw) continue;
+    const pin = captures.get(archiveUrl ?? url);
+    if (!pin) continue;
+    try {
+      const gate = readGate(file, pin.body);
+      if (!gate || rule.purl !== `pkg:generic/kubernetes/feature-gate/${gate.name}`) continue;
+      const [removal] = gateRemovals({ websiteCommit: sha, gates: [gate] });
+      if (!removal?.announcement || removal.reason || rule.vers !== `vers:semver/>=${removal.release}.0`) continue;
+      const source = rule.sources.find(({ url }) => url === removal.announcement?.url);
+      const dated = source && captures.get(source.archiveUrl ?? source.url);
+      const dates = [
+        ...(dated?.body.matchAll(
+          /<meta\s+property=["']article:published_time["']\s+content=["'](\d{4}-\d{2}-\d{2})T[^"']+["'][^>]*>/giu,
+        ) ?? []),
+      ];
+      const date =
+        dates.length === 1 &&
+        dates[0]?.[1] === removal.announcement.date &&
+        rule.deadline === removal.announcement.date;
+      return { location: `${pin.url} and ${source?.url ?? removal.announcement.url}`, date, authoritative: date };
+    } catch {
+      continue;
+    }
+  }
+}
+
+type VendorClaim =
+  | { location: string; date: boolean; authoritative: boolean; reason?: never }
+  | { reason: string; location?: never; date?: never; authoritative?: never };
+
+export function vendorClaim(
+  rule: RegistryV2Rule,
+  locators: Locators,
+  captures: ReadonlyMap<string, Capture>,
+): VendorClaim {
+  const featureGate = kubernetesFeatureGateClaim(rule, captures);
+  if (featureGate) return featureGate;
   const found: { target: Target; block: string; date: boolean; url: string; official: boolean }[] = [];
   for (const { url, archiveUrl } of rule.sources) {
     const capture = captures.get(archiveUrl ?? url);

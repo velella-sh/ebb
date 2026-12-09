@@ -1,4 +1,10 @@
-import { authorityTool, evidenceGateNames, gateVersion } from "./evidence-gates.js";
+import {
+  authorityTool,
+  evidenceGateNames,
+  gateVersion,
+  previousAuthorityTool,
+  previousGateVersion,
+} from "./evidence-gates.js";
 import type { EvidenceSource } from "./domain.js";
 import type { RegistryV2Rule } from "./registry.js";
 
@@ -41,7 +47,10 @@ type ConfidenceInput = Partial<RegistryV2Rule> | Record<string, unknown>;
 export function gateConfidence(rule: ConfidenceInput): RuleConfidence | undefined {
   const provenance = rule.provenance as Partial<RegistryV2Rule["provenance"]> | undefined;
   const checks = Array.isArray(provenance?.checks) ? provenance.checks : [];
-  const machine = checks.filter((entry) => entry?.tool === gateVersion);
+  const current = checks.some((entry) => entry?.tool === gateVersion);
+  const tool = current ? gateVersion : previousGateVersion;
+  const authorityForRun = current ? authorityTool : previousAuthorityTool;
+  const machine = checks.filter((entry) => entry?.tool === tool);
   if (!machine.length) return undefined;
   const day = machine
     .map(({ at }) => at)
@@ -58,7 +67,7 @@ export function gateConfidence(rule: ConfidenceInput): RuleConfidence | undefine
     return "tentative";
 
   const authority = checks.filter(
-    (entry) => entry?.tool === authorityTool && entry.check === "claim-on-source" && entry.at === day,
+    (entry) => entry?.tool === authorityForRun && entry.check === "claim-on-source" && entry.at === day,
   );
   if (authority.length !== 1) return "tentative";
   if (authority[0]?.result === "pass") return "confirmed";

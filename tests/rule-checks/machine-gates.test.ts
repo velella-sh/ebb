@@ -119,7 +119,7 @@ test("the versioned map covers both rule kinds and dated claims", () => {
     "no-duplicate",
     "successor-valid",
   ];
-  assert.equal(gateVersion, "ebb-gates@3");
+  assert.equal(gateVersion, "ebb-gates@4");
   for (const kind of Object.keys(gateSets) as (keyof typeof gateSets)[]) {
     assert.deepEqual(requiredGates(kind, {}), undated);
     assert.deepEqual(requiredGates(kind, { deadline: at }), [...undated, "date-on-source"]);
@@ -157,13 +157,18 @@ test("changes to gate logic require a new version and fingerprint", async () => 
     "tools/source-independence.ts",
     "tools/rule-checks/machine/drafts.ts",
     "tools/rule-checks/machine/successor.ts",
+    "tools/rule-checks/machine/managed.ts",
+    "tools/importers/managed-calendars.ts",
     "tools/importers/rustsec.ts",
     "tools/rule-checks/trail.ts",
     "tools/rule-cases.ts",
     "tools/importers/java-2.ts",
+    "tools/importers/container-tags.ts",
+    "tools/importers/kubernetes-gates.ts",
     "tools/vendor-drift/extract.ts",
   ];
   const digests: Record<string, string> = {
+    "ebb-gates@4": "09fb215ee568a3a55788e441d46bbda3c53ac017a98cfb9cb2199d2e9f50ae99",
     "ebb-gates@3": "98ebb07e9b5abbeabcbbe9e918c6855e51d778c5d15d402577da0286b1fc24f5",
     "ebb-gates@2": "eb5dc6eb108128963b0ae7898921f01db59a9ab38b72a307e63e91f1bd6fdfa5",
     "ebb-gates@1": "74c94928bc6ead179e023f2f227c3d8953e0ce8b1980c605db23b034243f998e",
@@ -491,4 +496,33 @@ test("required outcomes are recomputed before a recorded trail can approve a rul
   } finally {
     await rm(root, { force: true, recursive: true });
   }
+});
+
+test("replays the recorded Docker, managed Kubernetes and removed feature-gate evidence", async () => {
+  const rules = (await loadRegistries("registry")).flatMap(({ registry }) => registry.rules);
+  const evaluate = await machineGates(".", rules, "2026-12-09");
+  for (const id of [
+    "container.postgres.eol-14-and-older",
+    "kubernetes.azure-aks.1-34",
+    "kubernetes.amazon-eks.1-34",
+    "kubernetes.managed.amazon-eks.1.34.0.extended",
+    "kubernetes.feature-gate.admissionwebhookmatchconditions.removed",
+  ]) {
+    const rule = rules.find((entry) => entry.id === id);
+    assert.ok(rule, id);
+    const failed = evaluate(rule, true).filter(({ entry }) => entry.tool === gateVersion && entry.result !== "pass");
+    // The historical extended-support rule can lack an independent verified archive.
+    // Its separate, vendor-confirmed phase must never trigger either duplicate gate.
+    if (id.endsWith(".extended")) {
+      assert.ok(
+        !failed.some(({ entry }) => entry.check === "no-conflict" || entry.check === "no-duplicate"),
+        JSON.stringify(failed),
+      );
+    } else {
+      assert.deepEqual(failed, [], id);
+    }
+  }
+  const featureGate = rules.find(({ id }) => id === "kubernetes.feature-gate.admissionwebhookmatchconditions.removed")!;
+  const wrongDay = evaluate({ ...featureGate, deadline: "2025-04-24" }, true);
+  assert.equal(wrongDay.find(({ entry }) => entry.check === "date-on-source")?.entry.result, "fail");
 });

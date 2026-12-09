@@ -238,7 +238,7 @@ test("the command line lists importers and explains mistakes", async () => {
 test("the bundle rejects an imported draft without a passing gate trail", async () => {
   const { passingPromotionTrail } = await import("../../tools/importers/promote.js");
   const registry = JSON.parse(await readFile(resolve("registry/go.json"), "utf8")) as RegistryV2;
-  const promoted = registry.rules.find(({ provenance }) => provenance.reviewer === gateVersion);
+  const promoted = registry.rules.find(passingPromotionTrail);
   assert.ok(promoted);
   assert.equal(passingPromotionTrail(promoted), true);
   assert.equal(passingPromotionTrail({ ...promoted, provenance: { ...promoted.provenance, checks: [] } }), false);

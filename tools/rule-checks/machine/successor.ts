@@ -2,6 +2,7 @@ import { formatPurl, parsePurl, purlIdentity } from "../../../src/purl.js";
 import type { RegistryV2Rule } from "../../../src/registry.js";
 import { parseVers, versionScheme, versContains } from "../../../src/vers.js";
 import { goModUrl, goModulePurl, isGoModule, latestUrl, moduleInfo } from "../../importers/go-mod.js";
+import { observedTags } from "../../importers/container-tags.js";
 import { metadataUrl, pomUrl, relocationOf } from "../../importers/java-2.js";
 import { NPM_NAME, packageMetadataUrl, purlFor, registryUrl } from "../../importers/npm.js";
 import { NUGET_PACKAGE_ID, registrationUrl } from "../../importers/nuget-deprecation.js";
@@ -62,6 +63,10 @@ function endpoints(component: Component): string[] {
       return [latestUrl(pkg)];
     case "cargo":
       return [`https://crates.io/api/v1/crates/${encodeURIComponent(component.name)}`];
+    case "docker":
+      return component.namespace === "library" && /^[a-z0-9][a-z0-9._-]*$/u.test(component.name)
+        ? [`https://raw.githubusercontent.com/docker-library/official-images/master/library/${component.name}`]
+        : [];
     case "maven":
       return component.namespace ? [metadataUrl(component.namespace, component.name)] : [];
     default:
@@ -74,6 +79,17 @@ function goCaptureModule(url: string, component: Component): string | undefined 
   const module = match?.[1]?.replace(/!([a-z])/g, (_, letter: string) => letter.toUpperCase());
   if (module && isGoModule(module) && purlIdentity(goModulePurl(module)) === purlIdentity(component)) return module;
   return undefined;
+}
+
+export function successorEvidenceUrls(rule: RegistryV2Rule): string[] {
+  return [
+    ...new Set(
+      targets(rule).flatMap(({ purl }) => {
+        if (!purl.startsWith("pkg:")) return [];
+        return endpoints(parsePurl(purl)).slice(0, 1);
+      }),
+    ),
+  ];
 }
 
 export function recordsSuccessor(rule: RegistryV2Rule, url: string): boolean {
@@ -141,7 +157,7 @@ export function nugetInventory(component: Component, captures: ReadonlyMap<strin
   return versions;
 }
 
-function release(component: Component, captures: ReadonlyMap<string, Capture>): Release | undefined {
+function release(component: Component, captures: ReadonlyMap<string, Capture>, range?: string): Release | undefined {
   const [url, alternate] = endpoints(component);
   if (!url) return;
   const capture =
@@ -152,6 +168,13 @@ function release(component: Component, captures: ReadonlyMap<string, Capture>): 
       : undefined);
   if (!capture) return;
   const pkg = packageName(component);
+  if (component.type === "docker") {
+    if ((capture.finalUrl ?? capture.url) !== url) return;
+    const versions = observedTags(capture.body, component.name).filter(
+      ({ version }) => !range || versContains(range, version),
+    );
+    return latest("semver", versions);
+  }
   if (component.type === "maven") {
     const group = component.namespace!;
     const { release, versions } = mavenInventory(capture.body, group, component.name);
@@ -244,6 +267,7 @@ export function successorGate(
   rule: RegistryV2Rule,
   byPurl: ReadonlyMap<string, RegistryV2Rule[]>,
   captures: ReadonlyMap<string, Capture>,
+  supportedManaged: (target: Target) => boolean = () => false,
 ): Verdict {
   for (const target of targets(rule)) {
     if (!target.purl.startsWith("pkg:")) return skipped("Free-form successor has no verifiable PURL");
@@ -255,12 +279,15 @@ export function successorGate(
     }
     const identity = purlIdentity(component);
     const related = byPurl.get(identity) ?? [];
+    if (supportedManaged(target)) continue;
     let newest: Release | undefined;
     try {
-      newest = release(component, captures);
+      newest = release(component, captures, target.vers);
     } catch {
       return failed(`Malformed successor registry response for ${identity}`);
     }
+    if (!newest && component.type === "docker")
+      return failed(`Official Docker Image has no published tag for ${target.vers ?? identity}`);
     if (!newest && !related.length) return failed(`Successor ${identity} has no registry evidence`);
     if (newest?.retired) return failed(`Latest successor release is deprecated or withdrawn: ${identity}`);
     const ending = related.filter(({ event }) => retired.has(event));
