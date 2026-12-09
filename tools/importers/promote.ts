@@ -1,3 +1,5 @@
+import type { RuleCase } from "../rule-cases.js";
+import type { GateEvidence } from "../rule-checks/machine/recording.js";
 import { join } from "node:path";
 import { isMap, isSeq, parseDocument } from "yaml";
 import { type RegistryV2, type RegistryV2Rule } from "../../src/registry.js";
@@ -67,6 +69,7 @@ export async function promoteDrafts(
   ids: readonly string[],
   today: string,
   otherRules?: readonly RegistryV2Rule[],
+  supplied?: { evidence: GateEvidence; casesFor(rules: readonly RegistryV2Rule[]): readonly RuleCase[] },
 ) {
   const others =
     otherRules ??
@@ -96,7 +99,7 @@ export async function promoteDrafts(
   // rule. All recorded outcomes must match the registry CI will actually see.
   while (candidates.size) {
     const rules = [...others, ...new Map([...existing, ...candidates]).values()];
-    const evaluate = await machineGates(root, rules, today);
+    const evaluate = await machineGates(root, rules, today, supplied?.evidence, supplied?.casesFor(rules));
     for (const [id, rule] of candidates) {
       const outcomes = evaluate(rule, existing.has(id));
       const problems = outcomes.filter(({ entry }) => entry.tool === gateVersion && entry.result !== "pass");

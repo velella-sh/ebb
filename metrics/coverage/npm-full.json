@@ -1,0 +1,46 @@
+{
+  "registry": {
+    "selected": 10000,
+    "registryDeprecatedRules": 254,
+    "selectedPackagesWithRule": 229,
+    "selectedShareWithRule": 0.0229
+  },
+  "packedChecks": [
+    {
+      "id": "npm.package.types.rimraf.deprecated",
+      "purl": "pkg:npm/%40types/rimraf",
+      "version": "4.0.5",
+      "negative": "3.0.0",
+      "kind": "direct"
+    },
+    {
+      "id": "npm.package.modelcontextprotocol.inspector-server.deprecated",
+      "purl": "pkg:npm/%40modelcontextprotocol/inspector-server",
+      "version": "1.0.8",
+      "negative": "2.0.0",
+      "kind": "dependency"
+    },
+    {
+      "id": "npm.package.passkit-generator.major-1.deprecated",
+      "purl": "pkg:npm/passkit-generator",
+      "version": "2.0.8",
+      "negative": "3.7.1",
+      "kind": "direct"
+    }
+  ],
+  "dependencyParents": {
+    "@modelcontextprotocol/inspector-server": "@modelcontextprotocol/inspector-client"
+  },
+  "dependencyDownloadObservations": [
+    {
+      "name": "@modelcontextprotocol/inspector-server",
+      "parent": "@modelcontextprotocol/inspector-client",
+      "weeklyDownloads": 176359,
+      "window": {
+        "start": "2026-11-29",
+        "end": "2026-12-05"
+      },
+      "downloadSource": "https://api.npmjs.org/downloads/point/2026-11-29:2026-12-05/@modelcontextprotocol/inspector-server"
+    }
+  ]
+}

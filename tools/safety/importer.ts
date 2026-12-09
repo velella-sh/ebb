@@ -7,6 +7,8 @@ import { diffDrafts, loadAcknowledged } from "../importers/diff.js";
 import type { DraftRegistry } from "../importers/types.js";
 import { promoteDrafts, renderPromotion } from "../importers/promote.js";
 import { detectAnomalies, quarantine, sourceHash, type QuarantineEvent } from "./anomaly.js";
+import { registryRules } from "../rule-cases.js";
+import { prepareNpmEvidence } from "./npm-evidence.js";
 import { budget, fitPackageBudget, policy } from "./budget.js";
 import { checkAccuracy } from "./accuracy.js";
 import { checkCanary } from "./canary.js";
@@ -109,14 +111,40 @@ async function makePlan(importer: string, dir: string, run: string, attempt: str
     const counts = plan.limited?.carried ?? {};
     details = `Carried ${JSON.stringify(counts)}; ${plan.reasons.join(", ") || "no spike"}`;
     const batch = plan.limited?.batch;
+    const npm = importer === "npm-deprecated" || importer === "npm-deprecated-versions";
+    const dispositions = new Map(
+      drafts.rules.map(({ id }) => [
+        id,
+        { outcome: "covered" } as { outcome: string; reasons?: Record<string, string> },
+      ]),
+    );
+    if (npm) {
+      for (const id of plan.diff?.acknowledged ?? []) dispositions.set(id, { outcome: "acknowledged" });
+      for (const { id } of [...(plan.diff?.added ?? []), ...(plan.diff?.changed ?? [])])
+        dispositions.set(id, { outcome: plan.decision.allow ? "carried" : "quarantined" });
+    }
     if (batch && plan.decision.allow) {
       const ids = [...batch.added, ...batch.changed].map(({ id }) => id);
       const packRoutes = () =>
         execFileSync(process.execPath, ["dist/tools/site-data/pack-routes.js"], { stdio: "inherit" });
       try {
+        const prepared = npm ? await prepareNpmEvidence(process.cwd(), dir, drafts, ids, day) : undefined;
+        const other = prepared
+          ? (await registryRules(process.cwd())).filter(({ ecosystem }) => ecosystem !== "npm")
+          : undefined;
+        const admittedIds = prepared?.drafts.rules.map(({ id }) => id) ?? ids;
         const { candidate, carried, reasons } = await fitPackageBudget(
-          ids,
-          (selected) => promoteDrafts(process.cwd(), registry, drafts, selected, day),
+          admittedIds,
+          (selected) =>
+            promoteDrafts(
+              process.cwd(),
+              registry,
+              prepared?.drafts ?? drafts,
+              selected,
+              day,
+              other,
+              prepared?.validation,
+            ),
           async ({ registry: proposed, promoted }) => {
             await writeFile(path, renderPromotion(original, proposed, promoted));
             packRoutes();
@@ -126,8 +154,10 @@ async function makePlan(importer: string, dir: string, run: string, attempt: str
           },
         );
         const withdrawals = plan.diff?.removed.map(({ id }) => id) ?? [];
-        clean = Object.keys(candidate.failed).length === 0;
-        const report = { promoted: candidate.promoted, failed: candidate.failed, carried: counts, withdrawals };
+        const failed = { ...prepared?.failed, ...candidate.failed };
+        clean = Object.keys(failed).length === 0;
+        const report = { promoted: candidate.promoted, failed, carried: counts, withdrawals };
+        for (const [id, reasons] of Object.entries(failed)) dispositions.set(id, { outcome: "failed-gate", reasons });
         details += `\n${JSON.stringify(report)}`;
         if (carried.length) {
           details += `\nCarried ${carried.length} rule(s) for npm package size: ${carried.join(", ")}. ${reasons.join("; ")}`;
@@ -140,6 +170,9 @@ async function makePlan(importer: string, dir: string, run: string, attempt: str
             await writeFile(join(dir, "candidate.json"), await readFile(path));
             await writeFile(join(dir, "ecosystem"), drafts.ecosystem);
             await writeFile(join(dir, "rule-count"), String(candidate.promoted.length));
+            if (prepared)
+              await prepared.save(candidate.registry, [...other!, ...candidate.registry.rules], candidate.promoted);
+            for (const id of candidate.promoted) dispositions.set(id, { outcome: "queued-for-merge" });
             admitted = true;
           }
         }
@@ -151,6 +184,12 @@ async function makePlan(importer: string, dir: string, run: string, attempt: str
       clean = false;
       details += "\nQuarantined without promotion.";
     }
+    if (npm)
+      await writeFile(
+        join(dir, "npm-promotion-report.json"),
+        JSON.stringify({ importer, observedAt: drafts.observedAt, drafts: Object.fromEntries(dispositions) }, null, 2) +
+          "\n",
+      );
   } else {
     events = quarantine(quarantinePending, undefined, ["source failure"], false).events.map((event) => ({
       at,

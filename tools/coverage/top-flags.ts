@@ -23,8 +23,14 @@ interface PublicResponse {
   fetchedAt: string;
 }
 
-export async function readPublic(url: string, accept?: string, allowMissing = false): Promise<PublicResponse> {
+export async function readPublic(
+  url: string,
+  accept?: string,
+  allowMissing = false,
+  beforeRequest?: () => Promise<void>,
+): Promise<PublicResponse> {
   for (let attempt = 0; ; attempt++) {
+    await beforeRequest?.();
     let response: Response;
     try {
       response = await fetch(url, {

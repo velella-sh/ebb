@@ -11,6 +11,7 @@ import { normalizeProject, PYPI_NAME } from "../../importers/pypi.js";
 import type { Capture } from "./claim.js";
 
 type Component = ReturnType<typeof parsePurl>;
+type ReplacementRule = Pick<RegistryV2Rule, "purl" | "replacement" | "replacements">;
 type Target = { purl: string; vers?: string };
 type Release = { version: string; retired?: boolean };
 type Verdict = { result: "pass" | "fail" | "skipped"; reason?: string };
@@ -37,7 +38,7 @@ function barePurl(type: string, value: string): string | undefined {
   }
 }
 
-function targets(rule: RegistryV2Rule): Target[] {
+function targets(rule: ReplacementRule): Target[] {
   if (rule.replacements?.length) return rule.replacements;
   if (!rule.replacement) return [];
   const value = rule.replacement.trim();
@@ -264,7 +265,7 @@ const failed = (reason: string): Verdict => ({ result: "fail", reason });
 const skipped = (reason: string): Verdict => ({ result: "skipped", reason });
 
 export function successorGate(
-  rule: RegistryV2Rule,
+  rule: ReplacementRule,
   byPurl: ReadonlyMap<string, RegistryV2Rule[]>,
   captures: ReadonlyMap<string, Capture>,
   supportedManaged: (target: Target) => boolean = () => false,

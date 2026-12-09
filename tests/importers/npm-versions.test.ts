@@ -22,7 +22,7 @@ const packages = Object.fromEntries(
 test("actual registry observations keep complete majors, gaps and partially deprecated majors distinct", () => {
   assert.deepEqual(
     deprecatedMajorRanges(packages.glob!).map(({ vers, version }) => ({ vers, version })),
-    [{ vers: "vers:npm/>=1.0.0|<12.0.0-0", version: "11.1.0" }],
+    [{ vers: "vers:npm/>=1.1.0|<=11.1.0", version: "11.1.0" }],
   );
   assert.deepEqual(
     deprecatedMajorRanges(packages.rimraf!).map(({ firstMajor, lastMajor }) => [firstMajor, lastMajor]),
@@ -46,7 +46,7 @@ test("an unflagged prerelease within a deprecated stable major is excluded from 
       "1.1.0": { deprecated: "old" },
     },
   });
-  assert.equal(range?.vers, "vers:npm/>=1.0.0|!=1.1.0-beta.0|<2.0.0-0");
+  assert.equal(range?.vers, "vers:npm/>=1.0.0|!=1.1.0-beta.0|<=1.1.0");
 });
 
 test("selected npm rules preserve publisher messages, check successors, and leave evidence pending", async () => {
@@ -75,7 +75,7 @@ test("selected npm rules preserve publisher messages, check successors, and leav
   });
   const selected = result.rules.find((rule) => rule.purl === "pkg:npm/%40humanwhocodes/config-array")!;
   assert.equal(selected.summary, message);
-  assert.equal(selected.vers, "vers:npm/*");
+  assert.equal(selected.vers, "vers:npm/1.0.0");
   assert.equal(selected.replacements?.[0]?.purl, "pkg:npm/%40eslint/config-array");
   assert.equal(selected.provenance.reviewer, "ebb-importer");
   assert.equal(selected.sources[0]?.archiveUrl, undefined);
@@ -95,4 +95,25 @@ test("selected version importer emits stable draft ids and omits the latest-flag
     ],
   );
   assert.ok(result.rules.every((rule) => rule.deadline === undefined));
+});
+
+test("collapses adjacent majors only when notices agree and skips a lone stable patch", () => {
+  const ranges = deprecatedMajorRanges({
+    versions: {
+      "1.0.0": { deprecated: "First notice" },
+      "1.0.1": { deprecated: "First notice" },
+      "2.0.0": { deprecated: "First notice" },
+      "3.0.0": { deprecated: "Different notice" },
+      "3.0.1": { deprecated: "Different notice" },
+      "4.0.1": { deprecated: "Lone patch" },
+      "5.0.0": {},
+    },
+  });
+  assert.deepEqual(
+    ranges.map(({ firstMajor, lastMajor }) => [firstMajor, lastMajor]),
+    [
+      [1, 2],
+      [3, 3],
+    ],
+  );
 });

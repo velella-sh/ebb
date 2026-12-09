@@ -38,7 +38,7 @@ test("deprecatedMajorRanges excludes only prereleases inside the deprecated line
       "3.0.0-rc.1": {},
     },
   });
-  assert.equal(range?.vers, "vers:npm/!=0.9.0-beta.1|!=1.0.0-rc.1|<2.0.0-0");
+  assert.equal(range?.vers, "vers:npm/>=0.9.0|!=1.0.0-rc.1|<=1.0.0");
 });
 
 test("npm-top and npm-versions CLIs run end to end against an in-memory registry", async () => {
@@ -75,7 +75,16 @@ test("npm-top and npm-versions CLIs run end to end against an in-memory registry
     assert.ok(latestResult.rules.every(({ event }: { event: string }) => event === "deprecated"));
 
     const recording = join(dir, "recording.json");
-    const recorded = await cli(VERSIONS, ["--mode", "versions", "--selection", selectionPath, "--record", recording]);
+    const recorded = await cli(VERSIONS, [
+      "--mode",
+      "versions",
+      "--selection",
+      selectionPath,
+      "--cache",
+      join(dir, "versions-cache"),
+      "--record",
+      recording,
+    ]);
     assert.equal(recorded.code, 0, recorded.stderr);
     const stdoutResult = JSON.parse(recorded.stdout);
     assert.ok(stdoutResult.rules.some(({ id }: { id: string }) => id.endsWith(".major-1.deprecated")));
@@ -105,9 +114,9 @@ test("CLIs report invalid arguments and incomplete download scans", async () => 
   try {
     const small = await cli(TOP, ["--out", join(dir, "small.json")], { FAKE_NPM_PACKAGES: "40" });
     assert.equal(small.code, 1);
-    assert.match(small.stderr, /Only \d+ packages had download figures; need 5000/);
+    assert.match(small.stderr, /Only \d+ packages had download figures; need 10000/);
 
-    assert.match((await cli(VERSIONS, [])).stderr, /Choose --mode latest or --mode versions/);
+    assert.match((await cli(VERSIONS, [])).stderr, /Choose --mode latest, --mode versions/);
     const bad = join(dir, "bad.json");
     await writeFile(bad, JSON.stringify({ window: { start: "2026-11-28", end: "2026-11-29" } }));
     assert.match((await cli(VERSIONS, ["--mode", "latest", "--selection", bad])).stderr, /seven-day/);
