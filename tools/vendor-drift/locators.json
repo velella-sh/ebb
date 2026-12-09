@@ -1,4 +1,11 @@
 {
+  "https://learn.microsoft.com/en-us/azure/devops/pipelines/agents/hosted-deprecation-schedule?view=azure-devops": [
+    {
+      "kind": "text-near",
+      "pattern": "The {line} \\( macos-\\d+ \\) hosted image will now be removed on ([A-Z][a-z]+ \\d{1,2}, \\d{4})",
+      "targets": [{ "ruleId": "ci-images.azure-pipelines.macos-14", "line": "macOS 14 Sonoma" }]
+    }
+  ],
   "https://adoptium.net/support/": [
     {
       "kind": "html-table",

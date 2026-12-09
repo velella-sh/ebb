@@ -683,6 +683,11 @@
       "rules": ["serverless.azure-app-service.dotnet-8-0"]
     },
     {
+      "purl": "pkg:generic/azure-app-service/dotnet",
+      "version": "9.0.0",
+      "rules": []
+    },
+    {
       "purl": "pkg:generic/azure-app-service/dotnet-isolated",
       "version": "6.0.0",
       "rules": ["serverless.azure-app-service.dotnet-isolated-6-0"]

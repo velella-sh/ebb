@@ -1,0 +1,63 @@
+{
+  "day": "2026-12-09",
+  "gateVersion": "ebb-gates@5",
+  "evidence": "Offline replay of official live responses and verified archives checked into the repository",
+  "corpus": {
+    "rules": 2924,
+    "passing": 1053,
+    "held": 1871,
+    "overdue": 0
+  },
+  "previousHeld": {
+    "rules": 2729,
+    "passing": 858,
+    "held": 1871
+  },
+  "updated": {
+    "rules": 858,
+    "byEcosystem": {
+      "ci-images": 1,
+      "dotnet": 680,
+      "go": 175,
+      "npm": 1,
+      "serverless": 1
+    }
+  },
+  "transitions": {
+    "elapsedRemaining": [],
+    "applied": [
+      {
+        "id": "ci-images.azure-pipelines.macos-14",
+        "event": "removed",
+        "deadline": "2026-11-23"
+      },
+      {
+        "id": "npm.package.angular.core.v20.scheduled-end-of-life",
+        "event": "end-of-support",
+        "deadline": "2026-11-28"
+      },
+      {
+        "id": "serverless.azure-app-service.dotnet-8-0",
+        "event": "end-of-support",
+        "deadline": "2026-11-10"
+      }
+    ]
+  },
+  "failingGates": {
+    "claim-on-source": 1855,
+    "archive-verified": 1820,
+    "source-reachable": 1814,
+    "successor-valid": 1182,
+    "date-on-source": 1014,
+    "range-sane": 387,
+    "rule-cases": 240,
+    "no-duplicate": 212,
+    "no-conflict": 185
+  },
+  "liveQueue": {
+    "previousRun": 48299631383,
+    "previousRunHeld": 48,
+    "distinctInspectedRules": 193,
+    "fullCycleConfirmed": false
+  }
+}

@@ -1,10 +1,4 @@
-import {
-  authorityTool,
-  evidenceGateNames,
-  gateVersion,
-  previousAuthorityTool,
-  previousGateVersion,
-} from "./evidence-gates.js";
+import { authorityTool, evidenceGateNames, gateVersion, previousGateVersions } from "./evidence-gates.js";
 import type { EvidenceSource } from "./domain.js";
 import type { RegistryV2Rule } from "./registry.js";
 
@@ -47,9 +41,11 @@ type ConfidenceInput = Partial<RegistryV2Rule> | Record<string, unknown>;
 export function gateConfidence(rule: ConfidenceInput): RuleConfidence | undefined {
   const provenance = rule.provenance as Partial<RegistryV2Rule["provenance"]> | undefined;
   const checks = Array.isArray(provenance?.checks) ? provenance.checks : [];
-  const current = checks.some((entry) => entry?.tool === gateVersion);
-  const tool = current ? gateVersion : previousGateVersion;
-  const authorityForRun = current ? authorityTool : previousAuthorityTool;
+  const tool = [gateVersion, ...previousGateVersions].find((version) =>
+    checks.some((entry) => entry?.tool === version),
+  );
+  if (!tool) return undefined;
+  const authorityForRun = tool === gateVersion ? authorityTool : tool.replace("@", "-authority@");
   const machine = checks.filter((entry) => entry?.tool === tool);
   if (!machine.length) return undefined;
   const day = machine
