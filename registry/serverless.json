@@ -13408,100 +13408,40 @@
         {
           "title": "App Engine standard environment runtime support schedule",
           "url": "https://cloud.google.com/appengine/docs/standard/lifecycle/support-schedule",
-          "accessedAt": "2026-12-09",
+          "accessedAt": "2026-12-11",
           "archiveUrl": "https://web.archive.org/web/20251013023844/https://cloud.google.com/appengine/docs/standard/lifecycle/support-schedule",
           "archivedAt": "2025-10-13"
         },
         {
           "title": "App Engine upgrade guide: Go 1.11 end of support",
           "url": "https://docs.cloud.google.com/appengine/docs/standard/go/upgrade-go-runtime",
-          "accessedAt": "2026-12-09",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/bb24b17cc719d3333a58d73aab8d8e5042858bda60943a88af86d3ffe69abf3c.snapshot",
+          "accessedAt": "2026-12-11",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/66a37d0bc3f5c02d9225128226531ebff5e80777/importer-evidence/reverify/2026-12-09/fdf7d603a28e0639a5f8431c9df7362896218e330ebce96fd15f610006477363.snapshot",
           "archivedAt": "2026-12-09"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
-        "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@6",
+        "reviewedAt": "2026-12-11",
+        "reviewer": "ebb-gates@9",
         "reviewers": [
           "arminazimi",
           "codex-agent"
         ],
         "method": "manual",
         "checks": [
-          {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "rule-cases",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "source-reachable",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "archive-verified",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "purl-canonical",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "range-sane",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "no-conflict",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "no-duplicate",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "successor-valid",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "date-on-source",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates-authority@6"
-          }
+          { "check": "schema", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates-authority@9" }
         ]
       },
       "migration": {
@@ -15363,100 +15303,40 @@
         {
           "title": "App Engine standard environment runtime support schedule",
           "url": "https://cloud.google.com/appengine/docs/standard/lifecycle/support-schedule",
-          "accessedAt": "2026-12-09",
+          "accessedAt": "2026-12-11",
           "archiveUrl": "https://web.archive.org/web/20251013023844/https://cloud.google.com/appengine/docs/standard/lifecycle/support-schedule",
           "archivedAt": "2025-10-13"
         },
         {
           "title": "App Engine Python 3.7 end-of-support announcement",
           "url": "https://docs.cloud.google.com/appengine/docs/standard/python3/release-notes",
-          "accessedAt": "2026-12-09",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/e78b0996b9c0961d311e5cb6e599b636ceeb6807e18edfe8c195df73cda90ee9.snapshot",
+          "accessedAt": "2026-12-11",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/66a37d0bc3f5c02d9225128226531ebff5e80777/importer-evidence/reverify/2026-12-09/0b45c17c3e90f1c6390bf046a0dfcd9db2ef2ab6265dc9e08629f7497c304305.snapshot",
           "archivedAt": "2026-12-09"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
-        "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@6",
+        "reviewedAt": "2026-12-11",
+        "reviewer": "ebb-gates@9",
         "reviewers": [
           "arminazimi",
           "codex-agent"
         ],
         "method": "manual",
         "checks": [
-          {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "rule-cases",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "source-reachable",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "archive-verified",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "purl-canonical",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "range-sane",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "no-conflict",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "no-duplicate",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "successor-valid",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "date-on-source",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates-authority@6"
-          }
+          { "check": "schema", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates-authority@9" }
         ]
       },
       "migration": {
