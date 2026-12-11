@@ -5,6 +5,7 @@ import { readRegistriesRest, REGISTRIES_REST_PATH, registryRestCoverage } from "
 import { parsePurl } from "../../src/purl.js";
 import type { RegistryV2, RegistryV2Rule } from "../../src/registry.js";
 import { parseVers, validateVersVersions, versContains } from "../../src/vers.js";
+import { parseGoRetractions } from "../importers/go-retract.js";
 import { nugetVersions } from "../importers/nuget-deprecation.js";
 import { readRecording } from "../importers/recording.js";
 import { liveContext } from "../importers/run.js";
@@ -31,10 +32,14 @@ function sampleVersions(rule: RegistryV2Rule, captures: ReadonlyMap<string, Capt
         : [];
     }
     case "golang":
-      return rule.sources.flatMap(
-        ({ url }) =>
-          /\/@v\/(.*)\.mod$/u.exec(url)?.[1]?.replace(/!([a-z])/gu, (_, letter: string) => letter.toUpperCase()) ?? [],
-      );
+      return rule.sources.flatMap(({ url }) => {
+        const release = /\/@v\/(.*)\.mod$/u.exec(url)?.[1];
+        if (!release) return [];
+        const version = release.replace(/!([a-z])/gu, (_, letter: string) => letter.toUpperCase());
+        const capture = captures.get(url);
+        const retractions = capture && rule.id.endsWith(".retracted") ? parseGoRetractions(capture.body) : [];
+        return [version, ...retractions.flatMap(({ low, high }) => [low, high])];
+      });
     case "cargo": {
       const body = captures.get(`https://crates.io/api/v1/crates/${pkg}`)?.body;
       return body ? (JSON.parse(body).versions as { num: string }[]).map(({ num }) => num) : [];
