@@ -196,13 +196,16 @@ registerHooks({
   load(url, context, nextLoad) {
     if (url.endsWith("/site-data/releases.js")) return {
       format: "module", shortCircuit: true,
-      source: ${JSON.stringify(`export async function readSiteReleaseLog() { return ${JSON.stringify(logs)}; }`)},
+      source: "export async function readSiteReleaseLog() { return JSON.parse(process.env.EBB_TIDE_TEST_FIXTURES).logs; }",
     };
     if (url.endsWith("/site-data/release.js")) return {
       format: "module", shortCircuit: true,
-      source: ${JSON.stringify(`export async function readSiteRelease({version}) {
-        return version === "2027.12.15" ? ${JSON.stringify([previous])} : ${JSON.stringify([current])};
-      }`)},
+      source: \`
+        export async function readSiteRelease({version}) {
+          const { previous, current } = JSON.parse(process.env.EBB_TIDE_TEST_FIXTURES);
+          return [version === "2027.12.15" ? previous : current];
+        }
+      \`,
     };
     return nextLoad(url, context);
   },
@@ -226,7 +229,10 @@ registerHooks({
         "b".repeat(64),
         ...args,
       ],
-      { encoding: "utf8" },
+      {
+        encoding: "utf8",
+        env: { ...process.env, EBB_TIDE_TEST_FIXTURES: JSON.stringify({ logs, previous, current }) },
+      },
     );
   const result = run("2028-02", "--release-repository", "fixture/example");
   assert.equal(result.status, 0, result.stderr);
