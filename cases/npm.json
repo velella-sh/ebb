@@ -2984,6 +2984,26 @@
       "purl": "pkg:npm/babel-eslint",
       "version": "0.0.0-0",
       "rules": []
+    },
+    {
+      "purl": "pkg:npm/abstract-leveldown",
+      "version": "0.0.0",
+      "rules": ["npm.package.abstract-leveldown.deprecated"]
+    },
+    {
+      "purl": "pkg:npm/abstract-leveldown",
+      "version": "8.0.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/acorn-dynamic-import",
+      "version": "1.0.0",
+      "rules": ["npm.package.acorn-dynamic-import.deprecated"]
+    },
+    {
+      "purl": "pkg:npm/acorn-dynamic-import",
+      "version": "0.0.0",
+      "rules": []
     }
   ]
 }

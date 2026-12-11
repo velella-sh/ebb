@@ -23133,6 +23133,18 @@
       "finalUrl": "https://raw.githubusercontent.com/velella-sh/ebb/aa5aa2e19314c73adbe384b0107dea48308d61cc/importer-evidence/registries-rest/2026-12-09/ca2f3db4c83dfc213279060ae44219b765c889cff40ae24a443d43329dde59fe"
     },
     {
+      "url": "https://raw.githubusercontent.com/velella-sh/ebb/b241781de85fb3b30d17c41cb023e88f5fbb7e0d/importer-evidence/npm-full/2026-12-11/296d6d7d8195220034ecf0e844e89c47251044137dbcf4ce6f9b8e7a5d9ef369.json",
+      "sha256": "296d6d7d8195220034ecf0e844e89c47251044137dbcf4ce6f9b8e7a5d9ef369",
+      "at": "2026-12-11",
+      "finalUrl": "https://raw.githubusercontent.com/velella-sh/ebb/b241781de85fb3b30d17c41cb023e88f5fbb7e0d/importer-evidence/npm-full/2026-12-11/296d6d7d8195220034ecf0e844e89c47251044137dbcf4ce6f9b8e7a5d9ef369.json"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/velella-sh/ebb/b241781de85fb3b30d17c41cb023e88f5fbb7e0d/importer-evidence/npm-full/2026-12-11/6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361.json",
+      "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+      "at": "2026-12-11",
+      "finalUrl": "https://raw.githubusercontent.com/velella-sh/ebb/b241781de85fb3b30d17c41cb023e88f5fbb7e0d/importer-evidence/npm-full/2026-12-11/6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361.json"
+    },
+    {
       "url": "https://raw.githubusercontent.com/velella-sh/ebb/b6b2351ffc4e80c6c50883e9b43b200b559f1808/importer-evidence/registries-rest/2026-12-09/42c774d04e0c430cee22dd3784698235da2e6a23d3d864de0844a6e530d4c4f9",
       "sha256": "42c774d04e0c430cee22dd3784698235da2e6a23d3d864de0844a6e530d4c4f9",
       "at": "2026-12-09",
@@ -25593,6 +25605,16 @@
       "at": "2026-12-09",
       "finalUrl": "https://registry.npmjs.org/@xan105%2fis/latest",
       "sha256": "465055a89c4696b07b030e988eeb47748b9cacdea42a1e4387de171b87661b44"
+    },
+    {
+      "url": "https://registry.npmjs.org/abstract-leveldown",
+      "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+      "at": "2026-12-11"
+    },
+    {
+      "url": "https://registry.npmjs.org/acorn-dynamic-import",
+      "sha256": "296d6d7d8195220034ecf0e844e89c47251044137dbcf4ce6f9b8e7a5d9ef369",
+      "at": "2026-12-11"
     },
     {
       "url": "https://registry.npmjs.org/acorn/latest",
@@ -186705,6 +186727,440 @@
         "url": "https://repo1.maven.org/maven2/org/hibernate/hibernate-validator/9.0.0.Beta2/hibernate-validator-9.0.0.Beta2.pom",
         "sha256": "f2fffb6c9cfdd31efb55f4ee316f6bd0545cb70a42cb68394dd944033baa192a",
         "pointer": "/project/distributionManagement/relocation"
+      }
+    ],
+    "npm.package.abstract-leveldown.deprecated": [
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/0.0.0/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/0.0.1/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/0.0.2/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/0.1.0/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/0.10.0/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/0.10.1/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/0.10.2/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/0.11.0/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/0.11.1/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/0.11.2/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/0.11.3/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/0.11.4/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/0.12.0/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/0.12.1/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/0.12.2/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/0.12.3/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/0.12.4/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/0.2.0/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/0.2.1/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/0.2.2/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/0.2.3/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/0.3.0/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/0.4.0-1/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/0.4.0/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/0.5.0/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/0.6.0/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/0.6.1/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/0.7.0/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/0.7.1/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/0.7.2/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/0.7.3/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/0.7.4/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/0.8.0/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/0.8.2/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/0.9.0/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/1.0.0/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/2.0.0/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/2.0.1/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/2.0.3/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/2.1.0/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/2.1.1/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/2.1.2/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/2.1.3/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/2.1.4/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/2.2.0/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/2.2.1/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/2.2.2/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/2.3.0/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/2.3.1/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/2.4.0/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/2.4.1/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/2.5.0/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/2.6.0/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/2.6.1/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/2.6.2/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/2.6.3/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/2.7.0/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/2.7.1/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/2.7.2/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/3.0.0/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/4.0.0/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/4.0.1/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/4.0.2/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/4.0.3/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/5.0.0/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/6.0.0/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/6.0.1/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/6.0.2/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/6.0.3/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/6.1.0/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/6.1.1/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/6.2.0/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/6.2.1/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/6.2.2/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/6.2.3/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/6.3.0/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/7.0.0/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/7.1.0/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/abstract-leveldown",
+        "sha256": "6367f4df534972e4897aba2eacacc7d462c8030e3893e1cbe26149fe6bb8e361",
+        "pointer": "/versions/7.2.0/deprecated"
+      }
+    ],
+    "npm.package.acorn-dynamic-import.deprecated": [
+      {
+        "url": "https://registry.npmjs.org/acorn-dynamic-import",
+        "sha256": "296d6d7d8195220034ecf0e844e89c47251044137dbcf4ce6f9b8e7a5d9ef369",
+        "pointer": "/versions/1.0.0/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/acorn-dynamic-import",
+        "sha256": "296d6d7d8195220034ecf0e844e89c47251044137dbcf4ce6f9b8e7a5d9ef369",
+        "pointer": "/versions/1.0.1/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/acorn-dynamic-import",
+        "sha256": "296d6d7d8195220034ecf0e844e89c47251044137dbcf4ce6f9b8e7a5d9ef369",
+        "pointer": "/versions/2.0.0/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/acorn-dynamic-import",
+        "sha256": "296d6d7d8195220034ecf0e844e89c47251044137dbcf4ce6f9b8e7a5d9ef369",
+        "pointer": "/versions/2.0.1/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/acorn-dynamic-import",
+        "sha256": "296d6d7d8195220034ecf0e844e89c47251044137dbcf4ce6f9b8e7a5d9ef369",
+        "pointer": "/versions/2.0.2/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/acorn-dynamic-import",
+        "sha256": "296d6d7d8195220034ecf0e844e89c47251044137dbcf4ce6f9b8e7a5d9ef369",
+        "pointer": "/versions/3.0.0/deprecated"
+      },
+      {
+        "url": "https://registry.npmjs.org/acorn-dynamic-import",
+        "sha256": "296d6d7d8195220034ecf0e844e89c47251044137dbcf4ce6f9b8e7a5d9ef369",
+        "pointer": "/versions/4.0.0/deprecated"
       }
     ],
     "npm.package.angular.platform-browser-dynamic.deprecated": [
