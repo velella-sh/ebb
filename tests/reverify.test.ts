@@ -51,11 +51,13 @@ test("reverification advances past same-day results and retries unpublished chan
   const pending = { [npmRule.id]: { day, pending: true as const } };
   assert.deepEqual(selectReviews(entries, pending, day, 1), [second]);
   assert.deepEqual(selectReviews(entries, pending, tomorrow, 1), [first]);
+  assert.deepEqual(selectReviews(entries, pending, tomorrow, 1, false), [second]);
   const published = { ...first, rule: { ...npmRule, provenance: { ...npmRule.provenance, reviewedAt: day } } };
   assert.deepEqual(selectReviews([published, second], pending, tomorrow, 1), [second]);
   const withdrawal = { [npmRule.id]: { day, withdrawal: "recorded-response-hash" } };
   assert.deepEqual(selectReviews(entries, withdrawal, day, 1), [second]);
   assert.deepEqual(selectReviews(entries, withdrawal, tomorrow, 1), [first]);
+  assert.deepEqual(selectReviews(entries, withdrawal, tomorrow, 1, false), [first]);
 });
 
 test("PyPI evidence replay requests the official JSON status representation", async () => {
