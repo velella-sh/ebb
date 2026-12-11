@@ -15,6 +15,8 @@ export interface FetchOptions {
   redirect?: "error" | "same-origin";
   /** Value for the `Accept` header, for sources that serve several formats from one URL. */
   accept?: string;
+  /** Refresh a previously cached response before retrying a request. */
+  refresh?: boolean;
   /**
    * When set, the request is POST with this UTF-8 body. Importers that need POST (for example the OSV
    * query API) pass a JSON string here; recordings key on the body so two POSTs to the same URL stay distinct.
