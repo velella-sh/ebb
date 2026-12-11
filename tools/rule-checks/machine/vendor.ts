@@ -273,7 +273,7 @@ function postgresMajor(range: string) {
 
 function postgresSupportClaim(rule: RegistryV2Rule, captures: ReadonlyMap<string, Capture>) {
   if (
-    rule.purl !== "pkg:generic/postgresql" ||
+    (rule.purl !== "pkg:generic/postgresql" && rule.purl !== "pkg:docker/library/postgres") ||
     !rule.deadline ||
     !["end-of-life", "scheduled-end-of-life"].some((event) => event === rule.event)
   )
