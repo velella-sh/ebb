@@ -2984,6 +2984,46 @@
       "purl": "pkg:npm/babel-eslint",
       "version": "0.0.0-0",
       "rules": []
+    },
+    {
+      "purl": "pkg:npm/antd",
+      "version": "0.0.1",
+      "rules": ["npm.package.antd.major-0.deprecated"]
+    },
+    {
+      "purl": "pkg:npm/antd",
+      "version": "0.1.0-pre",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/%40apollo/server",
+      "version": "4.0.0",
+      "rules": ["npm.package.apollo.server.major-4.deprecated"]
+    },
+    {
+      "purl": "pkg:npm/%40apollo/server",
+      "version": "3.0.0-alpha.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/%40alwaysmeticulous/cli",
+      "version": "1.0.0",
+      "rules": ["npm.package.alwaysmeticulous.cli.major-1.deprecated"]
+    },
+    {
+      "purl": "pkg:npm/%40alwaysmeticulous/cli",
+      "version": "1.0.0-alpha.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/%40alwaysmeticulous/common",
+      "version": "1.3.6",
+      "rules": ["npm.package.alwaysmeticulous.common.major-1.deprecated"]
+    },
+    {
+      "purl": "pkg:npm/%40alwaysmeticulous/common",
+      "version": "2.0.0-alpha.0",
+      "rules": []
     }
   ]
 }
