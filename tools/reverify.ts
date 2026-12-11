@@ -29,14 +29,22 @@ type RunRecord = {
 };
 type Entry = { rule: RegistryV2Rule; reviewDue: string };
 
-export function selectReviews<T extends Entry>(entries: readonly T[], prior: State, day: string, count: number) {
+export function selectReviews<T extends Entry>(
+  entries: readonly T[],
+  prior: State,
+  day: string,
+  count: number,
+  retryUnpublished = true,
+) {
   const cutoff = new Date(Date.parse(day) - Math.ceil(entries.length / count) * 86_400_000).toISOString().slice(0, 10);
   return entries
     .filter(({ rule }) => {
       const attempt = prior[rule.id];
       if (!attempt || attempt.day <= cutoff) return true;
       if (attempt.day >= day) return false;
-      return !!attempt.withdrawal || (!!attempt.pending && rule.provenance.reviewedAt < attempt.day);
+      return (
+        !!attempt.withdrawal || (retryUnpublished && !!attempt.pending && rule.provenance.reviewedAt < attempt.day)
+      );
     })
     .sort((a, b) => a.reviewDue.localeCompare(b.reviewDue) || a.rule.id.localeCompare(b.rule.id))
     .slice(0, count);
@@ -98,6 +106,7 @@ async function run() {
           prior,
           day,
           batchSize,
+          values.write ?? false,
         );
   const observe = evidenceReader(day);
   const locators = await optionalJson<Locators>("tools/vendor-drift/locators.json", {});
