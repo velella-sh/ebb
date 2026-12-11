@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastRun": 48374482472,
+  "lastRun": 48879150017,
   "events": [
     {
       "at": "2026-12-08T20:01:24.631Z",
@@ -51,10 +51,22 @@
         "publisher spike: github.com/charmbracelet",
         "publisher spike: go.opentelemetry.io/collector"
       ]
+    },
+    {
+      "at": "2026-12-11T21:43:59.500Z",
+      "run": "48879150017",
+      "event": "dropped",
+      "reasons": [
+        "source failure"
+      ]
+    },
+    {
+      "at": "2026-12-11T21:43:59.500Z",
+      "run": "48879150017",
+      "event": "held",
+      "reasons": [
+        "source failure"
+      ]
     }
-  ],
-  "pending": {
-    "hash": "8504ebe61aa366e4609d8ae776d0387a82fda10806b1e8aa3bb033c1667caf2d",
-    "confirmed": false
-  }
+  ]
 }
