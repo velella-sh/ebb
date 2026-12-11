@@ -8,7 +8,7 @@ import { parseVers, validateVersVersions, versContains } from "../../src/vers.js
 import { nugetVersions } from "../importers/nuget-deprecation.js";
 import { readRecording } from "../importers/recording.js";
 import { liveContext } from "../importers/run.js";
-import type { DraftRegistry } from "../importers/types.js";
+import type { DraftRegistry, FetchOptions } from "../importers/types.js";
 import { caseMatcher, type RuleCase } from "../rule-cases.js";
 import { matchingClaimReferences, recordsClaim, type Capture } from "../rule-checks/machine/claim.js";
 import { readGateEvidence, saveGateEvidence, type GateEvidence } from "../rule-checks/machine/recording.js";
@@ -74,10 +74,10 @@ export async function prepareRegistryEvidence(
   const live = liveContext();
   const context = {
     ...live,
-    async fetchText(url: string) {
+    async fetchText(url: string, options?: FetchOptions) {
       const prior = replies.get(url);
-      if (prior) return prior.body;
-      const body = await live.fetchText(url, { redirect: "error" });
+      if (prior && !options?.refresh) return prior.body;
+      const body = await live.fetchText(url, { ...options, redirect: "error" });
       replies.set(url, { url, body, sha256: sha256(body), at: day });
       return body;
     },
