@@ -17,15 +17,18 @@ export async function scanCheckpoint(inner: ImporterContext, directory: string, 
   const context: ImporterContext = {
     now,
     async fetchText(url, options) {
+      const { refresh, ...request } = options ?? {};
       const file = join(
         path,
         createHash("sha256")
-          .update(JSON.stringify([url, options]))
+          .update(JSON.stringify([url, options === undefined ? undefined : request]))
           .digest("hex"),
       );
-      const prior = await readFile(file).catch((error: NodeJS.ErrnoException) => {
-        if (error.code !== "ENOENT") throw error;
-      });
+      const prior = refresh
+        ? undefined
+        : await readFile(file).catch((error: NodeJS.ErrnoException) => {
+            if (error.code !== "ENOENT") throw error;
+          });
       if (prior !== undefined) {
         const text = prior[0] === 0x1f ? gunzipSync(prior).toString("utf8") : prior.toString("utf8");
         const { body, error } = JSON.parse(text) as { body?: string; error?: string };

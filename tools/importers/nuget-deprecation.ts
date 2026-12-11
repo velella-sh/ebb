@@ -2,7 +2,7 @@ import { setTimeout as sleep } from "node:timers/promises";
 import { formatVers, validateVersVersions, versionScheme } from "../../src/vers.js";
 import type { VersConstraint } from "../../src/vers.js";
 import { ImporterError, fetchJson } from "./types.js";
-import type { ImporterContext } from "./types.js";
+import type { FetchOptions, ImporterContext } from "./types.js";
 
 export const NUGET_REGISTRATION_BASE = "https://api.nuget.org/v3/registration5-gz-semver2";
 export const NUGET_PACKAGE_ID = /^[a-z0-9_][a-z0-9_.-]*$/i;
@@ -86,25 +86,46 @@ function deprecationOf(value: unknown): Deprecation | undefined {
 }
 
 // Follow discovered links on NuGet's official host, independently of the page path shape.
-async function pageItems(context: ImporterContext, page: RegistrationPage, root: string) {
+async function pageItems(context: ImporterContext, page: RegistrationPage, root: string, options: FetchOptions) {
   if (Array.isArray(page.items)) return { items: page.items, source: root };
   if (!page["@id"]) throw new Error(`Missing linked page for ${root}`);
   const url = new URL(page["@id"]);
   if (!url.href.startsWith(root.slice(0, -"index.json".length) + "page/") || url.username || url.password) {
     throw new Error(`Unexpected NuGet registration page: ${url.href}`);
   }
-  const response = await fetchJson<RegistrationPage>(context, url.href, { redirect: "error" });
+  const response = await fetchJson<RegistrationPage>(context, url.href, options);
   if (!Array.isArray(response.items)) throw new Error(`Missing items in NuGet registration page: ${url.href}`);
   return { items: response.items, source: url.href };
 }
 
 export async function nugetVersions(context: ImporterContext, id: string): Promise<Version[]> {
   const root = registrationUrl(id);
-  const index = await fetchJson<{ items?: RegistrationPage[] }>(context, root, { redirect: "error" });
+  try {
+    return await readNugetVersions(context, id, root, { redirect: "error" });
+  } catch (error) {
+    const pagePrefix = root.slice(0, -"index.json".length) + "page/";
+    if (
+      !(error instanceof ImporterError) ||
+      !error.message.startsWith(`GET ${pagePrefix}`) ||
+      !error.message.endsWith(" failed: HTTP 404")
+    )
+      throw error;
+    // NuGet can replace the last page when its version range grows.
+    return readNugetVersions(context, id, root, { redirect: "error", refresh: true });
+  }
+}
+
+async function readNugetVersions(
+  context: ImporterContext,
+  id: string,
+  root: string,
+  options: FetchOptions,
+): Promise<Version[]> {
+  const index = await fetchJson<{ items?: RegistrationPage[] }>(context, root, options);
   if (!Array.isArray(index.items)) throw new Error(`Missing NuGet registration pages: ${root}`);
   const versions: Version[] = [];
   for (const page of index.items) {
-    const { items, source } = await pageItems(context, page, root);
+    const { items, source } = await pageItems(context, page, root, options);
     for (const { catalogEntry } of items) {
       if (
         !catalogEntry ||
