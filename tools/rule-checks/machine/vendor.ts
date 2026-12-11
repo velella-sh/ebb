@@ -144,6 +144,7 @@ const googleRuntimeSchedules = [
   [googleFunctions, "https://cloud.google.com/functions/docs/runtime-support", "Deprecation"],
 ] as const;
 const postgresPolicy = "https://www.postgresql.org/support/versioning/";
+const rubyBranches = "https://www.ruby-lang.org/en/downloads/branches/";
 const susePolicy = "https://www.suse.com/lifecycle/";
 const alpinePolicy = "https://alpinelinux.org/releases/";
 const redisPolicy = "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/";
@@ -411,6 +412,18 @@ export function documentedVendorSuccessor(
   }
   if (purl !== rule.purl || !range) return false;
   if (vendorDistroSuccessor(rule, range, today, captures)) return true;
+  if (purl === "pkg:generic/ruby") {
+    const inventory = citedCapture(rule, rubyBranches, captures);
+    const branch = range.startsWith("vers:gem/") && minorBranch(range.replace("vers:gem/", "vers:semver/"));
+    if (!inventory || !branch || versContains(rule.vers, `${branch}.0`)) return false;
+    const entries = [
+      ...pageText(inventory.body).matchAll(
+        /\bRuby (\d+\.\d+) status: ([a-z ]{1,40}) release date: (\d{4}-\d{2}-\d{2})\b/gu,
+      ),
+    ].filter((entry) => entry[1] === branch);
+    const release = entries[0]?.[3];
+    return entries.length === 1 && entries[0]?.[2] === "normal maintenance" && isIsoDate(release) && release <= today;
+  }
   if (purl === "pkg:generic/sles") {
     const inventory = citedCapture(rule, susePolicy, captures);
     const branch = minorBranch(range);
