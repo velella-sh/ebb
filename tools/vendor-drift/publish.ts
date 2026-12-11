@@ -6,6 +6,7 @@ import { parseArgs } from "node:util";
 import { promisify } from "node:util";
 import { replayTimestamp } from "../archive-reference.js";
 import { loadRegistries } from "../check-sources.js";
+import { generatePredictions, predictionFile } from "../predict/generate.js";
 import { captureBody, evidenceReader, verifyRefresh } from "../refresh-evidence.js";
 import { limitFor } from "../safety/budget.js";
 import { compare, type Drift } from "./compare.js";
@@ -53,13 +54,14 @@ async function publishDates(
       }
     const result = await verifyRefresh(tree, candidates, archive.day, captures);
     if (!result.passed) throw new Error(JSON.stringify(result.gates));
+    await writeFile(join(tree, predictionFile), await generatePredictions(tree));
     const changelogPath = join(tree, "DATA-CHANGELOG.md");
     const changelog = await readFile(changelogPath, "utf8");
     const heading = "## Automated lifecycle refreshes";
     const notes = changes
       .map(
         ({ target, previous, observed }) =>
-          `- **Changed** \`${target.ruleId}\` (${target.line}) from ${previous ?? "no recorded date"} to ${observed}. [Vendor evidence](${source})`,
+          `- **Changed** [\`${target.ruleId}\`](https://velella.sh/ebb/api/v1/rules/${target.ruleId}.json) (${target.line}) from ${previous ?? "no recorded date"} to ${observed}. [Vendor evidence](${source})`,
       )
       .join("\n");
     const updated = changelog.includes(heading)
