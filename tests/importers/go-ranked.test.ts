@@ -63,8 +63,10 @@ test("drafts exact official deprecations, validates replacements, and adds only 
       checkedAt: drafts.observedAt,
     });
     assert.equal(rule.confidence, "likely");
+    assert.equal(rule.singleSource?.reason, "sole-publisher");
     assert.match(rule.confidenceNote ?? "", /author's go\.mod/);
-    assert.match(rule.sources[1]!.url, /^https:\/\/pkg\.go\.dev\//);
+    assert.equal(rule.sources.length, 1);
+    assert.match(rule.sources[0]!.url, /^https:\/\/proxy\.golang\.org\/.*\.mod$/u);
   }
 
   const sarama = drafts.rules.find((rule) => rule.id === "go.module.github.com.ibm.sarama.retracted")!;
