@@ -144,6 +144,7 @@ const googleRuntimeSchedules = [
   [googleFunctions, "https://cloud.google.com/functions/docs/runtime-support", "Deprecation"],
 ] as const;
 const postgresPolicy = "https://www.postgresql.org/support/versioning/";
+const susePolicy = "https://www.suse.com/lifecycle/";
 const alpinePolicy = "https://alpinelinux.org/releases/";
 const redisPolicy = "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/";
 const phpPolicy = "https://www.php.net/supported-versions.php";
@@ -410,6 +411,15 @@ export function documentedVendorSuccessor(
   }
   if (purl !== rule.purl || !range) return false;
   if (vendorDistroSuccessor(rule, range, today, captures)) return true;
+  if (purl === "pkg:generic/sles") {
+    const inventory = citedCapture(rule, susePolicy, captures);
+    const branch = minorBranch(range);
+    if (!inventory || !branch || !branch.startsWith("16.") || versContains(rule.vers, `${branch}.0`)) return false;
+    const label = `SUSE Linux Enterprise Server ${branch}`;
+    const start = exactTableCell(inventory.body, rule.id, "Releases", "FCS Date", label)?.dates;
+    const end = exactTableCell(inventory.body, rule.id, "Releases", "General Ends", label)?.dates;
+    return start?.length === 1 && end?.length === 1 && start[0]!.iso <= today && today <= end[0]!.iso;
+  }
   if (purl === "pkg:generic/php") {
     const inventory = citedCapture(rule, phpPolicy, captures);
     const branch = minorBranch(range);
