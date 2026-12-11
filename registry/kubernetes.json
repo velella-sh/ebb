@@ -25309,93 +25309,33 @@
         {
           "title": "Google Kubernetes Engine calendar, 1.34: extended support",
           "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
-          "accessedAt": "2026-12-09",
+          "accessedAt": "2026-12-11",
           "archivedAt": "2026-12-09",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/02f7ac33f3fd061515245b7ad6e27ad30b1e11f2afdc06a926abe87c25300167.snapshot"
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/66a37d0bc3f5c02d9225128226531ebff5e80777/importer-evidence/reverify/2026-12-09/e23962b4bc64fca3b3311f9ea6146ca8af12fe6268f993cd01dd33131547c5f2.snapshot"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@6",
+        "reviewedAt": "2026-12-11",
+        "reviewer": "ebb-gates@9",
         "reviewers": [
           "gemini-agent"
         ],
         "method": "imported",
         "importer": "managed-google-kubernetes",
         "checks": [
-          {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "rule-cases",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "source-reachable",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "archive-verified",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "purl-canonical",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "range-sane",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "no-conflict",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "no-duplicate",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "successor-valid",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "date-on-source",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates-authority@6"
-          }
+          { "check": "schema", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates-authority@9" }
         ]
       },
       "confidence": "confirmed",
@@ -25423,93 +25363,33 @@
         {
           "title": "Google Kubernetes Engine calendar, 1.34: standard support",
           "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
-          "accessedAt": "2026-12-09",
+          "accessedAt": "2026-12-11",
           "archivedAt": "2026-12-09",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/02f7ac33f3fd061515245b7ad6e27ad30b1e11f2afdc06a926abe87c25300167.snapshot"
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/66a37d0bc3f5c02d9225128226531ebff5e80777/importer-evidence/reverify/2026-12-09/e23962b4bc64fca3b3311f9ea6146ca8af12fe6268f993cd01dd33131547c5f2.snapshot"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@6",
+        "reviewedAt": "2026-12-11",
+        "reviewer": "ebb-gates@9",
         "reviewers": [
           "gemini-agent"
         ],
         "method": "imported",
         "importer": "managed-google-kubernetes",
         "checks": [
-          {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "rule-cases",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "source-reachable",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "archive-verified",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "purl-canonical",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "range-sane",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "no-conflict",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "no-duplicate",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "successor-valid",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "date-on-source",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates-authority@6"
-          }
+          { "check": "schema", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates-authority@9" }
         ]
       },
       "confidence": "confirmed",
@@ -25540,93 +25420,33 @@
         {
           "title": "Google Kubernetes Engine calendar, 1.35: extended support",
           "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
-          "accessedAt": "2026-12-09",
+          "accessedAt": "2026-12-11",
           "archivedAt": "2026-12-09",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/02f7ac33f3fd061515245b7ad6e27ad30b1e11f2afdc06a926abe87c25300167.snapshot"
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/66a37d0bc3f5c02d9225128226531ebff5e80777/importer-evidence/reverify/2026-12-09/e23962b4bc64fca3b3311f9ea6146ca8af12fe6268f993cd01dd33131547c5f2.snapshot"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@6",
+        "reviewedAt": "2026-12-11",
+        "reviewer": "ebb-gates@9",
         "reviewers": [
           "gemini-agent"
         ],
         "method": "imported",
         "importer": "managed-google-kubernetes",
         "checks": [
-          {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "rule-cases",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "source-reachable",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "archive-verified",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "purl-canonical",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "range-sane",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "no-conflict",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "no-duplicate",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "successor-valid",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "date-on-source",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates-authority@6"
-          }
+          { "check": "schema", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates-authority@9" }
         ]
       },
       "confidence": "confirmed",
@@ -25654,93 +25474,33 @@
         {
           "title": "Google Kubernetes Engine calendar, 1.35: standard support",
           "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
-          "accessedAt": "2026-12-09",
+          "accessedAt": "2026-12-11",
           "archivedAt": "2026-12-09",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/02f7ac33f3fd061515245b7ad6e27ad30b1e11f2afdc06a926abe87c25300167.snapshot"
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/66a37d0bc3f5c02d9225128226531ebff5e80777/importer-evidence/reverify/2026-12-09/e23962b4bc64fca3b3311f9ea6146ca8af12fe6268f993cd01dd33131547c5f2.snapshot"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@6",
+        "reviewedAt": "2026-12-11",
+        "reviewer": "ebb-gates@9",
         "reviewers": [
           "gemini-agent"
         ],
         "method": "imported",
         "importer": "managed-google-kubernetes",
         "checks": [
-          {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "rule-cases",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "source-reachable",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "archive-verified",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "purl-canonical",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "range-sane",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "no-conflict",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "no-duplicate",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "successor-valid",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "date-on-source",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates-authority@6"
-          }
+          { "check": "schema", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates-authority@9" }
         ]
       },
       "confidence": "confirmed",
@@ -25771,93 +25531,33 @@
         {
           "title": "Google Kubernetes Engine calendar, 1.36: extended support",
           "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
-          "accessedAt": "2026-12-09",
+          "accessedAt": "2026-12-11",
           "archivedAt": "2026-12-09",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/02f7ac33f3fd061515245b7ad6e27ad30b1e11f2afdc06a926abe87c25300167.snapshot"
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/66a37d0bc3f5c02d9225128226531ebff5e80777/importer-evidence/reverify/2026-12-09/e23962b4bc64fca3b3311f9ea6146ca8af12fe6268f993cd01dd33131547c5f2.snapshot"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@6",
+        "reviewedAt": "2026-12-11",
+        "reviewer": "ebb-gates@9",
         "reviewers": [
           "gemini-agent"
         ],
         "method": "imported",
         "importer": "managed-google-kubernetes",
         "checks": [
-          {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "rule-cases",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "source-reachable",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "archive-verified",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "purl-canonical",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "range-sane",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "no-conflict",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "no-duplicate",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "successor-valid",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "date-on-source",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates-authority@6"
-          }
+          { "check": "schema", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates-authority@9" }
         ]
       },
       "confidence": "confirmed",
@@ -25885,93 +25585,33 @@
         {
           "title": "Google Kubernetes Engine calendar, 1.36: standard support",
           "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
-          "accessedAt": "2026-12-09",
+          "accessedAt": "2026-12-11",
           "archivedAt": "2026-12-09",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/02f7ac33f3fd061515245b7ad6e27ad30b1e11f2afdc06a926abe87c25300167.snapshot"
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/66a37d0bc3f5c02d9225128226531ebff5e80777/importer-evidence/reverify/2026-12-09/e23962b4bc64fca3b3311f9ea6146ca8af12fe6268f993cd01dd33131547c5f2.snapshot"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@6",
+        "reviewedAt": "2026-12-11",
+        "reviewer": "ebb-gates@9",
         "reviewers": [
           "gemini-agent"
         ],
         "method": "imported",
         "importer": "managed-google-kubernetes",
         "checks": [
-          {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "rule-cases",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "source-reachable",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "archive-verified",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "purl-canonical",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "range-sane",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "no-conflict",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "no-duplicate",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "successor-valid",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "date-on-source",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates-authority@6"
-          }
+          { "check": "schema", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates-authority@9" }
         ]
       },
       "confidence": "confirmed",
@@ -26002,93 +25642,33 @@
         {
           "title": "Google Kubernetes Engine calendar, 1.37: extended support",
           "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
-          "accessedAt": "2026-12-09",
+          "accessedAt": "2026-12-11",
           "archivedAt": "2026-12-09",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/02f7ac33f3fd061515245b7ad6e27ad30b1e11f2afdc06a926abe87c25300167.snapshot"
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/66a37d0bc3f5c02d9225128226531ebff5e80777/importer-evidence/reverify/2026-12-09/e23962b4bc64fca3b3311f9ea6146ca8af12fe6268f993cd01dd33131547c5f2.snapshot"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@6",
+        "reviewedAt": "2026-12-11",
+        "reviewer": "ebb-gates@9",
         "reviewers": [
           "gemini-agent"
         ],
         "method": "imported",
         "importer": "managed-google-kubernetes",
         "checks": [
-          {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "rule-cases",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "source-reachable",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "archive-verified",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "purl-canonical",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "range-sane",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "no-conflict",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "no-duplicate",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "successor-valid",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "date-on-source",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates-authority@6"
-          }
+          { "check": "schema", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates-authority@9" }
         ]
       },
       "confidence": "confirmed",
@@ -26115,93 +25695,33 @@
         {
           "title": "Google Kubernetes Engine calendar, 1.37: standard support",
           "url": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
-          "accessedAt": "2026-12-09",
+          "accessedAt": "2026-12-11",
           "archivedAt": "2026-12-09",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/02f7ac33f3fd061515245b7ad6e27ad30b1e11f2afdc06a926abe87c25300167.snapshot"
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/66a37d0bc3f5c02d9225128226531ebff5e80777/importer-evidence/reverify/2026-12-09/e23962b4bc64fca3b3311f9ea6146ca8af12fe6268f993cd01dd33131547c5f2.snapshot"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@6",
+        "reviewedAt": "2026-12-11",
+        "reviewer": "ebb-gates@9",
         "reviewers": [
           "gemini-agent"
         ],
         "method": "imported",
         "importer": "managed-google-kubernetes",
         "checks": [
-          {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "rule-cases",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "source-reachable",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "archive-verified",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "purl-canonical",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "range-sane",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "no-conflict",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "no-duplicate",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "successor-valid",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "date-on-source",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates-authority@6"
-          }
+          { "check": "schema", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates@9" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-11", "tool": "ebb-gates-authority@9" }
         ]
       },
       "confidence": "confirmed",
