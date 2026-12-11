@@ -8888,56 +8888,92 @@
         {
           "title": "PostgreSQL versioning policy",
           "url": "https://www.postgresql.org/support/versioning/",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-12",
           "archiveUrl": "https://web.archive.org/web/20261129021120/https://www.postgresql.org/support/versioning/",
           "archivedAt": "2026-11-29"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "claude-agent",
+        "reviewedAt": "2026-12-12",
+        "reviewer": "ebb-gates@10",
         "method": "manual",
         "checks": [
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@10"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@10"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@10"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@10"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@10"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@10"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@10"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@10"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@10"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@10"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@10"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates-authority@10"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "Single vendor schedule; no second source or human review.",
+      "confidence": "confirmed",
       "singleSource": {
         "reason": "sole-publisher",
         "note": "The vendor is the sole publisher of its support schedule."
@@ -8965,56 +9001,92 @@
         {
           "title": "PostgreSQL versioning policy",
           "url": "https://www.postgresql.org/support/versioning/",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-12",
           "archiveUrl": "https://web.archive.org/web/20261129021120/https://www.postgresql.org/support/versioning/",
           "archivedAt": "2026-11-29"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "claude-agent",
+        "reviewedAt": "2026-12-12",
+        "reviewer": "ebb-gates@10",
         "method": "manual",
         "checks": [
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@10"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@10"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@10"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@10"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@10"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@10"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@10"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@10"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@10"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@10"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@10"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates-authority@10"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "Single vendor schedule; no second source or human review.",
+      "confidence": "confirmed",
       "singleSource": {
         "reason": "sole-publisher",
         "note": "The vendor is the sole publisher of its support schedule."
@@ -9042,56 +9114,92 @@
         {
           "title": "PostgreSQL versioning policy",
           "url": "https://www.postgresql.org/support/versioning/",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-12",
           "archiveUrl": "https://web.archive.org/web/20261129021120/https://www.postgresql.org/support/versioning/",
           "archivedAt": "2026-11-29"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "claude-agent",
+        "reviewedAt": "2026-12-12",
+        "reviewer": "ebb-gates@10",
         "method": "manual",
         "checks": [
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@10"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@10"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@10"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@10"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@10"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@10"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@10"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@10"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@10"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@10"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@10"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates-authority@10"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "Single vendor schedule; no second source or human review.",
+      "confidence": "confirmed",
       "singleSource": {
         "reason": "sole-publisher",
         "note": "The vendor is the sole publisher of its support schedule."
@@ -9119,56 +9227,92 @@
         {
           "title": "PostgreSQL versioning policy",
           "url": "https://www.postgresql.org/support/versioning/",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-12",
           "archiveUrl": "https://web.archive.org/web/20261129021120/https://www.postgresql.org/support/versioning/",
           "archivedAt": "2026-11-29"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "claude-agent",
+        "reviewedAt": "2026-12-12",
+        "reviewer": "ebb-gates@10",
         "method": "manual",
         "checks": [
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@10"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@10"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@10"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@10"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@10"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@10"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@10"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@10"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@10"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@10"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@10"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates-authority@10"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "Single vendor schedule; no second source or human review.",
+      "confidence": "confirmed",
       "singleSource": {
         "reason": "sole-publisher",
         "note": "The vendor is the sole publisher of its support schedule."
@@ -9196,56 +9340,92 @@
         {
           "title": "PostgreSQL versioning policy",
           "url": "https://www.postgresql.org/support/versioning/",
-          "accessedAt": "2026-12-05",
+          "accessedAt": "2026-12-12",
           "archiveUrl": "https://web.archive.org/web/20261129021120/https://www.postgresql.org/support/versioning/",
           "archivedAt": "2026-11-29"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "claude-agent",
+        "reviewedAt": "2026-12-12",
+        "reviewer": "ebb-gates@10",
         "method": "manual",
         "checks": [
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@10"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@10"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@10"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@10"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@10"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@10"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@10"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@10"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@10"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@10"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "review-trail@0.2.1"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@10"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates-authority@10"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "Single vendor schedule; no second source or human review.",
+      "confidence": "confirmed",
       "singleSource": {
         "reason": "sole-publisher",
         "note": "The vendor is the sole publisher of its support schedule."

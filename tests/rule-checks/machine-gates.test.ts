@@ -123,7 +123,7 @@ test("the versioned map covers both rule kinds and dated claims", () => {
     "no-duplicate",
     "successor-valid",
   ];
-  assert.equal(gateVersion, "ebb-gates@9");
+  assert.equal(gateVersion, "ebb-gates@10");
   for (const kind of Object.keys(gateSets) as (keyof typeof gateSets)[]) {
     assert.deepEqual(requiredGates(kind, {}), undated);
     assert.deepEqual(requiredGates(kind, { deadline: at }), [...undated, "date-on-source"]);
@@ -250,6 +250,7 @@ test("changes to gate logic require a new version and fingerprint", async () => 
     "tools/importers/adopt.ts",
   ];
   const digests: Record<string, string> = {
+    "ebb-gates@10": "226e6f243f84454665b21f054a20c3cc6c2cc6b0db7659b06e2ab3cffb96dd0e",
     "ebb-gates@9": "8278fb1f961d92d4be55f4afaa310f1478089bc13eff2bd601a8c74c6ce76c0a",
     "ebb-gates@8": "d8887015898c6f4d85c4fafa7839010aea8ae9e019d06eda29ccd0ee22d284e8",
     "ebb-gates@7": "ebbe27bf87a002a2ef17fa5a61fcac1bb05b4a8ecb2ccd697207cd6f4ab62025",
@@ -689,6 +690,7 @@ test("replays the recorded Docker, managed Kubernetes and removed feature-gate e
   const evaluate = await machineGates(".", rules, "2026-12-09");
   for (const id of [
     "container.postgres.eol-14-and-older",
+    "container.postgres.eol-15",
     "kubernetes.azure-aks.1-34",
     "kubernetes.amazon-eks.1-34",
     "kubernetes.managed.amazon-eks.1.34.0.extended",
