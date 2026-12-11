@@ -43,6 +43,21 @@ test("reverification prioritizes due dates and lets the remaining registry throu
   assert.deepEqual(selectReviews([later, oldest], { [npmRule.id]: { day: oldDay } }, day, 1), [later]);
 });
 
+test("reverification advances past same-day results and retries unpublished changes on a later day", () => {
+  const first = { rule: npmRule, reviewDue: "2026-12-09" };
+  const second = { rule: { ...npmRule, id: "later" }, reviewDue: "2026-12-31" };
+  const entries = [first, second];
+  const tomorrow = "2026-12-10";
+  const pending = { [npmRule.id]: { day, pending: true as const } };
+  assert.deepEqual(selectReviews(entries, pending, day, 1), [second]);
+  assert.deepEqual(selectReviews(entries, pending, tomorrow, 1), [first]);
+  const published = { ...first, rule: { ...npmRule, provenance: { ...npmRule.provenance, reviewedAt: day } } };
+  assert.deepEqual(selectReviews([published, second], pending, tomorrow, 1), [second]);
+  const withdrawal = { [npmRule.id]: { day, withdrawal: "recorded-response-hash" } };
+  assert.deepEqual(selectReviews(entries, withdrawal, day, 1), [second]);
+  assert.deepEqual(selectReviews(entries, withdrawal, tomorrow, 1), [first]);
+});
+
 test("PyPI evidence replay requests the official JSON status representation", async () => {
   const project = "https://pypi.org/simple/example/";
   const body = '{"name":"example","project-status":{"status":"archived"}}';
