@@ -6,6 +6,8 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { test } from "node:test";
 import { REGISTRY_V2_SCHEMA_VERSION, validateRegistryV2, type RegistryV2Rule } from "../../src/registry.js";
+import { readCalendars } from "../../tools/importers/managed-calendars.js";
+import { managedCalendarEvidence } from "../../tools/rule-checks/machine/managed.js";
 import { loadRegistries } from "../../tools/check-sources.js";
 import { gateSets, gateVersion, requiredGates } from "../../tools/rule-checks/gates.js";
 import { recordMachineTrail } from "../../tools/rule-checks/machine/backfill.js";
@@ -123,7 +125,7 @@ test("the versioned map covers both rule kinds and dated claims", () => {
     "no-duplicate",
     "successor-valid",
   ];
-  assert.equal(gateVersion, "ebb-gates@12");
+  assert.equal(gateVersion, "ebb-gates@13");
   for (const kind of Object.keys(gateSets) as (keyof typeof gateSets)[]) {
     assert.deepEqual(requiredGates(kind, {}), undated);
     assert.deepEqual(requiredGates(kind, { deadline: at }), [...undated, "date-on-source"]);
@@ -180,6 +182,26 @@ test("vendor support requires a distinct published and currently supported succe
   const nextDotnet = "vers:semver/>=10.0.0|<11.0.0";
   assert.equal(documentedVendorSuccessor(retired, retired.purl, nextDotnet, at, dotnetCaptures), true);
   assert.equal(documentedVendorSuccessor(retired, retired.purl, nextDotnet, "2026-10-10", dotnetCaptures), false);
+});
+
+test("a future support month verifies a released managed successor without verifying a deadline", async () => {
+  const product = "pkg:generic/aws-rds/mariadb";
+  const calendars = await readCalendars();
+  const calendar = calendars.find(({ purl }) => purl === product)!;
+  const table = calendar.tables[0]!;
+  const page = capture(
+    table.url,
+    `<table><tr>${table.headers.map((header) => `<th>${header}</th>`).join("")}</tr>` +
+      "<tr><td>MariaDB 11.8</td><td>6 August 2025</td><td>25 August 2025</td><td>June 2028</td>" +
+      "<td>June 2028</td></tr></table>",
+  );
+  const target = "vers:intdot/>=11.8|<11.9";
+  const old = rule(product, "vers:intdot/>=10.6|<10.7", table.url);
+  const evidence = managedCalendarEvidence([{ ...calendar, tables: [table] }], new Map([[table.url, page]]));
+  assert.equal(evidence.supported(old, target, at), true);
+  assert.equal(evidence.supported(old, target, "2025-08-24"), false);
+  assert.equal(evidence.supported(old, target, "2028-06-01"), false);
+  assert.equal(evidence.claim({ ...old, event: "end-of-support", vers: target, deadline: "2028-06-30" }), undefined);
 });
 
 test("Kubernetes removal evidence binds the API, removed version, release date and named successor", () => {
@@ -263,6 +285,7 @@ test("changes to gate logic require a new version and fingerprint", async () => 
     "tools/importers/adopt.ts",
   ];
   const digests: Record<string, string> = {
+    "ebb-gates@13": "9ed353ae497af94e8acc9ee81dcce06e84bc09d1f92b1a2ba356672b8b813b7b",
     "ebb-gates@12": "23bdf03b1744ee1379c4c538854233e2a15f55dd65d8a4c9fa3718ed84ce1bd8",
     "ebb-gates@11": "af8d7a812e78302a7b8c5cf6b59a6a9c4d150ea442a526744ccd0a85e4fe9f54",
     "ebb-gates@10": "226e6f243f84454665b21f054a20c3cc6c2cc6b0db7659b06e2ab3cffb96dd0e",
