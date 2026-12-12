@@ -3157,9 +3157,9 @@
     {
       "id": "nodejs.runtime.eol-24",
       "registry": "registry/nodejs.json",
-      "source": "https://github.com/nodejs/Release/blob/main/schedule.json",
+      "source": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json",
       "class": "vendor-locator",
-      "evidence": "The evidence locator targets an existing claim. There is no verified release-enumerating importer for this rule."
+      "evidence": "Official Release Working Group schedule. The /v24/end locator and the publisher-pinned schedule verify the deadline."
     },
     {
       "id": "nodejs.runtime.eol-26",

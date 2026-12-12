@@ -1810,10 +1810,6 @@
           "line": "v22"
         },
         {
-          "ruleId": "nodejs.runtime.eol-24",
-          "line": "v24"
-        },
-        {
           "ruleId": "nodejs.runtime.eol-26",
           "line": "v26"
         },
@@ -2934,6 +2930,10 @@
       "kind": "json-pointer",
       "pointer": "/{line}/end",
       "targets": [
+        {
+          "ruleId": "nodejs.runtime.eol-24",
+          "line": "v24"
+        },
         {
           "ruleId": "nodejs.runtime.eol-20",
           "line": "v20"
