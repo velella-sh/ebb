@@ -128,6 +128,8 @@ function angularSupportClaim(rule: RegistryV2Rule, captures: ReadonlyMap<string,
 }
 
 const appService = "pkg:generic/azure-app-service/dotnet";
+const entityFrameworkSupport =
+  "https://raw.githubusercontent.com/dotnet/EntityFramework.Docs/live/entity-framework/efcore-and-ef6/support.md";
 const dotnetIndex = "https://raw.githubusercontent.com/dotnet/core/main/release-notes/releases-index.json";
 const appPolicy = "https://learn.microsoft.com/en-us/azure/app-service/language-support-policy";
 const appQuickstart = "https://learn.microsoft.com/en-us/azure/app-service/quickstart-dotnetcore";
@@ -316,6 +318,23 @@ function dotnetSupportClaim(rule: RegistryV2Rule, captures: ReadonlyMap<string, 
   return {
     location: `${index.url}: .NET ${channel} | End of support: ${end}`,
     date: end === rule.deadline,
+    authoritative: true,
+  };
+}
+
+function entityFrameworkSupportClaim(rule: RegistryV2Rule, captures: ReadonlyMap<string, Capture>) {
+  if (rule.purl !== "pkg:nuget/EntityFramework" || rule.event !== "end-of-support" || rule.deadline) return;
+  const line = /^vers:nuget\/>=6\.(\d+)\.0\|<6\.(\d+)\.0-0$/u.exec(rule.vers);
+  if (!line || Number(line[2]) !== Number(line[1]) + 1) return;
+  const policy = citedCapture(rule, entityFrameworkSupport, captures, true);
+  if (!policy) return;
+  const claims = [
+    ...policy.body.matchAll(/^Versions (6\.\d+(?:(?:,|, and| and) 6\.\d+)*) are no longer supported\.$/gmu),
+  ];
+  if (claims.length !== 1 || !claims[0]?.[1]?.match(/6\.\d+/gu)?.includes(`6.${line[1]}`)) return;
+  return {
+    location: `${policy.url}: Entity Framework 6.${line[1]} is no longer supported`,
+    date: false,
     authoritative: true,
   };
 }
@@ -545,6 +564,7 @@ export function vendorClaim(
     angularSupportClaim(rule, captures) ??
     appServiceSupportClaim(rule, captures) ??
     dotnetSupportClaim(rule, captures) ??
+    entityFrameworkSupportClaim(rule, captures) ??
     lambdaSupportClaim(rule, captures) ??
     googleFunctionsClaim(rule, captures) ??
     postgresSupportClaim(rule, captures) ??
