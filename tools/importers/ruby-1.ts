@@ -58,11 +58,14 @@ function parseBranches(body: string): unknown[] | undefined {
 }
 
 function draft(branch: Branch, eol: string, next: string, replacement: string | undefined): DraftRule {
+  const [major, minor, patch] = segments(branch.name);
+  const nextMinor = `${major}.${minor! + 1}`;
+  const upper = patch === undefined && compareNames(nextMinor, next) < 0 ? nextMinor : next;
   return {
     id: `ruby.runtime.eol-${branch.name}`,
     ecosystem: "ruby",
     purl: "pkg:generic/ruby",
-    vers: `vers:gem/>=${lowerBound(branch.name)}|<${lowerBound(next)}`,
+    vers: `vers:gem/>=${lowerBound(branch.name)}|<${lowerBound(upper)}`,
     event: "end-of-life",
     title: `Ruby ${branch.name} is end-of-life`,
     summary: branch.security
