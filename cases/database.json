@@ -972,6 +972,51 @@
     },
     {
       "purl": "pkg:generic/aws-rds/mariadb",
+      "version": "10.11.13",
+      "rules": ["database.managed.aws-rds.mariadb.10.11.13.standard"]
+    },
+    {
+      "purl": "pkg:generic/aws-rds/mariadb",
+      "version": "10.11.14",
+      "rules": ["database.managed.aws-rds.mariadb.10.11.14.standard"]
+    },
+    {
+      "purl": "pkg:generic/aws-rds/mariadb",
+      "version": "10.11.15",
+      "rules": ["database.managed.aws-rds.mariadb.10.11.15.standard"]
+    },
+    {
+      "purl": "pkg:generic/aws-rds/mariadb",
+      "version": "10.6.25",
+      "rules": ["database.managed.aws-rds.mariadb.10.6.25.standard", "database.managed.aws-rds.mariadb.10.6.standard"]
+    },
+    {
+      "purl": "pkg:generic/aws-rds/mariadb",
+      "version": "10.6.27",
+      "rules": ["database.managed.aws-rds.mariadb.10.6.27.standard", "database.managed.aws-rds.mariadb.10.6.standard"]
+    },
+    {
+      "purl": "pkg:generic/aws-rds/mariadb",
+      "version": "10.6.28",
+      "rules": ["database.managed.aws-rds.mariadb.10.6.28.standard", "database.managed.aws-rds.mariadb.10.6.standard"]
+    },
+    {
+      "purl": "pkg:generic/aws-rds/mariadb",
+      "version": "11.4.7",
+      "rules": ["database.managed.aws-rds.mariadb.11.4.7.standard"]
+    },
+    {
+      "purl": "pkg:generic/aws-rds/mariadb",
+      "version": "11.4.8",
+      "rules": ["database.managed.aws-rds.mariadb.11.4.8.standard"]
+    },
+    {
+      "purl": "pkg:generic/aws-rds/mariadb",
+      "version": "11.4.9",
+      "rules": ["database.managed.aws-rds.mariadb.11.4.9.standard"]
+    },
+    {
+      "purl": "pkg:generic/aws-rds/mariadb",
       "version": "11.8.3",
       "rules": ["database.managed.aws-rds.mariadb.11.8.3.standard"]
     },

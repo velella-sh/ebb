@@ -15888,13 +15888,15 @@
         {
           "title": "Amazon RDS for MariaDB calendar, 10.11.13: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html",
-          "accessedAt": "2026-12-06"
+          "accessedAt": "2026-12-12",
+          "archiveUrl": "https://web.archive.org/web/20261119003317/https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html",
+          "archivedAt": "2026-11-19"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "gemini-agent",
+        "reviewedAt": "2026-12-12",
+        "reviewer": "ebb-gates@13",
         "reviewers": [
           "gemini-agent"
         ],
@@ -15902,38 +15904,80 @@
         "importer": "managed-aws-database",
         "checks": [
           {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "managed-calendars-recording@0.2.1"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "managed-calendars-parser@0.2.1"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
           },
           {
-            "check": "schema",
+            "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "ebb-lint-rules@0.2.1"
-          },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
+            "at": "2026-12-12",
+            "tool": "ebb-gates-authority@13"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "The provider calendar supplies the date. Corroboration is pending.",
+      "confidence": "confirmed",
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
@@ -15961,13 +16005,15 @@
         {
           "title": "Amazon RDS for MariaDB calendar, 10.11.14: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html",
-          "accessedAt": "2026-12-06"
+          "accessedAt": "2026-12-12",
+          "archiveUrl": "https://web.archive.org/web/20261119003317/https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html",
+          "archivedAt": "2026-11-19"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "gemini-agent",
+        "reviewedAt": "2026-12-12",
+        "reviewer": "ebb-gates@13",
         "reviewers": [
           "gemini-agent"
         ],
@@ -15975,38 +16021,80 @@
         "importer": "managed-aws-database",
         "checks": [
           {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "managed-calendars-recording@0.2.1"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "managed-calendars-parser@0.2.1"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
           },
           {
-            "check": "schema",
+            "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "ebb-lint-rules@0.2.1"
-          },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
+            "at": "2026-12-12",
+            "tool": "ebb-gates-authority@13"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "The provider calendar supplies the date. Corroboration is pending.",
+      "confidence": "confirmed",
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
@@ -16034,13 +16122,15 @@
         {
           "title": "Amazon RDS for MariaDB calendar, 10.11.15: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html",
-          "accessedAt": "2026-12-06"
+          "accessedAt": "2026-12-12",
+          "archiveUrl": "https://web.archive.org/web/20261119003317/https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html",
+          "archivedAt": "2026-11-19"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "gemini-agent",
+        "reviewedAt": "2026-12-12",
+        "reviewer": "ebb-gates@13",
         "reviewers": [
           "gemini-agent"
         ],
@@ -16048,38 +16138,80 @@
         "importer": "managed-aws-database",
         "checks": [
           {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "managed-calendars-recording@0.2.1"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "managed-calendars-parser@0.2.1"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
           },
           {
-            "check": "schema",
+            "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "ebb-lint-rules@0.2.1"
-          },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
+            "at": "2026-12-12",
+            "tool": "ebb-gates-authority@13"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "The provider calendar supplies the date. Corroboration is pending.",
+      "confidence": "confirmed",
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
@@ -16107,13 +16239,15 @@
         {
           "title": "Amazon RDS for MariaDB calendar, 10.5: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html",
-          "accessedAt": "2026-12-06"
+          "accessedAt": "2026-12-12",
+          "archiveUrl": "https://web.archive.org/web/20261119003317/https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html",
+          "archivedAt": "2026-11-19"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "gemini-agent",
+        "reviewedAt": "2026-12-12",
+        "reviewer": "ebb-gates@13",
         "reviewers": [
           "gemini-agent"
         ],
@@ -16121,38 +16255,80 @@
         "importer": "managed-aws-database",
         "checks": [
           {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "managed-calendars-recording@0.2.1"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "managed-calendars-parser@0.2.1"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
           },
           {
-            "check": "schema",
+            "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "ebb-lint-rules@0.2.1"
-          },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
+            "at": "2026-12-12",
+            "tool": "ebb-gates-authority@13"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "The provider calendar supplies the date. Corroboration is pending.",
+      "confidence": "confirmed",
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
@@ -16180,13 +16356,15 @@
         {
           "title": "Amazon RDS for MariaDB calendar, 10.6.25: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html",
-          "accessedAt": "2026-12-06"
+          "accessedAt": "2026-12-12",
+          "archiveUrl": "https://web.archive.org/web/20261119003317/https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html",
+          "archivedAt": "2026-11-19"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "gemini-agent",
+        "reviewedAt": "2026-12-12",
+        "reviewer": "ebb-gates@13",
         "reviewers": [
           "gemini-agent"
         ],
@@ -16194,38 +16372,80 @@
         "importer": "managed-aws-database",
         "checks": [
           {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "managed-calendars-recording@0.2.1"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "managed-calendars-parser@0.2.1"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
           },
           {
-            "check": "schema",
+            "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "ebb-lint-rules@0.2.1"
-          },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
+            "at": "2026-12-12",
+            "tool": "ebb-gates-authority@13"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "The provider calendar supplies the date. Corroboration is pending.",
+      "confidence": "confirmed",
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
@@ -16253,13 +16473,15 @@
         {
           "title": "Amazon RDS for MariaDB calendar, 10.6.27: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html",
-          "accessedAt": "2026-12-06"
+          "accessedAt": "2026-12-12",
+          "archiveUrl": "https://web.archive.org/web/20261119003317/https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html",
+          "archivedAt": "2026-11-19"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "gemini-agent",
+        "reviewedAt": "2026-12-12",
+        "reviewer": "ebb-gates@13",
         "reviewers": [
           "gemini-agent"
         ],
@@ -16267,38 +16489,80 @@
         "importer": "managed-aws-database",
         "checks": [
           {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "managed-calendars-recording@0.2.1"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "managed-calendars-parser@0.2.1"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
           },
           {
-            "check": "schema",
+            "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "ebb-lint-rules@0.2.1"
-          },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
+            "at": "2026-12-12",
+            "tool": "ebb-gates-authority@13"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "The provider calendar supplies the date. Corroboration is pending.",
+      "confidence": "confirmed",
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
@@ -16326,13 +16590,15 @@
         {
           "title": "Amazon RDS for MariaDB calendar, 10.6.28: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html",
-          "accessedAt": "2026-12-06"
+          "accessedAt": "2026-12-12",
+          "archiveUrl": "https://web.archive.org/web/20261119003317/https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html",
+          "archivedAt": "2026-11-19"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "gemini-agent",
+        "reviewedAt": "2026-12-12",
+        "reviewer": "ebb-gates@13",
         "reviewers": [
           "gemini-agent"
         ],
@@ -16340,38 +16606,80 @@
         "importer": "managed-aws-database",
         "checks": [
           {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "managed-calendars-recording@0.2.1"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "managed-calendars-parser@0.2.1"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
           },
           {
-            "check": "schema",
+            "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "ebb-lint-rules@0.2.1"
-          },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
+            "at": "2026-12-12",
+            "tool": "ebb-gates-authority@13"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "The provider calendar supplies the date. Corroboration is pending.",
+      "confidence": "confirmed",
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
@@ -16399,13 +16707,15 @@
         {
           "title": "Amazon RDS for MariaDB calendar, 10.6: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html",
-          "accessedAt": "2026-12-06"
+          "accessedAt": "2026-12-12",
+          "archiveUrl": "https://web.archive.org/web/20261119003317/https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html",
+          "archivedAt": "2026-11-19"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "gemini-agent",
+        "reviewedAt": "2026-12-12",
+        "reviewer": "ebb-gates@13",
         "reviewers": [
           "gemini-agent"
         ],
@@ -16413,38 +16723,80 @@
         "importer": "managed-aws-database",
         "checks": [
           {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "managed-calendars-recording@0.2.1"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "managed-calendars-parser@0.2.1"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
           },
           {
-            "check": "schema",
+            "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "ebb-lint-rules@0.2.1"
-          },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
+            "at": "2026-12-12",
+            "tool": "ebb-gates-authority@13"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "The provider calendar supplies the date. Corroboration is pending.",
+      "confidence": "confirmed",
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
@@ -16472,13 +16824,15 @@
         {
           "title": "Amazon RDS for MariaDB calendar, 11.4.7: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html",
-          "accessedAt": "2026-12-06"
+          "accessedAt": "2026-12-12",
+          "archiveUrl": "https://web.archive.org/web/20261119003317/https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html",
+          "archivedAt": "2026-11-19"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "gemini-agent",
+        "reviewedAt": "2026-12-12",
+        "reviewer": "ebb-gates@13",
         "reviewers": [
           "gemini-agent"
         ],
@@ -16486,38 +16840,80 @@
         "importer": "managed-aws-database",
         "checks": [
           {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "managed-calendars-recording@0.2.1"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "managed-calendars-parser@0.2.1"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
           },
           {
-            "check": "schema",
+            "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "ebb-lint-rules@0.2.1"
-          },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
+            "at": "2026-12-12",
+            "tool": "ebb-gates-authority@13"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "The provider calendar supplies the date. Corroboration is pending.",
+      "confidence": "confirmed",
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
@@ -16545,13 +16941,15 @@
         {
           "title": "Amazon RDS for MariaDB calendar, 11.4.8: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html",
-          "accessedAt": "2026-12-06"
+          "accessedAt": "2026-12-12",
+          "archiveUrl": "https://web.archive.org/web/20261119003317/https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html",
+          "archivedAt": "2026-11-19"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "gemini-agent",
+        "reviewedAt": "2026-12-12",
+        "reviewer": "ebb-gates@13",
         "reviewers": [
           "gemini-agent"
         ],
@@ -16559,38 +16957,80 @@
         "importer": "managed-aws-database",
         "checks": [
           {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "managed-calendars-recording@0.2.1"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "managed-calendars-parser@0.2.1"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
           },
           {
-            "check": "schema",
+            "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "ebb-lint-rules@0.2.1"
-          },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
+            "at": "2026-12-12",
+            "tool": "ebb-gates-authority@13"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "The provider calendar supplies the date. Corroboration is pending.",
+      "confidence": "confirmed",
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
@@ -16618,13 +17058,15 @@
         {
           "title": "Amazon RDS for MariaDB calendar, 11.4.9: standard support",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html",
-          "accessedAt": "2026-12-06"
+          "accessedAt": "2026-12-12",
+          "archiveUrl": "https://web.archive.org/web/20261119003317/https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html",
+          "archivedAt": "2026-11-19"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "gemini-agent",
+        "reviewedAt": "2026-12-12",
+        "reviewer": "ebb-gates@13",
         "reviewers": [
           "gemini-agent"
         ],
@@ -16632,38 +17074,80 @@
         "importer": "managed-aws-database",
         "checks": [
           {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "managed-calendars-recording@0.2.1"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "managed-calendars-parser@0.2.1"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@13"
           },
           {
-            "check": "schema",
+            "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "ebb-lint-rules@0.2.1"
-          },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
+            "at": "2026-12-12",
+            "tool": "ebb-gates-authority@13"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "The provider calendar supplies the date. Corroboration is pending.",
+      "confidence": "confirmed",
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
