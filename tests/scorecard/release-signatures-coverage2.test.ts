@@ -153,7 +153,11 @@ test("check-cutoff verifies the pinned originals and every existing signature bu
   const verified = some.commands.filter((line) => line.startsWith("cosign verify-blob"));
   assert.equal(verified.length, 2);
   assert.ok(verified.every((line) => line.includes("sign-release-assets.yml@refs/heads/main")));
-  assert.ok(verified.every((line) => line.includes("https://token.actions.githubusercontent.com")));
+  assert.ok(
+    verified.every((line) =>
+      /--certificate-oidc-issuer\s+https:\/\/token\.actions\.githubusercontent\.com(\s|$)/.test(line),
+    ),
+  );
   assert.ok(some.commands.some((line) => line.includes(`--pattern ${bundle(names[1]!)}`)));
 });
 
