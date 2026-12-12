@@ -2902,15 +2902,15 @@
         {
           "title": "connectrpc.com/connect v1.21.1 go.mod",
           "url": "https://proxy.golang.org/connectrpc.com/connect/@v/v1.21.1.mod",
-          "accessedAt": "2026-12-09",
-          "archiveUrl": "https://raw.githubusercontent.com/connectrpc/connect-go/c4ad2c43b27f9614d1ec130bad99ac8cc35f6130/go.mod",
-          "archivedAt": "2026-10-14"
+          "accessedAt": "2026-12-12",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/efb6a30d1a901a229ce47a500476f8bdba7c11d6/importer-evidence/registries-rest/2026-12-12/42d499a1e3c383c509854ebf6f19f5824f176fd1a43a3e71a14d25b965c24f8d",
+          "archivedAt": "2026-12-12"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@5",
+        "reviewedAt": "2026-12-12",
+        "reviewer": "ebb-gates@12",
         "reviewers": [
           "codex-agent"
         ],
@@ -2921,76 +2921,77 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@5"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@5"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@5"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@5"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@5"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@5"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@5"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@5"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@5"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@5"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates-authority@5"
+            "at": "2026-12-12",
+            "tool": "ebb-gates-authority@12"
           }
         ]
       },
       "confidence": "confirmed",
+      "confidenceNote": "The author's go.mod supplies the lifecycle notice.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://proxy.golang.org/connectrpc.com/connect/@v/v1.21.1.mod",
-        "checkedAt": "2026-12-05"
+        "checkedAt": "2026-12-12"
       },
       "noSuccessor": {
         "reason": "vendor-names-none",
@@ -3014,15 +3015,15 @@
         {
           "title": "connectrpc.com/grpchealth v1.5.0 go.mod",
           "url": "https://proxy.golang.org/connectrpc.com/grpchealth/@v/v1.5.0.mod",
-          "accessedAt": "2026-12-09",
-          "archiveUrl": "https://raw.githubusercontent.com/connectrpc/grpchealth-go/371aedad91aa7575d1d48e0e1439fb241be90b70/go.mod",
-          "archivedAt": "2026-04-20"
+          "accessedAt": "2026-12-12",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/efb6a30d1a901a229ce47a500476f8bdba7c11d6/importer-evidence/registries-rest/2026-12-12/cc5ba36c901ddceb1b5e99cb377b1375f00a3d58e180e341d01ab99c10a6d05b",
+          "archivedAt": "2026-12-12"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@5",
+        "reviewedAt": "2026-12-12",
+        "reviewer": "ebb-gates@12",
         "reviewers": [
           "codex-agent"
         ],
@@ -3033,76 +3034,77 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@5"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@5"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@5"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@5"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@5"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@5"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@5"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@5"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@5"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@5"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates-authority@5"
+            "at": "2026-12-12",
+            "tool": "ebb-gates-authority@12"
           }
         ]
       },
       "confidence": "confirmed",
+      "confidenceNote": "The author's go.mod supplies the lifecycle notice.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://proxy.golang.org/connectrpc.com/grpchealth/@v/v1.5.0.mod",
-        "checkedAt": "2026-12-05"
+        "checkedAt": "2026-12-12"
       },
       "noSuccessor": {
         "reason": "vendor-names-none",
@@ -3124,17 +3126,17 @@
       "severity": "medium",
       "sources": [
         {
-          "title": "github.com/anacrolix/torrent v1.64.0 go.mod",
-          "url": "https://proxy.golang.org/github.com/anacrolix/torrent/@v/v1.64.0.mod",
-          "accessedAt": "2026-12-09",
-          "archiveUrl": "https://raw.githubusercontent.com/anacrolix/torrent/f75c3e3c4cb0fc9948148911add42ee543fa6079/go.mod",
-          "archivedAt": "2026-11-30"
+          "title": "github.com/anacrolix/torrent v1.66.0 go.mod",
+          "url": "https://proxy.golang.org/github.com/anacrolix/torrent/@v/v1.66.0.mod",
+          "accessedAt": "2026-12-12",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/efb6a30d1a901a229ce47a500476f8bdba7c11d6/importer-evidence/registries-rest/2026-12-12/32e4ecbb251ba16998b097df608b2915ef830f963b46c49dd067461af8ee9e5c",
+          "archivedAt": "2026-12-12"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@5",
+        "reviewedAt": "2026-12-12",
+        "reviewer": "ebb-gates@12",
         "reviewers": [
           "codex-agent"
         ],
@@ -3145,80 +3147,81 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@5"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@5"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@5"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@5"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@5"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@5"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@5"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@5"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@5"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@5"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates-authority@5"
+            "at": "2026-12-12",
+            "tool": "ebb-gates-authority@12"
           }
         ]
       },
       "confidence": "confirmed",
+      "confidenceNote": "The author's go.mod supplies the lifecycle notice.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
-        "source": "https://proxy.golang.org/github.com/anacrolix/torrent/@v/v1.64.0.mod",
-        "checkedAt": "2026-12-05"
+        "source": "https://proxy.golang.org/github.com/anacrolix/torrent/@v/v1.66.0.mod",
+        "checkedAt": "2026-12-12"
       },
       "noSuccessor": {
         "reason": "vendor-names-none",
-        "source": "https://proxy.golang.org/github.com/anacrolix/torrent/@v/v1.64.0.mod"
+        "source": "https://proxy.golang.org/github.com/anacrolix/torrent/@v/v1.66.0.mod"
       },
       "singleSource": {
         "reason": "sole-publisher",
@@ -3238,15 +3241,15 @@
         {
           "title": "github.com/anchore/syft v1.57.2 go.mod",
           "url": "https://proxy.golang.org/github.com/anchore/syft/@v/v1.57.2.mod",
-          "accessedAt": "2026-12-09",
-          "archiveUrl": "https://raw.githubusercontent.com/anchore/syft/1a72047fd46c72e0a12ee77e24b23d2316753d08/go.mod",
-          "archivedAt": "2026-11-16"
+          "accessedAt": "2026-12-12",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/efb6a30d1a901a229ce47a500476f8bdba7c11d6/importer-evidence/registries-rest/2026-12-12/ffd5565927383401d5f79a9c5f4d77795706d3116b38ff13e7c77447b5434d3a",
+          "archivedAt": "2026-12-12"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@5",
+        "reviewedAt": "2026-12-12",
+        "reviewer": "ebb-gates@12",
         "reviewers": [
           "codex-agent"
         ],
@@ -3257,76 +3260,77 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@5"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@5"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@5"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@5"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@5"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@5"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@5"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@5"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@5"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@5"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates-authority@5"
+            "at": "2026-12-12",
+            "tool": "ebb-gates-authority@12"
           }
         ]
       },
       "confidence": "confirmed",
+      "confidenceNote": "The author's go.mod supplies the lifecycle notice.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://proxy.golang.org/github.com/anchore/syft/@v/v1.57.2.mod",
-        "checkedAt": "2026-12-05"
+        "checkedAt": "2026-12-12"
       },
       "noSuccessor": {
         "reason": "vendor-names-none",
@@ -3350,15 +3354,15 @@
         {
           "title": "github.com/andybalholm/brotli v1.3.0 go.mod",
           "url": "https://proxy.golang.org/github.com/andybalholm/brotli/@v/v1.3.0.mod",
-          "accessedAt": "2026-12-09",
-          "archiveUrl": "https://raw.githubusercontent.com/andybalholm/brotli/2318d8ea58d8bb5b9c46ca727cc3cbd5c59e1ff2/go.mod",
-          "archivedAt": "2026-11-09"
+          "accessedAt": "2026-12-12",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/efb6a30d1a901a229ce47a500476f8bdba7c11d6/importer-evidence/registries-rest/2026-12-12/9836ed7059e6b6be9d42e666c866deea8646d5815216fcf6216966074744cb1f",
+          "archivedAt": "2026-12-12"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@5",
+        "reviewedAt": "2026-12-12",
+        "reviewer": "ebb-gates@12",
         "reviewers": [
           "codex-agent"
         ],
@@ -3369,76 +3373,77 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@5"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@5"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@5"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@5"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@5"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@5"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@5"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@5"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@5"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@5"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates-authority@5"
+            "at": "2026-12-12",
+            "tool": "ebb-gates-authority@12"
           }
         ]
       },
       "confidence": "confirmed",
+      "confidenceNote": "The author's go.mod supplies the lifecycle notice.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://proxy.golang.org/github.com/andybalholm/brotli/@v/v1.3.0.mod",
-        "checkedAt": "2026-12-05"
+        "checkedAt": "2026-12-12"
       },
       "noSuccessor": {
         "reason": "vendor-names-none",
@@ -24409,6 +24414,1096 @@
           "kind": "alternative"
         }
       ]
+    },
+    {
+      "id": "go.module.github.com.datadog.dd.trace.go.contrib.envoyproxy.go.control.plane.v2.retracted",
+      "ecosystem": "go",
+      "purl": "pkg:golang/github.com/datadog/dd-trace-go/contrib/envoyproxy/go-control-plane/v2",
+      "vers": "vers:golang/v2.12.0-dev",
+      "event": "deprecated",
+      "title": "github.com/DataDog/dd-trace-go/contrib/envoyproxy/go-control-plane/v2 versions retracted by its author",
+      "summary": "v2.12.0-dev: An accidental squash merge orphaned this tag. v2.12.0-dev.1 replaces it..",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "github.com/DataDog/dd-trace-go/contrib/envoyproxy/go-control-plane/v2 v2.12.0 go.mod",
+          "url": "https://proxy.golang.org/github.com/!data!dog/dd-trace-go/contrib/envoyproxy/go-control-plane/v2/@v/v2.12.0.mod",
+          "accessedAt": "2026-12-12",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/efb6a30d1a901a229ce47a500476f8bdba7c11d6/importer-evidence/registries-rest/2026-12-12/5ae12c756bdcd531313f3d2ab072b54937e393b1fbbcd9e28eb9a778778fc9cd",
+          "archivedAt": "2026-12-12"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-12",
+        "reviewedAt": "2026-12-12",
+        "reviewer": "ebb-gates@12",
+        "method": "imported",
+        "importer": "go-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates-authority@12"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "confidenceNote": "The author's go.mod supplies the lifecycle notice.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://proxy.golang.org/github.com/!data!dog/dd-trace-go/contrib/envoyproxy/go-control-plane/v2/@v/v2.12.0.mod",
+        "checkedAt": "2026-12-12"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://proxy.golang.org/github.com/!data!dog/dd-trace-go/contrib/envoyproxy/go-control-plane/v2/@v/v2.12.0.mod"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The module author publishes the applicable directive in go.mod. Go Packages displays upstream module metadata."
+      }
+    },
+    {
+      "id": "go.module.github.com.datadog.dd.trace.go.contrib.gin.gonic.gin.v2.retracted",
+      "ecosystem": "go",
+      "purl": "pkg:golang/github.com/datadog/dd-trace-go/contrib/gin-gonic/gin/v2",
+      "vers": "vers:golang/v2.12.0-dev",
+      "event": "deprecated",
+      "title": "github.com/DataDog/dd-trace-go/contrib/gin-gonic/gin/v2 versions retracted by its author",
+      "summary": "v2.12.0-dev: An accidental squash merge orphaned this tag. v2.12.0-dev.1 replaces it..",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "github.com/DataDog/dd-trace-go/contrib/gin-gonic/gin/v2 v2.12.0 go.mod",
+          "url": "https://proxy.golang.org/github.com/!data!dog/dd-trace-go/contrib/gin-gonic/gin/v2/@v/v2.12.0.mod",
+          "accessedAt": "2026-12-12",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/efb6a30d1a901a229ce47a500476f8bdba7c11d6/importer-evidence/registries-rest/2026-12-12/a4916c2da5b9f08c83450bdfb1b305fd06d55d364efbd55db554fa6bb80f2066",
+          "archivedAt": "2026-12-12"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-12",
+        "reviewedAt": "2026-12-12",
+        "reviewer": "ebb-gates@12",
+        "method": "imported",
+        "importer": "go-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates-authority@12"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "confidenceNote": "The author's go.mod supplies the lifecycle notice.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://proxy.golang.org/github.com/!data!dog/dd-trace-go/contrib/gin-gonic/gin/v2/@v/v2.12.0.mod",
+        "checkedAt": "2026-12-12"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://proxy.golang.org/github.com/!data!dog/dd-trace-go/contrib/gin-gonic/gin/v2/@v/v2.12.0.mod"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The module author publishes the applicable directive in go.mod. Go Packages displays upstream module metadata."
+      }
+    },
+    {
+      "id": "go.module.github.com.datadog.dd.trace.go.contrib.globalsign.mgo.v2.retracted",
+      "ecosystem": "go",
+      "purl": "pkg:golang/github.com/datadog/dd-trace-go/contrib/globalsign/mgo/v2",
+      "vers": "vers:golang/v2.12.0-dev",
+      "event": "deprecated",
+      "title": "github.com/DataDog/dd-trace-go/contrib/globalsign/mgo/v2 versions retracted by its author",
+      "summary": "v2.12.0-dev: An accidental squash merge orphaned this tag. v2.12.0-dev.1 replaces it..",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "github.com/DataDog/dd-trace-go/contrib/globalsign/mgo/v2 v2.12.0 go.mod",
+          "url": "https://proxy.golang.org/github.com/!data!dog/dd-trace-go/contrib/globalsign/mgo/v2/@v/v2.12.0.mod",
+          "accessedAt": "2026-12-12",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/efb6a30d1a901a229ce47a500476f8bdba7c11d6/importer-evidence/registries-rest/2026-12-12/512b068bdadda28e95b51d5476656a4632bfc69ed9bdcaac1ba02f4d125832bc",
+          "archivedAt": "2026-12-12"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-12",
+        "reviewedAt": "2026-12-12",
+        "reviewer": "ebb-gates@12",
+        "method": "imported",
+        "importer": "go-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates-authority@12"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "confidenceNote": "The author's go.mod supplies the lifecycle notice.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://proxy.golang.org/github.com/!data!dog/dd-trace-go/contrib/globalsign/mgo/v2/@v/v2.12.0.mod",
+        "checkedAt": "2026-12-12"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://proxy.golang.org/github.com/!data!dog/dd-trace-go/contrib/globalsign/mgo/v2/@v/v2.12.0.mod"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The module author publishes the applicable directive in go.mod. Go Packages displays upstream module metadata."
+      }
+    },
+    {
+      "id": "go.module.github.com.datadog.dd.trace.go.contrib.go.chi.chi.v2.retracted",
+      "ecosystem": "go",
+      "purl": "pkg:golang/github.com/datadog/dd-trace-go/contrib/go-chi/chi/v2",
+      "vers": "vers:golang/v2.12.0-dev",
+      "event": "deprecated",
+      "title": "github.com/DataDog/dd-trace-go/contrib/go-chi/chi/v2 versions retracted by its author",
+      "summary": "v2.12.0-dev: An accidental squash merge orphaned this tag. v2.12.0-dev.1 replaces it..",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "github.com/DataDog/dd-trace-go/contrib/go-chi/chi/v2 v2.12.0 go.mod",
+          "url": "https://proxy.golang.org/github.com/!data!dog/dd-trace-go/contrib/go-chi/chi/v2/@v/v2.12.0.mod",
+          "accessedAt": "2026-12-12",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/efb6a30d1a901a229ce47a500476f8bdba7c11d6/importer-evidence/registries-rest/2026-12-12/847c83bd3f510e45ac8a400032cf45d40a4177aff06d28bfc00176bcc3a9e8c4",
+          "archivedAt": "2026-12-12"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-12",
+        "reviewedAt": "2026-12-12",
+        "reviewer": "ebb-gates@12",
+        "method": "imported",
+        "importer": "go-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates-authority@12"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "confidenceNote": "The author's go.mod supplies the lifecycle notice.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://proxy.golang.org/github.com/!data!dog/dd-trace-go/contrib/go-chi/chi/v2/@v/v2.12.0.mod",
+        "checkedAt": "2026-12-12"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://proxy.golang.org/github.com/!data!dog/dd-trace-go/contrib/go-chi/chi/v2/@v/v2.12.0.mod"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The module author publishes the applicable directive in go.mod. Go Packages displays upstream module metadata."
+      }
+    },
+    {
+      "id": "go.module.github.com.datadog.dd.trace.go.contrib.go.chi.chi.v5.v2.retracted",
+      "ecosystem": "go",
+      "purl": "pkg:golang/github.com/datadog/dd-trace-go/contrib/go-chi/chi.v5/v2",
+      "vers": "vers:golang/v2.12.0-dev",
+      "event": "deprecated",
+      "title": "github.com/DataDog/dd-trace-go/contrib/go-chi/chi.v5/v2 versions retracted by its author",
+      "summary": "v2.12.0-dev: An accidental squash merge orphaned this tag. v2.12.0-dev.1 replaces it..",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "github.com/DataDog/dd-trace-go/contrib/go-chi/chi.v5/v2 v2.12.0 go.mod",
+          "url": "https://proxy.golang.org/github.com/!data!dog/dd-trace-go/contrib/go-chi/chi.v5/v2/@v/v2.12.0.mod",
+          "accessedAt": "2026-12-12",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/efb6a30d1a901a229ce47a500476f8bdba7c11d6/importer-evidence/registries-rest/2026-12-12/8526866c5941596129359433f4755fa602f135ae408787d73bb2fd9a2fcf86e6",
+          "archivedAt": "2026-12-12"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-12",
+        "reviewedAt": "2026-12-12",
+        "reviewer": "ebb-gates@12",
+        "method": "imported",
+        "importer": "go-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates-authority@12"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "confidenceNote": "The author's go.mod supplies the lifecycle notice.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://proxy.golang.org/github.com/!data!dog/dd-trace-go/contrib/go-chi/chi.v5/v2/@v/v2.12.0.mod",
+        "checkedAt": "2026-12-12"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://proxy.golang.org/github.com/!data!dog/dd-trace-go/contrib/go-chi/chi.v5/v2/@v/v2.12.0.mod"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The module author publishes the applicable directive in go.mod. Go Packages displays upstream module metadata."
+      }
+    },
+    {
+      "id": "go.module.github.com.datadog.dd.trace.go.contrib.go.mongodb.org.mongo.driver.v2.retracted",
+      "ecosystem": "go",
+      "purl": "pkg:golang/github.com/datadog/dd-trace-go/contrib/go.mongodb.org/mongo-driver/v2",
+      "vers": "vers:golang/v2.12.0-dev",
+      "event": "deprecated",
+      "title": "github.com/DataDog/dd-trace-go/contrib/go.mongodb.org/mongo-driver/v2 versions retracted by its author",
+      "summary": "v2.12.0-dev: An accidental squash merge orphaned this tag. v2.12.0-dev.1 replaces it..",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "github.com/DataDog/dd-trace-go/contrib/go.mongodb.org/mongo-driver/v2 v2.12.0 go.mod",
+          "url": "https://proxy.golang.org/github.com/!data!dog/dd-trace-go/contrib/go.mongodb.org/mongo-driver/v2/@v/v2.12.0.mod",
+          "accessedAt": "2026-12-12",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/efb6a30d1a901a229ce47a500476f8bdba7c11d6/importer-evidence/registries-rest/2026-12-12/71a75e5603010fc1145b54168329ce72cfcaeb627d7eff2b9b8b659d0d7ae12e",
+          "archivedAt": "2026-12-12"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-12",
+        "reviewedAt": "2026-12-12",
+        "reviewer": "ebb-gates@12",
+        "method": "imported",
+        "importer": "go-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates-authority@12"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "confidenceNote": "The author's go.mod supplies the lifecycle notice.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://proxy.golang.org/github.com/!data!dog/dd-trace-go/contrib/go.mongodb.org/mongo-driver/v2/@v/v2.12.0.mod",
+        "checkedAt": "2026-12-12"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://proxy.golang.org/github.com/!data!dog/dd-trace-go/contrib/go.mongodb.org/mongo-driver/v2/@v/v2.12.0.mod"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The module author publishes the applicable directive in go.mod. Go Packages displays upstream module metadata."
+      }
+    },
+    {
+      "id": "go.module.github.com.datadog.dd.trace.go.contrib.go.pg.pg.v10.v2.retracted",
+      "ecosystem": "go",
+      "purl": "pkg:golang/github.com/datadog/dd-trace-go/contrib/go-pg/pg.v10/v2",
+      "vers": "vers:golang/v2.12.0-dev",
+      "event": "deprecated",
+      "title": "github.com/DataDog/dd-trace-go/contrib/go-pg/pg.v10/v2 versions retracted by its author",
+      "summary": "v2.12.0-dev: An accidental squash merge orphaned this tag. v2.12.0-dev.1 replaces it..",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "github.com/DataDog/dd-trace-go/contrib/go-pg/pg.v10/v2 v2.12.0 go.mod",
+          "url": "https://proxy.golang.org/github.com/!data!dog/dd-trace-go/contrib/go-pg/pg.v10/v2/@v/v2.12.0.mod",
+          "accessedAt": "2026-12-12",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/efb6a30d1a901a229ce47a500476f8bdba7c11d6/importer-evidence/registries-rest/2026-12-12/286dc84bf5a856bcf353eb1f510c36737deb0df731a183fb0a852ae19e03f86a",
+          "archivedAt": "2026-12-12"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-12",
+        "reviewedAt": "2026-12-12",
+        "reviewer": "ebb-gates@12",
+        "method": "imported",
+        "importer": "go-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates-authority@12"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "confidenceNote": "The author's go.mod supplies the lifecycle notice.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://proxy.golang.org/github.com/!data!dog/dd-trace-go/contrib/go-pg/pg.v10/v2/@v/v2.12.0.mod",
+        "checkedAt": "2026-12-12"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://proxy.golang.org/github.com/!data!dog/dd-trace-go/contrib/go-pg/pg.v10/v2/@v/v2.12.0.mod"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The module author publishes the applicable directive in go.mod. Go Packages displays upstream module metadata."
+      }
+    },
+    {
+      "id": "go.module.github.com.datadog.dd.trace.go.contrib.go.redis.redis.v2.retracted",
+      "ecosystem": "go",
+      "purl": "pkg:golang/github.com/datadog/dd-trace-go/contrib/go-redis/redis/v2",
+      "vers": "vers:golang/v2.12.0-dev",
+      "event": "deprecated",
+      "title": "github.com/DataDog/dd-trace-go/contrib/go-redis/redis/v2 versions retracted by its author",
+      "summary": "v2.12.0-dev: An accidental squash merge orphaned this tag. v2.12.0-dev.1 replaces it..",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "github.com/DataDog/dd-trace-go/contrib/go-redis/redis/v2 v2.12.0 go.mod",
+          "url": "https://proxy.golang.org/github.com/!data!dog/dd-trace-go/contrib/go-redis/redis/v2/@v/v2.12.0.mod",
+          "accessedAt": "2026-12-12",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/efb6a30d1a901a229ce47a500476f8bdba7c11d6/importer-evidence/registries-rest/2026-12-12/359f0ee06d5360f804c2e005a415488594bd4f7f7368c47a3c4f4982a91df943",
+          "archivedAt": "2026-12-12"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-12",
+        "reviewedAt": "2026-12-12",
+        "reviewer": "ebb-gates@12",
+        "method": "imported",
+        "importer": "go-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates-authority@12"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "confidenceNote": "The author's go.mod supplies the lifecycle notice.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://proxy.golang.org/github.com/!data!dog/dd-trace-go/contrib/go-redis/redis/v2/@v/v2.12.0.mod",
+        "checkedAt": "2026-12-12"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://proxy.golang.org/github.com/!data!dog/dd-trace-go/contrib/go-redis/redis/v2/@v/v2.12.0.mod"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The module author publishes the applicable directive in go.mod. Go Packages displays upstream module metadata."
+      }
+    },
+    {
+      "id": "go.module.github.com.datadog.dd.trace.go.contrib.go.redis.redis.v7.v2.retracted",
+      "ecosystem": "go",
+      "purl": "pkg:golang/github.com/datadog/dd-trace-go/contrib/go-redis/redis.v7/v2",
+      "vers": "vers:golang/v2.12.0-dev",
+      "event": "deprecated",
+      "title": "github.com/DataDog/dd-trace-go/contrib/go-redis/redis.v7/v2 versions retracted by its author",
+      "summary": "v2.12.0-dev: An accidental squash merge orphaned this tag. v2.12.0-dev.1 replaces it..",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "github.com/DataDog/dd-trace-go/contrib/go-redis/redis.v7/v2 v2.12.0 go.mod",
+          "url": "https://proxy.golang.org/github.com/!data!dog/dd-trace-go/contrib/go-redis/redis.v7/v2/@v/v2.12.0.mod",
+          "accessedAt": "2026-12-12",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/efb6a30d1a901a229ce47a500476f8bdba7c11d6/importer-evidence/registries-rest/2026-12-12/d2e9ce0daf44130b70d77bd820b95699938806b5e051e33f9727b146ed3f9d35",
+          "archivedAt": "2026-12-12"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-12",
+        "reviewedAt": "2026-12-12",
+        "reviewer": "ebb-gates@12",
+        "method": "imported",
+        "importer": "go-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates-authority@12"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "confidenceNote": "The author's go.mod supplies the lifecycle notice.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://proxy.golang.org/github.com/!data!dog/dd-trace-go/contrib/go-redis/redis.v7/v2/@v/v2.12.0.mod",
+        "checkedAt": "2026-12-12"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://proxy.golang.org/github.com/!data!dog/dd-trace-go/contrib/go-redis/redis.v7/v2/@v/v2.12.0.mod"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The module author publishes the applicable directive in go.mod. Go Packages displays upstream module metadata."
+      }
+    },
+    {
+      "id": "go.module.github.com.datadog.dd.trace.go.contrib.go.redis.redis.v8.v2.retracted",
+      "ecosystem": "go",
+      "purl": "pkg:golang/github.com/datadog/dd-trace-go/contrib/go-redis/redis.v8/v2",
+      "vers": "vers:golang/v2.12.0-dev",
+      "event": "deprecated",
+      "title": "github.com/DataDog/dd-trace-go/contrib/go-redis/redis.v8/v2 versions retracted by its author",
+      "summary": "v2.12.0-dev: An accidental squash merge orphaned this tag. v2.12.0-dev.1 replaces it..",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "github.com/DataDog/dd-trace-go/contrib/go-redis/redis.v8/v2 v2.12.0 go.mod",
+          "url": "https://proxy.golang.org/github.com/!data!dog/dd-trace-go/contrib/go-redis/redis.v8/v2/@v/v2.12.0.mod",
+          "accessedAt": "2026-12-12",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/efb6a30d1a901a229ce47a500476f8bdba7c11d6/importer-evidence/registries-rest/2026-12-12/7b37b17a1c7e75727a4bf423c6af80ab0f1278bb7e2fee7efac4c787ad250ab9",
+          "archivedAt": "2026-12-12"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-12",
+        "reviewedAt": "2026-12-12",
+        "reviewer": "ebb-gates@12",
+        "method": "imported",
+        "importer": "go-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates-authority@12"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "confidenceNote": "The author's go.mod supplies the lifecycle notice.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://proxy.golang.org/github.com/!data!dog/dd-trace-go/contrib/go-redis/redis.v8/v2/@v/v2.12.0.mod",
+        "checkedAt": "2026-12-12"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://proxy.golang.org/github.com/!data!dog/dd-trace-go/contrib/go-redis/redis.v8/v2/@v/v2.12.0.mod"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The module author publishes the applicable directive in go.mod. Go Packages displays upstream module metadata."
+      }
     }
   ]
 }

@@ -1870,6 +1870,136 @@
       "purl": "pkg:golang/github.com/azure/azure-sdk-for-go/sdk/messaging/azeventhubs",
       "version": "v1.4.0",
       "rules": ["go.module.github.com.azure.azure.sdk.for.go.sdk.messaging.azeventhubs.deprecated"]
+    },
+    {
+      "purl": "pkg:golang/connectrpc.com/connect",
+      "version": "v1.21.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/connectrpc.com/grpchealth",
+      "version": "v1.5.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/anacrolix/torrent",
+      "version": "v1.39.0",
+      "rules": ["go.module.github.com.anacrolix.torrent.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/anacrolix/torrent",
+      "version": "v1.66.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/anchore/syft",
+      "version": "v1.57.2",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/andybalholm/brotli",
+      "version": "v1.3.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/datadog/dd-trace-go/contrib/envoyproxy/go-control-plane/v2",
+      "version": "v2.12.0-dev",
+      "rules": ["go.module.github.com.datadog.dd.trace.go.contrib.envoyproxy.go.control.plane.v2.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/datadog/dd-trace-go/contrib/envoyproxy/go-control-plane/v2",
+      "version": "v2.12.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/datadog/dd-trace-go/contrib/gin-gonic/gin/v2",
+      "version": "v2.12.0-dev",
+      "rules": ["go.module.github.com.datadog.dd.trace.go.contrib.gin.gonic.gin.v2.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/datadog/dd-trace-go/contrib/gin-gonic/gin/v2",
+      "version": "v2.12.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/datadog/dd-trace-go/contrib/globalsign/mgo/v2",
+      "version": "v2.12.0-dev",
+      "rules": ["go.module.github.com.datadog.dd.trace.go.contrib.globalsign.mgo.v2.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/datadog/dd-trace-go/contrib/globalsign/mgo/v2",
+      "version": "v2.12.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/datadog/dd-trace-go/contrib/go-chi/chi/v2",
+      "version": "v2.12.0-dev",
+      "rules": ["go.module.github.com.datadog.dd.trace.go.contrib.go.chi.chi.v2.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/datadog/dd-trace-go/contrib/go-chi/chi/v2",
+      "version": "v2.12.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/datadog/dd-trace-go/contrib/go-chi/chi.v5/v2",
+      "version": "v2.12.0-dev",
+      "rules": ["go.module.github.com.datadog.dd.trace.go.contrib.go.chi.chi.v5.v2.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/datadog/dd-trace-go/contrib/go-chi/chi.v5/v2",
+      "version": "v2.12.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/datadog/dd-trace-go/contrib/go.mongodb.org/mongo-driver/v2",
+      "version": "v2.12.0-dev",
+      "rules": ["go.module.github.com.datadog.dd.trace.go.contrib.go.mongodb.org.mongo.driver.v2.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/datadog/dd-trace-go/contrib/go.mongodb.org/mongo-driver/v2",
+      "version": "v2.12.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/datadog/dd-trace-go/contrib/go-pg/pg.v10/v2",
+      "version": "v2.12.0-dev",
+      "rules": ["go.module.github.com.datadog.dd.trace.go.contrib.go.pg.pg.v10.v2.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/datadog/dd-trace-go/contrib/go-pg/pg.v10/v2",
+      "version": "v2.12.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/datadog/dd-trace-go/contrib/go-redis/redis/v2",
+      "version": "v2.12.0-dev",
+      "rules": ["go.module.github.com.datadog.dd.trace.go.contrib.go.redis.redis.v2.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/datadog/dd-trace-go/contrib/go-redis/redis/v2",
+      "version": "v2.12.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/datadog/dd-trace-go/contrib/go-redis/redis.v7/v2",
+      "version": "v2.12.0-dev",
+      "rules": ["go.module.github.com.datadog.dd.trace.go.contrib.go.redis.redis.v7.v2.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/datadog/dd-trace-go/contrib/go-redis/redis.v7/v2",
+      "version": "v2.12.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:golang/github.com/datadog/dd-trace-go/contrib/go-redis/redis.v8/v2",
+      "version": "v2.12.0-dev",
+      "rules": ["go.module.github.com.datadog.dd.trace.go.contrib.go.redis.redis.v8.v2.retracted"]
+    },
+    {
+      "purl": "pkg:golang/github.com/datadog/dd-trace-go/contrib/go-redis/redis.v8/v2",
+      "version": "v2.12.0",
+      "rules": []
     }
   ]
 }
